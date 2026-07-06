@@ -34,6 +34,8 @@ fun LoginScreen(onLoggedIn: () -> Unit, viewModel: AuthViewModel = hiltViewModel
     val authState by viewModel.authState.collectAsStateWithLifecycle()
     val focusRequester = remember { FocusRequester() }
 
+    LaunchedEffect(Unit) { viewModel.checkSession() }
+
     // Navigate only once the session is verified. Mirrors SplashScreen.kt, which treats
     // Available/Verifying as transient loading states and advances only on Valid/SignedIn.
     LaunchedEffect(authState) {
