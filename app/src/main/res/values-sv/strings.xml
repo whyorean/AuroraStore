@@ -637,8 +637,6 @@
     <string name="download_version_unavailable">Version %1$d är inte tillgänglig för den här enheten</string>
     <string name="download_signing_key_rotated">Logga in med ett Google konto för att uppdatera den här appen: dess signeringsnyckel har ändrats, och anonyma nedladdningar kan inte hantera detta</string>
     <string name="installer_status_aborted">Installationen avbruten</string>
-    <string name="pref_download_languages_title">Ladda ner alla mina språk</string>
-    <string name="pref_download_languages_summary">Hämta även språkfiler för de övriga språk som är inställda på den här enheten. Nedladdningarna blir större</string>
     <string name="pref_updates_warn_permissions">Varna om nya behörigheter i appuppdateringar</string>
     <string name="pref_updates_warn_permissions_desc">Visa en varning före uppdatering när den nya versionen begär behörigheter som inte fanns i den installerade versionen</string>
     <string name="permission_warning_title">Nya behörigheter begärda</string>
