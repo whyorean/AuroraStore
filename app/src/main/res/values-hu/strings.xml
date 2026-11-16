@@ -664,4 +664,17 @@
     <string name="session_rejected">A Google Play folyamatosan elutasítja ezt a munkamenetet. Ha VPN-t használ, próbáljon meg egy másik kiszolgálót, majd jelentkezzen be újra.</string>
     <string name="pref_ui_appearance">Megjelenés</string>
     <string name="authentication_required_update_check">A frissítések kereséséhez be kell jelentkezni egy Google Play-fiókba. A névtelen munkamenetekben egyelőre nem lehetséges a tömeges frissítéskeresés.</string>
+    <string name="action_unfavourite">Eltávolítás a kedvencekből</string>
+    <plurals name="installed_selected">
+        <item quantity="one">%1$d kiválasztott</item>
+        <item quantity="other">%1$d kiválasztott</item>
+    </plurals>
+    <string name="title_languages">Nyelv</string>
+    <string name="language_selected">Saját nyelvek</string>
+    <string name="language_primary">Elsődleges · az alkalmazás és a Google Play nyelve</string>
+    <string name="language_secondary">További nyelvi fájlok</string>
+    <string name="language_add">Nyelv hozzáadása</string>
+    <string name="language_remove">Nyelv eltávolítása</string>
+    <string name="language_search_hint">Nyelv vagy régió keresése</string>
+    <string name="language_no_results">Nem található megfelelő nyelv vagy régió</string>
 </resources>
