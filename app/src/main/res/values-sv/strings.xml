@@ -664,4 +664,17 @@
     <string name="session_rejected">Google Play avvisar upprepade gånger den här sessionen. Om du använder en VPN, prova en annan server och logga sedan in igen.</string>
     <string name="pref_ui_appearance">Utseende</string>
     <string name="authentication_required_update_check">För att söka efter uppdateringar krävs ett inloggat Google Play-konto; anonyma sessioner kan ännu inte utföra sökningar i grupp.</string>
+    <string name="action_unfavourite">Ta bort från favoriter</string>
+    <plurals name="installed_selected">
+        <item quantity="one">%1$d vald</item>
+        <item quantity="other">%1$d valda</item>
+    </plurals>
+    <string name="title_languages">Språk</string>
+    <string name="language_selected">Dina språk</string>
+    <string name="language_primary">Primärt · app och Google Play språk</string>
+    <string name="language_secondary">Extra språk filer</string>
+    <string name="language_add">Lägg till ett språk</string>
+    <string name="language_remove">Ta bort språk</string>
+    <string name="language_search_hint">Sökspråk eller region</string>
+    <string name="language_no_results">Inget matchande språk eller region hittades</string>
 </resources>
