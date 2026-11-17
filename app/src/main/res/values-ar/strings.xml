@@ -660,4 +660,5 @@
     </plurals>
     <string name="authentication_required_update_check">البحث عن المستجدات يحتاج إلى حساب موقّع في \"غوغل بلاي\"، جلسات مجهولة لا يمكن التحقق منها بعد.</string>
     <string name="pref_ui_appearance">المظهر</string>
+    <string name="action_unfavourite">أزِل من المفضلات</string>
 </resources>
