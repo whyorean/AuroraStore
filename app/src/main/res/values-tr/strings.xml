@@ -34,7 +34,7 @@
     <string name="toast_manual_available">Tebrikler, aradığınız sürüm kodu bulundu. Şimdi indiriliyor.</string>
     <string name="toast_manual_unavailable">Aradığınız sürüm kodu bulunamadı.</string>
     <string name="toast_purchase_blocked">Uygulama satın alma anonim hesaplarda kullanılamaz.</string>
-    <string name="toast_spoof_applied">Cihaz kandırması uygulandı.</string>
+    <string name="toast_spoof_applied">Aygıt kandırması uygulandı.</string>
     <string name="toast_permission_granted">İzin verildi</string>
     <string name="toast_developer_setting_failed">Açmak için aygıt ayarlarından geliştirici ayarlarını açın.</string>
     <string name="toast_clipboard_copied">Panoya kopyalandı</string>
@@ -54,7 +54,7 @@
     <string name="title_games">Oyunlar</string>
     <string name="title_download_playstore">Play Mağaza</string>
     <string name="title_download_manager">İndirilenler</string>
-    <string name="title_device">Cihaz</string>
+    <string name="title_device">Aygıt</string>
     <string name="title_blacklist_manager">Kara liste yöneticisi</string>
     <string name="title_apps_library">Kütüphanedeki uygulamalar</string>
     <string name="title_apps_games">Uygulamalarım ve oyunlarım</string>
@@ -80,7 +80,7 @@
     <string name="pref_ui_similar_apps">Benzer ve ilgili uygulamalar</string>
     <string name="pref_ui_no_for_you_desc">Ana ekranda Sana özel sayfaları göster</string>
     <string name="pref_ui_no_for_you">Sana özel sayfalar</string>
-    <string name="pref_ui_layout_tab">Varsayılan sekmeyi seç</string>
+    <string name="pref_ui_layout_tab">Öntanımlı sekmeyi seç</string>
     <string name="pref_ui_layout">Yerleşim</string>
     <string name="pref_ui_title">Özelleştirme</string>
     <string name="pref_network_title">Ağ oluşturma</string>
@@ -220,8 +220,8 @@
     <string name="toast_rated_success">Derecelendirildi, gösterilmesi biraz zaman alabilir</string>
     <string name="toast_page_unavailable">Göz atma sayfası kullanılamıyor</string>
     <string name="dialog_desc_native_split">Paketlenmiş (bölünmüş) uygulamaları Yerel Kurucu aracılığıyla kuramazsınız. Kurucunuzu Oturum, Hizmetler veya Kök olarak değiştirin.</string>
-    <string name="toast_export_failed">Cihaz yapılandırması dışa aktarılamadı</string>
-    <string name="toast_export_success">Cihaz yapılandırması dışarı aktarıldı</string>
+    <string name="toast_export_failed">Aygıt yapılandırması dışa aktarılamadı</string>
+    <string name="toast_export_success">Aygıt yapılandırması dışarı aktarıldı</string>
     <string name="app_updater_service_notif_text">Arka planda uygulama indirmeyi etkinleştirir</string>
     <string name="app_updater_service_notif_title">Arka planda uygulama indirme</string>
     <string name="installer_am_unavailable">App Manager kurun veya kurucuyu değiştirin.</string>
@@ -251,8 +251,8 @@
     <string name="permissions_denied">Gerekli izinler reddedildi. İşlemi sürdürmek için lütfen bu izinleri verin</string>
     <string name="requesting_new_session">Yeni oturum isteniyor</string>
     <string name="server_maintenance">Sunucu bakım için kapalı</string>
-    <string name="toast_import_success">Cihaz yapılandırması içe aktarıldı</string>
-    <string name="toast_import_failed">Cihaz yapılandırması içe aktarılamadı</string>
+    <string name="toast_import_success">Aygıt yapılandırması içe aktarıldı</string>
+    <string name="toast_import_failed">Aygıt yapılandırması içe aktarılamadı</string>
     <string name="downloading_dep"><xliff:g id="app">%1$s</xliff:g> için ek dosyalar indiriliyor</string>
     <string name="action_import">İçe aktar</string>
     <string name="notification_channel_updates">Güncelleme bildirimleri</string>
@@ -289,7 +289,7 @@
     <string name="toast_proxy_invalid">Geçersiz vekil URL\'si, biçimi denetle!</string>
     <string name="toast_proxy_success">Vekil belirleme başarılı</string>
     <string name="toast_proxy_failed">Vekil belirlenemedi</string>
-    <string name="pref_vending_version_device">Varsayılan (cihaz yapılandırmasından)</string>
+    <string name="pref_vending_version_device">Öntanımlı (aygıt yapılandırmasından)</string>
     <string name="pref_vending_version_title">Google Play sürümü</string>
     <string name="onboarding_permission_doze">Arka plan indirmeleri</string>
     <string name="onboarding_permission_doze_desc">Aurora Store\'un arka planda uygulamaları indirmesine ve güncellemesine izin ver</string>
@@ -433,7 +433,7 @@
     <string name="onboarding_title_gsf">Uygulama Uyumluluğu</string>
     <string name="onboarding_title_gsf_desc">Eksik bağımlılıklar</string>
     <string name="onboarding_gms_agreement">microG Hizmet Koşullarını ve Gizlilik İlkelerini okudum ve kabul ediyorum</string>
-    <string name="onboarding_gms_missing">Cihazınızda Google Play Hizmetleri\'ni bulamadık. Birçok popüler uygulamanın düzgün çalışabilmesi için buna ihtiyacı var!</string>
+    <string name="onboarding_gms_missing">Aygıtınızda Google Play Hizmetleri\'ni bulamadık. Birçok popüler uygulamanın düzgün çalışabilmesi için bu gerekiyor!</string>
     <string name="onboarding_gms_microg">microG, Android İçin Google Play Hizmetleri\'ne bağımlı uygulamaları çalıştırmak için yeniden uyarlama yoluyla benzer işlevselliği sağlayan; özgür ve açık kaynaklı bir uyarlamadır.\n\nmicroG, uygulamaların Google API\'lerine erişmesini sağlar, kullanıcılara gizlilik yararları sunarken için uyumluluğu artırır.\n\nmicroG, Google Mobil Hizmetleri\'ne bağımlı uygulamaları açtığınızda kendiliğinden arka planda çalışacak.</string>
     <string name="microg_privacy_policy">microG Gizlilik İlkesini Oku</string>
     <string name="microg_license_agreement">microG Lisans ve Anlaşmasını Oku</string>
@@ -653,8 +653,8 @@
     <string name="toast_beta_failed">Beta kaydı güncellenemedi</string>
     <string name="toast_beta_left">Beta programından ayrıldınız</string>
     <string name="google_login_timeout">Google zamanında yanıt vermedi. Lütfen tekrar giriş yapın.</string>
-    <string name="toast_spoof_import_invalid">Geçersiz cihaz yapılandırması, eksik veya hatalı alanlar</string>
-    <string name="toast_spoof_device_invalid">Aktif cihaz sahtekarlığı geçersiz, varsayılan ayarlara geri döndürüldü</string>
+    <string name="toast_spoof_import_invalid">Geçersiz aygıt yapılandırması, eksik veya hatalı alanlar</string>
+    <string name="toast_spoof_device_invalid">Etkin aygıt kandırması geçersiz, öntanımlı ayarlara geri döndürüldü</string>
     <string name="session_rejected">Google Play bu oturumu sürekli reddediyor. VPN kullanıyorsanız, başka bir sunucu deneyin ve tekrar giriş yapın.</string>
     <string name="pref_ui_appearance">Görünüm</string>
     <string name="authentication_required_update_check">Güncellemeleri kontrol etmek için oturum açmış bir Google Play hesabına ihtiyacınız var; anonim oturumlar henüz toplu güncelleme kontrolü yapamıyor.</string>
@@ -664,4 +664,17 @@
         <item quantity="other">Yeni izinler isteyen %1$d güncelleme atlandı</item>
     </plurals>
     <string name="details_top_chart">%1$s / %2$s</string>
+    <string name="action_unfavourite">Favorilerden kaldır</string>
+    <plurals name="installed_selected">
+        <item quantity="one">%1$d seçildi</item>
+        <item quantity="other">%1$d seçildi</item>
+    </plurals>
+    <string name="title_languages">Diller</string>
+    <string name="language_selected">Dilleriniz</string>
+    <string name="language_primary">Ana · uygulama ve Google Play dili</string>
+    <string name="language_secondary">Ek dil dosyaları</string>
+    <string name="language_add">Dil ekle</string>
+    <string name="language_remove">Dil kaldır</string>
+    <string name="language_search_hint">Dil ya da bölge ara</string>
+    <string name="language_no_results">Eşleşen dil ya da bölge yok</string>
 </resources>
