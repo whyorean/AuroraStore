@@ -599,9 +599,9 @@
     <string name="pref_notification_disabled_desc">Jāpiesit, lai Aurora Store iespējotu paziņojumus</string>
     <string name="permission_new">Jauna</string>
     <plurals name="installed_selected">
-        <item quantity="zero">%1$d atlasīti</item>
-        <item quantity="one">%1$d atlasīts</item>
-        <item quantity="other">%1$d atlasīti</item>
+        <item quantity="zero">%1$d atlasītas</item>
+        <item quantity="one">%1$d atlasīta</item>
+        <item quantity="other">%1$d atlasītas</item>
     </plurals>
     <string name="title_languages">Valodas</string>
     <string name="language_selected">Tavas valodas</string>
