@@ -654,4 +654,16 @@
     <string name="details_play_listing">Google Play에서</string>
     <string name="toast_spoof_import_invalid">기기 구성이 잘못되었거나, 필드가 누락 혹은 손상되었습니다</string>
     <string name="toast_spoof_device_invalid">활성화된 기기 스푸핑이 유효하지 않아 기본값으로 되돌렸습니다</string>
+    <string name="action_unfavourite">즐겨찾기 해제</string>
+    <plurals name="installed_selected">
+        <item quantity="other">%1$d개 선택함</item>
+    </plurals>
+    <string name="title_languages">언어</string>
+    <string name="language_selected">내 언어</string>
+    <string name="language_primary">기본 · 앱 및 Google Play 언어</string>
+    <string name="language_secondary">추가 언어 파일</string>
+    <string name="language_add">언어 추가</string>
+    <string name="language_remove">언어 제거</string>
+    <string name="language_search_hint">언어나 지역 검색</string>
+    <string name="language_no_results">일치하는 언어나 지역 없음</string>
 </resources>
