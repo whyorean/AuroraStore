@@ -666,4 +666,7 @@
     <string name="language_remove">언어 제거</string>
     <string name="language_search_hint">언어나 지역 검색</string>
     <string name="language_no_results">일치하는 언어나 지역 없음</string>
+    <string name="details_top_chart">%1$s / %2$s</string>
+    <string name="app_links_owned_title">Play 링크가 %1$s에서 열림</string>
+    <string name="app_links_owned_desc">Android에서는 %1$s 앱이 확인한 링크를 Aurora Store가 가로챌 수 없습니다. 먼저 해당 앱의 \"지원되는 링크 열기\" 설정을 끄고, Aurora Store에 권한을 부여하세요.</string>
 </resources>
