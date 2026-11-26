@@ -678,4 +678,19 @@
     <string name="session_rejected">Google Play trvale odmítá tuto relaci. Pokud používáte VPN, vyzkoušejte jiný server a poté se znovu přihlaste.</string>
     <string name="pref_ui_appearance">Vzhled</string>
     <string name="authentication_required_update_check">Kontrola aktualizací vyžaduje přihlášený účet Google Play; anonymní relace zatím nezvládnou hromadnou kontrolu.</string>
+    <string name="action_unfavourite">Odstranit z oblíbených</string>
+    <plurals name="installed_selected">
+        <item quantity="one">Vybrána %1$d</item>
+        <item quantity="few">Vybrány %1$d</item>
+        <item quantity="many">Vybráno %1$d</item>
+        <item quantity="other">Vybráno %1$d</item>
+    </plurals>
+    <string name="title_languages">Jazyky</string>
+    <string name="language_selected">Vaše jazyky</string>
+    <string name="language_primary">Primární · jazyk aplikace a Obchodu Play</string>
+    <string name="language_secondary">Dodatečné jazykové soubory</string>
+    <string name="language_add">Přidat jazyk</string>
+    <string name="language_remove">Odebrat jazyk</string>
+    <string name="language_search_hint">Hledat jazyk nebo oblast</string>
+    <string name="language_no_results">Nenalezen žádný odpovídající jazyk nebo oblast</string>
 </resources>
