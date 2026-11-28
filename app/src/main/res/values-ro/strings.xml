@@ -671,4 +671,18 @@
     <string name="session_rejected">Google Play respinge în mod repetat această sesiune. Dacă folosești un VPN, încearcă un alt server, apoi conectează-te din nou.</string>
     <string name="pref_ui_appearance">Aspect</string>
     <string name="authentication_required_update_check">Pentru a verifica dacă există actualizări, este necesar să ai un cont Google Play cu care să fii autentificat; sesiunile anonime nu permit încă verificarea în bloc.</string>
+    <string name="action_unfavourite">Elimină din favorite</string>
+    <plurals name="installed_selected">
+        <item quantity="one">%1$d selectat</item>
+        <item quantity="few">%1$d selectate</item>
+        <item quantity="other">%1$d selectate</item>
+    </plurals>
+    <string name="title_languages">Limbi</string>
+    <string name="language_selected">Limbile pe care le cunoști</string>
+    <string name="language_primary">Primar · Limba aplicației și a Google Play</string>
+    <string name="language_secondary">Fișiere de limbă suplimentare</string>
+    <string name="language_add">Adaugă o limbă</string>
+    <string name="language_remove">Elimină limba</string>
+    <string name="language_search_hint">Caută după limbă sau regiune</string>
+    <string name="language_no_results">Nu s-a găsit nicio limbă sau regiune corespunzătoare</string>
 </resources>

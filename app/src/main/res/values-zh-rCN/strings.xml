@@ -657,4 +657,16 @@
     <string name="session_rejected">Google Play 一直拒绝此会话。如果你正在使用 VPN，请尝试别的服务器，然后再次登录。</string>
     <string name="pref_ui_appearance">外观</string>
     <string name="authentication_required_update_check">检查更新需要已登录的 Google Play 账户；匿名会话还无法批量检查。</string>
+    <string name="action_unfavourite">从收藏中删除</string>
+    <plurals name="installed_selected">
+        <item quantity="other">选中了 %1$d 个</item>
+    </plurals>
+    <string name="title_languages">语言</string>
+    <string name="language_selected">你的语言</string>
+    <string name="language_primary">应用和 Google Play 的主语言</string>
+    <string name="language_secondary">额外语言文件</string>
+    <string name="language_add">添加语言</string>
+    <string name="language_remove">删除语言</string>
+    <string name="language_search_hint">搜索语言或区域</string>
+    <string name="language_no_results">未找到匹配的语言或区域</string>
 </resources>

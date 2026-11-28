@@ -671,4 +671,18 @@
         <item quantity="many">%1$d mises à jour demandant de nouvelles autorisations ont été ignorées</item>
         <item quantity="other">%1$d mises à jour demandant de nouvelles autorisations ont été ignorées</item>
     </plurals>
+    <string name="language_no_results">Aucune langue ni région correspondante n’a été trouvée</string>
+    <string name="language_search_hint">Chercher une langue ou une région</string>
+    <string name="language_remove">Supprimer la langue</string>
+    <string name="language_add">Ajouter une langue</string>
+    <string name="language_secondary">Fichiers de langue supplémentaires</string>
+    <string name="language_primary">Langue par défaut · appli et Google Play</string>
+    <string name="language_selected">Vos langues</string>
+    <string name="title_languages">Langues</string>
+    <plurals name="installed_selected">
+        <item quantity="one">%1$d choisie</item>
+        <item quantity="many">%1$d de choisies</item>
+        <item quantity="other">%1$d choisies</item>
+    </plurals>
+    <string name="action_unfavourite">Supprimer des favoris</string>
 </resources>

@@ -620,4 +620,7 @@
     <string name="manual_download_no_versions">Nuk u gjet asnjë version i njohur</string>
     <string name="manual_download_availability_warning">Disa versione mund të jenë të padisponueshme për shkarkim ose të papajtueshme me pajisjen tënde.</string>
     <string name="details_more_certificate_hash">Hash-i i certifikatës</string>
+    <string name="action_unfavourite">Hiqe prej të parapëlqyerish</string>
+    <string name="action_free_up_space">Lironi hapësirë</string>
+    <string name="download_version_unavailable">Versioni %1$d s’është i passhëm për këtë pajisje</string>
 </resources>

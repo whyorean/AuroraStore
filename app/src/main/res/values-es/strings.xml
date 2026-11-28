@@ -671,4 +671,18 @@
     <string name="session_rejected">Google Play sigue rechazando esta sesión. Si estás utilizando una VPN, intenta con otro servidor, luego vuelve a iniciar sesión.</string>
     <string name="pref_ui_appearance">Apariencia</string>
     <string name="authentication_required_update_check">La comprobación de actualizaciones requiere de una sesión iniciada de Google Play; las sesiones anónimas aún no pueden realizar búsquedas masivas.</string>
+    <string name="action_unfavourite">Quitar de favoritos</string>
+    <plurals name="installed_selected">
+        <item quantity="one">%1$d selecionada</item>
+        <item quantity="many">%1$d selecionadas</item>
+        <item quantity="other">%1$d selecionadas</item>
+    </plurals>
+    <string name="title_languages">Idiomas</string>
+    <string name="language_selected">Tus idiomas</string>
+    <string name="language_secondary">Otros archivos de idioma</string>
+    <string name="language_add">Añadir un idioma</string>
+    <string name="language_remove">Quitar idioma</string>
+    <string name="language_search_hint">Buscar idoma o región</string>
+    <string name="language_no_results">No se encontró ningun idioma o region que coincida</string>
+    <string name="language_primary">Primario · idioma de la app y de Google Play</string>
 </resources>

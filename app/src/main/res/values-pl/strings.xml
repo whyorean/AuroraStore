@@ -678,4 +678,19 @@
     <string name="details_top_chart">%1$s w %2$s</string>
     <string name="download_signing_key_rotated">Zaloguj się za pomocą konta Google, aby zaktualizować tę aplikację: zmienił się jej klucz podpisujący, a anonimowe pobrania nie obsługują tej zmiany</string>
     <string name="app_links_owned_desc">System Android nie pozwala aplikacji Aurora Store przejmować linków, co potwierdził %1$s. Najpierw wyłącz dla niej opcję „Otwieraj obsługiwane linki”, a następnie przyznaj to uprawnienie aplikacji Aurora Store.</string>
+    <string name="action_unfavourite">Usuń z ulubionych</string>
+    <string name="title_languages">Języki</string>
+    <string name="language_selected">Twoje języki</string>
+    <string name="language_secondary">Dodatkowy plik językowy</string>
+    <string name="language_add">Dodaj język</string>
+    <string name="language_remove">Usuń język</string>
+    <string name="language_search_hint">Szukaj języka lub regionu</string>
+    <string name="language_primary">Podstawowy · Język aplikacji i Google Play</string>
+    <string name="language_no_results">Nie znaleziono pasującego języka lub regionu</string>
+    <plurals name="installed_selected">
+        <item quantity="one">%1$d wybrany</item>
+        <item quantity="few">%1$d wybrane</item>
+        <item quantity="many">%1$d wybranych</item>
+        <item quantity="other">%1$d wybranych</item>
+    </plurals>
 </resources>

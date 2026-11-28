@@ -671,4 +671,18 @@
     <string name="pref_ui_appearance">Aparência</string>
     <string name="authentication_required_update_check">Verificar atualizações requer uma conta Google Play com sessão iniciada; sessões anônimas não conseguem fazer a verificação em massa ainda.</string>
     <string name="permission_group_google">Google</string>
+    <string name="action_unfavourite">Remover dos curtidos</string>
+    <plurals name="installed_selected">
+        <item quantity="one">%1$d selecionado</item>
+        <item quantity="many">%1$d selecionados</item>
+        <item quantity="other">%1$d selecionados</item>
+    </plurals>
+    <string name="title_languages">Idiomas</string>
+    <string name="language_selected">Seus idiomas</string>
+    <string name="language_primary">Principal · idioma do app e do Google Play</string>
+    <string name="language_secondary">Arquivos de idioma extras</string>
+    <string name="language_add">Adicionar idioma</string>
+    <string name="language_remove">Remover idioma</string>
+    <string name="language_search_hint">Buscar idioma ou região</string>
+    <string name="language_no_results">Nenhum idioma ou região correspondente</string>
 </resources>

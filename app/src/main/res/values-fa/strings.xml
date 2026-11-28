@@ -283,7 +283,7 @@
     <string name="action_select_all">همه ای (متن) را انتخاب نمایید</string>
     <string name="details_data_safety_title">حفظ امنیت معلومات</string>
     <string name="action_favourite">پسندیده</string>
-    <string name="action_request_analysis">"تحلیل جدیدی را درخواست  نماید"</string>
+    <string name="action_request_analysis">درخواست تحلیل دوباره</string>
     <string name="action_home_screen">به صفحه اصلی بافزاید</string>
     <string name="details_no_favourites">هیچ برنامه (اپلیکیشن) مورد نظر پیدا نشد</string>
     <string name="action_uninstall_success">بطور موفقانه حذف گردید</string>
@@ -333,4 +333,10 @@
     <string name="toast_spoof_device_invalid">تنظیم جعل مشخصات دستگاهِ فعال نامعتبر است، به حالت پیش‌فرض بازگردانده شد</string>
     <string name="toast_proxy_invalid">نشانی اینترنتی پراکسی نامعتبر است، قالب آن را بررسی کنید!</string>
     <string name="toast_proxy_success">پراکسی با موفقیت تنظیم شد</string>
+    <string name="action_unfavourite">حذف از علاقه‌مندی‌ها</string>
+    <string name="action_update_anyway">به هر حال به‌روزرسانی کن</string>
+    <string name="action_view_on_play">مشاهده در فروشگاه گوگل پلی</string>
+    <string name="details_data_safety_collect">داده‌هایی که این برنامه ممکن است جمع‌آوری کند</string>
+    <string name="details_data_safety_collect_none">توسعه‌دهنده می‌گوید این برنامه هیچ داده‌ای از کاربران جمع‌آوری نمی‌کند.</string>
+    <string name="details_data_safety_shared">داده‌هایی که این برنامه ممکن است به اشتراک بگذارد</string>
 </resources>

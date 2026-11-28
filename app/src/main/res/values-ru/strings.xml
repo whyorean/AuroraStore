@@ -678,4 +678,19 @@
     <string name="session_rejected">Google Play продолжает отклонять эту сессию. Если вы используете VPN, попробуйте подключиться к другому серверу, а затем повторите авторизацию.</string>
     <string name="pref_ui_appearance">Внешний вид</string>
     <string name="authentication_required_update_check">Для проверки обновлений требуется авторизоваться в аккаунте Google Play; в режиме анонимного доступа проверка сразу нескольких обновлений пока невозможна.</string>
+    <string name="action_unfavourite">Удалить из избранного</string>
+    <plurals name="installed_selected">
+        <item quantity="one">Выбрано %1$d</item>
+        <item quantity="few">Выбрано %1$d</item>
+        <item quantity="many">Выбрано %1$d</item>
+        <item quantity="other">Выбрано %1$d</item>
+    </plurals>
+    <string name="title_languages">Языки</string>
+    <string name="language_selected">Ваши языки</string>
+    <string name="language_primary">Основной · язык приложения и Google Play</string>
+    <string name="language_secondary">Дополнительные файлы языков</string>
+    <string name="language_add">Добавить язык</string>
+    <string name="language_remove">Удалить язык</string>
+    <string name="language_search_hint">Поиск по языку или региону</string>
+    <string name="language_no_results">Не найдено соответствующего языка или региона</string>
 </resources>

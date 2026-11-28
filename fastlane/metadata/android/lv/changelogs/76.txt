@@ -1,0 +1,9 @@
+• Saskarne pārveidota ar Jetpack Compose
+• Vairāku Google kontu atbalsts
+• Lietotāju atsauksmes lietotnes skatā
+• Izvēles lietotnes slēgšana ar biometriju vai ierīces pieteikšanās datiem
+• Viena klikšķa izlases uzstādīšana un iegādes plūsma maksas lietotnēm
+• Pārveidoti paziņojumi ar apkopojumiem un iestatījumiem
+• Pārveidots iestatījumu skats; pašatjauninājumi tagad ir sarakstā
+• Uzticamākas lejupielādes/uzstādīšana un microG uzstādītāja atbalsts
+• Kļūdu labojumi un tulkojumu atjauninājumi

@@ -664,4 +664,17 @@
     <string name="session_rejected">Google Play lehnt diese Sitzung immer wieder ab. Wenn du ein VPN verwendest, wähle einen anderen Server aus und melde dich dann erneut an.</string>
     <string name="pref_ui_appearance">Aussehen</string>
     <string name="authentication_required_update_check">Um nach Updates zu suchen, muss ein Google-Play-Konto angemeldet sein; anonyme Sitzungen können derzeit noch keine Sammelabfrage durchführen.</string>
+    <string name="action_unfavourite">Aus Favoriten entfernen</string>
+    <plurals name="installed_selected">
+        <item quantity="one">%1$d ausgewählt</item>
+        <item quantity="other">%1$d ausgewählt</item>
+    </plurals>
+    <string name="title_languages">Sprachen</string>
+    <string name="language_selected">Deine Sprachen</string>
+    <string name="language_primary">Primär · App- und Google-Play-Sprache</string>
+    <string name="language_secondary">Zusätzliche Sprachdateien</string>
+    <string name="language_add">Eine Sprache hinzufügen</string>
+    <string name="language_remove">Sprache entfernen</string>
+    <string name="language_search_hint">Sprache oder Region suchen</string>
+    <string name="language_no_results">Keine passende Sprache oder Region gefunden</string>
 </resources>

@@ -634,4 +634,47 @@
         <item quantity="other">%1$d appar behöver %2$s, men endast är %3$s tillgängligt.</item>
     </plurals>
     <string name="download_sort_date_downloaded">Datum för nedladdning</string>
+    <string name="download_version_unavailable">Version %1$d är inte tillgänglig för den här enheten</string>
+    <string name="download_signing_key_rotated">Logga in med ett Google konto för att uppdatera den här appen: dess signeringsnyckel har ändrats, och anonyma nedladdningar kan inte hantera detta</string>
+    <string name="installer_status_aborted">Installationen avbruten</string>
+    <string name="pref_updates_warn_permissions">Varna om nya behörigheter i appuppdateringar</string>
+    <string name="pref_updates_warn_permissions_desc">Visa en varning före uppdatering när den nya versionen begär behörigheter som inte fanns i den installerade versionen</string>
+    <string name="permission_warning_title">Nya behörigheter begärda</string>
+    <string name="permission_warning_desc">Denna uppdatering begär behörigheter som den installerade versionen inte har:</string>
+    <plurals name="updates_skipped_new_permissions">
+        <item quantity="one">Hoppade över %1$d uppdatering som begär nya behörigheter</item>
+        <item quantity="other">Hoppade över %1$d uppdateringar som begär nya behörigheter</item>
+    </plurals>
+    <string name="permission_new">Ny</string>
+    <string name="details_play_listing">På Google Play</string>
+    <string name="details_top_chart">%1$s i %2$s</string>
+    <string name="action_continue">Fortsätt</string>
+    <string name="app_links_owned_title">Play länkar öppnas i %1$s</string>
+    <string name="app_links_owned_desc">Android tillåter inte att Aurora Store tar över länkar som %1$s har verifierat. Inaktivera ”Öppna stödda länkar” för den appen först, och ge sedan denna behörighet till Aurora Store.</string>
+    <string name="app_links_owned_open">Öppna inställningar</string>
+    <string name="review_developer_reply">Svar från utvecklaren</string>
+    <string name="permission_group_system">Android system</string>
+    <string name="permission_group_google">Google</string>
+    <string name="permission_group_other">Andra</string>
+    <string name="toast_beta_failed">Kunde inte uppdatera betaregistreringen</string>
+    <string name="toast_beta_left">Du lämnade betaprogrammet</string>
+    <string name="google_login_timeout">Google svarade inte i tid. Logga in igen.</string>
+    <string name="toast_spoof_import_invalid">Ogiltig enhetskonfiguration; fält saknas eller är felaktigt utformade</string>
+    <string name="toast_spoof_device_invalid">Förfalskning av aktiv enhet är ogiltig; återställd till standardvärde</string>
+    <string name="session_rejected">Google Play avvisar upprepade gånger den här sessionen. Om du använder en VPN, prova en annan server och logga sedan in igen.</string>
+    <string name="pref_ui_appearance">Utseende</string>
+    <string name="authentication_required_update_check">För att söka efter uppdateringar krävs ett inloggat Google Play-konto; anonyma sessioner kan ännu inte utföra sökningar i grupp.</string>
+    <string name="action_unfavourite">Ta bort från favoriter</string>
+    <plurals name="installed_selected">
+        <item quantity="one">%1$d vald</item>
+        <item quantity="other">%1$d valda</item>
+    </plurals>
+    <string name="title_languages">Språk</string>
+    <string name="language_selected">Dina språk</string>
+    <string name="language_primary">Primärt · app och Google Play språk</string>
+    <string name="language_secondary">Extra språk filer</string>
+    <string name="language_add">Lägg till ett språk</string>
+    <string name="language_remove">Ta bort språk</string>
+    <string name="language_search_hint">Sökspråk eller region</string>
+    <string name="language_no_results">Inget matchande språk eller region hittades</string>
 </resources>

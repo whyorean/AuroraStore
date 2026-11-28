@@ -232,7 +232,7 @@
     <string name="toast_anonymous_restriction">Anonüümsetel kontodel saadaval pole saadaval</string>
     <string name="pref_network_proxy_url_message">Sisesta kehtiv puhverserveri URL, et edastada kõik andmed puhverserveri kaudu.</string>
     <string name="session_good">Kõik on hästi.</string>
-    <string name="toast_aas_token_failed">AAS-tunnusloe loomine ei õnnestunud</string>
+    <string name="toast_aas_token_failed">AAS-tunnusloa loomine ei õnnestunud</string>
     <string name="purchase_unsupported">Rakendust ei toetata</string>
     <string name="tab_categories">Kategooriad</string>
     <string name="purchase_invalid">Rakendust ei ostetud</string>
@@ -382,9 +382,9 @@
     <string name="pref_install_mode_native">Süsteemne paigaldaja (vananenud)</string>
     <string name="pref_install_mode_root">Root-paigalgaja</string>
     <string name="pref_install_mode_session">Seansi paigaldaja</string>
-    <string name="spoof_apply">Pettuse rakendamiseks logi kindlasti uuesti sisse</string>
-    <string name="title_spoof_manager">Pettuse haldur</string>
-    <string name="toast_spoof_applied">Seadmepettus on rakendatud.</string>
+    <string name="spoof_apply">Hämamise rakendamiseks logi kindlasti uuesti sisse</string>
+    <string name="title_spoof_manager">Hämamise haldur</string>
+    <string name="toast_spoof_applied">Seadme hämamine on kasutusel.</string>
     <string name="toast_page_unavailable">Leht pole saadaval</string>
     <string name="login_rate_limited">Liiga palju sisselogimiskatseid</string>
     <string name="android_market_desc">Android Market oli Android-seadmetele mõeldud veebipood, mis lõpetas 2017. aastal.</string>
@@ -634,4 +634,47 @@
         <item quantity="other">Rakendus %1$d vajab %2$s, aga saadaval on vaid %3$s.</item>
     </plurals>
     <string name="download_sort_date_downloaded">Allalaadimise kuupäev</string>
+    <string name="action_unfavourite">Eemalda lemmikute seast</string>
+    <string name="download_version_unavailable">Versioon %1$d pole selle seadme jaoks saadaval</string>
+    <string name="download_signing_key_rotated">Selle rakenduse uuendamiseks logi sisse Google\'i kasutajakontoga. Rakenduse allkirjavõti on muutunud ja anonüümse allalaadimisega seda lahendada ei saa</string>
+    <string name="installer_status_aborted">Paigaldamine on katkestatud</string>
+    <string name="pref_updates_warn_permissions">Hoiata rakenduste uuendamisel ilmnenud uutest õigustest</string>
+    <string name="pref_updates_warn_permissions_desc">Näita enne uuendamist hoiatust, kui uude versiooni on selliseid õigusi, mida senises versioonis ei leidu</string>
+    <string name="permission_warning_title">Rakendus soovib kasutada uusi õigusi</string>
+    <string name="permission_warning_desc">Selle uuenduse tulemusel soovib rakendus kasutada õigusi, mida paigaldatud versioonis ei leidu:</string>
+    <plurals name="updates_skipped_new_permissions">
+        <item quantity="one">Vahele jäi %1$d uuendus, mille puhul rakendus oleks kasutanud uusi õigusi</item>
+        <item quantity="other">Vahele jäid %1$d uuendust, mille puhul rakendused oleksid kasutanud uusi õigusi</item>
+    </plurals>
+    <string name="permission_new">Uus</string>
+    <plurals name="installed_selected">
+        <item quantity="one">%1$d on valitud</item>
+        <item quantity="other">%1$d on valitud</item>
+    </plurals>
+    <string name="title_languages">Keeled</string>
+    <string name="language_selected">Sinu keeled</string>
+    <string name="app_links_owned_open">Ava seadistused</string>
+    <string name="review_developer_reply">Vastus arendajalt</string>
+    <string name="permission_group_system">Androidi süsteem</string>
+    <string name="permission_group_google">Google</string>
+    <string name="permission_group_other">Muud</string>
+    <string name="toast_beta_failed">Beetaprogrammiga liitumise uuendamine ei õnnestunud</string>
+    <string name="toast_beta_left">Sa oled beetaprogrammist lahkunud</string>
+    <string name="google_login_timeout">Google ei vastanud päringule etteantud aja jooksul. Palun logi uuesti sisse.</string>
+    <string name="toast_spoof_import_invalid">Vigane seadmekonfiguratsioon: väljad on puudu või vigased</string>
+    <string name="language_secondary">Täiendavad keelefailid</string>
+    <string name="language_add">Lisa keel</string>
+    <string name="language_remove">Eemalda keel</string>
+    <string name="language_search_hint">Otsi keelt või piirkonda</string>
+    <string name="language_no_results">Päringule vastavat keelt või piirkonda ei leidunud</string>
+    <string name="details_play_listing">Google Plays</string>
+    <string name="details_top_chart">%1$s teenuses %2$s</string>
+    <string name="action_continue">Jätka</string>
+    <string name="app_links_owned_title">Play lingid avavad rakenduses %1$s</string>
+    <string name="pref_ui_appearance">Välimus</string>
+    <string name="language_primary">Primaarne · rakenduse ja Google Play keel</string>
+    <string name="toast_spoof_device_invalid">Seadme aktiivne hämamine on vigane, kasutan vaikimisi väärtust</string>
+    <string name="app_links_owned_desc">Android ei luba Aurora rakendustepoel üle võtta, mida %1$s on kinnitanud. Esmalt lülita välja „Ava toetatud lingid“ ja siis anna need õigused Aurora rakendustepoele.</string>
+    <string name="session_rejected">Google Play jätkuvalt keeldub selle sessiooni tunnistamisest. Kui sa kasutad VPN-i, siis vaheta seal serverit ja siis logi uuesti sisse.</string>
+    <string name="authentication_required_update_check">Uuenduste kontrollimine eeldab sisselogitud Google Play konto kasutamist - anonüümsed sessioonid veel ei saa kontrollimisel masstöötlust kasutada.</string>
 </resources>
