@@ -1,0 +1,9 @@
+• Smaller updates via Play binary patches
+• Updates show release date, version change and patch size
+• Hold back updates that request new permissions
+• Play listing, grouped permissions and developer replies on details
+• Multi-select favourite and uninstall for installed apps
+• Silent updates on Android 17+ and storage check before downloads
+• Sort downloads; pick app and Play languages in one place
+• Fixes for login loops, root/Shizuku installs and self-updates
+• Translation updates
