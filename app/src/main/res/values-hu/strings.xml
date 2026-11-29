@@ -242,7 +242,7 @@
     <string name="title_search_results">Keresési eredmények</string>
     <string name="title_advanced">Haladó</string>
     <string name="toast_import_success">Eszközbeállítások importálva</string>
-    <string name="updates_available">frissítések érhetők el</string>
+    <string name="updates_available">frissítés érhető el</string>
     <string name="menu">Menü</string>
     <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> frissítés érhető el</string>
     <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> frissítés érhető el</string>
