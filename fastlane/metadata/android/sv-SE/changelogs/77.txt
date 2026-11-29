@@ -1,0 +1,9 @@
+• Mindre uppdateringar via Play butik binära patchar
+• Uppdateringar visar utgivningsdatum, versionsändring och uppdateringsstorlek
+• Håll tillbaka uppdateringar som begär nya behörigheter
+• Play listningar, grupperade behörigheter och utvecklarsvar i detaljvyn
+• Markera flera appar för att lägga till i favoriter eller avinstallera
+• Tysta uppdateringar på Android 17+ och kontroll av lagringsutrymme före nedladdningar
+• Sortera nedladdningar; välj språk för appar och Play språk på ett och samma ställe
+• Fixar för inloggningsloopar, root/Shizuku-installationer och självuppdateringar
+• Översättningsuppdateringar
