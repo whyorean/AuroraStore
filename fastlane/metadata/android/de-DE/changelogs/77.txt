@@ -1,0 +1,9 @@
+• Kleinere Updates per Play-Binärpatches
+• Updates zeigen Releasedatum, Versionsänderung u. Patchgröße an
+• Updates zurückhalten, die neue Berechtigungen erfordern
+• Play-Eintrag, gruppierte Berechtigungen/Entwicklerantworten in Details
+• Mehrfachauswahl für Favoriten/Deinstallation bei install. Apps
+• Stille Updates (Android 17+) u. Speicherprüfung vor Download
+• Downloads sortierbar; App-/Play-Sprachen zentral auswählbar
+• Fehlerbehebungen für Anmeldeschleifen, Root-/Shizuku-Installat. …
+• …
