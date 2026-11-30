@@ -678,4 +678,19 @@
     <string name="session_rejected">Google Play продовжує відхиляти цей сеанс. Якщо ви використовуєте VPN, спробуйте інший сервер, а потім увійдіть знову.</string>
     <string name="pref_ui_appearance">Вигляд</string>
     <string name="authentication_required_update_check">Для перевірки оновлень потрібен обліковий запис Google Play, який увійшов у систему; анонімні сеанси поки що не можна перевіряти масово.</string>
+    <string name="action_unfavourite">Вилучити з улюбленого</string>
+    <plurals name="installed_selected">
+        <item quantity="one">%1$d вибрано</item>
+        <item quantity="few">%1$d вибрано</item>
+        <item quantity="many">%1$d вибрано</item>
+        <item quantity="other">%1$d selected</item>
+    </plurals>
+    <string name="title_languages">Мови</string>
+    <string name="language_selected">Ваші мови</string>
+    <string name="language_primary">Основний · мова застосунку і Google Play</string>
+    <string name="language_secondary">Додаткові файли мов</string>
+    <string name="language_add">Додати мову</string>
+    <string name="language_remove">Вилучити мову</string>
+    <string name="language_search_hint">Пошук мови чи регіону</string>
+    <string name="language_no_results">Не знайдено відповідної мови чи регіону</string>
 </resources>
