@@ -220,6 +220,24 @@ private fun AppInfoMore(app: App) {
         description = AnnotatedString(text = app.contentRating.title)
     )
 
+    if (app.inAppPurchases.isNotBlank()) {
+        Info(
+            title = AnnotatedString(
+                text = stringResource(R.string.details_more_in_app_purchases)
+            ),
+            description = AnnotatedString(text = app.inAppPurchases)
+        )
+    }
+
+    if (app.releasedOn.isNotBlank()) {
+        Info(
+            title = AnnotatedString(
+                text = stringResource(R.string.details_more_released_on)
+            ),
+            description = AnnotatedString(text = app.releasedOn)
+        )
+    }
+
     val certHashes = app.certificateSetList.mapNotNull { it.sha256.takeIf { s -> s.isNotBlank() } }
         .map { decodeBase64UrlToHex(it) }
     if (certHashes.isNotEmpty()) {

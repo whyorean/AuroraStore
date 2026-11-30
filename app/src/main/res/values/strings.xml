@@ -662,6 +662,8 @@
     <string name="details_more_package_name">Package name</string>
     <string name="details_more_content_rating">Content rating</string>
     <string name="details_more_certificate_hash">Certificate hash</string>
+    <string name="details_more_in_app_purchases">In-app purchases</string>
+    <string name="details_more_released_on">Released on</string>
     <string name="action_unarchive">Unarchive</string>
     <string name="unable_to_open">Unable to open app</string>
     <string name="plexus_powered">Powered by Plexus</string>
