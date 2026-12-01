@@ -15,6 +15,7 @@ import androidx.work.ForegroundInfo
 import androidx.work.WorkerParameters
 import com.aurora.Constants
 import com.aurora.extensions.TAG
+import com.aurora.extensions.isDeviceCompatible
 import com.aurora.extensions.isGrapheneOS
 import com.aurora.extensions.isHyperOS
 import com.aurora.extensions.isIgnoringBatteryOptimizations
@@ -111,6 +112,13 @@ class UpdateWorker @AssistedInject constructor(
 
     private val isExtendedUpdateEnabled: Boolean
         get() = Preferences.getBoolean(context, Preferences.PREFERENCE_UPDATES_EXTENDED)
+
+    private val isCompatFilterEnabled: Boolean
+        get() = Preferences.getBoolean(
+            context,
+            Preferences.PREFERENCE_COMPAT_FILTER,
+            true
+        )
 
     override suspend fun doWork(): Result {
         val authResult = super.doWork()
@@ -272,6 +280,13 @@ class UpdateWorker @AssistedInject constructor(
             )
                 .filter { it.displayName.isNotEmpty() }
                 .filter { PackageUtil.isUpdatable(context, it.packageName, it.versionCode) }
+                .let { list ->
+                    if (isCompatFilterEnabled) {
+                        list.filter { it.isDeviceCompatible(context) }
+                    } else {
+                        list
+                    }
+                }
                 .toMutableList()
 
             // Aurora Store's own update comes from the feed, not Play. When one is

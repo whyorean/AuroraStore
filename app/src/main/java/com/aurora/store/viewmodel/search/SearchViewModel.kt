@@ -7,6 +7,7 @@
 
 package com.aurora.store.viewmodel.search
 
+import android.content.Context
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -14,6 +15,7 @@ import androidx.paging.PagingData
 import androidx.paging.cachedIn
 import androidx.paging.filter
 import com.aurora.extensions.TAG
+import com.aurora.extensions.isDeviceCompatible
 import com.aurora.extensions.requiresGMS
 import com.aurora.gplayapi.PlayClient
 import com.aurora.gplayapi.PlayException
@@ -29,6 +31,7 @@ import com.aurora.store.data.model.SearchFilter
 import com.aurora.store.data.paging.GenericPagingSource.Companion.manualPager
 import com.aurora.store.data.providers.AuthProvider
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -45,7 +48,8 @@ import kotlinx.coroutines.launch
 class SearchViewModel @Inject constructor(
     val authProvider: AuthProvider,
     private val webPlayClient: WebPlayClient,
-    private val playClient: PlayClient
+    private val playClient: PlayClient,
+    @ApplicationContext private val context: Context
 ) : ViewModel() {
 
     private val _suggestions = MutableStateFlow<List<SearchSuggestion>>(emptyList())
@@ -61,6 +65,7 @@ class SearchViewModel @Inject constructor(
                 filter.noGMS && app.requiresGMS() -> false
                 app.rating.average < filter.minRating -> false
                 app.installs < filter.minInstalls -> false
+                !app.isDeviceCompatible(context) -> false
                 else -> true
             }
         }

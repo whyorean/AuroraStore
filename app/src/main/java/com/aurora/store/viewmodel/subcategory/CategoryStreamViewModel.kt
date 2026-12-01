@@ -7,10 +7,13 @@
 
 package com.aurora.store.viewmodel.subcategory
 
+import android.content.Context
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.aurora.extensions.TAG
+import com.aurora.extensions.onlyCompatible
+import com.aurora.extensions.onlyCompatibleClusters
 import com.aurora.gplayapi.model.StreamBundle
 import com.aurora.gplayapi.model.StreamCluster
 import com.aurora.gplayapi.web.WebPlayClient
@@ -19,6 +22,7 @@ import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -28,7 +32,8 @@ import kotlinx.coroutines.launch
 @HiltViewModel(assistedFactory = CategoryStreamViewModel.Factory::class)
 class CategoryStreamViewModel @AssistedInject constructor(
     @Assisted val browseUrl: String,
-    private val webPlayClient: WebPlayClient
+    private val webPlayClient: WebPlayClient,
+    @ApplicationContext private val context: Context
 ) : ViewModel() {
 
     @AssistedFactory
@@ -56,7 +61,7 @@ class CategoryStreamViewModel @AssistedInject constructor(
                     }
 
                     streamBundle = streamBundle.copy(
-                        clusters = streamBundle.clusters + newBundle.clusters,
+                        clusters = streamBundle.clusters + newBundle.clusters.onlyCompatibleClusters(context),
                         next = newBundle.next
                     )
 
@@ -76,7 +81,7 @@ class CategoryStreamViewModel @AssistedInject constructor(
                 if (streamCluster.hasNext()) {
                     val newCluster = webPlayClient.streams.next(streamCluster.next!!)
                     val mergedCluster = streamCluster.copy(
-                        apps = streamCluster.apps + newCluster.apps,
+                        apps = (streamCluster.apps + newCluster.apps).onlyCompatible(context),
                         next = newCluster.next
                     )
 

@@ -7,12 +7,14 @@
 
 package com.aurora.store.viewmodel.browse
 
+import android.content.Context
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
 import com.aurora.extensions.TAG
+import com.aurora.extensions.onlyCompatible
 import com.aurora.gplayapi.PlayClient
 import com.aurora.gplayapi.PlayException
 import com.aurora.gplayapi.model.App
@@ -25,6 +27,7 @@ import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -34,7 +37,8 @@ import kotlinx.coroutines.flow.onEach
 @HiltViewModel(assistedFactory = ExpandedStreamBrowseViewModel.Factory::class)
 class ExpandedStreamBrowseViewModel @AssistedInject constructor(
     @Assisted val browseUrl: String,
-    private val playClient: PlayClient
+    private val playClient: PlayClient,
+    @ApplicationContext private val context: Context
 ) : ViewModel() {
 
     @AssistedFactory
@@ -81,7 +85,7 @@ class ExpandedStreamBrowseViewModel @AssistedInject constructor(
                 AuroraApp.events.send(AuthEvent.SessionExpired())
                 emptyList()
             }
-            PageResult(items)
+            PageResult(items.onlyCompatible(context))
         }.flow.distinctUntilChanged()
             .cachedIn(viewModelScope)
             .onEach { _apps.value = it }

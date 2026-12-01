@@ -6,8 +6,10 @@
 
 package com.aurora.store.viewmodel.topchart
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.aurora.extensions.onlyCompatibleClusters
 import com.aurora.gplayapi.api.TopChartType
 import com.aurora.gplayapi.model.ContentType
 import com.aurora.gplayapi.model.StreamCluster
@@ -15,6 +17,7 @@ import com.aurora.gplayapi.web.WebPlayClient
 import com.aurora.store.TopChartStash
 import com.aurora.store.data.model.ViewState
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -31,7 +34,8 @@ import kotlinx.coroutines.launch
  */
 @HiltViewModel
 class TopChartViewModel @Inject constructor(
-    private val webPlayClient: WebPlayClient
+    private val webPlayClient: WebPlayClient,
+    @ApplicationContext private val context: Context
 ) : ViewModel() {
 
     private var stash: TopChartStash = mutableMapOf()
@@ -50,7 +54,7 @@ class TopChartViewModel @Inject constructor(
 
             try {
                 val cluster = webPlayClient.charts.cluster(type.value, chart)
-                stash.getOrPut(type) { mutableMapOf() }[chart] = cluster
+                stash.getOrPut(type) { mutableMapOf() }[chart] = cluster.onlyCompatibleClusters(context)
                 _state.value = ViewState.Success(targetCluster(type, chart))
             } catch (e: Exception) {
                 _state.value = ViewState.Error(e.message)
