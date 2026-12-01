@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="details_dev_website">Site da web</string>
+    <string name="details_dev_website">Site</string>
     <string name="details_dev_profile">Perfil do desenvolvedor</string>
     <string name="details_dev_details">Contato do desenvolvedor</string>
     <string name="details_dev_address">Endereço</string>
@@ -625,7 +625,7 @@
     <string name="manual_download_no_versions">Nenhuma versão conhecida encontrada</string>
     <string name="manual_download_availability_warning">Algumas versões podem estar indisponíveis para baixar ou ser incompatíveis com seu dispositivo.</string>
     <string name="details_more_certificate_hash">Hash do certificado</string>
-    <string name="action_free_up_space">Libere espaço</string>
+    <string name="action_free_up_space">Liberar espaço</string>
     <string name="installer_provider">%1$s · Fornecido por %2$s</string>
     <string name="insufficient_storage_title">Não há espaço suficiente</string>
     <string name="insufficient_storage_desc">%1$s precisa de %2$s, mas apenas %3$s está disponível.</string>
@@ -641,10 +641,10 @@
     </plurals>
     <string name="download_sort_date_downloaded">Data de download</string>
     <string name="download_version_unavailable">A versão %1$d não está disponível para este dispositivo</string>
-    <string name="download_signing_key_rotated">Entre com uma conta Google para atualizar este app: a chave de assinatura mudou, e downloads anônimos não admitem isso</string>
+    <string name="download_signing_key_rotated">Conecte-se com uma conta Google para atualizar este app: a chave de assinatura mudou, e downloads anônimos não lidam com isso</string>
     <string name="installer_status_aborted">Instalação cancelada</string>
     <string name="pref_updates_warn_permissions">Avisar sobre permissões novas em atualizações de apps</string>
-    <string name="pref_updates_warn_permissions_desc">Mostrar um aviso antes de atualizar quando a nova versão solicita novas permissões que não estavam na versão instalada</string>
+    <string name="pref_updates_warn_permissions_desc">Mostre um aviso antes de atualizar quando a nova versão solicita novas permissões que não estavam na versão instalada</string>
     <string name="permission_warning_title">Novas permissões solicitadas</string>
     <string name="permission_warning_desc">Esta atualização solicita permissões que a versão instalada não tem:</string>
     <plurals name="updates_skipped_new_permissions">
@@ -664,22 +664,22 @@
     <string name="permission_group_other">Outros</string>
     <string name="toast_beta_failed">Não foi possível atualizar a inscrição da beta</string>
     <string name="toast_beta_left">Você saiu do programa de beta</string>
-    <string name="google_login_timeout">Google não respondeu a tempo. Por favor, entre novamente.</string>
-    <string name="toast_spoof_import_invalid">Configuração do dispositivo inválida, faltando ou campos malformatados</string>
-    <string name="toast_spoof_device_invalid">Simulação ativa do dispositivo é inválida, revertendo à padrão</string>
-    <string name="session_rejected">Google Play está rejeitando esta sessão. Se estiver usando uma VPN, tente outro servidor e então entre novamente.</string>
+    <string name="google_login_timeout">O Google não respondeu a tempo. Conecte-se novamente.</string>
+    <string name="toast_spoof_import_invalid">Configuração do dispositivo inválida, campos faltando ou malformados</string>
+    <string name="toast_spoof_device_invalid">A simulação ativa do dispositivo é inválida, revertendo à padrão</string>
+    <string name="session_rejected">O Google Play está rejeitando esta sessão. Se estiver usando uma VPN, tente outro servidor, e então conecte-se novamente.</string>
     <string name="pref_ui_appearance">Aparência</string>
-    <string name="authentication_required_update_check">Verificar atualizações requer uma conta Google Play com sessão iniciada; sessões anônimas não conseguem fazer a verificação em massa ainda.</string>
+    <string name="authentication_required_update_check">Buscar atualizações requer uma conta do Google Play conectada; sessões anônimas não conseguem fazer a verificação em massa ainda.</string>
     <string name="permission_group_google">Google</string>
     <string name="action_unfavourite">Remover dos curtidos</string>
     <plurals name="installed_selected">
         <item quantity="one">%1$d selecionado</item>
-        <item quantity="many">%1$d selecionados</item>
+        <item quantity="many">%1$d de selecionados</item>
         <item quantity="other">%1$d selecionados</item>
     </plurals>
     <string name="title_languages">Idiomas</string>
     <string name="language_selected">Seus idiomas</string>
-    <string name="language_primary">Principal · idioma do app e do Google Play</string>
+    <string name="language_primary">Principal · idioma de apps e do Google Play</string>
     <string name="language_secondary">Arquivos de idioma extras</string>
     <string name="language_add">Adicionar idioma</string>
     <string name="language_remove">Remover idioma</string>

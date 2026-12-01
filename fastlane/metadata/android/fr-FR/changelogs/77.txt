@@ -1,0 +1,9 @@
+• Mises à jour plus légères via des correctifs binaires Play
+• Les mises à jour affichent la date de sortie, le changement de version et la taille du correctif
+• Suspension des mises à jour qui demandent de nouvelles autorisations
+• Fiche Play, autorisations regroupées et réponses des développeurs dans les détails
+• Sélection multiple des applications favorites et désinstallation des applications installées
+• Mises à jour silencieuses sur Android 17 et versions ultérieures, et vérification de l'espace de stockage avant les téléchargements
+• Tri des téléchargements ; sélection de l'application et des langues Play en un seul endroit
+• Corrections concernant les boucles de connexion, les installations root/Shizuku et les mises à jour automatiques
+• Mises à jour des traductions

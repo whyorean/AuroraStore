@@ -1,0 +1,9 @@
+• Menší aktualizace pomocí binárních záplat
+• Zobrazení data vydání, změny verze a velikosti u aktualizací
+• Pozdržení aktualizací, které vyžadují nová oprávnění
+• Seskupená oprávnění a odpovědi vývojářů
+• Hromadný výběr oblíbených a odinstalace aplikací
+• Tiché aktualizace na Androidu 17+ a kontrola volného místa před stažením
+• Třídění stažených; výběr aplikací a jazyků na jednom místě
+• Opravy smyček při přihlašování, instalací root/Shizuku a vlastních aktualizací
+• Aktualizace překladů

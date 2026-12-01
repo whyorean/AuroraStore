@@ -1,0 +1,9 @@
+• Atualizações menores via patches de binários do Play
+• Atualizações mostram data de lançamento, mudança de versão e tamanho do patch
+• Segure atualizações que pedem novas permissões
+• Listagem do Play, permissões agrupadas e respostas do desenvolvedor em detalhes
+• Selecione vários favoritos e desinstalações para apps instalados
+• Atualizações silenciosas no Android 17+ e verificação de armazenamento antes de downloads
+• Organize downloads; escolha idiomas do app e do Play em um lugar
+• Correções de loops de login, instalações via root/Shizuku e autoatualizações
+• Atualizações de tradução

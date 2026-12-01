@@ -18,7 +18,7 @@
     <string name="purchase_invalid">Aplicación non mercada</string>
     <string name="purchase_failed">Descarga fallida</string>
     <string name="pref_ui_similar_apps">Aplicacións semellantes e relacionadas</string>
-    <string name="pref_ui_no_for_you_desc">Mostrar Suxestións Personalizadas na pantalla de inicio</string>
+    <string name="pref_ui_no_for_you_desc">Amosar Suxestións Personalizadas na pantalla de inicio</string>
     <string name="pref_ui_no_for_you">Suxestións personalizadas</string>
     <string name="pref_ui_layout_tab">Seleccione a lapela por defecto</string>
     <string name="pref_ui_layout">Deseño</string>
@@ -30,15 +30,15 @@
     <string name="pref_install_mode_root">Instalador root</string>
     <string name="pref_install_mode_native">Instalador nativo (Obsoleto)</string>
     <string name="pref_install_delete_title">Eliminar APK unha vez instalado</string>
-    <string name="pref_install_delete_summary">As APKs descargadas serán eliminadas por defecto tras a instalación</string>
+    <string name="pref_install_delete_summary">As APKs descargadas serán eliminadas por defecto trala instalación</string>
     <string name="pref_filter_fdroid_title">Filtrar aplicacións de F-Droid</string>
     <string name="pref_filter_fdroid_summary">Non comprobar actualizacións para as aplicacións descargadas por F-Droid</string>
     <string name="pref_common_extra">Extras</string>
     <string name="onboarding_permission_installer_desc">Permitir instalación de aplicacións desde a Aurora Store</string>
     <string name="onboarding_permission_installer">Permisos do Instalador</string>
-    <string name="onboarding_permission_esm">Xestor de Almacenamento Externo</string>
+    <string name="onboarding_permission_esm">Xestor de Almacenaxe Externo</string>
     <string name="onboarding_permission_esa_desc">Para gardar arquivos de expansión APK (OBBs) de aplicacións e xogos grandes.</string>
-    <string name="onboarding_permission_esa">Acceso ao almacenamento externo</string>
+    <string name="onboarding_permission_esa">Acceso á almacenaxe externo</string>
     <string name="onboarding_welcome_select">Como está\?</string>
     <string name="onboarding_title_welcome">Benvido/a</string>
     <string name="onboarding_title_permissions">Permisos</string>
@@ -54,7 +54,7 @@
     <string name="menu_license">Licenza</string>
     <string name="menu_disclaimer">Aviso</string>
     <string name="installer_status_success">Instalación existosa</string>
-    <string name="installer_status_failure_storage">Almacenamento insuficiente</string>
+    <string name="installer_status_failure_storage">Almacenaxe insuficiente</string>
     <string name="installer_status_failure_invalid">APK inválido ou corrompido</string>
     <string name="installer_status_failure_incompatible">Aplicación incompatíbel</string>
     <string name="installer_status_failure_conflict">Existe un paquete en conflito</string>
@@ -296,7 +296,7 @@
     <string name="pref_vending_version_device">Por defecto (segundo a configuración do dispositivo)</string>
     <string name="pref_network_proxy_url">Dirección URL do proxy</string>
     <string name="pref_network_proxy_url_message">Introduce unga URL de proxy válida para redirixir todos os datos a través do proxy.</string>
-    <string name="pref_updates_incompatible">Mostrar actualizacións que poden fallar</string>
+    <string name="pref_updates_incompatible">Amosar actualizacións que poden fallar</string>
     <string name="pref_updates_incompatible_desc">Amosar actualizacións de aplicacións incompatibles ou desactivadas que poidan fallar ao instalarse.</string>
     <string name="pref_aurora_only">Filtrar aplicacións doutras fontes.</string>
     <string name="pref_aurora_only_desc">Non comprobar actualizacións para aplicacións instaladas dende fontes alleas a Aurora Store</string>
@@ -320,8 +320,8 @@
     <string name="failed_to_generate_session">Non se puido xerar a sesión</string>
     <string name="verifying_new_session">Verificando a nova sesión</string>
     <string name="check_connectivity">Comprobar a conexión</string>
-    <string name="app_links_title">Enlaces da aplicación</string>
-    <string name="app_links_desc">Permitir que Aurora Store abra enlaces compatibles</string>
+    <string name="app_links_title">Ligazóns da aplicación</string>
+    <string name="app_links_desc">Permitir que Aurora Store abra ligazóns compatibles</string>
     <string name="google_play_store_desc">Google Play, tamén coñecido como Google Play Store e anteriormente Android Market.</string>
     <string name="android_market_desc">Android Market era unha tenda online que ofrecía aplicacións de software diseñadas para dispositivos Android, retirada en 2017.</string>
     <string name="failed_apk_export">Erro ao exportar os APKs</string>
@@ -386,7 +386,7 @@
     <string name="check_updates">Buscar actualizacións</string>
     <string name="checking_updates">Buscando actualizacións</string>
     <string name="force_restart_title">Reiniciar Aurora Store</string>
-    <string name="force_restart_summary">É necesario reiniciar Aurora Store para aplicar a configuración recén modificada</string>
+    <string name="force_restart_summary">É preciso reiniciar Aurora Store para aplicar a configuración recén modificada</string>
     <string name="status_downloading">Descargando</string>
     <string name="status_failed">Errou</string>
     <string name="status_cancelled">Cancelada</string>
@@ -475,7 +475,7 @@
     <string name="details_review_delete_title">Eliminar a recensión?</string>
     <string name="details_review_delete_message">A túa valoración e a túa recensión eliminaranse de Google Play.</string>
     <string name="details_your_review">A túa recensión</string>
-    <string name="download_failed_storage">Non hai espazo de almacenamento suficiente para descargar esta aplicación</string>
+    <string name="download_failed_storage">Non hai espazo de almacenaxe suficiente para descargar esta aplicación</string>
     <string name="exodus_tracker_desc">Esta versión da aplicación pode conter máis rastrexadores que aínda non figuran na base de datos de Exodus Privacy.</string>
     <string name="exodus_report_history">Historial de versións</string>
     <string name="exodus_history_subtitle">%1$s • %2$d rastrexadores</string>
@@ -486,7 +486,7 @@
     <string name="app_lock_title">Bloqueo da aplicación</string>
     <string name="app_lock_summary">Require autenticación biométrica ou de bloqueo de pantalla para abrir Aurora Store.</string>
     <string name="app_lock_no_credential">Primeiro, configura un bloqueo de pantalla (PIN, patrón, contrasinal ou biométrico) no teu dispositivo.</string>
-    <string name="app_lock_locked_message">É necesario autenticarse para acceder a Aurora Store</string>
+    <string name="app_lock_locked_message">É preciso autenticarse para acceder a Aurora Store</string>
     <string name="app_lock_unlock">Desbloquear</string>
     <string name="app_lock_prompt_title">Desbloquear Aurora Store</string>
     <string name="app_lock_prompt_subtitle">Introduza o patrón de bloqueo da pantalla do teléfono, o PIN, o contrasinal ou a pegada dixital</string>
@@ -663,5 +663,18 @@
     <string name="toast_spoof_device_invalid">A suplantación do dispositivo activo non é válida, volveuse ao valor predeterminado</string>
     <string name="session_rejected">Google Play segue rexeitando esta sesión. Se estás a usar unha VPN, proba con outro servidor e inicia sesión de novo.</string>
     <string name="pref_ui_appearance">Aparencia</string>
-    <string name="authentication_required_update_check">Para comprobar se hai actualizacións, é necesario ter unha conta de Google Play iniciada; as sesións anónimas aínda non se poden rexistrar en bloque.</string>
+    <string name="authentication_required_update_check">Para comprobar se hai actualizacións, é preciso ter unha conta de Google Play iniciada; as sesións anónimas aínda non se poden rexistrar en bloque.</string>
+    <string name="action_unfavourite">Eliminar dos favoritos</string>
+    <plurals name="installed_selected">
+        <item quantity="one">%1$d escollido</item>
+        <item quantity="other">%1$d escollidos</item>
+    </plurals>
+    <string name="title_languages">Idiomas</string>
+    <string name="language_selected">Os teus idiomas</string>
+    <string name="language_primary">Principal · idioma da aplicación e de Google Play</string>
+    <string name="language_secondary">Ficheiros de idioma adicionais</string>
+    <string name="language_add">Engadir un idioma</string>
+    <string name="language_remove">Eliminar idioma</string>
+    <string name="language_search_hint">Procurar idioma ou rexión</string>
+    <string name="language_no_results">Non se atopou ningún idioma ou rexión coincidente</string>
 </resources>

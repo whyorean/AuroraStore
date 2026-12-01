@@ -1,0 +1,9 @@
+• Mniejsze aktualizacje za pomocą plików poprawek binarnych z Play
+• Aktualizacje zawierają datę wydania, zmianę wersji i rozmiar pliku poprawki
+• Wstrzymywanie aktualizacji wymagających nowych uprawnień
+• Opis w Play, pogrupowane uprawnienia i odpowiedzi deweloperów w szczegółach
+• Możliwość wielokrotnego zaznaczania ulubionych i odinstalowywania zainstalowanych aplikacji
+• Ciche aktualizacje na Androidzie 17+ oraz sprawdzanie miejsca na dysku przed pobraniem
+• Sortowanie pobranych plików; wybór aplikacji i języków w Sklepie Play w jednym miejscu
+• Poprawki dotyczące pętli logowania, instalacji z uprawnieniami root/Shizuku oraz automatycznych aktualizacji
+• Aktualizacje tłumaczeń
