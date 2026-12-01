@@ -657,4 +657,17 @@
     <string name="session_rejected">Google Play 持續拒絕此工作階段。如果您正在使用 VPN，請嘗試其他伺服器，然後重新登入。</string>
     <string name="pref_ui_appearance">外觀</string>
     <string name="authentication_required_update_check">檢查更新需要已登入的 Google Play 帳號；匿名工作階段目前無法批次檢查。</string>
+    <string name="action_unfavourite">從最愛中移除</string>
+    <string name="title_languages">語言</string>
+    <string name="language_selected">你的語言</string>
+    <string name="language_primary">主要 · 應用程式與 Google Play 語言</string>
+    <string name="language_secondary">額外語言檔案</string>
+    <string name="language_add">新增語言</string>
+    <string name="language_remove">移除語言</string>
+    <string name="language_search_hint">搜尋語言或地區</string>
+    <string name="language_no_results">找不到符合的語言或地區</string>
+    <plurals name="installed_selected">
+        <item quantity="one">%1$d selected</item>
+        <item quantity="other">已選取 %1$d 個</item>
+    </plurals>
 </resources>
