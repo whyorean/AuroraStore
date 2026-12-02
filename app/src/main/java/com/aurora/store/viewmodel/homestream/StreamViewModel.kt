@@ -6,11 +6,14 @@
 
 package com.aurora.store.viewmodel.homestream
 
+import android.content.Context
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.aurora.extensions.TAG
+import com.aurora.extensions.onlyCompatible
+import com.aurora.extensions.onlyCompatibleClusters
 import com.aurora.gplayapi.model.ContentType
 import com.aurora.gplayapi.model.StreamBundle
 import com.aurora.gplayapi.model.StreamCluster
@@ -18,6 +21,7 @@ import com.aurora.gplayapi.web.WebPlayClient
 import com.aurora.store.HomeStash
 import com.aurora.store.data.model.ViewState
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -32,7 +36,8 @@ import kotlinx.coroutines.sync.withLock
  */
 @HiltViewModel
 class StreamViewModel @Inject constructor(
-    private val webPlayClient: WebPlayClient
+    private val webPlayClient: WebPlayClient,
+    @ApplicationContext private val context: Context
 ) : ViewModel() {
 
     val liveData: MutableLiveData<ViewState> = MutableLiveData()
@@ -67,7 +72,7 @@ class StreamViewModel @Inject constructor(
                         }
 
                         val mergedBundle = bundle.copy(
-                            clusters = bundle.clusters + newBundle.clusters,
+                            clusters = bundle.clusters + newBundle.clusters.onlyCompatibleClusters(context),
                             next = newBundle.next
                         )
                         stash[category] = mergedBundle
@@ -113,7 +118,9 @@ class StreamViewModel @Inject constructor(
         val oldCluster = bundle.clusters.firstOrNull { it.id == clusterId } ?: return
 
         val mergedCluster = oldCluster.copy(
-            apps = (oldCluster.apps + newCluster.apps).distinctBy { it.packageName },
+            apps = (oldCluster.apps + newCluster.apps)
+                .onlyCompatible(context)
+                .distinctBy { it.packageName },
             next = newCluster.next
         )
 

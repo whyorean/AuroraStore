@@ -13,6 +13,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.aurora.Constants
 import com.aurora.extensions.TAG
+import com.aurora.extensions.onlyCompatible
+import com.aurora.extensions.onlyCompatibleClusters
 import com.aurora.extensions.requiresGMS
 import com.aurora.extensions.toast
 import com.aurora.gplayapi.PlayClient
@@ -290,6 +292,7 @@ class AppDetailsViewModel @Inject constructor(
             runCatching { webPlayClient.charts.cluster(chart.category, type) }
                 .onFailure { Log.e(TAG, "Failed to fetch top chart", it) }
                 .getOrNull()
+                ?.onlyCompatibleClusters(context)
                 ?.takeIf { it.apps.isNotEmpty() }
                 ?.copy(title = title)
         }
@@ -535,7 +538,7 @@ class AppDetailsViewModel @Inject constructor(
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 val pageBundle = playClient.apps.detailsStream(streamUrl)
-                val pageClusters = pageBundle.clusters.filter {
+                val pageClusters = pageBundle.clusters.onlyCompatibleClusters(context).filter {
                     it.title.isNotBlank() && it.apps.isNotEmpty()
                 }
                 suggestionsState = pageBundle.copy(clusters = pageClusters)
@@ -554,7 +557,7 @@ class AppDetailsViewModel @Inject constructor(
             try {
                 val nextPage = playClient.streams.next(cursor)
                 val mergedCluster = cluster.copy(
-                    apps = cluster.apps + nextPage.apps,
+                    apps = (cluster.apps + nextPage.apps).onlyCompatible(context),
                     next = nextPage.next
                 )
                 suggestionsState = suggestionsState.copy(

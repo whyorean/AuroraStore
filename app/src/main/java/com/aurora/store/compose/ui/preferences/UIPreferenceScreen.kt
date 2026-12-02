@@ -28,6 +28,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import com.aurora.extensions.isSAndAbove
 import com.aurora.extensions.setAppTheme
+import com.aurora.store.util.Preferences.PREFERENCE_COMPAT_FILTER
 import com.aurora.store.R
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.preview.ThemePreviewProvider
@@ -58,6 +59,9 @@ private fun ScreenContent() {
     }
     var forYou by remember {
         mutableStateOf(Preferences.getBoolean(context, PREFERENCE_FOR_YOU, true))
+    }
+    var compatFilter by remember {
+        mutableStateOf(Preferences.getBoolean(context, PREFERENCE_COMPAT_FILTER, true))
     }
     var dynamicColors by remember {
         mutableStateOf(
@@ -174,6 +178,25 @@ private fun ScreenContent() {
                             onCheckedChange = { checked ->
                                 forYou = checked
                                 context.save(PREFERENCE_FOR_YOU, checked)
+                            }
+                        )
+                    }
+                )
+            }
+            item {
+                ListItem(
+                    modifier = Modifier.clickable {
+                        compatFilter = !compatFilter
+                        context.save(PREFERENCE_COMPAT_FILTER, compatFilter)
+                    },
+                    headlineContent = { Text(stringResource(R.string.pref_ui_compat_filter)) },
+                    supportingContent = { Text(stringResource(R.string.pref_ui_compat_filter_desc)) },
+                    trailingContent = {
+                        Switch(
+                            checked = compatFilter,
+                            onCheckedChange = { checked ->
+                                compatFilter = checked
+                                context.save(PREFERENCE_COMPAT_FILTER, checked)
                             }
                         )
                     }
