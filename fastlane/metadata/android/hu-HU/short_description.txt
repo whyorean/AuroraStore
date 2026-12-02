@@ -1,1 +1,0 @@
-Nem hivatalos FOSS Google Play-kliens elegáns megjelenéssel és adatvédelemmel
