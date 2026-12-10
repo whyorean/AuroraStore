@@ -225,7 +225,7 @@
     <string name="app_updater_service_notif_text">Omogućuje preuzimanje aplikacija u pozadini</string>
     <string name="app_updater_service_notif_title">Preuzimanje aplikacija u pozadini</string>
     <string name="pref_install_mode_am">Instalacija s App Manager</string>
-    <string name="installer_am_unavailable">Instaliraj App Manager ili promijeni instalacijski program.</string>
+    <string name="installer_am_unavailable">Instaliraj „Upravljanje aplikacijama” ili promijeni instalacijski program.</string>
     <string name="download_eta_sec">Preostalo: %1$d s</string>
     <string name="session_init">Pripremanje …</string>
     <string name="session_scrapped">Posljednja sesija je otkazana</string>
@@ -244,7 +244,7 @@
     <string name="onboarding_permission_notifications_desc">Poüalji obavijesti o stanju instalacije</string>
     <string name="session_enjoy">Prijavi se i uživaj.</string>
     <string name="session_login_failed_google">Prijava putem Googlea nije moguća</string>
-    <string name="session_good">Super! Sve je u redu.</string>
+    <string name="session_good">Sve je u redu.</string>
     <string name="update_available">dostupna je nova verzija</string>
     <string name="updates_available">dostupne su nove verzije</string>
     <string name="error">Dogodila se greška!</string>
@@ -285,7 +285,7 @@
     <string name="pref_dispenser_summary">Pregledaj i upravljaj dozatorima tokena za anonimne prijave</string>
     <string name="no_dispensers_available">Nema dozatora</string>
     <string name="add_dispenser_error">Neispravan URL</string>
-    <string name="remove_dispenser_title">Ukloni dozatora</string>
+    <string name="remove_dispenser_title">Ukloniti dozatora?</string>
     <string name="toast_fav_import_failed">Uvoz omiljenih nije uspio!</string>
     <string name="toast_fav_import_success">Omiljeni su uvezni!</string>
     <string name="toast_black_import_success">Popis blokiranih je uvezen!</string>
@@ -309,14 +309,14 @@
     <string name="details_no_favourites">Nema omiljenih aplikacija</string>
     <string name="privacy_policy_subtitle">Saznaj kako Aurora Store koristi tvoje podatke</string>
     <string name="details_data_safety_title">Sigurnost podataka</string>
-    <string name="pref_aurora_only">Filtriraj aplikacije iz drugih izvora</string>
+    <string name="pref_aurora_only">Filtriraj aplikacije iz drugih izvora.</string>
     <string name="toast_permission_installer_required">Najprije moraš dodijeliti dozvolu za instaliranje</string>
     <string name="action_uninstall_success">Uspješno deinstalirano</string>
     <string name="onboarding_permission_installer_legacy_desc">Dozvoli instaliranje aplikacija iz nepoznatih izvora</string>
     <string name="remove_dispenser_summary">Želiš li ukloniti dozator „<xliff:g id="url">%1$s</xliff:g>”?</string>
     <string name="remove">Ukloni</string>
     <string name="toast_fav_export_failed">Izvoz omiljenih nije uspio!</string>
-    <string name="pref_aurora_only_desc">Ne provjeravaj aktualiziranja za aplikacije koje su instalirane iz izvora izvan Aurora Store</string>
+    <string name="pref_aurora_only_desc">Nemoj tražiti nove verzije za aplikacije koje su instalirane iz izvora izvan platforme Aurora Store</string>
     <string name="title_favourites_manager">Omiljene aplikacije</string>
     <string name="export_app_summary_fail">Izvoz paketa aplikacije nije uspio</string>
     <string name="action_logout_confirmation_title">Odjaviti se?</string>
@@ -325,7 +325,7 @@
     <string name="toast_app_unavailable">Aplikacija nije dostupna za tvoj uređaj</string>
     <string name="action_select_all">Odaberi sve</string>
     <string name="details_data_safety_subtitle">Prakse privatnosti i sigurnosti podataka koje je proglasio programer</string>
-    <string name="about_wiki_summary">Pronađi odgovore na često postavljana pitanja (ČPP), korake za rješavanje problema i više</string>
+    <string name="about_wiki_summary">Pronađi odgovore na često postavljena pitanja (ČPP), korake za rješavanje problema i više</string>
     <string name="pref_clear_device_owner_desc">Ovo će opozvati dozvolu instalera sesije za instaliranje aplikacije u pozadini. Želiš li nastaviti s brisanjem vlasništva nad uređajem?</string>
     <string name="pref_vending_version_device">Zadano (iz konfiguracije uređaja)</string>
     <string name="failed_apk_export">Izvoz APK datoteka nije uspio</string>
@@ -355,12 +355,12 @@
     <string name="verifying_new_session">Provjeravanje nove sesije</string>
     <string name="check_connectivity">Provjeri internetsku vezu</string>
     <string name="am_installer_subtitle">Potpuni upravljač paketa otvorenog koda</string>
-    <string name="am_installer_desc">Zahtijeva App Manager, za instalaciju je potreban je administratorski modus kada je MIUI optimizacija uključena</string>
+    <string name="am_installer_desc">Zahtijeva „Upravljanje aplikacijama”. Za instalaciju je potreban je administratorski modus kada je MIUI optimizacija uključena</string>
     <string name="manual_download_hint">Upiši kod verzije koju želiš preuzeti</string>
     <string name="source_code_subtitle">Saznaj što je unutra</string>
     <string name="notification_updates_available_desc_1">Dostupna je nova verzija za <xliff:g id="app_one_name">%1$s</xliff:g></string>
     <string name="failed_to_fetch_report">Dohvaćanje izvještaja o privatnosti nije uspjelo</string>
-    <string name="pref_updates_check_frequency_desc">Konfiguriraj vremenske intervale za automatska aktualiziranja, u satima.</string>
+    <string name="pref_updates_check_frequency_desc">Koliko često Aurora traži nove verzije aplikacija.</string>
     <string name="shizuku_installer_subtitle">Korištenje API-ja sustava izravno s administratorskim pravima</string>
     <string name="source_code_title">Izvorni kod</string>
     <string name="made_with_love">Izrađeno sa <xliff:g id="heart_emoji">%1$s</xliff:g> u Indiji</string>
@@ -381,7 +381,7 @@
     <string name="notification_channel_install">Obavijest o instaliranjima</string>
     <string name="notification_channel_downloads">Obavijest o preuzimanjima</string>
     <string name="pref_updates_incompatible">Prikaži aktualiziranja koja možda neće uspjeti</string>
-    <string name="pref_updates_incompatible_desc">Prikaži aktualiziranja za nekompatibilne ili deaktivirane aplikacije koje se možda neće uspjeti instalirati</string>
+    <string name="pref_updates_incompatible_desc">Prikaži aktualiziranja za nekompatibilne ili deaktivirane aplikacije koje se možda neće uspjeti instalirati.</string>
     <string name="pref_updates_auto">Automatka aktualiziranja</string>
     <string name="session_installer_desc">Preporučeno, ugrađeno i podržava sve Android verzije</string>
     <string name="pref_vending_version_title">Google Play verzija</string>
