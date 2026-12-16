@@ -108,6 +108,7 @@ fun StreamCarousel(
                 item(key = "header_${cluster.id}") {
                     SectionHeader(
                         title = cluster.title,
+                        subtitle = cluster.subtitle,
                         onClick = if (cluster.browseUrl.isNotBlank()) {
                             { onHeaderClick(cluster) }
                         } else {
