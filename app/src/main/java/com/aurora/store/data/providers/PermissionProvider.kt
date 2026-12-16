@@ -237,16 +237,24 @@ class PermissionProvider(private val fragment: Fragment) :
     }
 
     @SuppressLint("InlinedApi")
-    private fun knownPermissions(): Map<PermissionType, Intent> = mapOf(
-        PermissionType.STORAGE_MANAGER to PackageUtil.getStorageManagerIntent(context),
-        PermissionType.INSTALL_UNKNOWN_APPS to PackageUtil.getInstallUnknownAppsIntent(),
-        PermissionType.DOZE_WHITELIST to Intent(
-            Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
-            "package:${BuildConfig.APPLICATION_ID}".toUri()
-        ),
-        PermissionType.APP_LINKS to Intent(
-            ACTION_APP_OPEN_BY_DEFAULT_SETTINGS,
-            "package:${BuildConfig.APPLICATION_ID}".toUri()
+    private fun knownPermissions(): Map<PermissionType, Intent> = buildMap {
+        if (isRAndAbove) {
+            put(PermissionType.STORAGE_MANAGER, PackageUtil.getStorageManagerIntent(context))
+        }
+        put(PermissionType.INSTALL_UNKNOWN_APPS, PackageUtil.getInstallUnknownAppsIntent())
+        put(
+            PermissionType.DOZE_WHITELIST,
+            Intent(
+                Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                "package:${BuildConfig.APPLICATION_ID}".toUri()
+            )
         )
-    )
+        put(
+            PermissionType.APP_LINKS,
+            Intent(
+                ACTION_APP_OPEN_BY_DEFAULT_SETTINGS,
+                "package:${BuildConfig.APPLICATION_ID}".toUri()
+            )
+        )
+    }
 }
