@@ -68,6 +68,9 @@ import com.aurora.store.viewmodel.notifications.NotificationsViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
+// Only the one the running Android version knows is shown
+private val obbPermissions = setOf(PermissionType.STORAGE_MANAGER, PermissionType.EXTERNAL_STORAGE)
+
 private enum class MainTab(
     @StringRes val labelRes: Int,
     @DrawableRes val iconRes: Int
@@ -148,7 +151,7 @@ fun MainScreen(
         ) {
             checkingJobs.remove(update.packageName)
             onNavigateTo(
-                Destination.PermissionRationale(setOf(PermissionType.STORAGE_MANAGER))
+                Destination.PermissionRationale(obbPermissions)
             )
         } else {
             updatesViewModel.download(update)
@@ -307,9 +310,7 @@ fun MainScreen(
                                     !isGranted(context, PermissionType.STORAGE_MANAGER)
                                 ) {
                                     onNavigateTo(
-                                        Destination.PermissionRationale(
-                                            setOf(PermissionType.STORAGE_MANAGER)
-                                        )
+                                        Destination.PermissionRationale(obbPermissions)
                                     )
                                 } else {
                                     val (heldBack, toUpdate) = selectedUpdates.partition {
