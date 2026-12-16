@@ -16,8 +16,10 @@ import android.content.pm.PackageInstaller.PACKAGE_SOURCE_STORE
 import android.content.pm.PackageInstaller.SessionParams
 import android.content.pm.PackageManager
 import android.os.Build
+import android.os.Handler
 import android.os.IBinder
 import android.os.IInterface
+import android.os.Looper
 import android.os.Process
 import android.util.Log
 import androidx.annotation.RequiresApi
@@ -26,7 +28,6 @@ import com.aurora.extensions.TAG
 import com.aurora.extensions.isOAndAbove
 import com.aurora.extensions.isSAndAbove
 import com.aurora.extensions.isTAndAbove
-import com.aurora.extensions.runOnUiThread
 import com.aurora.store.AuroraApp
 import com.aurora.store.R
 import com.aurora.store.data.event.InstallerEvent
@@ -147,9 +148,6 @@ class DhizukuInstaller @Inject constructor(
     @Volatile
     private var services: DhizukuServices? = null
 
-    @Volatile
-    private var callbackRegistered = false
-
     private val callback = object : PackageInstaller.SessionCallback() {
         override fun onCreated(sessionId: Int) {}
 
@@ -215,10 +213,7 @@ class DhizukuInstaller @Inject constructor(
     private fun services(): DhizukuServices {
         services?.let { return it }
         val created = dhizukuPackageInstaller()
-        if (!callbackRegistered) {
-            callbackRegistered = true
-            runOnUiThread { created.packageInstaller.registerSessionCallback(callback) }
-        }
+        created.packageInstaller.registerSessionCallback(callback, Handler(Looper.getMainLooper()))
         services = created
         return created
     }
