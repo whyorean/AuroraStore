@@ -19,6 +19,10 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.IntOffset
 import androidx.lifecycle.Lifecycle
@@ -31,6 +35,7 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.aurora.Constants.PACKAGE_NAME_GMS
+import com.aurora.extensions.canWriteObbs
 import com.aurora.extensions.toast
 import com.aurora.gplayapi.model.App
 import com.aurora.gplayapi.model.StreamCluster
@@ -43,6 +48,7 @@ import com.aurora.store.compose.ui.accounts.GoogleLoginScreen
 import com.aurora.store.compose.ui.blacklist.BlacklistScreen
 import com.aurora.store.compose.ui.commons.CategoryBrowseScreen
 import com.aurora.store.compose.ui.commons.ExpandedStreamBrowseScreen
+import com.aurora.store.compose.ui.commons.ForceRestartDialog
 import com.aurora.store.compose.ui.commons.PermissionRationaleScreen
 import com.aurora.store.compose.ui.commons.StreamBrowseScreen
 import com.aurora.store.compose.ui.details.AppDetailsScreen
@@ -72,8 +78,10 @@ import com.aurora.store.data.event.InstallerEvent
 import com.aurora.store.data.model.AccountType
 import com.aurora.store.data.providers.AccountProvider
 import com.aurora.store.data.providers.AuthProvider
+import com.aurora.store.data.providers.PermissionProvider.Companion.isGranted
 import com.aurora.store.util.PackageUtil
 import com.aurora.store.util.Preferences
+import com.aurora.store.util.RestartUtil
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
@@ -277,8 +285,20 @@ fun NavDisplay(startDestination: NavKey) {
             }
 
             entry<Screen.PermissionRationale> { screen ->
+                fun needsRestart() = !context.canWriteObbs() &&
+                    screen.requiredPermissions.all { isGranted(context, it) }
+
+                var showRestartDialog by remember { mutableStateOf(needsRestart()) }
+                if (showRestartDialog) {
+                    ForceRestartDialog(
+                        onConfirm = { RestartUtil.restart(context) },
+                        onDismiss = { showRestartDialog = false }
+                    )
+                }
+
                 PermissionRationaleScreen(
-                    requiredPermissions = screen.requiredPermissions
+                    requiredPermissions = screen.requiredPermissions,
+                    onPermissionCallback = { showRestartDialog = needsRestart() }
                 )
             }
 
