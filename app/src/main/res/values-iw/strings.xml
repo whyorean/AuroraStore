@@ -145,7 +145,6 @@
     <string name="download_canceled">בוטל</string>
     <string name="download_none">אין הורדות</string>
     <string name="tab_top_grossing">הגרועים ביותר</string>
-    <string name="onboarding_permission_esm">מנהל אחסון חיצוני</string>
     <string name="purchase_not_found">היישום לא נמצא</string>
     <string name="installer_status_failure">ההתקנה נכשלה</string>
     <string name="exodus_substring">עוקבנים ידועים נמצאו</string>
@@ -355,7 +354,6 @@
     <string name="details_data_safety_title">בטיחות נתונים</string>
     <string name="details_data_safety_subtitle">נהלי פרטיות ואבטחה שהוכרזו על ידי המפתח</string>
     <string name="onboarding_permission_installer_legacy_desc">אפשר התקנה של אפליקציות ממקורות לא ידועים</string>
-    <string name="toast_permission_installer_required">עליך להעניק הרשאת מתקין תחילה</string>
     <string name="item_required">נדרש</string>
     <string name="item_optional">אופציונלי</string>
     <string name="export_app_summary_fail">ייצוא חבילת היישום נכשל</string>

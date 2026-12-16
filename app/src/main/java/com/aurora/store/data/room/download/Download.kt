@@ -98,7 +98,7 @@ data class Download(
             0L,
             0,
             0,
-            update.fileList,
+            update.fileList.filterNot { it.url.isBlank() },
             update.sharedLibs,
             update.targetSdk,
             Date().time

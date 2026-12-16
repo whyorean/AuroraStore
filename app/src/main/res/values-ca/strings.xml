@@ -151,7 +151,6 @@
     <string name="dialog_title_self_update">Nova actualització disponible</string>
     <string name="onboarding_welcome_select">Com va\?</string>
     <string name="app_updater_service_notif_text">Habilita la baixada d\'aplicacions en segon pla</string>
-    <string name="onboarding_permission_esm">Gestor d\'emmagatzematge extern</string>
     <string name="onboarding_permission_esa_desc">Per desar fitxers d\'expansió d\'APKs (OBBs) per a aplicacions i jocs pesats.</string>
     <string name="pref_install_mode_root">Instal·lador root</string>
     <string name="pref_network_title">Xarxes</string>
@@ -278,7 +277,6 @@
     <string name="title_search_results">Resultats de cerca</string>
     <string name="title_advanced">Avançat</string>
     <string name="toast_app_unavailable">L\'aplicació no està disponible al teu dispositiu</string>
-    <string name="toast_permission_installer_required">Primer necessites donar permís d\'instal·lació</string>
     <string name="toast_import_success">Configuració de dispositiu importada</string>
     <string name="toast_import_failed">No s\'ha pogut importar la configuració del dispositiu</string>
     <string name="toast_proxy_invalid">L\'URL del servidor intermediari és invàlid, comprova el format!</string>

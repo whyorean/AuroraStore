@@ -37,6 +37,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.aurora.extensions.canWriteObbs
 import com.aurora.extensions.requiresObbDir
 import com.aurora.extensions.toast
 import com.aurora.store.MainViewModel
@@ -56,7 +57,6 @@ import com.aurora.store.data.model.ExodusTracker
 import com.aurora.store.data.model.NetworkStatus
 import com.aurora.store.data.model.PermissionType
 import com.aurora.store.data.model.StorageRequirement
-import com.aurora.store.data.providers.PermissionProvider.Companion.isGranted
 import com.aurora.store.data.room.update.Update
 import com.aurora.store.util.PackageUtil
 import com.aurora.store.util.Preferences
@@ -67,6 +67,12 @@ import com.aurora.store.viewmodel.all.UpdatesViewModel
 import com.aurora.store.viewmodel.notifications.NotificationsViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+
+// The permission screen leaves out those the running Android version doesn't have
+private val obbPermissions = setOf(
+    PermissionType.INSTALL_UNKNOWN_APPS,
+    PermissionType.EXTERNAL_STORAGE
+)
 
 private enum class MainTab(
     @StringRes val labelRes: Int,
@@ -143,12 +149,10 @@ fun MainScreen(
     }
 
     fun performUpdate(update: Update) {
-        if (update.fileList.requiresObbDir() &&
-            !isGranted(context, PermissionType.STORAGE_MANAGER)
-        ) {
+        if (update.fileList.requiresObbDir() && !context.canWriteObbs()) {
             checkingJobs.remove(update.packageName)
             onNavigateTo(
-                Destination.PermissionRationale(setOf(PermissionType.STORAGE_MANAGER))
+                Destination.PermissionRationale(obbPermissions)
             )
         } else {
             updatesViewModel.download(update)
@@ -303,13 +307,9 @@ fun MainScreen(
                                 val needsObb = selectedUpdates.any {
                                     it.fileList.requiresObbDir()
                                 }
-                                if (needsObb &&
-                                    !isGranted(context, PermissionType.STORAGE_MANAGER)
-                                ) {
+                                if (needsObb && !context.canWriteObbs()) {
                                     onNavigateTo(
-                                        Destination.PermissionRationale(
-                                            setOf(PermissionType.STORAGE_MANAGER)
-                                        )
+                                        Destination.PermissionRationale(obbPermissions)
                                     )
                                 } else {
                                     val (heldBack, toUpdate) = selectedUpdates.partition {

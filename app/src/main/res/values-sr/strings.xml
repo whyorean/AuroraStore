@@ -56,7 +56,6 @@
     <string name="pref_filter_fdroid_summary">Не проверавајте ажурирања за апликације инсталиране у F-Droid-у</string>
     <string name="onboarding_permission_installer_desc">Дозволите инсталирање апликација из Aurora Store-а</string>
     <string name="onboarding_permission_installer">Дозвола програма за инсталацију</string>
-    <string name="onboarding_permission_esm">Менаџер спољне меморије</string>
     <string name="onboarding_permission_esa_desc">За чување проширених APK фајлова (OBB-ова) за велике апликације и игре.</string>
     <string name="onboarding_permission_esa">Приступ спољној меморији</string>
     <string name="onboarding_welcome_select">Шта има\?</string>
@@ -386,7 +385,6 @@
     <string name="check_updates">Провера ажурирања</string>
     <string name="details_data_safety_title">Безбедност података</string>
     <string name="details_data_safety_subtitle">Приватност података и безбедносне праксе које је објавио програмер</string>
-    <string name="toast_permission_installer_required">Прво морате да дате дозволу програму за инсталацију</string>
     <string name="item_optional">Опционално</string>
     <string name="onboarding_permission_installer_legacy_desc">Дозволите инсталацију апликација из непознатих извора</string>
     <string name="item_required">Неопходно</string>

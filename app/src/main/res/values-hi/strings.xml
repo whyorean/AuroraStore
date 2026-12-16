@@ -81,7 +81,6 @@
     <string name="details_contains_ads">विज्ञापन शामिल हैं</string>
     <string name="details_think_this_app">आप इस ऐप के बारे में क्या सोचते हैं\?</string>
     <string name="onboarding_welcome_select">क्या हालचाल है\?</string>
-    <string name="onboarding_permission_esm">बाहरी स्टोरेज मैनेजर</string>
     <string name="details_beta">बीटा प्रोग्राम</string>
     <string name="action_uninstall">अनइंस्टॉल करें</string>
     <string name="download_cancel_all">सभी रद्द करें</string>
@@ -365,7 +364,6 @@
     <string name="item_required">आवश्यक</string>
     <string name="item_optional">वैकल्पिक</string>
     <string name="onboarding_permission_installer_legacy_desc">अज्ञात स्रोतों से ऐप्स इंस्टॉल करने की अनुमति दें</string>
-    <string name="toast_permission_installer_required">आपको पहले इंस्टॉलर की अनुमति देनी होगी</string>
     <string name="force_restart_title">ऑरोरा स्टोर रीस्टार्ट करें</string>
     <string name="force_restart_summary">नई बदली गई सेटिंग्स को लागू करने के लिए ऑरोरा स्टोर को रीस्टार्ट करना होगा</string>
     <string name="export_app_summary">रुकिए, आपकी फाइल निर्यात हो रही है</string>

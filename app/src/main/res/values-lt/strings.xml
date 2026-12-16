@@ -204,7 +204,6 @@
     <string name="onboarding_permission_esa">Prieiga prie išorinės saugyklos</string>
     <string name="pref_install_delete_title">Po įdiegimo ištrinti APK paketus</string>
     <string name="pref_ui_no_for_you_desc">Rodyti pradžios ekrane puslapius „Jums“</string>
-    <string name="onboarding_permission_esm">Išorinės saugyklos tvarkytuvė</string>
     <string name="toast_apk_blacklisted">Pridėta į juodąjį sąrašą</string>
     <string name="toast_apk_whitelisted">Pridėta į baltąjį sąrašą</string>
     <string name="toast_page_unavailable">Naršomas puslapis neprieinamas</string>

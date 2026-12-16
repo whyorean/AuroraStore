@@ -199,7 +199,6 @@
     <string name="toast_export_failed">Kunde inte exportera enhetens konfiguration</string>
     <string name="toast_export_success">Enhetens konfiguration exporterades</string>
     <string name="toast_apk_blacklisted">Svartlistad</string>
-    <string name="onboarding_permission_esm">Hanterare av externt lagringsutrymme</string>
     <string name="details_no_permission">Inga behörigheter</string>
     <string name="action_pending">Avvaktande</string>
     <string name="details_no_app_match">Ingen matchande app hittades</string>
@@ -355,7 +354,6 @@
     <string name="faqs_subtitle">Har du frågor? Ta reda på svaren</string>
     <string name="privacy_policy_subtitle">Lär dig hur Aurora Store använder din data</string>
     <string name="toast_app_unavailable">Appen är inte tillgänglig för din enhet</string>
-    <string name="toast_permission_installer_required">Du behöver godkänna behörighet för installationsprogrammet först</string>
     <string name="item_required">Krävs</string>
     <string name="item_optional">Valfritt</string>
     <string name="set">Ställ in</string>

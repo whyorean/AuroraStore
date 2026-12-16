@@ -179,7 +179,6 @@
     <string name="pref_filter_fdroid_summary">Ignorer les mises à jour d’applis installées avec F-Droid</string>
     <string name="onboarding_permission_installer_desc">Autoriser l’installation d’applis du Aurora Store</string>
     <string name="onboarding_permission_installer">Autorisation du programme d’installation</string>
-    <string name="onboarding_permission_esm">Gestionnaire de mémoire externe</string>
     <string name="onboarding_permission_esa_desc">Pour enregistrer les fichiers d’extension APK (OBB) pour les applis et jeux volumineux.</string>
     <string name="onboarding_permission_esa">Accès à la mémoire externe</string>
     <string name="onboarding_title_permissions">Autorisations</string>
@@ -360,7 +359,6 @@
     <string name="check_updates">Chercher des mises à jour</string>
     <string name="details_data_safety_title">Sécurité des données</string>
     <string name="onboarding_permission_installer_legacy_desc">Autoriser l’installation d’applis de sources inconnues</string>
-    <string name="toast_permission_installer_required">Vous devez d’abord accorder l’autorisation au programme d’installation</string>
     <string name="item_required">Requis</string>
     <string name="item_optional">Optionnel</string>
     <string name="details_data_safety_subtitle">Pratiques en matière de confidentialité et de sécurité des données déclarées par le développeur</string>

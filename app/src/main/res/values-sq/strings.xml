@@ -151,7 +151,6 @@
     <string name="onboarding_welcome_select">Si ia çoni\?</string>
     <string name="onboarding_permission_esa">Hyrje në depozitë të jashtme</string>
     <string name="onboarding_permission_esa_desc">Për ruajtje kartelash zgjerimi APK (OBBs) për aplikacione &amp; lojëra të mëdha.</string>
-    <string name="onboarding_permission_esm">Përgjegjës depozitash të jashtme</string>
     <string name="onboarding_permission_installer">Leje instaluesi</string>
     <string name="onboarding_permission_installer_desc">Lejo instalim aplikacionesh prej Shitores Aurora</string>
     <string name="pref_common_extra">Ekstra</string>
@@ -358,7 +357,6 @@
     <string name="details_data_safety_subtitle">Privatësi të dhënash dhe praktika sigurie të deklaruara nga zhvilluesi</string>
     <string name="details_data_safety_title">Siguri të dhënash</string>
     <string name="onboarding_permission_installer_legacy_desc">Lejo instalim aplikacionesh nga burime të panjohura</string>
-    <string name="toast_permission_installer_required">Së pari lypset të akordoni leje instaluesi</string>
     <string name="item_required">E domosdoshme</string>
     <string name="item_optional">Opsionale</string>
     <string name="export_app_summary_fail">S’u arrit të eksportohej paketë aplikacioni</string>

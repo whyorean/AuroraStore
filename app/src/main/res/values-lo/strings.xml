@@ -258,7 +258,6 @@
     <string name="toast_clipboard_copied">ສຳເນົາໃສ່ຄລິບບອດແລ້ວ</string>
     <string name="toast_developer_setting_failed">ກະລຸນາເປີດ \"ຕົວເລືອກຜູ້ພັດທະນາ\" ໃນການຕັ້ງຄ່າອຸປະກອນກ່ອນ.</string>
     <string name="toast_permission_granted">ອະນຸຍາດສິດແລ້ວ</string>
-    <string name="toast_permission_installer_required">ທ່ານຕ້ອງອະນຸຍາດສິດການຕິດຕັ້ງກ່ອນ</string>
     <string name="toast_spoof_applied">ນຳໃຊ້ການປອມແປງອຸປະກອນແລ້ວ.</string>
     <string name="toast_purchase_blocked">ການຊື້ແອັບບໍ່ສາມາດເຮັດໄດ້ໃນບັນຊີທີ່ບໍ່ລະບຸຕົວຕົນ.</string>
     <string name="toast_manual_unavailable">ບໍ່ມີເວີຊັນໂຄ້ດທີ່ທ່ານຕ້ອງການ.</string>
@@ -333,7 +332,6 @@
     <string name="onboarding_welcome_select">ທ່ານເປັນແນວໃດແດ່?</string>
     <string name="onboarding_permission_esa">ການເຂົ້າເຖິງບ່ອນຈັດເກັບຂໍ້ມູນພາຍນອກ</string>
     <string name="onboarding_permission_esa_desc">ເພື່ອບັນທຶກໄຟລ໌ເສີມ (OBB) ສຳລັບແອັບ ແລະ ເກມຂະໜາດໃຫຍ່.</string>
-    <string name="onboarding_permission_esm">ຕົວຈັດການບ່ອນຈັດເກັບຂໍ້ມູນພາຍນອກ</string>
     <string name="onboarding_permission_installer">ສິດການຕິດຕັ້ງ</string>
     <string name="onboarding_permission_installer_desc">ອະນຸຍາດໃຫ້ຕິດຕັ້ງແອັບຈາກ Aurora Store</string>
     <string name="onboarding_permission_installer_legacy_desc">ອະນຸຍາດໃຫ້ຕິດຕັ້ງແອັບຈາກແຫຼ່ງທີ່ບໍ່ຮູ້ຈັກ</string>

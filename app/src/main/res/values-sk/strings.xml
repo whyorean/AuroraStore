@@ -201,7 +201,6 @@
     <string name="tab_top_free">Najlepšie zdarma</string>
     <string name="title_apps_library">Aplikácie v knižnici</string>
     <string name="title_installer">Inštalačný program aplikácie</string>
-    <string name="toast_permission_installer_required">Najprv musíte udeliť povolenie inštalátorovi</string>
     <string name="item_required">Požadované</string>
     <string name="item_optional">Voliteľné</string>
     <string name="server_maintenance">Server je mimo prevádzky z dôvodu údržby</string>
@@ -301,7 +300,6 @@
     <string name="installer_status_failure_invalid">Neplatný alebo poškodený súbor APK</string>
     <string name="installer_status_failure_storage">Nedostatok miesta v pamäti</string>
     <string name="installer_status_success">Nainštalované</string>
-    <string name="onboarding_permission_esm">Správca externého úložiska</string>
     <string name="pref_ui_title">Prispôsobenie</string>
     <string name="purchase_failed">Sťahovanie zlyhalo</string>
     <string name="purchase_invalid">Aplikácia nie je zakúpená</string>

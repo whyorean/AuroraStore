@@ -50,7 +50,6 @@
     <string name="title_games">Jogos</string>
     <string name="onboarding_permission_installer_desc">Permita a instalação de apps pela Aurora Store</string>
     <string name="onboarding_permission_installer">Permissão de instalação</string>
-    <string name="onboarding_permission_esm">Gerenciador de armazenamento externo</string>
     <string name="onboarding_permission_esa_desc">Para salvar arquivos de expansão de APK (OBBs) para apps e jogos grandes.</string>
     <string name="onboarding_permission_esa">Acesso ao armazenamento externo</string>
     <string name="onboarding_welcome_select">Como você está\?</string>
@@ -364,7 +363,6 @@
     <string name="item_required">Necessário</string>
     <string name="details_data_safety_subtitle">Práticas declaradas pelo desenvolvedor da segurança e privacidade dos dados</string>
     <string name="onboarding_permission_installer_legacy_desc">Permita a instalação de apps de fontes desconhecidas</string>
-    <string name="toast_permission_installer_required">Você precisa conceder a permissão de instalador primeiro</string>
     <string name="item_optional">Opcional</string>
     <string name="force_restart_title">Reiniciar a Aurora Store</string>
     <string name="force_restart_summary">A Aurora Store precisa ser reiniciada para aplicar as configurações novas</string>

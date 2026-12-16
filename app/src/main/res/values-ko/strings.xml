@@ -146,7 +146,6 @@
     <string name="onboarding_title_welcome">환영합니다</string>
     <string name="onboarding_welcome_select">같이 알아볼까요?</string>
     <string name="onboarding_permission_esa">외부 저장소 접근</string>
-    <string name="onboarding_permission_esm">외부 저장소 관리자</string>
     <string name="onboarding_permission_installer">설치 프로그램 권한</string>
     <string name="onboarding_permission_installer_desc">Aurora Store에서 앱 설치 허용하기</string>
     <string name="onboarding_permission_notifications">알림</string>
@@ -355,7 +354,6 @@
     <string name="details_data_safety_title">데이터 안전</string>
     <string name="action_remove_all">모두 제거</string>
     <string name="action_select_all">모두 선택</string>
-    <string name="toast_permission_installer_required">먼저 앱 설치 권한을 부여해야 합니다</string>
     <string name="pref_dispenser_summary">익명 로그인을 위한 토큰 디스펜서 확인 및 관리</string>
     <string name="toast_black_import_failed">블랙리스트 가져오기 실패!</string>
     <string name="status_queued">대기 중</string>

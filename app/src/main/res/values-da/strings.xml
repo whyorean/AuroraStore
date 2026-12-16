@@ -148,7 +148,6 @@
     <string name="onboarding_title_welcome">Velkommen</string>
     <string name="onboarding_welcome_select">Hvordan går det\?</string>
     <string name="onboarding_permission_esa">Adgang til eksternt lager</string>
-    <string name="onboarding_permission_esm">Ekstern lageradministrator</string>
     <string name="onboarding_permission_esa_desc">For at gemme APK-udvidelsesfiler (OBB\'er) til store apps og spil.</string>
     <string name="onboarding_permission_installer">Installationstilladelse</string>
     <string name="onboarding_permission_installer_desc">Tillad at installere apps fra Aurora Store</string>
@@ -348,7 +347,6 @@
     <string name="google_play_store_desc">Google Play, også kendt som Google Play Butik og tidligere Android Market.</string>
     <string name="details_ratings_title_hint">Titel på anmeldelse</string>
     <string name="notification_channel_downloads">Meddelelse om downloads</string>
-    <string name="toast_permission_installer_required">Du skal først give installationstilladelse</string>
     <string name="pref_updates_check_frequency">Hyppighed for automatiske opdateringer</string>
     <string name="toast_black_export_failed">Kunne ikke eksportere sortliste!</string>
     <string name="status_queued">I kø</string>

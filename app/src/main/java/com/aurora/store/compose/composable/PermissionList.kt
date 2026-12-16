@@ -65,18 +65,23 @@ fun PermissionList(
     var linkOwner by rememberSaveable { mutableStateOf<String?>(null) }
 
     @SuppressLint("InlinedApi", "BatteryLife")
-    val intentMap = mapOf(
-        PermissionType.STORAGE_MANAGER to PackageUtil.getStorageManagerIntent(context),
-        PermissionType.INSTALL_UNKNOWN_APPS to PackageUtil.getInstallUnknownAppsIntent(),
-        PermissionType.DOZE_WHITELIST to Intent(
-            Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
-            "package:${BuildConfig.APPLICATION_ID}".toUri()
-        ),
-        PermissionType.APP_LINKS to Intent(
-            ACTION_APP_OPEN_BY_DEFAULT_SETTINGS,
-            "package:${BuildConfig.APPLICATION_ID}".toUri()
+    val intentMap = buildMap {
+        put(PermissionType.INSTALL_UNKNOWN_APPS, PackageUtil.getInstallUnknownAppsIntent())
+        put(
+            PermissionType.DOZE_WHITELIST,
+            Intent(
+                Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                "package:${BuildConfig.APPLICATION_ID}".toUri()
+            )
         )
-    )
+        put(
+            PermissionType.APP_LINKS,
+            Intent(
+                ACTION_APP_OPEN_BY_DEFAULT_SETTINGS,
+                "package:${BuildConfig.APPLICATION_ID}".toUri()
+            )
+        )
+    }
 
     fun onResult() {
         permissionRequested?.let {
@@ -91,15 +96,7 @@ fun PermissionList(
     )
     val permissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission(),
-        onResult = {
-            when (permissionRequested) {
-                PermissionType.STORAGE_MANAGER -> {
-                    intentLauncher.launch(intentMap[PermissionType.STORAGE_MANAGER]!!)
-                }
-
-                else -> onResult()
-            }
-        }
+        onResult = { onResult() }
     )
 
     fun requestPermission(type: PermissionType) {
@@ -113,14 +110,6 @@ fun PermissionList(
                 PermissionType.POST_NOTIFICATIONS -> {
                     if (isTAndAbove) {
                         permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-                    }
-                }
-
-                PermissionType.STORAGE_MANAGER -> {
-                    if (!isGranted(context, PermissionType.INSTALL_UNKNOWN_APPS)) {
-                        context.toast(R.string.toast_permission_installer_required)
-                    } else {
-                        permissionLauncher.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
                     }
                 }
 

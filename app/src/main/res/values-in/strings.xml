@@ -112,7 +112,6 @@
     <string name="pref_common_extra">Ekstra</string>
     <string name="onboarding_permission_installer_desc">Izinkan memasang aplikasi dari Aurora Store</string>
     <string name="onboarding_permission_installer">Perizinan pemasang</string>
-    <string name="onboarding_permission_esm">Pengelola penyimpanan eksternal</string>
     <string name="onboarding_permission_esa_desc">Untuk menyimpan berkas ekspansi APK (OBB) untuk aplikasi &amp; game berukuran besar.</string>
     <string name="onboarding_permission_esa">Akses penyimpanan eksternal</string>
     <string name="onboarding_welcome_select">Apa kabar\?</string>
@@ -366,7 +365,6 @@
     <string name="details_data_safety_title">Keamanan data</string>
     <string name="details_data_safety_subtitle">Kebijakan privasi dan keamanan data yang disampaikan oleh pengembang</string>
     <string name="onboarding_permission_installer_legacy_desc">Mengizinkan memasang aplikasi dari sumber yang tidak dikenal</string>
-    <string name="toast_permission_installer_required">Anda perlu memberikan izin pemasangan terlebih dahulu</string>
     <string name="item_required">Dibutuhkan</string>
     <string name="item_optional">Opsional</string>
     <string name="force_restart_summary">Aurora Store perlu dimulai ulang untuk menerapkan pengaturan terbaru</string>

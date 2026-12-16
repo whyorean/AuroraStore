@@ -157,7 +157,6 @@
     <string name="tab_categories">Κατηγορίες</string>
     <string name="purchase_no_file">Δεν ήταν δυνατή η λήψη αρχείων</string>
     <string name="onboarding_permission_esa">Πρόσβαση εξωτερικού χώρου αποθήκευσης</string>
-    <string name="onboarding_permission_esm">Διαχειριστής εξωτερικής αποθήκευσης</string>
     <string name="onboarding_permission_installer_desc">Επιτρέψτε την εγκατάσταση εφαρμογών από το Aurora Store</string>
     <string name="pref_install_mode_session">Εγκαταστάτης συνεδρίας</string>
     <string name="pref_filter_fdroid_summary">Να μην γίνεται έλεγχος για ενημερώσεις εφαρμογών που εγκαταστάθηκαν από το F-Droid</string>
@@ -363,7 +362,6 @@
     <string name="details_data_safety_title">Ασφάλεια δεδομένων</string>
     <string name="details_data_safety_subtitle">Ιδιωτικότητα δεδομένων και πρακτικές ασφάλειες ορισμένες από τον προγραμματιστή</string>
     <string name="onboarding_permission_installer_legacy_desc">Να επιτρέπεται η εγκατάσταση εφαρμογών από άγνωστες πηγές</string>
-    <string name="toast_permission_installer_required">Πρέπει να αποδεχτείτε την άδεια εγκατάστασης πρώτα</string>
     <string name="item_required">Απαιτείται</string>
     <string name="item_optional">Προαιρετικό</string>
     <string name="force_restart_title">Επανεκκίνηση Aurora Store</string>

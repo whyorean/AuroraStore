@@ -101,7 +101,6 @@
     <string name="about_libera_summary">Unterstützer auf Liberapay werden</string>
     <string name="pref_install_delete_title">APK-Datei nach Installation löschen</string>
     <string name="pref_install_delete_summary">Heruntergeladene APKs werden sofort nach der Installation gelöscht</string>
-    <string name="onboarding_permission_esm">Speicherverwaltung</string>
     <string name="onboarding_permission_esa_desc">Zum Speichern von APK-Erweiterungsdateien (OBBs) für große Apps und Spiele.</string>
     <string name="onboarding_permission_esa">Speicherzugriff</string>
     <string name="onboarding_welcome_select">Wie geht’s\?</string>
@@ -365,7 +364,6 @@
     <string name="item_optional">Optional</string>
     <string name="details_data_safety_title">Datensicherheit</string>
     <string name="details_data_safety_subtitle">Vom Entwickler erklärte Datenschutz- und Sicherheitspraktiken</string>
-    <string name="toast_permission_installer_required">Du musst zuerst die Installer-Berechtigung erteilen</string>
     <string name="force_restart_title">Aurora Store neu starten</string>
     <string name="force_restart_summary">Aurora Store muss neu gestartet werden, um die geänderten Einstellungen zu übernehmen</string>
     <string name="export_app_title">Dateiexportierer</string>

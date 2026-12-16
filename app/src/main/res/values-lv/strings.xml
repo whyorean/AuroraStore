@@ -249,7 +249,6 @@
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> un <xliff:g id="app_two_name">%2$s</xliff:g></string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>,<xliff:g id="app_two_name">%2$s</xliff:g> un <xliff:g id="app_three_name">%3$s</xliff:g></string>
     <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> un vēl <xliff:g id="apps_count">%4$d</xliff:g></string>
-    <string name="onboarding_permission_esm">Ārējās krātuves pārvaldnieks</string>
     <string name="onboarding_permission_esa_desc">Lai saglabātu APK paplašināšanas datnes (OBB) lielām lietotnēm un spēlēm.</string>
     <string name="onboarding_permission_notifications">Paziņojumi</string>
     <string name="pref_filter_fdroid_title">Atsijāt F-Droid lietotnes</string>
@@ -356,7 +355,6 @@
     <string name="details_data_safety_title">Datu drošība</string>
     <string name="onboarding_permission_installer_legacy_desc">Atļaut lietotņu uzstādīšanu no nezināmiem avotiem</string>
     <string name="toast_app_unavailable">Lietotne nav pieejama šai ierīcei</string>
-    <string name="toast_permission_installer_required">Vispirms ir nepieciešams piešķirt uzstādīšanas atļauju</string>
     <string name="item_required">Nepieciešams</string>
     <string name="item_optional">Izvēles</string>
     <string name="toast_fav_import_failed">Neizdevās ievietot izlasi.</string>

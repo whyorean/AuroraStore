@@ -223,7 +223,6 @@
     <string name="installer_status_failure_blocked">Инсталацията беше блокирана</string>
     <string name="installer_status_failure_session">Не можа да се създаде сесия</string>
     <string name="device_miui_description">Деактивирайте MIUI оптимизациите, за да позволите инсталации, в противен случай можете да изберете Root или Services installer.</string>
-    <string name="onboarding_permission_esm">Мениджър на външно съхранение</string>
     <string name="dialog_title_self_update">Налична е нова актуализация</string>
     <string name="dialog_desc_native_split">Не можете да инсталирате пакетни (разделени) приложения чрез Native Installer. Променете инсталатора си на Session, Services или Root.</string>
     <string name="onboarding_permission_esa_desc">За да запазите изтеглянията (APK и OBB), експортирайте и импортирайте конфигурациите на устройството към и от външно хранилище.</string>

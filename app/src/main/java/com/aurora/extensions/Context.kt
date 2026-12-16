@@ -31,6 +31,7 @@ import com.aurora.Constants
 import com.aurora.store.ComposeActivity
 import com.aurora.store.R
 import com.aurora.store.compose.navigation.Screen
+import java.io.File
 
 private const val TAG = "Context"
 
@@ -157,8 +158,9 @@ fun Context.areNotificationsEnabled(): Boolean = when {
 fun Context.checkManifestPermission(permission: String): Boolean =
     ActivityCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED
 
-fun Context.isExternalStorageAccessible(): Boolean = when {
-    isRAndAbove -> Environment.isExternalStorageManager()
+/** Android 11+ mounts the OBB folder at process start, and only for apps allowed to install. */
+fun Context.canWriteObbs(): Boolean = when {
+    isRAndAbove -> File(Environment.getExternalStorageDirectory(), "Android/obb").canWrite()
     else -> checkManifestPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE)
 }
 

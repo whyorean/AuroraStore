@@ -46,6 +46,18 @@ object OkHttpClientModule {
     private const val CERT_BEGIN = "-----BEGIN CERTIFICATE-----"
     private const val CERT_END = "-----END CERTIFICATE-----"
 
+    // The chain ends at whichever root the device trusts, so pinning only one fails on some
+    private val LETS_ENCRYPT_ROOTS = arrayOf(
+        "sha256/C5+lpZ7tcVwmwQIMcRtPbsQtWLABXhQzejna0wHFr8M=", // ISRG Root X1
+        "sha256/diGVwiVYbubAI3RW4hB9xU8e/CH2GnkuvVFZE8zmgzI=", // ISRG Root X2
+        "sha256/sCkq5UWXjg+7mKu9lMhhYF5bGLsy7VI/UNW3tccdR7w=", // ISRG Root YE
+        "sha256/fk6IOKit1ild5647BH06ujSIq5XbCgqlbYl6ANhhi88=" // ISRG Root YR
+    )
+    private val SECTIGO_ROOTS = arrayOf(
+        "sha256/x4QzPSC810K5/cMjb05Qm4k3Bw5zBn4lTdO/nEW/Td4=", // USERTrust RSA
+        "sha256/Douxi77vs4G+Ib/BogbTFymEYq0QSFXwSgVCaZcI09Q=" // Sectigo Root R46
+    )
+
     /**
      * This network interceptor tags authenticated responses with `Vary: Authorization` so the cache
      * partitions entries per account instead of by URL alone.
@@ -98,8 +110,8 @@ object OkHttpClientModule {
             .add("**.googleapis.com", *googleRootCerts)
             .add("**.google.com", *googleRootCerts)
             .add("**.auroraoss.com", "sha256/mEflZT5enoR1FuXLgYYGqnVEoZvmf9c2bVBpiOjYQ0c=")
-            .add("gitlab.com", "sha256/x4QzPSC810K5/cMjb05Qm4k3Bw5zBn4lTdO/nEW/Td4=")
-            .add("plexus.techlore.tech", "sha256/C5+lpZ7tcVwmwQIMcRtPbsQtWLABXhQzejna0wHFr8M=")
+            .add("gitlab.com", *SECTIGO_ROOTS)
+            .add("plexus.techlore.tech", *LETS_ENCRYPT_ROOTS)
             .build()
     }
 

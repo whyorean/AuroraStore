@@ -142,7 +142,6 @@
     <string name="pref_filter_fdroid_summary">Không kiểm tra bản cập nhật cho các ứng dụng được cài đặt từ F-Droid</string>
     <string name="onboarding_permission_installer_desc">Cho phép cài đặt các ứng dụng từ Aurora Store</string>
     <string name="onboarding_permission_installer">Quyền của trình cài đặt</string>
-    <string name="onboarding_permission_esm">Trình quản lý bộ nhớ ngoài</string>
     <string name="onboarding_permission_esa_desc">Để lưu tệp mở rộng APK (OBB) cho các ứng dụng và trò chơi lớn.</string>
     <string name="onboarding_permission_esa">Quyền truy cập bộ nhớ ngoài</string>
     <string name="onboarding_welcome_select">Bạn tốt chứ\?</string>
@@ -355,7 +354,6 @@
     <string name="action_favourite">Yêu thích</string>
     <string name="details_data_safety_title">An toàn của dữ liệu</string>
     <string name="title_favourites_manager">Những ứng dụng yêu thích</string>
-    <string name="toast_permission_installer_required">Trước tiên, bạn cần cấp quyền cho phép “Cài đặt ứng dụng\"</string>
     <string name="item_required">Bắt buộc</string>
     <string name="item_optional">Không bắt buộc</string>
     <string name="details_data_safety_subtitle">Quyền riêng tư của dữ liệu và những thực hành bảo mật được tuyên bố bởi nhà phát triển</string>

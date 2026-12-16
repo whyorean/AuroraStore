@@ -198,7 +198,6 @@
     <string name="pref_filter_fdroid_summary">Ne keressen frissítéseket az F-Droidról letöltött vagy telepített alkalmazásokhoz</string>
     <string name="onboarding_permission_installer_desc">Engedélyezi az alkalmazások telepítését az Aurora Store-ból</string>
     <string name="onboarding_permission_installer">Telepítési engedély</string>
-    <string name="onboarding_permission_esm">Külső tárhelykezelő</string>
     <string name="onboarding_permission_esa_desc">Nagy méretű alkalmazások és játékok APK-kiterjesztési fájljainak (OBB-k) mentéséhez.</string>
     <string name="onboarding_permission_esa">Külső tárhelyhozzáférés</string>
     <string name="onboarding_welcome_select">Hogy van?</string>
@@ -338,7 +337,6 @@
     <string name="details_data_safety_title">Adatbiztonság</string>
     <string name="details_data_safety_subtitle">A fejlesztő által bejelentett adatvédelmi és biztonsági gyakorlatok</string>
     <string name="onboarding_permission_installer_legacy_desc">Engedélyezi az ismeretlen forrásból származó alkalmazások telepítését</string>
-    <string name="toast_permission_installer_required">Először adja meg a telepítési engedélyt</string>
     <string name="item_required">Szükséges</string>
     <string name="action_uninstall_success">Sikeresen eltávolítva</string>
     <string name="pref_clear_device_owner_desc">Ez visszavonja a munkamenet-alapú telepítő engedélyét az alkalmazás csendes telepítésére. Folytatja az eszköz tulajdonjogának törlését?</string>

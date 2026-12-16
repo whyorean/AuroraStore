@@ -96,7 +96,6 @@
     <string name="pref_common_extra">Ekler</string>
     <string name="onboarding_permission_installer_desc">Aurora Store\'dan uygulama kurmaya izin ver</string>
     <string name="onboarding_permission_installer">Kurucu izni</string>
-    <string name="onboarding_permission_esm">Dış depolama yöneticisi</string>
     <string name="onboarding_permission_esa_desc">Büyük uygulamalar ve oyunlar için APK genişletme dosyalarını (OBB\'ler) kaydetmek için.</string>
     <string name="onboarding_permission_esa">Dış depolama erişimi</string>
     <string name="onboarding_welcome_select">Neler yapıyorsun\?</string>
@@ -363,7 +362,6 @@
     <string name="onboarding_permission_installer_legacy_desc">Bilinmeyen kaynaklardan uygulamaların kurulmasına izin ver</string>
     <string name="details_data_safety_title">Veri güvenliği</string>
     <string name="details_data_safety_subtitle">Geliştiricice açıklanan veri gizliliği ve güvenliği uygulamaları</string>
-    <string name="toast_permission_installer_required">Önce kurucu izni vermeniz gerekir</string>
     <string name="item_required">Gerekli</string>
     <string name="item_optional">İsteğe bağlı</string>
     <string name="force_restart_title">Aurora Store\'u yeniden başlat</string>

@@ -50,7 +50,6 @@
     <string name="pref_filter_fdroid_summary">No comprobar actualizaciones para aplicaciones descargadas o instaladas desde F-Droid</string>
     <string name="onboarding_permission_installer_desc">Permitir la instalación de aplicaciones desde Aurora Store</string>
     <string name="onboarding_permission_installer">Permiso del instalador</string>
-    <string name="onboarding_permission_esm">Gestor de almacenamiento externo</string>
     <string name="onboarding_permission_esa_desc">Para guardar archivos de expansión APK (OBBs) de aplicaciones y juegos grandes.</string>
     <string name="onboarding_permission_esa">Acceso al almacenamiento externo</string>
     <string name="onboarding_welcome_select">¿Cómo te va?</string>
@@ -364,7 +363,6 @@
     <string name="details_data_safety_title">Seguridad de los datos</string>
     <string name="details_data_safety_subtitle">Prácticas de privacidad y seguridad de datos declaradas por el desarrollador</string>
     <string name="onboarding_permission_installer_legacy_desc">Permitir la instalación de aplicaciones desde fuentes desconocidas</string>
-    <string name="toast_permission_installer_required">Primero debes otorgar permisos de instalación</string>
     <string name="item_optional">Opcional</string>
     <string name="force_restart_title">Reiniciar Aurora Store</string>
     <string name="force_restart_summary">Es necesario reiniciar Aurora Store para aplicar la configuración recién modificada</string>

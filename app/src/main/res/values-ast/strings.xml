@@ -149,7 +149,6 @@
     <string name="download_pause_all">Posar too</string>
     <string name="download_completed">Completóse la descarga</string>
     <string name="onboarding_welcome_select">¿Alcuéntreste\?</string>
-    <string name="onboarding_permission_esm">Xestor del almacenamientu esternu</string>
     <string name="onboarding_permission_installer">Permisu del instalador</string>
     <string name="onboarding_permission_installer_desc">Permite la instalación d\'aplicaciones dende Aurora Store</string>
     <string name="onboarding_permission_notifications">Avisos</string>
@@ -331,7 +330,6 @@
     <string name="title_favourites_manager">Aplicaciones favorites</string>
     <string name="title_search_suggestion">Search suggestion</string>
     <string name="title_search_results">Search results</string>
-    <string name="toast_permission_installer_required">You need to grant Installer Permission first</string>
     <string name="item_required">Required</string>
     <string name="item_optional">Optional</string>
     <string name="notification_updates_available_desc_1">Hai un anovamientu de: <xliff:g id="app_one_name">%1$s</xliff:g></string>

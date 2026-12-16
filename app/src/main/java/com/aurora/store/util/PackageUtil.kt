@@ -19,7 +19,6 @@ import android.graphics.drawable.Drawable
 import android.os.Build
 import android.provider.Settings
 import android.util.Log
-import androidx.annotation.RequiresApi
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.getSystemService
 import androidx.core.content.pm.PackageInfoCompat
@@ -238,27 +237,6 @@ object PackageUtil {
                     Intent.CATEGORY_LAUNCHER
                 }
             )
-        }
-    }
-
-    @RequiresApi(Build.VERSION_CODES.R)
-    fun getStorageManagerIntent(context: Context): Intent {
-        val intent = Intent(
-            Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
-            "package:${BuildConfig.APPLICATION_ID}".toUri()
-        )
-
-        // Check if the intent can be resolved
-        val packageManager = context.packageManager
-        val isIntentAvailable = packageManager.queryIntentActivities(
-            intent,
-            PackageManager.MATCH_DEFAULT_ONLY
-        ).isNotEmpty()
-
-        return if (isIntentAvailable) {
-            intent
-        } else {
-            Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION)
         }
     }
 

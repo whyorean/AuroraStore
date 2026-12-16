@@ -15,9 +15,11 @@ import androidx.work.ForegroundInfo
 import androidx.work.WorkerParameters
 import com.aurora.Constants
 import com.aurora.extensions.TAG
+import com.aurora.extensions.canWriteObbs
 import com.aurora.extensions.isGrapheneOS
 import com.aurora.extensions.isHyperOS
 import com.aurora.extensions.isIgnoringBatteryOptimizations
+import com.aurora.extensions.requiresObbDir
 import com.aurora.gplayapi.PlayClient
 import com.aurora.gplayapi.PlayException
 import com.aurora.gplayapi.android.InstalledPatchBase
@@ -177,6 +179,8 @@ class UpdateWorker @AssistedInject constructor(
                 return Result.success()
             }
 
+            val canWriteObbs = context.canWriteObbs()
+
             // Clean the update list to prepare for installing. Aurora Store's own update
             // is never installed silently — the user triggers it from the Updates tab.
             val filteredUpdates = updates
@@ -184,7 +188,8 @@ class UpdateWorker @AssistedInject constructor(
                 .filterNot { it.isSelfUpdate(context) }
                 .partition {
                     AppInstaller.canInstallSilently(context, it.packageName, it.targetSdk) &&
-                        !(isWarnPermissionsEnabled && it.newPermissions.isNotEmpty())
+                        !(isWarnPermissionsEnabled && it.newPermissions.isNotEmpty()) &&
+                        (canWriteObbs || !it.fileList.requiresObbDir())
                 }
 
             // Notify about apps that cannot be auto-updated

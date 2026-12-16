@@ -22,8 +22,8 @@ class PermissionListItemTest : IsolatedTest() {
     private val permission: Permission
         @Composable
         get() = Permission(
-            PermissionType.STORAGE_MANAGER,
-            stringResource(R.string.onboarding_permission_esm),
+            PermissionType.EXTERNAL_STORAGE,
+            stringResource(R.string.onboarding_permission_esa),
             stringResource(R.string.onboarding_permission_esa_desc)
         )
 

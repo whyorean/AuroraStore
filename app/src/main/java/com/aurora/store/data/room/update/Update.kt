@@ -67,7 +67,8 @@ data class Update(
                 app.updatedOn,
                 app.certificateSetList.any { it.certificateHash in certificateHashes },
                 app.offerType,
-                app.fileList.filterNot { it.url.isBlank() },
+                // OBBs are kept without a URL, so the storage permission can be requested up front
+                app.fileList.filter { it.url.isNotBlank() || it.type == AppFile.Type.OBB },
                 app.dependencies.dependentLibraries.map { SharedLib.fromApp(it) },
                 app.targetSdk,
                 isIncompatible,

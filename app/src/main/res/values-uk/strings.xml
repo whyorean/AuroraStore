@@ -177,7 +177,6 @@
     <string name="pref_install_delete_summary">Завантажені APK видалятимуться одразу після встановлення</string>
     <string name="onboarding_permission_installer_desc">Дозволити встановлення застосунків з Aurora Store</string>
     <string name="onboarding_permission_installer">Дозвіл установлювача</string>
-    <string name="onboarding_permission_esm">Менеджер зовнішнього сховища</string>
     <string name="onboarding_permission_esa_desc">Щоб зберігати файли розширення APK (OBB) для великих застосунків та ігор.</string>
     <string name="onboarding_permission_esa">Доступ до зовнішнього сховища</string>
     <string name="onboarding_welcome_select">Як справи\?</string>
@@ -363,7 +362,6 @@
     <string name="onboarding_permission_installer_legacy_desc">Дозволити встановлювати застосунки з невідомих джерел</string>
     <string name="details_data_safety_title">Безпека даних</string>
     <string name="details_data_safety_subtitle">Заявлені розробником практики приватності та безпеки даних</string>
-    <string name="toast_permission_installer_required">Спочатку потрібно надати дозвіл установлювачу</string>
     <string name="item_required">Необхідно</string>
     <string name="item_optional">Необов\'язково</string>
     <string name="force_restart_title">Перезапустити Aurora Store</string>

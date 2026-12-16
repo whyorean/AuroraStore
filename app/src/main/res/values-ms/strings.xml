@@ -292,7 +292,6 @@
     <string name="toast_clipboard_copied">Disalin ke papan klip</string>
     <string name="toast_developer_setting_failed">Hidupkan tetapan pembangun daripada tetapan peranti untuk membukanya.</string>
     <string name="toast_permission_granted">Kebenaran diberikan</string>
-    <string name="toast_permission_installer_required">Anda perlu memberikan kebenaran kepada pemasang terlebih dahulu</string>
     <string name="toast_spoof_applied">Penyamaran peranti digunakan.</string>
     <string name="toast_purchase_blocked">Pembelian aplikasi tidak tersedia bagi akaun tanpa nama.</string>
     <string name="toast_manual_unavailable">Kod versi yang anda mohon tidak tersedia.</string>
@@ -390,7 +389,6 @@
     <string name="onboarding_welcome_select">Apa khabar?</string>
     <string name="onboarding_permission_esa">Akses storan luaran</string>
     <string name="onboarding_permission_esa_desc">Untuk menyimpan fail tambahan APK (OBB) bagi aplikasi &amp; permainan berskala besar.</string>
-    <string name="onboarding_permission_esm">Pengurus storan luaran</string>
     <string name="onboarding_permission_installer">Kebenaran pemasang</string>
     <string name="onboarding_permission_installer_desc">Benarkan untuk memasang apl melalui Aurora Store</string>
     <string name="onboarding_permission_installer_legacy_desc">Benarkan untuk memasang apl melalui sumber tidak diketahui</string>
