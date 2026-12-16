@@ -6,6 +6,8 @@
 package com.aurora.store.data.providers
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.aurora.store.util.Preferences
+import com.aurora.store.util.Preferences.PREFERENCE_LANGUAGES
 import com.google.common.truth.Truth.assertThat
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
@@ -35,22 +37,22 @@ class SpoofProviderTest {
 
     @After
     fun tearDown() {
-        spoofProvider.removeSpoofLocale()
+        Preferences.remove(spoofProvider.context, PREFERENCE_LANGUAGES)
         spoofProvider.removeSpoofDeviceProperties()
     }
 
     @Test
-    fun testSpoofingDeviceLocale() {
-        assertThat(spoofProvider.isLocaleSpoofEnabled).isFalse()
+    fun testSettingLanguages() {
+        assertThat(spoofProvider.locale).isNotEqualTo(Locale.JAPAN)
 
-        spoofProvider.setSpoofLocale(Locale.JAPAN)
-        assertThat(spoofProvider.isLocaleSpoofEnabled).isTrue()
-        assertThat(spoofProvider.locale == Locale.JAPAN).isTrue()
+        spoofProvider.setLanguages(listOf(Locale.JAPAN, Locale.GERMANY))
+        assertThat(spoofProvider.locale).isEqualTo(Locale.JAPAN)
+        assertThat(spoofProvider.additionalLocales).containsExactly(Locale.GERMANY)
     }
 
     @Test
-    fun testSpoofingDeviceLocaleDropsRegionUnknownToPlay() {
-        spoofProvider.setSpoofLocale(Locale.forLanguageTag("es-419"))
+    fun testSettingLanguagesDropsRegionUnknownToPlay() {
+        spoofProvider.setLanguages(listOf(Locale.forLanguageTag("es-419")))
         assertThat(spoofProvider.locale).isEqualTo(Locale.forLanguageTag("es"))
     }
 
