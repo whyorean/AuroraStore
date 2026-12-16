@@ -32,6 +32,8 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.aurora.Constants.PACKAGE_NAME_GMS
 import com.aurora.extensions.toast
+import com.aurora.gplayapi.model.App
+import com.aurora.gplayapi.model.StreamCluster
 import com.aurora.store.AuroraApp
 import com.aurora.store.ComposeActivity
 import com.aurora.store.R
@@ -194,7 +196,10 @@ fun NavDisplay(startDestination: NavKey) {
             is Destination.AppDetails -> backstack.add(Screen.AppDetails(destination.packageName))
             is Destination.DevProfile -> backstack.add(Screen.DevProfile(destination.devId))
             is Destination.AppUpdate -> Unit
-            is Destination.StreamBrowse -> backstack.add(Screen.StreamBrowse(destination.cluster))
+            is Destination.StreamBrowse -> backstack.add(
+                Screen.StreamBrowse(destination.cluster.slim())
+            )
+
             is Destination.GoogleLogin -> {
                 authProvider().clearSessionRejections()
                 backstack.add(Screen.GoogleLogin(destination.addAccount))
@@ -277,7 +282,9 @@ fun NavDisplay(startDestination: NavKey) {
                 )
             }
 
-            entry<Screen.StreamBrowse> { screen ->
+            entry<Screen.StreamBrowse>(
+                clazzContentKey = { "StreamBrowse/${it.streamCluster.id}" }
+            ) { screen ->
                 StreamBrowseScreen(
                     streamCluster = screen.streamCluster,
                     onNavigateTo = ::navigate
@@ -364,3 +371,23 @@ fun NavDisplay(startDestination: NavKey) {
         }
     )
 }
+
+// The backstack is written to saved state, where full apps exceed the binder transaction limit
+private fun StreamCluster.slim(): StreamCluster = copy(
+    apps = apps.map { app ->
+        App(
+            packageName = app.packageName,
+            id = app.id,
+            displayName = app.displayName,
+            developerName = app.developerName,
+            iconArtwork = app.iconArtwork,
+            size = app.size,
+            downloadString = app.downloadString,
+            labeledRating = app.labeledRating,
+            isFree = app.isFree,
+            containsAds = app.containsAds,
+            dependencies = app.dependencies,
+            source = app.source
+        )
+    }
+)
