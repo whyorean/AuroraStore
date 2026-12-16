@@ -140,7 +140,6 @@
     <string name="pref_filter_fdroid_summary">Ne provjeravaj ažuriranja za aplikacije instalirane s F-Droida</string>
     <string name="onboarding_permission_installer_desc">Dozvoli instaliranje aplikacija iz Aurora Store</string>
     <string name="onboarding_permission_installer">Dozvola programa za instalaciju</string>
-    <string name="onboarding_permission_esm">Upravljač eksterne memorije</string>
     <string name="onboarding_permission_esa_desc">Za spremanje APK proširenih datoteka (OBB) za veće aplikacije i igre.</string>
     <string name="onboarding_permission_esa">Pristup eksternoj memoriji</string>
     <string name="onboarding_welcome_select">Kako si\?</string>
@@ -310,7 +309,6 @@
     <string name="privacy_policy_subtitle">Saznaj kako Aurora Store koristi tvoje podatke</string>
     <string name="details_data_safety_title">Sigurnost podataka</string>
     <string name="pref_aurora_only">Filtriraj aplikacije iz drugih izvora</string>
-    <string name="toast_permission_installer_required">Najprije moraš dodijeliti dozvolu za instaliranje</string>
     <string name="action_uninstall_success">Uspješno deinstalirano</string>
     <string name="onboarding_permission_installer_legacy_desc">Dozvoli instaliranje aplikacija iz nepoznatih izvora</string>
     <string name="remove_dispenser_summary">Želiš li ukloniti dozator „<xliff:g id="url">%1$s</xliff:g>”?</string>

@@ -16,20 +16,17 @@ import android.util.Log
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.ActivityResultCallback
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.app.ActivityCompat
 import androidx.core.net.toUri
 import androidx.fragment.app.Fragment
 import com.aurora.extensions.TAG
+import com.aurora.extensions.canWriteObbs
 import com.aurora.extensions.checkManifestPermission
 import com.aurora.extensions.isDomainVerified
-import com.aurora.extensions.isExternalStorageAccessible
 import com.aurora.extensions.isIgnoringBatteryOptimizations
 import com.aurora.extensions.isOAndAbove
-import com.aurora.extensions.isRAndAbove
 import com.aurora.extensions.isSAndAbove
 import com.aurora.extensions.isTAndAbove
 import com.aurora.extensions.requiresObbDir
-import com.aurora.extensions.toast
 import com.aurora.gplayapi.model.App
 import com.aurora.store.BuildConfig
 import com.aurora.store.R
@@ -47,13 +44,7 @@ class PermissionProvider(private val fragment: Fragment) :
          */
         fun isPermittedToInstall(context: Context, app: App): Boolean {
             if (!isGranted(context, PermissionType.INSTALL_UNKNOWN_APPS)) return false
-            return when {
-                app.fileList.requiresObbDir() -> {
-                    return isGranted(context, PermissionType.STORAGE_MANAGER)
-                }
-
-                else -> true
-            }
+            return !app.fileList.requiresObbDir() || context.canWriteObbs()
         }
 
         /**
@@ -61,9 +52,9 @@ class PermissionProvider(private val fragment: Fragment) :
          */
         fun isGranted(context: Context, permissionType: PermissionType): Boolean =
             when (permissionType) {
-                PermissionType.EXTERNAL_STORAGE,
-                PermissionType.STORAGE_MANAGER -> {
-                    context.isExternalStorageAccessible()
+                PermissionType.EXTERNAL_STORAGE -> {
+                    isTAndAbove ||
+                        context.checkManifestPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE)
                 }
 
                 PermissionType.INSTALL_UNKNOWN_APPS -> {
@@ -109,17 +100,7 @@ class PermissionProvider(private val fragment: Fragment) :
                 )
             )
 
-            if (isRAndAbove) {
-                permissions.add(
-                    Permission(
-                        type = PermissionType.STORAGE_MANAGER,
-                        title = context.getString(R.string.onboarding_permission_esm),
-                        subtitle = context.getString(R.string.onboarding_permission_esa_desc),
-                        optional = false,
-                        isGranted = isGranted(context, PermissionType.STORAGE_MANAGER)
-                    )
-                )
-            } else {
+            if (!isTAndAbove) {
                 permissions.add(
                     Permission(
                         type = PermissionType.EXTERNAL_STORAGE,
@@ -197,28 +178,6 @@ class PermissionProvider(private val fragment: Fragment) :
                     }
                 }
 
-                PermissionType.STORAGE_MANAGER -> {
-                    if (!isGranted(context, PermissionType.INSTALL_UNKNOWN_APPS)) {
-                        context.toast(R.string.toast_permission_installer_required)
-                    } else {
-                        /*
-                         * I don't know why, but for storage manager permission on Android 11 & 12,
-                         * we need to request both permissions otherwise the permission is not granted,
-                         * even though OS says it is granted.
-                         */
-                        ActivityCompat.requestPermissions(
-                            fragment.requireActivity(),
-                            arrayOf(
-                                Manifest.permission.WRITE_EXTERNAL_STORAGE
-                            ),
-                            1
-                        )
-
-                        val intent = knownPermissions()[permissionType] ?: return
-                        intentLauncher.launch(intent)
-                    }
-                }
-
                 else -> {
                     val intent = knownPermissions()[permissionType] ?: return
                     intentLauncher.launch(intent)
@@ -238,9 +197,6 @@ class PermissionProvider(private val fragment: Fragment) :
 
     @SuppressLint("InlinedApi")
     private fun knownPermissions(): Map<PermissionType, Intent> = buildMap {
-        if (isRAndAbove) {
-            put(PermissionType.STORAGE_MANAGER, PackageUtil.getStorageManagerIntent(context))
-        }
         put(PermissionType.INSTALL_UNKNOWN_APPS, PackageUtil.getInstallUnknownAppsIntent())
         put(
             PermissionType.DOZE_WHITELIST,

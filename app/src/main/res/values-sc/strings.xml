@@ -343,7 +343,6 @@
     <string name="toast_clipboard_copied">Copiadu in punta de billete</string>
     <string name="toast_developer_setting_failed">Allughe sas impostatziones de isvilupu dae sas impostatziones de su dispositivu pro las abèrrere.</string>
     <string name="toast_permission_granted">Permissu frunidu</string>
-    <string name="toast_permission_installer_required">A primu depes frunire su permissu de s\'installadore</string>
     <string name="toast_spoof_applied">Simulatzione de su dispositivu aplicada.</string>
     <string name="toast_purchase_blocked">Sas còmporas de aplicatziones non sunt a disponimentu in sos contos anònimos.</string>
     <string name="toast_manual_unavailable">Su còdighe de sa versione chi ses pedende no est a disponimentu.</string>
@@ -443,7 +442,6 @@
     <string name="onboarding_welcome_select">Comente andat?</string>
     <string name="onboarding_permission_esa">Atzessu a sa memòria esterna</string>
     <string name="onboarding_permission_esa_desc">Pro sarvare sos archìvios de espansione de sos APK (OBB) pro sas aplicatziones e sos giogos mannos.</string>
-    <string name="onboarding_permission_esm">Gestore de sa memòria esterna</string>
     <string name="onboarding_permission_installer">Permissu de s\'installadore</string>
     <string name="onboarding_permission_installer_desc">Permite s\'installatzione de aplicatziones dae s\'Aurora Store</string>
     <string name="onboarding_permission_installer_legacy_desc">Permite s\'installatzione de aplicatziones dae fontes disconnotas</string>

@@ -134,7 +134,6 @@
     <string name="pref_common_extra">額外功能</string>
     <string name="onboarding_permission_installer_desc">允許從 Aurora Store 安裝應用程式</string>
     <string name="onboarding_permission_installer">安裝器權限</string>
-    <string name="onboarding_permission_esm">外部儲存管理</string>
     <string name="onboarding_permission_esa_desc">儲存大型應用程式與遊戲的 APK 擴展檔案 (OBBs)。</string>
     <string name="onboarding_permission_esa">外部儲存空間存取</string>
     <string name="onboarding_welcome_select">食飽未？</string>
@@ -337,7 +336,6 @@
     <string name="session_installer_subtitle">基於工作階段的安裝程式，用於安裝整合或分割的 APK</string>
     <string name="details_data_safety_title">資料安全</string>
     <string name="onboarding_permission_installer_legacy_desc">允許安裝來自未知來源的應用程式</string>
-    <string name="toast_permission_installer_required">您需要先授予安裝應用程式的權限</string>
     <string name="toast_fav_import_failed">無法匯入我的最愛！</string>
     <string name="toast_fav_export_failed">匯出我的最愛失敗！</string>
     <string name="toast_fav_import_success">已匯入我的最愛！</string>

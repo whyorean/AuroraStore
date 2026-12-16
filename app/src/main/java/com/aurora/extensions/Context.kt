@@ -158,13 +158,6 @@ fun Context.areNotificationsEnabled(): Boolean = when {
 fun Context.checkManifestPermission(permission: String): Boolean =
     ActivityCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED
 
-fun Context.isExternalStorageAccessible(): Boolean = when {
-    isTAndAbove -> Environment.isExternalStorageManager()
-    isRAndAbove -> Environment.isExternalStorageManager() &&
-        checkManifestPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE)
-    else -> checkManifestPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE)
-}
-
 /** Android 11+ mounts the OBB folder at process start, and only for apps allowed to install. */
 fun Context.canWriteObbs(): Boolean = when {
     isRAndAbove -> File(Environment.getExternalStorageDirectory(), "Android/obb").canWrite()

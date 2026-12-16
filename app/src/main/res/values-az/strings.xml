@@ -160,7 +160,6 @@
     <string name="onboarding_welcome_select">Nə etmək istəyirsiz?</string>
     <string name="onboarding_permission_esa">Xarici yaddaş girişi</string>
     <string name="onboarding_permission_esa_desc">Böyük tətbiqlər &amp; oyunlar üçün APK genişlətmə faylların (OBB) saxlamaq üçün.</string>
-    <string name="onboarding_permission_esm">Xarici yaddaş meneceri</string>
     <string name="onboarding_permission_installer">Quraşdırıcı icazəsi</string>
     <string name="pref_common_extra">Əlavələr</string>
     <string name="pref_filter_fdroid_title">F-Droid tətbiqlərini filtrlə</string>
@@ -300,7 +299,6 @@
     <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> yeniləmə var</string>
     <string name="notification_updates_available_desc_1"><xliff:g id="app_one_name"> %1$s</xliff:g> üçün yeni versiya var</string>
     <string name="google_play_store_desc">Google Play, eləcə də Google Play Store və keçmişdə Android Market kimi bilinir.</string>
-    <string name="toast_permission_installer_required">Əvvəlcə quraşdırıcı icazəsi verməlisiniz</string>
     <string name="toast_import_failed">Cihaz quruluşun idxal etmək olmadı</string>
     <string name="toast_proxy_invalid">Yanlış proxy URL, formatı yoxla!</string>
     <string name="pref_updates_check_frequency">Birbaşa yenilənmə tezliyi</string>

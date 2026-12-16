@@ -371,7 +371,6 @@
     <string name="toast_clipboard_copied">"Copied to clipboard"</string>
     <string name="toast_developer_setting_failed">Turn on developer settings from the device settings to open them.</string>
     <string name="toast_permission_granted">"Permission granted"</string>
-    <string name="toast_permission_installer_required">"You need to grant installer permission first"</string>
     <string name="toast_spoof_applied">Device spoof applied.</string>
     <string name="toast_purchase_blocked">"App purchases not available on anonymous accounts."</string>
     <string name="toast_manual_unavailable">"The version code you are requesting is unavailable."</string>
@@ -505,7 +504,6 @@
     <string name="onboarding_welcome_select">"How you doing?"</string>
     <string name="onboarding_permission_esa">"External storage access"</string>
     <string name="onboarding_permission_esa_desc">To save APK expansion files (OBBs) for large apps &amp; games.</string>
-    <string name="onboarding_permission_esm">"External storage manager"</string>
     <string name="onboarding_permission_installer">"Installer permission"</string>
     <string name="onboarding_permission_installer_desc">"Allow installing apps from Aurora Store"</string>
     <string name="onboarding_permission_installer_legacy_desc">"Allow installation of apps from unknown sources"</string>

@@ -166,7 +166,6 @@
     <string name="pref_install_delete_title">Elimina APK dopo l\'installazione</string>
     <string name="pref_install_delete_summary">Gli APK scaricati verranno eliminati immediatamente dopo l\'installazione</string>
     <string name="onboarding_permission_installer">Autorizzazione installatore</string>
-    <string name="onboarding_permission_esm">Gestore archiviazione esterna</string>
     <string name="onboarding_permission_esa">Accesso archiviazione esterna</string>
     <string name="onboarding_welcome_select">Come va\?</string>
     <string name="onboarding_title_welcome">Benvenuti</string>
@@ -351,7 +350,6 @@
     <string name="details_data_safety_title">Sicurezza dei dati</string>
     <string name="details_data_safety_subtitle">Privacy e pratiche di sicurezza dei dati dichiarate dallo sviluppatore</string>
     <string name="onboarding_permission_installer_legacy_desc">Consenti l\'installazione di app da fonti sconosciute</string>
-    <string name="toast_permission_installer_required">È necessario concedere prima il permesso di installazione</string>
     <string name="item_required">Obbligatorio</string>
     <string name="item_optional">Opzionale</string>
     <string name="action_uninstall_success">Disinstallato con successo</string>

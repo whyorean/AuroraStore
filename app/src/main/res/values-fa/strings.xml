@@ -207,7 +207,6 @@
     <string name="device_miui_extra">در صورت تمایل می توانید نصب کننده بومی را انتخاب کنید، اما پس از آن نمی توانید APKs های همراه (تقسیم شده) را نصب کنید، بنابراین انتخاب با شماست.</string>
     <string name="onboarding_welcome_select">حال شما چطور است؟</string>
     <string name="onboarding_permission_esa_desc">برای ذخیره بارگیری‌های (APKs و OBBs)، پیکربندی برون‌بری و درون‌ریزی به حافظه خارجی را انجام دهید.</string>
-    <string name="onboarding_permission_esm">مدیر ذخیره سازی خارجی</string>
     <string name="details_beta_delay">ثبت نام ممکن است کمی طول بکشد، می توانید بعداً وضعیت را بررسی کنید.</string>
     <string name="installer_am_unavailable">مدیریت برنامه را نصب کنید یا نصب کننده را تغییر دهید.</string>
     <string name="installer_root_unavailable">بدون دسترسی روت. آن را اعطا کنید یا نصب کننده را تغییر دهید.</string>

@@ -51,7 +51,6 @@
     <string name="pref_install_delete_title">احذف APK بعد التثبيت</string>
     <string name="pref_filter_fdroid_title">تصفية تطبيقات F-Droid</string>
     <string name="onboarding_permission_installer">إذن المثبت</string>
-    <string name="onboarding_permission_esm">مدير التخزين الخارجي</string>
     <string name="onboarding_permission_esa">الوصول إلى وحدة التخزين الخارجية</string>
     <string name="onboarding_welcome_select">كيف حالك؟</string>
     <string name="onboarding_title_welcome">أهلًا وسهلًا</string>
@@ -365,7 +364,6 @@
     <string name="details_data_safety_subtitle">خصوصية البيانات والممارسات الأمنية التي أعلنها المطور</string>
     <string name="onboarding_permission_installer_legacy_desc">السماح بتركيب التطبيقات من مصادر مجهولة</string>
     <string name="item_optional">الاختياري</string>
-    <string name="toast_permission_installer_required">عليك أن تمنح المثبت الإذن أولاً</string>
     <string name="force_restart_title">أعد تشغيل متجر أورورا</string>
     <string name="force_restart_summary">يجب إعادة تشغيل متجر أورورا لتطبيق الإعدادات التي تم تغييرها حديثًا</string>
     <string name="export_app_title">مصدِّر الملفات</string>

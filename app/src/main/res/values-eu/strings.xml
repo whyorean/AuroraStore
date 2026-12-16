@@ -57,7 +57,6 @@
     <string name="pref_filter_fdroid_summary">Ez egiaztatu F-Droid-etik instalatutako aplikazioen eguneraketak</string>
     <string name="onboarding_permission_installer_desc">Aurora Store-ri aplikazioak instalatzeko baimena eman</string>
     <string name="onboarding_permission_installer">Instalatzailearen baimena</string>
-    <string name="onboarding_permission_esm">Kanpoko memoriaren gestorea</string>
     <string name="onboarding_permission_esa_desc">Deskargak gordetzeko (APK-k eta OBB-ak), konfigurazioa esportatu eta inportatu kanpo memoriara.</string>
     <string name="onboarding_permission_esa">Kanpoko memoriarako sarbidea</string>
     <string name="onboarding_welcome_select">Zer moduz zaude\?</string>
@@ -351,7 +350,6 @@
     <string name="action_request_analysis">Eskatu azterketa berria</string>
     <string name="details_data_safety_subtitle">Garatzaileak deklaratutako datuen pribatutasun eta segurtasun praktikak</string>
     <string name="details_data_safety_title">Datuen segurtasuna</string>
-    <string name="toast_permission_installer_required">Lehenik instalatzailearen baimena eman behar duzu</string>
     <string name="pref_updates_auto_notify">Egiaztatu eta jakinarazi eskuragarri dauden eguneraketak</string>
     <string name="pref_updates_auto_install">Egiaztatu eta instalatu eskuragarri dauden eguneraketak automatikoki</string>
     <string name="check_connectivity">Egiaztatu Interneteko konexioa</string>

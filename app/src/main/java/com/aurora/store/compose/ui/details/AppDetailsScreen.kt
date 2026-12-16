@@ -414,7 +414,10 @@ private fun ScreenContentApp(
     }
 
     if (showRestartDialog) {
-        ForceRestartDialog(onConfirm = onForceRestart)
+        ForceRestartDialog(
+            onConfirm = onForceRestart,
+            onDismiss = { showRestartDialog = false }
+        )
     }
 
     fun onNavigateBack() {
@@ -459,10 +462,13 @@ private fun ScreenContentApp(
             isChecking = false
             val requiredPermissions = setOfNotNull(
                 PermissionType.INSTALL_UNKNOWN_APPS,
-                if (app.fileList.requiresObbDir()) PermissionType.STORAGE_MANAGER else null,
                 if (app.fileList.requiresObbDir()) PermissionType.EXTERNAL_STORAGE else null
             )
-            showExtraPane(Screen.PermissionRationale(requiredPermissions = requiredPermissions))
+            if (requiredPermissions.all { isGranted(context, it) }) {
+                showRestartDialog = true
+            } else {
+                showExtraPane(Screen.PermissionRationale(requiredPermissions = requiredPermissions))
+            }
         }
     }
 
@@ -906,14 +912,8 @@ private fun ScreenContentApp(
 
         is Screen.PermissionRationale -> PermissionRationaleScreen(
             requiredPermissions = screen.requiredPermissions,
-            onPermissionCallback = { type ->
-                val isStoragePermission = type == PermissionType.EXTERNAL_STORAGE ||
-                    type == PermissionType.STORAGE_MANAGER
-                if (isStoragePermission && isGranted(context, type)) {
-                    showRestartDialog = true
-                } else {
-                    onInstall()
-                }
+            onPermissionCallback = {
+                if (screen.requiredPermissions.all { isGranted(context, it) }) onInstall()
             }
         )
 

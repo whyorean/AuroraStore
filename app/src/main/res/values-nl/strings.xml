@@ -88,7 +88,6 @@
     <string name="pref_common_extra">Extra\'s</string>
     <string name="onboarding_permission_installer_desc">Sta installeren van apps met Aurora Store toe</string>
     <string name="onboarding_permission_installer">Installatierecht</string>
-    <string name="onboarding_permission_esm">Beheerder externe opslag</string>
     <string name="onboarding_permission_esa_desc">Voor het opslaan van APK-extensiebestanden (OBB\'s) voor grote apps en spellen</string>
     <string name="onboarding_permission_esa">Toegang externe opslag</string>
     <string name="onboarding_welcome_select">Hoe gaat het met je?</string>
@@ -298,7 +297,6 @@
     <string name="details_compatibility_gms_required_subtitle">Mogelijk moet je de eigen bibliotheek van Google of een FOSS-herimplementatie zoals microG installeren.</string>
     <string name="onboarding_permission_installer_legacy_desc">Sta installeren van apps vanuit onbekende bronnen</string>
     <string name="toast_app_unavailable">App niet beschikbaar voor jouw apparaat</string>
-    <string name="toast_permission_installer_required">Je moet eerst het installatierecht toestaan</string>
     <string name="session_installer_subtitle">Sessie-gebaseerde installatiemethode voor gebundelde/gesplitste APK\'s</string>
     <string name="services_installer_subtitle">Installatiemethode voor achtergrondinstallaties</string>
     <string name="am_installer_subtitle">Volledig uitgeruste open bron pakketbeheerder</string>

@@ -71,7 +71,6 @@ import kotlinx.coroutines.launch
 // The permission screen leaves out those the running Android version doesn't have
 private val obbPermissions = setOf(
     PermissionType.INSTALL_UNKNOWN_APPS,
-    PermissionType.STORAGE_MANAGER,
     PermissionType.EXTERNAL_STORAGE
 )
 

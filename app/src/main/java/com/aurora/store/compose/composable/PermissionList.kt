@@ -34,7 +34,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.tooling.preview.datasource.LoremIpsum
 import androidx.core.net.toUri
-import com.aurora.extensions.isRAndAbove
 import com.aurora.extensions.isTAndAbove
 import com.aurora.extensions.toast
 import com.aurora.store.BuildConfig
@@ -67,9 +66,6 @@ fun PermissionList(
 
     @SuppressLint("InlinedApi", "BatteryLife")
     val intentMap = buildMap {
-        if (isRAndAbove) {
-            put(PermissionType.STORAGE_MANAGER, PackageUtil.getStorageManagerIntent(context))
-        }
         put(PermissionType.INSTALL_UNKNOWN_APPS, PackageUtil.getInstallUnknownAppsIntent())
         put(
             PermissionType.DOZE_WHITELIST,
@@ -100,15 +96,7 @@ fun PermissionList(
     )
     val permissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission(),
-        onResult = {
-            when (permissionRequested) {
-                PermissionType.STORAGE_MANAGER -> {
-                    intentLauncher.launch(intentMap[PermissionType.STORAGE_MANAGER]!!)
-                }
-
-                else -> onResult()
-            }
-        }
+        onResult = { onResult() }
     )
 
     fun requestPermission(type: PermissionType) {
@@ -122,14 +110,6 @@ fun PermissionList(
                 PermissionType.POST_NOTIFICATIONS -> {
                     if (isTAndAbove) {
                         permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-                    }
-                }
-
-                PermissionType.STORAGE_MANAGER -> {
-                    if (!isGranted(context, PermissionType.INSTALL_UNKNOWN_APPS)) {
-                        context.toast(R.string.toast_permission_installer_required)
-                    } else {
-                        permissionLauncher.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
                     }
                 }
 

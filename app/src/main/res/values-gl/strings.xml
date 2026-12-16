@@ -36,7 +36,6 @@
     <string name="pref_common_extra">Extras</string>
     <string name="onboarding_permission_installer_desc">Permitir instalación de aplicacións desde a Aurora Store</string>
     <string name="onboarding_permission_installer">Permisos do Instalador</string>
-    <string name="onboarding_permission_esm">Xestor de Almacenamento Externo</string>
     <string name="onboarding_permission_esa_desc">Para gardar arquivos de expansión APK (OBBs) de aplicacións e xogos grandes.</string>
     <string name="onboarding_permission_esa">Acceso ao almacenamento externo</string>
     <string name="onboarding_welcome_select">Como está\?</string>
@@ -304,7 +303,6 @@
     <string name="title_app_settings">Axustes da aplicación</string>
     <string name="title_favourites_manager">Aplicacións favoritas</string>
     <string name="toast_app_unavailable">Aplicación non dispoñible para o teu dispositivos</string>
-    <string name="toast_permission_installer_required">Primeiro debes otorgar permisos de instalación</string>
     <string name="toast_proxy_invalid">URL do proxy non valida, comproba o formato!</string>
     <string name="toast_proxy_success">Proxy configurado correctamente</string>
     <string name="toast_proxy_failed">Erro ao establecer o proxy</string>

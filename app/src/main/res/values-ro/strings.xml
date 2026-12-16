@@ -55,7 +55,6 @@
     <string name="dialog_desc_native_split">Nu poți instala aplicații incluse (divizate) prin intermediul programului de instalare nativ. Schimbă programul de instalare la Sesiune, Servicii sau Root.</string>
     <string name="onboarding_welcome_select">Ce mai faci\?</string>
     <string name="onboarding_permission_esa">Acces la stocare</string>
-    <string name="onboarding_permission_esm">Manager de stocare externă</string>
     <string name="action_copy_link">Copiază link-ul</string>
     <string name="action_blacklist_add">Adaugă la lista neagră</string>
     <string name="action_grant">Acordă</string>
@@ -361,7 +360,6 @@
     <string name="action_logout_confirmation_message">Sunteți sigur(ă) că vreți să vă deconectați?</string>
     <string name="check_updates">Verifică actualizări</string>
     <string name="details_data_safety_title">Siguranța datelor</string>
-    <string name="toast_permission_installer_required">Mai întâi trebuie să acorzi permisiunea instalatorului</string>
     <string name="item_required">Necesar</string>
     <string name="item_optional">Opțional</string>
     <string name="details_data_safety_subtitle">Practici privind confidențialitatea și securitatea datelor declarate de producător</string>

@@ -267,7 +267,6 @@
     <string name="onboarding_title_permissions">Дазволы</string>
     <string name="onboarding_title_welcome">Вітаем</string>
     <string name="onboarding_permission_esa_desc">Для захавання файлаў з пашырэннем APK (OBB) для вялікі праграм і гульняў.</string>
-    <string name="onboarding_permission_esm">Менеджар знешняга сховішча</string>
     <string name="onboarding_permission_notifications">Апавяшчэнні</string>
     <string name="notification_channel_export">Апавяшчэнне аб экспарце праграмы</string>
     <string name="notification_channel_install">Апавяшчэнне аб усталяванні</string>
@@ -290,7 +289,6 @@
     <string name="toast_apk_whitelisted">У белым спісе</string>
     <string name="toast_app_unavailable">Праграма недаступна на гэтай прыладзе</string>
     <string name="toast_permission_granted">Дазвол атрыманы</string>
-    <string name="toast_permission_installer_required">Спачатку неабходна даць неабходныя дазволы ўсталёўшчыку</string>
     <string name="toast_spoof_applied">Прыменена падмена прылады.</string>
     <string name="toast_manual_available">Віншуем! Даступны код запытанай версіі. Пачалося спампоўванне.</string>
     <string name="toast_rated_success">Ацэнка адпраўлена. Можа спатрэбіцца пэўны час перад тым, як яна будзе паказана</string>

@@ -200,7 +200,6 @@
     <string name="pref_common_extra">Extrat</string>
     <string name="onboarding_permission_installer_desc">Hyväksy sovellusten asentaminen Aurora Storen kautta</string>
     <string name="onboarding_permission_installer">Asentajan käyttöoikeus</string>
-    <string name="onboarding_permission_esm">Ulkoisen tallennustilan hallinta</string>
     <string name="onboarding_permission_esa_desc">Isojen sovellusten ja pelien APK-laajennuspakettien (OBB) tallentamiseen.</string>
     <string name="onboarding_permission_esa">Ulkoisen tallennustilan käyttö</string>
     <string name="onboarding_welcome_select">Miten menee\?</string>
@@ -325,7 +324,6 @@
     <string name="authentication_required_title">Todennus vaaditaan</string>
     <string name="action_unarchive">Lopeta arkistointi</string>
     <string name="toast_app_unavailable">Sovellus ei ole saatavilla laitteellesi</string>
-    <string name="toast_permission_installer_required">Sinun täytyy myöntää Asennuslupa ensin</string>
     <string name="pref_updates_check_frequency">Automaattipäivitysten tiheys</string>
     <string name="am_installer_subtitle">Täysiominaisuuksinen avoimen lähdekoodin pakettimanageri</string>
     <string name="pref_updates_check_frequency_desc">Kuinka usein Aurora Store tarkistaa päivitykset.</string>

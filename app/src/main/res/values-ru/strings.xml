@@ -177,7 +177,6 @@
     <string name="pref_filter_fdroid_summary">Не проверять обновления для приложений установленных из F-Droid</string>
     <string name="onboarding_permission_installer_desc">Разрешить установку приложений из Aurora Store</string>
     <string name="onboarding_permission_installer">Разрешения установщика</string>
-    <string name="onboarding_permission_esm">Менеджер внешнего хранилища</string>
     <string name="onboarding_permission_esa_desc">Для сохранения файлов с расширением APK (OBB) для больших приложений и игр.</string>
     <string name="onboarding_permission_esa">Доступ к внешнему хранилищу</string>
     <string name="onboarding_welcome_select">Как дела\?</string>
@@ -364,7 +363,6 @@
     <string name="export_app_summary">Подождите, экспортируем ваш файл</string>
     <string name="force_restart_title">Перезапустить Aurora Store</string>
     <string name="onboarding_permission_installer_legacy_desc">Разрешать установку приложений из неизвестных источников</string>
-    <string name="toast_permission_installer_required">Сначала вам необходимо предоставить разрешение установщику</string>
     <string name="item_required">Обязательно</string>
     <string name="item_optional">Не обязательно</string>
     <string name="details_data_safety_title">Безопасность данных</string>

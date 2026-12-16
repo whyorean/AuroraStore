@@ -96,7 +96,6 @@ Please visit [Aurora Wiki](https://gitlab.com/AuroraOSS/AuroraStore/-/wikis/home
 - `android.permission.FOREGROUND_SERVICE` to download apps without interruption
 - `android.permission.FOREGROUND_SERVICE_DATA_SYNC` to download apps without interruption
 - `android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` to auto-update apps without interruption (optional)
-- `android.permission.MANAGE_EXTERNAL_STORAGE` to access the OBB directory to download APK expansion files for games or large apps
 - `android.permission.READ_EXTERNAL_STORAGE` to access the OBB directory to download APK expansion files for games or large apps
 - `android.permission.WRITE_EXTERNAL_STORAGE` to access the OBB directory to download APK expansion files for games or large apps
 - `android.permission.QUERY_ALL_PACKAGES` to check updates for all installed apps

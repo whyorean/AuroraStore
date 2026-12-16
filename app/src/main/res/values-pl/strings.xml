@@ -144,7 +144,6 @@
     <string name="pref_ui_title">Dostosowywanie</string>
     <string name="onboarding_permission_installer_desc">Zezwól na instalację aplikacji z Aurora Store</string>
     <string name="onboarding_permission_installer">Uprawnienia instalatora</string>
-    <string name="onboarding_permission_esm">Menedżer pamięci zewnętrznej</string>
     <string name="onboarding_permission_esa_desc">Do zapisu rozszerzeń APK (plików OBB) dla dużych gier i aplikacji</string>
     <string name="onboarding_permission_esa">Dostęp do pamięci zewnętrznej</string>
     <string name="onboarding_title_permissions">Uprawnienia</string>
@@ -364,7 +363,6 @@
     <string name="item_optional">Opcjonalne</string>
     <string name="about_aurora_store_summary">Aurora Store umożliwia wyszukiwanie i pobieranie aplikacji z oficjalnego sklepu Google Play. Możesz przeglądać opisy aplikacji, zrzuty ekranu, aktualizacje, komentarze innych użytkowników oraz pobierać pliki APK bezpośrednio z Google Play na swoje urządzenie. Aby korzystać z Aurora Store, musisz przy pierwszym uruchomieniu i konfiguracji Aurora Store zalogować się na konto Google Play.\n\nW przeciwieństwie do tradycyjnego sklepu z aplikacjami, Aurora Store nie jest właścicielem, nie licencjonuje ani nie dystrybuuje żadnych aplikacji. Wszystkie aplikacje, ich opisy, zrzuty ekranu oraz inna zawartość w Aurora Store są dostępne, pobierane i/lub wyświetlane bezpośrednio z Google Play. Aurora Store działa jak drzwi lub przeglądarka, umożliwiając zalogowanie się do konta Google Play i znalezienie aplikacji w Google Play.\n\nNależy pamiętać, że Aurora Store nie jest zatwierdzony, sponsorowany ani autoryzowany przez Google, Google Play, aplikacje pobrane za pośrednictwem Aurora Store ani żadnych twórców aplikacji. Aurora Store nie ma z nimi żadnego związku, współpracy ani powiązania.</string>
     <string name="details_data_safety_title">Bezpieczeństwo danych</string>
-    <string name="toast_permission_installer_required">Najpierw musisz przyznać uprawnienia instalatorowi</string>
     <string name="details_data_safety_subtitle">Praktyki dotyczące prywatności i bezpieczeństwa danych zadeklarowane przez dewelopera</string>
     <string name="force_restart_title">Uruchom ponownie Aurora Store</string>
     <string name="force_restart_summary">Aby zastosować nowe ustawienia, należy uruchomić ponownie Aurora Store</string>

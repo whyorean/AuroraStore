@@ -338,7 +338,6 @@
     <string name="toast_clipboard_copied">Kinopya sa clipboard</string>
     <string name="toast_developer_setting_failed">Buksan ang developer settings na galing sa device settings upang mabuksan.</string>
     <string name="toast_permission_granted">Nabigyan ng pahintulot</string>
-    <string name="toast_permission_installer_required">Kailangan mo muna mabigyan ng pahintulot ang installer</string>
     <string name="toast_spoof_applied">Ang device spoof ay nailagay.</string>
     <string name="toast_purchase_blocked">Ang mga app na nabili ay hindi maari sa mga anonymous na accounts.</string>
     <string name="toast_manual_unavailable">Ang bersyon na code na iyong ninanais ay hindi nagpapakita.</string>
@@ -438,7 +437,6 @@
     <string name="onboarding_welcome_select">Kamusta na ikaw?</string>
     <string name="onboarding_permission_esa">External na storage access</string>
     <string name="onboarding_permission_esa_desc">Upang ma-save ang APK expansion files (OBB) para sa mga malaking app at laro.</string>
-    <string name="onboarding_permission_esm">External na storage manager</string>
     <string name="onboarding_permission_installer">Pahintulot ng installer</string>
     <string name="onboarding_permission_installer_desc">Payagan na mag-install ng mga app na galing sa Aurora Store</string>
     <string name="onboarding_permission_installer_legacy_desc">Payagan ang pag install ng mga app sa unknown sources</string>

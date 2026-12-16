@@ -192,7 +192,6 @@
     <string name="installer_status_failure_incompatible">අනනුකූල යෙදුමකි</string>
     <string name="device_miui_title">MIUI අනාවරණය විය!</string>
     <string name="onboarding_permission_select">අවුරෝරා ස්ටෝර් සඳහා පහත අවසර වුවමනාය</string>
-    <string name="onboarding_permission_esm">බාහිර ආචයන කළමණාකරු</string>
     <string name="spoof_apply">රැවටීම යෙදීමට නැවත පිවිසෙන්න</string>
     <string name="action_grant">ප්‍රදානය</string>
     <string name="insecure_anonymous_apply">වෙනස්කම් යෙදීමට ඔබ යළි-පිවිස යෙදුම නැවත ඇරඹිය යුතුය.</string>
