@@ -1,0 +1,8 @@
+• Fix app details and library failing to load after a Play change
+• Install apps silently through Dhizuku
+• No longer asks for all files access
+• Fix updates for games with OBB files, also in the background
+• Fix a crash when leaving the app from an expanded list
+• Show in-app purchases and release date on details again
+• Load Plexus compatibility ratings on newer devices again
+• Translation updates

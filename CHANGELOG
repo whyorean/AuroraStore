@@ -1,3 +1,13 @@
+Changelog : v4.8.6 (78)
+• Fix app details and library failing to load after a Play change
+• Install apps silently through Dhizuku
+• No longer asks for all files access
+• Fix updates for games with OBB files, also in the background
+• Fix a crash when leaving the app from an expanded list
+• Show in-app purchases and release date on details again
+• Load Plexus compatibility ratings on newer devices again
+• Translation updates
+
 Changelog : v4.8.5 (77)
 • Smaller updates via Play binary patches
 • Updates show release date, version change and patch size

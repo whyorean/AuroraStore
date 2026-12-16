@@ -65,8 +65,8 @@ configure<ApplicationExtension> {
             version = release(37)
         }
 
-        versionCode = 77
-        versionName = "4.8.5"
+        versionCode = 78
+        versionName = "4.8.6"
 
         testInstrumentationRunner = "com.aurora.store.HiltInstrumentationTestRunner"
         testInstrumentationRunnerArguments["disableAnalytics"] = "true"
