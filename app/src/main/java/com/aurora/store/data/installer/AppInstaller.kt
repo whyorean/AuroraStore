@@ -108,14 +108,7 @@ class AppInstaller @Inject constructor(
             getDhizukuInstallerInfo(context)
         )
 
-        /**
-         * The Dhizuku entry is listed whenever a provider app is around: a live
-         * Dhizuku (which also covers compatible providers serving under another
-         * package) or at least the official app installed. An installed but
-         * inactive, outdated or not-yet-authorized Dhizuku therefore keeps its
-         * entry, mirroring how the Shizuku entry appears once Shizuku is
-         * installed; usability is only decided when the entry is selected.
-         */
+        // Listed even when inactive or outdated; selecting it then explains what is missing
         private fun getDhizukuInstallerInfo(context: Context): InstallerInfo? {
             if (!isOAndAbove) return null
 
@@ -229,15 +222,14 @@ class AppInstaller @Inject constructor(
         }
 
         /**
-         * Records a Dhizuku install, which the system attributes to Dhizuku no matter
-         * which client asked for it, as Aurora's. Keyed by first install time so a
-         * later reinstall by anything else no longer matches.
+         * Records a Dhizuku install, which the system attributes to the app serving Dhizuku, as
+         * Aurora's. Keyed by that app too, so a later update by anything else no longer matches.
          */
         @Synchronized
         fun recordDhizukuAttributedInstall(context: Context, packageName: String) {
-            val key = playAttributedKey(context, packageName) ?: return
+            val key = dhizukuAttributedKey(context, packageName) ?: return
             val others = Preferences.getStringSet(context, PREFERENCE_DHIZUKU_ATTRIBUTED_INSTALLS)
-                .filterNot { it.substringBeforeLast('/') == packageName }
+                .filterNot { it.substringBefore('/') == packageName }
             Preferences.putStringSet(
                 context,
                 PREFERENCE_DHIZUKU_ATTRIBUTED_INSTALLS,
@@ -246,8 +238,14 @@ class AppInstaller @Inject constructor(
         }
 
         fun isDhizukuAttributedInstall(context: Context, packageName: String): Boolean {
-            val key = playAttributedKey(context, packageName) ?: return false
+            val key = dhizukuAttributedKey(context, packageName) ?: return false
             return key in Preferences.getStringSet(context, PREFERENCE_DHIZUKU_ATTRIBUTED_INSTALLS)
+        }
+
+        private fun dhizukuAttributedKey(context: Context, packageName: String): String? {
+            val installKey = playAttributedKey(context, packageName) ?: return null
+            val owner = context.packageManager.getUpdateOwnerPackageNameCompat(packageName)
+            return owner?.let { "$installKey/$it" }
         }
 
         private fun playAttributedKey(context: Context, packageName: String): String? = try {

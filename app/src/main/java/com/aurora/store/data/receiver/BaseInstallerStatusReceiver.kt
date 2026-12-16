@@ -65,10 +65,6 @@ abstract class BaseInstallerStatusReceiver : BroadcastReceiver() {
                 // No post-install steps for shared libraries
                 if (PackageUtil.isSharedLibrary(context, packageName)) return
 
-                // Dhizuku installs are attributed to Dhizuku itself, so record
-                // Aurora's here: this broadcast is delivered by the system even
-                // when the process did not survive the install, unlike the
-                // installer's in-memory session callback.
                 if (intent.getBooleanExtra(EXTRA_DHIZUKU_INSTALL, false)) {
                     AppInstaller.recordDhizukuAttributedInstall(context, packageName)
                 }
@@ -96,11 +92,7 @@ abstract class BaseInstallerStatusReceiver : BroadcastReceiver() {
 
                 postStatus(status, packageName, extra, context)
 
-                // A shared library installed on behalf of another package
-                // reports under its own name, which no download record
-                // matches; the owning package would stay at "installing"
-                // forever, so mirror the result onto it, keeping the
-                // system's error details.
+                // No download matches a shared library, so its failure goes to the app needing it
                 val mainPackageName = intent.getStringExtra(EXTRA_MAIN_PACKAGE_NAME)
                 if (mainPackageName != null && mainPackageName != packageName) {
                     AuroraApp.enqueuedInstalls.remove(mainPackageName)

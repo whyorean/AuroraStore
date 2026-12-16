@@ -53,11 +53,9 @@ object CertUtil {
         if (owner == PACKAGE_NAME_PLAY_STORE) {
             return AppInstaller.isPlayAttributedInstall(context, packageName)
         }
-        // Every Dhizuku client's installs are attributed to Dhizuku itself,
-        // so Dhizuku alone proves nothing either
-        if (owner == DhizukuInstaller.DHIZUKU_PACKAGE_NAME) {
-            return AppInstaller.isDhizukuAttributedInstall(context, packageName)
-        }
+        // Dhizuku is the installer for all of its clients, so only Aurora's own record counts
+        if (AppInstaller.isDhizukuAttributedInstall(context, packageName)) return true
+        if (owner == DhizukuInstaller.DHIZUKU_PACKAGE_NAME) return false
         return AppInstaller.getAvailableInstallersInfo(context, rootAccess = false)
             .any { owner in it.installerPackageNames }
     }
