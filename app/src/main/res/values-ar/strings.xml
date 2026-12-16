@@ -661,4 +661,8 @@
     <string name="authentication_required_update_check">البحث عن المستجدات يحتاج إلى حساب موقّع في \"غوغل بلاي\"، جلسات مجهولة لا يمكن التحقق منها بعد.</string>
     <string name="pref_ui_appearance">المظهر</string>
     <string name="action_unfavourite">أزِل من المفضلات</string>
+    <string name="download_version_unavailable">الإصدار %1$d غير متوفر لهذا الجهاز</string>
+    <string name="download_signing_key_rotated">سجّل الدخول بحساب Google لتحديث هذا التطبيق: فقد تغيّر مفتاح التوقيع الخاص به، ولا تدعم التنزيلات المجهولة ذلك</string>
+    <string name="installer_status_aborted">تم إلغاء التثبيت</string>
+    <string name="pref_updates_warn_permissions">التنبيه بشأن الأذونات الجديدة في تحديثات التطبيقات</string>
 </resources>

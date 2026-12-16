@@ -1,0 +1,9 @@
+• Actualizaciones más ligeras con parches binarios de Play
+• Muestra fecha, cambio de versión y tamaño del parche
+• Retiene actualizaciones con nuevos permisos
+• Ficha de Play, permisos agrupados y respuestas en detalles
+• Selección múltiple de favoritos y desinstalación
+• Actualizaciones silenciosas en Android 17+ y control de espacio
+• Ordena descargas; elige idioma de app y Play en un sitio
+• Arreglos en bucles de sesión, root/Shizuku y autoactualización
+• Traducciones actualizadas

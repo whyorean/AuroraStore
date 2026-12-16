@@ -603,8 +603,7 @@
     </plurals>
     <string name="details_ratings_title_hint">Titull shqyrtimi</string>
     <string name="status_installed">I instaluar</string>
-    <string name="remove_dispenser_title">Hiq shpërndarësit?</string>
-    <string name="remove_dispenser_summary">Dëshironi ta hiqni shpërndarësin \"<xliff:g id="url">%1$s</xliff:g>\"?</string>
+    <string name="remove_dispenser_summary">Dëshironi të hiqet distributori \"<xliff:g id="url">%1$s</xliff:g>\"?</string>
     <string name="account_exists">Llogaria është shtuar tashmë</string>
     <string name="action_update_anyway">Përditësoje sido qoftë</string>
     <string name="exodus_report_history">Historik versionesh</string>
@@ -623,4 +622,58 @@
     <string name="action_unfavourite">Hiqe prej të parapëlqyerish</string>
     <string name="action_free_up_space">Lironi hapësirë</string>
     <string name="download_version_unavailable">Versioni %1$d s’është i passhëm për këtë pajisje</string>
+    <string name="remove_dispenser_title">Të hiqet distributori?</string>
+    <string name="download_signing_key_rotated">Që të përditësohet ky aplikacion, bëni hyrjen me një llogari Google: kyçi i nënshkrimit për të ka ndryshuar dhe shkarkimet anonime s’mund ta trajtojnë këtë</string>
+    <string name="installer_provider">%1$s · Shërbyer nga %2$s</string>
+    <string name="installer_status_aborted">Instalimi u anulua</string>
+    <string name="pref_updates_warn_permissions">Sinjalizo rreth lejesh të reja në përditësime aplikacionesh</string>
+    <string name="pref_updates_warn_permissions_desc">Shfaq një sinjalizim para përditësimit, kur versioni i ri lyp leje që s’gjendeshin te versioni i instaluar</string>
+    <string name="permission_warning_title">Lypset leje të reja</string>
+    <string name="permission_warning_desc">Ky përditësim lyp leje që versioni i instaluar s’i ka:</string>
+    <plurals name="updates_skipped_new_permissions">
+        <item quantity="one">U anashkalua %1$d përditësim që lyp leje të reja</item>
+        <item quantity="other">U anashkaluan %1$d përditësime që lypin leje të reja</item>
+    </plurals>
+    <string name="insufficient_storage_title">Pa hapësirë të mjaftueshme</string>
+    <string name="insufficient_storage_desc">%1$s lyp %2$s, por ka vetëm %3$s.</string>
+    <string name="insufficient_storage_hint">Lironi %1$s dhe riprovoni.</string>
+    <string name="permission_new">E re</string>
+    <plurals name="installed_selected">
+        <item quantity="one">%1$d i përzgjedhur</item>
+        <item quantity="other">%1$d të përzgjedhur</item>
+    </plurals>
+    <string name="title_languages">Gjuhë</string>
+    <string name="language_selected">Gjuhët tuaja</string>
+    <string name="language_primary">Aplikacion dhe gjuhë Google Play parësore</string>
+    <string name="language_secondary">Kartela ekstra gjuhësh</string>
+    <string name="language_add">Shtoni një gjuhë</string>
+    <string name="language_remove">Hiqe gjuhën</string>
+    <string name="language_search_hint">Kërkoni gjuhë, ose rajon</string>
+    <string name="language_no_results">S’u gjet gjuhë apo rajon që përkon</string>
+    <string name="details_play_listing">Në Google Play</string>
+    <string name="details_top_chart">%1$s në %2$s</string>
+    <string name="action_continue">Vazhdo</string>
+    <string name="app_links_owned_title">Luaj lidhje të hapura në %1$s</string>
+    <string name="app_links_owned_desc">Android-i s’do ta lejojë Aurora Store-in të marrë lidhje që %1$s ka evrifikuar. Për këtë, sa pari çaktivizoni “Hap lidhje të mbuluara”, mandej akordojani këtë Aurora Store-it.</string>
+    <string name="app_links_owned_open">Hap rregullimet</string>
+    <string name="review_developer_reply">Përgjigje nga zhvilluesi</string>
+    <string name="permission_group_system">Sistem Android</string>
+    <string name="permission_group_google">Google</string>
+    <string name="permission_group_other">Tjetër</string>
+    <string name="session_rejected">Google Play vazhdon të mos e pranojë këtë sesion. Nëse po përdorni një VPN, provoni një tjetër shërbyes, mandej ribëni hyrjen.</string>
+    <string name="pref_ui_appearance">Dukje</string>
+    <string name="status_awaiting_install">Po pritet për ripohim</string>
+    <string name="notification_install_prompt_pending">Prekeni, që të përfundojë instalimi</string>
+    <string name="notification_none">S’ka ç’shihet këtu</string>
+    <string name="authentication_required_update_check">Kontrollimi për përditësime lyp një llogari Google Play në të cilën është bërë hyrja; sesionet anonime ende s’mund të bëjnë kontrolle në masë.</string>
+    <string name="details_more_files">Kartela</string>
+    <plurals name="insufficient_storage_desc_multiple">
+        <item quantity="one">%1$d aplikacion lyp %2$s, por ka vetëm %3$s.</item>
+        <item quantity="other">%1$d aplikacione lypin %2$s, por ka vetëm %3$s.</item>
+    </plurals>
+    <string name="download_sort_date_downloaded">Datë shkarkimi</string>
+    <string name="toast_beta_left">E braktisët programin beta</string>
+    <string name="google_login_timeout">Google s’u përgjigj në kohë. Ju lutemi, ribëni hyrjen.</string>
+    <string name="toast_spoof_import_invalid">Formësim i pavlefshëm pajisjeje, fusha që mungojnë, ose janë të formësuara keq</string>
+    <string name="toast_beta_failed">S’u përditësua dot regjistrimi për versionin beta</string>
 </resources>
