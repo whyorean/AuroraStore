@@ -1,0 +1,10 @@
+• Kisebb frissítések Play javítócsomagokkal
+• Frissítési dátum, verzió és méret megjelenítése
+• Új engedélyeket kérő frissítések visszatartása
+• Play-adatlap és fejlesztői válaszok
+• Több alkalmazás egyidejű kedvencekhez adása és törlése
+• Csendes frissítés Android 17+-on
+• Tárhelyellenőrzés letöltés előtt
+• Letöltések és nyelvek kezelése egy helyen
+• Bejelentkezési, root/Shizuku- és önfrissítési hibák javítása
+• Fordítások frissítése

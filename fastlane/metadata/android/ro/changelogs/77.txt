@@ -1,0 +1,9 @@
+• Actualizări mai mici prin patch-uri binare din Play
+• Actualizările afișează data lansării, modificarea versiunii și dimensiunea patch-ului
+• Amânarea actualizărilor care solicită permisiuni noi
+• Listă din Play, permisiuni grupate și răspunsuri ale dezvoltatorilor în detalii
+• Selectare multiplă a aplicațiilor favorite și dezinstalare pentru aplicațiile instalate
+• Actualizări silențioase pe Android 17+ și verificare a spațiului de stocare înainte de descărcări
+• Sortarea descărcărilor; alegerea aplicației și a limbilor din Play dintr-un singur loc
+• Remedierea problemelor legate de buclele de autentificare, instalările root/Shizuku și actualizările automate
+• Actualizări ale traducerilor
