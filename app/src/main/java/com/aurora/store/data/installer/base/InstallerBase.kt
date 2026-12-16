@@ -21,10 +21,16 @@ import com.aurora.store.util.PathUtil
 import com.aurora.store.util.Preferences
 import com.aurora.store.util.Preferences.PREFERENCE_AUTO_DELETE
 import java.io.File
+import java.util.Collections
 
 abstract class InstallerBase(private val context: Context) : IInstaller {
 
     companion object {
+        private val cancelledSessions: MutableSet<Int> =
+            Collections.synchronizedSet(mutableSetOf())
+
+        fun isSessionCancelled(sessionId: Int): Boolean = sessionId in cancelledSessions
+
         fun notifyInstallation(context: Context, displayName: String, packageName: String) {
             NotificationUtil.notifyInstalled(context, displayName, packageName)
         }
@@ -74,6 +80,10 @@ abstract class InstallerBase(private val context: Context) : IInstaller {
 
     override fun removeFromInstallQueue(packageName: String) {
         AuroraApp.enqueuedInstalls.remove(packageName)
+    }
+
+    protected fun markSessionCancelled(sessionId: Int) {
+        cancelledSessions.add(sessionId)
     }
 
     fun onInstallationSuccess() {

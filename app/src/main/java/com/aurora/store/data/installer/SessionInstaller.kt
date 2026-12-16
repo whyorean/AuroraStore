@@ -178,6 +178,7 @@ class SessionInstaller @Inject constructor(
 
         Log.i(TAG, "Abandoning staged session(s) for $packageName")
         sessionSet.forEach {
+            markSessionCancelled(it.sessionId)
             runCatching { packageInstaller.abandonSession(it.sessionId) }
             committedSessions.remove(it.sessionId)
         }

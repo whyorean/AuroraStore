@@ -366,6 +366,9 @@ class DhizukuInstaller @Inject constructor(
         val task = synchronized(queueLock) { tasks[packageName] } ?: return
 
         Log.i(TAG, "Abandoning staged session(s) for $packageName")
+        synchronized(task.operationLock) {
+            task.sessions.forEach { markSessionCancelled(it.sessionId) }
+        }
         terminate(task)
         removeFromInstallQueue(packageName)
     }
