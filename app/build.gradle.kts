@@ -243,6 +243,8 @@ dependencies {
     // Shizuku
     implementation(libs.rikka.shizuku.api)
     implementation(libs.rikka.shizuku.provider)
+    implementation(libs.iamr0s.dhizuku.api)
+    implementation(libs.lsposed.hiddenapibypass)
 
     // Test
     testImplementation(libs.junit)

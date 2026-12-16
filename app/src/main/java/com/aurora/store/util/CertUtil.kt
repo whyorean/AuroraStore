@@ -18,6 +18,7 @@ import com.aurora.extensions.generateX509Certificate
 import com.aurora.extensions.getUpdateOwnerPackageNameCompat
 import com.aurora.extensions.isPAndAbove
 import com.aurora.store.data.installer.AppInstaller
+import com.aurora.store.data.installer.DhizukuInstaller
 import com.aurora.store.data.model.Algorithm
 import com.aurora.store.util.PackageUtil.getPackageInfo
 import java.security.MessageDigest
@@ -52,6 +53,9 @@ object CertUtil {
         if (owner == PACKAGE_NAME_PLAY_STORE) {
             return AppInstaller.isPlayAttributedInstall(context, packageName)
         }
+        // Dhizuku is the installer for all of its clients, so only Aurora's own record counts
+        if (AppInstaller.isDhizukuAttributedInstall(context, packageName)) return true
+        if (owner == DhizukuInstaller.DHIZUKU_PACKAGE_NAME) return false
         return AppInstaller.getAvailableInstallersInfo(context, rootAccess = false)
             .any { owner in it.installerPackageNames }
     }
