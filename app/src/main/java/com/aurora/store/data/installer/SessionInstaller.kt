@@ -272,7 +272,12 @@ class SessionInstaller @Inject constructor(
             val existingSessionInfo = packageInstaller.getSessionInfo(sessionInfo.sessionId)
             if (existingSessionInfo == null) {
                 Log.e(TAG, "Session ${sessionInfo.sessionId} is no longer valid.")
-                return removeFromInstallQueue(sessionInfo.packageName)
+                removeFromInstallQueue(sessionInfo.packageName)
+                return postError(
+                    sessionInfo.packageName,
+                    context.getString(R.string.installer_status_failure),
+                    "Session ${sessionInfo.sessionId} is no longer valid"
+                )
             }
 
             commitSession(sessionInfo)
@@ -292,6 +297,7 @@ class SessionInstaller @Inject constructor(
         } catch (e: Exception) {
             committedSessions.remove(sessionInfo.sessionId)
             Log.e(TAG, "Error committing session: ${e.message}")
+            postError(sessionInfo.packageName, e.localizedMessage, e.stackTraceToString())
         } finally {
             removeFromInstallQueue(sessionInfo.packageName)
         }
