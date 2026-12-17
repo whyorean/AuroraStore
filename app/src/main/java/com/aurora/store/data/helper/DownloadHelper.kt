@@ -412,10 +412,15 @@ class DownloadHelper @Inject constructor(
     private suspend fun cancelFailedDownloads(downloadList: List<Download>) {
         val workManager = WorkManager.getInstance(context)
 
-        downloadList.filter { it.isRunning }.forEach {
-            workManager.getWorkInfosByTagFlow("$PACKAGE_NAME:${it.packageName}").firstOrNull()
-                ?.all { workInfo -> workInfo.state.isFinished }
-                ?.run { downloadDao.updateStatus(it.packageName, DownloadStatus.FAILED) }
+        // Not QUEUED: a queued row has no work until its turn comes, and observeDownloads
+        // starts it from there
+        downloadList.filter { it.status in DownloadStatus.processing }.forEach {
+            val workInfos = workManager.getWorkInfosByTagFlow("$PACKAGE_NAME:${it.packageName}")
+                .firstOrNull()
+                .orEmpty()
+            if (workInfos.all { workInfo -> workInfo.state.isFinished }) {
+                downloadDao.updateStatus(it.packageName, DownloadStatus.FAILED)
+            }
         }
     }
 
