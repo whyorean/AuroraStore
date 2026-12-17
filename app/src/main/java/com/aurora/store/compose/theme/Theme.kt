@@ -7,8 +7,12 @@
 package com.aurora.store.compose.theme
 
 import android.content.SharedPreferences
+import android.graphics.Color as AndroidColor
 import android.os.Build
+import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.LocalActivity
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.dynamicDarkColorScheme
@@ -23,8 +27,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
-import androidx.core.view.WindowCompat
 import com.aurora.store.util.Preferences
+
+// enableEdgeToEdge's own defaults, which it doesn't expose
+private val LightScrim = AndroidColor.argb(0xe6, 0xFF, 0xFF, 0xFF)
+private val DarkScrim = AndroidColor.argb(0x80, 0x1b, 0x1b, 0x1b)
 
 /**
  * App theme for Aurora Store based on [MaterialExpressiveTheme]
@@ -86,27 +93,18 @@ fun AuroraTheme(content: @Composable () -> Unit) {
         else -> isSystemInDarkTheme()
     }
 
-    /**
-     * Keep the status/navigation bar icon appearance in sync with the theme's light/dark mode.
-     *
-     * The bars themselves are kept transparent and edge-to-edge by [androidx.activity.enableEdgeToEdge]
-     * (called once in the host activity); we deliberately don't touch `window.statusBarColor` /
-     * `navigationBarColor` here since those setters are deprecated no-ops on Android 15+ and would
-     * otherwise strip the system contrast scrim. Re-applying the appearance is still required because
-     * the user can force a light/dark theme that differs from the system, and that isn't known when
-     * edge-to-edge is first configured.
-     */
-    val view = LocalView.current
+    // enableEdgeToEdge picks the bars' icons and pre-Q scrim from the system's dark mode, which
+    // the user can override here; re-apply it with the theme's
     val activity = LocalActivity.current
-    if (!view.isInEditMode) {
+    if (!LocalView.current.isInEditMode) {
         SideEffect {
-            val currentActivity = activity ?: return@SideEffect
-            WindowCompat
-                .getInsetsController(currentActivity.window, view)
-                .apply {
-                    isAppearanceLightStatusBars = !darkTheme
-                    isAppearanceLightNavigationBars = !darkTheme
-                }
+            (activity as? ComponentActivity)?.enableEdgeToEdge(
+                statusBarStyle = SystemBarStyle.auto(
+                    AndroidColor.TRANSPARENT,
+                    AndroidColor.TRANSPARENT
+                ) { darkTheme },
+                navigationBarStyle = SystemBarStyle.auto(LightScrim, DarkScrim) { darkTheme }
+            )
         }
     }
 
