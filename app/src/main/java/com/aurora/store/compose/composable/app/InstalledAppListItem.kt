@@ -6,6 +6,7 @@
 package com.aurora.store.compose.composable.app
 
 import android.text.format.DateUtils
+import android.text.format.Formatter
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -27,7 +28,6 @@ import com.aurora.store.R
 import com.aurora.store.compose.composable.AuroraListItem
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
-import com.aurora.store.util.CommonUtil
 
 /**
  * List item for the installed-apps screen. Mirrors [LargeAppListItem] but the tertiary
@@ -80,7 +80,7 @@ private fun buildInstalledExtras(
     lastUpdateTime: Long,
     installerLabel: String?
 ): String = buildList {
-    if (sizeBytes > 0) add(CommonUtil.addSiPrefix(sizeBytes))
+    if (sizeBytes > 0) add(Formatter.formatShortFileSize(LocalContext.current, sizeBytes))
     if (lastUpdateTime > 0) {
         val relative = DateUtils.getRelativeTimeSpanString(
             lastUpdateTime,

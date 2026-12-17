@@ -5,6 +5,7 @@
 
 package com.aurora.store.compose.composable.app
 
+import android.text.format.Formatter
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,6 +22,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -31,7 +33,6 @@ import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.data.model.DownloadStatus
 import com.aurora.store.data.room.download.Download
 import com.aurora.store.data.room.update.Update
-import com.aurora.store.util.CommonUtil
 
 @Composable
 fun AppUpdateItem(
@@ -93,7 +94,11 @@ fun AppUpdateItem(
                 overflow = TextOverflow.Ellipsis
             )
             Text(
-                text = "${update.versionName}  •  ${CommonUtil.addSiPrefix(shownSize)}",
+                text = listOfNotNull(
+                    update.versionName,
+                    shownSize.takeIf { it > 0 }
+                        ?.let { Formatter.formatShortFileSize(LocalContext.current, it) }
+                ).joinToString("  •  "),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,

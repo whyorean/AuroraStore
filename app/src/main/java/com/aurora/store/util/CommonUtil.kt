@@ -17,14 +17,6 @@ object CommonUtil {
 
     private const val TAG = "CommonUtil"
 
-    private val siPrefixes: Map<Int, String> = hashMapOf(
-        Pair(0, ""),
-        Pair(1, ""),
-        Pair(3, " KB"),
-        Pair(6, " MB"),
-        Pair(9, " GB")
-    )
-
     private val diPrefixes: Map<Int, String> = hashMapOf(
         Pair(0, ""),
         Pair(1, ""),
@@ -32,19 +24,6 @@ object CommonUtil {
         Pair(6, " M"),
         Pair(9, " B")
     )
-
-    fun addSiPrefix(value: Long): String {
-        if (value <= 1L) {
-            return "NA"
-        }
-        var tempValue = value
-        var order = 0
-        while (tempValue >= 1000.0) {
-            tempValue /= 1000.toLong()
-            order += 3
-        }
-        return tempValue.toString() + siPrefixes[order]
-    }
 
     fun addDiPrefix(value: Long): String? {
         if (value <= 1L) return null
