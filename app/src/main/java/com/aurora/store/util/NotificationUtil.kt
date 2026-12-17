@@ -311,6 +311,8 @@ object NotificationUtil {
      */
     fun notifyInstalled(context: Context, displayName: String, packageName: String) {
         val notificationManager = context.getSystemService<NotificationManager>()!!
+        // With the installed channel turned off, notify() leaves an install prompt in place
+        notificationManager.cancel(packageName.hashCode())
         notificationManager.notify(
             packageName.hashCode(),
             getInstallNotification(context, displayName, packageName)
