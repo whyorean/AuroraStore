@@ -43,7 +43,7 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 object RoomModule {
 
-    private const val DATABASE = "aurora_database"
+    const val DATABASE = "aurora_database"
 
     @Singleton
     @Provides
