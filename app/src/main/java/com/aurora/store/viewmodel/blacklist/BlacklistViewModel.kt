@@ -16,7 +16,9 @@ import androidx.core.content.pm.PackageInfoCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.aurora.extensions.TAG
+import com.aurora.extensions.toast
 import com.aurora.store.AuroraApp
+import com.aurora.store.R
 import com.aurora.store.compose.ui.commons.SortFilterPrefKeys
 import com.aurora.store.compose.ui.commons.SortFilterState
 import com.aurora.store.compose.ui.commons.applyFilter
@@ -179,7 +181,7 @@ class BlacklistViewModel @Inject constructor(
     fun importBlacklist(uri: Uri) {
         viewModelScope.launch(Dispatchers.IO) {
             try {
-                context.contentResolver.openInputStream(uri)?.use {
+                requireNotNull(context.contentResolver.openInputStream(uri)).use {
                     val importedSet = json.decodeFromString<Set<String>>(
                         it.bufferedReader().readText()
                     )
@@ -195,8 +197,10 @@ class BlacklistViewModel @Inject constructor(
                         AuroraApp.events.send(BusEvent.Blacklisted(packageName))
                     }
                 }
+                context.toast(R.string.toast_black_import_success)
             } catch (exception: Exception) {
                 Log.e(TAG, "Failed to import blacklist", exception)
+                context.toast(R.string.toast_black_import_failed)
             }
         }
     }

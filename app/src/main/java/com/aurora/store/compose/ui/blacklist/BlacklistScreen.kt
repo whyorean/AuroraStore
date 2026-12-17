@@ -84,10 +84,7 @@ fun BlacklistScreen(viewModel: BlacklistViewModel = hiltViewModel()) {
         sortFilterState = state,
         installers = installers,
         isPackageBlacklisted = { pkgName -> pkgName in viewModel.blacklist },
-        onBlacklistImport = { uri ->
-            viewModel.importBlacklist(uri)
-            context.toast(R.string.toast_black_import_success)
-        },
+        onBlacklistImport = { uri -> viewModel.importBlacklist(uri) },
         onBlacklistExport = { uri ->
             viewModel.exportBlacklist(uri)
             context.toast(R.string.toast_black_export_success)
