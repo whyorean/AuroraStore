@@ -655,14 +655,18 @@ object NotificationUtil {
     }
 
     private fun getContentIntentForDetails(context: Context, packageName: String): PendingIntent? {
-        val intent = Intent(context, ComposeActivity::class.java).apply {
-            putExtra(Screen.PARCEL_KEY, Screen.AppDetails(packageName) as android.os.Parcelable)
+        val tab = Preferences.getInteger(context, Preferences.PREFERENCE_DEFAULT_SELECTED_TAB)
+        val main = Intent(context, ComposeActivity::class.java).apply {
+            putExtra(Screen.PARCEL_KEY, Screen.Main(tab) as android.os.Parcelable)
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         }
-        return PendingIntentCompat.getActivity(
+        val details = Intent(context, ComposeActivity::class.java).apply {
+            putExtra(Screen.PARCEL_KEY, Screen.AppDetails(packageName) as android.os.Parcelable)
+        }
+        return PendingIntentCompat.getActivities(
             context,
             packageName.hashCode().absoluteValue,
-            intent,
+            arrayOf(main, details),
             PendingIntent.FLAG_UPDATE_CURRENT,
             false
         )
