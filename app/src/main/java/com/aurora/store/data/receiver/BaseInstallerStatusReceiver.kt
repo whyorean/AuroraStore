@@ -81,7 +81,7 @@ abstract class BaseInstallerStatusReceiver : BroadcastReceiver() {
                 AuroraApp.enqueuedInstalls.remove(packageName)
                 InstallerBase.notifyInstallation(context, displayName, packageName)
 
-                if (Preferences.getBoolean(context, PREFERENCE_AUTO_DELETE)) {
+                if (Preferences.getBoolean(context, PREFERENCE_AUTO_DELETE, true)) {
                     PathUtil.getAppDownloadDir(context, packageName, versionCode)
                         .deleteRecursively()
                 }

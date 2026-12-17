@@ -89,7 +89,7 @@ abstract class InstallerBase(private val context: Context) : IInstaller {
     fun onInstallationSuccess() {
         download?.let {
             notifyInstallation(context, it.displayName, it.packageName)
-            if (Preferences.getBoolean(context, PREFERENCE_AUTO_DELETE)) {
+            if (Preferences.getBoolean(context, PREFERENCE_AUTO_DELETE, true)) {
                 PathUtil.getAppDownloadDir(context, it.packageName, it.versionCode)
                     .deleteRecursively()
             }
