@@ -71,7 +71,8 @@ fun DownloadsScreen(
     val downloads = viewModel.downloads.collectAsLazyPagingItems()
     val sort by viewModel.sort.collectAsStateWithLifecycle()
 
-    val exportMimeType = "application/zip"
+    // With a zip type the picker turns a name like app.apks into app.apks.zip
+    val exportMimeType = "application/octet-stream"
     var requestedExport by rememberSaveable { mutableStateOf<Download?>(null) }
     val documentLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument(exportMimeType),
