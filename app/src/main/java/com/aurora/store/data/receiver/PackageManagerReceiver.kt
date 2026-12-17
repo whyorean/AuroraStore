@@ -30,7 +30,10 @@ open class PackageManagerReceiver : BroadcastReceiver() {
                 }
 
                 Intent.ACTION_PACKAGE_REMOVED -> {
-                    AuroraApp.events.send(InstallerEvent.Uninstalled(packageName))
+                    // Every update sends PACKAGE_REMOVED as well, ahead of PACKAGE_ADDED
+                    if (!intent.getBooleanExtra(Intent.EXTRA_REPLACING, false)) {
+                        AuroraApp.events.send(InstallerEvent.Uninstalled(packageName))
+                    }
                 }
             }
 
