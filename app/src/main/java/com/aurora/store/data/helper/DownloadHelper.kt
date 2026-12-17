@@ -111,10 +111,28 @@ class DownloadHelper @Inject constructor(
             val downloads = downloadDao.downloads().firstOrNull() ?: emptyList()
             cancelFailedDownloads(downloads)
             finalizeStaleSelfUpdate(downloads)
+            settleFinishedInstalls(downloads)
             recoverStalledInstalls(downloads)
         }.invokeOnCompletion {
             observeDownloads()
             observeInstalls()
+        }
+    }
+
+    private suspend fun settleFinishedInstalls(downloads: List<Download>) {
+        downloads.filter {
+            it.packageName != context.packageName &&
+                it.status in setOf(
+                    DownloadStatus.COMPLETED,
+                    DownloadStatus.AWAITING_INSTALL,
+                    DownloadStatus.INSTALLING
+                ) &&
+                PackageUtil.getInstalledVersionCode(context, it.packageName) == it.versionCode
+        }.forEach {
+            Log.i(TAG, "${it.packageName} was installed while Aurora was away")
+            downloadDao.updateStatus(it.packageName, DownloadStatus.INSTALLED)
+            WorkManager.getInstance(context)
+                .cancelAllWorkByTag("$PACKAGE_NAME:${it.packageName}")
         }
     }
 
