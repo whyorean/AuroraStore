@@ -9,7 +9,6 @@ import android.app.Activity
 import android.content.Context
 import android.util.Log
 import com.aurora.Constants
-import com.aurora.extensions.TAG
 import com.aurora.gplayapi.android.AndroidLogger
 import com.aurora.gplayapi.device.DeviceProfile
 import com.aurora.gplayapi.net.HttpEngine
@@ -102,12 +101,6 @@ class AuthProvider @Inject constructor(
             }
         }
     }
-
-    val dispenserURL: String?
-        get() {
-            val dispensers = Preferences.getStringSet(context, PREFERENCE_DISPENSER_URLS)
-            return if (dispensers.isNotEmpty()) dispensers.random() else null
-        }
 
     /** Default account's session (or `null`). Served from the cache when warm (see [init]). */
     val authData: AuthenticatedSession?
@@ -252,10 +245,15 @@ class AuthProvider @Inject constructor(
     suspend fun buildAnonymousAuthData(): Result<AuthenticatedSession> {
         return withContext(Dispatchers.IO) {
             try {
-                val body = postToDispenser(
-                    dispenserURL!!,
+                val properties =
                     json.encodeToString(spoofProvider.deviceProperties).toByteArray()
-                ).use { response ->
+                val body = requestFromDispensers(
+                    Preferences.getStringSet(context, PREFERENCE_DISPENSER_URLS).shuffled()
+                ) { url ->
+                    postToDispenser(url, properties).also {
+                        if (!it.isSuccessful) Log.w(TAG, "Dispenser $url answered ${it.code}")
+                    }
+                }.use { response ->
                     if (!response.isSuccessful) throwError(response, context)
                     response.body.string()
                 }
@@ -517,6 +515,8 @@ class AuthProvider @Inject constructor(
     }
 
     companion object {
+        private const val TAG = "AuthProvider"
+
         const val SESSION_REJECTION_WINDOW_MS = 60_000L
     }
 }
