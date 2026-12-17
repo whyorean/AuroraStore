@@ -683,4 +683,11 @@
     <string name="language_remove">Remover idioma</string>
     <string name="language_search_hint">Buscar idioma ou região</string>
     <string name="language_no_results">Nenhum idioma ou região correspondente</string>
+    <string name="installer_dhizuku_unavailable">Dhizuku não está instalado ou configurado corretamente.</string>
+    <string name="installer_dhizuku_outdated">Dhizuku muito antigo. Atualize o Dhizuku para a versão 2.9 ou superior.</string>
+    <string name="pref_install_mode_dhizuku">Instalador Dhizuku</string>
+    <string name="dhizuku_installer_subtitle">Instalações silenciosas pelo proprietário do dispositivo Dhizuku</string>
+    <string name="dhizuku_installer_desc">Requer Dhizuku configurado como proprietário do dispositivo e permissão concedida; instalações são gravadas como instaladas pelo Dhizuku</string>
+    <string name="details_more_in_app_purchases">Compras dentro do app</string>
+    <string name="details_more_released_on">Lançado em</string>
 </resources>
