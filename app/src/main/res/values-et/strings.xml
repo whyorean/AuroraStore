@@ -675,4 +675,11 @@
     <string name="app_links_owned_desc">Android ei luba Aurora rakendustepoel üle võtta, mida %1$s on kinnitanud. Esmalt lülita välja „Ava toetatud lingid“ ja siis anna need õigused Aurora rakendustepoele.</string>
     <string name="session_rejected">Google Play jätkuvalt keeldub selle sessiooni tunnistamisest. Kui sa kasutad VPN-i, siis vaheta seal serverit ja siis logi uuesti sisse.</string>
     <string name="authentication_required_update_check">Uuenduste kontrollimine eeldab sisselogitud Google Play konto kasutamist - anonüümsed sessioonid veel ei saa kontrollimisel masstöötlust kasutada.</string>
+    <string name="installer_dhizuku_unavailable">Dhizuku pole paigaldatud või korralikult seadistatud.</string>
+    <string name="installer_dhizuku_outdated">Dhizuku versioon on liiga vana. Uuenda Dhizuku vähemalt versioonini 2.9.</string>
+    <string name="pref_install_mode_dhizuku">Dhizuku paigaldaja</string>
+    <string name="dhizuku_installer_subtitle">Vaikne paigaldus Dhizuku seadmeomaniku abil</string>
+    <string name="dhizuku_installer_desc">Eeldab, et Dhizuku on seadistatud seadme omanikuna ning vajalikud õigused on olemas. Paigalduste puhul saab olema märgitud, et seda on teinud Dhizuku</string>
+    <string name="details_more_in_app_purchases">Rakendusesisesed ostud</string>
+    <string name="details_more_released_on">Avaldamise kuupäev</string>
 </resources>
