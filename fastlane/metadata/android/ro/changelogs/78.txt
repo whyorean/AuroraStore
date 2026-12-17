@@ -1,0 +1,8 @@
+• S-a remediat problema prin care detaliile aplicației și biblioteca nu se încărcau după o modificare în Play
+• Instalarea silențioasă a aplicațiilor prin Dhizuku
+• Nu se mai solicită acces la toate fișierele
+• S-au remediat actualizările pentru jocurile cu fișiere OBB, inclusiv în fundal
+• S-a remediat blocarea aplicației la ieșirea din lista extinsă
+• Se afișează din nou achizițiile din aplicație și data lansării în detalii
+• Se încarcă din nou evaluările de compatibilitate Plexus pe dispozitivele mai noi
+• Actualizări ale traducerilor
