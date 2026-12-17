@@ -15,6 +15,7 @@ import android.content.pm.PackageManager
 import android.content.pm.verify.domain.DomainVerificationManager
 import android.content.pm.verify.domain.DomainVerificationUserState
 import android.graphics.Color
+import android.net.Uri
 import android.os.Bundle
 import android.os.Environment
 import android.os.PowerManager
@@ -94,11 +95,7 @@ fun Context.share(displayName: String, packageName: String) {
 
 fun Context.mailTo(email: String) {
     try {
-        val sendIntent = Intent().apply {
-            action = Intent.ACTION_SENDTO
-            data = "mailto:".toUri()
-            putExtra(Intent.EXTRA_EMAIL, email)
-        }
+        val sendIntent = Intent(Intent.ACTION_SENDTO, Uri.fromParts("mailto", email, null))
         startActivity(Intent.createChooser(sendIntent, getString(R.string.details_dev_email)))
     } catch (exception: Exception) {
         Log.e(TAG, "Failed to email", exception)
