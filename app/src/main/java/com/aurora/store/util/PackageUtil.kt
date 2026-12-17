@@ -8,6 +8,7 @@ package com.aurora.store.util
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.content.pm.PackageManager.PackageInfoFlags
@@ -206,6 +207,15 @@ object PackageUtil {
      */
     fun isMicroGBundleInstalled(context: Context): Boolean =
         hasSupportedMicroGVariant(context) && isInstalled(context, PACKAGE_NAME_PLAY_STORE)
+
+    /** False for a missing app and for a system app without updates, which can't be removed. */
+    fun canUninstall(context: Context, packageName: String): Boolean = try {
+        val flags = context.packageManager.getApplicationInfo(packageName, 0).flags
+        flags and ApplicationInfo.FLAG_SYSTEM == 0 ||
+            flags and ApplicationInfo.FLAG_UPDATED_SYSTEM_APP != 0
+    } catch (_: PackageManager.NameNotFoundException) {
+        false
+    }
 
     fun getInstalledVersionName(context: Context, packageName: String): String = try {
         getPackageInfo(context, packageName).versionName ?: ""

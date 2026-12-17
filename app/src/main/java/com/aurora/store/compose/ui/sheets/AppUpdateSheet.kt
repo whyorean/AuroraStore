@@ -176,13 +176,15 @@ fun AppUpdateSheet(
                 }
             )
 
-            Item(
-                label = stringResource(R.string.action_uninstall),
-                onClick = {
-                    AppInstaller.uninstall(context, update.packageName)
-                    onDismiss()
-                }
-            )
+            if (PackageUtil.canUninstall(context, update.packageName)) {
+                Item(
+                    label = stringResource(R.string.action_uninstall),
+                    onClick = {
+                        AppInstaller.uninstall(context, update.packageName)
+                        onDismiss()
+                    }
+                )
+            }
 
             Item(
                 label = stringResource(R.string.action_info),
