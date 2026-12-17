@@ -551,23 +551,25 @@ class DownloadWorker @AssistedInject constructor(
             return resolveWith(deliveryClient)
         }
 
-        // Two things the account-less endpoint cannot serve: a paid app, and anything Play
-        // scopes to a library. Each is a refusal, not a transport error, and each is exactly
-        // what the signed-in account is still here for - so retry once on it and pin the rest
-        // of this download to it.
+        // Things the account-less endpoint cannot serve: a paid app, anything Play scopes to a
+        // library, and apps it calls restricted to another country (code 2), which the
+        // account's own country may still allow. Each is a refusal, not a transport error, and
+        // each is exactly what the signed-in account is still here for - so retry once on it
+        // and pin the rest of this download to it.
         return try {
             resolveWith(noAuthPlayClient)
         } catch (exception: PlayException) {
-            when (exception) {
+            val accountMayHelp = when (exception) {
                 is PlayException.RequiresAccount,
                 is PlayException.AppNotPurchased,
-                is PlayException.Unauthorized -> {
-                    Log.i(TAG, "Account-less delivery refused $packageName, using the account")
-                    deliveryClient = playClient
-                    resolveWith(playClient)
-                }
-                else -> throw exception
+                is PlayException.Unauthorized -> true
+                is PlayException.AppNotSupported -> exception.code == 2
+                else -> false
             }
+            if (!accountMayHelp) throw exception
+            Log.i(TAG, "Account-less delivery refused $packageName ($exception), using the account")
+            deliveryClient = playClient
+            resolveWith(playClient)
         }
     }
 
