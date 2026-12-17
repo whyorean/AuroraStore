@@ -1,0 +1,8 @@
+• Corrige os detalhes do app e a biblioteca falhar ao carregar depois de uma mudança no Play
+• Instale apps silenciosamente pelo Dhizuku
+• Não pede mais acesso a todos os arquivos
+• Corrige atualizações de jogos com arquivos OBB, também em plano de fundo
+• Corrige crash ao sair do app a partir de uma lista expandida
+• Mostra compras dentro do app e data de lançamento nos detalhes de novo
+• Carregue avaliações de compatibilidade do Plexus em dispositivos novos de novo
+• Atualizações de traduções
