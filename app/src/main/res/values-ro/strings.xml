@@ -683,4 +683,11 @@
     <string name="language_remove">Elimină limba</string>
     <string name="language_search_hint">Caută după limbă sau regiune</string>
     <string name="language_no_results">Nu s-a găsit nicio limbă sau regiune corespunzătoare</string>
+    <string name="installer_dhizuku_unavailable">Dhizuku nu este instalat sau configurat corect.</string>
+    <string name="installer_dhizuku_outdated">Dhizuku este prea vechi. Actualizează Dhizuku la versiunea 2.9 sau o versiune mai recentă.</string>
+    <string name="pref_install_mode_dhizuku">Instalator Dhizuku</string>
+    <string name="dhizuku_installer_subtitle">Instalări silențioase prin intermediul proprietarului dispozitivului Dhizuku</string>
+    <string name="dhizuku_installer_desc">Este necesar ca Dhizuku să fie configurat ca proprietar al dispozitivului și să i se acorde permisiunea; instalările sunt înregistrate ca fiind efectuate de Dhizuku</string>
+    <string name="details_more_in_app_purchases">Achiziții în aplicație</string>
+    <string name="details_more_released_on">Lansat pe</string>
 </resources>
