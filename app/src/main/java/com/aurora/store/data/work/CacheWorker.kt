@@ -73,7 +73,11 @@ class CacheWorker @AssistedInject constructor(
         // to be re-downloaded. Keyed by packageName -> versionCode.
         val protectedVersions = runCatching {
             downloadDao.downloads().first()
-                .filter { it.isActive || it.status == DownloadStatus.COMPLETED }
+                .filter {
+                    it.isActive ||
+                        it.status in DownloadStatus.installable ||
+                        it.status == DownloadStatus.INSTALLING
+                }
                 .map { it.packageName to it.versionCode }
                 .toSet()
         }.getOrDefault(emptySet())
@@ -117,7 +121,7 @@ class CacheWorker @AssistedInject constructor(
      */
     private fun File.deleteIfOld() {
         val elapsedTime = Calendar.getInstance().timeInMillis - this.lastModified()
-        if (elapsedTime.toDuration(DurationUnit.HOURS) > cacheDuration) {
+        if (elapsedTime.toDuration(DurationUnit.MILLISECONDS) > cacheDuration) {
             Log.i(TAG, "Removing $this older than ${cacheDuration.inWholeHours} hours")
             this.deleteRecursively()
         }
