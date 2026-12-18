@@ -27,13 +27,21 @@ class AccountRepository @Inject constructor(
 
     suspend fun getById(id: String): Account? = accountDao.getById(id)
 
-    /** Inserts/updates an account. Enforces the single-anonymous invariant. */
+    /**
+     * Inserts/updates an account. Enforces the single-anonymous invariant. An existing row keeps
+     * its default flag and position; use [setDefault] to change the default.
+     */
     suspend fun upsertAccount(account: Account) {
-        if (account.isAnonymous) {
-            accountDao.upsert(account.copy(id = Account.ANONYMOUS_ID))
+        val normalized = if (account.isAnonymous) {
+            account.copy(id = Account.ANONYMOUS_ID)
         } else {
-            accountDao.upsert(account)
+            account
         }
+        val existing = accountDao.getById(normalized.id)
+        accountDao.upsert(
+            existing?.let { normalized.copy(isDefault = it.isDefault, addedAt = it.addedAt) }
+                ?: normalized
+        )
     }
 
     suspend fun setDefault(id: String) = accountDao.replaceDefault(id)

@@ -52,10 +52,14 @@ object AccountProvider {
         Preferences.putString(context, Constants.ACCOUNT_EMAIL_PLAIN, email)
         Preferences.putString(context, Constants.ACCOUNT_TYPE, accountType.name)
 
+        // Only one token kind belongs to the signed-in account. Leaving the other behind would
+        // pair the new email with the previous account's token (getLoginToken prefers AAS).
         if (tokenType == TokenType.AAS) {
             Preferences.putString(context, Constants.ACCOUNT_AAS_PLAIN, token)
+            Preferences.remove(context, Constants.ACCOUNT_AUTH_PLAIN)
         } else {
             Preferences.putString(context, Constants.ACCOUNT_AUTH_PLAIN, token)
+            Preferences.remove(context, Constants.ACCOUNT_AAS_PLAIN)
         }
     }
 

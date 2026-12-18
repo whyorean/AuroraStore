@@ -33,13 +33,27 @@ class AppLockManager @Inject constructor() {
      * Whether the app should currently present the lock screen, i.e. the feature is enabled
      * and the session is not (still) unlocked within the grace [timeout].
      */
-    fun shouldLock(context: Context): Boolean {
-        if (!Preferences.getBoolean(context, PREFERENCE_APP_LOCK_ENABLED, false)) return false
+    fun shouldLock(context: Context): Boolean = shouldLock(
+        enabled = Preferences.getBoolean(context, PREFERENCE_APP_LOCK_ENABLED, false),
+        timeoutMillis = timeoutMillis(context)
+    )
+
+    internal fun shouldLock(
+        enabled: Boolean,
+        timeoutMillis: Long,
+        now: Long = System.currentTimeMillis()
+    ): Boolean {
+        if (!enabled) return false
         if (!unlocked) return true
 
         if (backgroundedAt == 0L) return false
-        val elapsed = System.currentTimeMillis() - backgroundedAt
-        return elapsed >= timeoutMillis(context)
+        if (now - backgroundedAt < timeoutMillis) return false
+
+        // Latch: once the lock is required it stays until markUnlocked(). Otherwise an activity
+        // recreation while the prompt is showing re-stamps the background time (onBackgrounded)
+        // and the next check would find the session "freshly" unlocked.
+        unlocked = false
+        return true
     }
 
     /** Marks the current session as authenticated. */
@@ -49,8 +63,8 @@ class AppLockManager @Inject constructor() {
     }
 
     /** Records when the app went to the background so the grace timeout can be measured. */
-    fun onBackgrounded() {
-        if (unlocked) backgroundedAt = System.currentTimeMillis()
+    fun onBackgrounded(now: Long = System.currentTimeMillis()) {
+        if (unlocked) backgroundedAt = now
     }
 
     private fun timeoutMillis(context: Context): Long {
