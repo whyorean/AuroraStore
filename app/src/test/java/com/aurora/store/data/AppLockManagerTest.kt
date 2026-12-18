@@ -59,4 +59,53 @@ class AppLockManagerTest {
         lock.markUnlocked()
         assertThat(shouldLock(now = 100_100)).isFalse()
     }
+
+    @Test
+    fun returningWithinTheGracePeriodRestartsTheClock() {
+        lock.markUnlocked()
+        lock.onBackgrounded(now = 1_000)
+        assertThat(shouldLock(now = 1_000 + timeout - 1)).isFalse()
+
+        assertThat(shouldLock(now = 1_000 + 10 * timeout)).isFalse()
+    }
+
+    @Test
+    fun lockingImmediatelyLocksAsSoonAsTheAppLeavesTheScreen() {
+        lock.markUnlocked()
+        lock.onBackgrounded(now = 1_000)
+        assertThat(lock.shouldLock(enabled = true, timeoutMillis = 0, now = 1_000)).isTrue()
+    }
+
+    @Test
+    fun theSettingOffersTheDefaultAndImmediately() {
+        assertThat(AppLockManager.TIMEOUT_OPTIONS).contains(AppLockManager.DEFAULT_TIMEOUT_SECONDS)
+        assertThat(AppLockManager.TIMEOUT_OPTIONS).contains(0)
+    }
+
+    @Test
+    fun lockedWindowsAreSecure() {
+        val privacy = windowPrivacy(lockEnabled = true, locked = true, canHideRecentsOnly = true)
+        assertThat(privacy.secure).isTrue()
+        assertThat(privacy.recentsScreenshot).isFalse()
+    }
+
+    @Test
+    fun unlockedWindowsStayOutOfRecentsButAllowScreenshots() {
+        val privacy = windowPrivacy(lockEnabled = true, locked = false, canHideRecentsOnly = true)
+        assertThat(privacy.secure).isFalse()
+        assertThat(privacy.recentsScreenshot).isFalse()
+    }
+
+    @Test
+    fun belowAndroid13OnlyFlagSecureKeepsRecentsBlank() {
+        val privacy = windowPrivacy(lockEnabled = true, locked = false, canHideRecentsOnly = false)
+        assertThat(privacy.secure).isTrue()
+    }
+
+    @Test
+    fun withoutTheLockNothingIsHidden() {
+        val privacy = windowPrivacy(lockEnabled = false, locked = false, canHideRecentsOnly = true)
+        assertThat(privacy.secure).isFalse()
+        assertThat(privacy.recentsScreenshot).isTrue()
+    }
 }

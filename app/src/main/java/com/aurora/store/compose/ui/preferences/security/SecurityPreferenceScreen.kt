@@ -15,11 +15,13 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
@@ -27,9 +29,12 @@ import com.aurora.extensions.toast
 import com.aurora.store.R
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.preview.ThemePreviewProvider
+import com.aurora.store.compose.ui.preferences.network.SingleChoiceDialog
+import com.aurora.store.data.AppLockManager
 import com.aurora.store.util.AppLockAuthenticator
 import com.aurora.store.util.Preferences
 import com.aurora.store.util.Preferences.PREFERENCE_APP_LOCK_ENABLED
+import com.aurora.store.util.Preferences.PREFERENCE_APP_LOCK_TIMEOUT
 import com.aurora.store.util.Preferences.PREFERENCE_CONFIRM_EXTERNAL_DEEPLINK
 import com.aurora.store.util.save
 
@@ -44,6 +49,8 @@ private fun ScreenContent() {
     var appLockEnabled by remember {
         mutableStateOf(Preferences.getBoolean(context, PREFERENCE_APP_LOCK_ENABLED, false))
     }
+    var lockTimeout by remember { mutableIntStateOf(AppLockManager.timeoutSeconds(context)) }
+    var timeoutDialogVisible by remember { mutableStateOf(false) }
     var confirmDeepLink by remember {
         mutableStateOf(
             Preferences.getBoolean(context, PREFERENCE_CONFIRM_EXTERNAL_DEEPLINK, true)
@@ -58,6 +65,25 @@ private fun ScreenContent() {
         }
         appLockEnabled = enabled
         context.save(PREFERENCE_APP_LOCK_ENABLED, enabled)
+    }
+
+    fun setLockTimeout(seconds: Int) {
+        lockTimeout = seconds
+        context.save(PREFERENCE_APP_LOCK_TIMEOUT, seconds)
+    }
+
+    if (timeoutDialogVisible) {
+        val options = AppLockManager.TIMEOUT_OPTIONS
+        SingleChoiceDialog(
+            title = stringResource(R.string.app_lock_timeout_title),
+            options = options.map { timeoutLabel(it) },
+            selected = options.indexOf(lockTimeout),
+            onSelect = { index ->
+                setLockTimeout(options[index])
+                timeoutDialogVisible = false
+            },
+            onDismiss = { timeoutDialogVisible = false }
+        )
     }
 
     fun setConfirmDeepLink(enabled: Boolean) {
@@ -87,6 +113,16 @@ private fun ScreenContent() {
                 )
             }
 
+            if (appLockEnabled) {
+                item {
+                    ListItem(
+                        modifier = Modifier.clickable { timeoutDialogVisible = true },
+                        headlineContent = { Text(stringResource(R.string.app_lock_timeout_title)) },
+                        supportingContent = { Text(timeoutLabel(lockTimeout)) }
+                    )
+                }
+            }
+
             item {
                 ListItem(
                     modifier = Modifier.clickable { setConfirmDeepLink(!confirmDeepLink) },
@@ -102,6 +138,13 @@ private fun ScreenContent() {
             }
         }
     }
+}
+
+@Composable
+private fun timeoutLabel(seconds: Int): String = when {
+    seconds == 0 -> stringResource(R.string.app_lock_timeout_immediately)
+    seconds < 60 -> pluralStringResource(R.plurals.app_lock_timeout_seconds, seconds, seconds)
+    else -> pluralStringResource(R.plurals.app_lock_timeout_minutes, seconds / 60, seconds / 60)
 }
 
 @PreviewWrapper(ThemePreviewProvider::class)

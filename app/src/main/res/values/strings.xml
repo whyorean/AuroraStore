@@ -222,6 +222,19 @@
     <string name="app_lock_unlock">Unlock</string>
     <string name="app_lock_prompt_title">Unlock Aurora Store</string>
     <string name="app_lock_prompt_subtitle">Enter phone screen lock pattern, PIN, password or fingerprint</string>
+    <string name="app_lock_no_screen_lock_message">This device no longer has a screen lock, so Aurora Store cannot confirm it is you. Set one up to keep using app lock, or turn app lock off.</string>
+    <string name="app_lock_set_screen_lock">Set up screen lock</string>
+    <string name="app_lock_turn_off">Turn off app lock</string>
+    <string name="app_lock_timeout_title">Lock after</string>
+    <string name="app_lock_timeout_immediately">Immediately</string>
+    <plurals name="app_lock_timeout_seconds">
+        <item quantity="one">%d second in the background</item>
+        <item quantity="other">%d seconds in the background</item>
+    </plurals>
+    <plurals name="app_lock_timeout_minutes">
+        <item quantity="one">%d minute in the background</item>
+        <item quantity="other">%d minutes in the background</item>
+    </plurals>
     <string name="confirm_deeplink_title">Confirm external links</string>
     <string name="confirm_deeplink_summary">Ask before opening an app listing from a link, preventing ads from launching Aurora Store without your consent.</string>
     <string name="confirm_deeplink_sheet_title">Continue to Aurora Store?</string>

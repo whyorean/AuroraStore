@@ -5,6 +5,7 @@
 
 package com.aurora.store
 
+import android.content.SharedPreferences
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.compose.setContent
@@ -17,6 +18,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.core.content.IntentCompat
@@ -26,6 +28,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.extensions.getPackageName
+import com.aurora.extensions.isTAndAbove
 import com.aurora.store.R
 import com.aurora.store.compose.composition.LocalNetworkStatus
 import com.aurora.store.compose.composition.LocalUI
@@ -38,9 +41,12 @@ import com.aurora.store.data.AppLockManager
 import com.aurora.store.data.model.NetworkStatus
 import com.aurora.store.data.providers.NetworkProvider
 import com.aurora.store.data.receiver.MigrationReceiver
+import com.aurora.store.data.windowPrivacy
 import com.aurora.store.util.AppLockAuthenticator
 import com.aurora.store.util.PackageUtil
 import com.aurora.store.util.Preferences
+import com.aurora.store.util.Preferences.PREFERENCE_APP_LOCK_ENABLED
+import com.aurora.store.util.save
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -50,6 +56,14 @@ class ComposeActivity : FragmentActivity() {
     @Inject lateinit var networkProvider: NetworkProvider
 
     @Inject lateinit var appLockManager: AppLockManager
+
+    private var isLocked = false
+
+    // Held here: SharedPreferences keeps its listeners only weakly
+    private val appLockPreferenceListener =
+        SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+            if (key == PREFERENCE_APP_LOCK_ENABLED) applyWindowPrivacy()
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         MigrationReceiver.runMigrationsIfRequired(this)
@@ -64,6 +78,9 @@ class ComposeActivity : FragmentActivity() {
             PackageUtil.isTv(this) -> UI.TV
             else -> UI.DEFAULT
         }
+
+        Preferences.getPrefs(this)
+            .registerOnSharedPreferenceChangeListener(appLockPreferenceListener)
 
         setContent {
             val networkStatus by networkProvider.status.collectAsStateWithLifecycle(
@@ -80,20 +97,19 @@ class ComposeActivity : FragmentActivity() {
                     )
                 }
 
+                var canAuthenticate by remember {
+                    mutableStateOf(AppLockAuthenticator.canAuthenticate(this@ComposeActivity))
+                }
+
                 // Keep FLAG_SECURE on until unlocked; auto-prompt while authenticating
                 LaunchedEffect(lockState) {
-                    when (lockState) {
-                        LockState.AUTHENTICATING -> {
-                            window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
-                            promptUnlock(
-                                onSuccess = { lockState = LockState.UNLOCKED },
-                                onError = { lockState = LockState.LOCKED }
-                            )
-                        }
-
-                        LockState.LOCKED -> window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
-                        LockState.UNLOCKED ->
-                            window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                    isLocked = lockState != LockState.UNLOCKED
+                    applyWindowPrivacy()
+                    if (lockState == LockState.AUTHENTICATING) {
+                        promptUnlock(
+                            onSuccess = { lockState = LockState.UNLOCKED },
+                            onError = { lockState = LockState.LOCKED }
+                        )
                     }
                 }
 
@@ -102,13 +118,20 @@ class ComposeActivity : FragmentActivity() {
                 DisposableEffect(lifecycleOwner) {
                     val observer = LifecycleEventObserver { _, event ->
                         when (event) {
-                            Lifecycle.Event.ON_STOP -> appLockManager.onBackgrounded()
-                            Lifecycle.Event.ON_START ->
+                            // A rotation or theme change stops the activity too, but the app
+                            // never left the screen: with "lock immediately" it would re-prompt
+                            Lifecycle.Event.ON_STOP ->
+                                if (!isChangingConfigurations) appLockManager.onBackgrounded()
+
+                            Lifecycle.Event.ON_START -> {
+                                canAuthenticate =
+                                    AppLockAuthenticator.canAuthenticate(this@ComposeActivity)
                                 if (lockState == LockState.UNLOCKED &&
                                     appLockManager.shouldLock(this@ComposeActivity)
                                 ) {
                                     lockState = LockState.AUTHENTICATING
                                 }
+                            }
 
                             else -> {}
                         }
@@ -117,23 +140,58 @@ class ComposeActivity : FragmentActivity() {
                     onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
                 }
 
+                // The content leaves composition while locked, so nothing renders or reads out
+                // behind the lock; this keeps its saved state, the back stack included, for when
+                // it comes back
+                val contentState = rememberSaveableStateHolder()
+
                 when (lockState) {
                     LockState.UNLOCKED -> CompositionLocalProvider(
                         LocalUI provides localUI,
                         LocalNetworkStatus provides networkStatus
                     ) {
-                        NavDisplay(startDestination = startDestination)
+                        contentState.SaveableStateProvider(CONTENT_STATE_KEY) {
+                            NavDisplay(startDestination = startDestination)
+                        }
                     }
 
                     // Plain surface behind the prompt so dismissing it doesn't flash the lock card
                     LockState.AUTHENTICATING -> Surface(modifier = Modifier.fillMaxSize()) {}
 
                     LockState.LOCKED -> AppLockScreen(
-                        onUnlock = { lockState = LockState.AUTHENTICATING }
+                        canAuthenticate = canAuthenticate,
+                        onUnlock = { lockState = LockState.AUTHENTICATING },
+                        onTurnOff = {
+                            // Only offered without a screen lock, when anyone holding the phone
+                            // could set one up and pass the prompt anyway
+                            save(PREFERENCE_APP_LOCK_ENABLED, false)
+                            appLockManager.markUnlocked()
+                            lockState = LockState.UNLOCKED
+                        }
                     )
                 }
             }
         }
+    }
+
+    override fun onDestroy() {
+        Preferences.getPrefs(this)
+            .unregisterOnSharedPreferenceChangeListener(appLockPreferenceListener)
+        super.onDestroy()
+    }
+
+    private fun applyWindowPrivacy() {
+        val privacy = windowPrivacy(
+            lockEnabled = Preferences.getBoolean(this, PREFERENCE_APP_LOCK_ENABLED, false),
+            locked = isLocked,
+            canHideRecentsOnly = isTAndAbove
+        )
+        if (privacy.secure) {
+            window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        } else {
+            window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        }
+        if (isTAndAbove) setRecentsScreenshotEnabled(privacy.recentsScreenshot)
     }
 
     private fun promptUnlock(onSuccess: () -> Unit, onError: () -> Unit) {
@@ -167,4 +225,8 @@ class ComposeActivity : FragmentActivity() {
     }
 
     private enum class LockState { AUTHENTICATING, LOCKED, UNLOCKED }
+
+    private companion object {
+        const val CONTENT_STATE_KEY = "content"
+    }
 }

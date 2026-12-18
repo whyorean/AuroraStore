@@ -23,7 +23,13 @@ class AppLockManager @Inject constructor() {
 
     companion object {
         // Grace period before a backgrounded app re-locks, in seconds
-        private const val DEFAULT_TIMEOUT_SECONDS = 30
+        const val DEFAULT_TIMEOUT_SECONDS = 30
+
+        /** The grace periods settings offers, in seconds; 0 locks once the app leaves the screen. */
+        val TIMEOUT_OPTIONS = listOf(0, DEFAULT_TIMEOUT_SECONDS, 60, 300)
+
+        fun timeoutSeconds(context: Context): Int =
+            Preferences.getInteger(context, PREFERENCE_APP_LOCK_TIMEOUT, DEFAULT_TIMEOUT_SECONDS)
     }
 
     private var unlocked = false
@@ -47,7 +53,13 @@ class AppLockManager @Inject constructor() {
         if (!unlocked) return true
 
         if (backgroundedAt == 0L) return false
-        if (now - backgroundedAt < timeoutMillis) return false
+        if (now - backgroundedAt < timeoutMillis) {
+            // Back in time: the app is in the foreground again, so the clock stops. Left
+            // running, a later check (an activity recreated by a rotation) would count the
+            // whole time since and lock a session that never left the screen again.
+            backgroundedAt = 0L
+            return false
+        }
 
         // Latch: once the lock is required it stays until markUnlocked(). Otherwise an activity
         // recreation while the prompt is showing re-stamps the background time (onBackgrounded)
@@ -67,12 +79,18 @@ class AppLockManager @Inject constructor() {
         if (unlocked) backgroundedAt = now
     }
 
-    private fun timeoutMillis(context: Context): Long {
-        val seconds = Preferences.getInteger(
-            context,
-            PREFERENCE_APP_LOCK_TIMEOUT,
-            DEFAULT_TIMEOUT_SECONDS
-        )
-        return seconds * 1000L
-    }
+    private fun timeoutMillis(context: Context): Long = timeoutSeconds(context) * 1000L
 }
+
+internal data class WindowPrivacy(val secure: Boolean, val recentsScreenshot: Boolean)
+
+/**
+ * While locked the window is secure. Unlocked with the lock on, it only stays out of Recents,
+ * where the platform can do that alone (Android 13+, [canHideRecentsOnly]): below that,
+ * FLAG_SECURE is the only way, and a thumbnail would show what the lock hides.
+ */
+internal fun windowPrivacy(lockEnabled: Boolean, locked: Boolean, canHideRecentsOnly: Boolean) =
+    WindowPrivacy(
+        secure = locked || (lockEnabled && !canHideRecentsOnly),
+        recentsScreenshot = !lockEnabled
+    )
