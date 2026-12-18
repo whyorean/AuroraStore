@@ -12,6 +12,7 @@ import com.aurora.store.AuroraApp
 import com.aurora.store.R
 import com.aurora.store.data.event.InstallerEvent
 import com.aurora.store.data.installer.base.InstallerBase
+import com.aurora.store.data.installer.base.runClaimed
 import com.aurora.store.data.model.Installer
 import com.aurora.store.data.model.InstallerInfo
 import com.aurora.store.data.room.download.Download
@@ -43,10 +44,8 @@ class RootInstaller @Inject constructor(
     }
 
     override fun install(download: Download) {
-        super.install(download)
-        if (isAlreadyQueued(download.packageName)) {
-            Log.i(TAG, "${download.packageName} already queued")
-        } else {
+        val ran = AuroraApp.enqueuedInstalls.runClaimed(download.packageName) {
+            super.install(download)
             if (Shell.getShell().isRoot) {
                 download.sharedLibs.forEach {
                     // Shared library packages cannot be updated
@@ -67,6 +66,7 @@ class RootInstaller @Inject constructor(
                 )
             }
         }
+        if (!ran) Log.i(TAG, "${download.packageName} already queued")
     }
 
     private fun xInstall(packageName: String, versionCode: Long, sharedLibPkgName: String = "") {

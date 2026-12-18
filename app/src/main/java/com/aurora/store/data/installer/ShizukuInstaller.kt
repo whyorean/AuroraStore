@@ -11,8 +11,10 @@ import android.os.ParcelFileDescriptor
 import android.os.Process
 import android.util.Log
 import androidx.annotation.RequiresApi
+import com.aurora.store.AuroraApp
 import com.aurora.store.R
 import com.aurora.store.data.installer.base.InstallerBase
+import com.aurora.store.data.installer.base.runClaimed
 import com.aurora.store.data.model.Installer
 import com.aurora.store.data.model.InstallerInfo
 import com.aurora.store.data.room.download.Download
@@ -75,11 +77,8 @@ class ShizukuInstaller @Inject constructor(
 
     @RequiresApi(Build.VERSION_CODES.O)
     override fun install(download: Download) {
-        super.install(download)
-
-        if (isAlreadyQueued(download.packageName)) {
-            Log.i(TAG, "${download.packageName} already queued")
-        } else {
+        val ran = AuroraApp.enqueuedInstalls.runClaimed(download.packageName) {
+            super.install(download)
             download.sharedLibs.forEach {
                 // Shared library packages cannot be updated
                 if (!isSharedLibraryInstalled(context, it.packageName, it.versionCode)) {
@@ -88,6 +87,7 @@ class ShizukuInstaller @Inject constructor(
             }
             install(download.packageName, download.versionCode)
         }
+        if (!ran) Log.i(TAG, "${download.packageName} already queued")
     }
 
     private fun install(packageName: String, versionCode: Long, sharedLibPkgName: String = "") {

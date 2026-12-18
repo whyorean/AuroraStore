@@ -10,15 +10,8 @@ import android.content.Context
 import android.content.Intent
 import com.aurora.store.AuroraApp
 import com.aurora.store.data.event.InstallerEvent
-import com.aurora.store.data.installer.AppInstaller
-import dagger.hilt.android.AndroidEntryPoint
-import javax.inject.Inject
 
-@AndroidEntryPoint
 open class PackageManagerReceiver : BroadcastReceiver() {
-
-    @Inject
-    lateinit var appInstaller: AppInstaller
 
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != null && intent.data != null) {
@@ -37,8 +30,10 @@ open class PackageManagerReceiver : BroadcastReceiver() {
                 }
             }
 
-            // Clear installation queue
-            appInstaller.getPreferredInstaller().removeFromInstallQueue(packageName)
+            // Frees the package for another install if its installer never reported back. Not
+            // through getPreferredInstaller(): that probes root/Shizuku/Dhizuku on the main thread,
+            // for every package added or removed on the device.
+            AuroraApp.enqueuedInstalls.remove(packageName)
         }
     }
 }

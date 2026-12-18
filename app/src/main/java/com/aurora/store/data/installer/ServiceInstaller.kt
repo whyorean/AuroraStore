@@ -104,14 +104,14 @@ class ServiceInstaller @Inject constructor(
             Handler(Looper.getMainLooper()).post {
                 serviceConnection = object : ServiceConnection {
                     override fun onServiceConnected(name: ComponentName, binder: IBinder) {
-                        if (isAlreadyQueued(packageName)) {
+                        // Claimed in one step, so two connections can't both see it free
+                        if (!AuroraApp.enqueuedInstalls.add(packageName)) {
                             if (::serviceConnection.isInitialized) {
                                 context.unbindService(serviceConnection)
                             }
                             readyWithAction.set(true)
                             return
                         }
-                        AuroraApp.enqueuedInstalls.add(packageName)
                         val service = IPrivilegedService.Stub.asInterface(binder)
 
                         if (service.hasPrivilegedPermissions()) {

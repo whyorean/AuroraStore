@@ -31,6 +31,7 @@ import com.aurora.store.util.PackageUtil
 import com.aurora.store.util.Preferences
 import com.google.android.material.color.DynamicColors
 import dagger.hilt.android.HiltAndroidApp
+import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import kotlinx.coroutines.MainScope
 import okhttp3.OkHttpClient
@@ -60,7 +61,7 @@ class AuroraApp : Application(), Configuration.Provider, SingletonImageLoader.Fa
         var scope = MainScope()
             private set
 
-        val enqueuedInstalls: MutableSet<String> = mutableSetOf()
+        val enqueuedInstalls: MutableSet<String> = ConcurrentHashMap.newKeySet()
         val events = EventFlow()
 
         private var startedActivities = 0
