@@ -34,7 +34,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.util.fastForEachIndexed
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.aurora.Constants
-import com.aurora.extensions.toast
 import com.aurora.store.R
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.navigation.Destination
@@ -68,23 +67,11 @@ private fun ScreenContent(
 
     val docImportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument(),
-        onResult = {
-            if (it != null) {
-                onDeviceSpoofImport(it)
-            } else {
-                context.toast(R.string.toast_import_failed)
-            }
-        }
+        onResult = { uri -> uri?.let(onDeviceSpoofImport) }
     )
     val docExportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument(Constants.PROPERTIES_EXPORT_MIME_TYPE),
-        onResult = {
-            if (it != null) {
-                onDeviceSpoofExport(it)
-            } else {
-                context.toast(R.string.toast_export_failed)
-            }
-        }
+        onResult = { uri -> uri?.let(onDeviceSpoofExport) }
     )
 
     fun onRequestNavigateToSplash() {

@@ -187,6 +187,14 @@ class UpdateHelper @Inject constructor(
     }
 
     /**
+     * Deletes the updates of the given apps, e.g. after blacklisting many at once: one bus
+     * event per app could overflow the event buffer and leave some updates listed.
+     */
+    suspend fun deleteUpdates(packageNames: Collection<String>) {
+        packageNames.forEach { deleteUpdate(it) }
+    }
+
+    /**
      * Delete all updates from the database
      */
     suspend fun deleteAllUpdates() {

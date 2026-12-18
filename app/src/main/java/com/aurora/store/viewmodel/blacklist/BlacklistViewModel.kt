@@ -15,6 +15,7 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.core.content.pm.PackageInfoCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.aurora.extensions.readTextCapped
 import com.aurora.extensions.toast
 import com.aurora.store.AuroraApp
 import com.aurora.store.R
@@ -42,6 +43,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 
 private const val TAG = "BlacklistViewModel"
@@ -105,6 +107,8 @@ class BlacklistViewModel @Inject constructor(
                     .associateWith { resolveInstallerLabel(it) }
             } catch (exception: Exception) {
                 Log.e(TAG, "Failed to fetch apps", exception)
+                // An empty list, not null, so the screen stops showing its loading indicator
+                packages.value = emptyList()
             }
         }
     }
@@ -157,50 +161,61 @@ class BlacklistViewModel @Inject constructor(
         else -> false
     }
 
+    private fun show(stored: Set<String>?): Boolean {
+        if (stored == null) {
+            context.toast(R.string.toast_blacklist_unreadable)
+            return false
+        }
+        blacklist.apply {
+            clear()
+            addAll(stored)
+        }
+        return true
+    }
+
+    private fun visiblePackages(): List<String> =
+        filteredPackages.value.orEmpty().map { it.packageName }
+
     fun blacklist(packageName: String) {
-        blacklist.add(packageName)
-        blacklistProvider.blacklist(packageName)
-        AuroraApp.Companion.events.send(BusEvent.Blacklisted(packageName))
+        if (show(blacklistProvider.blacklist(packageName))) {
+            AuroraApp.events.send(BusEvent.Blacklisted(packageName))
+        }
     }
 
     fun blacklistAll() {
-        val allPackages = packages.value ?: return
-        blacklistProvider.blacklist = allPackages.map { it.packageName }.toMutableSet()
-        blacklist.apply {
-            clear()
-            addAll(blacklistProvider.blacklist)
+        val visible = visiblePackages()
+        if (visible.isEmpty()) return
+        if (show(blacklistProvider.blacklistAll(visible))) {
+            viewModelScope.launch { updateHelper.deleteUpdates(visible) }
         }
-        viewModelScope.launch { updateHelper.deleteAllUpdates() }
     }
 
     fun whitelist(packageName: String) {
-        blacklist.remove(packageName)
-        blacklistProvider.whitelist(packageName)
+        show(blacklistProvider.whitelist(packageName))
     }
 
     fun whitelistAll() {
-        blacklist.clear()
-        blacklistProvider.blacklist = mutableSetOf()
+        val visible = visiblePackages()
+        if (visible.isEmpty()) return
+        show(blacklistProvider.whitelistAll(visible))
     }
 
     fun importBlacklist(uri: Uri) {
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 requireNotNull(context.contentResolver.openInputStream(uri)).use {
-                    val importedSet = json.decodeFromString<Set<String>>(
-                        it.bufferedReader().readText()
-                    )
+                    val importedSet = json.decodeFromString<Set<String>>(it.readTextCapped())
 
-                    blacklistProvider.blacklist = blacklistProvider.blacklist.apply {
-                        addAll(importedSet)
+                    val stored = requireNotNull(blacklistProvider.blacklistAll(importedSet)) {
+                        "The stored blacklist cannot be read"
                     }
-                    blacklist.apply {
-                        clear()
-                        addAll(blacklistProvider.blacklist)
+                    withContext(Dispatchers.Main) {
+                        blacklist.apply {
+                            clear()
+                            addAll(stored)
+                        }
                     }
-                    importedSet.forEach { packageName ->
-                        AuroraApp.events.send(BusEvent.Blacklisted(packageName))
-                    }
+                    updateHelper.deleteUpdates(importedSet)
                 }
                 context.toast(R.string.toast_black_import_success)
             } catch (exception: Exception) {
@@ -213,11 +228,16 @@ class BlacklistViewModel @Inject constructor(
     fun exportBlacklist(uri: Uri) {
         viewModelScope.launch(Dispatchers.IO) {
             try {
-                context.contentResolver.openOutputStream(uri)?.use {
-                    it.write(json.encodeToString(blacklistProvider.blacklist).encodeToByteArray())
+                requireNotNull(context.contentResolver.openOutputStream(uri)).use {
+                    val stored = requireNotNull(blacklistProvider.readBlacklist()) {
+                        "The stored blacklist cannot be read"
+                    }
+                    it.write(json.encodeToString(stored).encodeToByteArray())
                 }
+                context.toast(R.string.toast_black_export_success)
             } catch (exception: Exception) {
                 Log.e(TAG, "Failed to export blacklist", exception)
+                context.toast(R.string.toast_black_export_failed)
             }
         }
     }

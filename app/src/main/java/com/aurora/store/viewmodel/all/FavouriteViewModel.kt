@@ -13,9 +13,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
+import com.aurora.extensions.readTextCapped
+import com.aurora.extensions.toast
 import com.aurora.gplayapi.PlayClient
 import com.aurora.gplayapi.session.Capability
 import com.aurora.store.AuroraApp
+import com.aurora.store.R
 import com.aurora.store.data.event.InstallerEvent
 import com.aurora.store.data.helper.DownloadHelper
 import com.aurora.store.data.model.StorageRequirement
@@ -96,10 +99,8 @@ class FavouriteViewModel @Inject constructor(
     fun importFavourites(uri: Uri) {
         viewModelScope.launch(Dispatchers.IO) {
             try {
-                context.contentResolver.openInputStream(uri)?.use {
-                    val importExport = json.decodeFromString<ImportExport>(
-                        it.bufferedReader().readText()
-                    )
+                requireNotNull(context.contentResolver.openInputStream(uri)).use {
+                    val importExport = json.decodeFromString<ImportExport>(it.readTextCapped())
 
                     favouriteDao.insertAll(
                         importExport.favourites.map { fav ->
@@ -107,8 +108,10 @@ class FavouriteViewModel @Inject constructor(
                         }
                     )
                 }
+                context.toast(R.string.toast_fav_import_success)
             } catch (exception: Exception) {
                 Log.e(TAG, "Failed to import favourites", exception)
+                context.toast(R.string.toast_fav_import_failed)
             }
         }
     }
@@ -116,14 +119,16 @@ class FavouriteViewModel @Inject constructor(
     fun exportFavourites(uri: Uri) {
         viewModelScope.launch(Dispatchers.IO) {
             try {
-                context.contentResolver.openOutputStream(uri)?.use {
+                requireNotNull(context.contentResolver.openOutputStream(uri)).use {
                     it.write(
                         json.encodeToString(ImportExport(favouriteDao.favourites().first()))
                             .encodeToByteArray()
                     )
                 }
+                context.toast(R.string.toast_fav_export_success)
             } catch (exception: Exception) {
                 Log.e(TAG, "Failed to export favourites", exception)
+                context.toast(R.string.toast_fav_export_failed)
             }
         }
     }

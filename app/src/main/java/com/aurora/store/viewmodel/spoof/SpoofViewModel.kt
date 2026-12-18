@@ -9,6 +9,8 @@ import android.content.Context
 import android.net.Uri
 import android.util.Log
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.aurora.extensions.readBytesCapped
 import com.aurora.extensions.toast
 import com.aurora.gplayapi.android.NativeDeviceProperties
 import com.aurora.gplayapi.device.DeviceRegistry
@@ -19,8 +21,10 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.Properties
 import javax.inject.Inject
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 
 private const val TAG = "SpoofViewModel"
 
@@ -55,32 +59,42 @@ class SpoofViewModel @Inject constructor(
      * config is deleted again rather than left on disk, and the user is told why.
      */
     fun importDeviceSpoof(uri: Uri) {
-        val file = PathUtil.getNewEmptySpoofConfig(context)
-        try {
-            context.contentResolver?.openInputStream(uri)?.use { input ->
-                file.outputStream().use { input.copyTo(it) }
+        viewModelScope.launch(Dispatchers.IO) {
+            val file = PathUtil.getNewEmptySpoofConfig(context)
+            try {
+                val bytes = requireNotNull(context.contentResolver.openInputStream(uri)) {
+                    "No stream for $uri"
+                }.use { it.readBytesCapped() }
+                file.writeBytes(bytes)
+
+                val properties = Properties().apply { file.inputStream().use { load(it) } }
+                DeviceRegistry.parse(file.name, properties)
+
+                _availableDevices.value = spoofProvider.availableSpoofDeviceProperties
+                context.toast(R.string.toast_import_success)
+            } catch (exception: IllegalArgumentException) {
+                Log.e(TAG, "Rejected invalid device config", exception)
+                file.delete()
+                context.toast(R.string.toast_spoof_import_invalid)
+            } catch (exception: Exception) {
+                Log.e(TAG, "Failed to import device config", exception)
+                file.delete()
+                context.toast(R.string.toast_import_failed)
             }
-
-            val properties = Properties().apply { file.inputStream().use { load(it) } }
-            DeviceRegistry.parse(file.name, properties)
-
-            _availableDevices.value = spoofProvider.availableSpoofDeviceProperties
-        } catch (exception: IllegalArgumentException) {
-            Log.e(TAG, "Rejected invalid device config", exception)
-            file.delete()
-            context.toast(R.string.toast_spoof_import_invalid)
-        } catch (exception: Exception) {
-            Log.e(TAG, "Failed to import device config", exception)
-            file.delete()
         }
     }
 
     fun exportDeviceSpoof(uri: Uri) {
-        try {
-            NativeDeviceProperties.read(context)
-                .store(context.contentResolver?.openOutputStream(uri), "DEVICE_CONFIG")
-        } catch (exception: Exception) {
-            Log.e(TAG, "Failed to export device config", exception)
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                requireNotNull(context.contentResolver.openOutputStream(uri)).use {
+                    NativeDeviceProperties.read(context).store(it, "DEVICE_CONFIG")
+                }
+                context.toast(R.string.toast_export_success)
+            } catch (exception: Exception) {
+                Log.e(TAG, "Failed to export device config", exception)
+                context.toast(R.string.toast_export_failed)
+            }
         }
     }
 }

@@ -77,6 +77,12 @@ class DownloadsViewModel @Inject constructor(
         }
     }
 
+    fun retry(packageName: String) {
+        viewModelScope.launch(NonCancellable) {
+            downloadHelper.retryDownload(packageName)
+        }
+    }
+
     fun clearFinished() {
         viewModelScope.launch(NonCancellable) {
             downloadHelper.clearFinishedDownloads()

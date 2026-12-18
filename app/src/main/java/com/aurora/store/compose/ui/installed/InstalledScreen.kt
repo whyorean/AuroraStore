@@ -49,6 +49,7 @@ import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.ScrollHint
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.app.InstalledAppListItem
+import com.aurora.store.compose.composable.pagingFooter
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
@@ -190,6 +191,16 @@ private fun ScreenContent(
                     ContainedLoadingIndicator()
                 }
 
+                apps.loadState.refresh is LoadState.Error -> {
+                    Placeholder(
+                        modifier = Modifier.padding(paddingValues),
+                        painter = painterResource(R.drawable.ic_refresh),
+                        message = stringResource(R.string.error),
+                        actionLabel = stringResource(R.string.action_retry),
+                        onAction = { apps.retry() }
+                    )
+                }
+
                 else -> {
                     initialLoad = false
 
@@ -229,6 +240,7 @@ private fun ScreenContent(
                                         )
                                     }
                                 }
+                                pagingFooter(apps)
                             }
                             ScrollHint(
                                 listState = listState,

@@ -48,7 +48,8 @@ fun DownloadActionsSheet(
     onCancel: () -> Unit,
     onInstall: () -> Unit,
     onExport: () -> Unit,
-    onClear: () -> Unit
+    onClear: () -> Unit,
+    onRetry: () -> Unit = {}
 ) {
     val context = LocalContext.current
     val canInstall = download.canInstall(context)
@@ -75,21 +76,16 @@ fun DownloadActionsSheet(
                 modifier = Modifier.padding(vertical = dimensionResource(R.dimen.spacing_xsmall))
             )
 
-            if (download.isRunning) {
+            downloadActions(download.status).forEach { action ->
+                val (label, onClick) = when (action) {
+                    DownloadAction.CANCEL -> R.string.action_cancel to onCancel
+                    DownloadAction.CLEAR -> R.string.action_clear to onClear
+                    DownloadAction.RETRY -> R.string.action_retry to onRetry
+                }
                 Item(
-                    label = stringResource(R.string.action_cancel),
-                    enabled = download.isRunning,
+                    label = stringResource(label),
                     onClick = {
-                        onCancel()
-                        onDismiss()
-                    }
-                )
-            } else {
-                Item(
-                    label = stringResource(R.string.action_clear),
-                    enabled = !download.isRunning,
-                    onClick = {
-                        onClear()
+                        onClick()
                         onDismiss()
                     }
                 )

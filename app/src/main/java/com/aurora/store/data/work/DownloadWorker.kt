@@ -156,8 +156,12 @@ class DownloadWorker @AssistedInject constructor(
         super.doWork()
 
         // Fetch required data for download
+        val packageName = inputData.getString(DownloadHelper.PACKAGE_NAME).orEmpty()
+        download = runCatching { downloadDao.getDownload(packageName) }.getOrNull() ?: run {
+            Log.i(TAG, "No download row for $packageName, nothing to do")
+            return Result.success()
+        }
         try {
-            download = downloadDao.getDownload(inputData.getString(DownloadHelper.PACKAGE_NAME)!!)
             deliveryClient = playClientFor(download.packageName)
         } catch (exception: Exception) {
             return onFailure(exception)
@@ -401,6 +405,11 @@ class DownloadWorker @AssistedInject constructor(
     private suspend fun onFailure(exception: Exception): Result {
         return withContext(NonCancellable) {
             Log.i(TAG, "Job failed: ${download.packageName}", exception)
+
+            if (runCatching { downloadDao.getDownload(download.packageName) }.isFailure) {
+                notificationManager.cancel(NOTIFICATION_ID)
+                return@withContext Result.success()
+            }
 
             val cancelledByUser = isCancelledByUser()
 

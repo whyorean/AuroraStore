@@ -398,6 +398,9 @@ class DownloadHelper @Inject constructor(
      */
     suspend fun clearDownload(packageName: String, versionCode: Long) {
         Log.i(TAG, "Clearing downloads for $packageName ($versionCode)")
+        // Stop its worker first: it would otherwise go on writing into, verifying or installing
+        // files deleted under it, and report on a row that no longer exists
+        WorkManager.getInstance(context).cancelAllWorkByTag("$PACKAGE_NAME:$packageName")
         downloadDao.delete(packageName)
         PathUtil.getAppDownloadDir(context, packageName, versionCode)
             .deleteRecursively()
@@ -408,6 +411,7 @@ class DownloadHelper @Inject constructor(
      */
     suspend fun clearAllDownloads() {
         Log.i(TAG, "Clearing all downloads!")
+        WorkManager.getInstance(context).cancelAllWorkByTag(DOWNLOAD_WORKER)
         downloadDao.deleteAll()
         PathUtil.getDownloadDirectory(context).deleteRecursively()
         PathUtil.getOldDownloadDirectories(context).forEach { it.deleteRecursively() }

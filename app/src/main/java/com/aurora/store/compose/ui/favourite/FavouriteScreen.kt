@@ -53,6 +53,7 @@ import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.ScrollHint
 import com.aurora.store.compose.composable.SectionHeader
 import com.aurora.store.compose.composable.TopAppBar
+import com.aurora.store.compose.composable.pagingFooter
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.preview.FavouritePreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
@@ -102,26 +103,12 @@ fun FavouriteScreen(
 
     val documentOpenLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument(),
-        onResult = {
-            if (it != null) {
-                viewModel.importFavourites(it)
-                context.toast(R.string.toast_fav_import_success)
-            } else {
-                context.toast(R.string.toast_fav_import_failed)
-            }
-        }
+        onResult = { uri -> uri?.let(viewModel::importFavourites) }
     )
 
     val documentCreateLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument(JSON_MIME_TYPE),
-        onResult = {
-            if (it != null) {
-                viewModel.exportFavourites(it)
-                context.toast(R.string.toast_fav_export_success)
-            } else {
-                context.toast(R.string.toast_fav_export_failed)
-            }
-        }
+        onResult = { uri -> uri?.let(viewModel::exportFavourites) }
     )
 
     ScreenContent(
@@ -215,6 +202,16 @@ private fun ScreenContent(
                     ContainedLoadingIndicator()
                 }
 
+                favourites.loadState.refresh is LoadState.Error -> {
+                    Placeholder(
+                        modifier = Modifier.padding(paddingValues),
+                        painter = painterResource(R.drawable.ic_refresh),
+                        message = stringResource(R.string.error),
+                        actionLabel = stringResource(R.string.action_retry),
+                        onAction = { favourites.retry() }
+                    )
+                }
+
                 else -> {
                     initialLoad = false
 
@@ -271,6 +268,7 @@ private fun ScreenContent(
                                         )
                                     }
                                 }
+                                pagingFooter(favourites)
                             }
                             ScrollHint(
                                 listState = listState,

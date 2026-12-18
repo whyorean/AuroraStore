@@ -53,6 +53,7 @@ import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.ScrollHint
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.details.ReviewListItem
+import com.aurora.store.compose.composable.pagingFooter
 import com.aurora.store.compose.preview.ReviewPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.viewmodel.details.AppDetailsViewModel
@@ -138,6 +139,7 @@ private fun ScreenContent(
                                     ReviewListItem(review = review, showReply = true)
                                 }
                             }
+                            pagingFooter(reviews)
                         }
                         ScrollHint(
                             listState = listState,

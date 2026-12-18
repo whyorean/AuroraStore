@@ -14,9 +14,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -48,6 +51,7 @@ import com.aurora.store.compose.composable.DownloadListItem
 import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.ScrollHint
 import com.aurora.store.compose.composable.TopAppBar
+import com.aurora.store.compose.composable.pagingFooter
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
@@ -95,6 +99,7 @@ fun DownloadsScreen(
         onForceClearAll = { viewModel.clearAll() },
         onClearFinished = { viewModel.clearFinished() },
         onCancel = { packageName -> viewModel.cancel(packageName) },
+        onRetry = { packageName -> viewModel.retry(packageName) },
         onInstall = { download -> viewModel.install(download) },
         onClear = { download ->
             viewModel.clear(download.packageName, download.versionCode)
@@ -113,6 +118,7 @@ private fun ScreenContent(
     onSortChange: (DownloadSort) -> Unit = {},
     onNavigateTo: (Destination) -> Unit = {},
     onCancel: (packageName: String) -> Unit = {},
+    onRetry: (packageName: String) -> Unit = {},
     onClear: (download: Download) -> Unit = {},
     onExport: (download: Download) -> Unit = {},
     onInstall: (download: Download) -> Unit = {},
@@ -127,8 +133,9 @@ private fun ScreenContent(
      * Save the initial loading state to make sure we don't replay the loading animation again.
      */
     var initialLoad by rememberSaveable { mutableStateOf(true) }
-    var actionsTarget by rememberSaveable { mutableStateOf<Download?>(null) }
+    var actionsTarget by rememberSaveable { mutableStateOf<String?>(null) }
     var sortSheetVisible by remember { mutableStateOf(false) }
+    var pendingMenuAction by remember { mutableStateOf<MenuItem?>(null) }
 
     if (sortSheetVisible) {
         SortSheet(
@@ -142,7 +149,14 @@ private fun ScreenContent(
         )
     }
 
-    actionsTarget?.let { target ->
+    actionsTarget?.let { packageName ->
+        val target = downloads.itemSnapshotList.items.firstOrNull {
+            it.packageName == packageName
+        }
+        if (target == null) {
+            actionsTarget = null
+            return@let
+        }
         DownloadActionsSheet(
             download = target,
             onDismiss = { actionsTarget = null },
@@ -150,7 +164,41 @@ private fun ScreenContent(
             onCancel = { onCancel(target.packageName) },
             onInstall = { onInstall(target) },
             onExport = { onExport(target) },
-            onClear = { onClear(target) }
+            onClear = { onClear(target) },
+            onRetry = { onRetry(target.packageName) }
+        )
+    }
+
+    pendingMenuAction?.let { action ->
+        val (label, message) = when (action) {
+            MenuItem.FORCE_CLEAR_ALL ->
+                R.string.download_force_clear_all to R.string.download_force_clear_all_confirm
+
+            else -> R.string.download_clear_finished to R.string.download_clear_finished_confirm
+        }
+        AlertDialog(
+            title = { Text(text = stringResource(label)) },
+            text = { Text(text = stringResource(message)) },
+            onDismissRequest = { pendingMenuAction = null },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        pendingMenuAction = null
+                        if (action == MenuItem.FORCE_CLEAR_ALL) {
+                            onForceClearAll()
+                        } else {
+                            onClearFinished()
+                        }
+                    }
+                ) {
+                    Text(text = stringResource(label))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingMenuAction = null }) {
+                    Text(text = stringResource(R.string.action_cancel))
+                }
+            }
         )
     }
 
@@ -159,8 +207,7 @@ private fun ScreenContent(
         DownloadsMenu { menuItem ->
             when (menuItem) {
                 MenuItem.CANCEL_ALL -> onCancelAll()
-                MenuItem.FORCE_CLEAR_ALL -> onForceClearAll()
-                MenuItem.CLEAR_FINISHED -> onClearFinished()
+                MenuItem.FORCE_CLEAR_ALL, MenuItem.CLEAR_FINISHED -> pendingMenuAction = menuItem
             }
         }
     }
@@ -194,6 +241,16 @@ private fun ScreenContent(
                     ContainedLoadingIndicator()
                 }
 
+                downloads.loadState.refresh is LoadState.Error -> {
+                    Placeholder(
+                        modifier = Modifier.padding(paddingValues),
+                        painter = painterResource(R.drawable.ic_refresh),
+                        message = stringResource(R.string.error),
+                        actionLabel = stringResource(R.string.action_retry),
+                        onAction = { downloads.retry() }
+                    )
+                }
+
                 else -> {
                     initialLoad = false
 
@@ -217,10 +274,11 @@ private fun ScreenContent(
                                         DownloadListItem(
                                             modifier = Modifier.animateItem(),
                                             download = download,
-                                            onClick = { actionsTarget = download }
+                                            onClick = { actionsTarget = download.packageName }
                                         )
                                     }
                                 }
+                                pagingFooter(downloads)
                             }
                             ScrollHint(
                                 listState = listState,

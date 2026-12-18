@@ -22,6 +22,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AppBarWithSearch
 import androidx.compose.material3.ExpandedFullScreenSearchBar
 import androidx.compose.material3.Icon
@@ -32,6 +33,7 @@ import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.SearchBarValue
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberSearchBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -48,6 +50,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -55,7 +58,6 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.Constants
-import com.aurora.extensions.toast
 import com.aurora.store.R
 import com.aurora.store.compose.composable.BlackListItem
 import com.aurora.store.compose.composable.ContainedLoadingIndicator
@@ -85,10 +87,7 @@ fun BlacklistScreen(viewModel: BlacklistViewModel = hiltViewModel()) {
         installers = installers,
         isPackageBlacklisted = { pkgName -> pkgName in viewModel.blacklist },
         onBlacklistImport = { uri -> viewModel.importBlacklist(uri) },
-        onBlacklistExport = { uri ->
-            viewModel.exportBlacklist(uri)
-            context.toast(R.string.toast_black_export_success)
-        },
+        onBlacklistExport = { uri -> viewModel.exportBlacklist(uri) },
         onBlacklist = { packageName -> viewModel.blacklist(packageName) },
         onBlacklistAll = { viewModel.blacklistAll() },
         onWhitelist = { packageName -> viewModel.whitelist(packageName) },
@@ -119,27 +118,16 @@ private fun ScreenContent(
     val searchBarState = rememberSearchBarState()
     val coroutineScope = rememberCoroutineScope()
     var sheetVisible by remember { mutableStateOf(false) }
+    var pendingBulkAction by remember { mutableStateOf<MenuItem?>(null) }
 
     val docImportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument(),
-        onResult = {
-            if (it != null) {
-                onBlacklistImport(it)
-            } else {
-                context.toast(R.string.toast_black_import_failed)
-            }
-        }
+        onResult = { uri -> uri?.let(onBlacklistImport) }
     )
 
     val docExportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument(Constants.JSON_MIME_TYPE),
-        onResult = {
-            if (it != null) {
-                onBlacklistExport(it)
-            } else {
-                context.toast(R.string.toast_black_export_failed)
-            }
-        }
+        onResult = { uri -> uri?.let(onBlacklistExport) }
     )
 
     LaunchedEffect(key1 = textFieldState) {
@@ -151,9 +139,7 @@ private fun ScreenContent(
     fun SetupMenu() {
         BlacklistMenu { menuItem ->
             when (menuItem) {
-                MenuItem.SELECT_ALL -> onBlacklistAll()
-
-                MenuItem.REMOVE_ALL -> onWhitelistAll()
+                MenuItem.SELECT_ALL, MenuItem.REMOVE_ALL -> pendingBulkAction = menuItem
 
                 MenuItem.IMPORT -> {
                     docImportLauncher.launch(arrayOf(Constants.JSON_MIME_TYPE))
@@ -262,6 +248,34 @@ private fun ScreenContent(
         }
     }
 
+    pendingBulkAction?.let { action ->
+        val shown = packages.orEmpty()
+        val count = when (action) {
+            MenuItem.SELECT_ALL -> shown.count { !isPackageBlacklisted(it.packageName) }
+            else -> shown.count { isPackageBlacklisted(it.packageName) }
+        }
+        if (count == 0) {
+            pendingBulkAction = null
+        } else {
+            BulkActionDialog(
+                message = pluralStringResource(
+                    if (action == MenuItem.SELECT_ALL) {
+                        R.plurals.blacklist_confirm_select_all
+                    } else {
+                        R.plurals.blacklist_confirm_remove_all
+                    },
+                    count,
+                    count
+                ),
+                onConfirm = {
+                    pendingBulkAction = null
+                    if (action == MenuItem.SELECT_ALL) onBlacklistAll() else onWhitelistAll()
+                },
+                onDismiss = { pendingBulkAction = null }
+            )
+        }
+    }
+
     Scaffold(
         topBar = { SearchBar() }
     ) { paddingValues ->
@@ -349,6 +363,24 @@ private fun ScreenContent(
             onDismiss = { sheetVisible = false }
         )
     }
+}
+
+@Composable
+private fun BulkActionDialog(message: String, onConfirm: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        text = { Text(text = message) },
+        onDismissRequest = onDismiss,
+        confirmButton = {
+            TextButton(onClick = onConfirm) {
+                Text(text = stringResource(R.string.action_ok))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(text = stringResource(R.string.action_cancel))
+            }
+        }
+    )
 }
 
 @PreviewWrapper(ThemePreviewProvider::class)

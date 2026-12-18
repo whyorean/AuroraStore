@@ -23,6 +23,7 @@ import com.aurora.store.compose.composable.ContainedLoadingIndicator
 import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.app.LargeAppListItem
+import com.aurora.store.compose.composable.pagingFooter
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.viewmodel.browse.ExpandedStreamBrowseViewModel
 import kotlin.uuid.Uuid
@@ -87,6 +88,7 @@ fun ExpandedStreamBrowseScreen(
                                 )
                             }
                         }
+                        pagingFooter(apps)
                     }
                 }
             }

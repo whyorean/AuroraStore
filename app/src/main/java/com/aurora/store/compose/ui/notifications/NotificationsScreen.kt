@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -21,6 +22,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
@@ -76,6 +80,19 @@ private fun ScreenContent(
     onDismiss: (NotificationEntry) -> Unit = {},
     onClick: (NotificationEntry) -> Unit = {}
 ) {
+    var pendingDiscard by remember { mutableStateOf<NotificationEntry.PendingInstall?>(null) }
+
+    pendingDiscard?.let { entry ->
+        DiscardDownloadDialog(
+            displayName = entry.download.displayName,
+            onConfirm = {
+                pendingDiscard = null
+                onDismiss(entry)
+            },
+            onDismiss = { pendingDiscard = null }
+        )
+    }
+
     Scaffold(
         topBar = { TopAppBar(title = stringResource(R.string.title_notifications)) }
     ) { paddingValues ->
@@ -103,7 +120,7 @@ private fun ScreenContent(
                         download = entry.download,
                         isInstalling = entry.download.packageName in installing,
                         onInstall = { onInstall(entry) },
-                        onDismiss = { onDismiss(entry) },
+                        onDiscard = { pendingDiscard = entry },
                         onClick = { onClick(entry) }
                     )
 
@@ -131,7 +148,7 @@ private fun PendingInstallItem(
     download: Download,
     isInstalling: Boolean,
     onInstall: () -> Unit,
-    onDismiss: () -> Unit,
+    onDiscard: () -> Unit,
     onClick: () -> Unit
 ) {
     AuroraListItem(
@@ -158,14 +175,39 @@ private fun PendingInstallItem(
                     dimensionResource(R.dimen.spacing_xsmall)
                 )
             ) {
-                TextButton(onClick = onDismiss) {
-                    Text(stringResource(R.string.action_clear))
+                TextButton(onClick = onDiscard) {
+                    Text(stringResource(R.string.action_discard))
                 }
                 if (!isInstalling) {
                     FilledTonalButton(onClick = onInstall) {
                         Text(stringResource(R.string.action_install))
                     }
                 }
+            }
+        }
+    )
+}
+
+@Composable
+private fun DiscardDownloadDialog(
+    displayName: String,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    AlertDialog(
+        title = { Text(text = stringResource(R.string.notification_discard_title)) },
+        text = {
+            Text(text = stringResource(R.string.notification_discard_message, displayName))
+        },
+        onDismissRequest = onDismiss,
+        confirmButton = {
+            TextButton(onClick = onConfirm) {
+                Text(text = stringResource(R.string.action_discard))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(text = stringResource(R.string.action_cancel))
             }
         }
     )

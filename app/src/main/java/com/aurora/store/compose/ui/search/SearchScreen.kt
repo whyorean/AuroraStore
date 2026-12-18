@@ -74,6 +74,7 @@ import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.ScrollHint
 import com.aurora.store.compose.composable.SearchSuggestionListItem
 import com.aurora.store.compose.composable.app.LargeAppListItem
+import com.aurora.store.compose.composable.pagingFooter
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
@@ -263,6 +264,7 @@ private fun ScreenContent(
                                             )
                                         }
                                     }
+                                    pagingFooter(results)
                                 }
                                 ScrollHint(
                                     listState = listState,
