@@ -44,6 +44,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
@@ -792,7 +793,11 @@ private fun ScreenContentApp(
                         SectionHeader(
                             title = stringResource(R.string.details_permission),
                             subtitle = if (app.permissions.isNotEmpty()) {
-                                stringResource(R.string.permissions_requested, app.permissions.size)
+                                pluralStringResource(
+                                    R.plurals.permissions_requested,
+                                    app.permissions.size,
+                                    app.permissions.size
+                                )
                             } else {
                                 stringResource(R.string.details_no_permission)
                             },

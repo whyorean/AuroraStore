@@ -250,7 +250,9 @@
     <string name="menu">メニュー</string>
     <string name="expand">展開する</string>
     <string name="permissions_denied">必要な権限が拒否されました。続けるためには許可してください</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g>個の更新があります</string>
+    <plurals name="notification_updates_available">
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g>個の更新があります</item>
+    </plurals>
     <string name="pref_install_mode_shizuku">Shizuku インストーラー</string>
     <string name="pref_install_mode_dhizuku">Dhizuku インストーラー</string>
     <string name="installer_shizuku_unavailable">Shizuku がインストールされていないか、正常に動作していません。</string>
@@ -258,10 +260,11 @@
     <string name="installer_dhizuku_outdated">Dhizuku のバージョンが古すぎます。2.9 以降に更新してください。</string>
     <string name="downloading_dep">追加ファイルをダウンロードしています：<xliff:g id="app">%1$s</xliff:g></string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g> と <xliff:g id="app_two_name">%2$s</xliff:g> 及び <xliff:g id="app_three_name">%3$s</xliff:g></string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g> と <xliff:g id="app_two_name">%2$s</xliff:g> ､ <xliff:g id="app_three_name">%3$s</xliff:g> 及び <xliff:g id="apps_count">%4$d</xliff:g> 個のアプリ</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g> と <xliff:g id="app_two_name">%2$s</xliff:g> ､ <xliff:g id="app_three_name">%3$s</xliff:g> 及び <xliff:g id="apps_count">%4$d</xliff:g> 個のアプリ</item>
+    </plurals>
     <string name="action_import">インポート</string>
     <string name="notification_channel_updates">更新の通知</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g>個の更新があります</string>
     <string name="notification_updates_available_desc_1">新しいバージョンがあります: <xliff:g id="app_one_name">%1$s</xliff:g></string>
     <string name="toast_import_success">デバイス設定をインポートしました</string>
     <string name="toast_import_failed">デバイス設定をインポートできませんでした</string>
@@ -407,7 +410,9 @@
     <string name="app_info_min_android">最低限Androidバージョン</string>
     <string name="onboarding_title_gsf_desc">依存関係が不足しています</string>
     <string name="details_more_info">もっとみる</string>
-    <string name="exodus_report_trackers"><xliff:g id="number_of_trackers">%1$d</xliff:g> 個のトラッカーが <xliff:g id="app_version_name">%2$s</xliff:g> で見つかりました</string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="other"><xliff:g id="number_of_trackers">%1$d</xliff:g> 個のトラッカーが <xliff:g id="app_version_name">%2$s</xliff:g> で見つかりました</item>
+    </plurals>
     <string name="filter_latest">最新</string>
     <string name="installer_microg_misconfigured">MicroG installer は誤った構成が原因でアプリのインストールに失敗しました。</string>
     <string name="no_apps_available">利用可能なアプリはありません</string>
@@ -430,7 +435,9 @@
     <string name="authentication_required_unarchive">アプリのアーカイブを解除するためにはGoogle Play アカウントにログインしてください!</string>
     <string name="default_spoof">デフォルト</string>
     <string name="no_description">説明が利用できません</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> 個の権限</string>
+    <plurals name="permissions_requested">
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> 個の権限</item>
+    </plurals>
     <string name="details_more_target_api">ターゲット</string>
     <string name="details_more_package_name">パッケージ名</string>
     <string name="details_more_content_rating">コンテンツの評価</string>
@@ -451,7 +458,6 @@
     <string name="preparing_to_install">インストール準備中</string>
     <string name="permission_required">権限が必要です</string>
     <string name="permissions_required">権限が必要です</string>
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> 個のアプリがインストールされています</string>
     <string name="pref_network_microg_login_title">アカウントのログインにmicroGを使用する</string>
     <string name="set">設定</string>
     <string name="disable">無効</string>
@@ -513,7 +519,9 @@
     <string name="pref_ui_theme">テーマ</string>
     <string name="pref_ui_dynamic_color">ダイナミックカラー</string>
     <string name="manual_download_select_version">バージョンを選択してください</string>
-    <string name="toast_fav_install_enqueued">%1$dつのアプリをインストールしています</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="other">%1$dつのアプリをインストールしています</item>
+    </plurals>
     <string name="status_installing">インストール中</string>
     <string name="status_installed">インストール済</string>
     <string name="installed_sort_size">サイズ</string>

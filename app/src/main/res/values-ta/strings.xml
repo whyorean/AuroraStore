@@ -252,7 +252,6 @@
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> மற்றும் <xliff:g id="app_two_name">%2$s</xliff:g></string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> மற்றும் <xliff:g id="app_three_name">%3$s</xliff:g></string>
     <string name="downloading_dep"><xliff:g id="app">%1$s</xliff:g> க்கான கூடுதல் கோப்புகளைப் பதிவிறக்குகிறது</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> புதுப்பிப்பு கிடைக்கிறது</string>
     <string name="notification_updates_available_desc_1"><xliff:g id="app_one_name">%1$s</xliff:g> இன் புதிய பதிப்பு கிடைக்கிறது</string>
     <string name="pref_updates_auto_notify">கிடைக்கக்கூடிய புதுப்பிப்புகளுக்கு சரிபார்த்து அறிவிக்கவும்</string>
     <string name="pref_updates_check_frequency_desc">ஆப்ச் புதுப்பிப்புகளை அரோரா எவ்வளவு அடிக்கடி சரிபார்க்கிறது.</string>
@@ -309,7 +308,10 @@
     <string name="session_init">விசயங்களை ஆயத்தம் செய்வது…</string>
     <string name="title_app_settings">பயன்பாட்டு அமைப்புகள்</string>
     <string name="server_maintenance">பராமரிப்புக்காக சேவையகம் கீழே</string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> and <xliff:g id="apps_count">%4$d</xliff:g> மேலும்</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> and <xliff:g id="apps_count">%4$d</xliff:g> மேலும்</item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> and <xliff:g id="apps_count">%4$d</xliff:g> மேலும்</item>
+    </plurals>
     <string name="access_denied_using_vpn">அணுகல் மறுக்கப்பட்டது! நீங்கள் VPN அல்லது TOR ஐப் பயன்படுத்துகிறீர்களா?</string>
     <string name="server_unreachable">சேவையகம் அணுக முடியாதது</string>
     <string name="root_installer_desc">ரூட்/சூப்பர் யூசர் சலுகைகள் தேவை, அனைத்து ஆண்ட்ராய்டு பதிப்புகளையும் ஆதரிக்கிறது.</string>
@@ -352,7 +354,10 @@
     <string name="update_available">புதுப்பிப்பு கிடைக்கிறது</string>
     <string name="updates_available">புதுப்பிப்புகள் கிடைக்கின்றன</string>
     <string name="notification_channel_updates">அறிவிப்புகளைப் புதுப்பி</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> புதுப்பிப்புகள் கிடைக்கின்றன</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> புதுப்பிப்பு கிடைக்கிறது</item>
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> புதுப்பிப்புகள் கிடைக்கின்றன</item>
+    </plurals>
     <string name="root_installer_subtitle">ரூட் அனுமதிகளைப் பயன்படுத்தி செல் அடிப்படையிலான நிறுவி</string>
     <string name="native_installer_desc">ஆண்ட்ராய்டு 4.4 க்கு கீழே இயங்கும் சாதனங்களுக்கு மிகவும் பொருத்தமானது</string>
     <string name="shizuku_installer_subtitle">கணினி பநிஇ களை நேரடியாக ADB/ROOT சலுகைகளுடன் பயன்படுத்துதல்</string>
@@ -415,7 +420,6 @@
     <string name="disable">முடக்கு</string>
     <string name="toast_proxy_disabled">பதிலாள் வெற்றிகரமாக முடக்கப்பட்டது</string>
     <string name="pref_network_proxy_desc">பதிலாள் உள்ளமைவைக் காணவும் நிர்வகிக்கவும்</string>
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> பயன்பாடுகள் நிறுவப்பட்டுள்ளன</string>
     <string name="pref_updates_restrictions_title">தானியங்கி புதுப்பிப்புகள் கட்டுப்பாடுகள்</string>
     <string name="pref_updates_restrictions_desc">தானியங்கு புதுப்பிப்புகளுக்கான சாதனக் கட்டுப்பாடுகளை உள்ளமைக்கவும்</string>
     <string name="pref_updates_restrictions_idle">சாதனம் சும்மா இருக்கும்போது</string>
@@ -457,7 +461,10 @@
     <string name="details_your_review">உங்கள் விமர்சனம்</string>
     <string name="download_failed_storage">இந்தப் பயன்பாட்டைப் பதிவிறக்க போதுமான சேமிப்பிடம் இல்லை</string>
     <string name="exodus_tracker_desc">பயன்பாட்டின் இந்தப் பதிப்பில் எக்சோடச் தனியுரிமையின் தரவுத்தளத்தில் இதுவரை இல்லாத அதிகமான டிராக்கர்கள் இருக்கலாம்.</string>
-    <string name="exodus_report_trackers"><xliff:g id="number_of_trackers">%1$d</xliff:g> அறியப்பட்ட டிராக்கர்கள்(கள்) <xliff:g id="app_version_name">%2$s</xliff:g> இல் காணப்படுகின்றன</string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="one"><xliff:g id="number_of_trackers">%1$d</xliff:g> அறியப்பட்ட டிராக்கர்கள்(கள்) <xliff:g id="app_version_name">%2$s</xliff:g> இல் காணப்படுகின்றன</item>
+        <item quantity="other"><xliff:g id="number_of_trackers">%1$d</xliff:g> அறியப்பட்ட டிராக்கர்கள்(கள்) <xliff:g id="app_version_name">%2$s</xliff:g> இல் காணப்படுகின்றன</item>
+    </plurals>
     <string name="installer_fallback_session">தேர்ந்தெடுக்கப்பட்ட நிறுவி கிடைக்கவில்லை, அதற்குப் பதிலாக இயல்புநிலை நிறுவியைப் பயன்படுத்தவும்.</string>
     <string name="title_security">பாதுகாப்பு</string>
     <string name="app_lock_title">பயன்பாட்டு பூட்டு</string>
@@ -482,7 +489,10 @@
     <string name="pref_source_filters_title">வடிப்பி apps இருந்து மற்றொன்று மூலங்கள்</string>
     <string name="pref_source_filters_desc_all">தவிர் every பயன்பாடு not installed by அரோரா Store</string>
     <string name="pref_source_filters_desc_none">நிறுவிகள் விலக்கப்படவில்லை</string>
-    <string name="pref_source_filters_desc_count">%1$d நிறுவி(கள்) விலக்கப்பட்டுள்ளன</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="one">%1$d நிறுவி(கள்) விலக்கப்பட்டுள்ளன</item>
+        <item quantity="other">%1$d நிறுவி(கள்) விலக்கப்பட்டுள்ளன</item>
+    </plurals>
     <string name="source_filters_all">மற்ற அனைத்து நிறுவிகளையும் வடிகட்டவும்</string>
     <string name="source_filters_installers_header">குறிப்பிட்ட நிறுவிகள்</string>
     <string name="source_filters_installers_empty">இன்னும் நிறுவிகள் சேர்க்கப்படவில்லை</string>
@@ -490,7 +500,10 @@
     <string name="source_filters_add_dialog_hint">Enter தொகுப்பு பெயர்</string>
     <string name="source_filters_remove">நிறுவியை அகற்று</string>
     <string name="title_install_favourites">பிடித்தவற்றை நிறுவவா?</string>
-    <string name="install_favourites_summary">This will பதிவிறக்கம் and install %1$d apps.</string>
+    <plurals name="install_favourites_summary">
+        <item quantity="one">This will பதிவிறக்கம் and install %1$d apps.</item>
+        <item quantity="other">This will பதிவிறக்கம் and install %1$d apps.</item>
+    </plurals>
     <string name="install_favourites_warning">You சி-வைகாசி see a separate நிறுவல் prompt க்கு each app.</string>
     <string name="title_notifications">அறிவிப்புகள்</string>
     <string name="pref_notification_progress">காட்டு பதிவிறக்கம் progress</string>
@@ -541,7 +554,10 @@
     <string name="microg_installer_subtitle">மைக்ரோசி துணை ஆப்ச் நிறுவப்பட வேண்டும்</string>
     <string name="microg_installer_desc">ஆப் ஒருமைப்பாடு (நிறுவுபவர் மட்டும்) சரிபார்ப்பைத் தவிர்க்க உதவுகிறது</string>
     <string name="manual_download_version_error">பதிப்புக் குறியீட்டில் இலக்கங்கள் மட்டுமே இருக்க வேண்டும்</string>
-    <string name="toast_fav_install_enqueued">%1$d பயன்பாடுகளை நிறுவுகிறது</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="one">%1$d பயன்பாடுகளை நிறுவுகிறது</item>
+        <item quantity="other">%1$d பயன்பாடுகளை நிறுவுகிறது</item>
+    </plurals>
     <string name="toast_fav_install_none">நிறுவ எதுவும் இல்லை</string>
     <string name="toast_fav_install_failed">பயன்பாட்டு விவரங்களைப் பெறுவதில் தோல்வி</string>
     <string name="force_restart_snack">மாற்றங்களைப் பயன்படுத்த மீண்டும் தொடங்கவா?</string>
@@ -550,7 +566,10 @@
     <string name="header_blacklist_selected">பிளாக்லிச்ட்</string>
     <string name="header_blacklist_others">மற்றவை</string>
     <string name="no_description">விளக்கம் இல்லை</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> அனுமதிகள்</string>
+    <plurals name="permissions_requested">
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> அனுமதிகள்</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> அனுமதிகள்</item>
+    </plurals>
     <string name="details_more_info">மேலும் செய்தி</string>
     <string name="details_more_target_api">இலக்குகள்</string>
     <string name="details_more_package_name">தொகுப்பு பெயர்</string>

@@ -128,7 +128,9 @@
     <string name="purchase_not_found">個 app 搵唔到</string>
     <string name="notification_channel_updates">更新通知</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> 同 <xliff:g id="app_two_name">%2$s</xliff:g></string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>、<xliff:g id="app_two_name">%2$s</xliff:g>、<xliff:g id="app_three_name">%3$s</xliff:g> 同另外 <xliff:g id="apps_count">%4$d</xliff:g> 個</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>、<xliff:g id="app_two_name">%2$s</xliff:g>、<xliff:g id="app_three_name">%3$s</xliff:g> 同另外 <xliff:g id="apps_count">%4$d</xliff:g> 個</item>
+    </plurals>
     <string name="about_bhim_summary">經 UPI 課金</string>
     <string name="about_bitcoin_eth_summary">用以太幣 (ETH) 課金</string>
     <string name="about_fdroid_summary">經 F-Droid 去裝 Aurora 商店。</string>
@@ -193,10 +195,11 @@
     <string name="session_init">幫緊您幫緊您…</string>
     <string name="toast_manual_unavailable">您請求嘅版本號欠奉。</string>
     <string name="session_verifying_google">驗證緊 Google 工作階段</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> 個更新出咗喇</string>
+    <plurals name="notification_updates_available">
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> 個更新出咗喇</item>
+    </plurals>
     <string name="exodus_substring">個已知追蹤器發現潛伏喺</string>
     <string name="exodus_powered">技術協力：Exodus 私隱</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> 個更新出咗喇</string>
     <string name="pref_common_extra">其他</string>
     <string name="details_ratings_title_hint">評論標題</string>
     <string name="pref_network_proxy_url">代理伺服器 URL</string>

@@ -400,7 +400,11 @@
     <string name="default_spoof">Per defecte</string>
     <string name="available_spoof">Disponible</string>
     <string name="no_description">Cap descripció disponible</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> permisos</string>
+    <plurals name="permissions_requested">
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> permisos</item>
+        <item quantity="many"><xliff:g id="number_of_permissions">%1$d</xliff:g> permisos</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> permisos</item>
+    </plurals>
     <string name="details_more_info">Més informació</string>
     <string name="details_more_target_api">Objectius</string>
     <string name="details_more_package_name">Nom del paquet</string>
@@ -421,7 +425,6 @@
     <string name="details_compatibility_status_unsupported">No suportat: No funciona</string>
     <string name="details_compatibility_status_unknown">Desconegut: No s\'ha comprovat encara</string>
     <string name="preparing_to_install">Preparant per a instal·lar</string>
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> aplicacions instal·lades</string>
     <string name="pref_network_microg_login_title">Utilitza microG per a iniciar sessió als comptes</string>
     <string name="pref_network_microg_login_desc">Autentica\'t amb microG quan inicies sessió al compte de Google per a simplificar el procés</string>
     <string name="set">Aplica</string>
@@ -447,15 +450,26 @@
     <string name="details_data_safety_shared">Dades que aquesta aplicació pot compartir</string>
     <string name="details_data_safety_share_none">El desenvolupador diu que aquesta aplicació no comparteix dades de l\'usuari amb altres companyies ni organitzacions.</string>
     <string name="exodus_tracker_desc">Aquesta versió de l\'aplicació pot contenir encara més rastrejadors que no surten de moment a la base de dades de privacitat d\'Exodus.</string>
-    <string name="exodus_report_trackers"><xliff:g id="number_of_trackers">%1$d</xliff:g> element(s) de seguiment trobat(s) a <xliff:g id="app_version_name">%2$s</xliff:g></string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="one"><xliff:g id="number_of_trackers">%1$d</xliff:g> element(s) de seguiment trobat(s) a <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="many"><xliff:g id="number_of_trackers">%1$d</xliff:g> element(s) de seguiment trobat(s) a <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="number_of_trackers">%1$d</xliff:g> element(s) de seguiment trobat(s) a <xliff:g id="app_version_name">%2$s</xliff:g></item>
+    </plurals>
     <string name="installer_microg_misconfigured">L\'instal·lador de microG ha fallat en instal·lar l\'aplicació, segurament a causa d\'una configuració incorrecta.</string>
     <string name="spoof_property"><xliff:g id="manufacturer">%1$s</xliff:g> • API <xliff:g id="api">%2$s</xliff:g></string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> actualitzacions disponibles</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> actualització disponible</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> actualització disponible</item>
+        <item quantity="many"><xliff:g id="apps_count">%1$d</xliff:g> actualitzacions disponibles</item>
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> actualitzacions disponibles</item>
+    </plurals>
     <string name="notification_updates_available_desc_1">Una nova versió de <xliff:g id="app_one_name">%1$s</xliff:g> està disponible</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> i <xliff:g id="app_two_name">%2$s</xliff:g></string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> i <xliff:g id="app_three_name">%3$s</xliff:g></string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> i <xliff:g id="apps_count">%4$d</xliff:g> més</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> i <xliff:g id="apps_count">%4$d</xliff:g> més</item>
+        <item quantity="many"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> i <xliff:g id="apps_count">%4$d</xliff:g> més</item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> i <xliff:g id="apps_count">%4$d</xliff:g> més</item>
+    </plurals>
     <string name="app_info_target_android">Nivell de l\'API objectiu</string>
     <string name="permission_required">Permís requerit</string>
     <string name="permissions_required">Permisos requerits</string>
@@ -496,7 +510,11 @@
     <string name="details_your_review">La teva ressenya</string>
     <string name="download_failed_storage">No hi ha prou espai d\'emmagatzematge per descarregar aquesta aplicació</string>
     <string name="exodus_report_history">Historial de versions</string>
-    <string name="exodus_history_subtitle">%1$s · %2$d seguidors</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="one">%1$s · %2$d seguidors</item>
+        <item quantity="many">%1$s · %2$d seguidors</item>
+        <item quantity="other">%1$s · %2$d seguidors</item>
+    </plurals>
     <string name="exodus_latest">Ultims</string>
     <string name="installer_fallback_session">L\'instal·lador seleccionat no està disponible, utilitzant l\'instal·lador per defecte.</string>
     <string name="title_security">Seguretat</string>
@@ -522,7 +540,11 @@
     <string name="pref_source_filters_title">Filtra aplicacions d\'altres fonts</string>
     <string name="pref_source_filters_desc_all">Ignora totes les aplicacions no instal·lades per Aurora Store</string>
     <string name="pref_source_filters_desc_none">No s\'exclouen instal·ladors</string>
-    <string name="pref_source_filters_desc_count">%1$d instal·ladors exclosos</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="one">%1$d instal·ladors exclosos</item>
+        <item quantity="many">%1$d instal·ladors exclosos</item>
+        <item quantity="other">%1$d instal·ladors exclosos</item>
+    </plurals>
     <string name="source_filters_all">Filtra tots els altres instal·ladors</string>
     <string name="source_filters_installers_header">Instal·ladors específics</string>
     <string name="source_filters_installers_empty">Encara no s\'ha afegit cap instal·lador</string>
@@ -532,7 +554,11 @@
     <string name="tracker_warning_title">S\'han detectat nous rastrejadors</string>
     <string name="tracker_warning_desc">Aquesta actualització afegeix rastrejadors que no hi eren a la versió instal·lada:</string>
     <string name="title_install_favourites">Instal·lar favorits?</string>
-    <string name="install_favourites_summary">Això descarregarà i instal·larà %1$d aplicacions.</string>
+    <plurals name="install_favourites_summary">
+        <item quantity="one">Això descarregarà i instal·larà %1$d aplicacions.</item>
+        <item quantity="many">Això descarregarà i instal·larà %1$d aplicacions.</item>
+        <item quantity="other">Això descarregarà i instal·larà %1$d aplicacions.</item>
+    </plurals>
     <string name="install_favourites_warning">Pots veure un prompt d\'instal·lació separat per a cada aplicació.</string>
     <string name="title_notifications">Notificacions</string>
     <string name="pref_notification_progress">Mira el procés de descàrrega</string>
@@ -571,7 +597,11 @@
     <string name="manual_download_select_version">Selecciona una versió</string>
     <string name="manual_download_no_versions">No s\'han trobat versions conegudes</string>
     <string name="manual_download_availability_warning">Algunes versions poden no estar disponibles per descarregar o ser incompatibles amb el vostre dispositiu.</string>
-    <string name="toast_fav_install_enqueued">Instal·lant %1$d aplicacions</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="one">Instal·lant %1$d aplicacions</item>
+        <item quantity="many">Instal·lant %1$d aplicacions</item>
+        <item quantity="other">Instal·lant %1$d aplicacions</item>
+    </plurals>
     <string name="toast_fav_install_none">Res per a instal·lar</string>
     <string name="toast_fav_install_failed">No s\'ha pogut obtenir els detalls de l\'aplicació</string>
     <string name="status_installing">Instal·lant</string>

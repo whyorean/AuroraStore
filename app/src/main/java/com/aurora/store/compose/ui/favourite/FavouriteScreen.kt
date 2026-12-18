@@ -92,7 +92,7 @@ fun FavouriteScreen(
         viewModel.enqueueResult.collect { count ->
             when {
                 count > 0 -> context.toast(
-                    resources.getString(R.string.toast_fav_install_enqueued, count)
+                    resources.getQuantityString(R.plurals.toast_fav_install_enqueued, count, count)
                 )
 
                 count == 0 -> context.toast(R.string.toast_fav_install_none)

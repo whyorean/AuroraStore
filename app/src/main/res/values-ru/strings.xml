@@ -254,15 +254,24 @@
     <string name="toast_import_success">Профиль устройства импортирован</string>
     <string name="toast_import_failed">Не удалось импортировать профиль устройства</string>
     <string name="downloading_dep">Скачивание дополнительных файлов для <xliff:g id="app">%1$s</xliff:g></string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> доступно обновление</string>
     <string name="notification_updates_available_desc_1">Доступна новая версия <xliff:g id="app_one_name">%1$s</xliff:g></string>
     <string name="notification_channel_updates">Уведомления об обновлении</string>
-    <string name="notification_updates_available">Доступно <xliff:g id="apps_count">%1$d</xliff:g> обновления</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> доступно обновление</item>
+        <item quantity="few">Доступно <xliff:g id="apps_count">%1$d</xliff:g> обновления</item>
+        <item quantity="many">Доступно <xliff:g id="apps_count">%1$d</xliff:g> обновления</item>
+        <item quantity="other">Доступно <xliff:g id="apps_count">%1$d</xliff:g> обновления</item>
+    </plurals>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> и <xliff:g id="app_two_name">%2$s</xliff:g></string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> и <xliff:g id="app_three_name">%3$s</xliff:g></string>
     <string name="installer_shizuku_unavailable">Shizuku не установлено или не настроено правильно.</string>
     <string name="pref_install_mode_shizuku">Установщик Shizuku</string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> и еще <xliff:g id="apps_count">%4$d</xliff:g> приложений</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> и еще <xliff:g id="apps_count">%4$d</xliff:g> приложений</item>
+        <item quantity="few"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> и еще <xliff:g id="apps_count">%4$d</xliff:g> приложений</item>
+        <item quantity="many"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> и еще <xliff:g id="apps_count">%4$d</xliff:g> приложений</item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> и еще <xliff:g id="apps_count">%4$d</xliff:g> приложений</item>
+    </plurals>
     <string name="title_search_suggestion">Поисковое предложение</string>
     <string name="title_search_results">Результаты поиска</string>
     <string name="bad_request">Внутренняя ошибка! Пожалуйста, повторите попытку через некоторое время</string>
@@ -404,7 +413,6 @@
     <string name="details_compatibility_status_limited">Ограничено: Работает только с ограниченным функционалом</string>
     <string name="details_compatibility_status_unsupported">Не поддерживается: Неработоспособно</string>
     <string name="details_compatibility_status_unknown">Неизвестно: Еще не проверено</string>
-    <string name="installed_apps_size">Установлено <xliff:g id="installed_apps_size">%1$d</xliff:g> приложений</string>
     <string name="details_compatibility_microg">С Проектом microG</string>
     <string name="details_compatibility_no_gms">Без Сервисов Google Play</string>
     <string name="no_apps_available">Нет доступных приложений</string>
@@ -422,7 +430,12 @@
     <string name="verification_failed">Не удалось проверить загруженные файлы</string>
     <string name="app_info_min_android">Минимальная версия Android</string>
     <string name="pref_updates_app_source">Источник приложения</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> разрешений</string>
+    <plurals name="permissions_requested">
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> разрешений</item>
+        <item quantity="few"><xliff:g id="number_of_permissions">%1$d</xliff:g> разрешений</item>
+        <item quantity="many"><xliff:g id="number_of_permissions">%1$d</xliff:g> разрешений</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> разрешений</item>
+    </plurals>
     <string name="app_info_target_android">Целевая версия API</string>
     <string name="app_info_downloads">Загрузки</string>
     <string name="app_info_updated_on">Последнее обновление</string>
@@ -441,7 +454,12 @@
     <string name="details_data_safety_shared">Данные, которые может передавать это приложение</string>
     <string name="details_data_safety_share_none">Разработчик утверждает, что это приложение не передает данные пользователей другим компаниям или организациям.</string>
     <string name="exodus_tracker_desc">Эта версия приложения может содержать дополнительные трекеры, которые еще не внесены в базу данных Exodus Privacy.</string>
-    <string name="exodus_report_trackers">Известных трекеров, найденных в <xliff:g id="app_version_name">%2$s</xliff:g>: <xliff:g id="number_of_trackers">%1$d</xliff:g></string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="one">Известных трекеров, найденных в <xliff:g id="app_version_name">%2$s</xliff:g>: <xliff:g id="number_of_trackers">%1$d</xliff:g></item>
+        <item quantity="few">Известных трекеров, найденных в <xliff:g id="app_version_name">%2$s</xliff:g>: <xliff:g id="number_of_trackers">%1$d</xliff:g></item>
+        <item quantity="many">Известных трекеров, найденных в <xliff:g id="app_version_name">%2$s</xliff:g>: <xliff:g id="number_of_trackers">%1$d</xliff:g></item>
+        <item quantity="other">Известных трекеров, найденных в <xliff:g id="app_version_name">%2$s</xliff:g>: <xliff:g id="number_of_trackers">%1$d</xliff:g></item>
+    </plurals>
     <string name="no_description">Описание отсутствует</string>
     <string name="details_more_info">Дополнительная информация</string>
     <string name="details_more_target_api">Цели</string>
@@ -487,7 +505,12 @@
     <string name="pref_source_filters_title">Фильтровать приложения из других источников</string>
     <string name="pref_source_filters_desc_all">Пропустить все приложения, не установленные из Aurora Store</string>
     <string name="pref_source_filters_desc_none">Ни один установщик не исключен</string>
-    <string name="pref_source_filters_desc_count">%1$d установщик(а) исключены</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="one">%1$d установщик(а) исключены</item>
+        <item quantity="few">%1$d установщик(а) исключены</item>
+        <item quantity="many">%1$d установщик(а) исключены</item>
+        <item quantity="other">%1$d установщик(а) исключены</item>
+    </plurals>
     <string name="source_filters_all">Фильтровать все прочие установщики</string>
     <string name="source_filters_installers_header">Определенные установщики</string>
     <string name="source_filters_installers_empty">Ни один установщик пока не добавлен</string>
@@ -568,11 +591,21 @@
     <string name="confirm_deeplink_sheet_message">Внешнее приложение пытается открыть Aurora Store</string>
     <string name="confirm_deeplink_sheet_source">Открыто из %1$s</string>
     <string name="title_install_favourites">Установить избранное?</string>
-    <string name="install_favourites_summary">При этом будет загружено и установлено %1$d приложений.</string>
+    <plurals name="install_favourites_summary">
+        <item quantity="one">При этом будет загружено и установлено %1$d приложений.</item>
+        <item quantity="few">При этом будет загружено и установлено %1$d приложений.</item>
+        <item quantity="many">При этом будет загружено и установлено %1$d приложений.</item>
+        <item quantity="other">При этом будет загружено и установлено %1$d приложений.</item>
+    </plurals>
     <string name="install_favourites_warning">Для каждого приложения может появиться отдельное окно с запросом на установку.</string>
     <string name="pref_ui_dynamic_color">Динамические цвета</string>
     <string name="pref_ui_dynamic_color_desc">Использовать цвета обоев. Отключите для фирменной палитры Авроры.</string>
-    <string name="toast_fav_install_enqueued">Установка %1$d приложений(я)</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="one">Установка %1$d приложений(я)</item>
+        <item quantity="few">Установка %1$d приложений(я)</item>
+        <item quantity="many">Установка %1$d приложений(я)</item>
+        <item quantity="other">Установка %1$d приложений(я)</item>
+    </plurals>
     <string name="toast_fav_install_none">Устанавливать нечего</string>
     <string name="toast_fav_install_failed">Не удалось получить сведения о приложении</string>
     <plurals name="favourites_count">
@@ -615,7 +648,12 @@
     </plurals>
     <string name="exodus_report_history">История версий</string>
     <string name="exodus_history_version">%1$s (%2$s)</string>
-    <string name="exodus_history_subtitle">%1$s • %2$d трекеров</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="one">%1$s • %2$d трекеров</item>
+        <item quantity="few">%1$s • %2$d трекеров</item>
+        <item quantity="many">%1$s • %2$d трекеров</item>
+        <item quantity="other">%1$s • %2$d трекеров</item>
+    </plurals>
     <string name="exodus_latest">Последний</string>
     <string name="account_exists">Аккаунт уже добавлен</string>
     <string name="action_update_anyway">Все равно обновить</string>

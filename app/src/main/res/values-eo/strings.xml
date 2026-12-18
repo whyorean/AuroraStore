@@ -240,7 +240,10 @@
     <string name="notification_channel_updates">Sciigoj pri ĝisdatigoj</string>
     <string name="pref_updates_auto_desc">Agordi kondukton de aŭtomataj ĝisdatigoj</string>
     <string name="pref_updates_auto_off">Ne aŭtomate ĝisdatigi la apojn</string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> kaj <xliff:g id="apps_count">%4$d</xliff:g> pli</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> kaj <xliff:g id="apps_count">%4$d</xliff:g> pli</item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> kaj <xliff:g id="apps_count">%4$d</xliff:g> pli</item>
+    </plurals>
     <string name="verifying_new_session">Kontrolas novan seancon</string>
     <string name="app_links_title">Apon ligiloj</string>
     <string name="privacy_policy_subtitle">Eksciu, kiel Aurora Store uzas viajn datumojn</string>
@@ -252,7 +255,10 @@
     <string name="notification_updates_available_desc_1">Nova versio de <xliff:g id="app_one_name">%1$s</xliff:g> estas disponebla</string>
     <string name="login_rate_limited">Ups, via ofeco de petoj estas limigata</string>
     <string name="purchase_session_expired">La seanca estas finita, reensalutu por eki novan seancon.</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> ĝisdatigoj disponeblaj</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> ĝisdatigo disponebla</item>
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> ĝisdatigoj disponeblaj</item>
+    </plurals>
     <string name="pref_updates_auto">Apojn aŭtomate ĝisdatigi</string>
     <string name="toast_export_failed">Eksporto de la aparaton agordo fiaskis</string>
     <string name="title_blacklist_manager">Nigran liston administri</string>
@@ -271,7 +277,6 @@
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> kaj <xliff:g id="app_two_name">%2$s</xliff:g></string>
     <string name="requesting_new_session">Petas novan seancon</string>
     <string name="server_maintenance">Servilo maldisponebla por bontenado</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> ĝisdatigo disponebla</string>
     <string name="insecure_anonymous_apply">Bonvolu reensaluti kay restartigi la apon por apliki la ŝanĝojn.</string>
     <string name="tab_trending">Modaj</string>
     <string name="title_favourites_manager">Preferataj apoj</string>

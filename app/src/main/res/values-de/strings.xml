@@ -257,11 +257,16 @@
     <string name="installer_shizuku_unavailable">Shizuku ist nicht installiert oder nicht richtig eingerichtet.</string>
     <string name="pref_install_mode_shizuku">Mit Shizuku</string>
     <string name="notification_channel_updates">Update-Benachrichtigungen</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> vorhandenes Update</string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> und <xliff:g id="app_three_name">%3$s</xliff:g></string>
     <string name="notification_updates_available_desc_1">Eine neue Version von <xliff:g id="app_one_name">%1$s</xliff:g> ist verfügbar</string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> und <xliff:g id="apps_count">%4$d</xliff:g> weitere</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> vorhandene Updates</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> und <xliff:g id="apps_count">%4$d</xliff:g> weitere</item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> und <xliff:g id="apps_count">%4$d</xliff:g> weitere</item>
+    </plurals>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> vorhandenes Update</item>
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> vorhandene Updates</item>
+    </plurals>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> und <xliff:g id="app_two_name">%2$s</xliff:g></string>
     <string name="access_denied_using_vpn">Zugriff verweigert! Verwendest du ein VPN oder Tor\?</string>
     <string name="login_rate_limited">Deine Anfragehäufigkeit ist begrenzt</string>
@@ -405,7 +410,6 @@
     <string name="details_compatibility_status_compatible">Kompatibel: Funktioniert ohne Probleme</string>
     <string name="details_compatibility_status_limited">Eingeschränkt: Funktioniert mit begrenzten Funktionen</string>
     <string name="details_compatibility_status_unsupported">Nicht unterstützt: Nicht funktionsfähig</string>
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> Apps installiert</string>
     <string name="details_compatibility_status_unknown">Unbekannt: Noch nicht geprüft</string>
     <string name="no_apps_available">Keine Apps verfügbar</string>
     <string name="pref_network_microg_login_title">microG zur Anmeldung bei Konten verwenden</string>
@@ -426,7 +430,10 @@
     <string name="app_info_downloads">Downloads</string>
     <string name="app_info_min_android">Erforderliche Android-Version</string>
     <string name="app_info_target_android">Ziel-API-Level</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> Berechtigungen</string>
+    <plurals name="permissions_requested">
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> Berechtigungen</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> Berechtigungen</item>
+    </plurals>
     <string name="action_install_microG">microG-Paket installieren</string>
     <string name="onboarding_title_gsf">App-Kompatibilität</string>
     <string name="onboarding_title_gsf_desc">Fehlende Abhängigkeiten</string>
@@ -441,7 +448,10 @@
     <string name="details_data_safety_collect_none">Der Entwickler gibt an, dass diese App keine Nutzerdaten erfasst.</string>
     <string name="details_data_safety_share_none">Der Entwickler gibt an, dass diese App keine Nutzerdaten an andere Unternehmen oder Organisationen weitergibt.</string>
     <string name="exodus_tracker_desc">Diese Version der App kann noch weitere Tracker enthalten, die noch nicht in der Datenbank von Exodus Privacy vorhanden sind.</string>
-    <string name="exodus_report_trackers"><xliff:g id="number_of_trackers">%1$d</xliff:g> bekannte Tracker in <xliff:g id="app_version_name">%2$s</xliff:g> gefunden</string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="one"><xliff:g id="number_of_trackers">%1$d</xliff:g> bekannte Tracker in <xliff:g id="app_version_name">%2$s</xliff:g> gefunden</item>
+        <item quantity="other"><xliff:g id="number_of_trackers">%1$d</xliff:g> bekannte Tracker in <xliff:g id="app_version_name">%2$s</xliff:g> gefunden</item>
+    </plurals>
     <string name="no_description">Keine Beschreibung verfügbar</string>
     <string name="details_more_info">Weitere Infos</string>
     <string name="details_more_target_api">Ziel-API</string>
@@ -472,7 +482,10 @@
     <string name="pref_source_filters_title">Apps aus anderen Quellen filtern</string>
     <string name="pref_source_filters_desc_all">Alle Apps überspringen, die nicht von Aurora Store installiert wurden</string>
     <string name="pref_source_filters_desc_none">Keine Installationsmethode ausgeschlossen</string>
-    <string name="pref_source_filters_desc_count">%1$d Installationsmethode(n) ausgeschlossen</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="one">%1$d Installationsmethode(n) ausgeschlossen</item>
+        <item quantity="other">%1$d Installationsmethode(n) ausgeschlossen</item>
+    </plurals>
     <string name="source_filters_all">Alle anderen Installationsmethoden filtern</string>
     <string name="source_filters_installers_header">Bestimmte Installationsmethoden</string>
     <string name="source_filters_installers_empty">Bisher keine Installationsmethoden hinzugefügt</string>
@@ -564,11 +577,17 @@
     <string name="confirm_deeplink_sheet_message">Eine externe App möchte Aurora Store öffnen</string>
     <string name="confirm_deeplink_sheet_source">Geöffnet von %1$s</string>
     <string name="title_install_favourites">Favoriten installieren?</string>
-    <string name="install_favourites_summary">Dadurch werden %1$d Apps heruntergeladen und installiert.</string>
+    <plurals name="install_favourites_summary">
+        <item quantity="one">Dadurch werden %1$d Apps heruntergeladen und installiert.</item>
+        <item quantity="other">Dadurch werden %1$d Apps heruntergeladen und installiert.</item>
+    </plurals>
     <string name="install_favourites_warning">Möglicherweise wird für jede App eine eigene Installationsaufforderung angezeigt.</string>
     <string name="pref_ui_dynamic_color">Dynamische Farben</string>
     <string name="pref_ui_dynamic_color_desc">Farben aus deinem Hintergrundbild verwenden. Deaktiviert Auroras Farbpalette.</string>
-    <string name="toast_fav_install_enqueued">%1$d Apps werden installiert</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="one">%1$d Apps werden installiert</item>
+        <item quantity="other">%1$d Apps werden installiert</item>
+    </plurals>
     <string name="toast_fav_install_none">Keine Installation erforderlich</string>
     <string name="toast_fav_install_failed">App-Details konnten nicht abgerufen werden</string>
     <plurals name="favourites_count">
@@ -607,7 +626,10 @@
     <string name="action_update_anyway">Trotzdem aktualisieren</string>
     <string name="exodus_report_history">Versionsverlauf</string>
     <string name="exodus_history_version">%1$s (%2$s)</string>
-    <string name="exodus_history_subtitle">%1$s • %2$d Tracker</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="one">%1$s • %2$d Tracker</item>
+        <item quantity="other">%1$s • %2$d Tracker</item>
+    </plurals>
     <string name="exodus_latest">Neueste</string>
     <string name="pref_updates_warn_trackers">Bei App-Updates vor neuen Trackern warnen</string>
     <string name="pref_updates_warn_trackers_desc">Vor dem Update eine Warnung anzeigen, wenn die neue Version Tracker enthält, die in der installierten Version nicht vorhanden waren</string>

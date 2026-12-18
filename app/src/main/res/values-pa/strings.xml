@@ -227,10 +227,16 @@
     <string name="toast_import_failed">ਡਿਵਾਈਸ ਸੰਰਚਨਾ ਇੰਮਪੋਰਟ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ</string>
     <string name="server_maintenance">ਰੱਖ-ਰਖਾਅ ਲਈ ਸਰਵਰ ਡਾਊਨ ਹੈ</string>
     <string name="downloading_dep"><xliff:g id="app">%1$s</xliff:g> ਲਈ ਵਾਧੂ ਫ਼ਾਈਲਾਂ ਡਾਊਨਲੋਡ ਕੀਤੀਆਂ ਜਾ ਰਹੀਆਂ ਹਨ</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> ਅੱਪਡੇਟਸ ਉਪਲਬਧ</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> ਅੱਪਡੇਟ ਉਪਲਬਧ</item>
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> ਅੱਪਡੇਟਸ ਉਪਲਬਧ</item>
+    </plurals>
     <string name="notification_updates_available_desc_1"><xliff:g id="app_one_name">%1$s</xliff:g> ਦਾ ਨਵਾਂ ਸੰਸਕਰਣ ਉਪਲਬਧ ਹੈ</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> ਅਤੇ <xliff:g id="app_two_name">%2$s</xliff:g></string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> ਅਤੇ <xliff:g id="apps_count">%4$d</xliff:g> ਹੋਰ</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> ਅਤੇ <xliff:g id="apps_count">%4$d</xliff:g> ਹੋਰ</item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> ਅਤੇ <xliff:g id="apps_count">%4$d</xliff:g> ਹੋਰ</item>
+    </plurals>
     <string name="spoof_property"><xliff:g id="manufacturer">%1$s</xliff:g> • API <xliff:g id="api">%2$s</xliff:g></string>
     <string name="download_progress">ਡਾਊਨਲੋਡ ਕਰ ਰਿਹਾ • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
     <string name="pref_install_mode_am">AM ਇੰਸਟਾਲਰ</string>
@@ -257,7 +263,6 @@
     <string name="update_available">ਅੱਪਡੇਟ ਉਪਲਬਧ ਹੈ</string>
     <string name="updates_available">ਅੱਪਡੇਟਸ ਉਪਲਬਧ ਹਨ</string>
     <string name="notification_channel_updates">ਅੱਪਡੇਟਸ ਦੀ ਸੂਚਨਾ</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> ਅੱਪਡੇਟ ਉਪਲਬਧ</string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> ਅਤੇ <xliff:g id="app_three_name">%3$s</xliff:g></string>
     <string name="download_eta_hrs">%1$dh %2$dm %3$ds ਬਾਕੀ</string>
     <string name="download_eta_min">%1$dm %2$ds ਬਾਕੀ</string>

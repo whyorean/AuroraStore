@@ -234,8 +234,6 @@
     <string name="download_eta_sec">Преостало: %1$d</string>
     <string name="expand">Прошири</string>
     <string name="server_maintenance">Сервер не ради због одржавања</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">
-\n%1$d</xliff:g> ажурирање доступно</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">
 \n%1$s</xliff:g> и
 \n<xliff:g id="app_two_name">
@@ -268,16 +266,40 @@
     <string name="notification_updates_available_desc_1">Нова верзија
 \n<xliff:g id="app_one_name">
 \n%1$s</xliff:g> је доступна</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">
-\n%1$d</xliff:g> ажурирања доступна</string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">
+\n%1$d</xliff:g> ажурирање доступно</item>
+        <item quantity="few"><xliff:g id="apps_count">
+\n%1$d</xliff:g> ажурирања доступна</item>
+        <item quantity="other"><xliff:g id="apps_count">
+\n%1$d</xliff:g> ажурирања доступна</item>
+    </plurals>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">
 \n%1$s</xliff:g>,
 \n<xliff:g id="app_two_name">
 \n%2$s</xliff:g>,
 \n<xliff:g id="app_three_name">
 \n%3$s</xliff:g> и
 \n<xliff:g id="apps_count">
-\n%4$d</xliff:g> још</string>
+\n%4$d</xliff:g> још</item>
+        <item quantity="few"><xliff:g id="app_one_name">
+\n%1$s</xliff:g>,
+\n<xliff:g id="app_two_name">
+\n%2$s</xliff:g>,
+\n<xliff:g id="app_three_name">
+\n%3$s</xliff:g> и
+\n<xliff:g id="apps_count">
+\n%4$d</xliff:g> још</item>
+        <item quantity="other"><xliff:g id="app_one_name">
+\n%1$s</xliff:g>,
+\n<xliff:g id="app_two_name">
+\n%2$s</xliff:g>,
+\n<xliff:g id="app_three_name">
+\n%3$s</xliff:g> и
+\n<xliff:g id="apps_count">
+\n%4$d</xliff:g> још</item>
+    </plurals>
     <string name="update_available">ажурирање је доступно</string>
     <string name="updates_available">ажурирања су доступна</string>
     <string name="access_denied_using_vpn">Приступ одбијен! Да ли користите VPN или Tor\?</string>
@@ -430,7 +452,6 @@
     <string name="details_compatibility_gms_not_required_subtitle">Ова апликација ради без Google-ове власничке библиотеке. Међутим, и даље може бити потребно да друге библиотеке трећих страна раде исправно.</string>
     <string name="details_compatibility_microg">С пројектом microG</string>
     <string name="details_compatibility_gms_required_subtitle">Можда ћете морати да инсталирате Google-ову власничку библиотеку или заменску имплементацију FOSS-а као што је microG.</string>
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> апликација инсталирано</string>
     <string name="no_apps_available">Нема доступних апликација</string>
     <string name="pref_network_microg_login_title">Користи microG за пријављивање на налоге</string>
     <string name="pref_network_microg_login_desc">Аутентификација коришћењем microG при пријављивању на Google налоге за једноставнији ток пријављивања</string>
@@ -450,7 +471,11 @@
     <string name="app_info_updated_on">Последње ажурирање</string>
     <string name="app_info_target_android">Циљни ниво API-ја</string>
     <string name="app_info_min_android">Минимална верзија Android-а</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> дозвола</string>
+    <plurals name="permissions_requested">
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> дозвола</item>
+        <item quantity="few"><xliff:g id="number_of_permissions">%1$d</xliff:g> дозвола</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> дозвола</item>
+    </plurals>
     <string name="action_install_microG">Инсталирај microG пакет</string>
     <string name="onboarding_title_gsf">Компатибилност апликације</string>
     <string name="onboarding_title_gsf_desc">Недостајуће зависности</string>
@@ -465,7 +490,11 @@
     <string name="details_data_safety_shared">Подаци које ова апликација може да дели</string>
     <string name="details_data_safety_share_none">Програмер каже да ова апликација не дели корисничке податке са другим компанијама или организацијама.</string>
     <string name="exodus_tracker_desc">Ова верзија апликације може и даље да садржи више пратилаца који још нису присутни у бази података Exodus Privacy-а.</string>
-    <string name="exodus_report_trackers"><xliff:g id="number_of_trackers">%1$d</xliff:g> познатих пратилаца пронађено у <xliff:g id="app_version_name">%2$s</xliff:g></string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="one"><xliff:g id="number_of_trackers">%1$d</xliff:g> познатих пратилаца пронађено у <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="few"><xliff:g id="number_of_trackers">%1$d</xliff:g> познатих пратилаца пронађено у <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="number_of_trackers">%1$d</xliff:g> познатих пратилаца пронађено у <xliff:g id="app_version_name">%2$s</xliff:g></item>
+    </plurals>
     <string name="manual_download_version_error">Код верзије може да садржи само цифре</string>
     <string name="no_description">Нема доступног описа</string>
     <string name="details_more_info">Више информација</string>

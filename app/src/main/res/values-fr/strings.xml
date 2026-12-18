@@ -257,12 +257,19 @@
     <string name="notification_updates_available_desc_1">Une nouvelle version de <xliff:g id="app_one_name">%1$s</xliff:g> est proposée</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> et <xliff:g id="app_two_name">%2$s</xliff:g></string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> et <xliff:g id="app_three_name">%3$s</xliff:g></string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> mises à jour sont proposées</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> mise à jour est proposée</item>
+        <item quantity="many"><xliff:g id="apps_count">%1$d</xliff:g> mises à jour sont proposées</item>
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> mises à jour sont proposées</item>
+    </plurals>
     <string name="installer_shizuku_unavailable">Shizuku n’est pas installé ou configuré correctement.</string>
     <string name="pref_install_mode_shizuku">Programme d’installation Shizuku</string>
     <string name="notification_channel_updates">Notifications de mise à jour</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> mise à jour est proposée</string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> et <xliff:g id="apps_count">%4$d</xliff:g> de plus</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> et <xliff:g id="apps_count">%4$d</xliff:g> de plus</item>
+        <item quantity="many"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> et <xliff:g id="apps_count">%4$d</xliff:g> de plus</item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> et <xliff:g id="apps_count">%4$d</xliff:g> de plus</item>
+    </plurals>
     <string name="title_search_suggestion">Suggestion de recherche</string>
     <string name="title_search_results">Résultats de la recherche</string>
     <string name="failed_generating_session">Échec de génération de la session. Code d’erreur : <xliff:g id="status_code">%1$d</xliff:g></string>
@@ -406,7 +413,6 @@
     <string name="details_compatibility_title">Compatibilité</string>
     <string name="details_compatibility_gms_required_subtitle">Vous devrez peut-être installer la bibliothèque propriétaire de Google ou un équivalent libre tel que microG.</string>
     <string name="details_compatibility_status_unsupported">Non pris en charge : ne fonctionne pas</string>
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> applis installées</string>
     <string name="no_apps_available">Aucune appli disponible</string>
     <string name="pref_network_microg_login_title">Utiliser microG pour se connecter aux comptes</string>
     <string name="pref_network_microg_login_desc">Authentifiez-vous avec microG lors de la connexion aux comptes Google afin de simplifier le processus de connexion</string>
@@ -426,7 +432,11 @@
     <string name="app_info_updated_on">Dernière mise à jour</string>
     <string name="app_info_min_android">Version minimale d’Android</string>
     <string name="app_info_target_android">Niveau d’API cible</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> autorisations</string>
+    <plurals name="permissions_requested">
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> autorisations</item>
+        <item quantity="many"><xliff:g id="number_of_permissions">%1$d</xliff:g> autorisations</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> autorisations</item>
+    </plurals>
     <string name="action_install_microG">Installer de le paquet d’appli microG</string>
     <string name="onboarding_title_gsf">Compatibilité de l’appli</string>
     <string name="onboarding_title_gsf_desc">Dépendances manquantes</string>
@@ -441,7 +451,11 @@
     <string name="details_data_safety_shared">Données que cette appli peut partager</string>
     <string name="details_data_safety_share_none">Selon le développeur, cette appli ne partage pas les données des utilisateurs avec d’autres entreprises ou organisations.</string>
     <string name="exodus_tracker_desc">Cette version de l\'appli peut encore contenir d\'autres traceurs qui ne figurent pas encore dans la base de données d\'Exodus Privacy.</string>
-    <string name="exodus_report_trackers"><xliff:g id="number_of_trackers">%1$d</xliff:g> traceurs connus ont été détectés dans <xliff:g id="app_version_name">%2$s</xliff:g></string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="one"><xliff:g id="number_of_trackers">%1$d</xliff:g> traceurs connus ont été détectés dans <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="many"><xliff:g id="number_of_trackers">%1$d</xliff:g> traceurs connus ont été détectés dans <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="number_of_trackers">%1$d</xliff:g> traceurs connus ont été détectés dans <xliff:g id="app_version_name">%2$s</xliff:g></item>
+    </plurals>
     <string name="no_description">Aucune description n’est proposée</string>
     <string name="details_more_info">Plus de précisions</string>
     <string name="details_more_target_api">Cibles</string>
@@ -472,7 +486,11 @@
     <string name="pref_source_filters_title">Filtrer les applis provenant d’autres sources</string>
     <string name="pref_source_filters_desc_all">Ignorer les applis qui ne sont pas installées par Aurora Store</string>
     <string name="pref_source_filters_desc_none">Aucun programme d’installation n’est exclu</string>
-    <string name="pref_source_filters_desc_count">%1$d programme(s) d’installation exclu(s)</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="one">%1$d programme(s) d’installation exclu(s)</item>
+        <item quantity="many">%1$d programme(s) d’installation exclu(s)</item>
+        <item quantity="other">%1$d programme(s) d’installation exclu(s)</item>
+    </plurals>
     <string name="source_filters_all">Filtrer tous les autres programmes d\'installation</string>
     <string name="source_filters_installers_header">Programmes d’installation spécifiques</string>
     <string name="source_filters_installers_empty">Aucun programme d’installation n’a encore été ajouté</string>
@@ -566,11 +584,19 @@
     <string name="confirm_deeplink_sheet_message">Une appli externe veut ouvrir Aurora Store</string>
     <string name="confirm_deeplink_sheet_source">Ouvert à partir de %1$s</string>
     <string name="title_install_favourites">Installer les favoris ?</string>
-    <string name="install_favourites_summary">%1$d applis seront téléchargées et installées.</string>
+    <plurals name="install_favourites_summary">
+        <item quantity="one">%1$d applis seront téléchargées et installées.</item>
+        <item quantity="many">%1$d applis seront téléchargées et installées.</item>
+        <item quantity="other">%1$d applis seront téléchargées et installées.</item>
+    </plurals>
     <string name="install_favourites_warning">Il se peut qu\'une invite d\'installation distincte s\'affiche pour chaque appli.</string>
     <string name="pref_ui_dynamic_color">Couleurs dynamiques</string>
     <string name="pref_ui_dynamic_color_desc">Utilisez les couleurs de votre fond d’écran. Désactivez la palette de couleurs d’Aurora.</string>
-    <string name="toast_fav_install_enqueued">Installation de %1$d applis</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="one">Installation de %1$d applis</item>
+        <item quantity="many">Installation de %1$d applis</item>
+        <item quantity="other">Installation de %1$d applis</item>
+    </plurals>
     <string name="toast_fav_install_none">Rien à installer</string>
     <string name="toast_fav_install_failed">Impossible de récupérer les informations sur l\'appli</string>
     <plurals name="favourites_count">
@@ -612,7 +638,11 @@
     <string name="action_update_anyway">Mettre à jour quand même</string>
     <string name="exodus_report_history">Historique des versions</string>
     <string name="exodus_history_version">%1$s (%2$s)</string>
-    <string name="exodus_history_subtitle">%1$s • %2$d traceurs</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="one">%1$s • %2$d traceurs</item>
+        <item quantity="many">%1$s • %2$d traceurs</item>
+        <item quantity="other">%1$s • %2$d traceurs</item>
+    </plurals>
     <string name="exodus_latest">Dernières nouvelles</string>
     <string name="pref_updates_warn_trackers">Signaler la présence de nouveaux traceurs dans les mises à jour d’applis</string>
     <string name="pref_updates_warn_trackers_desc">Afficher un avertissement avant la mise à jour si la nouvelle version ajoute des traceurs absents dans la version installée</string>

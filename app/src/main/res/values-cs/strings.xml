@@ -255,12 +255,21 @@
     <string name="toast_import_failed">Nepodařilo se importovat konfiguraci zařízení</string>
     <string name="downloading_dep">Stahování dodatečných souborů pro <xliff:g id="app">%1$s</xliff:g></string>
     <string name="notification_channel_updates">Oznámení o aktualizacích</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> dostupná aktualizace</string>
     <string name="notification_updates_available_desc_1">Je dostupná nová verze aplikace <xliff:g id="app_one_name">%1$s</xliff:g></string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> a <xliff:g id="app_two_name">%2$s</xliff:g></string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> a <xliff:g id="app_three_name">%3$s</xliff:g></string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> a <xliff:g id="apps_count">%4$d</xliff:g> dalších</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> dostupných aktualizací</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> a <xliff:g id="apps_count">%4$d</xliff:g> dalších</item>
+        <item quantity="few"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> a <xliff:g id="apps_count">%4$d</xliff:g> dalších</item>
+        <item quantity="many"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> a <xliff:g id="apps_count">%4$d</xliff:g> dalších</item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> a <xliff:g id="apps_count">%4$d</xliff:g> dalších</item>
+    </plurals>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> dostupná aktualizace</item>
+        <item quantity="few"><xliff:g id="apps_count">%1$d</xliff:g> dostupných aktualizací</item>
+        <item quantity="many"><xliff:g id="apps_count">%1$d</xliff:g> dostupných aktualizací</item>
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> dostupných aktualizací</item>
+    </plurals>
     <string name="installer_shizuku_unavailable">Skizuku není nainstalováno nebo správně nastaveno.</string>
     <string name="pref_install_mode_shizuku">Shizuku instalátor</string>
     <string name="title_search_suggestion">Návrh vyhledávání</string>
@@ -406,7 +415,6 @@
     <string name="details_compatibility_status_compatible">Kompatibilní – funguje bez problémů</string>
     <string name="plexus_progress">Kontrola kompatibility…</string>
     <string name="plexus_powered">Využívá službu Plexus</string>
-    <string name="installed_apps_size">Nainstalováno <xliff:g id="installed_apps_size">%1$d</xliff:g> aplikací</string>
     <string name="no_apps_available">Nejsou dostupné žádné aplikace</string>
     <string name="pref_network_microg_login_title">Použít microG k přihlášení k účtům</string>
     <string name="pref_network_microg_login_desc">Během přihlašování do účtů Google použít službu microG pro jednodušší proces přihlášení</string>
@@ -426,7 +434,12 @@
     <string name="app_info_updated_on">Naposledy aktualizováno</string>
     <string name="app_info_min_android">Minimální verze Androidu</string>
     <string name="app_info_target_android">Cílová úroveň API</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> oprávnění</string>
+    <plurals name="permissions_requested">
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> oprávnění</item>
+        <item quantity="few"><xliff:g id="number_of_permissions">%1$d</xliff:g> oprávnění</item>
+        <item quantity="many"><xliff:g id="number_of_permissions">%1$d</xliff:g> oprávnění</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> oprávnění</item>
+    </plurals>
     <string name="action_install_microG">Nainstalovat balíček microG</string>
     <string name="onboarding_title_gsf">Kompatibilita aplikací</string>
     <string name="onboarding_title_gsf_desc">Chybějící závislosti</string>
@@ -441,7 +454,12 @@
     <string name="details_data_safety_shared">Data, která může tato aplikace sdílet</string>
     <string name="details_data_safety_share_none">Vývojář uvedl, že tato aplikace nesdílí údaje o uživatelích s jinými společnostmi nebo organizacemi.</string>
     <string name="exodus_tracker_desc">Tato verze aplikace může obsahovat více sledovacích prvků, které se zatím nenachází v databázi služby Exodus Privacy.</string>
-    <string name="exodus_report_trackers">Ve verzi <xliff:g id="app_version_name">%2$s</xliff:g> bylo nalezeno <xliff:g id="number_of_trackers">%1$d</xliff:g> známých sledovacích prvků</string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="one">Ve verzi <xliff:g id="app_version_name">%2$s</xliff:g> bylo nalezeno <xliff:g id="number_of_trackers">%1$d</xliff:g> známých sledovacích prvků</item>
+        <item quantity="few">Ve verzi <xliff:g id="app_version_name">%2$s</xliff:g> bylo nalezeno <xliff:g id="number_of_trackers">%1$d</xliff:g> známých sledovacích prvků</item>
+        <item quantity="many">Ve verzi <xliff:g id="app_version_name">%2$s</xliff:g> bylo nalezeno <xliff:g id="number_of_trackers">%1$d</xliff:g> známých sledovacích prvků</item>
+        <item quantity="other">Ve verzi <xliff:g id="app_version_name">%2$s</xliff:g> bylo nalezeno <xliff:g id="number_of_trackers">%1$d</xliff:g> známých sledovacích prvků</item>
+    </plurals>
     <string name="no_description">Není dostupný žádný popis</string>
     <string name="details_more_info">Další informace</string>
     <string name="details_more_target_api">Cíle</string>
@@ -472,7 +490,12 @@
     <string name="pref_source_filters_title">Filtrovat aplikace z jiných zdrojů</string>
     <string name="pref_source_filters_desc_all">Přeskočit všechny aplikace nenainstalované Obchodem Aurora</string>
     <string name="pref_source_filters_desc_none">Nejsou vyloučeny žádné instalátory</string>
-    <string name="pref_source_filters_desc_count">Vyloučeno %1$d instalátorů</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="one">Vyloučeno %1$d instalátorů</item>
+        <item quantity="few">Vyloučeno %1$d instalátorů</item>
+        <item quantity="many">Vyloučeno %1$d instalátorů</item>
+        <item quantity="other">Vyloučeno %1$d instalátorů</item>
+    </plurals>
     <string name="source_filters_all">Filtrovat všechny ostatní instalátory</string>
     <string name="source_filters_installers_header">Specifické instalátory</string>
     <string name="source_filters_installers_empty">Zatím nebyly přidány žádné instalátory</string>
@@ -568,11 +591,21 @@
     <string name="confirm_deeplink_sheet_message">Externí aplikace se pokouší otevřít Obchod Aurora</string>
     <string name="confirm_deeplink_sheet_source">Otevřeno z aplikace %1$s</string>
     <string name="title_install_favourites">Nainstalovat oblíbené?</string>
-    <string name="install_favourites_summary">Tato možnost stáhne a nainstaluje %1$d aplikací.</string>
+    <plurals name="install_favourites_summary">
+        <item quantity="one">Tato možnost stáhne a nainstaluje %1$d aplikací.</item>
+        <item quantity="few">Tato možnost stáhne a nainstaluje %1$d aplikací.</item>
+        <item quantity="many">Tato možnost stáhne a nainstaluje %1$d aplikací.</item>
+        <item quantity="other">Tato možnost stáhne a nainstaluje %1$d aplikací.</item>
+    </plurals>
     <string name="install_favourites_warning">Pro každou aplikaci možná uvidíte vlastní dotaz na instalaci.</string>
     <string name="pref_ui_dynamic_color">Dynamické barvy</string>
     <string name="pref_ui_dynamic_color_desc">Použít barvy z vašeho pozadí. Vypněte pro použití barev značky Aurora.</string>
-    <string name="toast_fav_install_enqueued">Instalace %1$d aplikací</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="one">Instalace %1$d aplikací</item>
+        <item quantity="few">Instalace %1$d aplikací</item>
+        <item quantity="many">Instalace %1$d aplikací</item>
+        <item quantity="other">Instalace %1$d aplikací</item>
+    </plurals>
     <string name="toast_fav_install_none">Nic k instalaci</string>
     <string name="toast_fav_install_failed">Nepodařilo se načíst informace o aplikaci</string>
     <plurals name="favourites_count">
@@ -617,7 +650,12 @@
     <string name="action_update_anyway">Přesto aktualizovat</string>
     <string name="exodus_report_history">Historie verzí</string>
     <string name="exodus_history_version">%1$s (%2$s)</string>
-    <string name="exodus_history_subtitle">%1$s • %2$d sledovacích prvků</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="one">%1$s • %2$d sledovacích prvků</item>
+        <item quantity="few">%1$s • %2$d sledovacích prvků</item>
+        <item quantity="many">%1$s • %2$d sledovacích prvků</item>
+        <item quantity="other">%1$s • %2$d sledovacích prvků</item>
+    </plurals>
     <string name="exodus_latest">Nejnovější</string>
     <string name="pref_updates_warn_trackers">Varovat o nových sledovacích prvcích při aktualizacích aplikací</string>
     <string name="pref_updates_warn_trackers_desc">Zobrazit varování před aktualizací na novou verzi, pokud daná verze přidává sledovací prvky, které se nenacházejí v nainstalované verzi</string>

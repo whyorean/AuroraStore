@@ -171,11 +171,17 @@
     <string name="exodus_powered">Ni-Power ng Exodus Privacy</string>
     <string name="exodus_progress">Tinitignan kung may trackers…</string>
     <string name="exodus_substring">Mga kilalang trackers(s) na nahanap sa</string>
-    <string name="exodus_report_trackers"><xliff:g id="number_of_trackers">%1$d</xliff:g> mga known na tracker na nahanap sa <xliff:g id="app_version_name">%2$s</xliff:g></string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="one"><xliff:g id="number_of_trackers">%1$d</xliff:g> mga known na tracker na nahanap sa <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="number_of_trackers">%1$d</xliff:g> mga known na tracker na nahanap sa <xliff:g id="app_version_name">%2$s</xliff:g></item>
+    </plurals>
     <string name="exodus_view_report">Tignan ang report</string>
     <string name="exodus_report_history">History ng bersyon</string>
     <string name="exodus_history_version">%1$s (%2$s)</string>
-    <string name="exodus_history_subtitle">%1$s • %2$d trackers</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="one">%1$s • %2$d trackers</item>
+        <item quantity="other">%1$s • %2$d trackers</item>
+    </plurals>
     <string name="exodus_latest">Pinakabago</string>
     <string name="filter_review_all">Lahat</string>
     <string name="filter_latest">Pinakabago</string>
@@ -263,7 +269,10 @@
     <string name="pref_source_filters_title">Mag filter ng apps sa ibang sources</string>
     <string name="pref_source_filters_desc_all">Mag-skip ng app na hindi ni-install ng Aurora Store</string>
     <string name="pref_source_filters_desc_none">Walang installer ay binaliwala</string>
-    <string name="pref_source_filters_desc_count">%1$d installer(s) na binaliwala</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="one">%1$d installer(s) na binaliwala</item>
+        <item quantity="other">%1$d installer(s) na binaliwala</item>
+    </plurals>
     <string name="source_filters_all">I-filter lahat ng ibang installer</string>
     <string name="source_filters_installers_header">Mga tiyak na installer</string>
     <string name="source_filters_installers_empty">Walang installer ay nalagay</string>
@@ -312,7 +321,10 @@
     <string name="title_installed">Naka-install</string>
     <string name="title_installer">Installer ng mga app</string>
     <string name="title_install_favourites">I-install ang mga paborito?</string>
-    <string name="install_favourites_summary">Ito ay mag download at mag i-install ng %1$d na apps.</string>
+    <plurals name="install_favourites_summary">
+        <item quantity="one">Ito ay mag download at mag i-install ng %1$d na apps.</item>
+        <item quantity="other">Ito ay mag download at mag i-install ng %1$d na apps.</item>
+    </plurals>
     <string name="install_favourites_warning">Ikaw ay maari makakita ng magkaibang installation prompt para sa kada app.</string>
     <string name="title_library">Library</string>
     <string name="title_no_network">Walang network</string>
@@ -381,12 +393,17 @@
     <string name="server_maintenance">Ang server ay hindi maabot dahil may pag-aayos na naganap</string>
     <string name="downloading_dep">Nag download ng mga karagdagang files para sa <xliff:g id="app">%1$s</xliff:g></string>
     <string name="notification_channel_updates">Mga notification ng mga update</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> merong mga update</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> merong mga update</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> merong mga update</item>
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> merong mga update</item>
+    </plurals>
     <string name="notification_updates_available_desc_1">May bagong bersyon ng <xliff:g id="app_one_name">%1$s</xliff:g> na nailabas</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> at <xliff:g id="app_two_name">%2$s</xliff:g></string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> at <xliff:g id="app_three_name">%3$s</xliff:g></string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> at <xliff:g id="apps_count">%4$d</xliff:g> iba pa</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> at <xliff:g id="apps_count">%4$d</xliff:g> iba pa</item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> at <xliff:g id="apps_count">%4$d</xliff:g> iba pa</item>
+    </plurals>
     <string name="pref_updates_auto">Otomatiko na pag update</string>
     <string name="pref_updates_auto_desc">I-configure ang otomatiko na pag update</string>
     <string name="pref_updates_auto_off">Wag otomatikong i-update ang mga app</string>
@@ -502,7 +519,10 @@
     <string name="toast_fav_export_failed">Hindi nag export ang favorites!</string>
     <string name="toast_fav_import_success">Ang mga favorites ay na import!</string>
     <string name="toast_fav_export_success">Ang mga favorite ay na export!</string>
-    <string name="toast_fav_install_enqueued">Ni-install ang %1$d apps</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="one">Ni-install ang %1$d apps</item>
+        <item quantity="other">Ni-install ang %1$d apps</item>
+    </plurals>
     <string name="toast_fav_install_none">Walang nag-install</string>
     <string name="toast_fav_install_failed">Hindi nakuha ang mga detalye ng app</string>
     <string name="toast_black_import_failed">Hindi na-import ang blacklist!</string>
@@ -536,7 +556,10 @@
     <string name="header_blacklist_selected">Mga naka-blacklist</string>
     <string name="header_blacklist_others">Ang iba</string>
     <string name="no_description">Walang deskripsyon ang nagpapakita</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> permiso</string>
+    <plurals name="permissions_requested">
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> permiso</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> permiso</item>
+    </plurals>
     <string name="details_more_info">Ipakita ang marami pa na info</string>
     <string name="details_more_target_api">Mga ni-target</string>
     <string name="details_more_package_name">Pangalan ng package</string>

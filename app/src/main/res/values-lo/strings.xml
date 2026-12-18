@@ -138,7 +138,9 @@
     <string name="exodus_powered">ສະໜັບສະໜູນໂດຍ Exodus Privacy</string>
     <string name="exodus_progress">ກຳລັງກວດສອບຕົວຕິດຕາມ…</string>
     <string name="exodus_substring">ພົບຕົວຕິດຕາມທີ່ຮູ້ຈັກໃນ</string>
-    <string name="exodus_report_trackers">ພົບ <xliff:g id="number_of_trackers">%1$d</xliff:g> ຕົວຕິດຕາມທີ່ຮູ້ຈັກໃນ <xliff:g id="app_version_name">%2$s</xliff:g></string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="other">ພົບ <xliff:g id="number_of_trackers">%1$d</xliff:g> ຕົວຕິດຕາມທີ່ຮູ້ຈັກໃນ <xliff:g id="app_version_name">%2$s</xliff:g></item>
+    </plurals>
     <string name="exodus_view_report">ເບິ່ງລາຍງານ</string>
     <string name="filter_review_all">ທັງໝົດ</string>
     <string name="filter_latest">ຫຼ້າສຸດ</string>
@@ -289,12 +291,15 @@
     <string name="server_maintenance">ເຊີບເວີປິດປັບປຸງ</string>
     <string name="downloading_dep">ກຳລັງດາວໂຫລດໄຟລ໌ເພີ່ມເຕີມສຳລັບ <xliff:g id="app">%1$s</xliff:g></string>
     <string name="notification_channel_updates">ການແຈ້ງເຕືອນອັບເດດ</string>
-    <string name="notification_updates_available">ມີອັບເດດໃໝ່ <xliff:g id="apps_count">%1$d</xliff:g> ລາຍການ</string>
-    <string name="notification_updates_available_1">ມີອັບເດດໃໝ່ <xliff:g id="apps_count">%1$d</xliff:g> ລາຍການ</string>
+    <plurals name="notification_updates_available">
+        <item quantity="other">ມີອັບເດດໃໝ່ <xliff:g id="apps_count">%1$d</xliff:g> ລາຍການ</item>
+    </plurals>
     <string name="notification_updates_available_desc_1">ມີເວີຊັນໃໝ່ຂອງ <xliff:g id="app_one_name">%1$s</xliff:g></string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> ແລະ <xliff:g id="app_two_name">%2$s</xliff:g></string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> ແລະ <xliff:g id="app_three_name">%3$s</xliff:g></string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> ແລະ ອີກ <xliff:g id="apps_count">%4$d</xliff:g> ແອັບ</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> ແລະ ອີກ <xliff:g id="apps_count">%4$d</xliff:g> ແອັບ</item>
+    </plurals>
     <string name="pref_updates_auto">ອັບເດດອັດຕະໂນມັດ</string>
     <string name="pref_updates_auto_desc">ຕັ້ງຄ່າຮູບແບບການອັບເດດອັດຕະໂນມັດ</string>
     <string name="pref_updates_auto_off">ບໍ່ຕ້ອງອັບເດດແອັບອັດຕະໂນມັດ</string>
@@ -419,7 +424,9 @@
     <string name="default_spoof">ຄ່າເລີ່ມຕົ້ນ</string>
     <string name="available_spoof">ພ້ອມໃຊ້ງານ</string>
     <string name="no_description">ບໍ່ມີຄຳອະທິບາຍ</string>
-    <string name="permissions_requested">ການອະນຸຍາດ <xliff:g id="number_of_permissions">%1$d</xliff:g> ລາຍການ</string>
+    <plurals name="permissions_requested">
+        <item quantity="other">ການອະນຸຍາດ <xliff:g id="number_of_permissions">%1$d</xliff:g> ລາຍການ</item>
+    </plurals>
     <string name="details_more_info">ຂໍ້ມູນເພີ່ມເຕີມ</string>
     <string name="details_more_target_api">ເປົ້າໝາຍ</string>
     <string name="details_more_package_name">ຊື່ແພັກເກດ</string>
@@ -442,7 +449,6 @@
     <string name="preparing_to_install">ກຳລັງກະກຽມການຕິດຕັ້ງ</string>
     <string name="permission_required">ຕ້ອງມີການອະນຸຍາດ</string>
     <string name="permissions_required">ຕ້ອງມີການອະນຸຍາດ</string>
-    <string name="installed_apps_size">ຕິດຕັ້ງແລ້ວ <xliff:g id="installed_apps_size">%1$d</xliff:g> ແອັບ</string>
     <string name="pref_network_microg_login_title">ໃຊ້ microG ເພື່ອເຂົ້າສູ່ລະບົບບັນຊີ</string>
     <string name="pref_network_microg_login_desc">ໃຊ້ microG ໃນການຢືນຢັນຕົວຕົນເມື່ອເຂົ້າສູ່ລະບົບ Google ເພື່ອໃຫ້ຂັ້ນຕອນງ່າຍຂຶ້ນ</string>
     <string name="set">ຕັ້ງຄ່າ</string>
@@ -497,7 +503,9 @@
     <string name="download_failed_storage">ພື້ນທີ່ຈັດເກັບຂໍ້ມູນບໍ່ພຽງພໍເພື່ອດາວໂຫຼດແອັບນີ້</string>
     <string name="exodus_report_history">ປະຫວັດເວີຊັນ</string>
     <string name="exodus_history_version">%1$s (%2$s)</string>
-    <string name="exodus_history_subtitle">%1$s • ຕົວຕິດຕາມ %2$d ຕົວ</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="other">%1$s • ຕົວຕິດຕາມ %2$d ຕົວ</item>
+    </plurals>
     <string name="exodus_latest">ຫຼ້າສຸດ</string>
     <string name="installer_fallback_session">ຕົວຕິດຕັ້ງທີ່ເລືອກບໍ່ພ້ອມໃຊ້ງານ, ກຳລັງໃຊ້ຕົວຕິດຕັ້ງເລີ່ມຕົ້ນແທນ.</string>
     <string name="title_security">ຄວາມປອດໄພ</string>
@@ -523,7 +531,9 @@
     <string name="pref_source_filters_title">ກັ່ນຕອງແອັບຈາກແຫຼ່ງອື່ນ</string>
     <string name="pref_source_filters_desc_all">ຂ້າມທຸກແອັບທີ່ບໍ່ໄດ້ຕິດຕັ້ງໂດຍ Aurora Store</string>
     <string name="pref_source_filters_desc_none">ບໍ່ມີຕົວຕິດຕັ້ງທີ່ຖືກຍົກເວັ້ນ</string>
-    <string name="pref_source_filters_desc_count">ຍົກເວັ້ນ %1$d ຕົວຕິດຕັ້ງ</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="other">ຍົກເວັ້ນ %1$d ຕົວຕິດຕັ້ງ</item>
+    </plurals>
     <string name="source_filters_all">ກັ່ນຕອງຕົວຕິດຕັ້ງອື່ນໆທັງໝົດ</string>
     <string name="source_filters_installers_header">ຕົວຕິດຕັ້ງສະເພາະ</string>
     <string name="source_filters_installers_empty">ຍັງບໍ່ມີການເພີ່ມຕົວຕິດຕັ້ງເທື່ອ</string>
@@ -533,7 +543,9 @@
     <string name="tracker_warning_title">ກວດພົບຕົວຕິດຕາມໃໝ່</string>
     <string name="tracker_warning_desc">ການອັບເດດນີ້ໄດ້ເພີ່ມຕົວຕິດຕາມທີ່ບໍ່ມີໃນເວີຊັນທີ່ຕິດຕັ້ງແລ້ວ:</string>
     <string name="title_install_favourites">ຕິດຕັ້ງແອັບທີ່ມັກບໍ?</string>
-    <string name="install_favourites_summary">ນີ້ຈະດາວໂຫຼດ ແລະ ຕິດຕັ້ງແອັບ %1$d ແອັບ.</string>
+    <plurals name="install_favourites_summary">
+        <item quantity="other">ນີ້ຈະດາວໂຫຼດ ແລະ ຕິດຕັ້ງແອັບ %1$d ແອັບ.</item>
+    </plurals>
     <string name="install_favourites_warning">ທ່ານອາດຈະເຫັນໜ້າຕ່າງຢືນຢັນການຕິດຕັ້ງແຍກກັນສຳລັບແຕ່ລະແອັບ.</string>
     <string name="title_notifications">ການແຈ້ງເຕືອນ</string>
     <string name="pref_notification_progress">ສະແດງຄວາມຄືບໜ້າການດາວໂຫຼດ</string>
@@ -572,7 +584,9 @@
     <string name="manual_download_select_version">ເລືອກເວີຊັນ</string>
     <string name="manual_download_no_versions">ບໍ່ພົບເວີຊັນທີ່ຮູ້ຈັກ</string>
     <string name="manual_download_availability_warning">ບາງເວີຊັນອາດຈະບໍ່ພ້ອມໃຫ້ດາວໂຫຼດ ຫຼື ບໍ່ເຂົ້າກັນກັບອຸປະກອນຂອງທ່ານ.</string>
-    <string name="toast_fav_install_enqueued">ກຳລັງຕິດຕັ້ງ %1$d ແອັບ</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="other">ກຳລັງຕິດຕັ້ງ %1$d ແອັບ</item>
+    </plurals>
     <string name="toast_fav_install_none">ບໍ່ມີຫຍັງໃຫ້ຕິດຕັ້ງ</string>
     <string name="toast_fav_install_failed">ບໍ່ສາມາດດຶງລາຍລະອຽດແອັບໄດ້</string>
     <string name="status_installing">ກຳລັງຕິດຕັ້ງ</string>

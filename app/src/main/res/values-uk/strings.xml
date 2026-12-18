@@ -254,13 +254,22 @@
     <string name="toast_import_failed">Не вдалось імпортувати налаштування пристрою</string>
     <string name="downloading_dep">Завантаження додаткових файлів для <xliff:g id="app">%1$s</xliff:g></string>
     <string name="action_import">Імпорт</string>
-    <string name="notification_updates_available_1">Доступне <xliff:g id="apps_count">%1$d</xliff:g> оновлення</string>
     <string name="notification_updates_available_desc_1">Доступна нова версія <xliff:g id="app_one_name">%1$s</xliff:g></string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> та <xliff:g id="app_two_name">%2$s</xliff:g></string>
     <string name="notification_channel_updates">Сповіщення про оновлення</string>
-    <string name="notification_updates_available">Доступно <xliff:g id="apps_count">%1$d</xliff:g> оновлень</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one">Доступне <xliff:g id="apps_count">%1$d</xliff:g> оновлення</item>
+        <item quantity="few">Доступно <xliff:g id="apps_count">%1$d</xliff:g> оновлень</item>
+        <item quantity="many">Доступно <xliff:g id="apps_count">%1$d</xliff:g> оновлень</item>
+        <item quantity="other">Доступно <xliff:g id="apps_count">%1$d</xliff:g> оновлень</item>
+    </plurals>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> та <xliff:g id="app_three_name">%3$s</xliff:g></string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> та ще <xliff:g id="apps_count">%4$d</xliff:g></string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> та ще <xliff:g id="apps_count">%4$d</xliff:g></item>
+        <item quantity="few"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> та ще <xliff:g id="apps_count">%4$d</xliff:g></item>
+        <item quantity="many"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> та ще <xliff:g id="apps_count">%4$d</xliff:g></item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> та ще <xliff:g id="apps_count">%4$d</xliff:g></item>
+    </plurals>
     <string name="installer_shizuku_unavailable">Shizuku не встановлено або не налаштовано належним чином.</string>
     <string name="pref_install_mode_shizuku">Установлювач Shizuku</string>
     <string name="title_search_suggestion">Пошукова пропозиція</string>
@@ -406,7 +415,6 @@
     <string name="details_compatibility_status_limited">Обмежений: працює з обмеженими можливостями</string>
     <string name="details_compatibility_status_unsupported">Не підтримується: не працює</string>
     <string name="details_compatibility_status_unknown">Невідомо: ще не перевірено</string>
-    <string name="installed_apps_size">Установлено <xliff:g id="installed_apps_size">%1$d</xliff:g> застосунків</string>
     <string name="no_apps_available">Немає доступних застосунків</string>
     <string name="pref_network_microg_login_title">Використовуйте microG для входу в облікові записи</string>
     <string name="pref_network_microg_login_desc">Автентифікуйте за допомогою microG під час входу в облікові записи Google для спрощення процесу входу</string>
@@ -426,7 +434,12 @@
     <string name="app_info_min_android">Мінімальна версія Android</string>
     <string name="app_info_target_android">Цільовий рівень API</string>
     <string name="app_info_downloads">Завантаження</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> дозволи</string>
+    <plurals name="permissions_requested">
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> дозволи</item>
+        <item quantity="few"><xliff:g id="number_of_permissions">%1$d</xliff:g> дозволи</item>
+        <item quantity="many"><xliff:g id="number_of_permissions">%1$d</xliff:g> дозволи</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> дозволи</item>
+    </plurals>
     <string name="action_install_microG">Встановлення пакета microG</string>
     <string name="onboarding_title_gsf">Сумісність застосунків</string>
     <string name="onboarding_title_gsf_desc">Відсутні залежності</string>
@@ -441,7 +454,12 @@
     <string name="details_data_safety_shared">Дані, якими може ділитися цей застосунок</string>
     <string name="details_data_safety_share_none">Розробник стверджує, що цей застосунок не передає дані користувачів іншим компаніям чи організаціям.</string>
     <string name="exodus_tracker_desc">Ця версія застосунку може містити більше трекерів, яких ще немає в базі даних Exodus Privacy.</string>
-    <string name="exodus_report_trackers"><xliff:g id="number_of_trackers">%1$d</xliff:g> відомих трекерів знайдено в <xliff:g id="app_version_name">%2$s</xliff:g></string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="one"><xliff:g id="number_of_trackers">%1$d</xliff:g> відомих трекерів знайдено в <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="few"><xliff:g id="number_of_trackers">%1$d</xliff:g> відомих трекерів знайдено в <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="many"><xliff:g id="number_of_trackers">%1$d</xliff:g> відомих трекерів знайдено в <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="number_of_trackers">%1$d</xliff:g> відомих трекерів знайдено в <xliff:g id="app_version_name">%2$s</xliff:g></item>
+    </plurals>
     <string name="no_description">Опис недоступний</string>
     <string name="details_more_info">Більше інформації</string>
     <string name="details_more_target_api">Цілі</string>
@@ -472,7 +490,12 @@
     <string name="pref_source_filters_title">Фільтрувати застосунки з інших джерел</string>
     <string name="pref_source_filters_desc_all">Пропускати всі застосунки, встановлені не через Aurora Store</string>
     <string name="pref_source_filters_desc_none">Жодних встановлювачів не виключено</string>
-    <string name="pref_source_filters_desc_count">Виключено %1$d встановлювач (-ів)</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="one">Виключено %1$d встановлювач (-ів)</item>
+        <item quantity="few">Виключено %1$d встановлювач (-ів)</item>
+        <item quantity="many">Виключено %1$d встановлювач (-ів)</item>
+        <item quantity="other">Виключено %1$d встановлювач (-ів)</item>
+    </plurals>
     <string name="source_filters_all">Відфільтрувати всі інші встановлювачі</string>
     <string name="source_filters_installers_header">Специфічні встановлювачі</string>
     <string name="source_filters_installers_empty">Встановлювачі ще не додано</string>
@@ -568,11 +591,21 @@
     <string name="confirm_deeplink_sheet_message">Зовнішній застосунок хоче відкрити Aurora Store</string>
     <string name="confirm_deeplink_sheet_source">Відкрито з %1$s</string>
     <string name="title_install_favourites">Встановити улюблене?</string>
-    <string name="install_favourites_summary">Це завантажить і встановить %1$d застосунків.</string>
+    <plurals name="install_favourites_summary">
+        <item quantity="one">Це завантажить і встановить %1$d застосунків.</item>
+        <item quantity="few">Це завантажить і встановить %1$d застосунків.</item>
+        <item quantity="many">Це завантажить і встановить %1$d застосунків.</item>
+        <item quantity="other">Це завантажить і встановить %1$d застосунків.</item>
+    </plurals>
     <string name="install_favourites_warning">Ви можете побачити окремий запит на встановлення для кожного застосунку.</string>
     <string name="pref_ui_dynamic_color">Динамічні кольори</string>
     <string name="pref_ui_dynamic_color_desc">Використовувати кольори з вашої шпалери. Вимкніть для фірмової палітри Aurora.</string>
-    <string name="toast_fav_install_enqueued">Встановлення %1$d застосунків</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="one">Встановлення %1$d застосунків</item>
+        <item quantity="few">Встановлення %1$d застосунків</item>
+        <item quantity="many">Встановлення %1$d застосунків</item>
+        <item quantity="other">Встановлення %1$d застосунків</item>
+    </plurals>
     <string name="toast_fav_install_none">Нічого встановлювати</string>
     <string name="toast_fav_install_failed">Не вдалося отримати відомості про застосунок</string>
     <plurals name="favourites_count">
@@ -617,7 +650,12 @@
     <string name="action_update_anyway">Усе одно оновити</string>
     <string name="exodus_report_history">Історія версій</string>
     <string name="exodus_history_version">%1$s (%2$s)</string>
-    <string name="exodus_history_subtitle">%1$s • %2$d відстежувачів</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="one">%1$s • %2$d відстежувачів</item>
+        <item quantity="few">%1$s • %2$d відстежувачів</item>
+        <item quantity="many">%1$s • %2$d відстежувачів</item>
+        <item quantity="other">%1$s • %2$d відстежувачів</item>
+    </plurals>
     <string name="exodus_latest">Останній</string>
     <string name="pref_updates_warn_trackers">Попереджати про нові відстежувачі в оновленнях застосунків</string>
     <string name="pref_updates_warn_trackers_desc">Показувати попередження перед оновленням, якщо нова версія додає відстежувачі, яких не було у встановленій версії</string>

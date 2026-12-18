@@ -141,7 +141,9 @@
     <string name="exodus_powered">Dikuasakan oleh Exodus Privacy</string>
     <string name="exodus_progress">Mengesan penjejak…</string>
     <string name="exodus_substring">Penjejak yang diketahui ditemui dalam</string>
-    <string name="exodus_report_trackers"><xliff:g id="number_of_trackers">%1$d</xliff:g> penjejak yang diketahui ditemui dalam <xliff:g id="app_version_name">%2$s</xliff:g></string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="other"><xliff:g id="number_of_trackers">%1$d</xliff:g> penjejak yang diketahui ditemui dalam <xliff:g id="app_version_name">%2$s</xliff:g></item>
+    </plurals>
     <string name="exodus_view_report">Lihat laporan</string>
     <string name="filter_review_all">Semua</string>
     <string name="filter_latest">Terbaru</string>
@@ -222,7 +224,9 @@
     <string name="pref_source_filters_title">Tapis apl daripada sumber lain</string>
     <string name="pref_source_filters_desc_all">Langkau setiap apl yang tidak dipasang oleh Aurora Store</string>
     <string name="pref_source_filters_desc_none">Tiada pemasang dikecualikan</string>
-    <string name="pref_source_filters_desc_count">%1$d pemasang dikecualikan</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="other">%1$d pemasang dikecualikan</item>
+    </plurals>
     <string name="source_filters_all">Tapis semua pemasang lain</string>
     <string name="source_filters_installers_header">Pemasang spesifik</string>
     <string name="source_filters_installers_empty">Tiada pemasang ditambah</string>
@@ -335,12 +339,15 @@
     <string name="server_maintenance">Pelayan ditutup untuk penyelenggaraan</string>
     <string name="downloading_dep">Memuat turun fail tambahan untuk <xliff:g id="app">%1$s</xliff:g></string>
     <string name="notification_channel_updates">Pemberitahuan kemas kini</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> kemas kini tersedia</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> kemas kini tersedia</string>
+    <plurals name="notification_updates_available">
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> kemas kini tersedia</item>
+    </plurals>
     <string name="notification_updates_available_desc_1">Versi baharu <xliff:g id="app_one_name">%1$s</xliff:g> tersedia</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> dan <xliff:g id="app_two_name">%2$s</xliff:g></string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> dan <xliff:g id="app_three_name">%3$s</xliff:g></string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> dan <xliff:g id="apps_count">%4$d</xliff:g> lagi</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> dan <xliff:g id="apps_count">%4$d</xliff:g> lagi</item>
+    </plurals>
     <string name="pref_updates_auto">Kemas kini automatik</string>
     <string name="pref_updates_auto_desc">Tetapan kemas kini automatik</string>
     <string name="pref_updates_auto_off">Jangan kemas kini apl secara automatik</string>
@@ -481,7 +488,9 @@
     <string name="header_blacklist_selected">Disenaraihitamkan</string>
     <string name="header_blacklist_others">Lain-lain</string>
     <string name="no_description">Tiada penerangan tersedia</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> kebenaran</string>
+    <plurals name="permissions_requested">
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> kebenaran</item>
+    </plurals>
     <string name="details_more_info">Lebih banyak info</string>
     <string name="details_more_target_api">Sasaran</string>
     <string name="details_more_package_name">Nama pakej</string>
@@ -512,7 +521,6 @@
     <plurals name="notification_failed_summary">
         <item quantity="other">%d apl gagal</item>
     </plurals>
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> apl dipasang</string>
     <string name="installed_sort_filter">Susun dan tapis</string>
     <string name="installed_sort_by">Susun mengikut</string>
     <string name="installed_sort_name">Nama</string>
@@ -562,11 +570,15 @@
     <string name="confirm_deeplink_sheet_message">Apl luar mahu membuka Aurora Store</string>
     <string name="confirm_deeplink_sheet_source">Dibuka daripada %1$s</string>
     <string name="title_install_favourites">Pasang apl kegemaran?</string>
-    <string name="install_favourites_summary">Ini akan memuat turun dan memasang apl %1$d.</string>
+    <plurals name="install_favourites_summary">
+        <item quantity="other">Ini akan memuat turun dan memasang apl %1$d.</item>
+    </plurals>
     <string name="install_favourites_warning">Anda mungkin melihat gesaan pemasangan berasingan untuk setiap aplikasi.</string>
     <string name="pref_ui_dynamic_color">Warna dinamik</string>
     <string name="pref_ui_dynamic_color_desc">Gunakan warna daripada kertas dinding anda. Matikan palet jenama Aurora.</string>
-    <string name="toast_fav_install_enqueued">Memasang apl %1$d</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="other">Memasang apl %1$d</item>
+    </plurals>
     <string name="toast_fav_install_none">Tiada apa-apa untuk dipasang</string>
     <string name="toast_fav_install_failed">Gagal mengambil butiran aplikasi</string>
     <plurals name="favourites_count">
@@ -601,7 +613,9 @@
     <string name="account_exists">Akaun telah ditambah</string>
     <string name="action_update_anyway">Kemas kini juga</string>
     <string name="exodus_report_history">Sejarah versi</string>
-    <string name="exodus_history_subtitle">%1$s • %2$d alat penjejak</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="other">%1$s • %2$d alat penjejak</item>
+    </plurals>
     <string name="exodus_history_version">%1$s (%2$s)</string>
     <string name="exodus_latest">Terkini</string>
     <string name="pref_updates_warn_trackers">Berikan amaran tentang penjejak baharu dalam kemas kini aplikasi</string>

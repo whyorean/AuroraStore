@@ -256,7 +256,10 @@
     <string name="spoof_property"><xliff:g id="manufacturer">%1$s</xliff:g> • API <xliff:g id="api">%2$s</xliff:g></string>
     <string name="installer_shizuku_unavailable">Shizuku ez dago instalatuta edo egoki konfiguratuta.</string>
     <string name="pref_vending_version_device">Lehenetsia (gailuko konfiguraziotik)</string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> eta <xliff:g id="apps_count">%4$d</xliff:g> gehiago</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> eta <xliff:g id="apps_count">%4$d</xliff:g> gehiago</item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> eta <xliff:g id="apps_count">%4$d</xliff:g> gehiago</item>
+    </plurals>
     <string name="pref_vending_version_title">Google Play-eko bertsioa</string>
     <string name="pref_network_proxy_url">Proxy-aren URLa</string>
     <string name="pref_aurora_only">Iragazi aplikazioak beste iturri batzuetatik.</string>
@@ -270,12 +273,14 @@
     <string name="onboarding_permission_doze_desc">Onartu Aurora Store-ri aplikazioak atzeko planoan deskargatzea eta eguneratzea</string>
     <string name="title_app_settings">Aplikazioaren ezarpenak</string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> eta <xliff:g id="app_three_name">%3$s</xliff:g></string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> eguneratze eskuragarri</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> eguneratze eskuragarri</item>
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> eguneratze eskuragarri</item>
+    </plurals>
     <string name="toast_proxy_failed">Ezin izan da ezarri proxy-a</string>
     <string name="title_search_results">Bilaketa-emaitzak</string>
     <string name="notification_channel_updates">Eguneratzeen jakinarazpenak</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> eta <xliff:g id="app_two_name">%2$s</xliff:g></string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> eguneratze eskuragarri</string>
     <string name="about_wiki_title">Wiki</string>
     <string name="details_ratings_title_hint">Berrikusi izenburua</string>
     <string name="about_wiki_summary">Bilatu maiz egiten diren galderen erantzunak (F.A.Q.), arazoak konpontzeko urratsak eta beste batzuk</string>
@@ -401,7 +406,6 @@
     <string name="details_compatibility_status_limited">Mugatua: ezaugarri mugatuekin funtzionatzen du</string>
     <string name="details_compatibility_status_unsupported">Bateraezina: ez du funztionatzen</string>
     <string name="details_compatibility_status_unknown">Ezezaguna: berifikatu gabe oraindik</string>
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> instalatutako aplikazioak</string>
     <string name="details_compatibility_gms_not_required_subtitle">Aplikazio honek Google-ren jabedun liburutegirik gabe funtzionatzen du. Hala ere, baliteke hirugarrenen beste liburutegi batzuk beharrezkoak izatea ongi funtzionatzeko.</string>
     <string name="details_compatibility_gms_not_required_title">Google Play-ren zerbitzuak gabe funtzionatzen du</string>
     <string name="details_compatibility_gms_required_title">Google Play-ren zerbitzuak behar ditu</string>
@@ -426,7 +430,10 @@
     <string name="app_info_updated_on">Azken eguneraketa</string>
     <string name="app_info_min_android">Gutxieneko Android bertsioa</string>
     <string name="app_info_target_android">Helburuko API maila</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> baimenak</string>
+    <plurals name="permissions_requested">
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> baimenak</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> baimenak</item>
+    </plurals>
     <string name="action_install_microG">Instalatu microG paketea</string>
     <string name="onboarding_title_gsf">Aplikazioen bateragarritasuna</string>
     <string name="onboarding_title_gsf_desc">Falta diren mendekotasunak</string>
@@ -441,7 +448,10 @@
     <string name="details_data_safety_shared">Aplikazio honek hurrengo datuak parteka ditzake</string>
     <string name="details_data_safety_share_none">Garatzaileak dio aplikazio honek ez dituela erabiltzaileen datuak beste enpresa edo erakundeekin partekatzen.</string>
     <string name="exodus_tracker_desc">Aplikazioaren bertsio honek Exodus Privacy-ren datu-basean oraindik ez dauden jarraitzaile gehiago izan ditzake oraindik.</string>
-    <string name="exodus_report_trackers"><xliff:g id="aztarnari_kopurua">%1$d</xliff:g> aztarnari ezagunak hemen aurkituta <xliff:g id="aplikazioaren_bertsioaren_izena">%2$s</xliff:g></string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="one"><xliff:g id="aztarnari_kopurua">%1$d</xliff:g> aztarnari ezagunak hemen aurkituta <xliff:g id="aplikazioaren_bertsioaren_izena">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="aztarnari_kopurua">%1$d</xliff:g> aztarnari ezagunak hemen aurkituta <xliff:g id="aplikazioaren_bertsioaren_izena">%2$s</xliff:g></item>
+    </plurals>
     <string name="no_description">Aplikazioaren xehetasunen zatia</string>
     <string name="details_more_info">Informazio gehiago</string>
     <string name="details_more_target_api">Helburuak</string>
@@ -487,7 +497,10 @@
     <string name="pref_source_filters_title">Iragazi aplikazioak beste iturri batzuetatik</string>
     <string name="pref_source_filters_desc_all">Saltatu Aurora Store-k instalatu ez dituen aplikazio guztiak</string>
     <string name="pref_source_filters_desc_none">Ez da instalatzailerik baztertuta</string>
-    <string name="pref_source_filters_desc_count">%1$d instalatzaile baztertuta</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="one">%1$d instalatzaile baztertuta</item>
+        <item quantity="other">%1$d instalatzaile baztertuta</item>
+    </plurals>
     <string name="source_filters_all">Iragazi beste instalatzaile guztiak</string>
     <string name="source_filters_installers_header">Instalatzaile espezifikoak</string>
     <string name="source_filters_installers_empty">Ez da instalatzailerik gehitu oraindik</string>
@@ -583,7 +596,10 @@
     <string name="details_your_review">Zure iritzia</string>
     <string name="exodus_report_history">Bertsioen historia</string>
     <string name="exodus_history_version">%1$s (%2$s)</string>
-    <string name="exodus_history_subtitle">%1$s • %2$d aztarnari</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="one">%1$s • %2$d aztarnari</item>
+        <item quantity="other">%1$s • %2$d aztarnari</item>
+    </plurals>
     <string name="exodus_latest">Azkena</string>
     <string name="installer_provider">%1$s · Hornitzailea: %2$s</string>
     <string name="confirm_deeplink_title">Berretsi kanpoko estekak</string>
@@ -599,7 +615,10 @@
     <string name="insufficient_storage_desc">%1$s aplikazioak %2$s behar ditu, baina %3$s bakarrik dago erabilgarri.</string>
     <string name="insufficient_storage_hint">Egin %1$s-ko lekua eta saiatu berriz.</string>
     <string name="title_install_favourites">Gogokoak instalatu?</string>
-    <string name="install_favourites_summary">Honek %1$d aplikazio deskargatu eta instalatuko ditu.</string>
+    <plurals name="install_favourites_summary">
+        <item quantity="one">Honek %1$d aplikazio deskargatu eta instalatuko ditu.</item>
+        <item quantity="other">Honek %1$d aplikazio deskargatu eta instalatuko ditu.</item>
+    </plurals>
     <string name="install_favourites_warning">Baliteke aplikazio bakoitzerako instalazio-eskaera bat ikustea.</string>
     <string name="pref_ui_dynamic_color">Kolore dinamikoak</string>
     <string name="pref_ui_dynamic_color_desc">Erabili horma-paperaren koloreak. Desaktibatu Auroraren marka-paleta erabiltzeko.</string>
@@ -607,7 +626,10 @@
     <string name="manual_download_select_version">Hautatu bertsio bat</string>
     <string name="manual_download_no_versions">Ez da bertsio ezagunik aurkitu</string>
     <string name="manual_download_availability_warning">Baliteke bertsio batzuk deskargatzeko erabilgarri ez egotea edo zure gailuarekin bateragarriak ez izatea.</string>
-    <string name="toast_fav_install_enqueued">%1$d aplikazio instalatzen</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="one">%1$d aplikazio instalatzen</item>
+        <item quantity="other">%1$d aplikazio instalatzen</item>
+    </plurals>
     <string name="toast_fav_install_none">Ez dago instalatzeko ezer</string>
     <string name="toast_fav_install_failed">Ezin izan dira aplikazioaren xehetasunak eskuratu</string>
     <string name="status_awaiting_install">Berrespenaren zain</string>

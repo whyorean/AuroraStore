@@ -242,8 +242,10 @@
     <string name="toast_import_failed">Kon de apparaatconfiguratie niet importeren</string>
     <string name="updates_available">updates beschikbaar</string>
     <string name="update_available">update beschikbaar</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> update beschikbaar</string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> en <xliff:g id="apps_count">%4$d</xliff:g> more</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> en <xliff:g id="apps_count">%4$d</xliff:g> more</item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> en <xliff:g id="apps_count">%4$d</xliff:g> more</item>
+    </plurals>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> en <xliff:g id="app_three_name">%3$s</xliff:g></string>
     <string name="spoof_property"><xliff:g id="manufacturer">%1$s</xliff:g> • API <xliff:g id="api">%2$s</xliff:g></string>
     <string name="onboarding_permission_notifications_desc">Meldingen over de status van installaties verzenden</string>
@@ -260,7 +262,10 @@
     <string name="requesting_new_session">Nieuwe sessie aanvragen</string>
     <string name="downloading_dep">Extra bestanden installeren voor <xliff:g id="app">%1$s</xliff:g></string>
     <string name="notification_channel_updates">Meldingen voor updates</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> updates beschikbaar</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> update beschikbaar</item>
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> updates beschikbaar</item>
+    </plurals>
     <string name="notification_updates_available_desc_1">Een nieuwere versie van <xliff:g id="app_one_name">%1$s</xliff:g> is beschikbaar</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> en <xliff:g id="app_two_name">%2$s</xliff:g></string>
     <string name="check_connectivity">Controleer internetconnectiviteit</string>
@@ -393,7 +398,6 @@
     <string name="details_compatibility_no_gms">Zonder Google Play Services</string>
     <string name="details_compatibility_status_compatible">Compatibel: Werkt zonder problemen</string>
     <string name="details_compatibility_status_limited">Beperkt: Werkt met beperkte functies</string>
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> apps geïnstalleerd</string>
     <string name="plexus_powered">Aangedreven door Plexus</string>
     <string name="plexus_progress">Compatibiliteit controleren…</string>
     <string name="details_compatibility_title">Compatibiliteit</string>
@@ -426,7 +430,10 @@
     <string name="app_info_target_android">Beoogd API-niveau</string>
     <string name="app_info_updated_on">Laatst bijgewerkt</string>
     <string name="app_info_min_android">Minimale Androidversie</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> rechten</string>
+    <plurals name="permissions_requested">
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> rechten</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> rechten</item>
+    </plurals>
     <string name="action_install_microG">microG-pakket installeren</string>
     <string name="onboarding_title_gsf">App-compatibiliteit</string>
     <string name="onboarding_title_gsf_desc">Ontbrekende afhankelijkheden</string>
@@ -441,7 +448,10 @@
     <string name="details_data_safety_shared">Gegevens die deze app mogelijk deelt</string>
     <string name="details_data_safety_share_none">De ontwikkelaar zegt dat deze app geen gebruikersgegevens deelt met andere bedrijven of organisaties.</string>
     <string name="exodus_tracker_desc">Deze versie van de app kan meer trackers bevatten die nog niet in de databank van Exodus Privacy aanwezig zijn.</string>
-    <string name="exodus_report_trackers"><xliff:g id="number_of_trackers">%1$d</xliff:g> bekende tracker(s) gevonden in <xliff:g id="app_version_name">%2$s</xliff:g></string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="one"><xliff:g id="number_of_trackers">%1$d</xliff:g> bekende tracker(s) gevonden in <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="number_of_trackers">%1$d</xliff:g> bekende tracker(s) gevonden in <xliff:g id="app_version_name">%2$s</xliff:g></item>
+    </plurals>
     <string name="no_description">Geen beschrijving beschikbaar</string>
     <string name="details_more_info">Meer informatie</string>
     <string name="details_more_target_api">Doel-API</string>
@@ -500,7 +510,10 @@
     <string name="pref_source_filters_title">Apps van andere bronnen filteren</string>
     <string name="pref_source_filters_desc_all">Sla alle apps over die niet door Aurora Store zijn geïnstalleerd</string>
     <string name="pref_source_filters_desc_none">Geen installatiemethode uitgesloten</string>
-    <string name="pref_source_filters_desc_count">%1$d installatiemethode(s) uitgesloten</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="one">%1$d installatiemethode(s) uitgesloten</item>
+        <item quantity="other">%1$d installatiemethode(s) uitgesloten</item>
+    </plurals>
     <string name="source_filters_all">Filter alle andere installatiemethodes</string>
     <string name="source_filters_installers_header">Specifieke installatiemethodes</string>
     <string name="source_filters_installers_empty">Er zijn nog geen installatiemethodes toegevoegd</string>
@@ -579,7 +592,10 @@
     <string name="confirm_deeplink_sheet_source">Geopend via %1$s</string>
     <string name="title_install_favourites">Favorieten installeren?</string>
     <string name="pref_ui_dynamic_color">Dynamische kleuren</string>
-    <string name="toast_fav_install_enqueued">%1$d apps worden geïnstalleert</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="one">%1$d apps worden geïnstalleert</item>
+        <item quantity="other">%1$d apps worden geïnstalleert</item>
+    </plurals>
     <string name="toast_fav_install_none">Niks om te installeren</string>
     <plurals name="favourites_count">
         <item quantity="one">%1$d favoriet</item>
@@ -610,12 +626,18 @@
     <string name="pref_updates_warn_trackers_desc">Toon een waarschuwing als een update nieuwe trackers introduceert die niet aanwezig zijn in de geïnstalleerde versie</string>
     <string name="tracker_warning_title">Nieuwe trackers gedetecteerd</string>
     <string name="tracker_warning_desc">Deze update voegt trackers toe die niet aanwezig zijn in de geïnstalleerde versie:</string>
-    <string name="install_favourites_summary">Hiermee zullen %1$d apps gedownload en geïnstalleerd worden.</string>
+    <plurals name="install_favourites_summary">
+        <item quantity="one">Hiermee zullen %1$d apps gedownload en geïnstalleerd worden.</item>
+        <item quantity="other">Hiermee zullen %1$d apps gedownload en geïnstalleerd worden.</item>
+    </plurals>
     <string name="manual_download_lookup">Versies bekijken</string>
     <string name="manual_download_select_version">Versie selecteren</string>
     <string name="manual_download_no_versions">Geen bekende versies gevonden</string>
     <string name="manual_download_availability_warning">Sommige versies zijn mogelijk niet beschikbaar om te downloaden of zijn incompatibel met uw apparaat.</string>
     <string name="details_more_certificate_hash">Certificate-hash</string>
-    <string name="exodus_history_subtitle">%1$s • %2$d trackers</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="one">%1$s • %2$d trackers</item>
+        <item quantity="other">%1$s • %2$d trackers</item>
+    </plurals>
     <string name="exodus_history_version">%1$s (%2$s)</string>
 </resources>

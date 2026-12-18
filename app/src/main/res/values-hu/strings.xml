@@ -243,10 +243,15 @@
     <string name="toast_import_success">Eszközbeállítások importálva</string>
     <string name="updates_available">frissítés érhető el</string>
     <string name="menu">Menü</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> frissítés érhető el</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> frissítés érhető el</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> frissítés érhető el</item>
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> frissítés érhető el</item>
+    </plurals>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> és <xliff:g id="app_two_name">%2$s</xliff:g></string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> és <xliff:g id="apps_count">%4$d</xliff:g> további</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> és <xliff:g id="apps_count">%4$d</xliff:g> további</item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> és <xliff:g id="apps_count">%4$d</xliff:g> további</item>
+    </plurals>
     <string name="failed_to_fetch_report">Adatvédelmi jelentés lekérése sikertelen</string>
     <string name="access_denied_using_vpn">Hozzáférés megtagadva! VPN-t vagy Tor-t használ?</string>
     <string name="bad_request">Belső hiba! Próbálja újra később</string>
@@ -386,7 +391,6 @@
     <string name="toast_black_import_success">Tiltólista importálva!</string>
     <string name="action_remove_all">Összes eltávolítása</string>
     <string name="action_select_all">Összes kijelölése</string>
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> alkalmazás telepítve</string>
     <string name="status_verifying">Ellenőrzés</string>
     <string name="unable_to_open">Az alkalmazás nem nyitható meg</string>
     <string name="details_compatibility_gms_required_subtitle">Lehet, hogy telepítenie kell a Google zárt programkönyvtárát, vagy egy nyílt forráskódú újabb implementációt, például a microG-t.</string>
@@ -420,7 +424,10 @@
     <string name="pref_updates_restrictions_idle">Amikor az eszköz tétlen</string>
     <string name="pref_updates_restrictions_battery">Amikor a töltöttség nem alacsony</string>
     <string name="pref_network_microg_login_desc">Google-fiókos bejelentkezés microG-vel az egyszerűbb hitelesítésért</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> engedélyek</string>
+    <plurals name="permissions_requested">
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> engedélyek</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> engedélyek</item>
+    </plurals>
     <string name="app_info_downloads">Letöltések</string>
     <string name="app_info_updated_on">Utoljára frissítve</string>
     <string name="app_info_min_android">Minimális Android-verzió</string>
@@ -441,7 +448,10 @@
     <string name="details_data_safety_shared">Alkalmazás által gyűjthető adatok</string>
     <string name="details_data_safety_share_none">A fejlesztő szerint ez az alkalmazás nem oszt meg felhasználói adatokat más cégekkel vagy szervezetekkel.</string>
     <string name="exodus_tracker_desc">Az alkalmazás ezen verziója még tartalmazhat olyan nyomkövetőket, amelyek egyelőre nem szerepelnek az Exodus Privacy adatbázisában.</string>
-    <string name="exodus_report_trackers"><xliff:g id="number_of_trackers">%1$d</xliff:g> ismert nyomkövető található a(z) <xliff:g id="app_version_name">%2$s</xliff:g> verzióban</string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="one"><xliff:g id="number_of_trackers">%1$d</xliff:g> ismert nyomkövető található a(z) <xliff:g id="app_version_name">%2$s</xliff:g> verzióban</item>
+        <item quantity="other"><xliff:g id="number_of_trackers">%1$d</xliff:g> ismert nyomkövető található a(z) <xliff:g id="app_version_name">%2$s</xliff:g> verzióban</item>
+    </plurals>
     <string name="no_description">Nincs leírás</string>
     <string name="details_more_info">További információk</string>
     <string name="details_more_target_api">Célzott</string>
@@ -472,7 +482,10 @@
     <string name="pref_source_filters_title">Más forrásokból származó alkalmazások szűrése</string>
     <string name="pref_source_filters_desc_all">Minden olyan alkalmazás kihagyása, amelyet nem az Aurora Store-ból lett telepítve</string>
     <string name="pref_source_filters_desc_none">Nincsenek kizárt telepítők</string>
-    <string name="pref_source_filters_desc_count">%1$d telepítő kizárva</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="one">%1$d telepítő kizárva</item>
+        <item quantity="other">%1$d telepítő kizárva</item>
+    </plurals>
     <string name="source_filters_all">Összes egyéb telepítő szűrése</string>
     <string name="source_filters_installers_header">Konkrét telepítők</string>
     <string name="source_filters_installers_empty">Még nincsenek hozzáadott telepítők</string>
@@ -564,11 +577,17 @@
     <string name="confirm_deeplink_sheet_message">Egy külső alkalmazás meg szeretné nyitni az Aurora Store-t</string>
     <string name="confirm_deeplink_sheet_source">Megnyitva innen: %1$s</string>
     <string name="title_install_favourites">Kedvencek telepítése?</string>
-    <string name="install_favourites_summary">Ez %1$d alkalmazás letöltését és telepítését fogja elvégezni.</string>
+    <plurals name="install_favourites_summary">
+        <item quantity="one">Ez %1$d alkalmazás letöltését és telepítését fogja elvégezni.</item>
+        <item quantity="other">Ez %1$d alkalmazás letöltését és telepítését fogja elvégezni.</item>
+    </plurals>
     <string name="install_favourites_warning">Lehet, hogy minden alkalmazáshoz külön telepítési megerősítés jelenik meg.</string>
     <string name="pref_ui_dynamic_color">Dinamikus színek</string>
     <string name="pref_ui_dynamic_color_desc">Használja a háttérkép színeit. Kikapcsolva az Aurora saját színpalettáját használja.</string>
-    <string name="toast_fav_install_enqueued">%1$d alkalmazás telepítése</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="one">%1$d alkalmazás telepítése</item>
+        <item quantity="other">%1$d alkalmazás telepítése</item>
+    </plurals>
     <string name="toast_fav_install_none">Nincs mit telepíteni</string>
     <string name="toast_fav_install_failed">Az alkalmazás részleteinek lekérése sikertelen</string>
     <plurals name="favourites_count">
@@ -607,7 +626,10 @@
     <string name="action_update_anyway">Frissítés mindenképp</string>
     <string name="exodus_report_history">Verziótörténet</string>
     <string name="exodus_history_version">%1$s (%2$s)</string>
-    <string name="exodus_history_subtitle">%1$s • %2$d nyomkövető</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="one">%1$s • %2$d nyomkövető</item>
+        <item quantity="other">%1$s • %2$d nyomkövető</item>
+    </plurals>
     <string name="exodus_latest">Legújabb</string>
     <string name="pref_updates_warn_trackers">Figyelmeztetés, ha egy alkalmazásfrissítés új nyomkövetőket tartalmaz</string>
     <string name="pref_updates_warn_trackers_desc">Figyelmeztetés frissítés előtt, ha az új verzió új nyomkövetőket ad hozzá a telepített verzióhoz képest</string>

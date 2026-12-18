@@ -260,7 +260,10 @@
     <string name="permissions_denied">U mohuan leje të domosdoshme. Ju lutemi, që të mund të vazhdohet veprimi, akordojini</string>
     <string name="notification_updates_available_desc_1">Ka gati një version të ri të <xliff:g id="app_one_name">%1$s</xliff:g></string>
     <string name="pref_updates_check_frequency_desc">Sa shpesh kontrollon Aurora për përditësime aplikacioni.</string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> dhe <xliff:g id="apps_count">%4$d</xliff:g> të tjerë</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> dhe <xliff:g id="apps_count">%4$d</xliff:g> të tjerë</item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> dhe <xliff:g id="apps_count">%4$d</xliff:g> të tjerë</item>
+    </plurals>
     <string name="access_denied_using_vpn">Hyrje e mohuar! Po përdorni VPN, ose Tor?</string>
     <string name="google_play_store_desc">Google Play, e njohur dhe si Google Play Store dhe ish-Android Market.</string>
     <string name="pref_updates_auto_off">Mos i vetë-përditëso aplikacionet</string>
@@ -268,7 +271,6 @@
     <string name="session_verifying">Po verifikohet sesioni</string>
     <string name="search_hint">Kërkoni për aplikacione &amp; lojëra</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> dhe <xliff:g id="app_two_name">%2$s</xliff:g></string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> përditësim gati</string>
     <string name="pref_install_mode_shizuku">Instalues Shizuku</string>
     <string name="server_maintenance">Shërbyesi jashtë funksionimi, për mirëmbajtje</string>
     <string name="notification_channel_updates">Njoftime përditësimesh</string>
@@ -292,7 +294,10 @@
     <string name="title_search_suggestion">Sugjerim kërkimi</string>
     <string name="title_search_results">Përfundime kërkimi</string>
     <string name="updates_available">ka përditësime</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> përditësime gati</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> përditësim gati</item>
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> përditësime gati</item>
+    </plurals>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> dhe <xliff:g id="app_three_name">%3$s</xliff:g></string>
     <string name="pref_updates_auto">Përditësime të automatizuara</string>
     <string name="pref_updates_auto_notify">Kontrollo &amp; njofto për përditësime të gatshme</string>
@@ -394,7 +399,6 @@
     <string name="details_compatibility_status_compatible">I përputhshëm: Funksionon pa ndonjë problem</string>
     <string name="details_compatibility_status_unsupported">I papmbuluar: Jo funksional</string>
     <string name="details_compatibility_status_unknown">S’dihet: S’është kontrolluar ende</string>
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> aplikacione të instaluar</string>
     <string name="details_compatibility_gms_not_required_subtitle">Ky aplikacion funksionon pa bibliotekë pronësore Google. Por, mund të dojë prapë biblioteka palësh të tjera të treta, që të funksionojë si duhet.</string>
     <string name="details_compatibility_status_limited">I kufizuar: Funksionon me kufizime veçorish</string>
     <string name="plexus_progress">Po shihet përputhshmëria…</string>
@@ -428,7 +432,10 @@
     <string name="details_data_safety_shared">Të dhëna që ky aplikacion mund t’u japë të tjerëve</string>
     <string name="details_data_safety_share_none">Zhvilluesi thotë se ky aplikacion s’jep të dhëna përdoruesi për shoqëri dhe ente të tjerë.</string>
     <string name="exodus_tracker_desc">Ky version i aplikacioni mund të përmbajë ende gjurmues të tjerë jo të pranishëm në bazën e të dhënave të Exodus Privacy-së.</string>
-    <string name="exodus_report_trackers">Te <xliff:g id="app_version_name">%2$s</xliff:g> u gjet(ën) <xliff:g id="number_of_trackers">%1$d</xliff:g> gjurmues i(të) njohur</string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="one">Te <xliff:g id="app_version_name">%2$s</xliff:g> u gjet(ën) <xliff:g id="number_of_trackers">%1$d</xliff:g> gjurmues i(të) njohur</item>
+        <item quantity="other">Te <xliff:g id="app_version_name">%2$s</xliff:g> u gjet(ën) <xliff:g id="number_of_trackers">%1$d</xliff:g> gjurmues i(të) njohur</item>
+    </plurals>
     <string name="installer_microg_misconfigured">Instaluesi MicroG s’arriti të instalojë aplikacionin, me gjasa për shkak formësimi të gabuar.</string>
     <string name="pref_install_mode_microg">Instalues MicroG</string>
     <string name="action_skip">Anashkaloje</string>
@@ -445,7 +452,10 @@
     <string name="manual_download_version_error">Kodi i versionit mund të përmbajë vetëm shifra</string>
     <string name="status_verifying">Po verifikohet</string>
     <string name="no_description">S’ka përshkrim</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> leje</string>
+    <plurals name="permissions_requested">
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> leje</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> leje</item>
+    </plurals>
     <string name="details_more_info">Më tepër informacion</string>
     <string name="details_more_package_name">Emër pakete</string>
     <string name="details_more_content_rating">Vlerësim lënde</string>
@@ -467,7 +477,10 @@
     <string name="pref_source_filters_title">Filtro aplikacione nga burime të tjera</string>
     <string name="pref_source_filters_desc_all">Anashkalo do aplikacion jo të instaluar nga Aurora Store</string>
     <string name="pref_source_filters_desc_none">S’u përjashtuan instalues</string>
-    <string name="pref_source_filters_desc_count">U përjashtua %1$d instalues()</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="one">U përjashtua %1$d instalues()</item>
+        <item quantity="other">U përjashtua %1$d instalues()</item>
+    </plurals>
     <string name="source_filters_all">Filtro krejt instaluesit e tjerë</string>
     <string name="source_filters_installers_header">Instalues specifikë</string>
     <string name="source_filters_installers_empty">Ende pa instalues të shtuar</string>
@@ -580,11 +593,17 @@
     <string name="confirm_deeplink_sheet_message">Një aplikacion i jashtëm dëshiron të hapë Aurora Store-in</string>
     <string name="confirm_deeplink_sheet_source">Hapur nga %1$s</string>
     <string name="title_install_favourites">Të instalohet të parapëlqyerit?</string>
-    <string name="install_favourites_summary">Kjo do të shkarkojë dhe instalojë %1$d aplikacione.</string>
+    <plurals name="install_favourites_summary">
+        <item quantity="one">Kjo do të shkarkojë dhe instalojë %1$d aplikacione.</item>
+        <item quantity="other">Kjo do të shkarkojë dhe instalojë %1$d aplikacione.</item>
+    </plurals>
     <string name="install_favourites_warning">Mund të shihni një hap më vete fillimi instalimi për secilin aplikacion.</string>
     <string name="pref_ui_dynamic_color">Ngjyra dinamike</string>
     <string name="pref_ui_dynamic_color_desc">Përdorni ngjyra nga sfondi juaj. Për paletë marke Aurora, çaktivizojeni.</string>
-    <string name="toast_fav_install_enqueued">Po instalohen %1$d aplikacione</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="one">Po instalohen %1$d aplikacione</item>
+        <item quantity="other">Po instalohen %1$d aplikacione</item>
+    </plurals>
     <string name="toast_fav_install_none">S’ka gjë për instalim</string>
     <string name="toast_fav_install_failed">S’u arrit të sillen hollësi aplikacioni</string>
     <plurals name="favourites_count">
@@ -606,7 +625,10 @@
     <string name="action_update_anyway">Përditësoje sido qoftë</string>
     <string name="exodus_report_history">Historik versionesh</string>
     <string name="exodus_history_version">%1$s (%2$s)</string>
-    <string name="exodus_history_subtitle">%1$s • %2$d gjurmues</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="one">%1$s • %2$d gjurmues</item>
+        <item quantity="other">%1$s • %2$d gjurmues</item>
+    </plurals>
     <string name="exodus_latest">Më i fundit</string>
     <string name="pref_updates_warn_trackers">Paralajmëro për gjurmues të rinj në përditësimet e aplikacioneve</string>
     <string name="pref_updates_warn_trackers_desc">Shfaq një paralajmërim para përditësimit kur versioni i ri shton gjurmues që nuk ishin në versionin e instaluar</string>

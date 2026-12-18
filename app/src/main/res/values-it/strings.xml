@@ -254,15 +254,22 @@
     <string name="session_enjoy">Accedi e divertiti.</string>
     <string name="session_good">Tutto ok.</string>
     <string name="session_init">Preparazione in corso…</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> aggiornamenti disponibili</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> aggiornamento disponibile</item>
+        <item quantity="many"><xliff:g id="apps_count">%1$d</xliff:g> aggiornamenti disponibili</item>
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> aggiornamenti disponibili</item>
+    </plurals>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> e <xliff:g id="app_three_name">%3$s</xliff:g></string>
     <string name="pref_install_mode_shizuku">Installatore Shizuku</string>
     <string name="installer_shizuku_unavailable">Shizuku non è installato o non è configurato correttamente.</string>
     <string name="notification_channel_updates">Notifiche di aggiornamento</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> aggiornamento disponibile</string>
     <string name="notification_updates_available_desc_1">È disponibile una nuova versione di <xliff:g id="app_one_name">%1$s</xliff:g></string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> e <xliff:g id="app_two_name">%2$s</xliff:g></string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> e altre <xliff:g id="apps_count">%4$d</xliff:g></string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> e altre <xliff:g id="apps_count">%4$d</xliff:g></item>
+        <item quantity="many"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> e altre <xliff:g id="apps_count">%4$d</xliff:g></item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> e altre <xliff:g id="apps_count">%4$d</xliff:g></item>
+    </plurals>
     <string name="title_search_suggestion">Suggerimenti di ricerca</string>
     <string name="title_search_results">Risultati della ricerca</string>
     <string name="access_denied_using_vpn">Accesso negato! Stai usando VPN o Tor\?</string>
@@ -401,7 +408,6 @@
     <string name="details_compatibility_status_compatible">Compatibile: Funziona senza alcun problema</string>
     <string name="details_compatibility_status_unknown">Sconosciuto: Non ancora controllato</string>
     <string name="toast_proxy_disabled">Proxy disattivato con successo</string>
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> app installate</string>
     <string name="pref_network_microg_login_title">Usa microG per accedere agli account</string>
     <string name="plexus_powered">Fornito da Plexus</string>
     <string name="details_compatibility_gms_not_required_title">Funziona senza Google Play Services</string>
@@ -425,7 +431,11 @@
     <string name="app_info_downloads">Download</string>
     <string name="pref_updates_app_source">Fonti delle app</string>
     <string name="app_info_target_android">Livello API target</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> autorizzazioni</string>
+    <plurals name="permissions_requested">
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> autorizzazioni</item>
+        <item quantity="many"><xliff:g id="number_of_permissions">%1$d</xliff:g> autorizzazioni</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> autorizzazioni</item>
+    </plurals>
     <string name="pref_common_advanced">Avanzate</string>
     <string name="action_install_microG">Installa pacchetto microG</string>
     <string name="onboarding_title_gsf">Compatibilità delle app</string>
@@ -441,7 +451,11 @@
     <string name="details_data_safety_shared">Dati che questa app può condividere</string>
     <string name="details_data_safety_share_none">Lo sviluppatore afferma che questa app non condivide i dati utente con altre aziende o organizzazioni.</string>
     <string name="exodus_tracker_desc">Questa versione dell\'app può contenere più tracker non ancora presenti nel database di Exodus Privacy.</string>
-    <string name="exodus_report_trackers"><xliff:g id="number_of_trackers">%1$d</xliff:g> tracker conosciuti in <xliff:g id="app_version_name">%2$s</xliff:g></string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="one"><xliff:g id="number_of_trackers">%1$d</xliff:g> tracker conosciuti in <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="many"><xliff:g id="number_of_trackers">%1$d</xliff:g> tracker conosciuti in <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="number_of_trackers">%1$d</xliff:g> tracker conosciuti in <xliff:g id="app_version_name">%2$s</xliff:g></item>
+    </plurals>
     <string name="installer_microg_misconfigured">L\'installatore MicroG non è riuscito a installare l\'app, probabilmente a causa di una configurazione errata.</string>
     <string name="pref_install_mode_microg">Installatore MicroG</string>
     <string name="action_skip">Salta</string>
@@ -514,7 +528,11 @@
     <string name="notification_group_activity">Scaricamenti e aggiornamenti</string>
     <string name="notification_group_alerts">Avvisi</string>
     <string name="pref_updates_warn_trackers">Avvisa sui nuovi tracker negli aggiornamenti delle app</string>
-    <string name="exodus_history_subtitle">%1$s • %2$d tracker</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="one">%1$s • %2$d tracker</item>
+        <item quantity="many">%1$s • %2$d tracker</item>
+        <item quantity="other">%1$s • %2$d tracker</item>
+    </plurals>
     <string name="pref_updates_warn_trackers_desc">Mostra un avviso prima di aggiornare quando la nuova versione aggiunge tracker che non c\'era nella versione installata</string>
     <string name="tracker_warning_title">Nuovi tracker rilevati</string>
     <string name="tracker_warning_desc">Questo aggiornamento aggiunge tracker che non c\'erano nella versione installata:</string>
@@ -545,7 +563,11 @@
     <string name="manual_download_select_version">Seleziona una versione</string>
     <string name="manual_download_no_versions">Nessuna versione conosciuta trovata</string>
     <string name="manual_download_availability_warning">Alcune versioni potrebbero non essere disponibili per il download o incompatibili con il dispositivo.</string>
-    <string name="toast_fav_install_enqueued">Installazione di %1$d app</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="one">Installazione di %1$d app</item>
+        <item quantity="many">Installazione di %1$d app</item>
+        <item quantity="other">Installazione di %1$d app</item>
+    </plurals>
     <string name="toast_fav_install_none">Niente da installare</string>
     <string name="toast_fav_install_failed">Impossibile recuperare i dettagli dell\'app</string>
     <string name="status_installing">Installazione</string>
@@ -617,7 +639,11 @@
     <string name="pref_updates_warn_permissions_desc">Mostra un avviso prima di aggiornare quando la nuova versione richiede autorizzazioni che non erano nella versione installata</string>
     <string name="pref_self_update_desc">Proponi nuove versioni di Aurora Store nella scheda Aggiornamenti.</string>
     <string name="pref_source_filters_desc_all">Salta ogni applicazione non installata da Aurora Store</string>
-    <string name="pref_source_filters_desc_count">%1$d installatore(i) escluso(i)</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="one">%1$d installatore(i) escluso(i)</item>
+        <item quantity="many">%1$d installatore(i) escluso(i)</item>
+        <item quantity="other">%1$d installatore(i) escluso(i)</item>
+    </plurals>
     <string name="source_filters_all">Filtra tutti gli altri installatori</string>
     <string name="source_filters_installers_header">Installatori specifici</string>
     <string name="source_filters_installers_empty">Nessun installatore aggiunto</string>
@@ -635,7 +661,11 @@
     <string name="insufficient_storage_desc">%1$s ha bisogno di %2$s, ma lo spazio disponibile è %3$s.</string>
     <string name="insufficient_storage_hint">Libera %1$s e riprova.</string>
     <string name="title_install_favourites">Installare i preferiti?</string>
-    <string name="install_favourites_summary">Questo scaricherà e installerà %1$d app.</string>
+    <plurals name="install_favourites_summary">
+        <item quantity="one">Questo scaricherà e installerà %1$d app.</item>
+        <item quantity="many">Questo scaricherà e installerà %1$d app.</item>
+        <item quantity="other">Questo scaricherà e installerà %1$d app.</item>
+    </plurals>
     <string name="pref_notification_progress">Mostra i progressi dello scaricamento</string>
     <string name="pref_notification_progress_desc">Mostra i progressi dettagliati durante lo scaricamento e l\'aggiornamento delle app. Quando è spento, una singola notifica silenziosa mantiene lo scaricamento in esecuzione in sottofondo.</string>
     <string name="permission_new">Nuovo</string>

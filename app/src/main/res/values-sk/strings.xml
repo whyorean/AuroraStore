@@ -150,7 +150,6 @@
     <string name="toast_manual_unavailable">Kód verzie, ktorý požadujete, nie je k dispozícii.</string>
     <string name="requesting_new_session">Požiadať o novú reláciu</string>
     <string name="downloading_dep">Sťahovanie dodatočných súborov pre <xliff:g id="app">%1$s</xliff:g></string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> dostupná aktualizácia</string>
     <string name="pref_updates_auto_desc">Nakonfigurovať správanie automatických aktualizácií</string>
     <string name="pref_updates_check_frequency">Frekvencia automatických aktualizácií</string>
     <string name="server_unreachable">Server je nedostupný</string>
@@ -205,12 +204,22 @@
     <string name="item_optional">Voliteľné</string>
     <string name="server_maintenance">Server je mimo prevádzky z dôvodu údržby</string>
     <string name="title_games">Hry</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> dostupných aktualizácií</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> dostupná aktualizácia</item>
+        <item quantity="few"><xliff:g id="apps_count">%1$d</xliff:g> dostupných aktualizácií</item>
+        <item quantity="many"><xliff:g id="apps_count">%1$d</xliff:g> dostupných aktualizácií</item>
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> dostupných aktualizácií</item>
+    </plurals>
     <string name="title_installation">Inštalácia</string>
     <string name="notification_updates_available_desc_1">Je dostupná nová verzia aplikácie <xliff:g id="app_one_name">%1$s</xliff:g></string>
     <string name="notification_updates_available_desc_3"><xliff:g id="aplikácia_jedna_názov">%1$s</xliff:g>, <xliff:g id="aplikácia_dva_názov">%2$s</xliff:g> and <xliff:g id="aplikácia_tri_názov">%3$s</xliff:g></string>
     <string name="pref_updates_auto_notify">Skontrolovať dostupné aktualizácie a informovať o nich</string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="aplikácia_jedna_názov">%1$s</xliff:g>, <xliff:g id="aplikácia_dva_názov">%2$s</xliff:g>, <xliff:g id="aplikácia_tri_názov">%3$s</xliff:g> a <xliff:g id="počet_aplikácií">%4$d</xliff:g> viac</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="aplikácia_jedna_názov">%1$s</xliff:g>, <xliff:g id="aplikácia_dva_názov">%2$s</xliff:g>, <xliff:g id="aplikácia_tri_názov">%3$s</xliff:g> a <xliff:g id="počet_aplikácií">%4$d</xliff:g> viac</item>
+        <item quantity="few"><xliff:g id="aplikácia_jedna_názov">%1$s</xliff:g>, <xliff:g id="aplikácia_dva_názov">%2$s</xliff:g>, <xliff:g id="aplikácia_tri_názov">%3$s</xliff:g> a <xliff:g id="počet_aplikácií">%4$d</xliff:g> viac</item>
+        <item quantity="many"><xliff:g id="aplikácia_jedna_názov">%1$s</xliff:g>, <xliff:g id="aplikácia_dva_názov">%2$s</xliff:g>, <xliff:g id="aplikácia_tri_názov">%3$s</xliff:g> a <xliff:g id="počet_aplikácií">%4$d</xliff:g> viac</item>
+        <item quantity="other"><xliff:g id="aplikácia_jedna_názov">%1$s</xliff:g>, <xliff:g id="aplikácia_dva_názov">%2$s</xliff:g>, <xliff:g id="aplikácia_tri_názov">%3$s</xliff:g> a <xliff:g id="počet_aplikácií">%4$d</xliff:g> viac</item>
+    </plurals>
     <string name="pref_updates_auto_off">Neaktualizovať aplikácie automaticky</string>
     <string name="pref_updates_check_frequency_desc">Ako často Aurora kontroluje, či sú k dispozícii aktualizácie aplikácií.</string>
     <string name="login_rate_limited">Ups, váš účet je obmedzený</string>
@@ -407,7 +416,6 @@
     <string name="plexus_powered">Vytvorené od Plexus</string>
     <string name="plexus_progress">Kontrolujem kompatibilitu…</string>
     <string name="no_apps_available">Nie sú k dispozícii žiadne aplikácie</string>
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> nainštalované aplikácie</string>
     <string name="pref_network_microg_login_title">Na prihlásenie do účtov použite microG</string>
     <string name="pref_network_microg_login_desc">Pri prihlasovaní do účtov Google sa overte pomocou microG, čím si zjednodušíte prihlasovací proces</string>
     <string name="disable">Zakázať</string>
@@ -436,7 +444,12 @@
     <string name="microg_privacy_policy">Prečítajte si zásady ochrany osobných údajov spoločnosti microG</string>
     <string name="microg_website">Navštívte webovú stránku projektu microG</string>
     <string name="no_description">Fragment s podrobnosťami o aplikácii</string>
-    <string name="permissions_requested"><xliff:g id="počet_oprávnení">%1$d</xliff:g> oprávnení</string>
+    <plurals name="permissions_requested">
+        <item quantity="one"><xliff:g id="počet_oprávnení">%1$d</xliff:g> oprávnení</item>
+        <item quantity="few"><xliff:g id="počet_oprávnení">%1$d</xliff:g> oprávnení</item>
+        <item quantity="many"><xliff:g id="počet_oprávnení">%1$d</xliff:g> oprávnení</item>
+        <item quantity="other"><xliff:g id="počet_oprávnení">%1$d</xliff:g> oprávnení</item>
+    </plurals>
     <string name="details_more_info">Viac informácií</string>
     <string name="details_more_target_api">Ciele</string>
     <string name="details_more_package_name">Názov balíka</string>
@@ -448,7 +461,12 @@
     <string name="onboarding_title_gsf_desc">Chýbajúce závislosti</string>
     <string name="onboarding_gms_agreement">Prečítal som si a súhlasím s podmienkami používania služby microG a so zásadami ochrany osobných údajov</string>
     <string name="onboarding_gms_missing">Vo vašom zariadení sme nenašli službu Google Play, viaceré populárne aplikácie ju teraz vyžadujú na správne fungovanie!</string>
-    <string name="exodus_report_trackers"><xliff:g id="počet_sledovačov">%1$d</xliff:g> známy/e sledovač/e nájdené v <xliff:g id="app_version_name">%2$s</xliff:g></string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="one"><xliff:g id="počet_sledovačov">%1$d</xliff:g> známy/e sledovač/e nájdené v <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="few"><xliff:g id="počet_sledovačov">%1$d</xliff:g> známy/e sledovač/e nájdené v <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="many"><xliff:g id="počet_sledovačov">%1$d</xliff:g> známy/e sledovač/e nájdené v <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="počet_sledovačov">%1$d</xliff:g> známy/e sledovač/e nájdené v <xliff:g id="app_version_name">%2$s</xliff:g></item>
+    </plurals>
     <string name="onboarding_gms_microg">microG je bezplatná implementácia s otvoreným zdrojovým kódom, ktorá poskytuje podobné funkcie na spúšťanie aplikácií závislých od služieb Google Play pre zariadenia so systémom Android prostredníctvom reimplementácie.\n\nmicroG umožňuje aplikáciám prístup k týmto rozhraniam API spoločnosti Google, čím zvyšuje kompatibilitu pre používateľov a zároveň ponúka výhody v oblasti ochrany osobných údajov. \n\nmicroG sa automaticky spustí na pozadí pri otvorení aplikácií závislých od mobilných služieb Google.</string>
     <string name="manual_download_version_error">Kód verzie môže obsahovať iba číslice</string>
     <string name="preparing_to_install">Príprava na inštaláciu</string>
@@ -488,7 +506,12 @@
     <string name="pref_source_filters_title">Filtrovať aplikácie z iných zdrojov</string>
     <string name="pref_source_filters_desc_all">Preskočiť všetky aplikácie, ktoré neboli nainštalované cez Aurora Store</string>
     <string name="pref_source_filters_desc_none">Žiadne inštalačné súbory nie sú vylúčené</string>
-    <string name="pref_source_filters_desc_count">%1$d inštalátorov bolo vylúčených</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="one">%1$d inštalátorov bolo vylúčených</item>
+        <item quantity="few">%1$d inštalátorov bolo vylúčených</item>
+        <item quantity="many">%1$d inštalátorov bolo vylúčených</item>
+        <item quantity="other">%1$d inštalátorov bolo vylúčených</item>
+    </plurals>
     <string name="source_filters_all">Filtrovať všetky ostatné inštalačné programy</string>
     <string name="source_filters_installers_header">Špecifické inštalačné subory</string>
     <string name="source_filters_installers_empty">Zatiaľ neboli pridané žiadne inštalačné subory</string>
@@ -588,11 +611,21 @@
     <string name="details_review_delete_message">Vaše hodnotenie a recenzia budú z Google Play odstránené.</string>
     <string name="details_your_review">Vaša recenzia</string>
     <string name="title_install_favourites">Nainštalovať do obľúbených?</string>
-    <string name="install_favourites_summary">Týmto sa stiahne a nainštaluje %1$d aplikácií.</string>
+    <plurals name="install_favourites_summary">
+        <item quantity="one">Týmto sa stiahne a nainštaluje %1$d aplikácií.</item>
+        <item quantity="few">Týmto sa stiahne a nainštaluje %1$d aplikácií.</item>
+        <item quantity="many">Týmto sa stiahne a nainštaluje %1$d aplikácií.</item>
+        <item quantity="other">Týmto sa stiahne a nainštaluje %1$d aplikácií.</item>
+    </plurals>
     <string name="install_favourites_warning">Pre každú aplikáciu sa môže zobraziť samostatná výzva na inštaláciu.</string>
     <string name="pref_ui_dynamic_color">Živé farby</string>
     <string name="pref_ui_dynamic_color_desc">Použite farby z vašej tapety. Vypnite pre farebnú paletu značky Aurora.</string>
-    <string name="toast_fav_install_enqueued">Inštalujem %1$d aplikácií</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="one">Inštalujem %1$d aplikácií</item>
+        <item quantity="few">Inštalujem %1$d aplikácií</item>
+        <item quantity="many">Inštalujem %1$d aplikácií</item>
+        <item quantity="other">Inštalujem %1$d aplikácií</item>
+    </plurals>
     <string name="toast_fav_install_none">Nie je potrebné nič inštalovať</string>
     <string name="toast_fav_install_failed">Nepodarilo sa načítať informácie o aplikácii</string>
     <plurals name="favourites_count">
@@ -620,7 +653,12 @@
     <string name="download_signing_key_rotated">Prihláste sa pomocou účtu Google, aby ste aktualizovali túto aplikáciu: zmenil sa jej podpisový kľúč a anonymné stiahnutia to nedokážu spracovať</string>
     <string name="exodus_report_history">História verzie</string>
     <string name="exodus_history_version">%1$s (%2$s)</string>
-    <string name="exodus_history_subtitle">%1$s • %2$d sledovače</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="one">%1$s • %2$d sledovače</item>
+        <item quantity="few">%1$s • %2$d sledovače</item>
+        <item quantity="many">%1$s • %2$d sledovače</item>
+        <item quantity="other">%1$s • %2$d sledovače</item>
+    </plurals>
     <string name="exodus_latest">Najnovšie</string>
     <string name="installer_provider">%1$s · Poskytuje %2$s</string>
     <string name="installer_status_aborted">Inštalácia bola zrušená</string>

@@ -257,10 +257,15 @@
     <string name="notification_channel_updates">Päivitysten ilmoitukset</string>
     <string name="notification_updates_available_desc_1"><xliff:g id="app_one_name">%1$s</xliff:g>:n uusi versio on saatavilla</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> ja <xliff:g id="app_two_name">%2$s</xliff:g></string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> päivitys saatavilla</string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> ja <xliff:g id="apps_count">%4$d</xliff:g> lisää</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> ja <xliff:g id="apps_count">%4$d</xliff:g> lisää</item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> ja <xliff:g id="apps_count">%4$d</xliff:g> lisää</item>
+    </plurals>
     <string name="pref_install_mode_shizuku">Shizukun asennusohjelma</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> päivitystä saatavilla</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> päivitys saatavilla</item>
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> päivitystä saatavilla</item>
+    </plurals>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> ja <xliff:g id="app_three_name">%3$s</xliff:g></string>
     <string name="installer_shizuku_unavailable">Shizuku ei ole asennettu tai asetettu oikein.</string>
     <string name="failed_to_fetch_report">Yksityisyysraportin hakeminen epäonnistui</string>
@@ -371,7 +376,6 @@
     <string name="unable_to_open">Sovellusta ei voitu avata</string>
     <string name="checking_updates">Tarkistetaan päivityksiä</string>
     <string name="authentication_required_unarchive">Kirjaudu sisään Google Play -tiliisi sovelluksen arkistoinnin poistamiseksi!</string>
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> sovellusta asennettu</string>
     <string name="pref_updates_incompatible">Näytä päivitykset jotka saattavat epäonnistua</string>
     <string name="pref_aurora_only_desc">Älä tarkista päivityksiä Aurora Storen ulkopuolelta asennetuille sovelluksille</string>
     <string name="pref_clear_device_owner_title">Tyhjennä laitteen omistaja</string>
@@ -426,7 +430,10 @@
     <string name="app_info_target_android">API:n kohdetaso</string>
     <string name="app_info_updated_on">Viimeksi päivitetty</string>
     <string name="app_info_downloads">Lataukset</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> käyttöoikeutta</string>
+    <plurals name="permissions_requested">
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> käyttöoikeutta</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> käyttöoikeutta</item>
+    </plurals>
     <string name="action_install_microG">Asenna microG-paketti</string>
     <string name="onboarding_title_gsf">Sovellusyhteensopivuus</string>
     <string name="onboarding_title_gsf_desc">Puuttuvat riippuvuudet</string>
@@ -441,7 +448,10 @@
     <string name="details_data_safety_shared">Data, jota tämä sovellus saattaa jakaa</string>
     <string name="details_data_safety_share_none">Kehittäjän mukaan tämä sovellus ei jaa käyttäjätietoja muiden yritysten tai organisaatioden kanssa.</string>
     <string name="exodus_tracker_desc">Tämä versio sovelluksesta saattaa pitää sisällään seuraimia, joita ei vielä löydy Exodus Privacy:n tietokannasta.</string>
-    <string name="exodus_report_trackers"><xliff:g id="number_of_trackers">%1$d</xliff:g> tunnettu(a) seurain(ta) löydetty kohteesta <xliff:g id="app_version_name">%2$s</xliff:g></string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="one"><xliff:g id="number_of_trackers">%1$d</xliff:g> tunnettu(a) seurain(ta) löydetty kohteesta <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="number_of_trackers">%1$d</xliff:g> tunnettu(a) seurain(ta) löydetty kohteesta <xliff:g id="app_version_name">%2$s</xliff:g></item>
+    </plurals>
     <string name="manual_download_version_error">Versiokoodi voi pitää sisällään vain numeroita</string>
     <string name="details_more_info">Lisätietoja</string>
     <string name="details_more_target_api">Kohteet</string>
@@ -519,7 +529,10 @@
     <string name="pref_source_filters_title">Suodata sovellukset muista lähteistä</string>
     <string name="pref_source_filters_desc_all">Ohita kaikki sovellukset jotka eivät ole asennettu Aurora Storen kautta</string>
     <string name="pref_source_filters_desc_none">Ei poissuljettuja asennusohjelmia</string>
-    <string name="pref_source_filters_desc_count">%1$d asennusohjelma(t) suljettu pois</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="one">%1$d asennusohjelma(t) suljettu pois</item>
+        <item quantity="other">%1$d asennusohjelma(t) suljettu pois</item>
+    </plurals>
     <string name="source_filters_all">Suodata kaikki muut asennusohjelmat</string>
     <string name="source_filters_installers_header">Tietyt asennusohjelmat</string>
     <string name="source_filters_installers_empty">Ei vielä lisättyjä asennusohjelmia</string>
@@ -527,7 +540,10 @@
     <string name="source_filters_add_dialog_hint">Syötä paketin nimi</string>
     <string name="source_filters_remove">Poista asennusohjelma</string>
     <string name="title_install_favourites">Asennetaanko suosikit?</string>
-    <string name="install_favourites_summary">Tämä lataa ja asentaa %1$d sovellukset.</string>
+    <plurals name="install_favourites_summary">
+        <item quantity="one">Tämä lataa ja asentaa %1$d sovellukset.</item>
+        <item quantity="other">Tämä lataa ja asentaa %1$d sovellukset.</item>
+    </plurals>
     <string name="install_favourites_warning">Saatat nähdä asennuspyynnön jokaiselle sovellukselle erikseen.</string>
     <string name="title_notifications">Ilmoitukset</string>
     <string name="pref_notification_progress">Näytä latauksen edistyminen</string>
@@ -562,7 +578,10 @@
     <string name="pref_ui_dynamic_color">Dynaamiset värit</string>
     <string name="pref_ui_dynamic_color_desc">Käytä värejä omasta taustakuvastasi. Poistaa käytöstä Auroran oman teemavärityksen.</string>
     <string name="microg_removed_auth_warning">microG ei ole enää asennettu. Tee asennusprosessi uudestaan, jotta asiat jatkavat toimimista kunnolla.</string>
-    <string name="toast_fav_install_enqueued">Asennetaan %1$d sovellusta</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="one">Asennetaan %1$d sovellusta</item>
+        <item quantity="other">Asennetaan %1$d sovellusta</item>
+    </plurals>
     <string name="toast_fav_install_none">Ei mitään asennettavaa</string>
     <string name="toast_fav_install_failed">Sovelluksen tietojen hakeminen epäonnistui</string>
     <string name="status_installing">Asennetaan</string>
@@ -607,7 +626,10 @@
     <string name="action_update_anyway">Päivitä silti</string>
     <string name="exodus_report_history">Versio historia</string>
     <string name="exodus_history_version">%1$s (%2$s)</string>
-    <string name="exodus_history_subtitle">%1$s • %2$d seuraimet</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="one">%1$s • %2$d seuraimet</item>
+        <item quantity="other">%1$s • %2$d seuraimet</item>
+    </plurals>
     <string name="exodus_latest">Viimeisin</string>
     <string name="pref_updates_warn_trackers">Ilmoita uusista seuraimista sovelluspäivityksissä</string>
     <string name="pref_updates_warn_trackers_desc">Näytä huomautuksen ennen päivitystä, kun uusi versio sisältää seuraimia, joita ei ollut ladatussa versiossa</string>

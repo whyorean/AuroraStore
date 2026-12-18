@@ -149,7 +149,12 @@
     <string name="updates_available">даступна абнаўленняў</string>
     <string name="item_required">Абавязкова</string>
     <string name="notification_channel_updates">Апавяшчэнні аб абнаўленні</string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> і яшчэ <xliff:g id="apps_count">%4$d</xliff:g></string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> і яшчэ <xliff:g id="apps_count">%4$d</xliff:g></item>
+        <item quantity="few"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> і яшчэ <xliff:g id="apps_count">%4$d</xliff:g></item>
+        <item quantity="many"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> і яшчэ <xliff:g id="apps_count">%4$d</xliff:g></item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> і яшчэ <xliff:g id="apps_count">%4$d</xliff:g></item>
+    </plurals>
     <string name="pref_updates_auto_install">Правяраць і ўсталёўваць даступныя абнаўленні аўтаматычна</string>
     <string name="failed_to_fetch_report">Не ўдалося атрымаць справаздачу аб прыватнасці</string>
     <string name="failed_generating_session">Не ўдалося згенерыраваць сеанс, код памылкі: <xliff:g id="status_code">%1$d</xliff:g></string>
@@ -181,7 +186,6 @@
     <string name="export_app_title">Праграма экспарту файлаў</string>
     <string name="action_update_all">Абнавіць усе</string>
     <string name="purchase_session_expired">Сеанс завершаны. Увайдзіце яшчэ раз, каб пачаць новы сеанс.</string>
-    <string name="notification_updates_available_1">Даступна <xliff:g id="apps_count">%1$d</xliff:g> абнаўленне</string>
     <string name="pref_updates_auto_desc">Канфігурацыя паводзін аўтаматычных абнаўленняў</string>
     <string name="pref_updates_check_frequency_desc">Сканфігурыруйце інтэрвал аўтаматычных абнаўленняў, у гадзінах.</string>
     <string name="pref_ui_layout_tab">Выберыце прадвызначаную ўкладку</string>
@@ -309,7 +313,12 @@
     <string name="expand">Разгарнуць</string>
     <string name="item_optional">Не абавязкова</string>
     <string name="search_hint">Пошук праграм і гульняў</string>
-    <string name="notification_updates_available">Даступна <xliff:g id="apps_count">%1$d</xliff:g> абнаўленні</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one">Даступна <xliff:g id="apps_count">%1$d</xliff:g> абнаўленне</item>
+        <item quantity="few">Даступна <xliff:g id="apps_count">%1$d</xliff:g> абнаўленні</item>
+        <item quantity="many">Даступна <xliff:g id="apps_count">%1$d</xliff:g> абнаўленні</item>
+        <item quantity="other">Даступна <xliff:g id="apps_count">%1$d</xliff:g> абнаўленні</item>
+    </plurals>
     <string name="pref_updates_auto">Аўтаматычныя абнаўленні</string>
     <string name="pref_updates_auto_off">Не абнаўляць праграмы аўтаматычна</string>
     <string name="pref_updates_auto_notify">Праверыць і апавясціць аб даступных абнаўленнях</string>
@@ -386,7 +395,6 @@
     <string name="action_unarchive">Выняць з архіва</string>
     <string name="unable_to_open">Немагчыма адкрыць праграму</string>
     <string name="plexus_powered">На платформе Plexus</string>
-    <string name="installed_apps_size">Усталявана <xliff:g id="installed_apps_size">%1$d</xliff:g> праграм</string>
     <string name="pref_network_microg_login_title">Выкарыстоўваць microG для ўваходу ва ўліковыя запісы</string>
     <string name="set">Задаць</string>
     <string name="disable">Адключыць</string>
@@ -426,7 +434,12 @@
     <string name="app_info_updated_on">Апошняе абнаўленне</string>
     <string name="pref_common_advanced">Пашыраныя</string>
     <string name="pref_updates_app_source">Крыніца праграмы</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> дазволы</string>
+    <plurals name="permissions_requested">
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> дазволы</item>
+        <item quantity="few"><xliff:g id="number_of_permissions">%1$d</xliff:g> дазволы</item>
+        <item quantity="many"><xliff:g id="number_of_permissions">%1$d</xliff:g> дазволы</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> дазволы</item>
+    </plurals>
     <string name="action_install_microG">Усталяваць пакет microG</string>
     <string name="onboarding_title_gsf">Сумяшчальнасць праграмы</string>
     <string name="onboarding_title_gsf_desc">Адсутныя залежнасці</string>
@@ -441,7 +454,12 @@
     <string name="details_data_safety_shared">Даныя, якія можа абагульваць гэта праграма</string>
     <string name="details_data_safety_share_none">Распрацоўшчык сцвярджае, што праграма не абагульвае даныя карыстальнікаў з іншымі кампаніямі або арганізацыямі.</string>
     <string name="exodus_tracker_desc">Гэта версія праграмы ўсё яшчэ можа змяшчаць больш праграм сачэння, якія адсутнічаюць у базе даных Exodus Privacy.</string>
-    <string name="exodus_report_trackers">Знойдзена вядомых праграм сачэння: <xliff:g id="number_of_trackers">%1$d</xliff:g>. У <xliff:g id="app_version_name">%2$s</xliff:g></string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="one">Знойдзена вядомых праграм сачэння: <xliff:g id="number_of_trackers">%1$d</xliff:g>. У <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="few">Знойдзена вядомых праграм сачэння: <xliff:g id="number_of_trackers">%1$d</xliff:g>. У <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="many">Знойдзена вядомых праграм сачэння: <xliff:g id="number_of_trackers">%1$d</xliff:g>. У <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="other">Знойдзена вядомых праграм сачэння: <xliff:g id="number_of_trackers">%1$d</xliff:g>. У <xliff:g id="app_version_name">%2$s</xliff:g></item>
+    </plurals>
     <string name="installer_microg_misconfigured">Усталёўшчык MicroG не змог усталяваць праграму. Хутчэй за ўсё гэта адбылося з прычыны няправільнай канфігурацыі.</string>
     <string name="pref_install_mode_microg">Усталёўшчык MicroG</string>
     <string name="microg_installer_subtitle">Патрабуецца ўсталяванне спадарожнай праграмы microG</string>

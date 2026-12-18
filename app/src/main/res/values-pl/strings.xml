@@ -254,9 +254,18 @@
     <string name="downloading_dep">Pobieranie dodatkowych plików dla <xliff:g id="app">%1$s</xliff:g></string>
     <string name="toast_import_success">Zaimportowano konfigurację urządzenia</string>
     <string name="toast_import_failed">Nie można zaimportować konfiguracji urządzenia</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> dostępna aktualizacja</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> dostępne aktualizacje</string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> oraz <xliff:g id="apps_count">%4$d</xliff:g> innych</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> dostępna aktualizacja</item>
+        <item quantity="few"><xliff:g id="apps_count">%1$d</xliff:g> dostępne aktualizacje</item>
+        <item quantity="many"><xliff:g id="apps_count">%1$d</xliff:g> dostępne aktualizacje</item>
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> dostępne aktualizacje</item>
+    </plurals>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> oraz <xliff:g id="apps_count">%4$d</xliff:g> innych</item>
+        <item quantity="few"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> oraz <xliff:g id="apps_count">%4$d</xliff:g> innych</item>
+        <item quantity="many"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> oraz <xliff:g id="apps_count">%4$d</xliff:g> innych</item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> oraz <xliff:g id="apps_count">%4$d</xliff:g> innych</item>
+    </plurals>
     <string name="notification_channel_updates">Powiadomienia o aktualizacjach</string>
     <string name="notification_updates_available_desc_1">Dostępna jest nowa wersja <xliff:g id="app_one_name">%1$s</xliff:g></string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> oraz <xliff:g id="app_two_name">%2$s</xliff:g></string>
@@ -406,7 +415,6 @@
     <string name="details_compatibility_status_compatible">Kompatybilna: działa bez żadnych problemów</string>
     <string name="plexus_powered">Na podstawie Plexus</string>
     <string name="details_compatibility_gms_not_required_subtitle">Ta aplikacja działa bez zastrzeżonej biblioteki Google. Do prawidłowego działania może jednak wymagać bibliotek innych firm.</string>
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> zainstalowanych aplikacji</string>
     <string name="no_apps_available">Brak dostępnych aplikacji</string>
     <string name="pref_network_microg_login_title">Użyj microG do logowania się na konto</string>
     <string name="toast_proxy_disabled">Serwer proxy został wyłączony</string>
@@ -426,7 +434,12 @@
     <string name="app_info_updated_on">Ostatnia aktualizacja</string>
     <string name="app_info_min_android">Minimalna wersja systemu Android</string>
     <string name="app_info_target_android">Docelowy poziom API</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> uprawnień</string>
+    <plurals name="permissions_requested">
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> uprawnień</item>
+        <item quantity="few"><xliff:g id="number_of_permissions">%1$d</xliff:g> uprawnień</item>
+        <item quantity="many"><xliff:g id="number_of_permissions">%1$d</xliff:g> uprawnień</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> uprawnień</item>
+    </plurals>
     <string name="action_install_microG">Zainstaluj pakiet microG</string>
     <string name="onboarding_title_gsf">Zgodność aplikacji</string>
     <string name="onboarding_title_gsf_desc">Brakujące zależności</string>
@@ -441,7 +454,12 @@
     <string name="details_more_content_rating">Ocena treści</string>
     <string name="details_more_target_api">Docelowy poziom interfejsu</string>
     <string name="details_more_info">Więcej informacji</string>
-    <string name="exodus_report_trackers"><xliff:g id="number_of_trackers">%1$d</xliff:g> znane moduły śledzące w <xliff:g id="app_version_name">%2$s</xliff:g></string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="one"><xliff:g id="number_of_trackers">%1$d</xliff:g> znane moduły śledzące w <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="few"><xliff:g id="number_of_trackers">%1$d</xliff:g> znane moduły śledzące w <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="many"><xliff:g id="number_of_trackers">%1$d</xliff:g> znane moduły śledzące w <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="number_of_trackers">%1$d</xliff:g> znane moduły śledzące w <xliff:g id="app_version_name">%2$s</xliff:g></item>
+    </plurals>
     <string name="no_description">Brak opisu</string>
     <string name="details_data_safety_collect">Dane, które może zbierać ta aplikacja</string>
     <string name="details_data_safety_shared">Dane, które może udostępniać ta aplikacja</string>
@@ -512,7 +530,12 @@
     <string name="source_filters_remove">Usuń instalator</string>
     <string name="updates_incompatible_header">Niekompatybilne aktualizacje</string>
     <string name="updates_approval_header">Wymagają potwierdzenia aktualizacji</string>
-    <string name="pref_source_filters_desc_count">Wykluczono %1$d instalator(ów)</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="one">Wykluczono %1$d instalator(ów)</item>
+        <item quantity="few">Wykluczono %1$d instalator(ów)</item>
+        <item quantity="many">Wykluczono %1$d instalator(ów)</item>
+        <item quantity="other">Wykluczono %1$d instalator(ów)</item>
+    </plurals>
     <string name="updates_approval_desc">Te aplikacje nie zostały zainstalowane przez Aurora Store. Podczas ich aktualizacji pojawia się prośba o przekazanie uprawnień do aktualizacji.</string>
     <string name="updates_incompatible_desc">Te aktualizacje aplikacji systemowych nie są kompatybilne z tym systemem operacyjnym</string>
     <string name="source_filters_installers_header">Wykluczone instalatory</string>
@@ -578,8 +601,18 @@
     <string name="confirm_deeplink_sheet_message">Zewnętrzna aplikacja chce otworzyć Aurora Store</string>
     <string name="confirm_deeplink_sheet_source">Otwarto z %1$s</string>
     <string name="install_favourites_warning">Dla każdej aplikacji może pojawić się oddzielne okno instalacji.</string>
-    <string name="toast_fav_install_enqueued">Instalowanie aplikacji %1$d</string>
-    <string name="install_favourites_summary">Spowoduje to pobranie i zainstalowanie %1$d aplikacji.</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="one">Instalowanie aplikacji %1$d</item>
+        <item quantity="few">Instalowanie aplikacji %1$d</item>
+        <item quantity="many">Instalowanie aplikacji %1$d</item>
+        <item quantity="other">Instalowanie aplikacji %1$d</item>
+    </plurals>
+    <plurals name="install_favourites_summary">
+        <item quantity="one">Spowoduje to pobranie i zainstalowanie %1$d aplikacji.</item>
+        <item quantity="few">Spowoduje to pobranie i zainstalowanie %1$d aplikacji.</item>
+        <item quantity="many">Spowoduje to pobranie i zainstalowanie %1$d aplikacji.</item>
+        <item quantity="other">Spowoduje to pobranie i zainstalowanie %1$d aplikacji.</item>
+    </plurals>
     <string name="confirm_deeplink_sheet_title">Kontynuować w Aurora Store?</string>
     <string name="account_set_default_title">Zmienić domyślne konto?</string>
     <string name="account_set_default_message">Sklep Aurora zostanie ponownie uruchomiony i będzie używać nowego, domyślnego konta.</string>
@@ -617,7 +650,12 @@
     <string name="action_update_anyway">Aktualizuj mimo wszystko</string>
     <string name="exodus_report_history">Historia wersji</string>
     <string name="exodus_history_version">%1$s (%2$s)</string>
-    <string name="exodus_history_subtitle">%1$s • %2$d moduły śledzące</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="one">%1$s • %2$d moduły śledzące</item>
+        <item quantity="few">%1$s • %2$d moduły śledzące</item>
+        <item quantity="many">%1$s • %2$d moduły śledzące</item>
+        <item quantity="other">%1$s • %2$d moduły śledzące</item>
+    </plurals>
     <string name="exodus_latest">Najnowszy</string>
     <string name="pref_updates_warn_trackers">Ostrzegaj o nowych modułach śledzących w aktualizowanych aplikacjach</string>
     <string name="pref_updates_warn_trackers_desc">Pokaż ostrzeżenie przed aktualizacją, gdy nowa wersja doda moduły śledzące, których nie było w zainstalowanej wersji</string>

@@ -255,14 +255,19 @@
     <string name="downloading_dep"><xliff:g id="app">%1$s</xliff:g> සඳහා අතිරේක ගොනු බාගැනෙමින්</string>
     <string name="onboarding_permission_notifications_desc">ස්ථාපන තත්‍වය පිළිබඳව දැනුම්දීම් එවන්න</string>
     <string name="notification_updates_available_desc_1"><xliff:g id="app_one_name">%1$s</xliff:g> හි නව අනුවාදයක් තිබේ</string>
-    <string name="notification_updates_available">යාවත්කාල <xliff:g id="apps_count">%1$d</xliff:g> ක් තිබේ</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one">යාවත්කාල <xliff:g id="apps_count">%1$d</xliff:g> ක් තිබේ</item>
+        <item quantity="other">යාවත්කාල <xliff:g id="apps_count">%1$d</xliff:g> ක් තිබේ</item>
+    </plurals>
     <string name="installer_shizuku_unavailable">ෂිසුකු හරියාකාරව සකසා හෝ ස්ථාපනය කර නැත.</string>
     <string name="pref_install_mode_shizuku">ෂිසුකු ස්ථාපකය</string>
     <string name="notification_channel_updates">යාවත්කාල දැනුම්දීම්</string>
-    <string name="notification_updates_available_1">යාවත්කාල <xliff:g id="apps_count">%1$d</xliff:g> ක් තිබේ</string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> හා <xliff:g id="app_three_name">%3$s</xliff:g></string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> හා <xliff:g id="app_two_name">%2$s</xliff:g></string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> හා තවත් <xliff:g id="apps_count">%4$d</xliff:g></string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> හා තවත් <xliff:g id="apps_count">%4$d</xliff:g></item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> හා තවත් <xliff:g id="apps_count">%4$d</xliff:g></item>
+    </plurals>
     <string name="access_denied_using_vpn">ප්‍රවේශය ප්‍රතික්‍ෂේපිතයි! අ.පෞ.ජා. (VPN) හෝ ටෝර් භාවිතා කරන්නේද\?</string>
     <string name="failed_generating_session">වාරය උත්පාදනයට අසමත් විය, දෝෂයේ කේතය: <xliff:g id="status_code">%1$d</xliff:g></string>
     <string name="title_search_results">සෙවුම් ප්‍රතිඵල</string>

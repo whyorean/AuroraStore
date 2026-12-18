@@ -258,10 +258,17 @@
     <string name="notification_updates_available_desc_1">Este disponibilă o nouă versiune pentru <xliff:g id="app_one_name">%1$s</xliff:g></string>
     <string name="installer_shizuku_unavailable">Shizuku nu este instalat sau configurat corect.</string>
     <string name="downloading_dep">Se descarcă fișiere suplimentare pentru <xliff:g id="app">%1$s</xliff:g></string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> actualizări disponibile</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> actualizare disponibilă</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> actualizare disponibilă</item>
+        <item quantity="few"><xliff:g id="apps_count">%1$d</xliff:g> actualizări disponibile</item>
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> actualizări disponibile</item>
+    </plurals>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> și <xliff:g id="app_two_name">%2$s</xliff:g></string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> și încă <xliff:g id="apps_count">%4$d</xliff:g></string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> și încă <xliff:g id="apps_count">%4$d</xliff:g></item>
+        <item quantity="few"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> și încă <xliff:g id="apps_count">%4$d</xliff:g></item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> și încă <xliff:g id="apps_count">%4$d</xliff:g></item>
+    </plurals>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> și <xliff:g id="app_three_name">%3$s</xliff:g></string>
     <string name="check_connectivity">Verifică conectivitatea la internet</string>
     <string name="title_search_suggestion">Sugestie de căutare</string>
@@ -407,7 +414,6 @@
     <string name="unable_to_open">Imposibil de deschis aplicația</string>
     <string name="plexus_powered">Alimentat de Plex</string>
     <string name="plexus_progress">Verificarea compatibilității…</string>
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> aplicații instalate</string>
     <string name="disable">Dezactivează</string>
     <string name="pref_network_proxy_desc">Vizualizează și gestionează configurația proxy</string>
     <string name="pref_updates_restrictions_desc">Configurează restricțiile dispozitivului pentru actualizările automate</string>
@@ -426,7 +432,11 @@
     <string name="app_info_min_android">Versiune Android minimă</string>
     <string name="app_info_target_android">Nivelul API țintă</string>
     <string name="app_info_updated_on">Ultima actualizare</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> permisiuni</string>
+    <plurals name="permissions_requested">
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> permisiuni</item>
+        <item quantity="few"><xliff:g id="number_of_permissions">%1$d</xliff:g> permisiuni</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> permisiuni</item>
+    </plurals>
     <string name="action_install_microG">Instalează pachetul microG</string>
     <string name="onboarding_title_gsf">Compatibilitatea aplicațiilor</string>
     <string name="onboarding_title_gsf_desc">Dependențe lipsă</string>
@@ -441,7 +451,11 @@
     <string name="details_data_safety_shared">Date pe care această aplicație le poate partaja</string>
     <string name="details_data_safety_share_none">Dezvoltatorul spune că această aplicație nu partajează datele utilizatorilor altor companii sau organizații.</string>
     <string name="exodus_tracker_desc">Această versiune a aplicației poate conține mai mulți urmăritori care nu sunt încă prezenți în baza de date a confidențialității Exodus.</string>
-    <string name="exodus_report_trackers"><xliff:g id="number_of_trackers">%1$d</xliff:g> urmăritori cunoscuți găsiți în <xliff:g id="app_version_name">%2$s</xliff:g></string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="one"><xliff:g id="number_of_trackers">%1$d</xliff:g> urmăritori cunoscuți găsiți în <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="few"><xliff:g id="number_of_trackers">%1$d</xliff:g> urmăritori cunoscuți găsiți în <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="number_of_trackers">%1$d</xliff:g> urmăritori cunoscuți găsiți în <xliff:g id="app_version_name">%2$s</xliff:g></item>
+    </plurals>
     <string name="no_description">Fără descriere</string>
     <string name="details_more_info">Mai multe informații</string>
     <string name="details_more_target_api">Obiective</string>
@@ -487,7 +501,11 @@
     <string name="pref_source_filters_title">Filtrează aplicațiile din alte surse</string>
     <string name="pref_source_filters_desc_all">Omite fiecare aplicație neinstalată de Aurora Store</string>
     <string name="pref_source_filters_desc_none">Nu sunt excluși instalatori</string>
-    <string name="pref_source_filters_desc_count">%1$d instalatori excluși</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="one">%1$d instalatori excluși</item>
+        <item quantity="few">%1$d instalatori excluși</item>
+        <item quantity="other">%1$d instalatori excluși</item>
+    </plurals>
     <string name="source_filters_all">Filtrează ceilalți instalatori</string>
     <string name="source_filters_installers_header">Instalatori specifici</string>
     <string name="source_filters_installers_empty">Nu s-au adăugat încă instalatori</string>
@@ -566,11 +584,19 @@
     <string name="confirm_deeplink_sheet_message">O aplicație externă dorește să deschidă Aurora Store</string>
     <string name="confirm_deeplink_sheet_source">Deschis din %1$s</string>
     <string name="title_install_favourites">Instalezi favorite?</string>
-    <string name="install_favourites_summary">Aceasta va descărca și instala %1$d aplicații.</string>
+    <plurals name="install_favourites_summary">
+        <item quantity="one">Aceasta va descărca și instala %1$d aplicații.</item>
+        <item quantity="few">Aceasta va descărca și instala %1$d aplicații.</item>
+        <item quantity="other">Aceasta va descărca și instala %1$d aplicații.</item>
+    </plurals>
     <string name="install_favourites_warning">Este posibil să vezi o solicitare de instalare separat pentru fiecare aplicație.</string>
     <string name="pref_ui_dynamic_color">Culori dinamice</string>
     <string name="pref_ui_dynamic_color_desc">Utilizează culorile din imaginea de fundal. Dezactivează paleta de culori Aurora.</string>
-    <string name="toast_fav_install_enqueued">Se instalează %1$d aplicații</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="one">Se instalează %1$d aplicații</item>
+        <item quantity="few">Se instalează %1$d aplicații</item>
+        <item quantity="other">Se instalează %1$d aplicații</item>
+    </plurals>
     <string name="toast_fav_install_none">Nimic de instalat</string>
     <string name="toast_fav_install_failed">Nu s-au putut prelua detaliile aplicației</string>
     <plurals name="favourites_count">
@@ -612,7 +638,11 @@
     <string name="action_update_anyway">Actualizare oricum</string>
     <string name="exodus_report_history">Istoric versiune</string>
     <string name="exodus_history_version">%1$s (%2$s)</string>
-    <string name="exodus_history_subtitle">%1$s • %2$d urmăritori</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="one">%1$s • %2$d urmăritori</item>
+        <item quantity="few">%1$s • %2$d urmăritori</item>
+        <item quantity="other">%1$s • %2$d urmăritori</item>
+    </plurals>
     <string name="exodus_latest">Ultimul</string>
     <string name="pref_updates_warn_trackers">Avertizează cu privire la noile urmăritoare în actualizările aplicațiilor</string>
     <string name="pref_updates_warn_trackers_desc">Afișează un avertisment înainte de actualizare atunci când noua versiune adaugă urmăritoare care nu erau în versiunea instalată</string>

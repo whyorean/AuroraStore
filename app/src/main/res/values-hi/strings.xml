@@ -240,8 +240,10 @@
     <string name="download_eta_sec">%1$ds शेष</string>
     <string name="title_advanced">उन्नत</string>
     <string name="downloading_dep"><xliff:g id="app">%1$s</xliff:g> के लिए अतिरिक्त फाइलें डाउनलोड की जा रही हैं</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> अपडेट उपलब्ध है</string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> और <xliff:g id="apps_count">%4$d</xliff:g> अन्य</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> और <xliff:g id="apps_count">%4$d</xliff:g> अन्य</item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> और <xliff:g id="apps_count">%4$d</xliff:g> अन्य</item>
+    </plurals>
     <string name="onboarding_permission_notifications_desc">इंस्टॉलेशन स्थिति के संबंध में सूचनाएं भेजें</string>
     <string name="onboarding_permission_notifications">सूचनाएं</string>
     <string name="session_enjoy">लॉगिन करें और आनंद लें।</string>
@@ -261,7 +263,10 @@
     <string name="requesting_new_session">नए सत्र का अनुरोध किया जा रहा</string>
     <string name="server_maintenance">रखरखाव के लिए सर्वर डाउन है</string>
     <string name="notification_channel_updates">अपडेट सूचनाएं</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> अपडेट उपलब्ध हैं</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> अपडेट उपलब्ध है</item>
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> अपडेट उपलब्ध हैं</item>
+    </plurals>
     <string name="notification_updates_available_desc_1"><xliff:g id="app_one_name">%1$s</xliff:g> का नया संस्करण उपलब्ध है</string>
     <string name="bad_request">आंतरिक त्रुटि! कृपया कुछ समय बाद पुनः प्रयास करें</string>
     <string name="title_search_suggestion">खोज सुझाव</string>
@@ -418,7 +423,6 @@
     <string name="details_compatibility_microg">माइक्रो-जी परियोजना के साथ</string>
     <string name="details_compatibility_status_compatible">अनुकूल - निर्विवाद काम करता है</string>
     <string name="details_compatibility_status_unknown">अज्ञात - अब तक जाँच नहीं हुई है</string>
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> ऐप संस्थापित</string>
     <string name="verification_failed">डाउनलोड की गई फ़ाइलें सत्यापित करने में विफल</string>
     <string name="action_install_microG">microG बंडल इंस्टॉल करें</string>
     <string name="details_data_safety_collect">जो जानकारी यह ऐप एकत्र कर सकता है</string>
@@ -426,7 +430,10 @@
     <string name="details_data_safety_shared">जो जानकारी यह ऐप साझा कर सकता है</string>
     <string name="details_data_safety_share_none">डेवलपर का कहना है कि यह ऐप उपयोगकर्ता डेटा को अन्य कंपनियों या संगठनों के साथ साझा नहीं करता है।</string>
     <string name="exodus_tracker_desc">ऐप के इस संस्करण में अभी भी अधिक ट्रैकर्स हो सकते हैं जो अभी तक एक्सोडस प्राइवेसी डेटाबेस में मौजूद नहीं हैं।</string>
-    <string name="exodus_report_trackers"><xliff:g id="number_of_trackers">%1$d</xliff:g> ज्ञात ट्रैकर <xliff:g id="app_version_name">%2$s</xliff:g> में पाए गए</string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="one"><xliff:g id="number_of_trackers">%1$d</xliff:g> ज्ञात ट्रैकर <xliff:g id="app_version_name">%2$s</xliff:g> में पाए गए</item>
+        <item quantity="other"><xliff:g id="number_of_trackers">%1$d</xliff:g> ज्ञात ट्रैकर <xliff:g id="app_version_name">%2$s</xliff:g> में पाए गए</item>
+    </plurals>
     <string name="app_info_downloads">डाउनलोड</string>
     <string name="app_info_updated_on">आखरी अपडेट</string>
     <string name="app_info_min_android">न्यूनतम Android वर्जन</string>
@@ -441,7 +448,10 @@
     <string name="microg_website">microG वेबसाइट पर जाएँ</string>
     <string name="manual_download_version_error">वर्जन कोड में केवल अंक ही हो सकते हैं</string>
     <string name="no_description">कोई विवरण उपलब्ध नहीं</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> अनुमतियाँ</string>
+    <plurals name="permissions_requested">
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> अनुमतियाँ</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> अनुमतियाँ</item>
+    </plurals>
     <string name="details_more_info">अधिक जानकारी</string>
     <string name="details_more_target_api">टारगेट</string>
     <string name="details_more_package_name">पैकेज का नाम</string>

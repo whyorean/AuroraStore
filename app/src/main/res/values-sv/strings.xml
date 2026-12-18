@@ -229,7 +229,10 @@
     <string name="login_rate_limited">Du är hastighetsbegränsad</string>
     <string name="spoof_property"><xliff:g id="manufacturer">%1$s</xliff:g> • API <xliff:g id="api">%2$s</xliff:g></string>
     <string name="server_unreachable">Servern kunde inte nås</string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> och <xliff:g id="apps_count">%4$d</xliff:g> mer</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> och <xliff:g id="apps_count">%4$d</xliff:g> mer</item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> och <xliff:g id="apps_count">%4$d</xliff:g> mer</item>
+    </plurals>
     <string name="downloading_dep">Hämtar ytterligare filer för <xliff:g id="app">%1$s</xliff:g></string>
     <string name="failed_generating_session">Genereringen av sessionen misslyckades, fel-kod: <xliff:g id="status_code">%1$d</xliff:g></string>
     <string name="failed_to_generate_session">Kunde inte generera session</string>
@@ -263,14 +266,16 @@
     <string name="session_verifying_google">Bekräftar Google-session</string>
     <string name="error">Ett fel inträffade!</string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> och <xliff:g id="app_three_name">%3$s</xliff:g></string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> uppdateringar tillgängliga</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> uppdatering tillgänglig</item>
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> uppdateringar tillgängliga</item>
+    </plurals>
     <string name="expand">Expandera</string>
     <string name="title_search_results">Sökresultat</string>
     <string name="download_progress">Hämtar • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
     <string name="onboarding_permission_notifications_desc">Skicka aviseringar gällande installationens status</string>
     <string name="access_denied_using_vpn">Åtkomsten nekades! Använder du VPN eller Tor\?</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> och <xliff:g id="app_two_name">%2$s</xliff:g></string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> uppdatering tillgänglig</string>
     <string name="check_connectivity">Kolla anslutbarheten mot internet</string>
     <string name="app_links_title">App-länkar</string>
     <string name="toast_import_success">Enhetskonfigurationen importerades</string>
@@ -371,7 +376,10 @@
     <string name="details_data_safety_shared">Data som denna app kan dela</string>
     <string name="details_data_safety_share_none">Utvecklaren säger att denna app inte delar användardata med andra företag eller organisationer.</string>
     <string name="exodus_tracker_desc">Den här versionen av appen kan fortfarande innehålla fler trackers som ännu inte finns i Exodus Privacys databas.</string>
-    <string name="exodus_report_trackers"><xliff:g id="number_of_trackers">%1$d</xliff:g> kända trackers funna i <xliff:g id="app_version_name">%2$s</xliff:g></string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="one"><xliff:g id="number_of_trackers">%1$d</xliff:g> kända trackers funna i <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="number_of_trackers">%1$d</xliff:g> kända trackers funna i <xliff:g id="app_version_name">%2$s</xliff:g></item>
+    </plurals>
     <string name="installer_microg_misconfigured">MicroG-installationen misslyckades, sannolikt på grund av felkonfiguration.</string>
     <string name="pref_install_mode_microg">MicroG-installerare</string>
     <string name="no_apps_available">Inga appar tillgängliga</string>
@@ -422,7 +430,10 @@
     <string name="authentication_required_title">Autentisering krävs</string>
     <string name="authentication_required_unarchive">Logga in på ditt Google Play-konto för att packa upp appen!</string>
     <string name="no_description">Ingen beskrivning tillgänglig</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> behörigheter</string>
+    <plurals name="permissions_requested">
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> behörigheter</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> behörigheter</item>
+    </plurals>
     <string name="details_more_info">Mer info</string>
     <string name="details_more_target_api">Mål</string>
     <string name="details_more_package_name">Paketnamn</string>
@@ -444,7 +455,6 @@
     <string name="preparing_to_install">Förbereder för att installera</string>
     <string name="permission_required">Tillstånd krävs</string>
     <string name="permissions_required">Tillstånd krävs</string>
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> appar installerade</string>
     <string name="pref_network_microg_login_title">Använd microG för att logga in på konton</string>
     <string name="pref_network_microg_login_desc">Autentisera med mikroG när du loggar in på Google konton för ett enklare inloggningsflöde</string>
     <string name="toast_proxy_disabled">Proxy inaktiverad framgångsrikt</string>
@@ -496,7 +506,10 @@
     <string name="download_failed_storage">Inte tillräckligt med lagringsutrymme för att ladda ner den här appen</string>
     <string name="exodus_report_history">Versionshistorik</string>
     <string name="exodus_history_version">%1$s (%2$s)</string>
-    <string name="exodus_history_subtitle">%1$s • %2$d spårare</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="one">%1$s • %2$d spårare</item>
+        <item quantity="other">%1$s • %2$d spårare</item>
+    </plurals>
     <string name="exodus_latest">Senaste</string>
     <string name="title_security">Säkerhet</string>
     <string name="app_lock_title">Applås</string>
@@ -517,7 +530,10 @@
     <string name="tracker_warning_title">Inga spårare upptäckta</string>
     <string name="tracker_warning_desc">Den här uppdateringen lägger till spårare som inte fanns i den installerade versionen:</string>
     <string name="title_install_favourites">Installera favoriter?</string>
-    <string name="install_favourites_summary">Det har vill ladda ner och installera %1$d appar.</string>
+    <plurals name="install_favourites_summary">
+        <item quantity="one">Det har vill ladda ner och installera %1$d appar.</item>
+        <item quantity="other">Det har vill ladda ner och installera %1$d appar.</item>
+    </plurals>
     <string name="title_notifications">Notifieringar</string>
     <string name="pref_notification_progress">Visa nedladdningsförlopp</string>
     <string name="pref_notification_categories">Kategorier</string>
@@ -526,7 +542,10 @@
     <string name="updates_incompatible_header">Inkompatibla uppdateringar</string>
     <string name="updates_incompatible_desc">De här systemapparna kan inte installeras på detta operativsystem</string>
     <string name="pref_source_filters_desc_none">Inga installationsprogram har uteslutits</string>
-    <string name="pref_source_filters_desc_count">%1$d installationsprogram har uteslutits</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="one">%1$d installationsprogram har uteslutits</item>
+        <item quantity="other">%1$d installationsprogram har uteslutits</item>
+    </plurals>
     <string name="source_filters_all">Filtrera alla andra installationsprogram</string>
     <string name="source_filters_installers_header">Specifika installationsprogram</string>
     <string name="source_filters_installers_empty">Inga installationsprogram har lagts till ännu</string>
@@ -592,7 +611,10 @@
     <string name="install_favourites_warning">Du kan få en separat installationsfråga för varje app.</string>
     <string name="pref_ui_dynamic_color">Dynamiska färger</string>
     <string name="pref_ui_dynamic_color_desc">Använd färger från bakgrundsbilden. Stäng av alternativet för Auroras varumärkesfärgpalett.</string>
-    <string name="toast_fav_install_enqueued">Installerar %1$d appar</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="one">Installerar %1$d appar</item>
+        <item quantity="other">Installerar %1$d appar</item>
+    </plurals>
     <string name="toast_fav_install_none">Inget att installera</string>
     <string name="toast_fav_install_failed">Kunde inte hämta appdetaljer</string>
     <plurals name="favourites_count">

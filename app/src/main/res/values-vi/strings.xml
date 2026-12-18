@@ -244,7 +244,9 @@
     <string name="permissions_denied">Những quyền bắt buộc đã không được cho phép. Hãy cho phép để tiếp tục</string>
     <string name="downloading_dep">Đang tải thêm tệp cho <xliff:g id="app">%1$s</xliff:g></string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> và <xliff:g id="app_three_name">%3$s</xliff:g></string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> và <xliff:g id="apps_count">%4$d</xliff:g> nữa</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> và <xliff:g id="apps_count">%4$d</xliff:g> nữa</item>
+    </plurals>
     <string name="expand">Mở rộng</string>
     <string name="spoof_property"><xliff:g id="manufacturer">%1$s</xliff:g> • API <xliff:g id="api">%2$s</xliff:g></string>
     <string name="installer_shizuku_unavailable">Shizuku không được cài đặt hay được thiết lập đúng.</string>
@@ -260,8 +262,9 @@
     <string name="updates_available">có cập nhật</string>
     <string name="error">Có lỗi xảy ra!</string>
     <string name="menu">Menu</string>
-    <string name="notification_updates_available">có <xliff:g id="apps_count">%1$d</xliff:g> cập nhật</string>
-    <string name="notification_updates_available_1">có <xliff:g id="apps_count">%1$d</xliff:g> cập nhật</string>
+    <plurals name="notification_updates_available">
+        <item quantity="other">có <xliff:g id="apps_count">%1$d</xliff:g> cập nhật</item>
+    </plurals>
     <string name="notification_updates_available_desc_1">Có phiên bản mới cho <xliff:g id="app_one_name">%1$s</xliff:g></string>
     <string name="title_search_suggestion">Gợi ý tìm kiếm</string>
     <string name="title_search_results">Kết quả tìm kiếm</string>

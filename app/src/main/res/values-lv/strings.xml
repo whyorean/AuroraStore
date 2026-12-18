@@ -222,8 +222,11 @@
     <string name="pref_install_mode_title">Uzstādīšanas veids</string>
     <string name="update_available">atjauninājums</string>
     <string name="updates_available">atjauninājumi</string>
-    <string name="notification_updates_available">Pieejami <xliff:g id="apps_count">%1$d</xliff:g> atjauninājumi</string>
-    <string name="notification_updates_available_1">Pieejams <xliff:g id="apps_count">%1$d</xliff:g> atjauninājums</string>
+    <plurals name="notification_updates_available">
+        <item quantity="zero">Pieejami <xliff:g id="apps_count">%1$d</xliff:g> atjauninājumi</item>
+        <item quantity="one">Pieejams <xliff:g id="apps_count">%1$d</xliff:g> atjauninājums</item>
+        <item quantity="other">Pieejami <xliff:g id="apps_count">%1$d</xliff:g> atjauninājumi</item>
+    </plurals>
     <string name="device_miui_extra">Ir iespējams izvēlēties arī iebūvēto uzstādītāju, bet tad nevarēs uzstādīt apvienotos (sastāvošus no vairākām daļām) APK, tā ka izvēle ir katra paša ziņā.</string>
     <string name="download_progress">Lejupielādē • <xliff:g id="completed_downloads">%1$d</xliff:g>/<xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
     <string name="pref_install_delete_summary">Lejupielādētie APK tiks izdzēsti uzreiz pēc uzstādīšanas</string>
@@ -248,7 +251,11 @@
     <string name="downloading_dep">Lejupielādē <xliff:g id="app">%1$s</xliff:g> papildu datnes</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> un <xliff:g id="app_two_name">%2$s</xliff:g></string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>,<xliff:g id="app_two_name">%2$s</xliff:g> un <xliff:g id="app_three_name">%3$s</xliff:g></string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> un vēl <xliff:g id="apps_count">%4$d</xliff:g></string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="zero"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> un vēl <xliff:g id="apps_count">%4$d</xliff:g></item>
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> un vēl <xliff:g id="apps_count">%4$d</xliff:g></item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> un vēl <xliff:g id="apps_count">%4$d</xliff:g></item>
+    </plurals>
     <string name="onboarding_permission_esa_desc">Lai saglabātu APK paplašināšanas datnes (OBB) lielām lietotnēm un spēlēm.</string>
     <string name="onboarding_permission_notifications">Paziņojumi</string>
     <string name="pref_filter_fdroid_title">Atsijāt F-Droid lietotnes</string>
@@ -404,7 +411,6 @@
     <string name="details_compatibility_status_limited">Ierobežota: darbojas ar ierobežotām iespējām</string>
     <string name="details_compatibility_status_unsupported">Neatbalstīta: nedarbojas</string>
     <string name="details_compatibility_status_unknown">Nezināms: vēl nav pārbaudīta</string>
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> uzstādītu lietotņu</string>
     <string name="details_compatibility_no_gms">Bez Google Play pakalpojumiem</string>
     <string name="details_compatibility_gms_required_subtitle">Var būt nepieciešams uzstādīt Google īpašniecisko bibliotēku vai tās FOSS atveidojumu, piemēram, microG.</string>
     <string name="no_apps_available">Nav pieejama neviena lietotne</string>
@@ -426,7 +432,11 @@
     <string name="app_info_target_android">Mērķa API līmenis</string>
     <string name="app_info_updated_on">Pēdējoreiz atjaunināta</string>
     <string name="app_info_downloads">Lejupielādes</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> atļaujas</string>
+    <plurals name="permissions_requested">
+        <item quantity="zero"><xliff:g id="number_of_permissions">%1$d</xliff:g> atļaujas</item>
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> atļaujas</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> atļaujas</item>
+    </plurals>
     <string name="action_install_microG">Uzstādīt microG lietotņu kopumu</string>
     <string name="onboarding_title_gsf">Lietotņu saderība</string>
     <string name="onboarding_title_gsf_desc">Trūkstošas atkarības</string>
@@ -441,7 +451,11 @@
     <string name="details_data_safety_shared">Dati, ko šī lietotne var kopīgot</string>
     <string name="details_data_safety_share_none">Izstrādātājs apgalvo, ka šī lietotne nekopīgo lietotāju datus ar citiem uzņēmumiem vai apvienībām.</string>
     <string name="exodus_tracker_desc">Šī lietotnes versija joprojām var saturēt vairāk izsekotāju, kuri vēl nav Exodus Privacy datubāzē.</string>
-    <string name="exodus_report_trackers">Atrasto zināmo izsekotāju skaits versijā <xliff:g id="app_version_name">%2$s</xliff:g>: <xliff:g id="number_of_trackers">%1$d</xliff:g></string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="zero">Atrasto zināmo izsekotāju skaits versijā <xliff:g id="app_version_name">%2$s</xliff:g>: <xliff:g id="number_of_trackers">%1$d</xliff:g></item>
+        <item quantity="one">Atrasto zināmo izsekotāju skaits versijā <xliff:g id="app_version_name">%2$s</xliff:g>: <xliff:g id="number_of_trackers">%1$d</xliff:g></item>
+        <item quantity="other">Atrasto zināmo izsekotāju skaits versijā <xliff:g id="app_version_name">%2$s</xliff:g>: <xliff:g id="number_of_trackers">%1$d</xliff:g></item>
+    </plurals>
     <string name="manual_download_version_error">Versijas kods var saturēt tikai ciparus</string>
     <string name="no_description">Nav pieejams apraksts</string>
     <string name="details_more_info">Vairāk informācijas</string>
@@ -467,7 +481,11 @@
     <string name="pref_source_filters_title">Atsijāt lietotnes no citiem avotiem</string>
     <string name="pref_source_filters_desc_all">Izlaist visas lietotnes, kuras nav uzstādītas ar Aurora Store</string>
     <string name="pref_source_filters_desc_none">Nav neiekļautu uzstādītāju</string>
-    <string name="pref_source_filters_desc_count">%1$d uzstādītājs(i) nav iekļauts(i)</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="zero">%1$d uzstādītājs(i) nav iekļauts(i)</item>
+        <item quantity="one">%1$d uzstādītājs(i) nav iekļauts(i)</item>
+        <item quantity="other">%1$d uzstādītājs(i) nav iekļauts(i)</item>
+    </plurals>
     <string name="source_filters_all">Atsijāt visus citus uzstādītājus</string>
     <string name="download_failed_storage">Nav pietiekami daudz vietas krātuvē, lai lejupielādētu šo lietotni</string>
     <string name="installer_fallback_session">Izvēlētais uzstādītājs nav pieejams, tā vietā tiks izmantots noklusējuma uzstādītājs.</string>
@@ -566,7 +584,11 @@
     <string name="download_signing_key_rotated">Jāpiesakās ar Google kontu, lai atjauninātu šo lietotni: ir mainījusies tās parakstīšanas atslēga, un anonīmās lejupielādes to nevar apstrādāt</string>
     <string name="exodus_report_history">Versiju vēsture</string>
     <string name="exodus_history_version">%1$s (%2$s)</string>
-    <string name="exodus_history_subtitle">%1$s • %2$d izsekotāji</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="zero">%1$s • %2$d izsekotāji</item>
+        <item quantity="one">%1$s • %2$d izsekotāji</item>
+        <item quantity="other">%1$s • %2$d izsekotāji</item>
+    </plurals>
     <string name="installer_provider">%1$s, ko pasniedz %2$s</string>
     <string name="app_lock_prompt_subtitle">Jāievada tālruņa ekrāna atslēgšanas zīmējums, PIN, parole vai pirkstu nospiedums</string>
     <string name="confirm_deeplink_summary">Vaicāt pirms lietotņu saraksta atvēršanas no saites, tādējādi neļaujot reklāmām atvērt Aurora Store bez piekrišanas.</string>
@@ -588,7 +610,11 @@
     <string name="insufficient_storage_desc">%1$s nepieciešami %2$s, bet ir pieejami tikai %3$s.</string>
     <string name="insufficient_storage_hint">Jāatbrīvo %1$s un jāmēģina vēlreiz.</string>
     <string name="title_install_favourites">Uzstādīt izlasē esošās lietotnes?</string>
-    <string name="install_favourites_summary">Tas lejupielādēs un uzstādīts šādu lietotņu skaitu: %1$d.</string>
+    <plurals name="install_favourites_summary">
+        <item quantity="zero">Tas lejupielādēs un uzstādīts šādu lietotņu skaitu: %1$d.</item>
+        <item quantity="one">Tas lejupielādēs un uzstādīts šādu lietotņu skaitu: %1$d.</item>
+        <item quantity="other">Tas lejupielādēs un uzstādīts šādu lietotņu skaitu: %1$d.</item>
+    </plurals>
     <string name="install_favourites_warning">Par katru lietotni var būt atsevišķa uzstādīšanas uzvedne.</string>
     <string name="pref_notification_progress">Rādīt lejupielādes virzību</string>
     <string name="pref_notification_progress_desc">Lietotņu lejupielādes un atjaunināšanas laikā rādīt izvērstu virzību. Kad izslēgts, viens klusais paziņojums nodrošina lejupielāžu darbošanos fonā.</string>
@@ -640,7 +666,11 @@
     <string name="microg_removed_auth_warning">microG vairs nav uzstādīta. Atkārtoti jāpalaiž iestatīšana, lai nodrošinātu plūdenu darbību.</string>
     <string name="manual_download_no_versions">Nav atrasta neviena zināma versija</string>
     <string name="manual_download_availability_warning">Dažas versijas var nebūt pieejamas lejupielādei vai būt nesaderīgas ar ierīci.</string>
-    <string name="toast_fav_install_enqueued">Uzstāda šādu lietotņu skaitu: %1$d</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="zero">Uzstāda šādu lietotņu skaitu: %1$d</item>
+        <item quantity="one">Uzstāda šādu lietotņu skaitu: %1$d</item>
+        <item quantity="other">Uzstāda šādu lietotņu skaitu: %1$d</item>
+    </plurals>
     <string name="toast_fav_install_none">Nav nekā, ko uzstādīt</string>
     <string name="toast_fav_install_failed">Neizdevās iegūt informāciju par lietotni</string>
     <string name="status_awaiting_install">Gaida informāciju</string>

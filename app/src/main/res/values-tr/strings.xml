@@ -255,12 +255,17 @@
     <string name="downloading_dep"><xliff:g id="app">%1$s</xliff:g> için ek dosyalar indiriliyor</string>
     <string name="action_import">İçe aktar</string>
     <string name="notification_channel_updates">Güncelleme bildirimleri</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> güncelleme var</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> güncelleme var</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> güncelleme var</item>
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> güncelleme var</item>
+    </plurals>
     <string name="notification_updates_available_desc_1"><xliff:g id="app_one_name">%1$s</xliff:g> için yeni sürüm var</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> ve <xliff:g id="app_two_name">%2$s</xliff:g></string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> ve <xliff:g id="app_three_name">%3$s</xliff:g></string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> ve <xliff:g id="apps_count">%4$d</xliff:g> tane daha</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> ve <xliff:g id="apps_count">%4$d</xliff:g> tane daha</item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> ve <xliff:g id="apps_count">%4$d</xliff:g> tane daha</item>
+    </plurals>
     <string name="pref_install_mode_shizuku">Shizuku kurucu</string>
     <string name="installer_shizuku_unavailable">Shizuku düzgün kurulmadı veya ayarlanmadı.</string>
     <string name="title_search_suggestion">Arama önerisi</string>
@@ -406,7 +411,6 @@
     <string name="details_compatibility_status_limited">Kısıtlı: Kısıtlı özelliklerle çalışır</string>
     <string name="details_compatibility_status_unsupported">Desteklenmiyor: İşlevsiz</string>
     <string name="details_compatibility_status_unknown">Bilinmiyor: Henüz denetlenmedi</string>
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> uygulama kuruldu</string>
     <string name="no_apps_available">Uygulama yok</string>
     <string name="pref_network_microg_login_title">Hesaplara giriş yapmak için microG kullan</string>
     <string name="pref_network_microg_login_desc">Daha basit bir giriş akışı için Google hesaplarına giriş yaparken microG ile kimliği doğrula</string>
@@ -426,7 +430,10 @@
     <string name="app_info_min_android">En Düşük Android Sürümü</string>
     <string name="app_info_updated_on">Son güncelleme</string>
     <string name="app_info_target_android">Hedef API Düzeyi</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> izin</string>
+    <plurals name="permissions_requested">
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> izin</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> izin</item>
+    </plurals>
     <string name="action_install_microG">microG Paketini Kur</string>
     <string name="onboarding_title_gsf">Uygulama Uyumluluğu</string>
     <string name="onboarding_title_gsf_desc">Eksik bağımlılıklar</string>
@@ -445,7 +452,10 @@
     <string name="details_more_target_api">Hedefler</string>
     <string name="details_more_package_name">Paket adı</string>
     <string name="select_app_for_details">Daha çok ayrıntı için uygulama şeçin</string>
-    <string name="exodus_report_trackers"><xliff:g id="app_version_name">%2$s</xliff:g> içinde bilinen <xliff:g id="number_of_trackers">%1$d</xliff:g> izleyici bulundu</string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="one"><xliff:g id="app_version_name">%2$s</xliff:g> içinde bilinen <xliff:g id="number_of_trackers">%1$d</xliff:g> izleyici bulundu</item>
+        <item quantity="other"><xliff:g id="app_version_name">%2$s</xliff:g> içinde bilinen <xliff:g id="number_of_trackers">%1$d</xliff:g> izleyici bulundu</item>
+    </plurals>
     <string name="no_description">Açıklama yok</string>
     <string name="details_more_content_rating">İçerik derecelendirme</string>
     <string name="manual_download_version_error">Sürüm kodu yalnızca rakam içerebilir</string>
@@ -487,7 +497,10 @@
     <string name="pref_source_filters_title">Diğer kaynaklardan uygulamaları süz</string>
     <string name="pref_source_filters_desc_all">Aurora Store tarafından kurulmamış her uygulamayı atla</string>
     <string name="pref_source_filters_desc_none">Herhangi bir kurucu dışlanmadı</string>
-    <string name="pref_source_filters_desc_count">%1$d kurucu dışlandı</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="one">%1$d kurucu dışlandı</item>
+        <item quantity="other">%1$d kurucu dışlandı</item>
+    </plurals>
     <string name="source_filters_all">Diğer tüm kurucuları süz</string>
     <string name="source_filters_installers_header">Belirli kurucular</string>
     <string name="source_filters_installers_empty">Henüz kurucu eklenmedi</string>
@@ -564,11 +577,17 @@
     <string name="confirm_deeplink_sheet_message">Bir dış uygulama Aurora Store\'u açmak istiyor</string>
     <string name="confirm_deeplink_sheet_source">%1$s aracılığıyla açıldı</string>
     <string name="title_install_favourites">Favori uygulamalar kurulsun mu?</string>
-    <string name="install_favourites_summary">Bu, %1$d uygulamayı indirip kuracaktır.</string>
+    <plurals name="install_favourites_summary">
+        <item quantity="one">Bu, %1$d uygulamayı indirip kuracaktır.</item>
+        <item quantity="other">Bu, %1$d uygulamayı indirip kuracaktır.</item>
+    </plurals>
     <string name="install_favourites_warning">Her uygulama için ayrı bir kurulum isteği görebilirsiniz.</string>
     <string name="pref_ui_dynamic_color">Değişken renkler</string>
     <string name="pref_ui_dynamic_color_desc">Duvar kağıdınızdaki renkleri kullanın. Aurora\'nın marka renklerini kullanmayın.</string>
-    <string name="toast_fav_install_enqueued">%1$d uygulama kuruluyor</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="one">%1$d uygulama kuruluyor</item>
+        <item quantity="other">%1$d uygulama kuruluyor</item>
+    </plurals>
     <string name="toast_fav_install_none">Kurulacak bir şey yok</string>
     <string name="toast_fav_install_failed">Uygulama ayrıntıları alınamadı</string>
     <plurals name="favourites_count">
@@ -607,7 +626,10 @@
     <string name="action_update_anyway">Yine de güncelle</string>
     <string name="exodus_report_history">Sürüm geçmişi</string>
     <string name="exodus_history_version">%1$s (%2$s)</string>
-    <string name="exodus_history_subtitle">%1$s • %2$d izleyici</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="one">%1$s • %2$d izleyici</item>
+        <item quantity="other">%1$s • %2$d izleyici</item>
+    </plurals>
     <string name="exodus_latest">En yeni</string>
     <string name="pref_updates_warn_trackers">Uygulama güncellemelerinde yeni izleyiciler hakkında uyar</string>
     <string name="pref_updates_warn_trackers_desc">Yeni sürümde, kurulu sürümde bulunmayan izleyiciler eklendiğinde güncellemeden önce bir uyarı göster</string>

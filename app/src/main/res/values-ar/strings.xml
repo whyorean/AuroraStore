@@ -255,10 +255,23 @@
     <string name="downloading_dep">ينزل ملفات إضافية لـ <xliff:g id="app">%1$s</xliff:g></string>
     <string name="toast_import_success">استُورد تضبيط الجهاز</string>
     <string name="notification_updates_available_desc_1">يتوفر أصدار جديد من <xliff:g id="app_one_name">%1$s</xliff:g> متاح</string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> والمزيد <xliff:g id="apps_count">%4$d</xliff:g></string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="zero"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> والمزيد <xliff:g id="apps_count">%4$d</xliff:g></item>
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> والمزيد <xliff:g id="apps_count">%4$d</xliff:g></item>
+        <item quantity="two"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> والمزيد <xliff:g id="apps_count">%4$d</xliff:g></item>
+        <item quantity="few"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> والمزيد <xliff:g id="apps_count">%4$d</xliff:g></item>
+        <item quantity="many"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> والمزيد <xliff:g id="apps_count">%4$d</xliff:g></item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> والمزيد <xliff:g id="apps_count">%4$d</xliff:g></item>
+    </plurals>
     <string name="notification_channel_updates">إشعارات التحديثات</string>
-    <string name="notification_updates_available_1">يتوفر <xliff:g id="apps_count">%1$d</xliff:g> تحديث</string>
-    <string name="notification_updates_available">يتوفر <xliff:g id="apps_count">%1$d</xliff:g> تحديثات</string>
+    <plurals name="notification_updates_available">
+        <item quantity="zero">يتوفر <xliff:g id="apps_count">%1$d</xliff:g> تحديثات</item>
+        <item quantity="one">يتوفر <xliff:g id="apps_count">%1$d</xliff:g> تحديث</item>
+        <item quantity="two">يتوفر <xliff:g id="apps_count">%1$d</xliff:g> تحديثات</item>
+        <item quantity="few">يتوفر <xliff:g id="apps_count">%1$d</xliff:g> تحديثات</item>
+        <item quantity="many">يتوفر <xliff:g id="apps_count">%1$d</xliff:g> تحديثات</item>
+        <item quantity="other">يتوفر <xliff:g id="apps_count">%1$d</xliff:g> تحديثات</item>
+    </plurals>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> و <xliff:g id="app_two_name">%2$s</xliff:g></string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> و <xliff:g id="app_three_name">%3$s</xliff:g></string>
     <string name="pref_install_mode_shizuku">مثبِّت شيزوكو</string>
@@ -404,7 +417,6 @@
     <string name="details_compatibility_status_compatible">متوافق: يعمل بدون أي مشاكل</string>
     <string name="details_compatibility_status_limited">محدود: يعمل بميزات محدودة</string>
     <string name="details_compatibility_status_unsupported">غير مدعوم: غير فعال</string>
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> التطبيقات المثبتة</string>
     <string name="details_compatibility_status_unknown">غير معروف: لم يتم التحقق منه بعد</string>
     <string name="details_compatibility_gms_not_required_subtitle">يعمل هذا التطبيق بدون مكتبة Google الخاصة. ومع ذلك، قد يتطلب الأمر استخدام مكتبات أخرى تابعة لجهات خارجية ليعمل بشكل صحيح.</string>
     <string name="no_apps_available">لا توجد تطبيقات متاحة</string>
@@ -426,7 +438,14 @@
     <string name="app_info_updated_on">آخر تحديث</string>
     <string name="app_info_min_android">الحد الأدنى لإصدار أندرويد</string>
     <string name="app_info_target_android">مستوى API المستهدف</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> الأذونات</string>
+    <plurals name="permissions_requested">
+        <item quantity="zero"><xliff:g id="number_of_permissions">%1$d</xliff:g> الأذونات</item>
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> الأذونات</item>
+        <item quantity="two"><xliff:g id="number_of_permissions">%1$d</xliff:g> الأذونات</item>
+        <item quantity="few"><xliff:g id="number_of_permissions">%1$d</xliff:g> الأذونات</item>
+        <item quantity="many"><xliff:g id="number_of_permissions">%1$d</xliff:g> الأذونات</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> الأذونات</item>
+    </plurals>
     <string name="action_install_microG">ثبِّت حزمة microG</string>
     <string name="onboarding_title_gsf">توافق التطبيق</string>
     <string name="onboarding_title_gsf_desc">اعتماديات مفقودة</string>
@@ -441,7 +460,14 @@
     <string name="details_data_safety_shared">البيانات التي قد يشاركها هذا التطبيق</string>
     <string name="details_data_safety_share_none">يقول المطوِّر إن هذا التطبيق لا يشارك بيانات المستخدم مع شركات أو منظمات أخرى.</string>
     <string name="exodus_tracker_desc">قد لا يزال هذا الإصدار من التطبيق يحتوي على المزيد من أدوات التتبع غير الموجودة بعد في قاعدة بيانات Exodus Privacy.</string>
-    <string name="exodus_report_trackers">عُثر على متتبعات معروفة عددها <xliff:g id="number_of_trackers">%1$d</xliff:g> في <xliff:g id="app_version_name">%2$s</xliff:g></string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="zero">عُثر على متتبعات معروفة عددها <xliff:g id="number_of_trackers">%1$d</xliff:g> في <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="one">عُثر على متتبعات معروفة عددها <xliff:g id="number_of_trackers">%1$d</xliff:g> في <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="two">عُثر على متتبعات معروفة عددها <xliff:g id="number_of_trackers">%1$d</xliff:g> في <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="few">عُثر على متتبعات معروفة عددها <xliff:g id="number_of_trackers">%1$d</xliff:g> في <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="many">عُثر على متتبعات معروفة عددها <xliff:g id="number_of_trackers">%1$d</xliff:g> في <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="other">عُثر على متتبعات معروفة عددها <xliff:g id="number_of_trackers">%1$d</xliff:g> في <xliff:g id="app_version_name">%2$s</xliff:g></item>
+    </plurals>
     <string name="no_description">لا يوجد وصف متاح</string>
     <string name="details_more_info">مزيد من المعلومات</string>
     <string name="details_more_target_api">يستهدف</string>
@@ -488,7 +514,14 @@
     <string name="action_ignore_all">تجاهل كل التحديثات</string>
     <string name="action_ignore_version">تخطَّ الإصدار <xliff:g id="version_name">%1$s</xliff:g></string>
     <string name="action_unignore">ألغِ التجاهل</string>
-    <string name="pref_source_filters_desc_count">%1$d مثبّتات مستبعدة</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="zero">%1$d مثبّتات مستبعدة</item>
+        <item quantity="one">%1$d مثبّتات مستبعدة</item>
+        <item quantity="two">%1$d مثبّتات مستبعدة</item>
+        <item quantity="few">%1$d مثبّتات مستبعدة</item>
+        <item quantity="many">%1$d مثبّتات مستبعدة</item>
+        <item quantity="other">%1$d مثبّتات مستبعدة</item>
+    </plurals>
     <string name="pref_updates_check_frequency_3h">كل 3 ساعات</string>
     <string name="pref_updates_check_frequency_6h">كل 6 ساعات</string>
     <string name="pref_updates_check_frequency_12h">كل 12 ساعة</string>
@@ -570,11 +603,25 @@
     <string name="confirm_deeplink_sheet_message">تطبيق خارجي يريد فتح متجر Aurora</string>
     <string name="confirm_deeplink_sheet_source">فُتح من %1$s</string>
     <string name="title_install_favourites">ثبِّت المفضلات؟</string>
-    <string name="install_favourites_summary">هذا سيُنزِّل ويثبِّت %1$d تطبيقات.</string>
+    <plurals name="install_favourites_summary">
+        <item quantity="zero">هذا سيُنزِّل ويثبِّت %1$d تطبيقات.</item>
+        <item quantity="one">هذا سيُنزِّل ويثبِّت %1$d تطبيقات.</item>
+        <item quantity="two">هذا سيُنزِّل ويثبِّت %1$d تطبيقات.</item>
+        <item quantity="few">هذا سيُنزِّل ويثبِّت %1$d تطبيقات.</item>
+        <item quantity="many">هذا سيُنزِّل ويثبِّت %1$d تطبيقات.</item>
+        <item quantity="other">هذا سيُنزِّل ويثبِّت %1$d تطبيقات.</item>
+    </plurals>
     <string name="install_favourites_warning">قد ترى موجّه تثبيت منفصل لكل تطبيق.</string>
     <string name="pref_ui_dynamic_color">ألوان الديناميكية</string>
     <string name="pref_ui_dynamic_color_desc">استخدم ألوان خلفيتك. أوقِف الإشارة إلى لوحة علامات Aurora.</string>
-    <string name="toast_fav_install_enqueued">يُثبِّت %1$d تطبيقات</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="zero">يُثبِّت %1$d تطبيقات</item>
+        <item quantity="one">يُثبِّت %1$d تطبيقات</item>
+        <item quantity="two">يُثبِّت %1$d تطبيقات</item>
+        <item quantity="few">يُثبِّت %1$d تطبيقات</item>
+        <item quantity="many">يُثبِّت %1$d تطبيقات</item>
+        <item quantity="other">يُثبِّت %1$d تطبيقات</item>
+    </plurals>
     <string name="toast_fav_install_none">لا يوجد شيء للتثبيت</string>
     <string name="toast_fav_install_failed">فشل في جلب تفاصيل التطبيق</string>
     <string name="details_review_comment_hint">صف تجربتك (اختياري)</string>
@@ -627,7 +674,14 @@
     <string name="action_update_anyway">حدِّث على أي حال</string>
     <string name="exodus_report_history">سجلّ الإصدار</string>
     <string name="exodus_history_version">%1$s (%2$s)</string>
-    <string name="exodus_history_subtitle">%1$s • %2$d متعقب</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="zero">%1$s • %2$d متعقب</item>
+        <item quantity="one">%1$s • %2$d متعقب</item>
+        <item quantity="two">%1$s • %2$d متعقب</item>
+        <item quantity="few">%1$s • %2$d متعقب</item>
+        <item quantity="many">%1$s • %2$d متعقب</item>
+        <item quantity="other">%1$s • %2$d متعقب</item>
+    </plurals>
     <string name="exodus_latest">الأحدث</string>
     <string name="pref_updates_warn_trackers">حذّر من المتعقبات الجديدة في تحديثات التطبيقات</string>
     <string name="pref_updates_warn_trackers_desc">اعرض تحذير قبل التحديث عندما تضيف النُسخة الجديدة متعقبات لم تكن موجودة في النُسخة المثبتة</string>

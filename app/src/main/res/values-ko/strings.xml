@@ -260,8 +260,9 @@
     <string name="toast_apk_blacklisted">블랙리스트에 등재함</string>
     <string name="notification_channel_updates">업데이트 알림</string>
     <string name="server_maintenance">유지보수를 위해 서버 점검 중</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> 업데이트 대기 중</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> 개 업데이트 대기 중</string>
+    <plurals name="notification_updates_available">
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> 개 업데이트 대기 중</item>
+    </plurals>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> 과 <xliff:g id="app_three_name">%3$s</xliff:g></string>
     <string name="pref_updates_auto">자동 업데이트</string>
     <string name="pref_updates_auto_desc">자동 업데이트 동작 구성</string>
@@ -280,7 +281,9 @@
     <string name="pref_updates_auto_notify">업데이트 확인 및 알림</string>
     <string name="requesting_new_session">새 세션 요청</string>
     <string name="insecure_anonymous_apply">변경 사항을 적용하려면 다시 로그인하고 앱을 다시 시작하세요.</string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> 와 <xliff:g id="apps_count">%4$d</xliff:g> 더보기</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> 와 <xliff:g id="apps_count">%4$d</xliff:g> 더보기</item>
+    </plurals>
     <string name="toast_purchase_blocked">익명 계정에서는 앱 구매가 불가능합니다.</string>
     <string name="toast_manual_available">축하합니다. 요청하신 버전 코드가 지금 다운로드 중입니다.</string>
     <string name="toast_rated_failed">평가 제출 불가</string>
@@ -398,7 +401,9 @@
     <string name="details_data_safety_shared">이 앱이 공유할 수 있는 데이터</string>
     <string name="details_data_safety_share_none">개발자에 따르면 이 앱은 사용자 데이터를 외부 업체나 단체에 공유하지 않습니다.</string>
     <string name="exodus_tracker_desc">이 버전의 앱에는 아직 Exodus Privacy 데이터베이스에 등록되지 않은 추가 트래커가 포함되어 있을 수 있습니다.</string>
-    <string name="exodus_report_trackers"><xliff:g id="app_version_name">%2$s</xliff:g>에서 트래커 <xliff:g id="number_of_trackers">%1$d</xliff:g>개 확인됨</string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="other"><xliff:g id="app_version_name">%2$s</xliff:g>에서 트래커 <xliff:g id="number_of_trackers">%1$d</xliff:g>개 확인됨</item>
+    </plurals>
     <string name="installer_microg_misconfigured">설정 오류로 인해 MicroG 인스톨러가 앱 설치에 실패한 것으로 보입니다.</string>
     <string name="pref_install_mode_microg">MicroG 설치 프로그램</string>
     <string name="no_apps_available">사용 가능한 앱 없음</string>
@@ -415,7 +420,9 @@
     <string name="manual_download_version_error">버전 코드에는 숫자만 입력 가능</string>
     <string name="force_restart_snack">변경 사항을 적용하기 위해 재시작 할까요?</string>
     <string name="no_description">설명 없음</string>
-    <string name="permissions_requested">권한 <xliff:g id="number_of_permissions">%1$d</xliff:g>개</string>
+    <plurals name="permissions_requested">
+        <item quantity="other">권한 <xliff:g id="number_of_permissions">%1$d</xliff:g>개</item>
+    </plurals>
     <string name="details_more_info">더보기</string>
     <string name="details_more_target_api">타겟</string>
     <string name="details_more_package_name">패키지명</string>
@@ -437,7 +444,6 @@
     <string name="preparing_to_install">설치 준비 중</string>
     <string name="permission_required">필요한 권한</string>
     <string name="permissions_required">필요한 권한</string>
-    <string name="installed_apps_size">앱 <xliff:g id="installed_apps_size">%1$d</xliff:g>개 설치됨</string>
     <string name="pref_network_microg_login_title">microG를 사용하여 계정에 로그인하기</string>
     <string name="pref_network_microg_login_desc">Google 계정에 로그인 시 microG를 사용하여 인증하면 로그인이 더 간편함</string>
     <string name="disable">비활성화</string>
@@ -520,7 +526,9 @@
     <string name="pref_theme_style_dark">어둡게</string>
     <string name="pref_ui_dynamic_color">동적 색상</string>
     <string name="pref_ui_dynamic_color_desc">배경화면의 색상을 사용합니다. Aurora의 브랜드 색상을 사용하려면 끄세요.</string>
-    <string name="toast_fav_install_enqueued">앱 %1$d개 설치 중</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="other">앱 %1$d개 설치 중</item>
+    </plurals>
     <string name="toast_fav_install_none">설치할 앱 없음</string>
     <string name="status_installing">설치 중</string>
     <string name="status_installed">설치 완료</string>
@@ -554,7 +562,9 @@
     <string name="pref_source_filters_title">다른 출처의 앱 필터링</string>
     <string name="pref_source_filters_desc_all">Aurora Store에서 설치하지 않은 앱은 모두 건너뛰기</string>
     <string name="pref_source_filters_desc_none">제외한 설치 프로그램 없음</string>
-    <string name="pref_source_filters_desc_count">설치 프로그램 %1$d개 제외함</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="other">설치 프로그램 %1$d개 제외함</item>
+    </plurals>
     <string name="source_filters_all">다른 설치 프로그램 모두 필터링</string>
     <string name="source_filters_installers_header">특정 설치 프로그램</string>
     <string name="source_filters_installers_empty">추가한 설치 프로그램 없음</string>
@@ -565,7 +575,9 @@
     <string name="updates_approval_header">업데이트에 승인 필요</string>
     <string name="updates_approval_desc">Aurora에서 설치한 앱이 아닙니다. 업데이트하면 앱 업데이트 권한을 이전하는 알림을 받게 됩니다.</string>
     <string name="title_install_favourites">즐겨찾는 앱을 설치할까요?</string>
-    <string name="install_favourites_summary">앱 %1$d개를 다운로드하고 설치합니다.</string>
+    <plurals name="install_favourites_summary">
+        <item quantity="other">앱 %1$d개를 다운로드하고 설치합니다.</item>
+    </plurals>
     <string name="install_favourites_warning">각 앱마다 별도의 설치 화면이 표시될 수 있습니다.</string>
     <string name="updates_ignored_header">무시</string>
     <string name="action_ignore_all">모든 업데이트 무시</string>
@@ -602,7 +614,9 @@
     <string name="action_update_anyway">그래도 업데이트</string>
     <string name="exodus_report_history">버전 내역</string>
     <string name="exodus_history_version">%1$s (%2$s)</string>
-    <string name="exodus_history_subtitle">%1$s • 추적기 %2$d개</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="other">%1$s • 추적기 %2$d개</item>
+    </plurals>
     <string name="exodus_latest">최신</string>
     <string name="pref_updates_warn_trackers">앱 업데이트 시 새 추적기 경고</string>
     <string name="pref_updates_warn_trackers_desc">설치한 버전에서는 없었던 추적기가 신규 버전에서 추가되었으면 업데이트하기 전에 경고 표시</string>

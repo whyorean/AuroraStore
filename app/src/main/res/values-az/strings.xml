@@ -296,7 +296,6 @@
     <string name="updates_available">yeniləmələr var</string>
     <string name="error">Xəta baş verdi!</string>
     <string name="permissions_denied">Tələb olunan icazələr ləğv edildi. Fəaliyyəti davam etdirmək üçün onlara icazə ver</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> yeniləmə var</string>
     <string name="notification_updates_available_desc_1"><xliff:g id="app_one_name"> %1$s</xliff:g> üçün yeni versiya var</string>
     <string name="google_play_store_desc">Google Play, eləcə də Google Play Store və keçmişdə Android Market kimi bilinir.</string>
     <string name="toast_import_failed">Cihaz quruluşun idxal etmək olmadı</string>
@@ -304,12 +303,18 @@
     <string name="pref_updates_check_frequency">Birbaşa yenilənmə tezliyi</string>
     <string name="access_denied_using_vpn">Giriş ləğv edildi! VPN və ya Tor istifadə edirsiniz?</string>
     <string name="login_rate_limited">Siz qiymətlə məhdudlaşmısınız</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> yeniləmə mövcuddur</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> yeniləmə var</item>
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> yeniləmə mövcuddur</item>
+    </plurals>
     <string name="failed_generating_session">Hesab yaradılmadı, xəta kodu:<xliff:g id="status_code"> %1$d</xliff:g></string>
     <string name="title_search_results">Axtarış nəticələri</string>
     <string name="toast_import_success">Cihaz quruluşu idxal edildi</string>
     <string name="toast_proxy_success">Proxy qurma uğurlu</string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> and <xliff:g id="apps_count">%4$d</xliff:g> ədəd daha</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> and <xliff:g id="apps_count">%4$d</xliff:g> ədəd daha</item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> and <xliff:g id="apps_count">%4$d</xliff:g> ədəd daha</item>
+    </plurals>
     <string name="pref_updates_auto_install">Mövcud yeniləmələri birbaşa yoxla və quraşdır</string>
     <string name="verifying_new_session">Yeni hesab təsdiqlənir</string>
     <string name="check_connectivity">İnternet bağlantısın yoxla</string>
@@ -399,7 +404,10 @@
     <string name="details_data_safety_shared">Bu tətbiqin paylaşa biləcəyi məlumat</string>
     <string name="details_data_safety_share_none">Tərtibatçı deyir ki, bu tətbiq istifadəçi məlumatını digər şirkətlər və ya təşkilatlarla paylaşmır.</string>
     <string name="exodus_tracker_desc">Tətbiqin bu versiyasında hələ Exodus Privacy məlumat bazasında olmayan daha çox izləyici ola bilər.</string>
-    <string name="exodus_report_trackers">&lt;xliff:gid=\"app_version_name\"&gt;%2$s&lt;/xliff:g&gt; içində olan &lt;xliff:gid=\"number_of_trackers\"&gt;\n%1$d&lt;/xliff:g&gt; izləyici tapıldı</string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="one">&lt;xliff:gid=\"app_version_name\"&gt;%2$s&lt;/xliff:g&gt; içində olan &lt;xliff:gid=\"number_of_trackers\"&gt;\n%1$d&lt;/xliff:g&gt; izləyici tapıldı</item>
+        <item quantity="other">&lt;xliff:gid=\"app_version_name\"&gt;%2$s&lt;/xliff:g&gt; içində olan &lt;xliff:gid=\"number_of_trackers\"&gt;\n%1$d&lt;/xliff:g&gt; izləyici tapıldı</item>
+    </plurals>
     <string name="no_apps_available">Əlçatan tətbiq yoxdur</string>
     <string name="app_info_downloads">Yükləmələr</string>
     <string name="app_info_updated_on">Son yenilənmə</string>
@@ -414,7 +422,10 @@
     <string name="microg_license_agreement">microG Lisenziyasını və Sazişini Oxuyun</string>
     <string name="microg_website">microG Layihə Veb Saytın Ziyarət Et</string>
     <string name="no_description">Açıqlama yoxdur</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> icazə</string>
+    <plurals name="permissions_requested">
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> icazə</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> icazə</item>
+    </plurals>
     <string name="details_more_info">Ətraflı məlumat</string>
     <string name="details_more_target_api">Hədəflər</string>
     <string name="details_more_package_name">Paket adı</string>
@@ -432,7 +443,6 @@
     <string name="details_compatibility_status_limited">Məhdud: Məhdud funksiyalarla işləyir</string>
     <string name="details_compatibility_status_unsupported">Dəstəklənmir: İşlək deyil</string>
     <string name="details_compatibility_status_unknown">Naməlum: Hələ yoxlanılmayıb</string>
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> tətbiq quruldu</string>
     <string name="pref_network_microg_login_title">Hesablara daxil olmaq üçün microG istifadə et</string>
     <string name="pref_network_microg_login_desc">Daha sadə giriş axını üçün Google hesablarına daxil olarkən microG istifadə edərək təsdiqləmə et</string>
     <string name="set">Təyin et</string>
@@ -505,7 +515,10 @@
     <string name="pref_source_filters_title">Tətbiqləri digər mənbələrdən filtrləyin</string>
     <string name="pref_source_filters_desc_all">Aurora Store tərəfindən quraşdırılmamış bütün tətbiqləri keçin</string>
     <string name="pref_source_filters_desc_none">Quraşdırıcılar istisna edilməyib</string>
-    <string name="pref_source_filters_desc_count">%1$d quraşdırıcı(lar) xaric edilib</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="one">%1$d quraşdırıcı(lar) xaric edilib</item>
+        <item quantity="other">%1$d quraşdırıcı(lar) xaric edilib</item>
+    </plurals>
     <string name="source_filters_all">Bütün digər quraşdırıcıları filtrləyin</string>
     <string name="source_filters_installers_header">Xüsusi quraşdırıcılar</string>
     <string name="source_filters_installers_empty">Hələ quraşdırıcı əlavə edilməyib</string>
@@ -513,7 +526,10 @@
     <string name="source_filters_add_dialog_hint">Paket adını daxil edin</string>
     <string name="source_filters_remove">Quraşdırıcını silin</string>
     <string name="title_install_favourites">Sevimlilər quraşdırılsın?</string>
-    <string name="install_favourites_summary">Bu, %1$d tətbiqi yükləyəcək və quraşdıracaq.</string>
+    <plurals name="install_favourites_summary">
+        <item quantity="one">Bu, %1$d tətbiqi yükləyəcək və quraşdıracaq.</item>
+        <item quantity="other">Bu, %1$d tətbiqi yükləyəcək və quraşdıracaq.</item>
+    </plurals>
     <string name="install_favourites_warning">Hər bir tətbiq üçün ayrıca quraşdırma sorğusu görə bilərsiniz.</string>
     <string name="title_notifications">Bildirişlər</string>
     <string name="pref_notification_progress">Yükləmə gedişatını göstər</string>
@@ -555,7 +571,10 @@
     <string name="installed_filter_installer">Quraşdırıldığı yer</string>
     <string name="installed_filter_all">Hamısı</string>
     <string name="action_check">yoxlamaq</string>
-    <string name="toast_fav_install_enqueued">%1$d tətbiq quraşdırılır</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="one">%1$d tətbiq quraşdırılır</item>
+        <item quantity="other">%1$d tətbiq quraşdırılır</item>
+    </plurals>
     <string name="toast_fav_install_none">Quraşdırılacaq heç nə yoxdur</string>
     <string name="toast_fav_install_failed">Tətbiq detallarını əldə etmək alınmadı</string>
     <string name="force_restart_snack">Dəyişiklikləri tətbiq etmək üçün yenidən başladın?</string>
@@ -607,7 +626,10 @@
     <string name="action_update_anyway">Yenə də yenilə</string>
     <string name="exodus_report_history">Versiya tarixçəsi</string>
     <string name="exodus_history_version">%1$s (%2$s)</string>
-    <string name="exodus_history_subtitle">%1$s • %2$d izləyici</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="one">%1$s • %2$d izləyici</item>
+        <item quantity="other">%1$s • %2$d izləyici</item>
+    </plurals>
     <string name="exodus_latest">Ən son</string>
     <string name="pref_updates_warn_trackers">Tətbiq yeniləmələrində yeni izləyicilər barədə xəbər ver</string>
     <string name="pref_updates_warn_trackers_desc">Yeni versiya quraşdırılmış versiyada olmayan izləyiciləri əlavə etdikdə yeniləmədən əvvəl xəbərdarlıq göstər</string>

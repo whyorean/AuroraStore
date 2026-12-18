@@ -311,12 +311,17 @@
     <string name="server_maintenance">بحالی کے لئے سرور نیچے</string>
     <string name="downloading_dep"><xliff:g id="app">%1$s</xliff:g>کے لئے اضافی فائلیں ڈاؤن لوڈ کرنا</string>
     <string name="notification_channel_updates">نوٹیفیکیشن کو اپ ڈیٹ کریں</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g>تازہ ترین معلومات دستیاب ہیں</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g>تازہ کاری دستیاب ہے</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g>تازہ کاری دستیاب ہے</item>
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g>تازہ ترین معلومات دستیاب ہیں</item>
+    </plurals>
     <string name="notification_updates_available_desc_1"><xliff:g id="app_one_name">%1$s</xliff:g>کا ایک نیا ورژن دستیاب ہے</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> <xliff:g id="app_two_name">%2$s</xliff:g>اور</string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g> <xliff:g id="app_two_name">%2$s</xliff:g> <xliff:g id="app_three_name">%3$s</xliff:g>، اور</string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g> <xliff:g id="app_two_name">%2$s</xliff:g> <xliff:g id="app_three_name">%3$s</xliff:g> <xliff:g id="apps_count">%4$d</xliff:g>، اور بہت کچھ</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g> <xliff:g id="app_two_name">%2$s</xliff:g> <xliff:g id="app_three_name">%3$s</xliff:g> <xliff:g id="apps_count">%4$d</xliff:g>، اور بہت کچھ</item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g> <xliff:g id="app_two_name">%2$s</xliff:g> <xliff:g id="app_three_name">%3$s</xliff:g> <xliff:g id="apps_count">%4$d</xliff:g>، اور بہت کچھ</item>
+    </plurals>
     <string name="pref_updates_auto">خودکار تازہ کارییں</string>
     <string name="pref_updates_auto_desc">خودکار اپ ڈیٹ کے طرز عمل کو تشکیل دیں</string>
     <string name="pref_updates_auto_off">آٹو اپ ڈیٹ ایپس کو نہ کریں</string>
@@ -408,7 +413,6 @@
     <string name="details_compatibility_status_compatible">ہم آہنگ: بغیر کسی مسئلے کے کام کرتا ہے</string>
     <string name="details_compatibility_status_limited">محدود: محدود خصوصیات کے ساتھ کام کرتا ہے</string>
     <string name="details_compatibility_status_unknown">نامعلوم: ابھی تک چیک نہیں کیا گیا</string>
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g>ایپس انسٹال ہیں</string>
     <string name="pref_network_microg_login_title">اکاؤنٹس میں سائن ان کرنے کے لئے مائکروگ کا استعمال کریں</string>
     <string name="set">سیٹ</string>
     <string name="disable">غیر فعال</string>

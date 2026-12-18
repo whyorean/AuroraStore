@@ -12,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
@@ -38,7 +39,9 @@ fun InstallFavouritesDialog(
                     dimensionResource(R.dimen.spacing_small)
                 )
             ) {
-                Text(text = stringResource(R.string.install_favourites_summary, count))
+                Text(
+                    text = pluralStringResource(R.plurals.install_favourites_summary, count, count)
+                )
                 Text(text = stringResource(R.string.install_favourites_warning))
             }
         },

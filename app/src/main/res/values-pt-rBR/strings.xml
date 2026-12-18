@@ -238,8 +238,16 @@
     <string name="session_scrapped">A ultima sessão foi descartada</string>
     <string name="updates_available">atualizações disponíveis</string>
     <string name="permissions_denied">Permissões necessárias foram negadas. As permita para continuar a ação</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> atualizações disponíveis</string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> e mais <xliff:g id="apps_count">%4$d</xliff:g></string>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> atualização disponível</item>
+        <item quantity="many"><xliff:g id="apps_count">%1$d</xliff:g> atualizações disponíveis</item>
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> atualizações disponíveis</item>
+    </plurals>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> e mais <xliff:g id="apps_count">%4$d</xliff:g></item>
+        <item quantity="many"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> e mais <xliff:g id="apps_count">%4$d</xliff:g></item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> e mais <xliff:g id="apps_count">%4$d</xliff:g></item>
+    </plurals>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> e <xliff:g id="app_two_name">%2$s</xliff:g></string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> e <xliff:g id="app_three_name">%3$s</xliff:g></string>
     <string name="download_progress">Baixando • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
@@ -258,7 +266,6 @@
     <string name="search_hint">Buscar por apps e jogos</string>
     <string name="expand">Expandir</string>
     <string name="notification_channel_updates">Notificações de atualização</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> atualização disponível</string>
     <string name="notification_updates_available_desc_1">Há uma nova versão de <xliff:g id="app_one_name">%1$s</xliff:g> disponível</string>
     <string name="downloading_dep">Baixando arquivos adicionais para <xliff:g id="app">%1$s</xliff:g></string>
     <string name="menu">Menu</string>
@@ -406,7 +413,6 @@
     <string name="details_compatibility_status_limited">Limitado: Funciona mas com os recursos limitados</string>
     <string name="details_compatibility_no_gms">Sem Google Play Services</string>
     <string name="details_compatibility_status_unsupported">Não suportado: Não funciona</string>
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> apps instalados</string>
     <string name="no_apps_available">Não há apps disponíveis</string>
     <string name="pref_network_microg_login_title">Utilizar o microG para conectar-se às contas</string>
     <string name="pref_network_microg_login_desc">Autentique-se usando o microG ao se conectar às contas do Google para um fluxo de login mais simples</string>
@@ -426,7 +432,11 @@
     <string name="app_info_target_android">Nível alvo da API</string>
     <string name="app_info_downloads">Downloads</string>
     <string name="app_info_min_android">Versão do Android mínima</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> permissões</string>
+    <plurals name="permissions_requested">
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> permissões</item>
+        <item quantity="many"><xliff:g id="number_of_permissions">%1$d</xliff:g> permissões</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> permissões</item>
+    </plurals>
     <string name="action_install_microG">Instalar o conjunto do microG</string>
     <string name="onboarding_title_gsf">Compatibilidade de aplicativo</string>
     <string name="onboarding_title_gsf_desc">Dependências ausentes</string>
@@ -441,7 +451,11 @@
     <string name="details_data_safety_shared">Dados que este app pode compartilhar</string>
     <string name="details_data_safety_share_none">O desenvolvedor diz que este app não compartilha dados do usuário com outras empresas ou organizações.</string>
     <string name="exodus_tracker_desc">Esta versão do app ainda pode conter mais rastreadores não presentes ainda no banco de dados do Exodus Privacy.</string>
-    <string name="exodus_report_trackers"><xliff:g id="number_of_trackers">%1$d</xliff:g> rastreador(es) conhecidos encontrados na <xliff:g id="app_version_name">%2$s</xliff:g></string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="one"><xliff:g id="number_of_trackers">%1$d</xliff:g> rastreador(es) conhecidos encontrados na <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="many"><xliff:g id="number_of_trackers">%1$d</xliff:g> rastreador(es) conhecidos encontrados na <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="number_of_trackers">%1$d</xliff:g> rastreador(es) conhecidos encontrados na <xliff:g id="app_version_name">%2$s</xliff:g></item>
+    </plurals>
     <string name="no_description">Nenhuma descrição disponível</string>
     <string name="details_more_info">Mais informações</string>
     <string name="details_more_target_api">Alvos</string>
@@ -472,7 +486,11 @@
     <string name="pref_source_filters_title">Filtrar apps de outras fontes</string>
     <string name="pref_source_filters_desc_all">Pular cada app não instalado pela Aurora Store</string>
     <string name="pref_source_filters_desc_none">Nenhum instalador excluído</string>
-    <string name="pref_source_filters_desc_count">%1$d instalador(es) excluído(s)</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="one">%1$d instalador(es) excluído(s)</item>
+        <item quantity="many">%1$d instalador(es) excluído(s)</item>
+        <item quantity="other">%1$d instalador(es) excluído(s)</item>
+    </plurals>
     <string name="source_filters_all">Filtrar todos os outros instaladores</string>
     <string name="source_filters_installers_header">Instaladores específicos</string>
     <string name="source_filters_installers_empty">Nenhum instalador adicionado ainda</string>
@@ -566,11 +584,19 @@
     <string name="confirm_deeplink_sheet_message">Um app externo quer abrir a Aurora Store</string>
     <string name="confirm_deeplink_sheet_source">Aberto por %1$s</string>
     <string name="title_install_favourites">Instalar favoritos?</string>
-    <string name="install_favourites_summary">Fazer isso baixará e instalará %1$d apps.</string>
+    <plurals name="install_favourites_summary">
+        <item quantity="one">Fazer isso baixará e instalará %1$d apps.</item>
+        <item quantity="many">Fazer isso baixará e instalará %1$d apps.</item>
+        <item quantity="other">Fazer isso baixará e instalará %1$d apps.</item>
+    </plurals>
     <string name="install_favourites_warning">Você pode ver pedidos de instalação para cada app.</string>
     <string name="pref_ui_dynamic_color">Cores dinâmicas</string>
     <string name="pref_ui_dynamic_color_desc">Usar cores do seu plano de fundo. Desative para usar a paleta de cores da marca da Aurora.</string>
-    <string name="toast_fav_install_enqueued">Instalando %1$d apps</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="one">Instalando %1$d apps</item>
+        <item quantity="many">Instalando %1$d apps</item>
+        <item quantity="other">Instalando %1$d apps</item>
+    </plurals>
     <string name="toast_fav_install_none">Nada a instalar</string>
     <string name="toast_fav_install_failed">Falha ao obter detalhes do app</string>
     <plurals name="favourites_count">
@@ -612,7 +638,11 @@
     <string name="action_update_anyway">Atualizar mesmo assim</string>
     <string name="exodus_report_history">Histórico de versões</string>
     <string name="exodus_history_version">%1$s (%2$s)</string>
-    <string name="exodus_history_subtitle">%1$s • %2$d rastreadores</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="one">%1$s • %2$d rastreadores</item>
+        <item quantity="many">%1$s • %2$d rastreadores</item>
+        <item quantity="other">%1$s • %2$d rastreadores</item>
+    </plurals>
     <string name="exodus_latest">Mais recente</string>
     <string name="pref_updates_warn_trackers">Avisar sobre novos rastreadores em atualizações de apps</string>
     <string name="pref_updates_warn_trackers_desc">Exibir aviso antes de atualizar quando a nova versão adiciona rastreadores que não estavam na versão instalada</string>

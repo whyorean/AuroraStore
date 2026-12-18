@@ -172,11 +172,17 @@
     <string name="exodus_powered">Alimentadu dae Exodus Privacy</string>
     <string name="exodus_progress">Chirchende arrastadores…</string>
     <string name="exodus_substring">arrastadore(s) connotu(os) agatadu(os) in</string>
-    <string name="exodus_report_trackers"><xliff:g id="number_of_trackers">%1$d</xliff:g> arrastadore(s) connotu(os) agatadu(os) in <xliff:g id="app_version_name">%2$s</xliff:g></string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="one"><xliff:g id="number_of_trackers">%1$d</xliff:g> arrastadore(s) connotu(os) agatadu(os) in <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="number_of_trackers">%1$d</xliff:g> arrastadore(s) connotu(os) agatadu(os) in <xliff:g id="app_version_name">%2$s</xliff:g></item>
+    </plurals>
     <string name="exodus_view_report">Abbàida su raportu</string>
     <string name="exodus_report_history">Cronologia de sas versiones</string>
     <string name="exodus_history_version">%1$s (%2$s)</string>
-    <string name="exodus_history_subtitle">%1$s • %2$d arrastadores</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="one">%1$s • %2$d arrastadores</item>
+        <item quantity="other">%1$s • %2$d arrastadores</item>
+    </plurals>
     <string name="exodus_latest">Ùrtima</string>
     <string name="filter_review_all">Totus</string>
     <string name="filter_latest">Prus reghentes</string>
@@ -265,7 +271,10 @@
     <string name="pref_source_filters_title">Filtra sas aplicatziones dae àteras fontes</string>
     <string name="pref_source_filters_desc_all">Brinca totu sas aplicatziones no installadas dae Aurora Store</string>
     <string name="pref_source_filters_desc_none">Perunu installadore escluidu</string>
-    <string name="pref_source_filters_desc_count">%1$d installadore(s) escluidu(os)</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="one">%1$d installadore(s) escluidu(os)</item>
+        <item quantity="other">%1$d installadore(s) escluidu(os)</item>
+    </plurals>
     <string name="source_filters_all">Filtra totu sos àteros installadores</string>
     <string name="source_filters_installers_header">Installadores ispetzìficos</string>
     <string name="source_filters_installers_empty">Perunu installadore annantu ancora</string>
@@ -317,7 +326,10 @@
     <string name="insufficient_storage_desc">%1$s tenet bisòngiu de %2$s, ma b\'at a disponimentu petzi %3$s.</string>
     <string name="insufficient_storage_hint">Lìbera %1$s e torra a proare.</string>
     <string name="title_install_favourites">Installare sas preferidas?</string>
-    <string name="install_favourites_summary">Custu at a iscarrigare e installare %1$d aplicatziones.</string>
+    <plurals name="install_favourites_summary">
+        <item quantity="one">Custu at a iscarrigare e installare %1$d aplicatziones.</item>
+        <item quantity="other">Custu at a iscarrigare e installare %1$d aplicatziones.</item>
+    </plurals>
     <string name="install_favourites_warning">Podes bìdere una rechesta de installatzione separada pro cada aplicatzione.</string>
     <string name="title_library">Biblioteca</string>
     <string name="title_no_network">Peruna connessione</string>
@@ -386,12 +398,17 @@
     <string name="server_maintenance">Su serbidore no est a disponimentu pro manutentzione</string>
     <string name="downloading_dep">Iscarrighende àteros archìvios pro <xliff:g id="app">%1$s</xliff:g></string>
     <string name="notification_channel_updates">Notìficas de sos agiornamentos</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> agiornamentos disponìbiles</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> agiornamentu disponìbile</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> agiornamentu disponìbile</item>
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> agiornamentos disponìbiles</item>
+    </plurals>
     <string name="notification_updates_available_desc_1">B\'at una versione noa de <xliff:g id="app_one_name">%1$s</xliff:g> a disponimentu</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> e <xliff:g id="app_two_name">%2$s</xliff:g></string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> e <xliff:g id="app_three_name">%3$s</xliff:g></string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> e àteras <xliff:g id="apps_count">%4$d</xliff:g></string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> e àteras <xliff:g id="apps_count">%4$d</xliff:g></item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> e àteras <xliff:g id="apps_count">%4$d</xliff:g></item>
+    </plurals>
     <string name="pref_updates_auto">Agiornamentos automàticos</string>
     <string name="pref_updates_auto_desc">Cunfigura su cumportamentu de sos agiornamentos automàticos</string>
     <string name="pref_updates_auto_off">No agiornes sas aplicatziones in automàticu</string>
@@ -507,7 +524,10 @@
     <string name="toast_fav_export_failed">Esportatzione de sas preferidas fallida!</string>
     <string name="toast_fav_import_success">Preferidas importadas!</string>
     <string name="toast_fav_export_success">Preferidas esportadas!</string>
-    <string name="toast_fav_install_enqueued">Installende %1$d aplicatziones</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="one">Installende %1$d aplicatziones</item>
+        <item quantity="other">Installende %1$d aplicatziones</item>
+    </plurals>
     <string name="toast_fav_install_none">Nudda de installare</string>
     <string name="toast_fav_install_failed">No est istadu possìbile otènnere sos detàllios de s\'aplicatzione</string>
     <string name="toast_black_import_failed">Importatzione de sa lista niedda fallida!</string>
@@ -544,7 +564,10 @@
     <string name="header_blacklist_selected">In sa lista niedda</string>
     <string name="header_blacklist_others">Àteras</string>
     <string name="no_description">Peruna descritzione a disponimentu</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> permissos</string>
+    <plurals name="permissions_requested">
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> permissos</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> permissos</item>
+    </plurals>
     <string name="details_more_info">Àteras informatziones</string>
     <string name="details_more_files">Archìvios</string>
     <string name="details_more_target_api">Destinatzione</string>
@@ -595,7 +618,6 @@
         <item quantity="one">%d aplicatzione fallida</item>
         <item quantity="other">%d aplicatziones fallidas</item>
     </plurals>
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> aplicatziones installadas</string>
     <string name="installed_sort_filter">Òrdina e filtra</string>
     <string name="installed_sort_by">Òrdina pro</string>
     <string name="installed_sort_name">Nùmene</string>

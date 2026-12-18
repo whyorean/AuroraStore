@@ -254,9 +254,12 @@
     <string name="action_import">导入</string>
     <string name="toast_import_failed">无法导入设备配置文件</string>
     <string name="downloading_dep">正在下载 <xliff:g id="app">%1$s</xliff:g> 的额外文件</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> 个更新可用</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> 个更新可用</string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>、 <xliff:g id="app_two_name">%2$s</xliff:g>、 <xliff:g id="app_three_name">%3$s</xliff:g> 和 <xliff:g id="apps_count">%4$d</xliff:g> 更多</string>
+    <plurals name="notification_updates_available">
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> 个更新可用</item>
+    </plurals>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>、 <xliff:g id="app_two_name">%2$s</xliff:g>、 <xliff:g id="app_three_name">%3$s</xliff:g> 和 <xliff:g id="apps_count">%4$d</xliff:g> 更多</item>
+    </plurals>
     <string name="notification_updates_available_desc_1"><xliff:g id="app_one_name">%1$s</xliff:g> 有新版本</string>
     <string name="notification_channel_updates">更新通知</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> 和 <xliff:g id="app_two_name">%2$s</xliff:g></string>
@@ -411,7 +414,6 @@
     <string name="plexus_progress">检查兼容性中…</string>
     <string name="details_compatibility_gms_required_subtitle">你可能需要安装 Google 专有的库或像 microG 这样的 FOSS 再实现。</string>
     <string name="details_compatibility_status_compatible">兼容：没有任何问题可以工作</string>
-    <string name="installed_apps_size">安装了 <xliff:g id="installed_apps_size">%1$d</xliff:g> 应用</string>
     <string name="no_apps_available">无应用可用</string>
     <string name="pref_network_microg_login_title">使用 microG 来登录账户</string>
     <string name="pref_network_microg_login_desc">登录 Google 账户时使用 microG 验证身份简化登录流程</string>
@@ -431,7 +433,9 @@
     <string name="app_info_updated_on">上次更新</string>
     <string name="app_info_min_android">最低 Android 版本</string>
     <string name="app_info_target_android">目标 API 等级</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> 个权限</string>
+    <plurals name="permissions_requested">
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> 个权限</item>
+    </plurals>
     <string name="action_install_microG">安装 microG 套件</string>
     <string name="onboarding_title_gsf">应用兼容性</string>
     <string name="onboarding_title_gsf_desc">缺少依赖项</string>
@@ -446,7 +450,9 @@
     <string name="details_data_safety_shared">该应用可能分享的数据</string>
     <string name="details_data_safety_share_none">开发者称该应用不与其他公司或组织分享用户数据。</string>
     <string name="exodus_tracker_desc">应用的这个版本仍可能包括尚不在 Exodus Privacy 数据库中的更多跟踪器。</string>
-    <string name="exodus_report_trackers">在 <xliff:g id="app_version_name">%2$s</xliff:g> 中找到了 <xliff:g id="number_of_trackers">%1$d 个</xliff:g> 已知的跟踪器</string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="other">在 <xliff:g id="app_version_name">%2$s</xliff:g> 中找到了 <xliff:g id="number_of_trackers">%1$d 个</xliff:g> 已知的跟踪器</item>
+    </plurals>
     <string name="no_description">无描述可用</string>
     <string name="details_more_info">更多信息</string>
     <string name="details_more_target_api">目标 API</string>
@@ -477,7 +483,9 @@
     <string name="pref_source_filters_title">过滤来自其他来源的应用</string>
     <string name="pref_source_filters_desc_all">跳过每一个非 Aurora Store 安装的应用</string>
     <string name="pref_source_filters_desc_none">未排除安装器</string>
-    <string name="pref_source_filters_desc_count">排除了 %1$d 个安装器</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="other">排除了 %1$d 个安装器</item>
+    </plurals>
     <string name="source_filters_all">过滤所有其他安装器</string>
     <string name="source_filters_installers_header">特定安装器</string>
     <string name="source_filters_installers_empty">尚未添加安装器</string>
@@ -567,11 +575,15 @@
     <string name="confirm_deeplink_sheet_message">外部应用想打开 Aurora 商店</string>
     <string name="confirm_deeplink_sheet_source">从 %1$s 打开</string>
     <string name="title_install_favourites">安装收藏的应用？</string>
-    <string name="install_favourites_summary">这会下载并安装 %1$d 个应用。</string>
+    <plurals name="install_favourites_summary">
+        <item quantity="other">这会下载并安装 %1$d 个应用。</item>
+    </plurals>
     <string name="install_favourites_warning">你可能会看到每个应用单独的安装提示。</string>
     <string name="pref_ui_dynamic_color">动态色</string>
     <string name="pref_ui_dynamic_color_desc">使用来自壁纸的颜色。关闭使用 Aurora 的品牌调色盘。</string>
-    <string name="toast_fav_install_enqueued">正在安装 %1$d 个应用</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="other">正在安装 %1$d 个应用</item>
+    </plurals>
     <string name="toast_fav_install_none">没有可安装的</string>
     <string name="toast_fav_install_failed">未能获取应用详情</string>
     <plurals name="favourites_count">
@@ -607,7 +619,9 @@
     <string name="action_update_anyway">仍要更新</string>
     <string name="exodus_report_history">版本历史</string>
     <string name="exodus_history_version">%1$s (%2$s)</string>
-    <string name="exodus_history_subtitle">%1$s • %2$d 个跟踪器</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="other">%1$s • %2$d 个跟踪器</item>
+    </plurals>
     <string name="exodus_latest">最新</string>
     <string name="pref_updates_warn_trackers">警告应用更新中的新跟踪器</string>
     <string name="pref_updates_warn_trackers_desc">当新版本添加了已安装版本没有的跟踪器时在更新前显示警告</string>

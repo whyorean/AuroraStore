@@ -264,14 +264,19 @@
     <string name="updates_available">διαθέσιμες ενημερώσεις</string>
     <string name="menu">Μενού</string>
     <string name="server_maintenance">Ο διακομιστής είναι εκτός λόγω συντήρησης</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> διαθέσιμες ενημερώσεις</string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> και <xliff:g id="apps_count">%4$d</xliff:g> άλλες</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> διαθέσιμη ενημέρωση</item>
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> διαθέσιμες ενημερώσεις</item>
+    </plurals>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> και <xliff:g id="apps_count">%4$d</xliff:g> άλλες</item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> και <xliff:g id="apps_count">%4$d</xliff:g> άλλες</item>
+    </plurals>
     <string name="toast_import_failed">Δεν ήταν δυνατή η εισαγωγή παραμέτρων συσκευής</string>
     <string name="toast_proxy_invalid">Μη έγκυρο URL μεσολάβησης, ελέγξτε τη μορφή!</string>
     <string name="permissions_denied">Αρνήθηκαν απαιτούμενα δικαιώματα. Παρακαλώ παραχωρήστε τα για να προχωρήσει η ενέργεια</string>
     <string name="spoof_property"><xliff:g id="manufacturer">%1$s</xliff:g> • API <xliff:g id="api">%2$s</xliff:g></string>
     <string name="requesting_new_session">Αιτείται νέα συνεδρία</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> διαθέσιμη ενημέρωση</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> και <xliff:g id="app_two_name">%2$s</xliff:g></string>
     <string name="search_hint">Αναζήτηση για εφαρμογές &amp; παιχνίδια</string>
     <string name="toast_proxy_failed">Αποτυχία ρύθμισης μεσολάβησης</string>
@@ -395,7 +400,6 @@
     <string name="default_spoof">Προεπιλογή</string>
     <string name="available_spoof">Διαθέσιμο</string>
     <string name="unable_to_open">Αδυναμία ανοίγματος εφαρμογής</string>
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> εγκατεστημένες εφαρμογές</string>
     <string name="details_compatibility_gms_not_required_title">Λειτουργεί χωρίς Υπηρεσίες Google Play</string>
     <string name="details_compatibility_gms_required_subtitle">Μπορεί να χρειαστεί να εγκαταστήσετε την ιδιόκτητη βιβλιοθήκη της Google ή μια FOSS επανέκδοση, όπως microG.</string>
     <string name="details_compatibility_gms_not_required_subtitle">Αυτή η εφαρμογή λειτουργεί χωρίς την ιδιόκτητη βιβλιοθήκη της Google. Ωστόσο, μπορεί να απαιτεί άλλες βιβλιοθήκες τρίτων να λειτουργούν σωστά.</string>
@@ -438,7 +442,10 @@
     <string name="pref_updates_app_source">Πηγή εφαρμογής</string>
     <string name="select_app_for_details">Επιλέξτε μια εφαρμογή για περισσότερες λεπτομέρειες</string>
     <string name="action_filter_no_ads">Δεν υπάρχουν διαφημίσεις</string>
-    <string name="exodus_report_trackers"><xliff:g id="number_of_trackers">%1$d</xliff:g> γνωστοί ιχνηλάτες βρέθηκαν στο <xliff:g id="app_version_name">%2$s</xliff:g></string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="one"><xliff:g id="number_of_trackers">%1$d</xliff:g> γνωστοί ιχνηλάτες βρέθηκαν στο <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="number_of_trackers">%1$d</xliff:g> γνωστοί ιχνηλάτες βρέθηκαν στο <xliff:g id="app_version_name">%2$s</xliff:g></item>
+    </plurals>
     <string name="installer_microg_misconfigured">Το πρόγραμμα εγκατάστασης του MicroG απέτυχε να εγκαταστήσει την εφαρμογή, πιθανώς λόγω λανθασμένης διαμόρφωσης.</string>
     <string name="pref_install_mode_microg">Πρόγραμμα Εγκατάστασης MicroG</string>
     <string name="app_info_updated_on">Τελευταία ενημέρωση</string>
@@ -453,7 +460,10 @@
     <string name="manual_download_version_error">Ο κωδικός έκδοσης μπορεί να περιέχει μόνο ψηφία</string>
     <string name="force_restart_snack">Επανεκκίνηση για εφαρμογή αλλαγών;</string>
     <string name="no_description">Δεν υπάρχει διαθέσιμη περιγραφή</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> δικαιώματα</string>
+    <plurals name="permissions_requested">
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> δικαιώματα</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> δικαιώματα</item>
+    </plurals>
     <string name="permission_required">Απαιτείται δικαίωμα</string>
     <string name="permissions_required">Απαιτούνται δικαιώματα</string>
     <string name="details_more_content_rating">Αξιολόγηση περιεχομένου</string>
@@ -519,7 +529,10 @@
     <string name="details_your_review">Η κριτική σας</string>
     <string name="exodus_report_history">Ιστορικό εκδόσεων</string>
     <string name="exodus_history_version">%1$s (%2$s)</string>
-    <string name="exodus_history_subtitle">%1$s • %2$d ιχνηλάτες</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="one">%1$s • %2$d ιχνηλάτες</item>
+        <item quantity="other">%1$s • %2$d ιχνηλάτες</item>
+    </plurals>
     <string name="exodus_latest">Πιο πρόσφατα</string>
     <string name="app_lock_title">Κλείδωμα εφαρμογών</string>
     <string name="app_lock_no_credential">Ρυθμίστε πρώτα ένα κλείδωμα οθόνης (αριθμός προσωπικής ταυτοποίησης, μοτίβο, κωδικός πρόσβασης ή βιομετρικά στοιχεία) στη συσκευή σας.</string>
@@ -569,7 +582,10 @@
     <string name="manual_download_lookup">Αναζήτηση εκδόσεων</string>
     <string name="manual_download_select_version">Επιλογή έκδοσης</string>
     <string name="manual_download_availability_warning">Ορισμένες εκδόσεις ενδέχεται να μην είναι διαθέσιμες για λήψη ή να μην είναι συμβατές με τη συσκευή σας.</string>
-    <string name="toast_fav_install_enqueued">Εγκατάσταση %1$d εφαρμογών</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="one">Εγκατάσταση %1$d εφαρμογών</item>
+        <item quantity="other">Εγκατάσταση %1$d εφαρμογών</item>
+    </plurals>
     <string name="toast_fav_install_none">Δεν χρειάζεται καμία εγκατάσταση</string>
     <string name="account_refreshing">Ανανέωση λογαριασμών…</string>
     <string name="updates_self_header">Αυτόματη ενημέρωση</string>

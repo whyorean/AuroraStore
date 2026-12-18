@@ -239,12 +239,17 @@
     <string name="requesting_new_session">正在請求新的工作階段</string>
     <string name="server_maintenance">伺服器正在進行維護</string>
     <string name="downloading_dep">正在下載 <xliff:g id="app">%1$s</xliff:g> 的額外檔案</string>
-    <string name="notification_updates_available">有 <xliff:g id="apps_count">%1$d</xliff:g> 個更新可用</string>
-    <string name="notification_updates_available_1">有 <xliff:g id="apps_count">%1$d</xliff:g> 個更新可用</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one">有 <xliff:g id="apps_count">%1$d</xliff:g> 個更新可用</item>
+        <item quantity="other">有 <xliff:g id="apps_count">%1$d</xliff:g> 個更新可用</item>
+    </plurals>
     <string name="notification_updates_available_desc_1"><xliff:g id="app_one_name">%1$s</xliff:g> 有新版本可用</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> 和 <xliff:g id="app_two_name">%2$s</xliff:g></string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>、<xliff:g id="app_two_name">%2$s</xliff:g> 和 <xliff:g id="app_three_name">%3$s</xliff:g></string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>、<xliff:g id="app_two_name">%2$s</xliff:g>、<xliff:g id="app_three_name">%3$s</xliff:g> 和其他 <xliff:g id="apps_count">%4$d</xliff:g> 個應用程式</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>、<xliff:g id="app_two_name">%2$s</xliff:g>、<xliff:g id="app_three_name">%3$s</xliff:g> 和其他 <xliff:g id="apps_count">%4$d</xliff:g> 個應用程式</item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>、<xliff:g id="app_two_name">%2$s</xliff:g>、<xliff:g id="app_three_name">%3$s</xliff:g> 和其他 <xliff:g id="apps_count">%4$d</xliff:g> 個應用程式</item>
+    </plurals>
     <string name="action_import">匯入</string>
     <string name="download_eta_hrs">剩餘 %1$dh %2$dm %3$ds</string>
     <string name="download_eta_min">剩餘 %1$dm %2$ds</string>
@@ -387,7 +392,6 @@
     <string name="details_compatibility_no_gms">沒有 Google Play 服務</string>
     <string name="notification_channel_install">安裝通知</string>
     <string name="checking_updates">正在檢查更新</string>
-    <string name="installed_apps_size">已安裝 <xliff:g id="installed_apps_size">%1$d</xliff:g> 個應用程式</string>
     <string name="no_apps_available">無應用程式可用</string>
     <string name="source_code_subtitle">找出裡面有什麼</string>
     <string name="unable_to_open">無法打開應用程式</string>
@@ -417,7 +421,10 @@
     <string name="add_dispenser_hint">供應者網址</string>
     <string name="remove_dispenser_title">移除供應者？</string>
     <string name="remove_dispenser_summary">是否移除供應者「<xliff:g id="url">%1$s</xliff:g>」？</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> 個權限</string>
+    <plurals name="permissions_requested">
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> 個權限</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> 個權限</item>
+    </plurals>
     <string name="action_unarchive">解壓縮</string>
     <string name="details_compatibility_gms_required_subtitle">您可能需要安裝 Google 的閉源資料庫或是開源的替代，例如 microG。</string>
     <string name="details_compatibility_gms_not_required_title">不需要 Google Play 服務</string>
@@ -446,7 +453,10 @@
     <string name="details_data_safety_shared">此應用程式可能分享的資料</string>
     <string name="details_data_safety_share_none">開發者表示此應用程式不會與其他公司或組織分享使用者資料。</string>
     <string name="exodus_tracker_desc">此版本的應用程式可能仍包含 Exodus Privacy 資料庫中尚未收錄的更多追蹤器。</string>
-    <string name="exodus_report_trackers">在 <xliff:g id="app_version_name">%2$s</xliff:g> 中發現 <xliff:g id="number_of_trackers">%1$d</xliff:g> 個已知追蹤器</string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="one">在 <xliff:g id="app_version_name">%2$s</xliff:g> 中發現 <xliff:g id="number_of_trackers">%1$d</xliff:g> 個已知追蹤器</item>
+        <item quantity="other">在 <xliff:g id="app_version_name">%2$s</xliff:g> 中發現 <xliff:g id="number_of_trackers">%1$d</xliff:g> 個已知追蹤器</item>
+    </plurals>
     <string name="manual_download_version_error">版本代碼只能包含數字</string>
     <string name="no_description">沒有可用的描述</string>
     <string name="details_more_info">更多資訊</string>
@@ -525,7 +535,10 @@
     <string name="pref_source_filters_title">自其他來源篩選應用程式</string>
     <string name="pref_source_filters_desc_all">略過每個未安裝自 Aurora Store 的應用程式</string>
     <string name="pref_source_filters_desc_none">無安裝程式被排除</string>
-    <string name="pref_source_filters_desc_count">%1$d 個安裝程式被排除</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="one">%1$d 個安裝程式被排除</item>
+        <item quantity="other">%1$d 個安裝程式被排除</item>
+    </plurals>
     <string name="source_filters_all">篩選所有其他安裝程式</string>
     <string name="source_filters_installers_header">特定安裝程式</string>
     <string name="source_filters_installers_empty">還未添加安裝程式</string>
@@ -533,7 +546,10 @@
     <string name="source_filters_add_dialog_hint">鍵入包名</string>
     <string name="source_filters_remove">刪除安裝程式</string>
     <string name="title_install_favourites">安裝最愛的應用程式嗎？</string>
-    <string name="install_favourites_summary">這將下載並安裝 %1$d 個應用程式。</string>
+    <plurals name="install_favourites_summary">
+        <item quantity="one">這將下載並安裝 %1$d 個應用程式。</item>
+        <item quantity="other">這將下載並安裝 %1$d 個應用程式。</item>
+    </plurals>
     <string name="install_favourites_warning">您可能會看到每個應用程式單獨的安裝提示。</string>
     <string name="title_notifications">通知</string>
     <string name="pref_notification_progress">顯示下載進度</string>
@@ -567,7 +583,10 @@
     <string name="pref_theme_style_dark">深色</string>
     <string name="pref_ui_dynamic_color">動態色彩</string>
     <string name="pref_ui_dynamic_color_desc">使用桌布中的顏色。關閉此功能可使用 Aurora 的品牌調色板。</string>
-    <string name="toast_fav_install_enqueued">正在安裝 %1$d 個應用程式</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="one">正在安裝 %1$d 個應用程式</item>
+        <item quantity="other">正在安裝 %1$d 個應用程式</item>
+    </plurals>
     <string name="toast_fav_install_none">無應用程式需安裝</string>
     <string name="toast_fav_install_failed">無法取得應用程式詳細資訊</string>
     <string name="status_installing">安裝中</string>
@@ -607,7 +626,10 @@
     <string name="action_update_anyway">仍要更新</string>
     <string name="exodus_report_history">版本紀錄</string>
     <string name="exodus_history_version">%1$s (%2$s)</string>
-    <string name="exodus_history_subtitle">%1$s • %2$d 個追蹤器</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="one">%1$s • %2$d 個追蹤器</item>
+        <item quantity="other">%1$s • %2$d 個追蹤器</item>
+    </plurals>
     <string name="exodus_latest">最新</string>
     <string name="pref_updates_warn_trackers">應用程式更新包含新增追蹤器時警告</string>
     <string name="pref_updates_warn_trackers_desc">當新版本包含已安裝版本中沒有的追蹤器時，在更新前顯示警告</string>

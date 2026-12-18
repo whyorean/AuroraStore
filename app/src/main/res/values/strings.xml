@@ -189,11 +189,17 @@
     <string name="exodus_powered">"Powered by Exodus Privacy"</string>
     <string name="exodus_progress">"Checking for trackers…"</string>
     <string name="exodus_substring">known trackers(s) found in</string>
-    <string name="exodus_report_trackers"><xliff:g id="number_of_trackers">%1$d</xliff:g> known trackers(s) found in <xliff:g id="app_version_name">%2$s</xliff:g></string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="one"><xliff:g id="number_of_trackers">%1$d</xliff:g> known tracker found in <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="number_of_trackers">%1$d</xliff:g> known trackers found in <xliff:g id="app_version_name">%2$s</xliff:g></item>
+    </plurals>
     <string name="exodus_view_report">"View report"</string>
     <string name="exodus_report_history">Version history</string>
     <string name="exodus_history_version">%1$s (%2$s)</string>
-    <string name="exodus_history_subtitle">%1$s • %2$d trackers</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="one">%1$s • %2$d tracker</item>
+        <item quantity="other">%1$s • %2$d trackers</item>
+    </plurals>
     <string name="exodus_latest">Latest</string>
     <string name="filter_review_all">"All"</string>
     <string name="filter_latest">"Latest"</string>
@@ -304,7 +310,10 @@
     <string name="pref_source_filters_title">"Filter apps from other sources"</string>
     <string name="pref_source_filters_desc_all">"Skip every app not installed by Aurora Store"</string>
     <string name="pref_source_filters_desc_none">"No installers excluded"</string>
-    <string name="pref_source_filters_desc_count">"%1$d installer(s) excluded"</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="one">"%1$d installer excluded"</item>
+        <item quantity="other">"%1$d installers excluded"</item>
+    </plurals>
     <string name="source_filters_all">"Filter all other installers"</string>
     <string name="source_filters_installers_header">"Specific installers"</string>
     <string name="source_filters_installers_empty">"No installers added yet"</string>
@@ -366,7 +375,10 @@
     <string name="insufficient_storage_desc">%1$s needs %2$s, but only %3$s is available.</string>
     <string name="insufficient_storage_hint">Free up %1$s and try again.</string>
     <string name="title_install_favourites">"Install favourites?"</string>
-    <string name="install_favourites_summary">"This will download and install %1$d apps."</string>
+    <plurals name="install_favourites_summary">
+        <item quantity="one">"This will download and install %1$d app."</item>
+        <item quantity="other">"This will download and install %1$d apps."</item>
+    </plurals>
     <string name="install_favourites_warning">"You may see a separate installation prompt for each app."</string>
     <string name="title_library">"Library"</string>
     <string name="title_no_network">"No network"</string>
@@ -464,12 +476,17 @@
     <string name="server_maintenance">Server down for maintenance</string>
     <string name="downloading_dep">Downloading additional files for <xliff:g id="app">%1$s</xliff:g></string>
     <string name="notification_channel_updates">Update notifications</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> updates available</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> update available</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> update available</item>
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> updates available</item>
+    </plurals>
     <string name="notification_updates_available_desc_1">A new version of <xliff:g id="app_one_name">%1$s</xliff:g> is available</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> and <xliff:g id="app_two_name">%2$s</xliff:g></string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> and <xliff:g id="app_three_name">%3$s</xliff:g></string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> and <xliff:g id="apps_count">%4$d</xliff:g> more</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> and <xliff:g id="apps_count">%4$d</xliff:g> more</item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> and <xliff:g id="apps_count">%4$d</xliff:g> more</item>
+    </plurals>
     <string name="pref_updates_auto">Automatic updates</string>
     <string name="pref_updates_auto_desc">Configure automatic updates behaviour</string>
     <string name="pref_updates_auto_off">Do not auto-update apps</string>
@@ -553,9 +570,9 @@
     <string name="microg_removed_auth_warning">microG is no longer installed. Run setup again to keep things working smoothly.</string>
     <string name="microg_installer_subtitle">Requires microG companion app to be installed</string>
     <string name="microg_installer_desc">Helps you bypass App Integrity (installer only) check</string>
-    <string name="microg_installer_prerequisite_title" translatable="false">Enable microG installer</string>
-    <string name="microg_installer_prerequisite_desc" translatable="false">Before using the microG installer, please ensure you have enabled it.\n\nPlay Store services → ⋮ → App Installer Settings → Allow App Installation</string>
-    <string name="microg_installer_open_settings" translatable="false">Open microG settings</string>
+    <string name="microg_installer_prerequisite_title">Enable microG installer</string>
+    <string name="microg_installer_prerequisite_desc">Before using the microG installer, please ensure you have enabled it.\n\nPlay Store services → ⋮ → App Installer Settings → Allow App Installation</string>
+    <string name="microg_installer_open_settings">Open microG settings</string>
     <string name="am_installer_subtitle">Full-featured open source package manager</string>
     <string name="am_installer_desc">Requires App Manager, need adb/root mode to install when miui optimization is on</string>
     <string name="shizuku_installer_subtitle">Using system APIs directly with adb/root privileges</string>
@@ -618,7 +635,10 @@
     <string name="toast_fav_export_failed">Failed to export favourites!</string>
     <string name="toast_fav_import_success">Favourites imported!</string>
     <string name="toast_fav_export_success">Favourites exported!</string>
-    <string name="toast_fav_install_enqueued">"Installing %1$d apps"</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="one">"Installing %1$d app"</item>
+        <item quantity="other">"Installing %1$d apps"</item>
+    </plurals>
     <string name="toast_fav_install_none">"Nothing to install"</string>
     <string name="toast_fav_install_failed">"Failed to fetch app details"</string>
 
@@ -691,7 +711,10 @@
 
     <!-- AppDetailsFragment -->
     <string name="no_description">No description available</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> permissions</string>
+    <plurals name="permissions_requested">
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> permission</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> permissions</item>
+    </plurals>
     <string name="details_more_info">More info</string>
     <string name="details_more_files">Files</string>
     <string name="details_more_target_api">Targets</string>
@@ -746,7 +769,6 @@
     </plurals>
 
     <!-- AppsGamesFragment -->
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> apps installed</string>
 
     <!-- InstalledScreen sort / filter / group sheet -->
     <string name="installed_sort_filter">Sort and filter</string>

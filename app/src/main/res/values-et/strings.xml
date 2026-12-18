@@ -224,8 +224,14 @@
     <string name="session_login_failed_google">Google kaudu ei saanud sisse logida</string>
     <string name="tab_editor_choice">Toimetaja valik</string>
     <string name="tab_top_grossing">Kõige tulusamad</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> uuendust on saadaval</string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> ja <xliff:g id="apps_count">%4$d</xliff:g> veel</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> uuendus on saadaval</item>
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> uuendust on saadaval</item>
+    </plurals>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> ja <xliff:g id="apps_count">%4$d</xliff:g> veel</item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> ja <xliff:g id="apps_count">%4$d</xliff:g> veel</item>
+    </plurals>
     <string name="title_account_manager">Kontod</string>
     <string name="title_apps">Rakendused</string>
     <string name="toast_anonymous_restriction">Anonüümsetel kontodel saadaval pole saadaval</string>
@@ -254,7 +260,6 @@
     <string name="title_download_manager">Allalaadimised</string>
     <string name="title_purchase_history">Ostude ajalugu</string>
     <string name="toast_permission_granted">Luba antud</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> uuendus on saadaval</string>
     <string name="pref_ui_title">Kohandamine</string>
     <string name="pref_updates_incompatible">Näita uuendusi, mille paigaldamine ei pruugi õnnestuda</string>
     <string name="insecure_anonymous_apply">Muudatuste rakendamiseks logi kindlasti uuesti sisse ja taaskäivita rakendus.</string>
@@ -326,7 +331,6 @@
     <string name="details_compatibility_no_gms">Ilma Google Play teenusteta</string>
     <string name="details_compatibility_status_unsupported">Toetuseta: ei tööta</string>
     <string name="details_compatibility_status_unknown">Teadmata: pole veel kontrollitud</string>
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> rakendust paigaldatud</string>
     <string name="pref_network_microg_login_title">Kasuta kontodele sisselogimiseks microG-d</string>
     <string name="set">Määra</string>
     <string name="toast_proxy_disabled">Puhverserveri keelamine õnnestus</string>
@@ -426,7 +430,10 @@
     <string name="app_info_downloads">Allalaadimised</string>
     <string name="app_info_updated_on">Viimati uuendatud</string>
     <string name="app_info_min_android">Androidi miinimumversioon</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> luba</string>
+    <plurals name="permissions_requested">
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> luba</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> luba</item>
+    </plurals>
     <string name="action_install_microG">Paigalda microG teekide kogumik</string>
     <string name="onboarding_title_gsf">Rakenduse ühilduvus</string>
     <string name="onboarding_title_gsf_desc">Puuduvad sõltuvused</string>
@@ -441,7 +448,10 @@
     <string name="details_data_safety_share_none">Arendaja kinnitab, et see rakendus ei jaga kasutajate andmeid muude äriühingute või organisatsioonidega.</string>
     <string name="details_data_safety_shared">Andmed, mida see rakendus võib jagada</string>
     <string name="exodus_tracker_desc">Siiski võib selles rakenduses leiduda jälitajaid, mida pole veel Exodus Privacy andmebaasis kirjeldatud.</string>
-    <string name="exodus_report_trackers"><xliff:g id="number_of_trackers">%1$d</xliff:g> teadaolev(at) jälitaja(t) leidub rakenduses <xliff:g id="app_version_name">%2$s</xliff:g></string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="one"><xliff:g id="number_of_trackers">%1$d</xliff:g> teadaolev(at) jälitaja(t) leidub rakenduses <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="number_of_trackers">%1$d</xliff:g> teadaolev(at) jälitaja(t) leidub rakenduses <xliff:g id="app_version_name">%2$s</xliff:g></item>
+    </plurals>
     <string name="no_description">Kirjeldus pole saadaval</string>
     <string name="details_more_info">Lisateave</string>
     <string name="details_more_target_api">Sihtplatvorm</string>
@@ -505,7 +515,10 @@
     <string name="installed_filter_all">Kõik</string>
     <string name="installed_updated_at">Uuendatud <xliff:g id="when">%1$s</xliff:g></string>
     <string name="pref_source_filters_desc_none">Ühtegi paigaldajat pole välistatud</string>
-    <string name="pref_source_filters_desc_count">%1$d paigaldaja(t) on välistatud</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="one">%1$d paigaldaja(t) on välistatud</item>
+        <item quantity="other">%1$d paigaldaja(t) on välistatud</item>
+    </plurals>
     <string name="source_filters_all">Filtreeri kõiki muid paigaldajaid</string>
     <string name="source_filters_installers_header">Konkreetsed paigaldajad</string>
     <string name="source_filters_installers_empty">Paigaldajaid pole veel lisatud</string>
@@ -565,11 +578,17 @@
     <string name="confirm_deeplink_sheet_message">Väline rakendus soovib avada Aurora rakendustepoodi</string>
     <string name="confirm_deeplink_sheet_source">Avamise allikas: %1$s</string>
     <string name="title_install_favourites">Kas paigaldad lemmikud?</string>
-    <string name="install_favourites_summary">Järgnevaga laadid alla ja paigaldad %1$d rakendust.</string>
+    <plurals name="install_favourites_summary">
+        <item quantity="one">Järgnevaga laadid alla ja paigaldad %1$d rakendust.</item>
+        <item quantity="other">Järgnevaga laadid alla ja paigaldad %1$d rakendust.</item>
+    </plurals>
     <string name="install_favourites_warning">Iga rakenduse puhul võidakse ka paigaldusluba eraldi üle küsida.</string>
     <string name="pref_ui_dynamic_color">Dünaamilised värvid</string>
     <string name="pref_ui_dynamic_color_desc">Saad kasutada oma nutiseadme taustapildi värve. Kui soovid kindlasti kasutada Aurora värvikombinatsiooni, siis lülita see valik välja.</string>
-    <string name="toast_fav_install_enqueued">%1$d rakendust on paigaldamisel</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="one">%1$d rakendust on paigaldamisel</item>
+        <item quantity="other">%1$d rakendust on paigaldamisel</item>
+    </plurals>
     <string name="toast_fav_install_none">Pole mitte midagi paigaldada</string>
     <plurals name="favourites_count">
         <item quantity="one">%1$d lemmik</item>
@@ -607,7 +626,10 @@
     <string name="action_update_anyway">Uuenda ikkagi</string>
     <string name="exodus_report_history">Versioonide ajalugu</string>
     <string name="exodus_history_version">%1$s (%2$s)</string>
-    <string name="exodus_history_subtitle">%1$s • %2$d jälitajat</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="one">%1$s • %2$d jälitajat</item>
+        <item quantity="other">%1$s • %2$d jälitajat</item>
+    </plurals>
     <string name="exodus_latest">Viimane</string>
     <string name="pref_updates_warn_trackers">Rakenduste uuendamisel teavita uutest lisandunud jälitajatest</string>
     <string name="manual_download_no_versions">Ühtegi teadaolevat versiooni ei leidu</string>

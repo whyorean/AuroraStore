@@ -47,6 +47,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -631,7 +632,7 @@ private fun selectedFrequencyIndex(storedHours: Int): Int {
 private fun sourceFiltersSummary(allEnabled: Boolean, count: Int): String = when {
     allEnabled -> stringResource(R.string.pref_source_filters_desc_all)
     count == 0 -> stringResource(R.string.pref_source_filters_desc_none)
-    else -> stringResource(R.string.pref_source_filters_desc_count, count)
+    else -> pluralStringResource(R.plurals.pref_source_filters_desc_count, count, count)
 }
 
 @PreviewWrapper(ThemePreviewProvider::class)

@@ -154,7 +154,12 @@
     <string name="pref_install_mode_title">Način namestitve</string>
     <string name="downloading_dep">Prenašanje dodatnih datotek za <xliff:g id="app">%1$s</xliff:g></string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> in <xliff:g id="app_three_name">%3$s</xliff:g></string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> in <xliff:g id="apps_count">%4$d</xliff:g> še</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> in <xliff:g id="apps_count">%4$d</xliff:g> še</item>
+        <item quantity="two"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> in <xliff:g id="apps_count">%4$d</xliff:g> še</item>
+        <item quantity="few"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> in <xliff:g id="apps_count">%4$d</xliff:g> še</item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> in <xliff:g id="apps_count">%4$d</xliff:g> še</item>
+    </plurals>
     <string name="bad_request">Notranja napaka! Poskusite znova čez nekaj časa</string>
     <string name="login_rate_limited">Ups, vaša stopnja je omejena</string>
     <string name="purchase_no_file">Datotek ni bilo mogoče dobiti</string>
@@ -249,8 +254,12 @@
     <string name="error">Pojavila se je napaka!</string>
     <string name="expand">Razširi</string>
     <string name="server_maintenance">Strežnik ne deluje zaradi vzdrževanja</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> posodobitve na voljo</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> posodobitev na voljo</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> posodobitev na voljo</item>
+        <item quantity="two"><xliff:g id="apps_count">%1$d</xliff:g> posodobitve na voljo</item>
+        <item quantity="few"><xliff:g id="apps_count">%1$d</xliff:g> posodobitve na voljo</item>
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> posodobitve na voljo</item>
+    </plurals>
     <string name="notification_updates_available_desc_1">Nova različica <xliff:g id="app_one_name">%1$s</xliff:g> je na voljo</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> in <xliff:g id="app_two_name">%2$s</xliff:g></string>
     <string name="failed_to_fetch_report">Poročila o zasebnosti ni bilo mogoče pridobiti</string>
@@ -393,7 +402,6 @@
     <string name="action_unarchive">Razširi</string>
     <string name="status_verifying">Preverjanje</string>
     <string name="unable_to_open">Ni mogoče odpreti aplikacije</string>
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> aplikacij nameščenih</string>
     <string name="details_compatibility_gms_not_required_subtitle">Ta aplikacija deluje brez Googlove lastniške knjižnice. Kakor koli, morda bo še vedno zahtevala knjižnice tretje osebe za pravilno delovanje.</string>
     <string name="details_compatibility_no_gms">Brez storitev Google Play</string>
     <string name="details_compatibility_status_compatible">Združljiva: Deluje brez težav</string>

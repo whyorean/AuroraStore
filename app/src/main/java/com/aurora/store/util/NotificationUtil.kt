@@ -500,17 +500,11 @@ object NotificationUtil {
         return NotificationCompat.Builder(context, Constants.NOTIFICATION_CHANNEL_UPDATES)
             .setSmallIcon(R.drawable.ic_updates)
             .setContentTitle(
-                if (updatesList.size == 1) {
-                    context.getString(
-                        R.string.notification_updates_available_1,
-                        updatesList.size
-                    )
-                } else {
-                    context.getString(
-                        R.string.notification_updates_available,
-                        updatesList.size
-                    )
-                }
+                context.resources.getQuantityString(
+                    R.plurals.notification_updates_available,
+                    updatesList.size,
+                    updatesList.size
+                )
             )
             .setContentText(
                 when (updatesList.size) {
@@ -539,8 +533,9 @@ object NotificationUtil {
                     }
 
                     else -> {
-                        context.getString(
-                            R.string.notification_updates_available_desc_4,
+                        context.resources.getQuantityString(
+                            R.plurals.notification_updates_available_desc_4,
+                            updatesList.size - 3,
                             updatesList[0].displayName,
                             updatesList[1].displayName,
                             updatesList[2].displayName,
