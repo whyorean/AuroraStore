@@ -675,4 +675,11 @@
     <string name="language_remove">Ta bort språk</string>
     <string name="language_search_hint">Sökspråk eller region</string>
     <string name="language_no_results">Inget matchande språk eller region hittades</string>
+    <string name="installer_dhizuku_unavailable">Dhizuku är inte installerat eller konfigurerat på rätt sätt.</string>
+    <string name="installer_dhizuku_outdated">Dhizuku är för gammal. Uppdatera Dhizuku till version 2.9 eller senare.</string>
+    <string name="pref_install_mode_dhizuku">Dhizuku installerare</string>
+    <string name="dhizuku_installer_subtitle">Tysta installationer via Dhizuku enhetens ägare</string>
+    <string name="dhizuku_installer_desc">Kräver att Dhizuku har konfigurerats som enhetsägare och har beviljats behörighet; installationer registreras som utförda av Dhizuku</string>
+    <string name="details_more_in_app_purchases">Köp i appen</string>
+    <string name="details_more_released_on">Släpptes den</string>
 </resources>
