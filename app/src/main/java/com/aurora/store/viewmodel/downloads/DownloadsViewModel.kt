@@ -106,8 +106,15 @@ class DownloadsViewModel @Inject constructor(
         }
     }
 
-    fun export(download: Download, uri: Uri) {
-        ExportWorker.exportDownloadedApp(context, download, uri)
+    fun export(packageName: String, uri: Uri) {
+        viewModelScope.launch {
+            val download = downloadHelper.getDownload(packageName)
+            if (download != null) {
+                ExportWorker.exportDownloadedApp(context, download, uri)
+            } else {
+                Log.w(TAG, "$packageName was removed from downloads before it could be exported")
+            }
+        }
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)

@@ -7,8 +7,6 @@ package com.aurora
 
 object Constants {
 
-    const val PARCEL_DOWNLOAD = "PARCEL_DOWNLOAD"
-
     const val URL_TOS = "https://play.google.com/about/play-terms/"
     const val URL_LICENSE = "https://gitlab.com/AuroraOSS/AuroraStore/-/tree/master/LICENSES"
     const val URL_DISCLAIMER = "https://gitlab.com/AuroraOSS/AuroraStore/blob/master/DISCLAIMER.md"

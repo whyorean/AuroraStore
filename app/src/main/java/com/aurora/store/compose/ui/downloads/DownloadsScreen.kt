@@ -77,12 +77,12 @@ fun DownloadsScreen(
 
     // With a zip type the picker turns a name like app.apks into app.apks.zip
     val exportMimeType = "application/octet-stream"
-    var requestedExport by rememberSaveable { mutableStateOf<Download?>(null) }
+    var requestedExport by rememberSaveable { mutableStateOf<String?>(null) }
     val documentLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument(exportMimeType),
         onResult = {
             if (it != null) {
-                requestedExport?.let { download -> viewModel.export(download, it) }
+                requestedExport?.let { packageName -> viewModel.export(packageName, it) }
             } else {
                 context.toast(R.string.failed_apk_export)
             }
@@ -105,7 +105,7 @@ fun DownloadsScreen(
             viewModel.clear(download.packageName, download.versionCode)
         },
         onExport = { download ->
-            requestedExport = download
+            requestedExport = download.packageName
             documentLauncher.launch("${download.packageName}.zip")
         }
     )

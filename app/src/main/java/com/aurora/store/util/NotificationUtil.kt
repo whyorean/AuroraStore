@@ -682,9 +682,7 @@ object NotificationUtil {
     }
 
     private fun getInstallIntent(context: Context, download: Download): PendingIntent? {
-        val intent = Intent(context, InstallActivity::class.java).apply {
-            putExtra(Constants.PARCEL_DOWNLOAD, download)
-        }
+        val intent = InstallActivity.intent(context, download)
         return PendingIntentCompat.getActivity(
             context,
             download.packageName.hashCode(),
