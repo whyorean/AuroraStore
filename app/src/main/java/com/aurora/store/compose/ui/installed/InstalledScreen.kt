@@ -21,6 +21,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -40,7 +41,6 @@ import androidx.paging.LoadState
 import androidx.paging.PagingData
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
-import androidx.paging.compose.itemKey
 import com.aurora.extensions.emptyPagingItems
 import com.aurora.gplayapi.model.App
 import com.aurora.store.R
@@ -61,6 +61,7 @@ import com.aurora.store.util.PackageUtil
 import com.aurora.store.viewmodel.all.InstalledViewModel
 import kotlin.random.Random
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
 
 @Composable
 fun InstalledScreen(
@@ -114,6 +115,16 @@ private fun ScreenContent(
      */
     var initialLoad by rememberSaveable { mutableStateOf(true) }
     var sheetVisible by remember { mutableStateOf(false) }
+
+    // Rows are positioned by index, not keyed by package name: with keys, a new sort or
+    // filter keeps the previous first app in view and hides everything now above it.
+    val listState = rememberLazyListState()
+    val coroutineScope = rememberCoroutineScope()
+    fun changeState(newState: SortFilterState) {
+        if (newState == state) return
+        onStateChange(newState)
+        coroutineScope.launch { listState.scrollToItem(0) }
+    }
 
     Scaffold(
         topBar = {
@@ -211,13 +222,9 @@ private fun ScreenContent(
                             message = stringResource(R.string.no_apps_available)
                         )
                     } else {
-                        val listState = rememberLazyListState()
                         Box(modifier = Modifier.fillMaxSize()) {
                             LazyColumn(state = listState) {
-                                items(
-                                    count = apps.itemCount,
-                                    key = apps.itemKey { it.packageName }
-                                ) { index ->
+                                items(count = apps.itemCount) { index ->
                                     apps[index]?.let { app ->
                                         val meta = metadata[app.packageName]
                                         InstalledAppListItem(
@@ -257,7 +264,7 @@ private fun ScreenContent(
         SortFilterSheet(
             state = state,
             installers = installers,
-            onStateChange = onStateChange,
+            onStateChange = ::changeState,
             onDismiss = { sheetVisible = false }
         )
     }

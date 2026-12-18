@@ -94,6 +94,8 @@ fun SearchScreen(
 ) {
     val suggestions by viewModel.suggestions.collectAsStateWithLifecycle()
     val results = viewModel.apps.collectAsLazyPagingItems()
+    val query by viewModel.query.collectAsStateWithLifecycle()
+    val filter by viewModel.filter.collectAsStateWithLifecycle()
 
     val onSearchCallback = remember<(String) -> Unit> { { query -> viewModel.search(query) } }
     val onFetchSuggestionsCallback =
@@ -104,7 +106,9 @@ fun SearchScreen(
         results = results,
         onSearch = onSearchCallback,
         onFetchSuggestions = onFetchSuggestionsCallback,
-        onFilter = { filter -> viewModel.filterResults(filter) },
+        isSearching = query != null,
+        filter = filter,
+        onFilter = { newFilter -> viewModel.filterResults(newFilter) },
         isAnonymous = viewModel.authProvider.isAnonymous,
         onNavigateTo = onNavigateTo
     )
@@ -116,6 +120,8 @@ private fun ScreenContent(
     results: LazyPagingItems<App> = emptyPagingItems(),
     onFetchSuggestions: (String) -> Unit = {},
     onSearch: (String) -> Unit = {},
+    isSearching: Boolean = false,
+    filter: SearchFilter = SearchFilter(),
     onFilter: (filter: SearchFilter) -> Unit = {},
     isAnonymous: Boolean = true,
     onNavigateTo: (Destination) -> Unit = {}
@@ -123,7 +129,6 @@ private fun ScreenContent(
     val activity = LocalActivity.current as? ComponentActivity
     val textFieldState = rememberTextFieldState()
     val searchBarState = rememberSearchBarState(initialValue = SearchBarValue.Expanded)
-    var isSearching by rememberSaveable { mutableStateOf(false) }
 
     val scaffoldNavigator = rememberListDetailPaneScaffoldNavigator<String>()
     val coroutineScope = rememberCoroutineScope()
@@ -141,11 +146,11 @@ private fun ScreenContent(
 
     fun onRequestSearch(query: String) {
         val trimmed = query.trim()
+        if (trimmed.isEmpty()) return
         if (textFieldState.text.toString() != trimmed) {
             textFieldState.setTextAndPlaceCursorAtEnd(trimmed)
         }
         onSearch(trimmed)
-        isSearching = true
         coroutineScope.launch { searchBarState.animateToCollapsed() }
     }
 
@@ -221,6 +226,7 @@ private fun ScreenContent(
                     .padding(vertical = dimensionResource(R.dimen.spacing_medium))
             ) {
                 FilterHeader(
+                    filter = filter,
                     isEnabled = isSearching && results.loadState.refresh is LoadState.NotLoading,
                     isAnonymous = isAnonymous,
                     onFilter = onFilter
@@ -317,11 +323,12 @@ private fun ScreenContent(
 
 @Composable
 private fun FilterHeader(
+    filter: SearchFilter,
     isAnonymous: Boolean = true,
     isEnabled: Boolean = true,
     onFilter: (filter: SearchFilter) -> Unit
 ) {
-    var activeFilter by rememberSaveable { mutableStateOf(SearchFilter()) }
+    val activeFilter = filter
 
     val filters = listOfNotNull(
         R.string.action_filter_rating,
@@ -336,12 +343,15 @@ private fun FilterHeader(
         FilterChip(
             enabled = isEnabled,
             onClick = {
-                activeFilter = when (filter) {
-                    R.string.details_free -> activeFilter.copy(isFree = !activeFilter.isFree)
-                    R.string.action_filter_no_ads -> activeFilter.copy(noAds = !activeFilter.noAds)
-                    else -> activeFilter.copy(noGMS = !activeFilter.noGMS)
-                }
-                onFilter(activeFilter)
+                onFilter(
+                    when (filter) {
+                        R.string.details_free -> activeFilter.copy(isFree = !activeFilter.isFree)
+                        R.string.action_filter_no_ads -> activeFilter.copy(
+                            noAds = !activeFilter.noAds
+                        )
+                        else -> activeFilter.copy(noGMS = !activeFilter.noGMS)
+                    }
+                )
             },
             label = { Text(text = stringResource(filter)) },
             selected = isSelected,
@@ -398,14 +408,15 @@ private fun FilterHeader(
                     DropdownMenuItem(
                         text = { Text(text = key) },
                         onClick = {
-                            activeFilter = when (filter) {
-                                R.string.action_filter_rating -> {
-                                    activeFilter.copy(minRating = value.toFloat())
-                                }
+                            onFilter(
+                                when (filter) {
+                                    R.string.action_filter_rating -> {
+                                        activeFilter.copy(minRating = value.toFloat())
+                                    }
 
-                                else -> activeFilter.copy(minInstalls = value.toLong())
-                            }
-                            onFilter(activeFilter)
+                                    else -> activeFilter.copy(minInstalls = value.toLong())
+                                }
+                            )
                             isExpanded = false
                         }
                     )

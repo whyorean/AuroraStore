@@ -39,11 +39,12 @@ import java.io.File
 import javax.inject.Inject
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.launch
 
 private const val TAG = "InstalledViewModel"
@@ -57,9 +58,6 @@ class InstalledViewModel @Inject constructor(
 ) : ViewModel() {
 
     private val blacklist = blacklistProvider.blacklist
-
-    private val _apps = MutableStateFlow<PagingData<App>>(PagingData.empty())
-    val apps = _apps.asStateFlow()
 
     private val _state = MutableStateFlow(loadSortFilterState(context, PREF_KEYS))
     val state = _state.asStateFlow()
@@ -105,30 +103,27 @@ class InstalledViewModel @Inject constructor(
         packages
     }
 
-    init {
-        viewModelScope.launch {
-            _state.collectLatest { state ->
-                val all = enrichedPackages.await()
-                val filteredSorted = all.applyFilter(state).applySort(state)
-                val chunks = filteredSorted.chunked(GenericPagingSource.DEFAULT_PAGE_SIZE)
-                manualPager(pageSize = GenericPagingSource.DEFAULT_PAGE_SIZE) { page ->
-                    val chunk = chunks.getOrNull(page - 1)
-                        ?: return@manualPager PageResult(emptyList<App>(), hasMore = false)
-                    // Play only enriches the rows: the list is the device's. Apps Play does not
-                    // know (sideloaded, F-Droid, removed) must still show, and so must everything
-                    // when the request fails, instead of an empty "no apps" page.
-                    val fromPlay = runCatchingCancellable {
-                        webPlayClient.apps.details(chunk.map { it.packageName })
-                    }.onFailure { Log.w(TAG, "Couldn't enrich installed apps from Play", it) }
-                        .getOrDefault(emptyList())
-                    PageResult(mergeWithLocal(chunk, fromPlay), hasMore = page < chunks.size)
-                }.flow
-                    .distinctUntilChanged()
-                    .cachedIn(viewModelScope)
-                    .collect { _apps.value = it }
-            }
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val apps: Flow<PagingData<App>> = _state
+        .flatMapLatest { state ->
+            val filteredSorted = enrichedPackages.await().applyFilter(state).applySort(state)
+            pagerFor(filteredSorted.chunked(GenericPagingSource.DEFAULT_PAGE_SIZE))
         }
-    }
+        .cachedIn(viewModelScope)
+
+    private fun pagerFor(chunks: List<List<InstalledAppMeta>>): Flow<PagingData<App>> =
+        manualPager(pageSize = GenericPagingSource.DEFAULT_PAGE_SIZE) { page ->
+            val chunk = chunks.getOrNull(page - 1)
+                ?: return@manualPager PageResult(emptyList<App>(), hasMore = false)
+            // Play only enriches the rows: the list is the device's. Apps Play does not
+            // know (sideloaded, F-Droid, removed) must still show, and so must everything
+            // when the request fails, instead of an empty "no apps" page.
+            val fromPlay = runCatchingCancellable {
+                webPlayClient.apps.details(chunk.map { it.packageName })
+            }.onFailure { Log.w(TAG, "Couldn't enrich installed apps from Play", it) }
+                .getOrDefault(emptyList())
+            PageResult(mergeWithLocal(chunk, fromPlay), hasMore = page < chunks.size)
+        }.flow
 
     fun favourite(apps: List<App>) {
         viewModelScope.launch(Dispatchers.IO) {

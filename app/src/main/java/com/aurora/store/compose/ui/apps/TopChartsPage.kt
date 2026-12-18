@@ -41,7 +41,9 @@ import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.data.model.ViewState
 import com.aurora.store.data.model.ViewState.Loading.getDataAs
+import com.aurora.store.viewmodel.topchart.ChartKey
 import com.aurora.store.viewmodel.topchart.TopChartViewModel
+import com.aurora.store.viewmodel.topchart.stateOf
 
 @Composable
 internal fun TopChartsContent(
@@ -64,7 +66,8 @@ internal fun TopChartsContent(
     val chartType = if (pageType == 1) ContentType.GAME else ContentType.APPLICATION
     var selectedIndex by rememberSaveable { mutableIntStateOf(0) }
     val selectedChart = charts[selectedIndex]
-    val state by viewModel.state.collectAsStateWithLifecycle()
+    val states by viewModel.states.collectAsStateWithLifecycle()
+    val state = states.stateOf(ChartKey(chartType, selectedChart))
     val cluster = state.getDataAs<StreamCluster?>()
     val listState = rememberLazyListState()
 
