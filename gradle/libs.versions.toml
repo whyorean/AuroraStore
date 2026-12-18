@@ -15,6 +15,10 @@ biometric = "1.1.0"
 browser = "1.10.0"
 coil = "3.6.3"
 composeBom = "2026.06.01"
+# 1.5.0-alpha24 is the last material3 1.5 build that allows minSdk 23: the
+# stable 1.5.0 (like Compose 1.13) needs minSdk 24. The app uses 1.5 APIs
+# (MaterialExpressiveTheme, ContainedLoadingIndicator, AppBarWithSearch), so
+# moving to a stable release means dropping Android 6 first.
 composeMaterial = "1.5.0-alpha24"
 core = "1.19.1"
 espresso = "3.7.0"

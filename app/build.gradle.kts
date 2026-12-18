@@ -26,6 +26,25 @@ val lastCommitTimestamp = providers.exec {
     commandLine("git", "log", "-1", "--format=%ct")
 }.standardOutput.asText.map { it.trim() }
 
+// signing.properties (git-ignored) at the repository root; without it release and nightly
+// APKs are unsigned. STORE_PASSWORD falls back to KEY_PASSWORD: older files lack it.
+val signingProperties: File = rootProject.file("signing.properties")
+
+fun buildsReleaseApk(task: String): Boolean {
+    val name = task.substringAfterLast(':').lowercase()
+    return "release" in name || "nightly" in name || name in setOf("assemble", "build", "bundle")
+}
+
+val injectedSigning = gradle.startParameter.projectProperties
+    .containsKey("android.injected.signing.store.file")
+
+if (!signingProperties.exists() &&
+    !injectedSigning &&
+    gradle.startParameter.taskNames.any(::buildsReleaseApk)
+) {
+    logger.warn("No ${signingProperties.path}: release and nightly APKs will be unsigned.")
+}
+
 java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(21)
@@ -77,16 +96,19 @@ configure<ApplicationExtension> {
     }
 
     signingConfigs {
-        if (File("signing.properties").exists()) {
+        if (signingProperties.exists()) {
             create("release") {
                 val properties = Properties().apply {
-                    File("signing.properties").inputStream().use { load(it) }
+                    signingProperties.inputStream().use { load(it) }
                 }
 
-                keyAlias = properties["KEY_ALIAS"] as String
-                keyPassword = properties["KEY_PASSWORD"] as String
-                storeFile = file(properties["STORE_FILE"] as String)
-                storePassword = properties["KEY_PASSWORD"] as String
+                fun required(key: String): String = properties.getProperty(key)
+                    ?: throw GradleException("${signingProperties.path} has no $key")
+
+                keyAlias = required("KEY_ALIAS")
+                keyPassword = required("KEY_PASSWORD")
+                storeFile = file(required("STORE_FILE"))
+                storePassword = properties.getProperty("STORE_PASSWORD") ?: keyPassword
             }
         }
         create("aosp") {
@@ -107,7 +129,7 @@ configure<ApplicationExtension> {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            if (File("signing.properties").exists()) {
+            if (signingProperties.exists()) {
                 signingConfig = signingConfigs.getByName("release")
             }
         }
