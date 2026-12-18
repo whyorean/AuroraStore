@@ -31,6 +31,7 @@ import androidx.core.net.toUri
 import com.aurora.Constants
 import com.aurora.store.ComposeActivity
 import com.aurora.store.R
+import com.aurora.store.compose.navigation.NavigationToken.putScreen
 import com.aurora.store.compose.navigation.Screen
 import java.io.File
 
@@ -173,8 +174,6 @@ fun Context.isDomainVerified(domain: String): Boolean = when {
 }
 
 fun Context.navigate(screen: Screen) {
-    val intent = Intent(this, ComposeActivity::class.java).apply {
-        putExtra(Screen.PARCEL_KEY, screen)
-    }
+    val intent = Intent(this, ComposeActivity::class.java).putScreen(this, screen)
     startActivity(intent)
 }

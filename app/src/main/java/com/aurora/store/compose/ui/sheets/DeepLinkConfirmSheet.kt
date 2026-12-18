@@ -99,12 +99,11 @@ fun DeepLinkConfirmSheet(
                     text = stringResource(R.string.confirm_deeplink_sheet_message),
                     style = MaterialTheme.typography.bodyMedium
                 )
+                // In full: an ellipsis could hide the part of a look-alike id that differs
                 Text(
                     text = targetLabel,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    color = MaterialTheme.colorScheme.primary
                 )
                 if (!sourceLabel.isNullOrBlank()) {
                     Text(

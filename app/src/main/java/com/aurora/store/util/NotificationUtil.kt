@@ -22,6 +22,7 @@ import androidx.core.content.getSystemService
 import com.aurora.Constants
 import com.aurora.store.ComposeActivity
 import com.aurora.store.R
+import com.aurora.store.compose.navigation.NavigationToken.putScreen
 import com.aurora.store.compose.navigation.Screen
 import com.aurora.store.data.activity.InstallActivity
 import com.aurora.store.data.helper.DownloadHelper
@@ -657,12 +658,11 @@ object NotificationUtil {
     private fun getContentIntentForDetails(context: Context, packageName: String): PendingIntent? {
         val tab = Preferences.getInteger(context, Preferences.PREFERENCE_DEFAULT_SELECTED_TAB)
         val main = Intent(context, ComposeActivity::class.java).apply {
-            putExtra(Screen.PARCEL_KEY, Screen.Main(tab) as android.os.Parcelable)
+            putScreen(context, Screen.Main(tab))
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         }
-        val details = Intent(context, ComposeActivity::class.java).apply {
-            putExtra(Screen.PARCEL_KEY, Screen.AppDetails(packageName) as android.os.Parcelable)
-        }
+        val details = Intent(context, ComposeActivity::class.java)
+            .putScreen(context, Screen.AppDetails(packageName))
         return PendingIntentCompat.getActivities(
             context,
             packageName.hashCode().absoluteValue,
@@ -674,7 +674,7 @@ object NotificationUtil {
 
     private fun getContentIntentForMain(context: Context, initialTab: Int): PendingIntent? {
         val intent = Intent(context, ComposeActivity::class.java).apply {
-            putExtra(Screen.PARCEL_KEY, Screen.Main(initialTab) as android.os.Parcelable)
+            putScreen(context, Screen.Main(initialTab))
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         }
         return PendingIntentCompat.getActivity(

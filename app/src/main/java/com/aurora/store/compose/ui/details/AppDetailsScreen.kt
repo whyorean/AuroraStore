@@ -78,6 +78,7 @@ import com.aurora.store.compose.composable.StreamCarousel
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.TrackerUpdateWarningDialog
 import com.aurora.store.compose.navigation.Destination
+import com.aurora.store.compose.navigation.NavigationToken.putScreen
 import com.aurora.store.compose.navigation.Screen
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
@@ -254,7 +255,7 @@ fun AppDetailsScreen(
                     onFetchTopChart = viewModel::topChartCluster,
                     onForceRestart = {
                         val intent = Intent(context, ComposeActivity::class.java)
-                            .putExtra("packageName", packageName)
+                            .putScreen(context, Screen.AppDetails(packageName))
                         ProcessPhoenix.triggerRebirth(context, intent)
                     }
                 )

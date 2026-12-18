@@ -81,18 +81,10 @@
                 <category android:name="android.intent.category.LAUNCHER" />
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.SEND" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <data android:mimeType="text/plain" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.SHOW_APP_INFO" />
-            </intent-filter>
         </activity>
 
-        <!-- Confirmation gate for external app-listing deep links (market:// & play.google.com) -->
+        <!-- Confirmation gate for every external way into a listing: market:// & play.google.com
+             links, shared links and SHOW_APP_INFO -->
         <activity
             android:name=".DeepLinkConfirmActivity"
             android:excludeFromRecents="true"
@@ -118,6 +110,15 @@
                 <data android:scheme="https" />
                 <data android:host="market.android.com" />
                 <data android:host="play.google.com" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SHOW_APP_INFO" />
             </intent-filter>
         </activity>
 

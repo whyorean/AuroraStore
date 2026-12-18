@@ -10,17 +10,21 @@ import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.fragment.app.FragmentActivity
+import com.aurora.extensions.getPackageName
+import com.aurora.store.compose.navigation.NavigationToken.putScreen
 import com.aurora.store.compose.navigation.Screen
 import com.aurora.store.compose.theme.AuroraTheme
 import com.aurora.store.compose.ui.sheets.DeepLinkConfirmSheet
 import com.aurora.store.util.Preferences
 
 /**
- * Translucent trampoline that gates external [Intent.ACTION_VIEW] app/developer listing deep links
- * (market:// and play.google.com links). These are the vector ads exploit to launch Aurora into a
- * listing without intent, so a Play Store-style confirmation sheet is shown floating over the
- * launching app before forwarding to [ComposeActivity]. When the user has opted out, or the intent
- * doesn't resolve to a listing, it forwards immediately without prompting.
+ * Translucent trampoline that gates every external way into a listing: [Intent.ACTION_VIEW]
+ * market:// and play.google.com links, shared links ([Intent.ACTION_SEND]) and
+ * [Intent.ACTION_SHOW_APP_INFO]. These are the vector ads exploit to launch Aurora into a listing
+ * without intent, so a Play Store-style confirmation sheet is shown floating over the launching
+ * app before forwarding to [ComposeActivity], which honours only screens this app asked for.
+ * When the user has opted out, or the intent doesn't resolve to a listing, it forwards
+ * immediately without prompting.
  */
 class DeepLinkConfirmActivity : FragmentActivity() {
 
@@ -51,26 +55,21 @@ class DeepLinkConfirmActivity : FragmentActivity() {
     }
 
     /**
-     * Resolves the listing requested by the incoming ACTION_VIEW intent, or null when the intent
-     * carries no id. The action keyword ("details", "dev" or "developer") is the last path segment
-     * for play.google.com links and the host for market:// links. Both "dev" and "developer" links
-     * may carry either a numeric developer id (curated developer stream) or a developer name
-     * (publisher search), so the id is parsed to decide which one to open.
+     * Resolves the listing the incoming intent asks for, or null when it names none (see
+     * [listingFor]). Anything unreadable in the intent counts as naming none.
      */
-    private fun resolveDeepLink(): Screen? {
-        if (intent.action != Intent.ACTION_VIEW) return null
-
-        val data = intent.data ?: return null
-        val id = data.getQueryParameter("id") ?: return null
-        return when (data.lastPathSegment ?: data.host) {
-            "dev", "developer" -> when {
-                id.toLongOrNull() != null -> Screen.DevProfile(id)
-                else -> Screen.PublisherProfile(id)
+    private fun resolveDeepLink(): Screen? = runCatching {
+        when (intent.action) {
+            Intent.ACTION_VIEW -> intent.data?.let { data ->
+                listingFor(data.lastPathSegment ?: data.host, data.getQueryParameter("id"))
             }
 
-            else -> Screen.AppDetails(id)
+            Intent.ACTION_SEND, Intent.ACTION_SHOW_APP_INFO ->
+                listingFor("details", intent.getPackageName())
+
+            else -> null
         }
-    }
+    }.getOrNull()
 
     /**
      * Best-effort human-readable name of the app that fired the intent, derived from the activity
@@ -78,6 +77,10 @@ class DeepLinkConfirmActivity : FragmentActivity() {
      * Returns null when no referrer is available.
      */
     private fun resolveReferrerLabel(): String? {
+        // getReferrer() returns EXTRA_REFERRER first, which is whatever the caller wrote: drop it,
+        // so the label names the package the system saw start this activity
+        intent.removeExtra(Intent.EXTRA_REFERRER)
+        intent.removeExtra(Intent.EXTRA_REFERRER_NAME)
         val ref = referrer ?: return null
         val pkg = if (ref.scheme == "android-app") ref.host else null
         if (pkg != null) {
@@ -93,7 +96,7 @@ class DeepLinkConfirmActivity : FragmentActivity() {
     private fun forwardToAurora(target: Screen?) {
         startActivity(
             Intent(this, ComposeActivity::class.java).apply {
-                target?.let { putExtra(Screen.PARCEL_KEY, it) }
+                target?.let { putScreen(this@DeepLinkConfirmActivity, it) }
                 // Start ComposeActivity fresh so the parcel is honoured even when Aurora is already
                 // running; without this a reused instance keeps its current screen. Mirrors the
                 // deep-link PendingIntents in NotificationUtil.
