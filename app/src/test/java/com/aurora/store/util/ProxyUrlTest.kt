@@ -28,4 +28,21 @@ class ProxyUrlTest {
     fun rejectsPortsThatOverflowInt() {
         assertThat(CommonUtil.parseProxyUrl("http://127.0.0.1:12345678901")).isNull()
     }
+
+    @Test
+    fun passwordsMayContainColonsAndAts() {
+        val info = CommonUtil.parseProxyUrl("http://me:p:a@ss@host:3128")!!
+
+        assertThat(info.proxyUser).isEqualTo("me")
+        assertThat(info.proxyPassword).isEqualTo("p:a@ss")
+        assertThat(info.host).isEqualTo("host")
+    }
+
+    @Test
+    fun percentEncodedCredentialsAreDecoded() {
+        val info = CommonUtil.parseProxyUrl("http://me%40x:p%3As@host:3128")!!
+
+        assertThat(info.proxyUser).isEqualTo("me@x")
+        assertThat(info.proxyPassword).isEqualTo("p:s")
+    }
 }

@@ -44,6 +44,8 @@ object OkHttpClientModule {
     private const val TAG = "HttpClient"
     private const val INVALID_HOST = "invalid-proxy.invalid"
 
+    internal const val UNMATCHABLE_PIN = "sha256/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+
     private const val CERT_BEGIN = "-----BEGIN CERTIFICATE-----"
     private const val CERT_END = "-----END CERTIFICATE-----"
 
@@ -80,7 +82,9 @@ object OkHttpClientModule {
     fun providesOkHttpClientInstance(
         certificatePinner: CertificatePinner,
         proxy: Proxy?,
-        cache: Cache
+        cache: Cache,
+        @ApplicationContext context: Context,
+        json: Json
     ): OkHttpClient {
         val okHttpClientBuilder = OkHttpClient().newBuilder()
             .cache(cache)
@@ -97,6 +101,18 @@ object OkHttpClientModule {
             okHttpClientBuilder.certificatePinner(certificatePinner)
         }
 
+        // SOCKS takes its credentials from the JVM Authenticator set with the proxy; an HTTP
+        // proxy only gets them through OkHttp's own
+        if (proxy?.type() == Proxy.Type.HTTP) {
+            storedProxyInfo(context, json)?.let { info ->
+                val user = info.proxyUser
+                val password = info.proxyPassword
+                if (!user.isNullOrBlank() && !password.isNullOrBlank()) {
+                    okHttpClientBuilder.proxyAuthenticator(proxyAuthenticator(user, password))
+                }
+            }
+        }
+
         return okHttpClientBuilder.build()
     }
 
@@ -104,8 +120,7 @@ object OkHttpClientModule {
     @Singleton
     fun providesCertificatePinnerInstance(@ApplicationContext context: Context): CertificatePinner {
         // Google needs special handling, see: https://pki.goog/faq/#faq-27
-        val googleRootCerts = getGoogleRootCertHashes(context).map { "sha256/$it" }
-            .toTypedArray()
+        val googleRootCerts = googlePins(getGoogleRootCertHashes(context))
 
         return CertificatePinner.Builder()
             .add("**.googleapis.com", *googleRootCerts)
@@ -121,9 +136,7 @@ object OkHttpClientModule {
     fun providesProxyInstance(@ApplicationContext context: Context, json: Json): Proxy? {
         val proxyInfoString = Preferences.getString(context, PREFERENCE_PROXY_INFO)
         if (proxyInfoString.isNotBlank() && proxyInfoString != "{}") {
-            val proxyInfo = runCatching { json.decodeFromString<ProxyInfo>(proxyInfoString) }
-                .getOrNull()
-                ?.takeIf { it.port in 1..65535 && it.host.isNotBlank() }
+            val proxyInfo = storedProxyInfo(context, json)
             if (proxyInfo == null) {
                 // Fail closed: the user asked for a proxy, so never fall back to a direct
                 // connection (that would leak their IP). Point at an unresolvable host so
@@ -157,6 +170,18 @@ object OkHttpClientModule {
         }
     }
 
+    /**
+     * The stored proxy, or null when there is none or it is invalid. Must never throw: this
+     * runs while Hilt builds the OkHttpClient in Application.onCreate.
+     */
+    private fun storedProxyInfo(context: Context, json: Json): ProxyInfo? {
+        val proxyInfoString = Preferences.getString(context, PREFERENCE_PROXY_INFO)
+        if (proxyInfoString.isBlank() || proxyInfoString == "{}") return null
+        return runCatching { json.decodeFromString<ProxyInfo>(proxyInfoString) }
+            .getOrNull()
+            ?.takeIf { it.port in 1..65535 && it.host.isNotBlank() }
+    }
+
     @Provides
     @Singleton
     fun providesCacheDir(@ApplicationContext context: Context): Cache {
@@ -167,6 +192,17 @@ object OkHttpClientModule {
             directory = File(context.cacheDir, "http_cache_v2"),
             maxSize = 100L * 1024 * 1024
         )
+    }
+
+    /**
+     * Pins for Google's hosts from the bundled roots' hashes. When none could be read, an
+     * unmatchable pin rather than none: no pins would mean no pinning, silently.
+     */
+    internal fun googlePins(hashes: List<String>): Array<String> = if (hashes.isEmpty()) {
+        Log.e(TAG, "No Google root pins could be read, Google hosts will fail to connect")
+        arrayOf(UNMATCHABLE_PIN)
+    } else {
+        hashes.map { "sha256/$it" }.toTypedArray()
     }
 
     private fun getGoogleRootCertHashes(context: Context): List<String> = try {

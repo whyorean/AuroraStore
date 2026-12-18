@@ -86,15 +86,18 @@ object CommonUtil {
         }
     }
 
+    private fun String.percentDecoded(): String =
+        runCatching { java.net.URLDecoder.decode(replace("+", "%2B"), "UTF-8") }.getOrDefault(this)
+
     fun parseProxyUrl(proxyUrl: String): ProxyInfo? {
-        val pattern = """^(https?|socks5?)://(?:([^\s:@]+):([^\s:@]+)@)?([^\s:@]+):(\d+)$"""
+        val pattern = """^(https?|socks5?)://(?:([^\s:@]+):(\S+)@)?([^\s:@]+):(\d+)$"""
         val match = pattern.toRegex().find(proxyUrl)
 
         return when {
             match != null -> {
                 val protocol = match.groupValues[1].uppercase()
-                val username = match.groupValues[2]
-                val password = match.groupValues[3]
+                val username = match.groupValues[2].percentDecoded()
+                val password = match.groupValues[3].percentDecoded()
                 val url = match.groupValues[4]
                 val port = match.groupValues[5].toIntOrNull()?.takeIf { it in 1..65535 }
 
