@@ -6,6 +6,9 @@
 
 package com.aurora.store.compose.ui.details.composable
 
+import android.content.res.Configuration
+import android.icu.text.CompactDecimalFormat
+import android.os.Build
 import android.text.format.Formatter
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -13,6 +16,8 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
@@ -36,7 +41,10 @@ import com.aurora.store.util.CommonUtil
 fun Tags(app: App) {
     val context = LocalContext.current
 
-    val installsLabel = CommonUtil.addDiPrefix(app.installs)
+    val configuration = LocalConfiguration.current
+    val installsLabel = remember(app.installs, configuration) {
+        compactInstalls(app.installs, configuration)
+    }?.let { stringResource(R.string.details_downloads, it) }
     val averageRating = if (app.labeledRating == "0.0" || app.labeledRating.isBlank()) {
         null
     } else {
@@ -70,6 +78,17 @@ fun Tags(app: App) {
             TagListItem(label = label!!, painter = painterResource(tags.getValue(label)))
         }
     }
+}
+
+private fun compactInstalls(installs: Long, configuration: Configuration): String? = when {
+    installs < 1 -> null
+
+    Build.VERSION.SDK_INT >= Build.VERSION_CODES.N ->
+        CompactDecimalFormat
+            .getInstance(configuration.locales[0], CompactDecimalFormat.CompactStyle.SHORT)
+            .format(installs)
+
+    else -> CommonUtil.addDiPrefix(installs)
 }
 
 @PreviewWrapper(ThemePreviewProvider::class)

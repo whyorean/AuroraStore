@@ -481,7 +481,6 @@
     <string name="account_refresh_all">모든 계정 새로고침</string>
     <string name="account_refresh_done">모든 계정 새로고침 완료</string>
     <string name="action_install_all">모두 설치</string>
-    <string name="action_switch_account">계정 전환</string>
     <string name="action_retry">재시도</string>
     <string name="action_view_on_play">Play Store에서 보기</string>
     <string name="details_review_comment_hint">경험을 설명해 주세요 (선택)</string>

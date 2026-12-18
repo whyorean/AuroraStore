@@ -521,7 +521,6 @@
     <string name="account_add_google">Pierakstīties ar Google</string>
     <string name="account_add_anonymous">Pievienot anonīmu kontu</string>
     <string name="account_set_default_title">Pārslēgt noklusējuma kontu?</string>
-    <string name="action_switch_account">Pārslēgt kontu</string>
     <string name="pref_ui_theme">Izskats</string>
     <string name="pref_theme_style_light">Gaišs</string>
     <string name="pref_theme_style_dark">Tumšs</string>

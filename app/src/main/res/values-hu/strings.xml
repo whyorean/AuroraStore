@@ -611,7 +611,6 @@
     <string name="account_refresh_done">Az összes fiók frissítve lett</string>
     <string name="account_switch_failed">A fiók frissítése sikertelen, ezért az alapértelmezett fiók nem változott.</string>
     <string name="account_add_failed">A fiók hozzáadása sikertelen. Próbálja újra.</string>
-    <string name="action_switch_account">Fiókváltás</string>
     <plurals name="account_count">
         <item quantity="one">Összesen %1$d fiók</item>
         <item quantity="other">Összesen %1$d fiók</item>

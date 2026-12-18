@@ -86,9 +86,21 @@ fun AppDetailsMenu(
                 enabled = canManualDownload && !state.inProgress()
             )
             DropdownMenuItem(
-                text = { Text(text = stringResource(R.string.action_switch_account)) },
+                text = {
+                    Text(
+                        text = stringResource(
+                            if (state is AppState.Updatable) {
+                                R.string.action_update_other_account
+                            } else {
+                                R.string.action_install_other_account
+                            }
+                        )
+                    )
+                },
                 onClick = { onClick(MenuItem.INSTALL_OTHER_ACCOUNT) },
-                enabled = canUseOtherAccount && !state.inProgress()
+                enabled = canUseOtherAccount &&
+                    !state.inProgress() &&
+                    state !is AppState.Installed
             )
             DropdownMenuItem(
                 text = { Text(text = stringResource(R.string.action_info)) },

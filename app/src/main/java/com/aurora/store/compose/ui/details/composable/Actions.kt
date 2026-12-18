@@ -6,6 +6,7 @@
 
 package com.aurora.store.compose.ui.details.composable
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -32,6 +33,7 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import com.aurora.extensions.isWindowCompact
 import com.aurora.store.R
 import com.aurora.store.compose.preview.ThemePreviewProvider
+import com.aurora.store.data.model.AppState
 
 /**
  * Composable to display primary and secondary actions available for the app, supposed to be used
@@ -92,6 +94,16 @@ fun Actions(
             )
         }
     }
+}
+
+@StringRes
+internal fun progressActionLabel(state: AppState): Int? = when (state) {
+    AppState.Queued -> R.string.status_queued
+    AppState.Purchasing -> R.string.preparing_to_download
+    is AppState.Downloading -> R.string.status_downloading
+    AppState.Verifying -> R.string.status_verifying
+    is AppState.Installing -> R.string.status_installing
+    else -> null
 }
 
 @PreviewWrapper(ThemePreviewProvider::class)

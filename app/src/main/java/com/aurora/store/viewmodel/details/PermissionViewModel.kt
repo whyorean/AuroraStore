@@ -56,33 +56,23 @@ class PermissionViewModel @AssistedInject constructor(
     }
 
     private suspend fun fetchPermissions() {
-        // Bail out if this is not a known permission for the OS
-        val infos = permissions.mapNotNull { permission ->
+        val requested = permissions.distinct()
+        val infos = requested.mapNotNull { permission ->
             getPermissionInfo(permission)?.let { info -> permission to info }
         }.toMap()
-        val newPermissions = PackageUtil.getNewPermissions(
-            context,
-            packageName,
-            infos.keys.toList()
-        ).toSet()
+        val newPermissions = PackageUtil.getNewPermissions(context, packageName, requested).toSet()
 
         val platformGroups = platformGroupsOf(infos.keys)
-        _groups.value = infos.keys
-            .groupBy { permission ->
-                platformGroups[permission]?.let { it to true }
-                    ?: fallbackGroupOf(infos.getValue(permission))
-            }
-            .map { (key, members) ->
-                key to Group(key.first, members.sortedByDescending { it in newPermissions })
-            }
-            .sortedWith(
-                compareByDescending<Pair<Pair<String, Boolean>, Group>> { (_, group) ->
-                    group.permissions.any { it in newPermissions }
+        _groups.value = groupPermissions(
+            permissions = requested,
+            newPermissions = newPermissions,
+            groupOf = { permission ->
+                infos[permission]?.let { info ->
+                    platformGroups[permission]?.let { it to true } ?: fallbackGroupOf(info)
                 }
-                    .thenByDescending { (key, _) -> key.second }
-                    .thenBy { (key, _) -> key.first }
-            )
-            .map { it.second }
+            },
+            unknownLabel = context.getString(R.string.permission_group_unknown)
+        )
         _newPermissions.value = newPermissions
         _permissionsInfo.value = infos
     }
@@ -132,5 +122,43 @@ class PermissionViewModel @AssistedInject constructor(
 
     private companion object {
         const val UNDEFINED_GROUP = "android.permission-group.UNDEFINED"
+    }
+}
+
+internal fun groupPermissions(
+    permissions: List<String>,
+    newPermissions: Set<String>,
+    groupOf: (String) -> Pair<String, Boolean>?,
+    unknownLabel: String
+): List<PermissionViewModel.Group> {
+    val keys = permissions.distinct().associateWith(groupOf)
+    val unknown = keys.filterValues { it == null }.keys.toList()
+
+    val known = keys.mapNotNull { (permission, key) -> key?.let { permission to it } }
+        .groupBy({ it.second }, { it.first })
+        .entries
+        .sortedWith(
+            compareByDescending<Map.Entry<Pair<String, Boolean>, List<String>>> { entry ->
+                entry.value.any { it in newPermissions }
+            }
+                .thenByDescending { it.key.second }
+                .thenBy { it.key.first }
+        )
+        .map { (key, members) ->
+            PermissionViewModel.Group(
+                key.first,
+                members.sortedByDescending {
+                    it in newPermissions
+                }
+            )
+        }
+
+    return if (unknown.isEmpty()) {
+        known
+    } else {
+        known + PermissionViewModel.Group(
+            unknownLabel,
+            unknown.sortedByDescending { it in newPermissions }
+        )
     }
 }

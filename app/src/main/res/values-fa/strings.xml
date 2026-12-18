@@ -313,7 +313,6 @@
     <string name="action_buy">خرید به قیمت %1$s</string>
     <string name="action_install_all">نصب همه</string>
     <string name="action_install_microG">نصب بستهٔ microG</string>
-    <string name="action_switch_account">تغییر حساب</string>
     <string name="action_retry">تلاش دوباره</string>
     <string name="details_compatibility_title">سازگاری</string>
     <string name="action_unarchive">خارج کردن از بایگانی</string>

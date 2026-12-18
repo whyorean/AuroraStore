@@ -611,7 +611,6 @@
     <string name="account_refresh_done">Alle Konten wurden aktualisiert</string>
     <string name="account_switch_failed">Das Konto konnte nicht aktualisiert werden, daher wurde die Standardeinstellung nicht geändert.</string>
     <string name="account_add_failed">Das Konto konnte nicht hinzugefügt werden. Bitte versuche es erneut.</string>
-    <string name="action_switch_account">Konto wechseln</string>
     <plurals name="account_count">
         <item quantity="one">Insgesamt %1$d Konto</item>
         <item quantity="other">Insgesamt %1$d Konten</item>

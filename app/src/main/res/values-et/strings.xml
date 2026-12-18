@@ -611,7 +611,6 @@
     <string name="account_refresh_done">Kõik kasutajakontod on värskendatud</string>
     <string name="account_switch_failed">Selle kasutajakonto värskendamine ei õnnestunud, seega vaikimisi väärtus jäi muutmata.</string>
     <string name="account_add_failed">Selle kasutajakonto lisamine ei õnnestunud. Palun proovi uuesti.</string>
-    <string name="action_switch_account">Vaheta kasutajakontot</string>
     <plurals name="account_count">
         <item quantity="one">Kokku %1$d kasutajakonto</item>
         <item quantity="other">Kokku %1$d kasutajakontot</item>

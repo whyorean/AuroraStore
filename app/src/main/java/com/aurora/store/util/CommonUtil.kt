@@ -20,13 +20,14 @@ object CommonUtil {
     private val diPrefixes: Map<Int, String> = hashMapOf(
         Pair(0, ""),
         Pair(1, ""),
-        Pair(3, " K"),
-        Pair(6, " M"),
-        Pair(9, " B")
+        Pair(3, "K"),
+        Pair(6, "M"),
+        Pair(9, "B")
     )
 
+    /** [value] shortened to "1B", "100K" and so on; null when it is unknown (0). */
     fun addDiPrefix(value: Long): String? {
-        if (value <= 1L) return null
+        if (value < 1L) return null
         var tempValue = value
         var order = 0
         while (tempValue >= 1000.0) {

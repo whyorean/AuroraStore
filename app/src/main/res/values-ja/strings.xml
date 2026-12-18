@@ -489,7 +489,6 @@
     <string name="account_add_failed">アカウントの追加が失敗しました。もう一度試してください。</string>
     <string name="action_buy">%1$sで購入する</string>
     <string name="action_install_all">すべてをインストールする</string>
-    <string name="action_switch_account">アカウントを切り替える</string>
     <string name="action_retry">再試行する</string>
     <string name="action_view_on_play">Playストアで表示する</string>
     <string name="details_review_delete">削除する</string>

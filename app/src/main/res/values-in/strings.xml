@@ -601,7 +601,6 @@
     <string name="account_refresh_done">Semua akun berhasil disegarkan</string>
     <string name="account_switch_failed">Tidak dapat menyegarkan akun itu, jadi akun default tidak diubah.</string>
     <string name="account_add_failed">Tidak dapat menambahkan akun itu. Harap coba lagi.</string>
-    <string name="action_switch_account">Ganti akun</string>
     <plurals name="account_count">
         <item quantity="other">Total %1$d akun</item>
     </plurals>

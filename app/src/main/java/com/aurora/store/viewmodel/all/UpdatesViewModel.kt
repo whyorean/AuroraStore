@@ -97,9 +97,12 @@ class UpdatesViewModel @Inject constructor(
         viewModelScope.launch { updateHelper.unignore(packageName) }
     }
 
-    fun download(update: Update) {
+    fun download(update: Update, accountId: String? = null) {
         viewModelScope.launch {
-            if (hasSpaceFor(listOf(update), update.displayName)) {
+            if (!hasSpaceFor(listOf(update), update.displayName)) return@launch
+            if (accountId != null) {
+                downloadHelper.enqueueUpdate(update, accountId)
+            } else {
                 downloadHelper.enqueueUpdate(update)
             }
         }

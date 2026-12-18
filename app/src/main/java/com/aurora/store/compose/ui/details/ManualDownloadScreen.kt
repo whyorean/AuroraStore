@@ -93,17 +93,7 @@ fun ManualDownloadScreen(
         versions = versions,
         lookupInProgress = lookupInProgress,
         onLookup = viewModel::lookupVersions,
-        onRequestInstall = { versionCode ->
-            val requestedApp = app!!.copy(
-                versionCode = versionCode,
-                dependencies = app!!.dependencies.copy(
-                    dependentLibraries = app!!.dependencies.dependentLibraries.map { lib ->
-                        lib.copy(versionCode = versionCode)
-                    }
-                )
-            )
-            onRequestInstall(requestedApp)
-        }
+        onRequestInstall = { versionCode -> onRequestInstall(app!!.atVersion(versionCode)) }
     )
 }
 

@@ -460,7 +460,6 @@
     <string name="action_buy">Køb @ %1$s</string>
     <string name="action_install_all">Installer alle</string>
     <string name="action_install_microG">Installer microG-samling</string>
-    <string name="action_switch_account">Skift konto</string>
     <string name="action_retry">Prøv igen</string>
     <string name="action_update_anyway">Opdater alligevel</string>
     <string name="action_view_on_play">Se i Play Butik</string>

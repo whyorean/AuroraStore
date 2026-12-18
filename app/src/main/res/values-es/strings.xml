@@ -621,7 +621,6 @@
     <string name="account_refresh_done">Todas las cuentas actualizadas</string>
     <string name="account_switch_failed">No se pudo actualizar esa cuenta, así que la predeterminada no se cambió.</string>
     <string name="account_add_failed">No se pudo añadir esa cuenta. Por favor, inténtalo de nuevo.</string>
-    <string name="action_switch_account">Cambiar de cuenta</string>
     <plurals name="account_count">
         <item quantity="one">Total: %1$d cuenta</item>
         <item quantity="many">Total: %1$d cuentas</item>

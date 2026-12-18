@@ -115,9 +115,9 @@ fun MainScreen(
     }
     var appUpdateTarget by remember { mutableStateOf<Update?>(null) }
     var trackerWarning by remember {
-        mutableStateOf<Pair<Update, List<ExodusTracker>>?>(null)
+        mutableStateOf<Pair<UpdateRequest, List<ExodusTracker>>?>(null)
     }
-    var permissionWarning by remember { mutableStateOf<Update?>(null) }
+    var permissionWarning by remember { mutableStateOf<UpdateRequest?>(null) }
     var storageWarning by remember { mutableStateOf<StorageRequirement?>(null) }
     val checkingJobs = remember { mutableStateMapOf<String, Job>() }
 
@@ -146,30 +146,40 @@ fun MainScreen(
         }
     }
 
-    fun performUpdate(update: Update) {
+    fun performUpdate(request: UpdateRequest) {
+        val update = request.update
         if (update.fileList.requiresObbDir() && !context.canWriteObbs()) {
             checkingJobs.remove(update.packageName)
             onNavigateTo(
                 Destination.PermissionRationale(obbPermissions)
             )
         } else {
-            updatesViewModel.download(update)
+            updatesViewModel.download(update, request.accountId)
         }
     }
 
-    fun checkTrackersThenUpdate(update: Update) {
+    fun checkTrackersThenUpdate(request: UpdateRequest) {
         if (!Preferences.getBoolean(context, PREFERENCE_UPDATES_WARN_TRACKERS, false)) {
-            performUpdate(update)
+            performUpdate(request)
             return
         }
+        val update = request.update
         checkingJobs[update.packageName] = coroutineScope.launch {
             val installedVc = PackageUtil.getInstalledVersionCode(context, update.packageName)
             val trackers = updatesViewModel.getNewTrackers(update.packageName, installedVc)
             if (trackers.isEmpty()) {
-                performUpdate(update)
+                performUpdate(request)
             } else {
-                trackerWarning = update to trackers
+                trackerWarning = request to trackers
             }
+        }
+    }
+
+    fun requestUpdate(request: UpdateRequest) {
+        if (warnPermissions && request.update.newPermissions.isNotEmpty()) {
+            permissionWarning = request
+        } else {
+            checkTrackersThenUpdate(request)
         }
     }
 
@@ -187,6 +197,7 @@ fun MainScreen(
         AppUpdateSheet(
             update = app,
             onDismiss = { appUpdateTarget = null },
+            onUpdateWith = { accountId -> requestUpdate(UpdateRequest(app, accountId)) },
             onNavigateTo = { destination ->
                 appUpdateTarget = null
                 onNavigateTo(destination)
@@ -294,13 +305,7 @@ fun MainScreen(
                         UpdatesScreen(
                             viewModel = updatesViewModel,
                             onNavigateTo = ::handleNavigation,
-                            onRequestUpdate = { update ->
-                                if (warnPermissions && update.newPermissions.isNotEmpty()) {
-                                    permissionWarning = update
-                                } else {
-                                    checkTrackersThenUpdate(update)
-                                }
-                            },
+                            onRequestUpdate = { update -> requestUpdate(UpdateRequest(update)) },
                             onRequestUpdateAll = { selectedUpdates ->
                                 val needsObb = selectedUpdates.any {
                                     it.fileList.requiresObbDir()
@@ -348,28 +353,27 @@ fun MainScreen(
         }
     }
 
-    permissionWarning?.let { update ->
+    permissionWarning?.let { request ->
         PermissionUpdateWarningDialog(
-            permissions = update.newPermissions,
+            permissions = request.update.newPermissions,
             onConfirm = {
                 permissionWarning = null
-                checkTrackersThenUpdate(update)
+                checkTrackersThenUpdate(request)
             },
             onDismiss = { permissionWarning = null }
         )
     }
 
-    trackerWarning?.let { (update, trackers) ->
+    trackerWarning?.let { (request, trackers) ->
         TrackerUpdateWarningDialog(
             trackers = trackers,
             onConfirm = {
-                val pending = update
                 trackerWarning = null
-                performUpdate(pending)
+                performUpdate(request)
             },
             onDismiss = {
                 trackerWarning = null
-                checkingJobs.remove(update.packageName)
+                checkingJobs.remove(request.update.packageName)
             }
         )
     }
@@ -385,3 +389,5 @@ fun MainScreen(
         )
     }
 }
+
+private data class UpdateRequest(val update: Update, val accountId: String? = null)

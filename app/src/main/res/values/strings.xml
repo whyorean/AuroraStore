@@ -89,7 +89,9 @@
     <string name="action_install">"Install"</string>
     <string name="action_install_all">"Install all"</string>
     <string name="action_install_microG">"Install microG Bundle"</string>
-    <string name="action_switch_account">Switch account</string>
+    <string name="action_install_other_account">Install with another account</string>
+    <string name="action_update_other_account">Update with another account</string>
+    <string name="account_binding_note">Later updates of this app will use the account you pick too. Pick the default account to undo this.</string>
     <string name="action_installations">"Installations"</string>
     <string name="action_installing">"Installing"</string>
     <string name="action_join">"Join"</string>
@@ -106,6 +108,7 @@
     <string name="action_restart">"Restart"</string>
     <string name="action_resume">"Resume"</string>
     <string name="action_retry">"Retry"</string>
+    <string name="action_scroll_down">Scroll down</string>
     <string name="action_search">"Search"</string>
     <string name="action_select_all">"Select all"</string>
     <string name="action_share">"Share"</string>
@@ -135,6 +138,7 @@
     <string name="details_dev_profile">"Developer profile"</string>
     <string name="details_dev_website">"Website"</string>
     <string name="details_free">"Free"</string>
+    <string name="details_downloads"><xliff:g id="count">%1$s</xliff:g>+ downloads</string>
     <string name="details_gsf_dependent">"Requires GSF"</string>
     <string name="details_more_about_app">"More about app"</string>
     <string name="details_no_ads">"No ads"</string>
@@ -151,6 +155,8 @@
     <string name="details_data_safety_share_none">The developer says this app doesn\'t share user data with other companies or organizations.</string>
     <string name="details_data_safety_title">Data safety</string>
     <string name="details_data_safety_subtitle">Data privacy and security practices declared by developer</string>
+    <string name="details_data_safety_unavailable">No information available</string>
+    <string name="details_data_safety_unavailable_desc">The developer hasn\'t declared what data this app collects or shares.</string>
     <string name="details_privacy">"Privacy"</string>
     <string name="details_ratings">"Rating and reviews"</string>
     <string name="details_reviews_empty">No reviews to show</string>
@@ -436,6 +442,8 @@
     <string name="permission_group_system">Android system</string>
     <string name="permission_group_google">Google</string>
     <string name="permission_group_other">Other</string>
+    <string name="permission_group_unknown">Not defined on this device</string>
+    <string name="permission_unknown_desc">Nothing installed on this device defines this permission, so Android has no description for it. Apps often define their own.</string>
     <string name="toast_beta_failed">Could not update beta enrollment</string>
     <string name="toast_beta_left">You left the beta program</string>
     <string name="toast_aas_token_failed">Could not generate AAS Token</string>

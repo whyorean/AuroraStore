@@ -496,7 +496,6 @@
     <string name="account_exists">Compte afegit</string>
     <string name="action_buy">Compra @ %1$s</string>
     <string name="action_install_all">Instal·la-ho tot</string>
-    <string name="action_switch_account">Canvia de compte</string>
     <string name="action_retry">Torna a provar</string>
     <string name="action_update_anyway">Actualitza igualment</string>
     <string name="action_view_on_play">Veure a la Play Store</string>

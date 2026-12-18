@@ -577,7 +577,6 @@
     <string name="account_add_failed">S’u shtua dot ajo llogari. Ju lutemi, riprovoni.</string>
     <string name="action_buy">Blini @ %1$s</string>
     <string name="action_install_all">Instaloji krejt</string>
-    <string name="action_switch_account">Ndërroni llogari</string>
     <string name="details_review_comment_hint">Përshkruani rastin tuaj (opsionale)</string>
     <string name="details_review_edit">Përpunoni shqyrtimin tuaj</string>
     <string name="details_review_delete">Fshije</string>

@@ -29,6 +29,7 @@ import com.aurora.store.data.room.account.Account
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AccountPickerSheet(
+    title: String,
     accounts: List<Account>,
     onSelect: (Account) -> Unit,
     onDismiss: () -> Unit
@@ -36,12 +37,18 @@ fun AccountPickerSheet(
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(modifier = Modifier.fillMaxWidth()) {
             Text(
-                text = stringResource(R.string.action_switch_account),
+                text = title,
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.padding(
                     horizontal = dimensionResource(R.dimen.spacing_medium),
                     vertical = dimensionResource(R.dimen.spacing_xsmall)
                 )
+            )
+            Text(
+                text = stringResource(R.string.account_binding_note),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.spacing_medium))
             )
 
             Spacer(Modifier.height(dimensionResource(R.dimen.spacing_xsmall)))

@@ -76,7 +76,6 @@
     <string name="action_install">I-install</string>
     <string name="action_install_all">I-install lahat</string>
     <string name="action_install_microG">I-install ang microG Bundle</string>
-    <string name="action_switch_account">Mag-iba ng account</string>
     <string name="action_installations">Mga installations</string>
     <string name="action_installing">Nag i-install</string>
     <string name="action_join">Sumali</string>

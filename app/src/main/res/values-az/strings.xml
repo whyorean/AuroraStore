@@ -479,7 +479,6 @@
     <string name="account_add_failed">Həmin hesabı əlavə etmək mümkün olmadı. Zəhmət olmasa, yenidən cəhd edin.</string>
     <string name="action_buy">%1$s-da alın</string>
     <string name="action_install_all">Hamısını quraşdırın</string>
-    <string name="action_switch_account">Hesabı dəyişin</string>
     <string name="action_retry">Təkrar cəhd edin</string>
     <string name="action_view_on_play">Play Store-da baxın</string>
     <string name="details_review_comment_hint">Təcrübənizi təsvir edin (istəyə bağlı)</string>

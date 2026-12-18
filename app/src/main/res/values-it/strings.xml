@@ -495,7 +495,6 @@
     <string name="account_add_failed">Non è stato possibile aggiungere questo account. Riprova.</string>
     <string name="action_buy">Acquista @ %1$s</string>
     <string name="action_install_all">Installa tutto</string>
-    <string name="action_switch_account">Cambia account</string>
     <string name="action_retry">Riprova</string>
     <string name="action_view_on_play">Vedi sul Play Store</string>
     <string name="details_review_comment_hint">Descrivi la tua esperienza (opzionale)</string>

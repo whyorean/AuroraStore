@@ -497,7 +497,6 @@
     <string name="account_add_failed">Kyseistä tiliä ei voitu lisätä. Ole hyvä ja yritä uudelleen.</string>
     <string name="action_buy">Osta @ %1$s</string>
     <string name="action_install_all">Asenna kaikki</string>
-    <string name="action_switch_account">Vaihda tiliä</string>
     <string name="details_review_comment_hint">Kuvaa kokemustasi (valinnainen)</string>
     <string name="details_review_edit">Muokkaa arvosteluasi</string>
     <string name="details_review_delete">Poista</string>

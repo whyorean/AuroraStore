@@ -116,16 +116,17 @@ private fun ScreenContent(
                         SectionHeader(title = group.label)
                     }
                     items(items = group.permissions, key = { it }) { permission ->
-                        val permissionInfo = permissionsInfo.getValue(permission)
-                        val label = permissionInfo.loadLabel(packageManager)
-                            .toString()
-                            .replaceFirstChar {
+                        val permissionInfo = permissionsInfo[permission]
+                        val label = permissionInfo?.loadLabel(packageManager)
+                            ?.toString()
+                            ?.replaceFirstChar {
                                 if (it.isLowerCase()) {
                                     it.titlecase(LocalLocale.current.platformLocale)
                                 } else {
                                     it.toString()
                                 }
                             }
+                            ?: permission
                         Info(
                             title = AnnotatedString(text = label),
                             titleMaxLines = Int.MAX_VALUE,
@@ -135,8 +136,12 @@ private fun ScreenContent(
                                 null
                             },
                             description = AnnotatedString(
-                                text = permissionInfo.loadDescription(packageManager)?.toString()
-                                    ?: stringResource(R.string.no_description)
+                                text = when (permissionInfo) {
+                                    null -> stringResource(R.string.permission_unknown_desc)
+                                    else -> permissionInfo.loadDescription(packageManager)
+                                        ?.toString()
+                                        ?: stringResource(R.string.no_description)
+                                }
                             )
                         )
                     }

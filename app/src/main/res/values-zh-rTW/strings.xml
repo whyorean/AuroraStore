@@ -503,7 +503,6 @@
     <string name="account_add_failed">無法添加帳戶，請重試。</string>
     <string name="action_buy">購買 @ %1$s</string>
     <string name="action_install_all">全部安裝</string>
-    <string name="action_switch_account">切換帳戶</string>
     <string name="details_review_comment_hint">描述你的體驗（選填）</string>
     <string name="details_review_edit">編輯你的評論</string>
     <string name="details_review_delete">刪除</string>

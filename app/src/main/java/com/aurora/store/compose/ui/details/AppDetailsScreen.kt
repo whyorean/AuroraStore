@@ -102,6 +102,7 @@ import com.aurora.store.compose.ui.details.composable.Screenshots
 import com.aurora.store.compose.ui.details.composable.Tags
 import com.aurora.store.compose.ui.details.composable.Testing
 import com.aurora.store.compose.ui.details.composable.UserReview
+import com.aurora.store.compose.ui.details.composable.progressActionLabel
 import com.aurora.store.compose.ui.details.menu.AppDetailsMenu
 import com.aurora.store.compose.ui.details.menu.MenuItem
 import com.aurora.store.compose.ui.details.navigation.ExtraScreen
@@ -461,11 +462,9 @@ private fun ScreenContentApp(
         }
     }
 
-    fun onInstall(
-        requestedApp: App = app,
-        ignoreMicroG: Boolean = false,
-        accountId: String? = null
-    ) {
+    var installRequest by rememberSaveable { mutableStateOf(InstallRequest()) }
+
+    fun proceedInstall(ignoreMicroG: Boolean = false) {
         if (isPermittedToInstall(context, app)) {
             val shouldPromptMicroGInstall = app.requiresGMS() &&
                 FlavouredUtil.promptMicroGInstall(context)
@@ -474,8 +473,10 @@ private fun ScreenContentApp(
                 isChecking = false
                 showExtraPane(ExtraScreen.MicroG)
             } else {
-                if (accountId != null) {
-                    onDownloadWith(requestedApp, accountId)
+                val request = installRequest
+                val requestedApp = request.appFrom(app)
+                if (request.accountId != null) {
+                    onDownloadWith(requestedApp, request.accountId)
                 } else {
                     onDownload(requestedApp)
                 }
@@ -495,6 +496,11 @@ private fun ScreenContentApp(
         }
     }
 
+    fun onInstall(request: InstallRequest = InstallRequest()) {
+        installRequest = request
+        proceedInstall()
+    }
+
     fun onCancelCheck() {
         checkJob?.cancel()
         checkJob = null
@@ -503,7 +509,7 @@ private fun ScreenContentApp(
 
     fun checkTrackersThenInstall() {
         if (!warnTrackers) {
-            onInstall()
+            proceedInstall()
             return
         }
         isChecking = true
@@ -512,14 +518,15 @@ private fun ScreenContentApp(
                 PackageUtil.getInstalledVersionCode(context, app.packageName)
             val trackers = onCheckNewTrackers(app.packageName, installedVc)
             if (trackers.isEmpty()) {
-                onInstall()
+                proceedInstall()
             } else {
                 trackerWarning = trackers
             }
         }
     }
 
-    fun onUpdateClicked() {
+    fun onUpdateClicked(request: InstallRequest = InstallRequest()) {
+        installRequest = request
         val newPermissions = if (warnPermissions) {
             PackageUtil.getNewPermissions(context, app.packageName, app.permissions)
         } else {
@@ -548,7 +555,7 @@ private fun ScreenContentApp(
             trackers = trackers,
             onConfirm = {
                 trackerWarning = null
-                onInstall()
+                proceedInstall()
             },
             onDismiss = {
                 trackerWarning = null
@@ -570,10 +577,23 @@ private fun ScreenContentApp(
 
     if (showAccountPicker) {
         AccountPickerSheet(
+            title = stringResource(
+                if (state is AppState.Updatable) {
+                    R.string.action_update_other_account
+                } else {
+                    R.string.action_install_other_account
+                }
+            ),
             accounts = accounts,
             onSelect = { account ->
                 showAccountPicker = false
-                onInstall(accountId = account.id)
+                // An update with another account gets the same new-permission and tracker
+                // warnings as the Update button
+                if (state is AppState.Updatable) {
+                    onUpdateClicked(InstallRequest(accountId = account.id))
+                } else {
+                    onInstall(InstallRequest(accountId = account.id))
+                }
             },
             onDismiss = { showAccountPicker = false }
         )
@@ -621,7 +641,7 @@ private fun ScreenContentApp(
     fun SetupActions() {
         if (isChecking) {
             Actions(
-                primaryActionDisplayName = stringResource(R.string.action_open),
+                primaryActionDisplayName = stringResource(R.string.preparing_to_download),
                 secondaryActionDisplayName = stringResource(R.string.action_cancel),
                 isPrimaryActionEnabled = false,
                 onSecondaryAction = ::onCancelCheck
@@ -634,28 +654,17 @@ private fun ScreenContentApp(
             transitionSpec = { fadeIn() togetherWith fadeOut() },
             label = "Actions"
         ) { currentState ->
+            val progressLabel = progressActionLabel(currentState)
+            if (progressLabel != null) {
+                Actions(
+                    primaryActionDisplayName = stringResource(progressLabel),
+                    secondaryActionDisplayName = stringResource(R.string.action_cancel),
+                    isPrimaryActionEnabled = false,
+                    onSecondaryAction = onCancelDownload
+                )
+                return@AnimatedContent
+            }
             when (currentState) {
-                is AppState.Queued,
-                is AppState.Purchasing,
-                is AppState.Downloading -> {
-                    Actions(
-                        primaryActionDisplayName = stringResource(R.string.action_open),
-                        secondaryActionDisplayName = stringResource(R.string.action_cancel),
-                        isPrimaryActionEnabled = false,
-                        onSecondaryAction = onCancelDownload
-                    )
-                }
-
-                is AppState.Verifying,
-                is AppState.Installing -> {
-                    Actions(
-                        primaryActionDisplayName = stringResource(R.string.action_open),
-                        secondaryActionDisplayName = stringResource(R.string.action_cancel),
-                        isPrimaryActionEnabled = false,
-                        onSecondaryAction = onCancelDownload
-                    )
-                }
-
                 is AppState.Updatable -> {
                     Actions(
                         primaryActionDisplayName = stringResource(R.string.action_update),
@@ -926,12 +935,14 @@ private fun ScreenContentApp(
 
         is ExtraScreen.ManualDownload -> ManualDownloadScreen(
             packageName = app.packageName,
-            onRequestInstall = { requestedApp -> onInstall(requestedApp) }
+            onRequestInstall = { requestedApp ->
+                onInstall(InstallRequest(versionCode = requestedApp.versionCode))
+            }
         )
 
         is ExtraScreen.MicroG -> MicroGScreen(
             packageName = app.packageName,
-            onProceed = { onInstall(ignoreMicroG = true) }
+            onProceed = { proceedInstall(ignoreMicroG = true) }
         )
 
         // Play gives a developer id only to developers with a developer page; the rest are
@@ -952,7 +963,7 @@ private fun ScreenContentApp(
         is Screen.PermissionRationale -> PermissionRationaleScreen(
             requiredPermissions = screen.requiredPermissions,
             onPermissionCallback = {
-                if (screen.requiredPermissions.all { isGranted(context, it) }) onInstall()
+                if (screen.requiredPermissions.all { isGranted(context, it) }) proceedInstall()
             }
         )
 

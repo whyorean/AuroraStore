@@ -73,6 +73,7 @@ fun AppUpdateSheet(
     update: Update,
     onDismiss: () -> Unit,
     onNavigateTo: (Destination) -> Unit = {},
+    onUpdateWith: (accountId: String) -> Unit = {},
     viewModel: AppUpdateViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
@@ -143,7 +144,7 @@ fun AppUpdateSheet(
                     onToggle = { showAccounts = !showAccounts },
                     accounts = accounts,
                     onSelect = { account ->
-                        viewModel.updateWithAccount(update, account.id)
+                        onUpdateWith(account.id)
                         onDismiss()
                     }
                 )
@@ -301,10 +302,17 @@ private fun AccountAccordion(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        Text(
-            text = stringResource(R.string.action_switch_account),
-            style = MaterialTheme.typography.bodyLarge
-        )
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = stringResource(R.string.action_update_other_account),
+                style = MaterialTheme.typography.bodyLarge
+            )
+            Text(
+                text = stringResource(R.string.account_binding_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
         Icon(
             painter = painterResource(
                 if (expanded) R.drawable.ic_keyboard_arrow_up else R.drawable.ic_keyboard_arrow_down

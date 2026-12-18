@@ -466,7 +466,6 @@
     <string name="account_exists">Conta xa engadida</string>
     <string name="action_buy">Mercar @ %1$s</string>
     <string name="action_install_all">Instalar todo</string>
-    <string name="action_switch_account">Cambiar de conta</string>
     <string name="action_free_up_space">Liberar espazo</string>
     <string name="action_update_anyway">Actualizar de todos os xeitos</string>
     <string name="details_data_safety_collect_none">O desenvolvedor afirma que esta aplicación non recompila os datos dos usuarios.</string>
