@@ -241,7 +241,6 @@
     <string name="title_search_results">Keresési eredmények</string>
     <string name="title_advanced">Haladó</string>
     <string name="toast_import_success">Eszközbeállítások importálva</string>
-    <string name="updates_available">frissítés érhető el</string>
     <string name="menu">Menü</string>
     <plurals name="notification_updates_available">
         <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> frissítés érhető el</item>
@@ -266,7 +265,6 @@
     <string name="installer_shizuku_unavailable">A Shizuku nincs telepítve vagy megfelelően beállítva.</string>
     <string name="download_progress">Letöltés alatt • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
     <string name="session_login_failed_google">Google-fiókkal való bejelentkezés sikertelen</string>
-    <string name="update_available">frissítés érhető el</string>
     <string name="server_unreachable">Kiszolgáló nem érhető el</string>
     <string name="title_search_suggestion">Keresési javaslat</string>
     <string name="error">Hiba lépett fel!</string>

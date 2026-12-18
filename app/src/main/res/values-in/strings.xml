@@ -238,7 +238,6 @@
     <string name="session_enjoy">Masuk dan bersenang-senanglah.</string>
     <string name="search_hint">Cari aplikasi &amp; permainan</string>
     <string name="download_eta_hrs">%1$dj %2$dm %3$dd tersisa</string>
-    <string name="updates_available">Pembaruan tersedia</string>
     <string name="download_eta_sec">%1$dd tersisa</string>
     <string name="download_progress">Mengunduh • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
     <string name="session_scrapped">Sesi terakhir dihapus</string>
@@ -246,7 +245,6 @@
     <string name="session_init">Menyiapkan segala sesuatu…</string>
     <string name="session_verifying_google">Memverifikasi sesi Google</string>
     <string name="title_advanced">Lanjutan</string>
-    <string name="update_available">Pembaruan tersedia</string>
     <string name="expand">Perluas</string>
     <string name="pref_install_mode_shizuku">Pemasang Shizuku</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> dan <xliff:g id="app_two_name">%2$s</xliff:g></string>

@@ -242,8 +242,6 @@
     <string name="session_init">Подготовка…</string>
     <string name="session_login_failed_google">Не удалось войти через Google</string>
     <string name="title_advanced">Дополнительно</string>
-    <string name="update_available">обновление</string>
-    <string name="updates_available">обновления(-ий)</string>
     <string name="error">Произошла ошибка!</string>
     <string name="permissions_denied">Необходимые разрешения были отклонены. Пожалуйста, предоставьте их, чтобы продолжить действие</string>
     <string name="search_hint">Поиск приложений и игр</string>

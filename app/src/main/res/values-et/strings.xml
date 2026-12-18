@@ -190,8 +190,6 @@
     <string name="pref_network_proxy_url">Puhverserveri URL</string>
     <string name="toast_manual_unavailable">Taotletav versioonikood pole saadaval.</string>
     <string name="toast_rated_success">Hinnatud, kuvamine võib veidi aega võtta</string>
-    <string name="update_available">uuendus saadaval</string>
-    <string name="updates_available">uuendust saadaval</string>
     <string name="error">Ilmnes viga!</string>
     <string name="menu">Menüü</string>
     <string name="notification_channel_updates">Uuenduste teavitused</string>

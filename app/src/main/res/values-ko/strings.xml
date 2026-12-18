@@ -228,8 +228,6 @@
     <string name="toast_proxy_success">프록시 설정 성공</string>
     <string name="toast_proxy_failed">프록시 설정 실패</string>
     <string name="app_updater_service_notif_text">백그라운드 앱 다운로드 활성화</string>
-    <string name="update_available">업데이트 있음</string>
-    <string name="updates_available">업데이트 있음</string>
     <string name="error">오류가 발생했습니다!</string>
     <string name="pref_updates_auto_off">자동 업데이트 안 함</string>
     <string name="pref_updates_check_frequency_desc">Aurora가 앱 업데이트를 얼마나 자주 확인할지 설정합니다.</string>

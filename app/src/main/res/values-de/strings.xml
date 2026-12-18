@@ -240,9 +240,7 @@
     <string name="onboarding_permission_notifications_desc">Benachrichtigungen zum Stand der Installationen senden</string>
     <string name="session_verifying_google">Google-Sitzung wird überprüft</string>
     <string name="title_advanced">Erweitert</string>
-    <string name="updates_available">Updates verfügbar</string>
     <string name="error">Es ist ein Fehler aufgetreten!</string>
-    <string name="update_available">Update verfügbar</string>
     <string name="expand">Erweitern</string>
     <string name="permissions_denied">Erforderliche Berechtigungen wurden verweigert. Bitte erteile diese, um die Aktion fortzusetzen</string>
     <string name="download_eta_hrs">noch %1$d h %2$d min %3$d s</string>

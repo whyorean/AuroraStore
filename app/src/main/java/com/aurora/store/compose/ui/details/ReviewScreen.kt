@@ -25,9 +25,6 @@ import androidx.compose.material3.adaptive.WindowAdaptiveInfo
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
@@ -42,7 +39,6 @@ import androidx.paging.LoadState
 import androidx.paging.PagingData
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
-import androidx.paging.compose.itemKey
 import com.aurora.extensions.adaptiveNavigationIcon
 import com.aurora.extensions.emptyPagingItems
 import com.aurora.extensions.isWindowCompact
@@ -75,6 +71,7 @@ fun ReviewScreen(
 ) {
     val app by appDetailsViewModel.app.collectAsStateWithLifecycle()
     val reviews = reviewViewModel.reviews.collectAsLazyPagingItems()
+    val filter by reviewViewModel.filter.collectAsStateWithLifecycle()
 
     val topAppBarTitle = when {
         windowAdaptiveInfo.isWindowCompact -> app!!.displayName
@@ -84,7 +81,8 @@ fun ReviewScreen(
     ScreenContent(
         topAppBarTitle = topAppBarTitle,
         reviews = reviews,
-        onFilter = { filter -> reviewViewModel.fetchReviews(filter) }
+        filter = filter,
+        onFilter = reviewViewModel::selectFilter
     )
 }
 
@@ -92,6 +90,7 @@ fun ReviewScreen(
 private fun ScreenContent(
     topAppBarTitle: String? = null,
     reviews: LazyPagingItems<Review> = emptyPagingItems(),
+    filter: Review.Filter = Review.Filter.ALL,
     onFilter: (filter: Review.Filter) -> Unit = {},
     windowAdaptiveInfo: WindowAdaptiveInfo = currentWindowAdaptiveInfoV2()
 ) {
@@ -102,7 +101,7 @@ private fun ScreenContent(
                     title = topAppBarTitle,
                     navigationIcon = windowAdaptiveInfo.adaptiveNavigationIcon
                 )
-                FilterHeader { filter -> onFilter(filter) }
+                FilterHeader(selected = filter, onClick = onFilter)
             }
         }
     ) { paddingValues ->
@@ -116,7 +115,6 @@ private fun ScreenContent(
 
                 is LoadState.Error -> {
                     Placeholder(
-                        modifier = Modifier.padding(paddingValues),
                         painter = painterResource(R.drawable.ic_refresh),
                         message = stringResource(R.string.error),
                         actionLabel = stringResource(R.string.action_retry),
@@ -124,17 +122,21 @@ private fun ScreenContent(
                     )
                 }
 
-                else -> {
+                else -> if (reviews.itemCount == 0) {
+                    Placeholder(
+                        painter = painterResource(R.drawable.ic_star),
+                        message = stringResource(R.string.details_reviews_empty)
+                    )
+                } else {
                     val listState = rememberLazyListState()
                     Box(modifier = Modifier.fillMaxSize()) {
                         LazyColumn(
                             modifier = Modifier.fillMaxSize(),
                             state = listState
                         ) {
-                            items(
-                                count = reviews.itemCount,
-                                key = reviews.itemKey { it.commentId }
-                            ) { index ->
+                            // By position: pages can overlap and ids can be blank, and a
+                            // repeated key crashes the list
+                            items(count = reviews.itemCount) { index ->
                                 reviews[index]?.let { review ->
                                     ReviewListItem(review = review, showReply = true)
                                 }
@@ -156,9 +158,7 @@ private fun ScreenContent(
  * Composable to hold sticky header for filtering through the reviews
  */
 @Composable
-private fun FilterHeader(onClick: (filter: Review.Filter) -> Unit) {
-    var activeFilter by rememberSaveable { mutableStateOf(Review.Filter.ALL) }
-
+private fun FilterHeader(selected: Review.Filter, onClick: (filter: Review.Filter) -> Unit) {
     val filters = mapOf(
         Review.Filter.ALL to R.string.filter_review_all,
         Review.Filter.NEWEST to R.string.filter_latest,
@@ -177,16 +177,13 @@ private fun FilterHeader(onClick: (filter: Review.Filter) -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium))
     ) {
         items(items = filters.keys.toList(), key = { item -> item }) { filter ->
-            val selected = activeFilter == filter
+            val isSelected = selected == filter
             FilterChip(
-                onClick = {
-                    activeFilter = filter
-                    onClick(filter)
-                },
+                onClick = { onClick(filter) },
                 label = { Text(text = stringResource(filters.getValue(filter))) },
-                selected = selected,
+                selected = isSelected,
                 leadingIcon = {
-                    if (selected) {
+                    if (isSelected) {
                         Icon(
                             painter = painterResource(R.drawable.ic_check),
                             contentDescription = stringResource(filters.getValue(filter))

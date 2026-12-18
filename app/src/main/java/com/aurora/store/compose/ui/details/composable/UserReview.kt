@@ -13,9 +13,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -52,29 +55,34 @@ import com.aurora.store.compose.preview.ThemePreviewProvider
  * in the AppDetailsScreen. Callers are responsible for only showing this to non-anonymous accounts
  * for installed apps.
  * @param review The user's existing review, used to pre-fill the form and drive the summary
+ * @param busy Whether a post or delete is in flight; the actions are disabled meanwhile
+ * @param posted Count of successful posts: the form closes when it changes, and stays open
+ *  with what was typed when a post fails
  * @param onSubmit Callback invoked with the rating, title and comment when the user posts
  * @param onDelete Callback invoked when the user confirms deletion of their review
  */
 @Composable
 fun UserReview(
     review: Review? = null,
+    busy: Boolean = false,
+    posted: Int = 0,
     onSubmit: (rating: Int, title: String, comment: String) -> Unit = { _, _, _ -> },
     onDelete: () -> Unit = {}
 ) {
-    // Default to editing only when there is no review yet. Keying on whether a review exists flips
-    // back to the summary once one is posted, while still letting "Edit" toggle within that state.
-    var isEditing by rememberSaveable(review == null) { mutableStateOf(review == null) }
+    // Default to editing only when there is no review yet. Keying on whether a review exists and
+    // on successful posts flips back to the summary once one is posted, while still letting
+    // "Edit" toggle within that state.
+    var isEditing by rememberSaveable(review == null, posted) { mutableStateOf(review == null) }
 
     if (review != null && !isEditing) {
-        ReviewSummary(review = review, onEdit = { isEditing = true }, onDelete = onDelete)
-    } else {
-        ReviewForm(
+        ReviewSummary(
             review = review,
-            onSubmit = { rating, title, comment ->
-                onSubmit(rating, title, comment)
-                isEditing = false
-            }
+            busy = busy,
+            onEdit = { isEditing = true },
+            onDelete = onDelete
         )
+    } else {
+        ReviewForm(review = review, busy = busy, onSubmit = onSubmit)
     }
 }
 
@@ -82,7 +90,7 @@ fun UserReview(
  * Read-only view of the user's posted review with actions to edit or delete it.
  */
 @Composable
-private fun ReviewSummary(review: Review, onEdit: () -> Unit, onDelete: () -> Unit) {
+private fun ReviewSummary(review: Review, busy: Boolean, onEdit: () -> Unit, onDelete: () -> Unit) {
     var showDeleteDialog by rememberSaveable { mutableStateOf(false) }
 
     if (showDeleteDialog) {
@@ -185,10 +193,10 @@ private fun ReviewSummary(review: Review, onEdit: () -> Unit, onDelete: () -> Un
             modifier = Modifier.align(Alignment.End),
             horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
         ) {
-            TextButton(onClick = { showDeleteDialog = true }) {
+            TextButton(onClick = { showDeleteDialog = true }, enabled = !busy) {
                 Text(text = stringResource(R.string.details_review_delete))
             }
-            TextButton(onClick = onEdit) {
+            TextButton(onClick = onEdit, enabled = !busy) {
                 Text(text = stringResource(R.string.details_review_edit))
             }
         }
@@ -201,6 +209,7 @@ private fun ReviewSummary(review: Review, onEdit: () -> Unit, onDelete: () -> Un
 @Composable
 private fun ReviewForm(
     review: Review?,
+    busy: Boolean,
     onSubmit: (rating: Int, title: String, comment: String) -> Unit
 ) {
     // Key on the field values rather than the Review instance: Review.equals only compares
@@ -251,9 +260,16 @@ private fun ReviewForm(
         Button(
             modifier = Modifier.align(Alignment.End),
             onClick = { onSubmit(rating, title, comment) },
-            enabled = rating > 0
+            enabled = rating > 0 && !busy
         ) {
-            Text(text = stringResource(R.string.action_post))
+            if (busy) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(ButtonDefaults.IconSize),
+                    strokeWidth = ButtonDefaults.IconSize / 8
+                )
+            } else {
+                Text(text = stringResource(R.string.action_post))
+            }
         }
     }
 }

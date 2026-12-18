@@ -240,13 +240,11 @@
     <string name="app_updater_service_notif_text">Activează descărcarea aplicațiilor în fundal</string>
     <string name="toast_anonymous_restriction">Nu este disponibil pentru conturile anonime</string>
     <string name="toast_export_failed">Nu s-a putut exporta configurația dispozitivului</string>
-    <string name="updates_available">actualizări disponibile</string>
     <string name="menu">Meniu</string>
     <string name="spoof_property"><xliff:g id="manufacturer">%1$s</xliff:g> - API <xliff:g id="api">%2$s</xliff:g></string>
     <string name="search_hint">Caută aplicații și jocuri</string>
     <string name="error">A aparut o eroare!</string>
     <string name="permissions_denied">Permisiunile necesare au fost refuzate. Acordă-le pentru a continua acțiunea</string>
-    <string name="update_available">actualizare disponibilă</string>
     <string name="expand">Extinde</string>
     <string name="requesting_new_session">Se solicită o nouă sesiune</string>
     <string name="server_maintenance">Server oprit pentru întreținere</string>

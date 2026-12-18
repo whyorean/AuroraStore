@@ -252,7 +252,6 @@
     <string name="toast_proxy_failed">S’u arrit të ujdiset ndërmjetës</string>
     <string name="toast_proxy_invalid">URL e pavlefshme ndërmjetësi, kontrollojini formatin!</string>
     <string name="toast_proxy_success">Ndërmjetësi u ujdis me sukses</string>
-    <string name="update_available">ka përditësim</string>
     <string name="error">Ndodhi një gabim!</string>
     <string name="menu">Menu</string>
     <string name="expand">Zgjeroje</string>
@@ -293,7 +292,6 @@
     <string name="session_verifying_google">Po verifikohet sesion Google</string>
     <string name="title_search_suggestion">Sugjerim kërkimi</string>
     <string name="title_search_results">Përfundime kërkimi</string>
-    <string name="updates_available">ka përditësime</string>
     <plurals name="notification_updates_available">
         <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> përditësim gati</item>
         <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> përditësime gati</item>

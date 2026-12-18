@@ -220,8 +220,6 @@
     <string name="pref_install_mode_root">Superlietotāja uzstādītājs</string>
     <string name="pref_install_mode_session">Sesijas uzstādītājs</string>
     <string name="pref_install_mode_title">Uzstādīšanas veids</string>
-    <string name="update_available">atjauninājums</string>
-    <string name="updates_available">atjauninājumi</string>
     <plurals name="notification_updates_available">
         <item quantity="zero">Pieejami <xliff:g id="apps_count">%1$d</xliff:g> atjauninājumi</item>
         <item quantity="one">Pieejams <xliff:g id="apps_count">%1$d</xliff:g> atjauninājums</item>

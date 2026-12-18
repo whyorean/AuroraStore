@@ -106,7 +106,7 @@ private fun ScreenContent(onAboutAurora: () -> Unit = {}) {
                 .padding(paddingValues),
             verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_xsmall))
         ) {
-            stickyHeader {
+            item {
                 Surface(modifier = Modifier.fillMaxWidth()) {
                     BrandHeader()
                 }

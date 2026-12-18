@@ -372,8 +372,6 @@
     <string name="toast_proxy_failed">No est istadu possìbile impostare su serbidore intermediàriu</string>
     <string name="app_updater_service_notif_title">Iscarrigamentu de sas aplicatziones in s\'isfundu</string>
     <string name="app_updater_service_notif_text">Abìlita s\'iscarrigamentu de sas aplicatziones in s\'isfundu</string>
-    <string name="update_available">agiornamentu disponìbile</string>
-    <string name="updates_available">agiornamentos disponìbiles</string>
     <string name="updates_self_header">Agiornamentu de Aurora Store</string>
     <string name="updates_self_desc">B\'at una versione prus noa de Aurora Store a disponimentu</string>
     <string name="updates_incompatible_header">Agiornamentos non cumpatìbiles</string>

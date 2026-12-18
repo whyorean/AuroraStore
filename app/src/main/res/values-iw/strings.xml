@@ -242,7 +242,6 @@
     <string name="app_links_desc">אשר לחנות Aurora לפתוח קישורים נתמכים</string>
     <string name="requesting_new_session">מבקש כניסה חדשה</string>
     <string name="bad_request">תקלה פנימית! בבקשה נסה שוב אחרי זמן מה</string>
-    <string name="update_available">עדכון נמצא</string>
     <string name="search_hint">חיפוש יישומים ומשחקים</string>
     <string name="action_import">ייבוא</string>
     <string name="toast_proxy_invalid">כתובת אתר פרוקסי לא חוקית, בדוק פורמט!</string>
@@ -259,7 +258,6 @@
     <string name="download_paused">מושהה • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g></string>
     <string name="toast_rated_success">דורג, אולי יקח לזה זמן עד שיוצג</string>
     <string name="session_scrapped">כניסה אחרונה אבדה</string>
-    <string name="updates_available">עדכונים נמצאו</string>
     <string name="google_play_store_desc">גוגל פליי, ידוע גם כ-Play Store של גוגל ובתור החנות האידיאלית של אנדרואיד.</string>
     <string name="session_good">וואה! הכל טוב.</string>
     <string name="failed_to_fetch_report">לא הצליח להשיג דיווח פרטיות</string>

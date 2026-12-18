@@ -367,8 +367,6 @@
     <string name="toast_proxy_failed">Hindi malagay ang proxy</string>
     <string name="app_updater_service_notif_title">Background na pag download ng app</string>
     <string name="app_updater_service_notif_text">Binubuksan ang background na pag app download</string>
-    <string name="update_available">Merong bagong update</string>
-    <string name="updates_available">Merong mga bagong update</string>
     <string name="updates_self_header">Sariling pag-update</string>
     <string name="updates_self_desc">May bagong build ang Aurora Store</string>
     <string name="updates_incompatible_header">Hindi compatible na mga update</string>

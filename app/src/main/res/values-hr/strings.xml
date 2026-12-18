@@ -244,8 +244,6 @@
     <string name="session_enjoy">Prijavi se i uživaj.</string>
     <string name="session_login_failed_google">Prijava putem Googlea nije moguća</string>
     <string name="session_good">Sve je u redu.</string>
-    <string name="update_available">dostupna je nova verzija</string>
-    <string name="updates_available">dostupne su nove verzije</string>
     <string name="error">Dogodila se greška!</string>
     <string name="spoof_property"><xliff:g id="manufacturer">%1$s</xliff:g> • API <xliff:g id="api">%2$s</xliff:g></string>
     <string name="requesting_new_session">Zahtijevanje nove sesije</string>

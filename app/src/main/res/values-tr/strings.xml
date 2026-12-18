@@ -230,7 +230,6 @@
     <string name="session_verifying">Oturum doğrulanıyor</string>
     <string name="session_verifying_google">Google oturumu doğrulanıyor</string>
     <string name="title_advanced">Gelişmiş</string>
-    <string name="updates_available">güncellemeler var</string>
     <string name="error">Hata oluştu!</string>
     <string name="menu">Menü</string>
     <string name="download_eta_sec">%1$dsn kaldı</string>
@@ -244,7 +243,6 @@
     <string name="session_login_failed_google">Google aracılığıyla oturum açılamadı</string>
     <string name="session_init">Hazırlanıyor…</string>
     <string name="search_hint">Uygulama ve oyun Ara</string>
-    <string name="update_available">güncelleme var</string>
     <string name="expand">Genişlet</string>
     <string name="spoof_property"><xliff:g id="manufacturer">%1$s</xliff:g> • API <xliff:g id="api">%2$s</xliff:g></string>
     <string name="permissions_denied">Gerekli izinler reddedildi. İşlemi sürdürmek için lütfen bu izinleri verin</string>

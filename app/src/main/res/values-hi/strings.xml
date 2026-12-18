@@ -255,8 +255,6 @@
     <string name="session_verifying_google">गूगल सत्र सत्यापित किया जा रहा है</string>
     <string name="toast_import_success">डिवाइस विन्यास आयात किया गया</string>
     <string name="toast_import_failed">डिवाइस विन्यास आयात नहीं किया जा सका</string>
-    <string name="update_available">अपडेट उपलब्ध है</string>
-    <string name="updates_available">अपडेट उपलब्ध है</string>
     <string name="menu">मेनू</string>
     <string name="expand">विस्तार करें</string>
     <string name="search_hint">ऐप्स और गेम्स खोजें</string>

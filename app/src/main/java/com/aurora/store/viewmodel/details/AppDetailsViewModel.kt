@@ -50,7 +50,6 @@ import com.aurora.store.data.room.download.Download
 import com.aurora.store.data.room.favourite.Favourite
 import com.aurora.store.data.room.favourite.FavouriteDao
 import com.aurora.store.data.room.review.LocalReview
-import com.aurora.store.data.room.review.LocalReview.Companion.toReview
 import com.aurora.store.data.room.review.ReviewDao
 import com.aurora.store.util.CertUtil
 import com.aurora.store.util.PackageUtil
@@ -121,17 +120,23 @@ class AppDetailsViewModel @Inject constructor(
 
     // The user's own review for the loaded app, backed by Room so it is shown instantly (even
     // offline) and survives restarts while Google takes time to publish it. Scoped by account.
+    // A LocalReview, not a Review: Review.equals compares only commentId, so the StateFlow
+    // would swallow an edit (same id, new text) as "no change".
     @OptIn(ExperimentalCoroutinesApi::class)
-    val userReview: StateFlow<Review?> = app
+    val userReview: StateFlow<LocalReview?> = app
         .filterNotNull()
-        .flatMapLatest { loadedApp ->
-            reviewDao.review(loadedApp.packageName, accountEmail).map { it?.toReview() }
-        }
+        .flatMapLatest { loadedApp -> reviewDao.review(loadedApp.packageName, accountEmail) }
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    private val _reviewBusy = MutableStateFlow(false)
+    val reviewBusy = _reviewBusy.asStateFlow()
 
     // One-shot signal carrying whether the latest review submission succeeded
     private val _reviewPosted = MutableSharedFlow<Boolean>(extraBufferCapacity = 1)
     val reviewPosted = _reviewPosted.asSharedFlow()
+
+    private val _reviewDeleteFailed = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+    val reviewDeleteFailed = _reviewDeleteFailed.asSharedFlow()
 
     private val _categoryIconUrl = MutableStateFlow<String?>(null)
     val categoryIconUrl = _categoryIconUrl.asStateFlow()
@@ -391,6 +396,7 @@ class AppDetailsViewModel @Inject constructor(
     }
 
     fun postAppReview(packageName: String, review: Review, isBeta: Boolean) {
+        if (!_reviewBusy.compareAndSet(expect = false, update = true)) return
         viewModelScope.launch(Dispatchers.IO) {
             val email = accountEmail
             try {
@@ -413,11 +419,14 @@ class AppDetailsViewModel @Inject constructor(
             } catch (exception: Exception) {
                 Log.e(TAG, "Failed to post review", exception)
                 _reviewPosted.tryEmit(false)
+            } finally {
+                _reviewBusy.value = false
             }
         }
     }
 
     fun deleteAppReview(app: App) {
+        if (!_reviewBusy.compareAndSet(expect = false, update = true)) return
         viewModelScope.launch(Dispatchers.IO) {
             val email = accountEmail
             try {
@@ -428,6 +437,9 @@ class AppDetailsViewModel @Inject constructor(
                 if (email.isNotBlank()) reviewDao.delete(app.packageName, email)
             } catch (exception: Exception) {
                 Log.e(TAG, "Failed to delete review", exception)
+                _reviewDeleteFailed.tryEmit(Unit)
+            } finally {
+                _reviewBusy.value = false
             }
         }
     }

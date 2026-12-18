@@ -232,7 +232,6 @@
     <string name="title_advanced">進階</string>
     <string name="toast_import_success">已匯入裝置設定</string>
     <string name="toast_import_failed">無法匯入裝置設定</string>
-    <string name="updates_available">有多個更新可用</string>
     <string name="error">發生錯誤！</string>
     <string name="spoof_property"><xliff:g id="manufacturer">%1$s</xliff:g> • API <xliff:g id="api">%2$s</xliff:g></string>
     <string name="permissions_denied">所需的權限被拒絕。請授予它們以繼續操作</string>
@@ -270,7 +269,6 @@
     <string name="installer_dhizuku_unavailable">Dhizuku 未安裝或設定不正確。</string>
     <string name="installer_dhizuku_outdated">Dhizuku 版本過低，請更新到 2.9 或更高版本。</string>
     <string name="session_enjoy">登入並享用。</string>
-    <string name="update_available">有更新可用</string>
     <string name="pref_vending_version_title">Google Play 版本</string>
     <string name="pref_updates_incompatible">顯示不相容的更新</string>
     <string name="pref_updates_incompatible_desc">顯示不相容或已停用應用程式的更新，這些應用程式可能無法安裝。</string>

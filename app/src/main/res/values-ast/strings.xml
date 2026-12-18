@@ -233,8 +233,6 @@
     <string name="toast_export_success">Esportóse la configuración del preséu</string>
     <string name="app_updater_service_notif_title">Descarga d\'aplicaciones en segundu planu</string>
     <string name="app_updater_service_notif_text">Permite la descarga d\'aplicaciones en segundu planu</string>
-    <string name="update_available">anovamientu disponible</string>
-    <string name="updates_available">anovamientos disponibles</string>
     <string name="error">¡Prodúxose un error!</string>
     <string name="menu">Menú</string>
     <string name="expand">Expand</string>

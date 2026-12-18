@@ -236,7 +236,6 @@
     <string name="session_login_failed_google">Não foi possível se conectar pelo Google</string>
     <string name="session_verifying">Verificando a sessão</string>
     <string name="session_scrapped">A ultima sessão foi descartada</string>
-    <string name="updates_available">atualizações disponíveis</string>
     <string name="permissions_denied">Permissões necessárias foram negadas. As permita para continuar a ação</string>
     <plurals name="notification_updates_available">
         <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> atualização disponível</item>
@@ -262,7 +261,6 @@
     <string name="requesting_new_session">Solicitando uma sessão nova</string>
     <string name="server_maintenance">O servidor está fora do ar para manutenção</string>
     <string name="error">Ocorreu um erro!</string>
-    <string name="update_available">atualização disponível</string>
     <string name="search_hint">Buscar por apps e jogos</string>
     <string name="expand">Expandir</string>
     <string name="notification_channel_updates">Notificações de atualização</string>

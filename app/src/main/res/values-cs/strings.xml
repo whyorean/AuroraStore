@@ -230,7 +230,6 @@
     <string name="search_hint">Hledat aplikace a hry</string>
     <string name="download_eta_min">Zbývá %1$dm %2$ds</string>
     <string name="download_eta_sec">Zbývá %1$ds</string>
-    <string name="update_available">dostupná aktualizace</string>
     <string name="expand">Rozbalit</string>
     <string name="spoof_property"><xliff:g id="manufacturer">%1$s</xliff:g> • API <xliff:g id="api">%2$s</xliff:g></string>
     <string name="onboarding_permission_notifications">Oznámení</string>
@@ -240,7 +239,6 @@
     <string name="session_init">Příprava…</string>
     <string name="session_login_failed_google">Nepodařilo se přihlásit přes Google</string>
     <string name="session_good">Všechno funguje.</string>
-    <string name="updates_available">dostupných aktualizací</string>
     <string name="session_scrapped">Poslední relace zrušena</string>
     <string name="permissions_denied">Požadovaná oprávnění byla odepřena. Pro pokračování v akci je prosím udělte</string>
     <string name="session_verifying">Ověřování relace</string>

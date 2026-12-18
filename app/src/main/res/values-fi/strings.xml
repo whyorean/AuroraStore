@@ -236,7 +236,6 @@
     <string name="session_login_failed_google">Kirjautuminen Googlen kautta epäonnistui</string>
     <string name="session_scrapped">Viimeinen istunto romutettu</string>
     <string name="toast_import_success">Laitteen konfiguraatio tuotu</string>
-    <string name="update_available">päivitys saatavilla</string>
     <string name="download_paused">Keskeytetty • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g></string>
     <string name="server_maintenance">Palvelin poissa käytöstä huollon vuoksi</string>
     <string name="action_import">Tuo</string>
@@ -247,7 +246,6 @@
     <string name="session_verifying">Vahvistetaan istuntoa</string>
     <string name="session_verifying_google">Googlen istuntoa tarkistetaan</string>
     <string name="title_advanced">Edistynyt</string>
-    <string name="updates_available">päivityksiä saatavilla</string>
     <string name="error">Tapahtui virhe!</string>
     <string name="menu">Valikko</string>
     <string name="expand">Laajenna</string>

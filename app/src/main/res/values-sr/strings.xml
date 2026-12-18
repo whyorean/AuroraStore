@@ -300,8 +300,6 @@
 \n<xliff:g id="apps_count">
 \n%4$d</xliff:g> још</item>
     </plurals>
-    <string name="update_available">ажурирање је доступно</string>
-    <string name="updates_available">ажурирања су доступна</string>
     <string name="access_denied_using_vpn">Приступ одбијен! Да ли користите VPN или Tor\?</string>
     <string name="server_unreachable">Сервер недоступан</string>
     <string name="failed_generating_session">Генерисање сесије није успело, кôд грешке: \n<xliff:g id="status_code"> \n%1$d</xliff:g></string>

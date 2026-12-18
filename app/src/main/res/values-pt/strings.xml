@@ -257,8 +257,6 @@
     <string name="session_verifying">A verificar sessão</string>
     <string name="session_verifying_google">A verificar a sessão do Google</string>
     <string name="toast_import_failed">Não foi possível importar a configuração do dispositivo</string>
-    <string name="update_available">atualização disponível</string>
-    <string name="updates_available">atualizações disponíveis</string>
     <string name="permissions_denied">As permissões necessárias foram recusadas. Tem que as permitir para poder continuar</string>
     <string name="search_hint">Pesquisar por apps &amp; jogos</string>
     <string name="requesting_new_session">A solicitar nova sessão</string>

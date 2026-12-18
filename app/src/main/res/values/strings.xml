@@ -153,6 +153,7 @@
     <string name="details_data_safety_subtitle">Data privacy and security practices declared by developer</string>
     <string name="details_privacy">"Privacy"</string>
     <string name="details_ratings">"Rating and reviews"</string>
+    <string name="details_reviews_empty">No reviews to show</string>
     <string name="details_ratings_title_hint">"Review title"</string>
     <string name="details_review_comment_hint">"Describe your experience (optional)"</string>
     <string name="details_review_edit">"Edit your review"</string>
@@ -411,6 +412,7 @@
     <string name="toast_page_unavailable">Browse page unavailable</string>
     <string name="toast_rated_success">Rated, it may take a while to show</string>
     <string name="toast_rated_failed">Could not submit rating</string>
+    <string name="toast_review_delete_failed">Could not delete your review</string>
     <string name="permission_new">New</string>
     <plurals name="installed_selected">
         <item quantity="one">%1$d selected</item>
@@ -449,8 +451,6 @@
     <string name="toast_proxy_failed">"Failed to set proxy"</string>
     <string name="app_updater_service_notif_title">Background app download</string>
     <string name="app_updater_service_notif_text">Enables background app download</string>
-    <string name="update_available">update available</string>
-    <string name="updates_available">updates available</string>
     <string name="updates_self_header">Self-update</string>
     <string name="updates_self_desc">A newer build of Aurora Store is available</string>
     <string name="updates_incompatible_header">Incompatible updates</string>

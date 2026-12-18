@@ -22,12 +22,18 @@ import com.aurora.store.util.StorageUtil
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -45,8 +51,20 @@ class UpdatesViewModel @Inject constructor(
     val storageWarning = _storageWarning.asSharedFlow()
 
     val downloadsList get() = downloadHelper.downloadsList
-    val updates get() = updateHelper.updates
     val ignoredUpdates get() = updateHelper.ignoredUpdates
+
+    val groups: StateFlow<UpdateGroups?> = updateHelper.updates
+        .map { updates ->
+            updates?.let {
+                UpdateGroups.of(
+                    it,
+                    isSelf = { update -> update.isSelfUpdate(context) },
+                    needsApproval = { update -> update.requiresOwnershipTransfer(context) }
+                )
+            }
+        }
+        .flowOn(Dispatchers.IO)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     val fetchingUpdates = updateHelper.isCheckingUpdates
 
@@ -112,7 +130,7 @@ class UpdatesViewModel @Inject constructor(
         viewModelScope.launch { downloadHelper.cancelDownload(packageName) }
     }
 
-    fun cancelAll() {
-        viewModelScope.launch { downloadHelper.cancelAll(true) }
+    fun cancelDownloads(packageNames: List<String>) {
+        viewModelScope.launch { downloadHelper.cancelDownloads(packageNames) }
     }
 }

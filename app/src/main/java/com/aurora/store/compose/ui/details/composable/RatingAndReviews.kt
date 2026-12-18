@@ -43,6 +43,7 @@ import com.aurora.store.R
 import com.aurora.store.compose.composable.SectionHeader
 import com.aurora.store.compose.composable.details.RatingListItem
 import com.aurora.store.compose.composable.details.ReviewListItem
+import com.aurora.store.compose.composable.fontScaled
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
 
@@ -139,7 +140,7 @@ fun RatingAndReviews(
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(dimensionResource(R.dimen.radius_small)))
                     .background(color = MaterialTheme.colorScheme.surfaceContainer)
-                    .requiredHeight(dimensionResource(R.dimen.review_height))
+                    .requiredHeight(fontScaled(dimensionResource(R.dimen.review_height)))
             ) {
                 ReviewListItem(review = featuredReviews[page])
             }

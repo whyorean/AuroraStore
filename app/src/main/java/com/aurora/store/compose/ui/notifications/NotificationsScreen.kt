@@ -7,6 +7,7 @@ package com.aurora.store.compose.ui.notifications
 
 import android.text.format.DateUtils
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -25,6 +26,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
@@ -40,6 +42,7 @@ import com.aurora.store.compose.composable.AuroraListItem
 import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.app.AnimatedAppIcon
+import com.aurora.store.compose.composable.isLargeFontScale
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
@@ -170,11 +173,7 @@ private fun PendingInstallItem(
             )
         },
         trailing = {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(
-                    dimensionResource(R.dimen.spacing_xsmall)
-                )
-            ) {
+            val actions: @Composable () -> Unit = {
                 TextButton(onClick = onDiscard) {
                     Text(stringResource(R.string.action_discard))
                 }
@@ -183,6 +182,15 @@ private fun PendingInstallItem(
                         Text(stringResource(R.string.action_install))
                     }
                 }
+            }
+            if (isLargeFontScale()) {
+                Column(horizontalAlignment = Alignment.End) { actions() }
+            } else {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.spacing_xsmall)
+                    )
+                ) { actions() }
             }
         }
     )

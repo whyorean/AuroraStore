@@ -244,8 +244,6 @@
     <string name="session_good">كل شيء جيد.</string>
     <string name="session_init">تجهيز الأمور…</string>
     <string name="title_advanced">متقدم</string>
-    <string name="updates_available">يتوفر تحديثات</string>
-    <string name="update_available">يتوفر تحديث</string>
     <string name="download_eta_hrs">بقي %1$d ساعة %2$d دقيقة %3$d ثانية</string>
     <string name="spoof_property"><xliff:g id="manufacturer">%1$s</xliff:g> • معرف الخدمة الفريد <xliff:g id="api">%2$s</xliff:g></string>
     <string name="requesting_new_session">طلب جلسة جديدة</string>

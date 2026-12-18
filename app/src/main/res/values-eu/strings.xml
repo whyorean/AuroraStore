@@ -245,8 +245,6 @@
     <string name="server_maintenance">Zerbitzaria ez dago erabilgarri mantentze-lanengatik</string>
     <string name="downloading_dep">Fitxategi gehigarriak deskargatzen honetarako: <xliff:g id="app">%1$s</xliff:g></string>
     <string name="session_verifying_google">Googleko saioa egiaztatzen</string>
-    <string name="update_available">eguneraketa eskuragarri</string>
-    <string name="updates_available">eguneraketak eskuragarri</string>
     <string name="download_eta_min">%1$dm %2$ds faltan</string>
     <string name="download_eta_hrs">%1$dh %2$dm %3$ds faltan</string>
     <string name="action_import">Inportatu</string>

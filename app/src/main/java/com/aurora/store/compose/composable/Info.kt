@@ -50,7 +50,7 @@ fun Info(
     description: AnnotatedString? = null,
     painter: Painter? = null,
     titleColor: Color = Color.Unspecified,
-    titleMaxLines: Int = 1,
+    titleMaxLines: Int = 2,
     trailing: (@Composable () -> Unit)? = null,
     onClick: (() -> Unit)? = null
 ) {

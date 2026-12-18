@@ -228,8 +228,6 @@
     <string name="session_enjoy">وارد شوید و لذت ببرید.</string>
     <string name="session_good">وای! همه چی خوبه.</string>
     <string name="menu">منو</string>
-    <string name="update_available">به روز رسانی موجود است</string>
-    <string name="updates_available">به روز رسانی در دسترس است</string>
     <string name="error">خطایی رخ داد!</string>
     <string name="downloading_dep">دانلود فایل های اضافی برای <xliff:g id="app">%1$s</xliff:g></string>
     <string name="action_import">وارد کردن</string>

@@ -148,8 +148,6 @@
     <string name="toast_export_failed">Конфигурацията на устройството не можа да бъде експортирана</string>
     <string name="app_updater_service_notif_text">Разрешава изтегляне на фоново приложение</string>
     <string name="error">Възникна грешка!</string>
-    <string name="update_available">Налична актуализация</string>
-    <string name="updates_available">Налични актуализации</string>
     <string name="menu">Меню</string>
     <string name="expand">Разширяване</string>
     <string name="permissions_denied">Необходимите разрешения бяха отказани. Моля, отпуснете ги, за да продължите действието</string>

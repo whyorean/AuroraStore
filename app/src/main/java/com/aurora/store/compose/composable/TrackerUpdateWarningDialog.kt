@@ -8,6 +8,8 @@ package com.aurora.store.compose.composable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -31,7 +33,7 @@ fun TrackerUpdateWarningDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.tracker_warning_title)) },
         text = {
-            Column {
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 Text(stringResource(R.string.tracker_warning_desc))
                 Spacer(Modifier.height(dimensionResource(R.dimen.spacing_small)))
                 trackers.forEach { tracker ->

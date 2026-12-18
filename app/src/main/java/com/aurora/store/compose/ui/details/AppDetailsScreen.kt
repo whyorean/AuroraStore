@@ -14,7 +14,9 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
@@ -34,9 +36,11 @@ import androidx.compose.material3.adaptive.navigation.rememberSupportingPaneScaf
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
@@ -114,6 +118,7 @@ import com.aurora.store.data.model.StorageRequirement
 import com.aurora.store.data.providers.PermissionProvider.Companion.isGranted
 import com.aurora.store.data.providers.PermissionProvider.Companion.isPermittedToInstall
 import com.aurora.store.data.room.account.Account
+import com.aurora.store.data.room.review.LocalReview.Companion.toReview
 import com.aurora.store.util.FlavouredUtil
 import com.aurora.store.util.PackageUtil
 import com.aurora.store.util.Preferences
@@ -139,6 +144,8 @@ fun AppDetailsScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val featuredReviews by viewModel.featuredReviews.collectAsStateWithLifecycle()
     val userReview by viewModel.userReview.collectAsStateWithLifecycle()
+    val reviewBusy by viewModel.reviewBusy.collectAsStateWithLifecycle()
+    var reviewsPosted by rememberSaveable { mutableIntStateOf(0) }
     val favorite by viewModel.favourite.collectAsStateWithLifecycle()
     val exodusReport by viewModel.exodusReport.collectAsStateWithLifecycle()
     val dataSafetyReport by viewModel.dataSafetyReport.collectAsStateWithLifecycle()
@@ -162,9 +169,16 @@ fun AppDetailsScreen(
 
     LaunchedEffect(Unit) {
         viewModel.reviewPosted.collect { success ->
+            if (success) reviewsPosted++
             context.toast(
                 if (success) R.string.toast_rated_success else R.string.toast_rated_failed
             )
+        }
+    }
+
+    LaunchedEffect(Unit) {
+        viewModel.reviewDeleteFailed.collect {
+            context.toast(R.string.toast_review_delete_failed)
         }
     }
 
@@ -202,7 +216,9 @@ fun AppDetailsScreen(
                 ScreenContentApp(
                     app = loadedApp,
                     featuredReviews = featuredReviews,
-                    userReview = userReview,
+                    userReview = remember(userReview) { userReview?.toReview() },
+                    reviewBusy = reviewBusy,
+                    reviewsPosted = reviewsPosted,
                     suggestionsBundle = suggestionsBundle,
                     isFavorite = favorite,
                     isAnonymous = viewModel.authProvider.isAnonymous,
@@ -310,6 +326,8 @@ private fun ScreenContentApp(
     app: App,
     featuredReviews: List<Review> = emptyList(),
     userReview: Review? = null,
+    reviewBusy: Boolean = false,
+    reviewsPosted: Int = 0,
     suggestionsBundle: StreamBundle? = StreamBundle.EMPTY,
     isFavorite: Boolean = false,
     isAnonymous: Boolean = true,
@@ -698,6 +716,8 @@ private fun ScreenContentApp(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(paddingValues)
+                    .consumeWindowInsets(paddingValues)
+                    .imePadding()
             ) {
                 LazyColumn(
                     modifier = Modifier
@@ -768,6 +788,8 @@ private fun ScreenContentApp(
                         if (!isAnonymous && isInstalled) {
                             UserReview(
                                 review = userReview,
+                                busy = reviewBusy,
+                                posted = reviewsPosted,
                                 onSubmit = onSubmitReview,
                                 onDelete = onDeleteReview
                             )

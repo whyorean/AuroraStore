@@ -241,10 +241,8 @@
     <string name="download_progress">Завантаження • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
     <string name="onboarding_permission_notifications_desc">Надсилати сповіщення про стан установлення</string>
     <string name="session_good">Усе добре.</string>
-    <string name="update_available">доступне оновлення</string>
     <string name="session_enjoy">Увійдіть та насолоджуйтесь.</string>
     <string name="title_advanced">Розширені</string>
-    <string name="updates_available">доступні оновлення</string>
     <string name="expand">Розгорнути</string>
     <string name="spoof_property"><xliff:g id="manufacturer">%1$s</xliff:g> • API <xliff:g id="api">%2$s</xliff:g></string>
     <string name="permissions_denied">Необхідні дозволи відхилено. Надайте їх, щоби продовжити дію</string>

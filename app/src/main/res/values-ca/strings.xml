@@ -282,8 +282,6 @@
     <string name="toast_proxy_invalid">L\'URL del servidor intermediari és invàlid, comprova el format!</string>
     <string name="toast_proxy_success">Servidor intermediari configurat satisfactòriament</string>
     <string name="toast_proxy_failed">Ha fallat la configuració del servidor intermediari</string>
-    <string name="update_available">actualització disponible</string>
-    <string name="updates_available">actualitzacions disponibles</string>
     <string name="error">Un error ha ocorregut!</string>
     <string name="menu">Menú</string>
     <string name="expand">Expandir</string>

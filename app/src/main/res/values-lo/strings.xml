@@ -277,8 +277,6 @@
     <string name="toast_proxy_failed">ຕັ້ງຄ່າ Proxy ບໍ່ສຳເລັດ</string>
     <string name="app_updater_service_notif_title">ດາວໂຫລດແອັບໃນພື້ນຫຼັງ</string>
     <string name="app_updater_service_notif_text">ເປີດໃຊ້ການດາວໂຫລດແອັບໃນພື້ນຫຼັງ</string>
-    <string name="update_available">ມີອັບເດດໃໝ່</string>
-    <string name="updates_available">ມີອັບເດດໃໝ່</string>
     <string name="error">ເກີດຂໍ້ຜິດພາດ!</string>
     <string name="menu">ເມນູ</string>
     <string name="expand">ຂະຫຍາຍ</string>

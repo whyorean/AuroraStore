@@ -351,8 +351,6 @@
     <string name="about_aurora_store_title">அரோரா கடை பற்றி</string>
     <string name="title_search_suggestion">ஆலோசனையைத் தேடுங்கள்</string>
     <string name="toast_import_failed">சாதன கட்டமைப்பை இறக்குமதி செய்ய முடியவில்லை</string>
-    <string name="update_available">புதுப்பிப்பு கிடைக்கிறது</string>
-    <string name="updates_available">புதுப்பிப்புகள் கிடைக்கின்றன</string>
     <string name="notification_channel_updates">அறிவிப்புகளைப் புதுப்பி</string>
     <plurals name="notification_updates_available">
         <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> புதுப்பிப்பு கிடைக்கிறது</item>

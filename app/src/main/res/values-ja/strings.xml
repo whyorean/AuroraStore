@@ -232,9 +232,7 @@
     <string name="download_eta_min">残り%1$d分%2$d秒</string>
     <string name="download_eta_sec">残り%1$d秒</string>
     <string name="session_enjoy">ログインしてお楽しみください。</string>
-    <string name="update_available">更新があります</string>
     <string name="session_verifying_google">Google セッションを認証中</string>
-    <string name="updates_available">個の更新があります</string>
     <string name="spoof_property"><xliff:g id="manufacturer">%1$s</xliff:g> • API <xliff:g id="api">%2$s</xliff:g></string>
     <string name="search_hint">アプリ・ゲームを検索</string>
     <string name="requesting_new_session">新しいセッションを要求中</string>

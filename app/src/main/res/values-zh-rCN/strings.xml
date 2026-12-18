@@ -244,8 +244,6 @@
     <string name="session_scrapped">上次会话报废</string>
     <string name="session_init">准备中…</string>
     <string name="title_advanced">高级</string>
-    <string name="updates_available">个更新可用</string>
-    <string name="update_available">个更新可用</string>
     <string name="error">出错了！</string>
     <string name="menu">菜单</string>
     <string name="expand">展开</string>

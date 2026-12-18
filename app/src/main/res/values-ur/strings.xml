@@ -299,8 +299,6 @@
     <string name="toast_proxy_failed">پراکسی سیٹ کرنے میں ناکام</string>
     <string name="app_updater_service_notif_title">پس منظر کی ایپ ڈاؤن لوڈ</string>
     <string name="app_updater_service_notif_text">پس منظر کی ایپ ڈاؤن لوڈ کو قابل بناتا ہے</string>
-    <string name="update_available">تازہ کاری دستیاب ہے</string>
-    <string name="updates_available">تازہ ترین معلومات دستیاب ہیں</string>
     <string name="error">ایک خرابی واقع ہوئی!</string>
     <string name="menu">مینو</string>
     <string name="expand">توسیع</string>

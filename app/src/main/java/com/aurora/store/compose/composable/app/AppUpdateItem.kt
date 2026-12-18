@@ -81,7 +81,7 @@ fun AppUpdateItem(
             Text(
                 text = update.displayName,
                 style = MaterialTheme.typography.bodyMedium,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
             Text(
@@ -90,18 +90,18 @@ fun AppUpdateItem(
                     .joinToString("  •  "),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
             Text(
                 text = listOfNotNull(
-                    update.versionName,
                     shownSize.takeIf { it > 0 }
-                        ?.let { Formatter.formatShortFileSize(LocalContext.current, it) }
+                        ?.let { Formatter.formatShortFileSize(LocalContext.current, it) },
+                    update.versionName
                 ).joinToString("  •  "),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
         }

@@ -426,6 +426,16 @@ class DownloadHelper @Inject constructor(
         }
     }
 
+    suspend fun cancelDownloads(packageNames: Collection<String>) {
+        val cancellableStatuses = setOf(DownloadStatus.QUEUED, DownloadStatus.COMPLETED)
+        downloadDao.downloads().firstOrNull()
+            ?.filter { it.packageName in packageNames && it.status in cancellableStatuses }
+            ?.forEach { downloadDao.updateStatus(it.packageName, DownloadStatus.CANCELLED) }
+
+        val workManager = WorkManager.getInstance(context)
+        packageNames.forEach { workManager.cancelAllWorkByTag("$PACKAGE_NAME:$it") }
+    }
+
     /**
      * Cancels all the ongoing and queued downloads
      * @param updatesOnly Whether to cancel only updates, defaults to false

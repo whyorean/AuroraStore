@@ -258,8 +258,6 @@
     <string name="session_verifying">Xác minh phiên dùng</string>
     <string name="session_verifying_google">Xác minh phiên dùng Google</string>
     <string name="toast_import_success">Cấu hình thiết bị được nhập</string>
-    <string name="update_available">có cập nhật</string>
-    <string name="updates_available">có cập nhật</string>
     <string name="error">Có lỗi xảy ra!</string>
     <string name="menu">Menu</string>
     <plurals name="notification_updates_available">

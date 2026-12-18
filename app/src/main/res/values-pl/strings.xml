@@ -232,8 +232,6 @@
     <string name="download_progress">Pobieranie • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
     <string name="session_enjoy">Zaloguj się i korzystaj.</string>
     <string name="title_advanced">Zaawansowane</string>
-    <string name="update_available">dostępna aktualizacja</string>
-    <string name="updates_available">dostępne aktualizacje</string>
     <string name="error">Wystąpił błąd!</string>
     <string name="download_eta_hrs">Pozostało %1$dh %2$dm %3$ds</string>
     <string name="download_eta_min">Pozostało %1$dm %2$ds</string>

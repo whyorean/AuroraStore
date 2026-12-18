@@ -42,7 +42,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.extensions.canWriteObbs
 import com.aurora.extensions.requiresObbDir
 import com.aurora.extensions.toast
-import com.aurora.store.MainViewModel
 import com.aurora.store.R
 import com.aurora.store.compose.composable.InsufficientStorageDialog
 import com.aurora.store.compose.composable.PermissionUpdateWarningDialog
@@ -88,7 +87,6 @@ private enum class MainTab(
 @Composable
 fun MainScreen(
     initialTab: Int = 0,
-    mainViewModel: MainViewModel = hiltViewModel(),
     updatesViewModel: UpdatesViewModel = hiltViewModel(),
     notificationsViewModel: NotificationsViewModel = hiltViewModel(),
     onNavigateTo: (Destination) -> Unit = {}
@@ -96,10 +94,8 @@ fun MainScreen(
     val context = LocalContext.current
     val resources = LocalResources.current
     val networkStatus = LocalNetworkStatus.current
-    val updates by mainViewModel.updateHelper.updates.collectAsStateWithLifecycle(
-        initialValue = null
-    )
-    val updateCount = updates?.size ?: 0
+    val updateGroups by updatesViewModel.groups.collectAsStateWithLifecycle()
+    val updateCount = updateGroups?.installableCount ?: 0
     val notificationCount by notificationsViewModel.unreadCount.collectAsStateWithLifecycle()
     val downloads by updatesViewModel.downloadsList.collectAsStateWithLifecycle()
 
@@ -340,7 +336,10 @@ fun MainScreen(
                                     checkingJobs.remove(packageName)?.cancel()
                                 }
                             },
-                            onCancelAll = { updatesViewModel.cancelAll() },
+                            onCancelAll = { packageNames ->
+                                packageNames.forEach { checkingJobs.remove(it)?.cancel() }
+                                updatesViewModel.cancelDownloads(packageNames)
+                            },
                             checkingPackages = checkingJobs.keys
                         )
                     }

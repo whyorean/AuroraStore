@@ -230,7 +230,6 @@
     <string name="session_good">Todo ben.</string>
     <string name="session_login_failed_google">Non se puido iniciar sesión con Google</string>
     <string name="toast_import_failed">Non foi posíbel importar a configuración do dispositivo</string>
-    <string name="update_available">actualización dispoñíbel</string>
     <string name="expand">Expandir</string>
     <string name="spoof_property"><xliff:g id="manufacturer">%1$s</xliff:g> • API <xliff:g id="api">%2$s</xliff:g></string>
     <string name="permissions_denied">Os permisos requeridos foron denegados. Por favor, outórgueos para continuar a acción</string>
@@ -249,7 +248,6 @@
     <string name="session_verifying_google">Verificando a sesión de Google</string>
     <string name="title_advanced">Avanzado</string>
     <string name="toast_import_success">Configuración do dispositivo importada</string>
-    <string name="updates_available">actualizacións dispoñíbeis</string>
     <string name="error">Un erro aconteceu!</string>
     <string name="menu">Menú</string>
     <string name="search_hint">Buscar aplicacións e xogos</string>

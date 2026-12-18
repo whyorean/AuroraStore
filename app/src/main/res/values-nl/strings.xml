@@ -240,8 +240,6 @@
     <string name="session_login_failed_google">Aanmelden via Google mislukt</string>
     <string name="toast_import_success">Apparaatconfiguratie geïmporteerd</string>
     <string name="toast_import_failed">Kon de apparaatconfiguratie niet importeren</string>
-    <string name="updates_available">updates beschikbaar</string>
-    <string name="update_available">update beschikbaar</string>
     <plurals name="notification_updates_available_desc_4">
         <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> en <xliff:g id="apps_count">%4$d</xliff:g> more</item>
         <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> en <xliff:g id="apps_count">%4$d</xliff:g> more</item>

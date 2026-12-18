@@ -245,8 +245,6 @@
     <string name="session_init">Préparation…</string>
     <string name="session_login_failed_google">Impossible de vous connecter avec Google</string>
     <string name="session_scrapped">Dernière session supprimée</string>
-    <string name="update_available">mise à jour proposée</string>
-    <string name="updates_available">mises à jour proposées</string>
     <string name="error">Une erreur est survenue !</string>
     <string name="permissions_denied">Les autorisations requises ont été refusées. Accordez-les afin de poursuivre l’action</string>
     <string name="search_hint">Chercher des applis et des jeux</string>

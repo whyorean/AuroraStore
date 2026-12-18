@@ -244,7 +244,6 @@
     <string name="app_links_desc">Tillåt Aurora-butiken att öppna länkar som stöds</string>
     <string name="requesting_new_session">Begär ny session</string>
     <string name="bad_request">Internt fel! Vänligen försök igen efter ett tag</string>
-    <string name="update_available">uppdatering tillgänglig</string>
     <string name="search_hint">Sök efter appar och spel</string>
     <string name="action_import">Importera</string>
     <string name="title_search_suggestion">Sökförslag</string>
@@ -254,7 +253,6 @@
     <string name="download_eta_min">%1$dm %2$ds kvar</string>
     <string name="download_paused">Pausad • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g></string>
     <string name="session_scrapped">Senaste sessionen skrotades</string>
-    <string name="updates_available">uppdateringar tillgängliga</string>
     <string name="google_play_store_desc">Google Play, också känd som Google\'s Play-butik och tidigare Android Market.</string>
     <string name="session_good">Allt bra.</string>
     <string name="failed_to_fetch_report">Hämtningen av sekretessrapporten misslyckades</string>

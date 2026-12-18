@@ -145,8 +145,6 @@
     <string name="toast_proxy_failed">Не ўдалося задаць проксі</string>
     <string name="app_updater_service_notif_title">Фонавая спампоўка праграм</string>
     <string name="app_updater_service_notif_text">Уключае фонавую спампоўку праграм</string>
-    <string name="update_available">даступна абнаўленне</string>
-    <string name="updates_available">даступна абнаўленняў</string>
     <string name="item_required">Абавязкова</string>
     <string name="notification_channel_updates">Апавяшчэнні аб абнаўленні</string>
     <plurals name="notification_updates_available_desc_4">
