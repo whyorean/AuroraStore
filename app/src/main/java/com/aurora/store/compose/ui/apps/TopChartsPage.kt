@@ -140,7 +140,8 @@ private fun TopChartsBody(
                         .fillMaxWidth(),
                     state = listState,
                     contentPadding = PaddingValues(
-                        vertical = dimensionResource(R.dimen.spacing_small)
+                        top = dimensionResource(R.dimen.spacing_small),
+                        bottom = dimensionResource(R.dimen.fab_clearance)
                     )
                 ) {
                     items(count = apps.size, key = { apps[it].id }) { index ->

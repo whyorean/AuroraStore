@@ -141,7 +141,7 @@ fun FavouriteListItem(
                     IconButton(onClick = triggerRemove) {
                         Icon(
                             painter = painterResource(R.drawable.ic_favorite_checked),
-                            contentDescription = stringResource(R.string.action_favourite),
+                            contentDescription = stringResource(R.string.action_unfavourite),
                             tint = colorRed
                         )
                     }

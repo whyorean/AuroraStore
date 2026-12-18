@@ -148,6 +148,7 @@ fun AppDetailsScreen(
     val testingProgramUpdating by viewModel.testingProgramUpdating.collectAsStateWithLifecycle()
     val testingProgramSubscribed by
         viewModel.testingProgramSubscribed.collectAsStateWithLifecycle()
+    val isInstalled by viewModel.installed.collectAsStateWithLifecycle()
     val accounts by viewModel.accounts.collectAsStateWithLifecycle()
     var storageWarning by remember { mutableStateOf<StorageRequirement?>(null) }
 
@@ -203,6 +204,7 @@ fun AppDetailsScreen(
                     suggestionsBundle = suggestionsBundle,
                     isFavorite = favorite,
                     isAnonymous = viewModel.authProvider.isAnonymous,
+                    isInstalled = isInstalled,
                     canDownload = canDownload,
                     testingProgramUpdating = testingProgramUpdating,
                     testingProgramSubscribed = testingProgramSubscribed,
@@ -309,6 +311,7 @@ private fun ScreenContentApp(
     suggestionsBundle: StreamBundle? = StreamBundle.EMPTY,
     isFavorite: Boolean = false,
     isAnonymous: Boolean = true,
+    isInstalled: Boolean = app.isInstalled,
     canDownload: Boolean = false,
     testingProgramUpdating: Boolean = false,
     testingProgramSubscribed: Boolean? = null,
@@ -760,7 +763,7 @@ private fun ScreenContentApp(
 
                     item {
                         // Reviews can only be submitted by personal accounts for installed apps.
-                        if (!isAnonymous && app.isInstalled) {
+                        if (!isAnonymous && isInstalled) {
                             UserReview(
                                 review = userReview,
                                 onSubmit = onSubmitReview,

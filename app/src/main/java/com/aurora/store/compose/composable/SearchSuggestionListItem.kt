@@ -14,6 +14,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import coil3.compose.AsyncImage
@@ -56,7 +57,10 @@ fun SearchSuggestionListItem(
             IconButton(onClick = { onAction(searchSuggestion.title) }) {
                 Icon(
                     painter = painterResource(R.drawable.ic_search_append),
-                    contentDescription = null
+                    contentDescription = stringResource(
+                        R.string.action_edit_suggestion,
+                        searchSuggestion.title
+                    )
                 )
             }
         }

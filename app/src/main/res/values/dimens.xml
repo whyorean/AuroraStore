@@ -48,4 +48,5 @@
     <dimen name="radius_large">16dp</dimen>
 
     <dimen name="scroll_hint_padding">5dp</dimen>
+    <dimen name="fab_clearance">88dp</dimen>
 </resources>

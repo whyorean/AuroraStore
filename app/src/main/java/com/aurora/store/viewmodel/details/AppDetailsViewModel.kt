@@ -160,6 +160,9 @@ class AppDetailsViewModel @Inject constructor(
     val testingProgramUpdating = _testingProgramUpdating.asStateFlow()
 
     // Kept apart from app: App.equals compares only the package name
+    private val _installed = MutableStateFlow(false)
+    val installed = _installed.asStateFlow()
+
     private val _testingProgramSubscribed = MutableStateFlow<Boolean?>(null)
     val testingProgramSubscribed = _testingProgramSubscribed.asStateFlow()
 
@@ -251,10 +254,12 @@ class AppDetailsViewModel @Inject constructor(
 
         viewModelScope.launch(Dispatchers.IO) {
             try {
-                _testingProgramSubscribed.value = null
-                _app.value = playClient.apps.details(packageName).copy(
+                val fetched = playClient.apps.details(packageName).copy(
                     isInstalled = PackageUtil.isInstalled(context, packageName)
                 )
+                _app.value = fetched
+                _installed.value = fetched.isInstalled
+                _testingProgramSubscribed.value = fetched.testingProgram?.isSubscribed
                 val existingDownload = downloadHelper.getDownload(packageName)
 
                 // A COMPLETED record for an app that is no longer installed means the app was
@@ -296,7 +301,7 @@ class AppDetailsViewModel @Inject constructor(
             fetchFeaturedReviews(packageName)
             // Reviews can only be submitted for installed apps with a personal account, so the
             // user's existing review is only relevant (and fetchable) in that case.
-            if (!authProvider.isAnonymous && loaded.isInstalled) {
+            if (!authProvider.isAnonymous && _installed.value) {
                 fetchUserAppReview(loaded)
             }
             fetchDataSafetyReport(packageName)

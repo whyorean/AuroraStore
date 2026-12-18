@@ -70,6 +70,7 @@
     <string name="action_import">"Import"</string>
     <string name="action_favourite">"Favourite"</string>
     <string name="action_unfavourite">Remove from favourites</string>
+    <string name="action_edit_suggestion">Edit search as \"%1$s\"</string>
     <string name="action_filter">"Filters"</string>
     <string name="action_filter_all">"All"</string>
     <string name="action_filter_apply">"Apply"</string>
