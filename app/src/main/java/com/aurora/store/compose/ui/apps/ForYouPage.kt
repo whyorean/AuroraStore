@@ -18,6 +18,7 @@ import com.aurora.gplayapi.model.StreamCluster
 import com.aurora.store.HomeStash
 import com.aurora.store.R
 import com.aurora.store.compose.composable.Placeholder
+import com.aurora.store.compose.composable.RetryWhenBackOnline
 import com.aurora.store.compose.composable.StreamCarousel
 import com.aurora.store.data.model.ViewState
 import com.aurora.store.viewmodel.homestream.StreamViewModel
@@ -37,6 +38,7 @@ internal fun ForYouContent(
     LaunchedEffect(category) {
         viewModel.getStreamBundle(category)
     }
+    RetryWhenBackOnline(failed = state is ViewState.Error) { viewModel.getStreamBundle(category) }
 
     if (state is ViewState.Error) {
         Placeholder(

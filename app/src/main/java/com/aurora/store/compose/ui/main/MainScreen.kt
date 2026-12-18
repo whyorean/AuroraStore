@@ -7,9 +7,11 @@ package com.aurora.store.compose.ui.main
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.compose.foundation.layout.Box
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -50,7 +52,7 @@ import com.aurora.store.compose.composition.LocalNetworkStatus
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.ui.apps.AppsGamesScreen
 import com.aurora.store.compose.ui.commons.MoreSheet
-import com.aurora.store.compose.ui.commons.NetworkScreen
+import com.aurora.store.compose.ui.commons.OfflineBanner
 import com.aurora.store.compose.ui.sheets.AppUpdateSheet
 import com.aurora.store.compose.ui.updates.UpdatesScreen
 import com.aurora.store.data.model.ExodusTracker
@@ -175,11 +177,6 @@ fun MainScreen(
         }
     }
 
-    if (networkStatus == NetworkStatus.UNAVAILABLE) {
-        NetworkScreen()
-        return
-    }
-
     if (showMoreSheet) {
         MoreSheet(
             onDismiss = { showMoreSheet = false },
@@ -271,17 +268,22 @@ fun MainScreen(
             }
         }
     ) { paddingValues ->
-        Box(
+        Column(
             modifier = Modifier
                 .padding(paddingValues)
                 .consumeWindowInsets(paddingValues)
                 .fillMaxSize()
         ) {
+            AnimatedVisibility(visible = networkStatus == NetworkStatus.UNAVAILABLE) {
+                OfflineBanner()
+            }
             HorizontalPager(
                 state = pagerState,
                 userScrollEnabled = false,
                 beyondViewportPageCount = MainTab.entries.size - 1,
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
             ) { page ->
                 when (MainTab.entries[page]) {
                     MainTab.APPS -> AppsGamesScreen(

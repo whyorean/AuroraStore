@@ -34,6 +34,7 @@ import com.aurora.gplayapi.model.ContentType
 import com.aurora.gplayapi.model.StreamCluster
 import com.aurora.store.R
 import com.aurora.store.compose.composable.Placeholder
+import com.aurora.store.compose.composable.RetryWhenBackOnline
 import com.aurora.store.compose.composable.ShimmerAppRow
 import com.aurora.store.compose.composable.app.LargeAppListItem
 import com.aurora.store.compose.preview.AppPreviewProvider
@@ -75,6 +76,9 @@ internal fun TopChartsContent(
             listState.scrollToItem(0)
             scrolledForIndex = selectedIndex
         }
+        viewModel.getStreamCluster(chartType, selectedChart)
+    }
+    RetryWhenBackOnline(failed = state is ViewState.Error) {
         viewModel.getStreamCluster(chartType, selectedChart)
     }
 
