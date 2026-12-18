@@ -9,6 +9,8 @@ import com.aurora.store.data.model.AccountType
 import com.aurora.store.data.room.account.Account
 import com.aurora.store.data.room.account.AccountDao
 import com.aurora.store.data.room.account.AppAccountBindingDao
+import com.aurora.store.data.security.SecretCipher
+import com.aurora.store.data.security.SecretCodec
 import com.google.common.truth.Truth.assertThat
 import java.lang.reflect.Proxy
 import kotlinx.coroutines.flow.Flow
@@ -47,7 +49,13 @@ class AccountRepositoryTest {
         javaClass.classLoader,
         arrayOf(AppAccountBindingDao::class.java)
     ) { _, _, _ -> error("bindings are not used here") } as AppAccountBindingDao
-    private val repository = AccountRepository(dao, bindings)
+    private val codec = SecretCodec(
+        object : SecretCipher {
+            override fun encrypt(plain: String) = plain.reversed()
+            override fun decrypt(encoded: String) = encoded.reversed()
+        }
+    )
+    private val repository = AccountRepository(dao, bindings, codec)
 
     private fun google(email: String, isDefault: Boolean = false, addedAt: Long = 1L) = Account(
         id = Account.idFor(AccountType.GOOGLE, email),
@@ -87,5 +95,49 @@ class AccountRepositoryTest {
         assertThat(
             dao.getById("new@example.com")
         ).isEqualTo(google("new@example.com", addedAt = 7L))
+    }
+
+    private fun withTokens(email: String) = google(email).copy(
+        aasToken = "aas-secret",
+        authToken = "auth-secret",
+        authDataJson = "{\"token\":\"json-secret\"}"
+    )
+
+    @Test
+    fun tokensAreStoredSealedAndReadBackPlain() = runBlocking {
+        repository.upsertAccount(withTokens("a@example.com"))
+
+        val raw = dao.getById("a@example.com")!!
+        assertThat(raw.aasToken).isNotEqualTo("aas-secret")
+        assertThat(raw.authToken).isNotEqualTo("auth-secret")
+        assertThat(raw.authDataJson).doesNotContain("json-secret")
+
+        val read = repository.getById("a@example.com")!!
+        assertThat(read.aasToken).isEqualTo("aas-secret")
+        assertThat(read.authToken).isEqualTo("auth-secret")
+        assertThat(read.authDataJson).isEqualTo("{\"token\":\"json-secret\"}")
+    }
+
+    @Test
+    fun legacyPlaintextRowsAreReadableAndGetSealed() = runBlocking {
+        dao.upsert(withTokens("a@example.com").copy(isDefault = true))
+
+        assertThat(repository.getDefault()!!.aasToken).isEqualTo("aas-secret")
+
+        repository.sealStoredCredentials()
+
+        val raw = dao.getById("a@example.com")!!
+        assertThat(raw.aasToken).isNotEqualTo("aas-secret")
+        assertThat(raw.isDefault).isTrue()
+        assertThat(repository.getById("a@example.com")!!.aasToken).isEqualTo("aas-secret")
+    }
+
+    @Test
+    fun anAccountWithoutTokensStaysWithoutTokens() = runBlocking {
+        repository.upsertAccount(google("a@example.com"))
+
+        val read = repository.getById("a@example.com")!!
+        assertThat(read.aasToken).isNull()
+        assertThat(read.authToken).isNull()
     }
 }

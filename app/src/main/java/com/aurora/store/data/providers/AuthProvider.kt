@@ -23,6 +23,7 @@ import com.aurora.store.R
 import com.aurora.store.data.AccountRepository
 import com.aurora.store.data.model.AccountType
 import com.aurora.store.data.model.Auth
+import com.aurora.store.data.room.AuroraDatabase
 import com.aurora.store.data.room.account.Account
 import com.aurora.store.util.Preferences
 import com.aurora.store.util.Preferences.PREFERENCE_AUTH_DATA
@@ -34,6 +35,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -58,7 +60,8 @@ class AuthProvider @Inject constructor(
     private val okHttpClient: OkHttpClient,
     private val httpEngine: HttpEngine,
     private val accountRepository: AccountRepository,
-    private val tokenProvider: GoogleAccountTokenProvider
+    private val tokenProvider: GoogleAccountTokenProvider,
+    private val database: AuroraDatabase
 ) {
     private val sessionFactory = SessionFactory(httpEngine, AndroidLogger)
 
@@ -89,6 +92,7 @@ class AuthProvider @Inject constructor(
     init {
         AuroraApp.scope.launch {
             try {
+                sealCredentialsOnce()
                 importLegacyAccountIfNeeded()
                 accountRepository.defaultAccount.collect { account ->
                     cachedDefault = account
@@ -453,6 +457,31 @@ class AuthProvider @Inject constructor(
         Preferences.remove(context, PREFERENCE_AUTH_DATA)
     }
 
+    private suspend fun sealCredentialsOnce() {
+        if (Preferences.getBoolean(context, PREFERENCE_CREDENTIALS_SEALED, false)) return
+
+        Preferences.sealStoredSecrets(context)
+        accountRepository.sealStoredCredentials()
+        withContext(Dispatchers.IO) {
+            runCatching {
+                val db = database.openHelper.writableDatabase
+                db.execSQL("VACUUM")
+                // Moves the rewritten pages into the main file and empties the log. It cannot
+                // while another connection is reading, which Room's observers do briefly.
+                repeat(CHECKPOINT_ATTEMPTS) { attempt ->
+                    val busy = db.query("PRAGMA wal_checkpoint(TRUNCATE)").use {
+                        it.moveToFirst() && it.getInt(0) != 0
+                    }
+                    Log.i(TAG, "Checkpoint attempt ${attempt + 1}: busy=$busy")
+                    if (!busy) return@runCatching
+                    delay(CHECKPOINT_RETRY_MS)
+                }
+                Log.w(TAG, "The database log could not be truncated, old credentials may remain")
+            }.onFailure { Log.w(TAG, "Failed to purge old credentials from the database", it) }
+        }
+        Preferences.putBooleanNow(context, PREFERENCE_CREDENTIALS_SEALED, true)
+    }
+
     private suspend fun importLegacyAccountIfNeeded() {
         if (accountRepository.getAll().isNotEmpty()) return
         if (!Preferences.getBoolean(context, Constants.ACCOUNT_SIGNED_IN, false)) return
@@ -515,6 +544,9 @@ class AuthProvider @Inject constructor(
     }
 
     companion object {
+        private const val PREFERENCE_CREDENTIALS_SEALED = "PREFERENCE_CREDENTIALS_SEALED"
+        private const val CHECKPOINT_ATTEMPTS = 10
+        private const val CHECKPOINT_RETRY_MS = 300L
         private const val TAG = "AuthProvider"
 
         const val SESSION_REJECTION_WINDOW_MS = 60_000L

@@ -10,10 +10,23 @@ import android.content.SharedPreferences
 import androidx.core.content.edit
 import androidx.fragment.app.Fragment
 import androidx.preference.PreferenceManager
+import com.aurora.Constants
 import com.aurora.extensions.isOneUI
 import com.aurora.store.BuildConfig
+import com.aurora.store.data.security.Secrets
 
 object Preferences {
+
+    /**
+     * Keys whose values are credentials. They are sealed with the device's Keystore on write and
+     * opened on read, so a backup of the preferences file does not carry them in the clear.
+     */
+    private val SECRET_KEYS = setOf(
+        Constants.ACCOUNT_AAS_PLAIN,
+        Constants.ACCOUNT_AUTH_PLAIN,
+        PREFERENCE_AUTH_DATA,
+        PREFERENCE_PROXY_INFO
+    )
 
     const val PREFERENCE_DEFAULT = "PREFERENCE_DEFAULT"
 
@@ -112,7 +125,18 @@ object Preferences {
     }
 
     fun putString(context: Context, key: String, value: String) {
-        getPrefs(context).edit { putString(key, value) }
+        getPrefs(context).edit {
+            putString(
+                key,
+                if (key in
+                    SECRET_KEYS
+                ) {
+                    Secrets.codec.seal(value)
+                } else {
+                    value
+                }
+            )
+        }
     }
 
     fun putStringSet(context: Context, key: String, value: Set<String>) {
@@ -139,8 +163,23 @@ object Preferences {
         getPrefs(context).edit(true) { putBoolean(key, value) }
     }
 
-    fun getString(context: Context, key: String, default: String = ""): String =
-        getPrefs(context).getString(key, default).toString()
+    fun getString(context: Context, key: String, default: String = ""): String {
+        val value = getPrefs(context).getString(key, default).toString()
+        return if (key in SECRET_KEYS) Secrets.codec.open(value) else value
+    }
+
+    fun sealStoredSecrets(context: Context) {
+        val prefs = getPrefs(context)
+        val legacy = SECRET_KEYS.mapNotNull { key ->
+            prefs.getString(key, null)
+                ?.takeIf { it.isNotEmpty() && !Secrets.codec.isSealed(it) }
+                ?.let { key to it }
+        }
+        if (legacy.isEmpty()) return
+        prefs.edit(commit = true) {
+            legacy.forEach { (key, value) -> putString(key, Secrets.codec.seal(value)) }
+        }
+    }
 
     fun getStringSet(
         context: Context,
