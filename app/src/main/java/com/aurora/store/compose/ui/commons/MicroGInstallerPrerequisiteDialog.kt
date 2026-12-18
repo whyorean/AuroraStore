@@ -23,9 +23,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import com.aurora.Constants.PACKAGE_NAME_GMS
-import com.aurora.extensions.TAG
 import com.aurora.store.R
 import com.aurora.store.compose.preview.ThemePreviewProvider
+
+private const val TAG = "MicroGInstallerPrerequisiteDialog"
 
 private const val MICROG_SETTINGS_ACTIVITY = "org.microg.gms.ui.SettingsActivity"
 

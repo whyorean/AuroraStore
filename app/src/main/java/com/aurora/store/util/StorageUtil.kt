@@ -11,12 +11,13 @@ import android.os.storage.StorageManager
 import android.provider.Settings
 import android.util.Log
 import androidx.core.content.getSystemService
-import com.aurora.extensions.TAG
 import com.aurora.extensions.isNMR1AndAbove
 import com.aurora.extensions.isOAndAbove
 import com.aurora.store.data.model.StorageRequirement
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+
+private const val TAG = "StorageUtil"
 
 object StorageUtil {
 

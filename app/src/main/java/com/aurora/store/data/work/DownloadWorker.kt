@@ -20,7 +20,6 @@ import androidx.work.ForegroundInfo
 import androidx.work.WorkInfo.Companion.STOP_REASON_CANCELLED_BY_APP
 import androidx.work.WorkInfo.Companion.STOP_REASON_USER
 import androidx.work.WorkerParameters
-import com.aurora.extensions.TAG
 import com.aurora.extensions.copyTo
 import com.aurora.extensions.isOAndAbove
 import com.aurora.extensions.isPAndAbove
@@ -100,6 +99,10 @@ class DownloadWorker @AssistedInject constructor(
 ) : AuthWorker(authProvider, tokenProvider, context, workerParams) {
 
     companion object {
+        // Not the reified extension: inside withContext {} it resolves against the lambda's
+        // CoroutineScope receiver and logs as "CoroutineScope"
+        private const val TAG = "DownloadWorker"
+
         private const val NOTIFICATION_ID: Int = 200
 
         // Upper bound on automatic WorkManager retries for transient (network) failures

@@ -15,7 +15,6 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.core.content.pm.PackageInfoCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.aurora.extensions.TAG
 import com.aurora.extensions.toast
 import com.aurora.store.AuroraApp
 import com.aurora.store.R
@@ -44,6 +43,8 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
+
+private const val TAG = "BlacklistViewModel"
 
 @HiltViewModel
 class BlacklistViewModel @Inject constructor(

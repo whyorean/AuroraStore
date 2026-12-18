@@ -14,7 +14,6 @@ import androidx.lifecycle.ViewModel
 import com.aurora.Constants.FLAVOUR_HUAWEI
 import com.aurora.Constants.PACKAGE_NAME_GMS
 import com.aurora.Constants.PACKAGE_NAME_PLAY_STORE
-import com.aurora.extensions.TAG
 import com.aurora.extensions.areNotificationsEnabled
 import com.aurora.extensions.isIgnoringBatteryOptimizations
 import com.aurora.store.AuroraApp
@@ -49,6 +48,8 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
+
+private const val TAG = "OnboardingViewModel"
 
 data class OnboardingUiState(
     val isMicroBundleChecked: Boolean = false,

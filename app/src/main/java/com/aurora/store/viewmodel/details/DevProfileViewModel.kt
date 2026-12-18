@@ -9,7 +9,6 @@ import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.aurora.extensions.TAG
 import com.aurora.gplayapi.PlayClient
 import com.aurora.gplayapi.PlayException
 import com.aurora.gplayapi.model.DeveloperStream
@@ -22,6 +21,8 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+
+private const val TAG = "DevProfileViewModel"
 
 @HiltViewModel
 class DevProfileViewModel @Inject constructor(

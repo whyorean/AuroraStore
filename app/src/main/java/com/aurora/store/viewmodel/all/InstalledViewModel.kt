@@ -14,7 +14,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
-import com.aurora.extensions.TAG
 import com.aurora.extensions.isValidApp
 import com.aurora.extensions.runCatchingCancellable
 import com.aurora.gplayapi.model.App
@@ -46,6 +45,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
+
+private const val TAG = "InstalledViewModel"
 
 @HiltViewModel
 class InstalledViewModel @Inject constructor(

@@ -12,7 +12,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
-import com.aurora.extensions.TAG
 import com.aurora.store.compose.ui.commons.SortOrder
 import com.aurora.store.compose.ui.downloads.DownloadSort
 import com.aurora.store.compose.ui.downloads.loadDownloadSort
@@ -34,6 +33,8 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+
+private const val TAG = "DownloadsViewModel"
 
 @HiltViewModel
 class DownloadsViewModel @Inject constructor(

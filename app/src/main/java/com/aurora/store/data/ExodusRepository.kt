@@ -7,7 +7,6 @@ package com.aurora.store.data
 
 import android.util.Log
 import com.aurora.Constants
-import com.aurora.extensions.TAG
 import com.aurora.store.data.model.ExodusTracker
 import com.aurora.store.data.model.NewTrackersResponse
 import com.aurora.store.data.model.ReportsResponse
@@ -28,6 +27,8 @@ import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
+
+private const val TAG = "ExodusRepository"
 
 @Singleton
 class ExodusRepository @Inject constructor(

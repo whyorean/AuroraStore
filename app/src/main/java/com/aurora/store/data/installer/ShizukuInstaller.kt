@@ -11,7 +11,6 @@ import android.os.ParcelFileDescriptor
 import android.os.Process
 import android.util.Log
 import androidx.annotation.RequiresApi
-import com.aurora.extensions.TAG
 import com.aurora.store.R
 import com.aurora.store.data.installer.base.InstallerBase
 import com.aurora.store.data.model.Installer
@@ -26,6 +25,8 @@ import javax.inject.Singleton
 import moe.shizuku.server.IShizukuService
 import rikka.shizuku.Shizuku
 import rikka.shizuku.ShizukuProvider
+
+private const val TAG = "ShizukuInstaller"
 
 /**
  * Installs through `pm`, run by the Shizuku server as its own uid.

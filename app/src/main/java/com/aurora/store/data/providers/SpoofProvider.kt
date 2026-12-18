@@ -8,7 +8,6 @@ package com.aurora.store.data.providers
 import android.content.Context
 import android.util.Log
 import androidx.core.app.LocaleManagerCompat
-import com.aurora.extensions.TAG
 import com.aurora.extensions.isHuawei
 import com.aurora.extensions.toast
 import com.aurora.extensions.withPlayRegion
@@ -26,6 +25,8 @@ import java.util.Properties
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.serialization.json.Json
+
+private const val TAG = "SpoofProvider"
 
 /**
  * Provider class to work with device and locale spoofs

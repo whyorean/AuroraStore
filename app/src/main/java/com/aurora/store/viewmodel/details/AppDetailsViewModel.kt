@@ -12,7 +12,6 @@ import androidx.core.content.pm.PackageInfoCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.aurora.Constants
-import com.aurora.extensions.TAG
 import com.aurora.extensions.requiresGMS
 import com.aurora.extensions.runCatchingCancellable
 import com.aurora.extensions.toast
@@ -85,6 +84,8 @@ import kotlinx.serialization.json.Json
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.OkHttpClient
 import okhttp3.Request
+
+private const val TAG = "AppDetailsViewModel"
 
 @HiltViewModel
 class AppDetailsViewModel @Inject constructor(

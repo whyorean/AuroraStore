@@ -10,7 +10,6 @@ import android.content.pm.PackageInstaller
 import android.net.Uri
 import android.util.Log
 import androidx.core.content.FileProvider
-import com.aurora.extensions.TAG
 import com.aurora.store.AuroraApp
 import com.aurora.store.BuildConfig
 import com.aurora.store.R
@@ -23,6 +22,8 @@ import com.aurora.store.util.Preferences.PREFERENCE_AUTO_DELETE
 import java.io.File
 import java.util.Collections
 import java.util.concurrent.ConcurrentHashMap
+
+private const val TAG = "InstallerBase"
 
 abstract class InstallerBase(private val context: Context) : IInstaller {
 

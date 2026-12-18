@@ -14,7 +14,6 @@ import androidx.hilt.work.HiltWorker
 import androidx.work.ForegroundInfo
 import androidx.work.WorkerParameters
 import com.aurora.Constants
-import com.aurora.extensions.TAG
 import com.aurora.extensions.canWriteObbs
 import com.aurora.extensions.isGrapheneOS
 import com.aurora.extensions.isHyperOS
@@ -57,6 +56,8 @@ import kotlinx.serialization.json.Json
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.OkHttpClient
 import okhttp3.Request
+
+private const val TAG = "UpdateWorker"
 
 /**
  * A worker that drives periodic app-update checks. The repeat interval is configurable

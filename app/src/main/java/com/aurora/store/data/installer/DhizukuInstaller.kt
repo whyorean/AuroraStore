@@ -24,7 +24,6 @@ import android.os.Process
 import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.core.app.PendingIntentCompat
-import com.aurora.extensions.TAG
 import com.aurora.extensions.isOAndAbove
 import com.aurora.extensions.isSAndAbove
 import com.aurora.extensions.isTAndAbove
@@ -53,6 +52,8 @@ import javax.inject.Singleton
 import kotlin.coroutines.resume
 import kotlinx.coroutines.suspendCancellableCoroutine
 import org.lsposed.hiddenapibypass.HiddenApiBypass
+
+private const val TAG = "DhizukuInstaller"
 
 /**
  * Installs through [PackageInstaller] with its binder wrapped by Dhizuku, so calls run as the

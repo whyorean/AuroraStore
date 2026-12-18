@@ -10,7 +10,6 @@ import android.util.Log
 import androidx.hilt.work.HiltWorker
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
-import com.aurora.extensions.TAG
 import com.aurora.gplayapi.session.AuthenticatedSession
 import com.aurora.gplayapi.session.TokenType
 import com.aurora.store.data.model.AccountType
@@ -21,6 +20,8 @@ import com.aurora.store.util.Preferences
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import kotlin.coroutines.cancellation.CancellationException
+
+private const val TAG = "AuthWorker"
 
 /**
  * Worker to refresh [AuthenticatedSession] in background

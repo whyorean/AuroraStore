@@ -14,10 +14,11 @@ import android.util.Log
 import androidx.core.content.FileProvider
 import androidx.core.content.IntentCompat
 import com.aurora.Constants.PACKAGE_NAME_PLAY_STORE
-import com.aurora.extensions.TAG
 import com.aurora.store.BuildConfig
 import com.aurora.store.data.installer.MicroGInstaller.Companion.buildMicroGInstallIntent
 import java.io.File
+
+private const val TAG = "MicroGInstallerActivity"
 
 class MicroGInstallerActivity : Activity() {
 

@@ -8,7 +8,6 @@ package com.aurora.store.data.installer
 import android.content.Context
 import android.content.Intent
 import android.util.Log
-import com.aurora.extensions.TAG
 import com.aurora.store.R
 import com.aurora.store.data.installer.base.InstallerBase
 import com.aurora.store.data.model.Installer
@@ -22,6 +21,8 @@ import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 import javax.inject.Inject
 import javax.inject.Singleton
+
+private const val TAG = "AMInstaller"
 
 @Singleton
 class AMInstaller @Inject constructor(

@@ -8,7 +8,6 @@ package com.aurora.store.data.installer
 import android.content.Context
 import android.os.Process
 import android.util.Log
-import com.aurora.extensions.TAG
 import com.aurora.store.AuroraApp
 import com.aurora.store.R
 import com.aurora.store.data.event.InstallerEvent
@@ -21,6 +20,8 @@ import com.topjohnwu.superuser.Shell
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
+
+private const val TAG = "RootInstaller"
 
 @Singleton
 class RootInstaller @Inject constructor(

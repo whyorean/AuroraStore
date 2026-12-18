@@ -13,7 +13,6 @@ import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
 import androidx.paging.filter
-import com.aurora.extensions.TAG
 import com.aurora.extensions.requiresGMS
 import com.aurora.extensions.runCatchingCancellable
 import com.aurora.gplayapi.PlayClient
@@ -41,6 +40,8 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+
+private const val TAG = "SearchViewModel"
 
 @HiltViewModel
 class SearchViewModel @Inject constructor(

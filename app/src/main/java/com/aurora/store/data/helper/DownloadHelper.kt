@@ -18,7 +18,6 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.OutOfQuotaPolicy
 import androidx.work.WorkManager
 import androidx.work.WorkRequest
-import com.aurora.extensions.TAG
 import com.aurora.gplayapi.model.App
 import com.aurora.store.AuroraApp
 import com.aurora.store.data.AccountRepository
@@ -45,6 +44,8 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+
+private const val TAG = "DownloadHelper"
 
 /**
  * Helper class to work with the [DownloadWorker].

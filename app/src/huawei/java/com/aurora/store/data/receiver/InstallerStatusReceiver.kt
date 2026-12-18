@@ -11,7 +11,6 @@ import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.util.Log
 import com.aurora.Constants.PACKAGE_NAME_APP_GALLERY
-import com.aurora.extensions.TAG
 import com.huawei.appgallery.coreservice.api.ApiClient
 import com.huawei.appgallery.coreservice.api.ApiCode
 import com.huawei.appgallery.coreservice.api.IConnectionResult
@@ -22,6 +21,8 @@ import com.huawei.appmarket.framework.coreservice.Status
 import com.huawei.appmarket.service.externalservice.distribution.thirdsilentinstall.SilentInstallRequest
 import com.huawei.appmarket.service.externalservice.distribution.thirdsilentinstall.SilentInstallResponse
 import dagger.hilt.android.AndroidEntryPoint
+
+private const val TAG = "InstallerStatusReceiver"
 
 @AndroidEntryPoint
 class InstallerStatusReceiver : BaseInstallerStatusReceiver() {

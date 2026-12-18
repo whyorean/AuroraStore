@@ -12,7 +12,6 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.IntentCompat
 import com.aurora.Constants
-import com.aurora.extensions.TAG
 import com.aurora.store.AuroraApp
 import com.aurora.store.data.installer.SessionInstaller
 import com.aurora.store.data.room.download.Download
@@ -21,6 +20,8 @@ import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+
+private const val TAG = "InstallActivity"
 
 @AndroidEntryPoint
 class InstallActivity : AppCompatActivity() {

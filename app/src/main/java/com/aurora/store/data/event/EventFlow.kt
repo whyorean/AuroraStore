@@ -6,11 +6,12 @@
 package com.aurora.store.data.event
 
 import android.util.Log
-import com.aurora.extensions.TAG
 import javax.inject.Singleton
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
+
+private const val TAG = "EventFlow"
 
 @Singleton
 class EventFlow {

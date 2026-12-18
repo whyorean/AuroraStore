@@ -9,7 +9,6 @@ import android.content.Context
 import android.net.Uri
 import android.util.Log
 import androidx.lifecycle.ViewModel
-import com.aurora.extensions.TAG
 import com.aurora.extensions.toast
 import com.aurora.gplayapi.android.NativeDeviceProperties
 import com.aurora.gplayapi.device.DeviceRegistry
@@ -22,6 +21,8 @@ import java.util.Properties
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+
+private const val TAG = "SpoofViewModel"
 
 @HiltViewModel
 class SpoofViewModel @Inject constructor(

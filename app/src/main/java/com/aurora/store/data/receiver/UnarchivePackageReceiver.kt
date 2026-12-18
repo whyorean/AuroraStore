@@ -12,7 +12,6 @@ import android.content.Intent
 import android.content.pm.PackageInstaller.EXTRA_UNARCHIVE_PACKAGE_NAME
 import android.util.Log
 import androidx.core.content.getSystemService
-import com.aurora.extensions.TAG
 import com.aurora.extensions.isVAndAbove
 import com.aurora.extensions.runCatchingCancellable
 import com.aurora.gplayapi.PlayClient
@@ -24,6 +23,8 @@ import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+
+private const val TAG = "UnarchivePackageReceiver"
 
 /**
  * Triggers re-install/unarchive of a previously archived app on Android 15+ devices.

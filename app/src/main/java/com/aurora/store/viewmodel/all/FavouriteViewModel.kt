@@ -13,7 +13,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
-import com.aurora.extensions.TAG
 import com.aurora.gplayapi.PlayClient
 import com.aurora.gplayapi.session.Capability
 import com.aurora.store.AuroraApp
@@ -47,6 +46,8 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
+
+private const val TAG = "FavouriteViewModel"
 
 @HiltViewModel
 class FavouriteViewModel @Inject constructor(
