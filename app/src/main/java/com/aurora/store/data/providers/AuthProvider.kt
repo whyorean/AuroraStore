@@ -457,12 +457,25 @@ class AuthProvider @Inject constructor(
         Preferences.remove(context, PREFERENCE_AUTH_DATA)
     }
 
+    /**
+     * Seals credentials older versions stored as plain text, then purges the old copies: an
+     * updated row lingers in freed pages and the WAL, and would still travel in a backup.
+     * Marked done only once every credential is sealed and the purge completed.
+     */
     private suspend fun sealCredentialsOnce() {
+        // Cheap and idempotent, so at every start: a key added to the sealed set later (the
+        // proxy URL) is then picked up by devices that already finished the one-off purge.
+        val prefsSealed = Preferences.sealStoredSecrets(context)
         if (Preferences.getBoolean(context, PREFERENCE_CREDENTIALS_SEALED, false)) return
 
-        Preferences.sealStoredSecrets(context)
-        accountRepository.sealStoredCredentials()
-        withContext(Dispatchers.IO) {
+        // Both run, so that one failing does not skip the other
+        val databaseSealed = accountRepository.sealStoredCredentials()
+        if (!prefsSealed || !databaseSealed) {
+            Log.w(TAG, "Some credentials could not be sealed, will retry at the next start")
+            return
+        }
+
+        val purged = withContext(Dispatchers.IO) {
             runCatching {
                 val db = database.openHelper.writableDatabase
                 db.execSQL("VACUUM")
@@ -473,13 +486,15 @@ class AuthProvider @Inject constructor(
                         it.moveToFirst() && it.getInt(0) != 0
                     }
                     Log.i(TAG, "Checkpoint attempt ${attempt + 1}: busy=$busy")
-                    if (!busy) return@runCatching
+                    if (!busy) return@runCatching true
                     delay(CHECKPOINT_RETRY_MS)
                 }
-                Log.w(TAG, "The database log could not be truncated, old credentials may remain")
+                Log.w(TAG, "The database log could not be truncated, will retry at the next start")
+                false
             }.onFailure { Log.w(TAG, "Failed to purge old credentials from the database", it) }
+                .getOrDefault(false)
         }
-        Preferences.putBooleanNow(context, PREFERENCE_CREDENTIALS_SEALED, true)
+        if (purged) Preferences.putBooleanNow(context, PREFERENCE_CREDENTIALS_SEALED, true)
     }
 
     private suspend fun importLegacyAccountIfNeeded() {

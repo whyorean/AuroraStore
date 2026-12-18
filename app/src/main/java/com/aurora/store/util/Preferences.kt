@@ -25,7 +25,9 @@ object Preferences {
         Constants.ACCOUNT_AAS_PLAIN,
         Constants.ACCOUNT_AUTH_PLAIN,
         PREFERENCE_AUTH_DATA,
-        PREFERENCE_PROXY_INFO
+        PREFERENCE_PROXY_INFO,
+        // The URL as typed, which may carry the proxy's user:password
+        PREFERENCE_PROXY_URL
     )
 
     const val PREFERENCE_DEFAULT = "PREFERENCE_DEFAULT"
@@ -168,17 +170,21 @@ object Preferences {
         return if (key in SECRET_KEYS) Secrets.codec.open(value) else value
     }
 
-    fun sealStoredSecrets(context: Context) {
+    fun sealStoredSecrets(context: Context): Boolean {
         val prefs = getPrefs(context)
-        val legacy = SECRET_KEYS.mapNotNull { key ->
+        fun plain() = SECRET_KEYS.mapNotNull { key ->
             prefs.getString(key, null)
                 ?.takeIf { it.isNotEmpty() && !Secrets.codec.isSealed(it) }
                 ?.let { key to it }
         }
-        if (legacy.isEmpty()) return
-        prefs.edit(commit = true) {
-            legacy.forEach { (key, value) -> putString(key, Secrets.codec.seal(value)) }
+
+        val legacy = plain()
+        if (legacy.isNotEmpty()) {
+            prefs.edit(commit = true) {
+                legacy.forEach { (key, value) -> putString(key, Secrets.codec.seal(value)) }
+            }
         }
+        return plain().isEmpty()
     }
 
     fun getStringSet(

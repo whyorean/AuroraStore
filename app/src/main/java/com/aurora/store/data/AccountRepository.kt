@@ -45,14 +45,17 @@ class AccountRepository @Inject constructor(
         authDataJson = authDataJson?.let(secrets::open)
     )
 
-    suspend fun sealStoredCredentials() {
-        accountDao.getAll()
-            .filter { row ->
-                listOfNotNull(row.aasToken, row.authToken, row.authDataJson)
-                    .any { it.isNotEmpty() && !secrets.isSealed(it) }
-            }
-            .forEach { accountDao.upsert(it.sealed()) }
+    /**
+     * Seals credentials stored in plain text; cheap once done, so it runs at every start.
+     * @return false when the Keystore couldn't encrypt (the value is kept): try again later.
+     */
+    suspend fun sealStoredCredentials(): Boolean {
+        accountDao.getAll().filter { it.hasUnsealed() }.forEach { accountDao.upsert(it.sealed()) }
+        return accountDao.getAll().none { it.hasUnsealed() }
     }
+
+    private fun Account.hasUnsealed(): Boolean = listOfNotNull(aasToken, authToken, authDataJson)
+        .any { it.isNotEmpty() && !secrets.isSealed(it) }
 
     /**
      * Inserts/updates an account. Enforces the single-anonymous invariant. An existing row keeps

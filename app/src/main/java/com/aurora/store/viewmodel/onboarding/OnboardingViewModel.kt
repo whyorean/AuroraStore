@@ -23,6 +23,7 @@ import com.aurora.store.data.event.InstallerEvent
 import com.aurora.store.data.helper.UpdateHelper
 import com.aurora.store.data.model.UpdateMode
 import com.aurora.store.data.providers.BlacklistProvider
+import com.aurora.store.data.receiver.MigrationReceiver
 import com.aurora.store.data.work.CacheWorker
 import com.aurora.store.util.FlavouredUtil
 import com.aurora.store.util.PackageUtil
@@ -35,6 +36,7 @@ import com.aurora.store.util.Preferences.PREFERENCE_FILTER_FDROID
 import com.aurora.store.util.Preferences.PREFERENCE_FOR_YOU
 import com.aurora.store.util.Preferences.PREFERENCE_INSTALLER_ID
 import com.aurora.store.util.Preferences.PREFERENCE_INTRO
+import com.aurora.store.util.Preferences.PREFERENCE_MIGRATION_VERSION
 import com.aurora.store.util.Preferences.PREFERENCE_THEME_STYLE
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_AUTO
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_CHECK_INTERVAL
@@ -89,6 +91,13 @@ class OnboardingViewModel @Inject constructor(
 
         setupAutoUpdates()
         CacheWorker.scheduleAutomatedCacheCleanup(context)
+        // Born at the latest version, so the upgrade chain (which resets dispenser URLs) does not
+        // run on the first relaunch
+        Preferences.putInteger(
+            context,
+            PREFERENCE_MIGRATION_VERSION,
+            MigrationReceiver.PREF_VERSION
+        )
         Preferences.putBooleanNow(context, PREFERENCE_INTRO, true)
 
         // Restart the app to ensure all permissions are granted

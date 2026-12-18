@@ -140,4 +140,30 @@ class AccountRepositoryTest {
         assertThat(read.aasToken).isNull()
         assertThat(read.authToken).isNull()
     }
+
+    @Test
+    fun sealingReportsDoneWhenEverythingIsSealed() = runBlocking {
+        dao.upsert(withTokens("a@example.com"))
+
+        assertThat(repository.sealStoredCredentials()).isTrue()
+        assertThat(repository.sealStoredCredentials()).isTrue()
+    }
+
+    @Test
+    fun sealingReportsNotDoneWhenTheKeystoreCannotEncrypt() = runBlocking {
+        val broken = AccountRepository(
+            dao,
+            bindings,
+            SecretCodec(
+                object : SecretCipher {
+                    override fun encrypt(plain: String): String? = null
+                    override fun decrypt(encoded: String): String? = null
+                }
+            )
+        )
+        dao.upsert(withTokens("a@example.com"))
+
+        assertThat(broken.sealStoredCredentials()).isFalse()
+        assertThat(dao.getById("a@example.com")!!.aasToken).isEqualTo("aas-secret")
+    }
 }
