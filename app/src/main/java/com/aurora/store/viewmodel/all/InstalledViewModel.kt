@@ -9,11 +9,14 @@ import android.content.Context
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
+import com.aurora.extensions.TAG
 import com.aurora.extensions.isValidApp
+import com.aurora.extensions.runCatchingCancellable
 import com.aurora.gplayapi.model.App
 import com.aurora.gplayapi.web.WebPlayClient
 import com.aurora.store.compose.ui.commons.InstalledAppMeta
@@ -110,8 +113,14 @@ class InstalledViewModel @Inject constructor(
                 manualPager(pageSize = GenericPagingSource.DEFAULT_PAGE_SIZE) { page ->
                     val chunk = chunks.getOrNull(page - 1)
                         ?: return@manualPager PageResult(emptyList<App>(), hasMore = false)
-                    val items = webPlayClient.apps.details(chunk.map { it.packageName })
-                    PageResult(items, hasMore = page < chunks.size)
+                    // Play only enriches the rows: the list is the device's. Apps Play does not
+                    // know (sideloaded, F-Droid, removed) must still show, and so must everything
+                    // when the request fails, instead of an empty "no apps" page.
+                    val fromPlay = runCatchingCancellable {
+                        webPlayClient.apps.details(chunk.map { it.packageName })
+                    }.onFailure { Log.w(TAG, "Couldn't enrich installed apps from Play", it) }
+                        .getOrDefault(emptyList())
+                    PageResult(mergeWithLocal(chunk, fromPlay), hasMore = page < chunks.size)
                 }.flow
                     .distinctUntilChanged()
                     .cachedIn(viewModelScope)
@@ -164,5 +173,13 @@ class InstalledViewModel @Inject constructor(
             appTypes = Preferences.PREFERENCE_INSTALLED_APP_TYPES,
             installer = Preferences.PREFERENCE_INSTALLED_INSTALLER
         )
+    }
+}
+
+internal fun mergeWithLocal(local: List<InstalledAppMeta>, remote: List<App>): List<App> {
+    val fromPlay = remote.associateBy { it.packageName }
+    return local.map {
+        fromPlay[it.packageName]
+            ?: App(packageName = it.packageName, displayName = it.label)
     }
 }

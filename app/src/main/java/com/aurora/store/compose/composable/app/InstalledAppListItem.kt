@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
@@ -59,12 +60,19 @@ fun InstalledAppListItem(
         selected = selected,
         verticalPadding = dimensionResource(R.dimen.spacing_small),
         leading = {
+            val context = LocalContext.current
+            val icon = remember(app.packageName, app.iconArtwork.url) {
+                app.iconArtwork.url.takeIf { it.isNotBlank() }
+                    ?: runCatching {
+                        context.packageManager.getApplicationIcon(app.packageName)
+                    }.getOrNull()
+            }
             AsyncImage(
                 modifier = Modifier
                     .requiredSize(dimensionResource(R.dimen.icon_size_medium))
                     .clip(RoundedCornerShape(dimensionResource(R.dimen.radius_medium))),
-                model = ImageRequest.Builder(LocalContext.current)
-                    .data(app.iconArtwork.url)
+                model = ImageRequest.Builder(context)
+                    .data(icon)
                     .crossfade(true)
                     .build(),
                 contentDescription = null,
