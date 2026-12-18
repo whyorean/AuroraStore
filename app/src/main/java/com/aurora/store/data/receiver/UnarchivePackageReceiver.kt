@@ -14,6 +14,7 @@ import android.util.Log
 import androidx.core.content.getSystemService
 import com.aurora.extensions.TAG
 import com.aurora.extensions.isVAndAbove
+import com.aurora.extensions.runCatchingCancellable
 import com.aurora.gplayapi.PlayClient
 import com.aurora.store.AuroraApp
 import com.aurora.store.data.helper.DownloadHelper
@@ -38,24 +39,39 @@ class UnarchivePackageReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context?, intent: Intent?) {
         if (isVAndAbove && context != null && intent?.action == Intent.ACTION_UNARCHIVE_PACKAGE) {
-            val packageName = intent.getStringExtra(EXTRA_UNARCHIVE_PACKAGE_NAME)!!
+            val packageName = intent.getStringExtra(EXTRA_UNARCHIVE_PACKAGE_NAME)
+            if (packageName == null) {
+                Log.e(TAG, "Unarchive request without a package name")
+                return
+            }
             Log.i(TAG, "Received request to unarchive $packageName")
 
+            val pendingResult = goAsync()
             AuroraApp.scope.launch(Dispatchers.IO) {
-                if (!AccountProvider.isLoggedIn(context)) {
-                    Log.e(TAG, "Failed to authenticate user!")
-                    with(context.getSystemService<NotificationManager>()!!) {
-                        notify(
-                            packageName.hashCode(),
-                            NotificationUtil.getUnarchiveAuthNotification(context, packageName)
-                        )
-                    }
-                    return@launch
+                try {
+                    unarchive(context, packageName)
+                } finally {
+                    pendingResult.finish()
                 }
-
-                val app = playClient.apps.details(packageName)
-                downloadHelper.enqueueApp(app)
             }
         }
+    }
+
+    private suspend fun unarchive(context: Context, packageName: String) {
+        if (!AccountProvider.isLoggedIn(context)) {
+            Log.e(TAG, "Failed to authenticate user!")
+            with(context.getSystemService<NotificationManager>()!!) {
+                notify(
+                    packageName.hashCode(),
+                    NotificationUtil.getUnarchiveAuthNotification(context, packageName)
+                )
+            }
+            return
+        }
+
+        runCatchingCancellable {
+            val app = playClient.apps.details(packageName)
+            downloadHelper.enqueueApp(app)
+        }.onFailure { Log.e(TAG, "Failed to unarchive $packageName", it) }
     }
 }

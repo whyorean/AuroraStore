@@ -14,6 +14,7 @@ import androidx.lifecycle.viewModelScope
 import com.aurora.Constants
 import com.aurora.extensions.TAG
 import com.aurora.extensions.requiresGMS
+import com.aurora.extensions.runCatchingCancellable
 import com.aurora.extensions.toast
 import com.aurora.gplayapi.PlayClient
 import com.aurora.gplayapi.PlayException
@@ -228,7 +229,12 @@ class AppDetailsViewModel @Inject constructor(
 
     init {
         observeAppState()
-        viewModelScope.launch { _canDownload.value = playClient.supports(Capability.DOWNLOAD) }
+        viewModelScope.launch {
+            // Resolving the session can hit the network: an offline failure must not crash
+            runCatchingCancellable { playClient.supports(Capability.DOWNLOAD) }
+                .onSuccess { _canDownload.value = it }
+                .onFailure { Log.w(TAG, "Failed to check download capability", it) }
+        }
     }
 
     fun fetchAppDetails(packageName: String) {

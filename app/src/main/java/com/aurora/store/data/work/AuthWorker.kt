@@ -20,7 +20,7 @@ import com.aurora.store.data.providers.GoogleAccountTokenProvider
 import com.aurora.store.util.Preferences
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
-import java.io.IOException
+import kotlin.coroutines.cancellation.CancellationException
 
 /**
  * Worker to refresh [AuthenticatedSession] in background
@@ -42,8 +42,13 @@ open class AuthWorker @AssistedInject constructor(
 
         val isValid = try {
             authProvider.isSavedAuthDataValid()
-        } catch (exception: IOException) {
-            Log.e(TAG, "Couldn't reach Play to validate AuthData", exception)
+        } catch (exception: CancellationException) {
+            throw exception
+        } catch (exception: Exception) {
+            // IOException, or a PlayException such as a 429/5xx answer. DownloadWorker runs this
+            // as a probe and ignores the result, so an uncaught failure here would leave the
+            // download queued with no notification instead of reaching its own error handling.
+            Log.e(TAG, "Couldn't validate AuthData with Play", exception)
             return Result.failure()
         }
 

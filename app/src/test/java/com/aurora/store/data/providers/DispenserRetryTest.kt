@@ -6,10 +6,12 @@
 package com.aurora.store.data.providers
 
 import com.google.common.truth.Truth.assertThat
+import java.io.IOException
 import kotlinx.coroutines.runBlocking
 import okhttp3.Protocol
 import okhttp3.Request
 import okhttp3.Response
+import org.junit.Assert.assertThrows
 import org.junit.Test
 
 class DispenserRetryTest {
@@ -50,6 +52,47 @@ class DispenserRetryTest {
     fun doesNotRetryARefusal() {
         assertThat(request(listOf(FIRST), 429)).isEqualTo(429)
         assertThat(posted).hasSize(1)
+    }
+
+    private fun response(url: String, code: Int) = Response.Builder()
+        .request(Request.Builder().url(url).build())
+        .protocol(Protocol.HTTP_1_1)
+        .code(code)
+        .message("")
+        .build()
+
+    @Test
+    fun movesOnAfterAnIoFailure() = runBlocking {
+        val result = requestFromDispensers(listOf(FIRST, SECOND), retryDelayMs = 0) { url ->
+            posted += url
+            if (url == FIRST) throw IOException("refused") else response(url, 200)
+        }
+        assertThat(result.code).isEqualTo(200)
+        assertThat(posted).containsExactly(FIRST, SECOND).inOrder()
+    }
+
+    @Test
+    fun movesOnAfterAnInvalidUrl() = runBlocking {
+        val result = requestFromDispensers(listOf("not a url", SECOND), retryDelayMs = 0) { url ->
+            posted += url
+            if (url == SECOND) response(url, 200) else throw IllegalArgumentException("bad url")
+        }
+        assertThat(result.code).isEqualTo(200)
+        assertThat(posted).containsExactly("not a url", SECOND).inOrder()
+    }
+
+    @Test
+    fun throwsTheLastFailureWhenEveryAttemptFails() {
+        val failure = assertThrows(IOException::class.java) {
+            runBlocking {
+                requestFromDispensers(listOf(FIRST, SECOND), retryDelayMs = 0) { url ->
+                    posted += url
+                    throw IOException("down $url")
+                }
+            }
+        }
+        assertThat(posted).hasSize(3)
+        assertThat(failure).hasMessageThat().isEqualTo("down $FIRST")
     }
 
     private companion object {
