@@ -6,7 +6,9 @@
 package com.aurora.store.compose.ui.preferences.updates
 
 import android.Manifest
+import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -22,8 +24,13 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -33,11 +40,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -54,6 +63,8 @@ import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.compose.ui.preferences.network.SingleChoiceDialog
+import com.aurora.store.compose.ui.preferences.openAppNotificationSettings
+import com.aurora.store.data.installer.AppInstaller
 import com.aurora.store.data.model.UpdateMode
 import com.aurora.store.util.PackageUtil
 import com.aurora.store.util.Preferences
@@ -72,6 +83,7 @@ import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_WARN_TRACKERS
 import com.aurora.store.util.save
 import com.aurora.store.viewmodel.all.UpdatesViewModel
 import kotlin.math.abs
+import kotlinx.coroutines.launch
 
 @Composable
 fun UpdatesPreferenceScreen(
@@ -154,6 +166,21 @@ private fun ScreenContent(
     var showFrequencyDialog by remember { mutableStateOf(false) }
     var showRestrictionsDialog by remember { mutableStateOf(false) }
 
+    val installLimit = remember(autoMode, refreshKey) {
+        autoInstallLimit(
+            mode = UpdateMode.entries.getOrElse(autoMode) { UpdateMode.DISABLED },
+            ignoringBatteryOptimizations = context.isIgnoringBatteryOptimizations(),
+            installer = AppInstaller.getCurrentInstaller(context),
+            sdk = Build.VERSION.SDK_INT
+        )
+    }
+
+    val snackbarHostState = remember { SnackbarHostState() }
+    val coroutineScope = rememberCoroutineScope()
+    val notificationsDenied = stringResource(R.string.pref_updates_notifications_denied)
+    val backgroundDenied = stringResource(R.string.pref_updates_background_denied)
+    val settingsLabel = stringResource(R.string.title_settings)
+
     val notifPermissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { granted ->
@@ -163,6 +190,15 @@ private fun ScreenContent(
             onScheduleAutomatedCheck()
         } else {
             autoMode = Preferences.getInteger(context, PREFERENCE_UPDATES_AUTO, 2)
+            // Once denied for good Android does not ask again: Settings is the only way back
+            coroutineScope.launch {
+                val result = snackbarHostState.showSnackbar(
+                    message = notificationsDenied,
+                    actionLabel = settingsLabel,
+                    withDismissAction = true
+                )
+                if (result == SnackbarResult.ActionPerformed) openAppNotificationSettings(context)
+            }
         }
     }
 
@@ -175,6 +211,8 @@ private fun ScreenContent(
             onScheduleAutomatedCheck()
         } else {
             autoMode = Preferences.getInteger(context, PREFERENCE_UPDATES_AUTO, 2)
+            refreshKey++
+            coroutineScope.launch { snackbarHostState.showSnackbar(backgroundDenied) }
         }
     }
 
@@ -209,12 +247,7 @@ private fun ScreenContent(
                             autoMode = 2
                             onScheduleAutomatedCheck()
                         } else {
-                            batteryOptLauncher.launch(
-                                Intent(
-                                    Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
-                                    "package:${context.packageName}".toUri()
-                                )
-                            )
+                            batteryOptLauncher.launch(batteryExemptionRequest(context))
                         }
                     }
                     else -> {}
@@ -252,7 +285,8 @@ private fun ScreenContent(
             TopAppBar(
                 title = stringResource(R.string.title_updates)
             )
-        }
+        },
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) }
     ) { paddingValues ->
         LazyColumn(
             modifier = Modifier
@@ -265,6 +299,40 @@ private fun ScreenContent(
                     headlineContent = { Text(stringResource(R.string.pref_updates_auto)) },
                     supportingContent = { Text(autoEntries.getOrElse(autoMode) { "" }) }
                 )
+            }
+            installLimit?.let { limit ->
+                item {
+                    ListItem(
+                        modifier = if (limit == AutoInstallLimit.BATTERY_OPTIMISED) {
+                            Modifier.clickable {
+                                batteryOptLauncher.launch(batteryExemptionRequest(context))
+                            }
+                        } else {
+                            Modifier
+                        },
+                        leadingContent = {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_disclaimer),
+                                contentDescription = null
+                            )
+                        },
+                        headlineContent = {
+                            Text(
+                                text = stringResource(
+                                    when (limit) {
+                                        AutoInstallLimit.BATTERY_OPTIMISED ->
+                                            R.string.pref_updates_limit_battery
+                                        AutoInstallLimit.NEEDS_CONFIRMATION ->
+                                            R.string.pref_updates_limit_installer
+                                        AutoInstallLimit.OWNED_APPS_ONLY ->
+                                            R.string.pref_updates_limit_owned
+                                    }
+                                ),
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+                        }
+                    )
+                }
             }
             if (autoEnabled) {
                 item {
@@ -315,18 +383,27 @@ private fun ScreenContent(
             }
             item {
                 ListItem(
-                    modifier = Modifier.clickable {
+                    modifier = Modifier.clickable(enabled = !filterAuroraOnly) {
                         filterFDroid = !filterFDroid
                         context.save(PREFERENCE_FILTER_FDROID, filterFDroid)
                         onCheckUpdatesNow()
                     },
                     headlineContent = { Text(stringResource(R.string.pref_filter_fdroid_title)) },
                     supportingContent = {
-                        Text(stringResource(R.string.pref_filter_fdroid_summary))
+                        Text(
+                            stringResource(
+                                if (filterAuroraOnly) {
+                                    R.string.pref_filter_fdroid_overridden
+                                } else {
+                                    R.string.pref_filter_fdroid_summary
+                                }
+                            )
+                        )
                     },
                     trailingContent = {
                         Switch(
                             checked = filterFDroid,
+                            enabled = !filterAuroraOnly,
                             onCheckedChange = { checked ->
                                 filterFDroid = checked
                                 context.save(PREFERENCE_FILTER_FDROID, checked)
@@ -450,8 +527,11 @@ private fun UpdatesRestrictionsDialog(onUpdateAutomatedCheck: () -> Unit, onDism
         )
     }
 
-    DisposableEffect(Unit) {
-        onDispose { onUpdateAutomatedCheck() }
+    // Each change applies at once, not when the dialog leaves composition: that also
+    // happens on every rotation
+    fun save(key: String, value: Boolean) {
+        Preferences.putBoolean(context, key, value)
+        onUpdateAutomatedCheck()
     }
 
     AlertDialog(
@@ -466,11 +546,7 @@ private fun UpdatesRestrictionsDialog(onUpdateAutomatedCheck: () -> Unit, onDism
                         .fillMaxWidth()
                         .clickable {
                             metered = !metered
-                            Preferences.putBoolean(
-                                context,
-                                PREFERENCES_UPDATES_RESTRICTIONS_METERED,
-                                metered
-                            )
+                            save(PREFERENCES_UPDATES_RESTRICTIONS_METERED, metered)
                         },
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -478,11 +554,7 @@ private fun UpdatesRestrictionsDialog(onUpdateAutomatedCheck: () -> Unit, onDism
                         checked = metered,
                         onCheckedChange = { checked ->
                             metered = checked
-                            Preferences.putBoolean(
-                                context,
-                                PREFERENCES_UPDATES_RESTRICTIONS_METERED,
-                                checked
-                            )
+                            save(PREFERENCES_UPDATES_RESTRICTIONS_METERED, checked)
                         }
                     )
                     Text(stringResource(R.string.pref_updates_restrictions_metered))
@@ -492,11 +564,7 @@ private fun UpdatesRestrictionsDialog(onUpdateAutomatedCheck: () -> Unit, onDism
                         .fillMaxWidth()
                         .clickable {
                             idle = !idle
-                            Preferences.putBoolean(
-                                context,
-                                PREFERENCES_UPDATES_RESTRICTIONS_IDLE,
-                                idle
-                            )
+                            save(PREFERENCES_UPDATES_RESTRICTIONS_IDLE, idle)
                         },
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -504,11 +572,7 @@ private fun UpdatesRestrictionsDialog(onUpdateAutomatedCheck: () -> Unit, onDism
                         checked = idle,
                         onCheckedChange = { checked ->
                             idle = checked
-                            Preferences.putBoolean(
-                                context,
-                                PREFERENCES_UPDATES_RESTRICTIONS_IDLE,
-                                checked
-                            )
+                            save(PREFERENCES_UPDATES_RESTRICTIONS_IDLE, checked)
                         }
                     )
                     Text(stringResource(R.string.pref_updates_restrictions_idle))
@@ -518,11 +582,7 @@ private fun UpdatesRestrictionsDialog(onUpdateAutomatedCheck: () -> Unit, onDism
                         .fillMaxWidth()
                         .clickable {
                             battery = !battery
-                            Preferences.putBoolean(
-                                context,
-                                PREFERENCES_UPDATES_RESTRICTIONS_BATTERY,
-                                battery
-                            )
+                            save(PREFERENCES_UPDATES_RESTRICTIONS_BATTERY, battery)
                         },
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -530,11 +590,7 @@ private fun UpdatesRestrictionsDialog(onUpdateAutomatedCheck: () -> Unit, onDism
                         checked = battery,
                         onCheckedChange = { checked ->
                             battery = checked
-                            Preferences.putBoolean(
-                                context,
-                                PREFERENCES_UPDATES_RESTRICTIONS_BATTERY,
-                                checked
-                            )
+                            save(PREFERENCES_UPDATES_RESTRICTIONS_BATTERY, checked)
                         }
                     )
                     Text(stringResource(R.string.pref_updates_restrictions_battery))
@@ -548,6 +604,11 @@ private fun UpdatesRestrictionsDialog(onUpdateAutomatedCheck: () -> Unit, onDism
         }
     )
 }
+
+private fun batteryExemptionRequest(context: Context): Intent = Intent(
+    Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+    "package:${context.packageName}".toUri()
+)
 
 /**
  * Discrete preset intervals (in hours) shown in the frequency chooser. Order matches

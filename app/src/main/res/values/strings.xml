@@ -311,6 +311,10 @@
     <string name="source_filters_add">"Add installer"</string>
     <string name="source_filters_add_dialog_hint">"Enter package name"</string>
     <string name="source_filters_remove">"Remove installer"</string>
+    <string name="source_filters_installers_overridden">"Not used while all other installers are filtered"</string>
+    <string name="source_filters_add_invalid">"Enter a package name, such as org.fdroid.fdroid"</string>
+    <string name="source_filters_add_duplicate">"This installer is already in the list"</string>
+    <string name="pref_filter_fdroid_overridden">"Not used while only apps installed by Aurora Store are updated"</string>
     <string name="purchase_failed">"Download failed"</string>
     <string name="purchase_invalid">"App not purchased"</string>
     <string name="purchase_unsupported">"App not supported"</string>
@@ -776,8 +780,13 @@
     <string name="pref_updates_restrictions_title">Automatic updates restrictions</string>
     <string name="pref_updates_restrictions_desc">Configure device restrictions for automated updates</string>
     <string name="pref_updates_restrictions_metered">Only on unmetered networks</string>
-    <string name="pref_updates_restrictions_idle">When device is idle</string>
-    <string name="pref_updates_restrictions_battery">When battery is not low</string>
+    <string name="pref_updates_restrictions_idle">Only when the device is idle</string>
+    <string name="pref_updates_restrictions_battery">Only when the battery is not low</string>
+    <string name="pref_updates_limit_battery">Battery optimization is on, so Aurora Store can only notify you about updates. Tap to let it run in the background.</string>
+    <string name="pref_updates_limit_installer">The selected installer asks before every install, so Aurora Store notifies you about updates instead.</string>
+    <string name="pref_updates_limit_owned">Apps installed or last updated by another store still ask before updating. Aurora Store notifies you about those.</string>
+    <string name="pref_updates_notifications_denied">Notifications are off, so Aurora Store can\'t tell you about updates.</string>
+    <string name="pref_updates_background_denied">Aurora Store can\'t install updates on its own unless it may run in the background.</string>
     <string name="pref_updates_app_source">App source</string>
 
     <!-- DownloadWorker -->

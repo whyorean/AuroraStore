@@ -5,6 +5,7 @@
 
 package com.aurora.store.compose.ui.preferences.updates
 
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -27,8 +28,11 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -43,6 +47,8 @@ import com.aurora.store.util.Preferences.PREFERENCE_FILTER_AURORA_ONLY
 import com.aurora.store.util.Preferences.PREFERENCE_FILTER_INSTALLERS
 import com.aurora.store.util.save
 import com.aurora.store.viewmodel.all.UpdatesViewModel
+
+private const val DISABLED_ALPHA = 0.38f
 
 @Composable
 fun SourceFiltersScreen(viewModel: UpdatesViewModel = hiltViewModel()) {
@@ -62,9 +68,14 @@ private fun ScreenContent(onCheckUpdatesNow: () -> Unit = {}) {
     var showAddDialog by remember { mutableStateOf(false) }
 
     // Trigger a fresh check on the way out so removed/added installers take effect
-    // without waiting for the next periodic run.
+    // without waiting for the next periodic run: only when something changed, and not when the
+    // screen is only being recreated (rotation), which also disposes it.
+    val activity = LocalActivity.current
+    var changed by rememberSaveable { mutableStateOf(false) }
     DisposableEffect(Unit) {
-        onDispose { onCheckUpdatesNow() }
+        onDispose {
+            if (changed && activity?.isChangingConfigurations != true) onCheckUpdatesNow()
+        }
     }
 
     if (showAddDialog) {
@@ -73,6 +84,7 @@ private fun ScreenContent(onCheckUpdatesNow: () -> Unit = {}) {
             onAdd = { name ->
                 installers = installers + name
                 context.save(PREFERENCE_FILTER_INSTALLERS, installers)
+                changed = true
                 showAddDialog = false
             },
             onDismiss = { showAddDialog = false }
@@ -92,6 +104,7 @@ private fun ScreenContent(onCheckUpdatesNow: () -> Unit = {}) {
                     modifier = Modifier.clickable {
                         auroraOnly = !auroraOnly
                         context.save(PREFERENCE_FILTER_AURORA_ONLY, auroraOnly)
+                        changed = true
                     },
                     headlineContent = { Text(stringResource(R.string.source_filters_all)) },
                     supportingContent = {
@@ -103,6 +116,7 @@ private fun ScreenContent(onCheckUpdatesNow: () -> Unit = {}) {
                             onCheckedChange = { checked ->
                                 auroraOnly = checked
                                 context.save(PREFERENCE_FILTER_AURORA_ONLY, checked)
+                                changed = true
                             }
                         )
                     }
@@ -113,6 +127,11 @@ private fun ScreenContent(onCheckUpdatesNow: () -> Unit = {}) {
                 ListItem(
                     headlineContent = {
                         Text(stringResource(R.string.source_filters_installers_header))
+                    },
+                    supportingContent = if (auroraOnly) {
+                        { Text(stringResource(R.string.source_filters_installers_overridden)) }
+                    } else {
+                        null
                     }
                 )
             }
@@ -131,12 +150,23 @@ private fun ScreenContent(onCheckUpdatesNow: () -> Unit = {}) {
             } else {
                 items(items = installers.toList(), key = { it }) { name ->
                     ListItem(
-                        headlineContent = { Text(name) },
+                        headlineContent = {
+                            Text(
+                                text = name,
+                                color = if (auroraOnly) {
+                                    MaterialTheme.colorScheme.onSurface.copy(alpha = DISABLED_ALPHA)
+                                } else {
+                                    Color.Unspecified
+                                }
+                            )
+                        },
                         trailingContent = {
                             IconButton(
+                                enabled = !auroraOnly,
                                 onClick = {
                                     installers = installers - name
                                     context.save(PREFERENCE_FILTER_INSTALLERS, installers)
+                                    changed = true
                                 }
                             ) {
                                 Icon(
@@ -151,8 +181,11 @@ private fun ScreenContent(onCheckUpdatesNow: () -> Unit = {}) {
                 }
             }
             item {
+                val addAlpha = if (auroraOnly) DISABLED_ALPHA else 1f
                 ListItem(
-                    modifier = Modifier.clickable { showAddDialog = true },
+                    modifier = Modifier
+                        .clickable(enabled = !auroraOnly) { showAddDialog = true }
+                        .alpha(addAlpha),
                     leadingContent = {
                         Icon(
                             painter = painterResource(R.drawable.ic_add),
@@ -174,7 +207,8 @@ private fun AddInstallerDialog(
 ) {
     var value by remember { mutableStateOf("") }
     val trimmed = value.trim()
-    val canAdd = trimmed.isNotEmpty() && trimmed !in existing
+    val error = installerEntryError(value, existing)
+    val canAdd = error == null
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -185,7 +219,18 @@ private fun AddInstallerDialog(
                     value = value,
                     label = { Text(stringResource(R.string.source_filters_add_dialog_hint)) },
                     onValueChange = { value = it },
-                    singleLine = true
+                    singleLine = true,
+                    isError = error == InstallerEntryError.INVALID ||
+                        error == InstallerEntryError.DUPLICATE,
+                    supportingText = {
+                        when (error) {
+                            InstallerEntryError.INVALID ->
+                                Text(stringResource(R.string.source_filters_add_invalid))
+                            InstallerEntryError.DUPLICATE ->
+                                Text(stringResource(R.string.source_filters_add_duplicate))
+                            else -> {}
+                        }
+                    }
                 )
             }
         },

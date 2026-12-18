@@ -148,7 +148,7 @@ private fun ScreenContent() {
     }
 }
 
-private fun openAppNotificationSettings(context: android.content.Context) {
+internal fun openAppNotificationSettings(context: android.content.Context) {
     val intent = if (isOAndAbove) {
         Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
             .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)

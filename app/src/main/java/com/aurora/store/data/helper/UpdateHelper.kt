@@ -34,6 +34,8 @@ import com.aurora.store.util.Preferences
 import com.aurora.store.util.Preferences.PREFERENCES_UPDATES_RESTRICTIONS_BATTERY
 import com.aurora.store.util.Preferences.PREFERENCES_UPDATES_RESTRICTIONS_IDLE
 import com.aurora.store.util.Preferences.PREFERENCES_UPDATES_RESTRICTIONS_METERED
+import com.aurora.store.util.Preferences.PREFERENCE_INTRO
+import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_AUTO
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_CHECK_INTERVAL
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.UUID
@@ -50,6 +52,9 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 private const val TAG = "UpdateHelper"
+
+internal fun keepsAutomatedCheck(introDone: Boolean, mode: UpdateMode?): Boolean =
+    introDone && mode != null && mode != UpdateMode.DISABLED
 
 /**
  * Helper class to work with the [UpdateWorker].
@@ -141,6 +146,19 @@ class UpdateHelper @Inject constructor(
         }.invokeOnCompletion {
             observeUpdates()
         }
+        ensureAutomatedCheck()
+    }
+
+    /**
+     * A backup restore brings back the preferences but not WorkManager's database.
+     * KEEP leaves an existing schedule, and its timing, as it is.
+     */
+    private fun ensureAutomatedCheck() {
+        val introDone = Preferences.getBoolean(context, PREFERENCE_INTRO)
+        val mode = UpdateMode.entries.getOrNull(
+            Preferences.getInteger(context, PREFERENCE_UPDATES_AUTO, UpdateMode.DISABLED.ordinal)
+        )
+        if (keepsAutomatedCheck(introDone, mode)) scheduleAutomatedCheck()
     }
 
     private fun observeUpdates() {
