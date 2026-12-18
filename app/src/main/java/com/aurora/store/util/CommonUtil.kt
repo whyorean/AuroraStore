@@ -96,15 +96,9 @@ object CommonUtil {
                 val username = match.groupValues[2]
                 val password = match.groupValues[3]
                 val url = match.groupValues[4]
-                val port = match.groupValues[5]
+                val port = match.groupValues[5].toIntOrNull()?.takeIf { it in 1..65535 }
 
-                ProxyInfo(
-                    protocol,
-                    url,
-                    port.toInt(),
-                    username,
-                    password
-                )
+                port?.let { ProxyInfo(protocol, url, it, username, password) }
             }
 
             else -> null

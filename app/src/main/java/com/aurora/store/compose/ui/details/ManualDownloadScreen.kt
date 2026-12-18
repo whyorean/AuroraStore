@@ -65,6 +65,8 @@ import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.compose.ui.sheets.VersionPickerSheet
 import com.aurora.store.data.model.AppState
 import com.aurora.store.data.model.VersionEntry
+import com.aurora.store.util.MAX_VERSION_CODE_DIGITS
+import com.aurora.store.util.toVersionCodeOrNull
 import com.aurora.store.viewmodel.details.AppDetailsViewModel
 import kotlinx.coroutines.launch
 
@@ -175,7 +177,7 @@ private fun ScreenContent(
                     value = versionCode,
                     onValueChange = {
                         val code = it.text.filterNot(Char::isWhitespace)
-                        if (code.isDigitsOnly()) {
+                        if (code.isDigitsOnly() && code.length <= MAX_VERSION_CODE_DIGITS) {
                             versionCode = if (code == it.text) {
                                 it
                             } else {
@@ -241,9 +243,9 @@ private fun ScreenContent(
 
                 Button(
                     modifier = Modifier.weight(1F),
-                    enabled = !state.inProgress() && versionCode.text.isNotBlank(),
+                    enabled = !state.inProgress() && versionCode.text.toVersionCodeOrNull() != null,
                     onClick = {
-                        onRequestInstall(versionCode.text.toLong())
+                        versionCode.text.toVersionCodeOrNull()?.let(onRequestInstall)
                         focusManager.clearFocus()
                     }
                 ) {

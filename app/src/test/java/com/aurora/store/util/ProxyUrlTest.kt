@@ -1,0 +1,31 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Aurora OSS
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+package com.aurora.store.util
+
+import com.google.common.truth.Truth.assertThat
+import org.junit.Test
+
+class ProxyUrlTest {
+
+    @Test
+    fun acceptsValidPorts() {
+        assertThat(CommonUtil.parseProxyUrl("http://127.0.0.1:8080")?.port).isEqualTo(8080)
+        assertThat(CommonUtil.parseProxyUrl("socks5://host:1")?.port).isEqualTo(1)
+        assertThat(CommonUtil.parseProxyUrl("http://host:65535")?.port).isEqualTo(65535)
+    }
+
+    @Test
+    fun rejectsOutOfRangePorts() {
+        assertThat(CommonUtil.parseProxyUrl("http://127.0.0.1:99999")).isNull()
+        assertThat(CommonUtil.parseProxyUrl("http://127.0.0.1:0")).isNull()
+        assertThat(CommonUtil.parseProxyUrl("http://127.0.0.1:65536")).isNull()
+    }
+
+    @Test
+    fun rejectsPortsThatOverflowInt() {
+        assertThat(CommonUtil.parseProxyUrl("http://127.0.0.1:12345678901")).isNull()
+    }
+}

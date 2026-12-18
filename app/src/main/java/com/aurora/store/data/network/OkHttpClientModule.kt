@@ -42,6 +42,7 @@ import okhttp3.OkHttpClient
 object OkHttpClientModule {
 
     private const val TAG = "HttpClient"
+    private const val INVALID_HOST = "invalid-proxy.invalid"
 
     private const val CERT_BEGIN = "-----BEGIN CERTIFICATE-----"
     private const val CERT_END = "-----END CERTIFICATE-----"
@@ -120,7 +121,16 @@ object OkHttpClientModule {
     fun providesProxyInstance(@ApplicationContext context: Context, json: Json): Proxy? {
         val proxyInfoString = Preferences.getString(context, PREFERENCE_PROXY_INFO)
         if (proxyInfoString.isNotBlank() && proxyInfoString != "{}") {
-            val proxyInfo = json.decodeFromString<ProxyInfo>(proxyInfoString)
+            val proxyInfo = runCatching { json.decodeFromString<ProxyInfo>(proxyInfoString) }
+                .getOrNull()
+                ?.takeIf { it.port in 1..65535 && it.host.isNotBlank() }
+            if (proxyInfo == null) {
+                // Fail closed: the user asked for a proxy, so never fall back to a direct
+                // connection (that would leak their IP). Point at an unresolvable host so
+                // requests fail until the proxy is fixed or cleared in Settings.
+                Log.w(TAG, "Stored proxy configuration is invalid, blocking network access")
+                return Proxy(Proxy.Type.HTTP, InetSocketAddress.createUnresolved(INVALID_HOST, 1))
+            }
 
             val proxy = Proxy(
                 if (proxyInfo.protocol.removeSuffix("5") == "SOCKS") {

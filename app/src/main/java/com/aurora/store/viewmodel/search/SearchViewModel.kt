@@ -15,6 +15,7 @@ import androidx.paging.cachedIn
 import androidx.paging.filter
 import com.aurora.extensions.TAG
 import com.aurora.extensions.requiresGMS
+import com.aurora.extensions.runCatchingCancellable
 import com.aurora.gplayapi.PlayClient
 import com.aurora.gplayapi.PlayException
 import com.aurora.gplayapi.api.SearchSuggestion
@@ -116,9 +117,9 @@ class SearchViewModel @Inject constructor(
 
     fun fetchSuggestions(query: String) {
         viewModelScope.launch(Dispatchers.IO) {
-            _suggestions.value = webPlayClient.search.suggestions(query)
-                .filter { it.title.isNotBlank() }
-                .take(5)
+            runCatchingCancellable { webPlayClient.search.suggestions(query) }
+                .onSuccess { _suggestions.value = it.filter { s -> s.title.isNotBlank() }.take(5) }
+                .onFailure { Log.w(TAG, "Failed to fetch search suggestions", it) }
         }
     }
 

@@ -14,7 +14,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -81,67 +83,69 @@ fun MoreSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ) {
-        AccountHeader(
-            viewModel = viewModel,
-            onNavigateToAccounts = {
-                onNavigateTo(Destination.Accounts)
-                onDismiss()
-            }
-        )
-
-        HorizontalDivider()
-
-        Column(
-            Modifier.padding(
-                horizontal = dimensionResource(R.dimen.spacing_small),
-                vertical = dimensionResource(R.dimen.spacing_small)
+        Column(Modifier.verticalScroll(rememberScrollState())) {
+            AccountHeader(
+                viewModel = viewModel,
+                onNavigateToAccounts = {
+                    onNavigateTo(Destination.Accounts)
+                    onDismiss()
+                }
             )
-        ) {
-            mainItems.forEach { item ->
-                NavigationDrawerItem(
-                    icon = {
-                        Icon(
-                            painter = painterResource(item.iconRes),
-                            contentDescription = null
-                        )
-                    },
-                    label = { Text(stringResource(item.titleRes)) },
-                    selected = false,
-                    onClick = {
-                        item.onClick()
-                        onDismiss()
-                    }
+
+            HorizontalDivider()
+
+            Column(
+                Modifier.padding(
+                    horizontal = dimensionResource(R.dimen.spacing_small),
+                    vertical = dimensionResource(R.dimen.spacing_small)
                 )
+            ) {
+                mainItems.forEach { item ->
+                    NavigationDrawerItem(
+                        icon = {
+                            Icon(
+                                painter = painterResource(item.iconRes),
+                                contentDescription = null
+                            )
+                        },
+                        label = { Text(stringResource(item.titleRes)) },
+                        selected = false,
+                        onClick = {
+                            item.onClick()
+                            onDismiss()
+                        }
+                    )
+                }
             }
-        }
 
-        HorizontalDivider()
+            HorizontalDivider()
 
-        Column(
-            Modifier.padding(
-                horizontal = dimensionResource(R.dimen.spacing_small),
-                vertical = dimensionResource(R.dimen.spacing_small)
-            )
-        ) {
-            extraItems.forEach { item ->
-                NavigationDrawerItem(
-                    icon = {
-                        Icon(
-                            painter = painterResource(item.iconRes),
-                            contentDescription = null
-                        )
-                    },
-                    label = { Text(stringResource(item.titleRes)) },
-                    selected = false,
-                    onClick = {
-                        item.onClick()
-                        onDismiss()
-                    }
+            Column(
+                Modifier.padding(
+                    horizontal = dimensionResource(R.dimen.spacing_small),
+                    vertical = dimensionResource(R.dimen.spacing_small)
                 )
+            ) {
+                extraItems.forEach { item ->
+                    NavigationDrawerItem(
+                        icon = {
+                            Icon(
+                                painter = painterResource(item.iconRes),
+                                contentDescription = null
+                            )
+                        },
+                        label = { Text(stringResource(item.titleRes)) },
+                        selected = false,
+                        onClick = {
+                            item.onClick()
+                            onDismiss()
+                        }
+                    )
+                }
             }
-        }
 
-        Spacer(Modifier.navigationBarsPadding())
+            Spacer(Modifier.navigationBarsPadding())
+        }
     }
 }
 

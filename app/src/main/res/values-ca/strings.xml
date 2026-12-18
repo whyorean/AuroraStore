@@ -582,24 +582,29 @@
     <string name="preparing_to_download">Preparant la descàrrega</string>
     <string name="verifying_downloads">Verificant descàrregues</string>
     <plurals name="favourites_count">
-        <item quantity="one">preferit</item>
-        <item quantity="many">preferits</item>
+        <item quantity="one">%1$d preferit</item>
+        <item quantity="many">%1$d preferits</item>
+        <item quantity="other">%1$d preferits</item>
     </plurals>
     <plurals name="account_count">
         <item quantity="one">Compte total %1$d</item>
         <item quantity="many">Comptes totals %1$d</item>
+        <item quantity="other">Comptes totals %1$d</item>
     </plurals>
     <plurals name="account_refresh_failed">
         <item quantity="one">No s\'ha pogut actualitzar el compte %1$d</item>
         <item quantity="many">No s\'han pogut actualitzar els comptes %1$d</item>
+        <item quantity="other">No s\'han pogut actualitzar els comptes %1$d</item>
     </plurals>
     <plurals name="notification_installed_summary">
         <item quantity="one">%d aplicació instal·lada</item>
         <item quantity="many">%d aplicacions instal·lades</item>
+        <item quantity="other">%d aplicacions instal·lades</item>
     </plurals>
     <plurals name="notification_failed_summary">
         <item quantity="one">"%d  aplicació ha fallat"</item>
         <item quantity="many">%d aplicacions han fallat</item>
+        <item quantity="other">%d aplicacions han fallat</item>
     </plurals>
     <string name="installed_sort_filter">Ordena i filtra</string>
     <string name="installed_sort_by">Ordena per</string>

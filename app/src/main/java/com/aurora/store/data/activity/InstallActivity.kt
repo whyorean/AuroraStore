@@ -24,7 +24,7 @@ class InstallActivity : AppCompatActivity() {
     @Inject
     lateinit var sessionInstaller: SessionInstaller
 
-    private lateinit var sessionCallback: SessionCallback
+    private var sessionCallback: SessionCallback? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
@@ -34,7 +34,7 @@ class InstallActivity : AppCompatActivity() {
             IntentCompat.getParcelableExtra(intent, Constants.PARCEL_DOWNLOAD, Download::class.java)
 
         if (download != null) {
-            sessionCallback = object : SessionCallback() {
+            val callback = object : SessionCallback() {
                 override fun onCreated(sessionId: Int) {}
 
                 override fun onBadgingChanged(sessionId: Int) {}
@@ -50,7 +50,8 @@ class InstallActivity : AppCompatActivity() {
                     }
                 }
             }
-            packageManager.packageInstaller.registerSessionCallback(sessionCallback)
+            sessionCallback = callback
+            packageManager.packageInstaller.registerSessionCallback(callback)
             install(download)
         } else {
             Log.e(TAG, "InstallActivity triggered without a valid download, bailing out!")
@@ -59,7 +60,7 @@ class InstallActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
-        packageManager.packageInstaller.unregisterSessionCallback(sessionCallback)
+        sessionCallback?.let { packageManager.packageInstaller.unregisterSessionCallback(it) }
         super.onDestroy()
     }
 
