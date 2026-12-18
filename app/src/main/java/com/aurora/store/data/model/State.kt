@@ -5,6 +5,8 @@
 
 package com.aurora.store.data.model
 
+import com.aurora.store.data.room.download.Download
+
 sealed class ViewState {
     inline fun <reified T> ViewState.getDataAs(): T = (this as? Success<*>)?.data as T
 
@@ -67,4 +69,40 @@ sealed class AppState {
         is Downloading -> progress
         else -> 0F
     }
+}
+
+/**
+ * COMPLETED shows as Installing until the installer's first event. A stale COMPLETED row
+ * is recognised by the installed version reaching the download's: "installed" alone
+ * would match the old version mid-update.
+ * @param installedVersionCode 0 when the app is not installed
+ */
+internal fun appStateFor(
+    download: Download,
+    installedVersionCode: Long,
+    defaultState: () -> AppState
+): AppState = when (download.status) {
+    DownloadStatus.DOWNLOADING -> AppState.Downloading(
+        download.progress.toFloat(),
+        download.speed,
+        download.timeRemaining
+    )
+
+    DownloadStatus.QUEUED -> AppState.Queued
+
+    DownloadStatus.PURCHASING -> AppState.Purchasing
+
+    DownloadStatus.VERIFYING -> AppState.Verifying
+
+    DownloadStatus.COMPLETED,
+    DownloadStatus.INSTALLING ->
+        if (installedVersionCode >=
+            download.versionCode
+        ) {
+            defaultState()
+        } else {
+            AppState.Installing(0F)
+        }
+
+    else -> defaultState()
 }

@@ -19,6 +19,7 @@ import com.aurora.store.HomeStash
 import com.aurora.store.data.model.ViewState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -43,9 +44,18 @@ class StreamViewModel @Inject constructor(
     private val stashMutex = Mutex()
 
     fun getStreamBundle(category: ContentType) {
+        // Back from an app, a rotation or a tab switch re-enters the page: show what is already
+        // loaded as is. Fetching again would reset the scroll and spend a request each time.
+        // Further pages are loaded by [observe] when the user scrolls to the end.
+        if (hasLoaded(category)) {
+            liveData.postValue(ViewState.Success(stash.toMap()))
+            return
+        }
         liveData.postValue(ViewState.Loading)
         observe(category)
     }
+
+    private fun hasLoaded(category: ContentType): Boolean = stash[category]?.hasClusters() == true
 
     fun observe(category: ContentType) {
         viewModelScope.launch(Dispatchers.IO) {
@@ -78,8 +88,11 @@ class StreamViewModel @Inject constructor(
                         Log.i(TAG, "End of Bundle")
                     }
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
-                liveData.postValue(ViewState.Error(e.message))
+                Log.e(TAG, "Failed to load the stream", e)
+                liveData.postValue(failureState(stash, e.message))
             }
         }
     }
@@ -102,8 +115,11 @@ class StreamViewModel @Inject constructor(
 
                     liveData.postValue(ViewState.Success(stash.toMap()))
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
-                liveData.postValue(ViewState.Error(e.message))
+                Log.e(TAG, "Failed to load more of a cluster", e)
+                liveData.postValue(failureState(stash, e.message))
             }
         }
     }
@@ -135,3 +151,10 @@ class StreamViewModel @Inject constructor(
     private fun targetBundle(category: ContentType): StreamBundle =
         stash.getOrPut(category) { StreamBundle(id = category.value) }
 }
+
+internal fun failureState(stash: HomeStash, message: String?): ViewState =
+    if (stash.values.any { it.hasClusters() }) {
+        ViewState.Success(stash.toMap())
+    } else {
+        ViewState.Error(message)
+    }

@@ -188,7 +188,7 @@ fun AppDetailsScreen(
             currentState is AppState.Error ->
                 ScreenContentError(
                     message = currentState.message,
-                    onRetry = { viewModel.fetchAppDetails(packageName) }
+                    onRetry = { viewModel.fetchAppDetails(packageName, force = true) }
                 )
 
             currentState is AppState.Loading || app == null ->

@@ -37,7 +37,8 @@ class AuroraBackupAgent : BackupAgent() {
     ) = Unit
 
     override fun onRestoreFinished() {
-        AccountProvider.logout(this)
+        // Synchronous: this process is usually killed right after the restore finishes
+        AccountProvider.logout(this, synchronous = true)
 
         val database = getDatabasePath(RoomModule.DATABASE)
         if (!database.exists()) return

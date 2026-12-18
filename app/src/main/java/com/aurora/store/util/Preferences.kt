@@ -106,6 +106,11 @@ object Preferences {
         getPrefs(context).edit { remove(key) }
     }
 
+    /** Like [remove] but written to disk before returning, for code that may be killed next. */
+    fun removeNow(context: Context, key: String) {
+        getPrefs(context).edit(commit = true) { remove(key) }
+    }
+
     fun putString(context: Context, key: String, value: String) {
         getPrefs(context).edit { putString(key, value) }
     }

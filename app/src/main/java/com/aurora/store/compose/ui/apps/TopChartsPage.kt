@@ -67,8 +67,14 @@ internal fun TopChartsContent(
     val cluster = state.getDataAs<StreamCluster?>()
     val listState = rememberLazyListState()
 
+    // Only a change of chart resets the scroll, not coming back to the page (the list state is
+    // restored for that)
+    var scrolledForIndex by rememberSaveable { mutableIntStateOf(selectedIndex) }
     LaunchedEffect(selectedIndex) {
-        listState.scrollToItem(0)
+        if (scrolledForIndex != selectedIndex) {
+            listState.scrollToItem(0)
+            scrolledForIndex = selectedIndex
+        }
         viewModel.getStreamCluster(chartType, selectedChart)
     }
 

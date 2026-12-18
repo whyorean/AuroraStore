@@ -45,6 +45,7 @@ import com.aurora.store.data.model.ReportsResult
 import com.aurora.store.data.model.Scores
 import com.aurora.store.data.model.StorageRequirement
 import com.aurora.store.data.model.VersionEntry
+import com.aurora.store.data.model.appStateFor
 import com.aurora.store.data.providers.AuthProvider
 import com.aurora.store.data.room.download.Download
 import com.aurora.store.data.room.favourite.Favourite
@@ -61,6 +62,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -237,7 +239,16 @@ class AppDetailsViewModel @Inject constructor(
         }
     }
 
-    fun fetchAppDetails(packageName: String) {
+    /**
+     * Loads the details of [packageName]. An app already loaded is kept, as after a rotation,
+     * rather than fetched again, which would reset the scroll. [force] is for a retry.
+     */
+    fun fetchAppDetails(packageName: String, force: Boolean = false) {
+        val alreadyLoaded = app.value?.packageName == packageName
+        if (alreadyLoaded && !force) return
+
+        if (!alreadyLoaded) _state.value = AppState.Loading
+
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 _testingProgramSubscribed.value = null
@@ -266,27 +277,33 @@ class AppDetailsViewModel @Inject constructor(
                 // user back to this app's details once auth is good again.
                 Log.w(TAG, "App details fetch returned ${exception.code}, redirecting to Splash")
                 AuroraApp.events.send(AuthEvent.SessionExpired(packageName))
+            } catch (exception: CancellationException) {
+                throw exception
             } catch (exception: Exception) {
                 Log.e(TAG, "Failed to fetch app details", exception)
-                _app.value = null
-                _state.value = AppState.Error(exception.message)
+                if (!alreadyLoaded) {
+                    _app.value = null
+                    _state.value = AppState.Error(exception.message)
+                }
             }
         }.invokeOnCompletion { throwable ->
-            // Only proceed if there was no error while fetching the app details
-            if (throwable != null || app.value == null) return@invokeOnCompletion
+            // Only proceed if there was no error while fetching the app details. Read the app
+            // once: another fetch may change it while this runs.
+            val loaded = app.value
+            if (throwable != null || loaded == null) return@invokeOnCompletion
 
             fetchFavourite(packageName)
             fetchFeaturedReviews(packageName)
             // Reviews can only be submitted for installed apps with a personal account, so the
             // user's existing review is only relevant (and fetchable) in that case.
-            if (!authProvider.isAnonymous && app.value!!.isInstalled) {
-                fetchUserAppReview(app.value!!)
+            if (!authProvider.isAnonymous && loaded.isInstalled) {
+                fetchUserAppReview(loaded)
             }
             fetchDataSafetyReport(packageName)
-            fetchCategoryIcon(app.value!!.categoryStreamUrl.orEmpty())
+            fetchCategoryIcon(loaded.categoryStreamUrl.orEmpty())
             fetchSuggestions()
             fetchExodusPrivacyReport(packageName)
-            if (app.value!!.requiresGMS()) fetchPlexusReport(packageName)
+            if (loaded.requiresGMS()) fetchPlexusReport(packageName)
         }
     }
 
@@ -478,28 +495,11 @@ class AppDetailsViewModel @Inject constructor(
         }.launchIn(viewModelScope)
     }
 
-    // COMPLETED is bridged to Installing so the UI doesn't briefly fall back to the
-    // install action between download finishing and the installer's first event.
-    // A stale COMPLETED row after install actually finished is handled by the
-    // isInstalled check.
-    private fun stateFromDownload(download: Download): AppState = when (download.status) {
-        DownloadStatus.DOWNLOADING -> AppState.Downloading(
-            download.progress.toFloat(),
-            download.speed,
-            download.timeRemaining
-        )
-
-        DownloadStatus.QUEUED -> AppState.Queued
-
-        DownloadStatus.PURCHASING -> AppState.Purchasing
-
-        DownloadStatus.VERIFYING -> AppState.Verifying
-
-        DownloadStatus.COMPLETED,
-        DownloadStatus.INSTALLING -> if (isInstalled) defaultAppState else AppState.Installing(0F)
-
-        else -> defaultAppState
-    }
+    private fun stateFromDownload(download: Download): AppState = appStateFor(
+        download = download,
+        installedVersionCode = PackageUtil.getInstalledVersionCode(context, download.packageName),
+        defaultState = { defaultAppState }
+    )
 
     private fun fetchFeaturedReviews(packageName: String) {
         viewModelScope.launch(Dispatchers.IO) {

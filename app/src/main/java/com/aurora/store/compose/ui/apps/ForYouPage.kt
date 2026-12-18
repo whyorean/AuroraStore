@@ -11,9 +11,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import com.aurora.gplayapi.model.App
 import com.aurora.gplayapi.model.StreamCluster
 import com.aurora.store.HomeStash
+import com.aurora.store.R
+import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.StreamCarousel
 import com.aurora.store.data.model.ViewState
 import com.aurora.store.viewmodel.homestream.StreamViewModel
@@ -32,6 +36,17 @@ internal fun ForYouContent(
 
     LaunchedEffect(category) {
         viewModel.getStreamBundle(category)
+    }
+
+    if (state is ViewState.Error) {
+        Placeholder(
+            modifier = Modifier.fillMaxSize(),
+            painter = painterResource(R.drawable.ic_refresh),
+            message = stringResource(R.string.error),
+            actionLabel = stringResource(R.string.action_retry),
+            onAction = { viewModel.getStreamBundle(category) }
+        )
+        return
     }
 
     @Suppress("UNCHECKED_CAST")
