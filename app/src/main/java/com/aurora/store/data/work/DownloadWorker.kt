@@ -76,10 +76,7 @@ import kotlin.properties.Delegates
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
-import okhttp3.Headers.Companion.toHeaders
-import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.OkHttpClient
-import okhttp3.Request
 import okhttp3.Response
 
 /**
@@ -336,6 +333,8 @@ class DownloadWorker @AssistedInject constructor(
                 require(result != FrostingVerifier.Result.INVALID)
             }
         } catch (exception: Exception) {
+            if (!isCorruption(exception)) return onFailure(DownloadCancelledException())
+
             Log.e(TAG, "Failed to verify ${download.packageName}", exception)
             // Drop the corrupt files so the next attempt re-downloads them clean instead
             // of resuming from a poisoned offset.
@@ -692,7 +691,7 @@ class DownloadWorker @AssistedInject constructor(
      * resolution and file transfer are separate concerns using separate tools on purpose.
      */
     private fun get(url: String, headers: Map<String, String> = emptyMap()): Response {
-        val request = Request(url = url.toHttpUrl(), headers = headers.toHeaders())
+        val request = noStoreGet(url, headers)
         return okHttpClient.newCall(request).execute()
     }
 
@@ -1068,6 +1067,7 @@ class DownloadWorker @AssistedInject constructor(
 
                 messageDigest.digest().toHexString() == expectedSha
             } catch (e: Exception) {
+                if (!isCorruption(e)) throw e
                 Log.e(TAG, "Failed to verify $file", e)
                 false
             }

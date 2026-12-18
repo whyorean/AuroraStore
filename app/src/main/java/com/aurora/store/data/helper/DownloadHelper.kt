@@ -60,8 +60,11 @@ class DownloadHelper @Inject constructor(
         const val DOWNLOAD_WORKER = "DOWNLOAD_WORKER"
         const val PACKAGE_NAME = "PACKAGE_NAME"
 
-        private const val DOWNLOAD_APP = "DOWNLOAD_APP"
-        private const val DOWNLOAD_UPDATE = "DOWNLOAD_UPDATE"
+        internal const val DOWNLOAD_APP = "DOWNLOAD_APP"
+        internal const val DOWNLOAD_UPDATE = "DOWNLOAD_UPDATE"
+
+        internal fun tagsToCancel(updatesOnly: Boolean): List<String> =
+            if (updatesOnly) listOf(DOWNLOAD_UPDATE) else listOf(DOWNLOAD_APP, DOWNLOAD_UPDATE)
         private const val VERSION_CODE = "VERSION_CODE"
     }
 
@@ -314,6 +317,10 @@ class DownloadHelper @Inject constructor(
                 )
                 return
             }
+        } else if (existing != null && existing.isActive) {
+            Log.i(TAG, "Replacing ${existing.packageName} ${existing.versionCode} in flight")
+            WorkManager.getInstance(context)
+                .cancelAllWorkByTag("$PACKAGE_NAME:${download.packageName}")
         }
         downloadDao.insert(download)
     }
@@ -432,8 +439,8 @@ class DownloadHelper @Inject constructor(
                 downloadDao.updateStatus(it.packageName, DownloadStatus.CANCELLED)
             }
 
-        WorkManager.getInstance(context)
-            .cancelAllWorkByTag(if (updatesOnly) DOWNLOAD_UPDATE else DOWNLOAD_APP)
+        val workManager = WorkManager.getInstance(context)
+        tagsToCancel(updatesOnly).forEach { workManager.cancelAllWorkByTag(it) }
     }
 
     private suspend fun cancelFailedDownloads(downloadList: List<Download>) {

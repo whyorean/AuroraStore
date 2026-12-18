@@ -19,7 +19,6 @@ import com.aurora.store.data.room.download.Download
 import com.aurora.store.util.PackageUtil.isSharedLibraryInstalled
 import com.topjohnwu.superuser.Shell
 import dagger.hilt.android.qualifiers.ApplicationContext
-import java.util.regex.Pattern
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -70,10 +69,10 @@ class RootInstaller @Inject constructor(
     }
 
     private fun xInstall(packageName: String, versionCode: Long, sharedLibPkgName: String = "") {
-        var totalSize = 0
+        var totalSize = 0L
 
         for (file in getFiles(packageName, versionCode, sharedLibPkgName)) {
-            totalSize += file.length().toInt()
+            totalSize += file.length()
         }
 
         val userId = Process.myUid() / 100_000
@@ -81,18 +80,16 @@ class RootInstaller @Inject constructor(
             Shell.cmd("pm install-create -i $PLAY_PACKAGE_NAME --user $userId -r -S $totalSize")
                 .exec()
 
-        val response = result.out
+        val sessionId = parseSessionId(result.out)
 
-        val sessionIdPattern = Pattern.compile("(\\d+)")
-        val sessionIdMatcher = sessionIdPattern.matcher(response[0])
-        val found = sessionIdMatcher.find()
-
-        if (found) {
-            val sessionId = sessionIdMatcher.group(1)?.toInt()
-            if (Shell.getShell().isRoot && sessionId != null) {
+        if (sessionId != null) {
+            if (Shell.getShell().isRoot) {
                 for (file in getFiles(packageName, versionCode, sharedLibPkgName)) {
                     Shell.cmd(
-                        "cat \"${file.absoluteFile}\" | pm install-write -S ${file.length()} $sessionId \"${file.name}\""
+                        "cat ${shellQuote(file.absolutePath)} | " +
+                            "pm install-write -S ${file.length()} $sessionId ${shellQuote(
+                                file.name
+                            )}"
                     )
                         .exec()
                 }
@@ -133,5 +130,5 @@ class RootInstaller @Inject constructor(
         }
     }
 
-    private fun parseError(result: Shell.Result): String = result.err.joinToString(separator = "\n")
+    private fun parseError(result: Shell.Result): String = failureText(result.err, result.out)
 }

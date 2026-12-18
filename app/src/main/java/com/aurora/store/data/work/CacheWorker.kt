@@ -80,7 +80,12 @@ class CacheWorker @AssistedInject constructor(
                 }
                 .map { it.packageName to it.versionCode }
                 .toSet()
-        }.getOrDefault(emptySet())
+        }.getOrElse {
+            // Not knowing what is in flight, nothing may be purged: failing open would delete the
+            // directories of running downloads older than the cache duration
+            Log.e(TAG, "Failed to read downloads, skipping this cleanup", it)
+            return Result.retry()
+        }
 
         PathUtil.getOldDownloadDirectories(context).filter { it.exists() }.forEach { dir ->
             // Downloads

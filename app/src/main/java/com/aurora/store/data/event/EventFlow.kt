@@ -8,6 +8,7 @@ package com.aurora.store.data.event
 import android.util.Log
 import com.aurora.extensions.TAG
 import javax.inject.Singleton
+import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 
@@ -21,8 +22,13 @@ class EventFlow {
     private val _busEvent = MutableSharedFlow<BusEvent>(extraBufferCapacity = BUFFER_CAPACITY)
     val busEvent = _busEvent.asSharedFlow()
 
-    private val _installerEvent =
-        MutableSharedFlow<InstallerEvent>(extraBufferCapacity = BUFFER_CAPACITY)
+    // Progress is chatty, and a slow collector must never cost the terminal Installed/Failed
+    // event that follows it: when full, the oldest (a stale progress tick) goes, so the newest
+    // always gets in.
+    private val _installerEvent = MutableSharedFlow<InstallerEvent>(
+        extraBufferCapacity = BUFFER_CAPACITY,
+        onBufferOverflow = BufferOverflow.DROP_OLDEST
+    )
     val installerEvent = _installerEvent.asSharedFlow()
 
     private val _authEvent = MutableSharedFlow<AuthEvent>(extraBufferCapacity = BUFFER_CAPACITY)

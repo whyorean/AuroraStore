@@ -56,6 +56,7 @@ import com.aurora.store.compose.ui.commons.InstalledAppMeta
 import com.aurora.store.compose.ui.commons.SortFilterSheet
 import com.aurora.store.compose.ui.commons.SortFilterState
 import com.aurora.store.data.installer.AppInstaller
+import com.aurora.store.util.PackageUtil
 import com.aurora.store.viewmodel.all.InstalledViewModel
 import kotlin.random.Random
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -163,7 +164,9 @@ private fun ScreenContent(
                         }
                         IconButton(
                             onClick = {
-                                selected.forEach { AppInstaller.uninstall(context, it) }
+                                selected
+                                    .filter { PackageUtil.canUninstall(context, it) }
+                                    .forEach { AppInstaller.uninstall(context, it) }
                                 selected.clear()
                             }
                         ) {
