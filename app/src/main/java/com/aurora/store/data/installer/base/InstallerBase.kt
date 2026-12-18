@@ -22,6 +22,7 @@ import com.aurora.store.util.Preferences
 import com.aurora.store.util.Preferences.PREFERENCE_AUTO_DELETE
 import java.io.File
 import java.util.Collections
+import java.util.concurrent.ConcurrentHashMap
 
 abstract class InstallerBase(private val context: Context) : IInstaller {
 
@@ -64,11 +65,13 @@ abstract class InstallerBase(private val context: Context) : IInstaller {
         }
     }
 
-    var download: Download? = null
-        private set
+    // Installs run concurrently ("update all"), so the download being installed is kept per
+    // package. A single field would hand one app's success, and file deletion, to whichever
+    // app called install() last.
+    private val pendingDownloads = ConcurrentHashMap<String, Download>()
 
     override fun install(download: Download) {
-        this.download = download
+        pendingDownloads[download.packageName] = download
     }
 
     override fun clearQueue() {
@@ -80,14 +83,15 @@ abstract class InstallerBase(private val context: Context) : IInstaller {
 
     override fun removeFromInstallQueue(packageName: String) {
         AuroraApp.enqueuedInstalls.remove(packageName)
+        pendingDownloads.remove(packageName)
     }
 
     protected fun markSessionCancelled(sessionId: Int) {
         cancelledSessions.add(sessionId)
     }
 
-    fun onInstallationSuccess() {
-        download?.let {
+    fun onInstallationSuccess(packageName: String) {
+        pendingDownloads.remove(packageName)?.let {
             notifyInstallation(context, it.displayName, it.packageName)
             if (Preferences.getBoolean(context, PREFERENCE_AUTO_DELETE, true)) {
                 PathUtil.getAppDownloadDir(context, it.packageName, it.versionCode)

@@ -235,7 +235,7 @@ class ServiceInstaller @Inject constructor(
                 PackageInstaller.STATUS_SUCCESS -> {
                     AuroraApp.events.send(InstallerEvent.Installed(packageName = packageName))
                     // Installation is not yet finished if this is a shared library
-                    if (packageName == download?.packageName) onInstallationSuccess()
+                    onInstallationSuccess(packageName)
                 }
 
                 else -> postError(packageName, getErrorString(context, returnCode), extra)

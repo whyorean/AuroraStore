@@ -157,6 +157,11 @@ configure<ApplicationExtension> {
         lintConfig = file("lint.xml")
     }
 
+    testOptions {
+        // Let code under test log through android.util.Log instead of throwing "not mocked"
+        unitTests.isReturnDefaultValues = true
+    }
+
     androidResources {
         generateLocaleConfig = true
     }

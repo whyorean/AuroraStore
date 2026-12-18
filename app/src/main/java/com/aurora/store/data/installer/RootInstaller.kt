@@ -104,7 +104,7 @@ class RootInstaller @Inject constructor(
                     // packageName: that is always the app's, also for a library's commit.
                     if (sharedLibPkgName.isBlank()) {
                         AppInstaller.recordPlayAttributedInstall(context, packageName)
-                        onInstallationSuccess()
+                        onInstallationSuccess(packageName)
                     }
                 } else {
                     removeFromInstallQueue(packageName)
