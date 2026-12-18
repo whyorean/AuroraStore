@@ -672,4 +672,6 @@
     <string name="language_remove">删除语言</string>
     <string name="language_search_hint">搜索语言或区域</string>
     <string name="language_no_results">未找到匹配的语言或区域</string>
+    <string name="details_more_in_app_purchases">应用内购买</string>
+    <string name="details_more_released_on">发布于</string>
 </resources>
