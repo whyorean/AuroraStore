@@ -110,7 +110,13 @@ private fun ScreenContent(
     }
     val frequencyEntries = stringArrayResource(R.array.pref_updates_check_frequency_options)
     var filterFDroid by remember {
-        mutableStateOf(Preferences.getBoolean(context, PREFERENCE_FILTER_FDROID, true))
+        mutableStateOf(
+            Preferences.getBoolean(
+                context,
+                PREFERENCE_FILTER_FDROID,
+                Preferences.DEFAULT_FILTER_FDROID
+            )
+        )
     }
     var updatesExtended by remember {
         mutableStateOf(Preferences.getBoolean(context, PREFERENCE_UPDATES_EXTENDED))

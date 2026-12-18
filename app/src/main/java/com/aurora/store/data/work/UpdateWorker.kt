@@ -109,7 +109,11 @@ class UpdateWorker @AssistedInject constructor(
         )
 
     private val isFDroidFilterEnabled: Boolean
-        get() = Preferences.getBoolean(context, Preferences.PREFERENCE_FILTER_FDROID)
+        get() = Preferences.getBoolean(
+            context,
+            Preferences.PREFERENCE_FILTER_FDROID,
+            Preferences.DEFAULT_FILTER_FDROID
+        )
 
     private val isExtendedUpdateEnabled: Boolean
         get() = Preferences.getBoolean(context, Preferences.PREFERENCE_UPDATES_EXTENDED)

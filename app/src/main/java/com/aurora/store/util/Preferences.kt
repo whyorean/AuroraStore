@@ -30,6 +30,11 @@ object Preferences {
         PREFERENCE_PROXY_URL
     )
 
+    // Defaults of keys read from more than one place: a key that is absent (restore, upgrade)
+    // must behave as every toggle shows it
+    const val DEFAULT_FILTER_FDROID = true
+    const val DEFAULT_FOR_YOU = true
+
     const val PREFERENCE_DEFAULT = "PREFERENCE_DEFAULT"
 
     /**

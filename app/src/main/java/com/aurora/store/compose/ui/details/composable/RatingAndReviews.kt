@@ -121,11 +121,8 @@ fun RatingAndReviews(
         Column(
             verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
         ) {
-            stars.reversed().fastForEach { star ->
-                RatingListItem(
-                    label = (stars.indexOf(star) + 1).toString(),
-                    rating = star / stars.sum()
-                )
+            histogramRows(stars).fastForEach { (label, fraction) ->
+                RatingListItem(label = label, rating = fraction)
             }
         }
     }
@@ -168,5 +165,12 @@ private fun RatingAndReviewsPreview(@PreviewParameter(AppPreviewProvider::class)
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium))
     ) {
         RatingAndReviews(rating = app.rating, featuredReviews = reviews)
+    }
+}
+
+internal fun histogramRows(stars: List<Float>): List<Pair<String, Float>> {
+    val total = stars.sum()
+    return stars.indices.reversed().map { index ->
+        (index + 1).toString() to if (total > 0f) stars[index] / total else 0f
     }
 }

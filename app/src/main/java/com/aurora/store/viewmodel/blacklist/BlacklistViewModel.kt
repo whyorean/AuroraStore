@@ -56,7 +56,11 @@ class BlacklistViewModel @Inject constructor(
     private val isAuroraOnlyFilterEnabled =
         Preferences.getBoolean(context, Preferences.PREFERENCE_FILTER_AURORA_ONLY, false)
     private val isFDroidFilterEnabled =
-        Preferences.getBoolean(context, Preferences.PREFERENCE_FILTER_FDROID, true)
+        Preferences.getBoolean(
+            context,
+            Preferences.PREFERENCE_FILTER_FDROID,
+            Preferences.DEFAULT_FILTER_FDROID
+        )
     private val isExtendedUpdateEnabled =
         Preferences.getBoolean(context, Preferences.PREFERENCE_UPDATES_EXTENDED)
 

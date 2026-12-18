@@ -57,7 +57,9 @@ private fun ScreenContent() {
         mutableIntStateOf(Preferences.getInteger(context, PREFERENCE_DEFAULT_SELECTED_TAB))
     }
     var forYou by remember {
-        mutableStateOf(Preferences.getBoolean(context, PREFERENCE_FOR_YOU, true))
+        mutableStateOf(
+            Preferences.getBoolean(context, PREFERENCE_FOR_YOU, Preferences.DEFAULT_FOR_YOU)
+        )
     }
     var dynamicColors by remember {
         mutableStateOf(

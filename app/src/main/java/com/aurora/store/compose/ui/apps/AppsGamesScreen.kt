@@ -55,7 +55,11 @@ fun AppsGamesScreen(
         topChartViewModel.getStreamCluster(category(pageType), TopChartType.TOP_SELLING_FREE)
     }
 
-    val isForYouEnabled = Preferences.getBoolean(context, Preferences.PREFERENCE_FOR_YOU)
+    val isForYouEnabled = Preferences.getBoolean(
+        context,
+        Preferences.PREFERENCE_FOR_YOU,
+        Preferences.DEFAULT_FOR_YOU
+    )
     val tabs = buildList {
         if (isForYouEnabled) add(AppsTab.FOR_YOU)
         add(AppsTab.TOP_CHARTS)

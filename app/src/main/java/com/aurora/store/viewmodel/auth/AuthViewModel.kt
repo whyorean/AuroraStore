@@ -289,8 +289,7 @@ class AuthViewModel @Inject constructor(
             )
             _authState.value = AuthState.SignedIn
         } else {
-            authProvider.removeAuthData(context)
-            authProvider.logout()
+            authProvider.removeFailedAccount(accountType, authData.email)
             _authState.value =
                 AuthState.Failed(context.getString(R.string.failed_to_generate_session))
         }

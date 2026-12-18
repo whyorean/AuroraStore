@@ -192,50 +192,52 @@ fun NavDisplay(startDestination: NavKey) {
                 backstack.add(Screen.Main(destination.initialTab))
             }
 
-            is Destination.ExpandedStreamBrowse -> backstack.add(
+            is Destination.ExpandedStreamBrowse -> backstack.pushIfNew(
                 Screen.ExpandedStreamBrowse(destination.title, destination.browseUrl)
             )
 
-            is Destination.CategoryBrowse -> backstack.add(
+            is Destination.CategoryBrowse -> backstack.pushIfNew(
                 Screen.CategoryBrowse(destination.category.title, destination.category.browseUrl)
             )
 
-            is Destination.PermissionRationale -> backstack.add(
+            is Destination.PermissionRationale -> backstack.pushIfNew(
                 Screen.PermissionRationale(destination.permissions)
             )
 
-            is Destination.AppDetails -> backstack.add(Screen.AppDetails(destination.packageName))
-            is Destination.DevProfile -> backstack.add(Screen.DevProfile(destination.devId))
+            is Destination.AppDetails -> backstack.pushIfNew(
+                Screen.AppDetails(destination.packageName)
+            )
+            is Destination.DevProfile -> backstack.pushIfNew(Screen.DevProfile(destination.devId))
             is Destination.AppUpdate -> Unit
-            is Destination.StreamBrowse -> backstack.add(
+            is Destination.StreamBrowse -> backstack.pushIfNew(
                 Screen.StreamBrowse(destination.cluster.slim())
             )
 
             is Destination.GoogleLogin -> {
                 authProvider().clearSessionRejections()
-                backstack.add(Screen.GoogleLogin(destination.addAccount))
+                backstack.pushIfNew(Screen.GoogleLogin(destination.addAccount))
             }
 
-            Destination.Search -> backstack.add(Screen.Search)
-            Destination.Downloads -> backstack.add(Screen.Downloads)
-            Destination.Notifications -> backstack.add(Screen.Notifications)
-            Destination.Accounts -> backstack.add(Screen.Accounts)
-            Destination.About -> backstack.add(Screen.About)
-            Destination.Favourite -> backstack.add(Screen.Favourite)
-            Destination.Spoof -> backstack.add(Screen.Spoof)
-            Destination.Installed -> backstack.add(Screen.Installed)
-            Destination.Blacklist -> backstack.add(Screen.Blacklist)
-            Destination.Settings -> backstack.add(Screen.Settings)
-            Destination.InstallationPreference -> backstack.add(Screen.InstallationPreference)
-            Destination.LanguagePreference -> backstack.add(Screen.LanguagePreference)
-            Destination.Installer -> backstack.add(Screen.Installer)
-            Destination.NetworkPreference -> backstack.add(Screen.NetworkPreference)
-            Destination.Dispenser -> backstack.add(Screen.Dispenser)
-            Destination.UIPreference -> backstack.add(Screen.UIPreference)
-            Destination.NotificationPreference -> backstack.add(Screen.NotificationPreference)
-            Destination.UpdatesPreference -> backstack.add(Screen.UpdatesPreference)
-            Destination.SourceFilters -> backstack.add(Screen.SourceFilters)
-            Destination.SecurityPreference -> backstack.add(Screen.SecurityPreference)
+            Destination.Search -> backstack.pushIfNew(Screen.Search)
+            Destination.Downloads -> backstack.pushIfNew(Screen.Downloads)
+            Destination.Notifications -> backstack.pushIfNew(Screen.Notifications)
+            Destination.Accounts -> backstack.pushIfNew(Screen.Accounts)
+            Destination.About -> backstack.pushIfNew(Screen.About)
+            Destination.Favourite -> backstack.pushIfNew(Screen.Favourite)
+            Destination.Spoof -> backstack.pushIfNew(Screen.Spoof)
+            Destination.Installed -> backstack.pushIfNew(Screen.Installed)
+            Destination.Blacklist -> backstack.pushIfNew(Screen.Blacklist)
+            Destination.Settings -> backstack.pushIfNew(Screen.Settings)
+            Destination.InstallationPreference -> backstack.pushIfNew(Screen.InstallationPreference)
+            Destination.LanguagePreference -> backstack.pushIfNew(Screen.LanguagePreference)
+            Destination.Installer -> backstack.pushIfNew(Screen.Installer)
+            Destination.NetworkPreference -> backstack.pushIfNew(Screen.NetworkPreference)
+            Destination.Dispenser -> backstack.pushIfNew(Screen.Dispenser)
+            Destination.UIPreference -> backstack.pushIfNew(Screen.UIPreference)
+            Destination.NotificationPreference -> backstack.pushIfNew(Screen.NotificationPreference)
+            Destination.UpdatesPreference -> backstack.pushIfNew(Screen.UpdatesPreference)
+            Destination.SourceFilters -> backstack.pushIfNew(Screen.SourceFilters)
+            Destination.SecurityPreference -> backstack.pushIfNew(Screen.SecurityPreference)
         }
     }
 

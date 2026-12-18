@@ -43,6 +43,9 @@ class LanguageViewModel @Inject constructor(
     private val _primaryChanged = MutableStateFlow(false)
     val primaryChanged = _primaryChanged.asStateFlow()
 
+    // Opening the screen must not pin the app locale: only an edit may
+    private var edited = false
+
     private val searchIndex: Map<Locale, String> by lazy {
         spoofProvider.availableLocales.associateWith { locale ->
             normalize(
@@ -82,13 +85,14 @@ class LanguageViewModel @Inject constructor(
         val updated = transform(_languages.value)
         if (updated == _languages.value) return
         _languages.value = updated
+        edited = true
         spoofProvider.setLanguages(updated)
         _primaryChanged.value = updated.first() != initialPrimary
     }
 
     // Recreates the activity, so it waits until the user leaves rather than running mid-drag
     fun applyAppLanguage() {
-        if (!isTAndAbove) return
+        if (!isTAndAbove || !edited) return
         val manager = context.getSystemService<LocaleManager>() ?: return
         val primary = _languages.value.first()
         if (manager.applicationLocales[0] != primary) {

@@ -113,7 +113,7 @@ open class AuthWorker @AssistedInject constructor(
         }
     }
 
-    private fun verifyAndSaveAuth(
+    private suspend fun verifyAndSaveAuth(
         authData: AuthenticatedSession,
         accountType: AccountType
     ): AuthenticatedSession? =
@@ -128,8 +128,7 @@ open class AuthWorker @AssistedInject constructor(
             )
             authData
         } else {
-            authProvider.removeAuthData(context)
-            authProvider.logout()
+            authProvider.removeFailedAccount(accountType, authData.email)
             null
         }
 }

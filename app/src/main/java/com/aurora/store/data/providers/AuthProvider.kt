@@ -443,6 +443,14 @@ class AuthProvider @Inject constructor(
         AccountProvider.logout(context)
     }
 
+    suspend fun removeFailedAccount(accountType: AccountType, email: String) {
+        accountRepository.removeAccount(Account.idFor(accountType, email))
+        if (accountRepository.getAll().isEmpty()) {
+            removeAuthData(context)
+            AccountProvider.logout(context)
+        }
+    }
+
     /**
      * Saves given [AuthenticatedSession]
      */
