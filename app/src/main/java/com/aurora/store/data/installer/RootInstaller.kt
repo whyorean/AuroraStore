@@ -100,8 +100,9 @@ class RootInstaller @Inject constructor(
                 val shellResult = Shell.cmd("pm install-commit $sessionId").exec()
 
                 if (shellResult.isSuccess) {
-                    // Installation is not yet finished if this is a shared library
-                    if (packageName == download?.packageName) {
+                    // Installation is not yet finished if this is a shared library. Not decided by
+                    // packageName: that is always the app's, also for a library's commit.
+                    if (sharedLibPkgName.isBlank()) {
                         AppInstaller.recordPlayAttributedInstall(context, packageName)
                         onInstallationSuccess()
                     }

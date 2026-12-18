@@ -393,7 +393,7 @@ class DownloadWorker @AssistedInject constructor(
         // Expired URLs were re-purchased by clearing the file list; retrying re-fetches them.
         is ExpiredUrlException -> true
 
-        else -> isRetryable(throwable.cause)
+        else -> isTransientFailure(throwable) || isRetryable(throwable.cause)
     }
 
     private suspend fun onFailure(exception: Exception): Result {
@@ -846,6 +846,7 @@ class DownloadWorker @AssistedInject constructor(
                         )
                         throw ExpiredUrlException()
                     }
+                    if (isTransientHttpStatus(code)) throw TransientHttpException(code)
                     throw DownloadFailedException()
                 }
 

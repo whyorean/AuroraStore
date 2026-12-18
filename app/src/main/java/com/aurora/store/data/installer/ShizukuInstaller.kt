@@ -145,8 +145,9 @@ class ShizukuInstaller @Inject constructor(
         Log.i(TAG, "Committing session $sessionId for $target")
         exec(listOf("pm", "install-commit", sessionId.toString()))
             .onSuccess {
-                // Installation is not yet finished if this is a shared library
-                if (packageName == download?.packageName) {
+                // Installation is not yet finished if this is a shared library. Not decided by
+                // packageName: that is always the app's, also for a library's commit.
+                if (sharedLibPkgName.isBlank()) {
                     AppInstaller.recordPlayAttributedInstall(context, packageName)
                     onInstallationSuccess()
                 }

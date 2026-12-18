@@ -13,10 +13,14 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.IntentCompat
 import com.aurora.Constants
 import com.aurora.extensions.TAG
+import com.aurora.store.AuroraApp
 import com.aurora.store.data.installer.SessionInstaller
 import com.aurora.store.data.room.download.Download
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @AndroidEntryPoint
 class InstallActivity : AppCompatActivity() {
@@ -65,11 +69,14 @@ class InstallActivity : AppCompatActivity() {
     }
 
     private fun install(download: Download) {
-        try {
-            sessionInstaller.install(download)
-        } catch (exception: Exception) {
-            Log.e(TAG, "Failed to install $packageName")
-            finish()
+        // Process scope on purpose: a rotation must not cancel staging half way through the copy
+        AuroraApp.scope.launch(Dispatchers.IO) {
+            try {
+                sessionInstaller.install(download)
+            } catch (exception: Exception) {
+                Log.e(TAG, "Failed to install $packageName", exception)
+                withContext(Dispatchers.Main) { finish() }
+            }
         }
     }
 }

@@ -117,7 +117,7 @@ abstract class InstallerBase(private val context: Context) : IInstaller {
         } else {
             PathUtil.getAppDownloadDir(context, packageName, versionCode)
         }
-        return downloadDir.listFiles()!!.filter { it.path.endsWith(".apk") }
+        return downloadDir.listFiles().orEmpty().filter { it.path.endsWith(".apk") }
     }
 
     fun getUri(file: File): Uri = FileProvider.getUriForFile(

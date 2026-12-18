@@ -25,6 +25,7 @@ import com.aurora.store.data.work.ExportWorker
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -88,10 +89,13 @@ class DownloadsViewModel @Inject constructor(
     }
 
     fun install(download: Download) {
-        try {
-            appInstaller.getPreferredInstaller(notifyOnFallback = true).install(download)
-        } catch (exception: Exception) {
-            Log.e(TAG, "Failed to install ${download.packageName}", exception)
+        // Staging copies every APK and the root probe blocks, neither belongs on the main thread
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                appInstaller.getPreferredInstaller(notifyOnFallback = true).install(download)
+            } catch (exception: Exception) {
+                Log.e(TAG, "Failed to install ${download.packageName}", exception)
+            }
         }
     }
 

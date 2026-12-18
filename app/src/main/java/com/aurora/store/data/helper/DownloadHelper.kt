@@ -37,12 +37,14 @@ import com.aurora.store.util.PathUtil
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Helper class to work with the [DownloadWorker].
@@ -295,9 +297,14 @@ class DownloadHelper @Inject constructor(
         if (existing != null && existing.versionCode == download.versionCode) {
             if (existing.canInstall(context)) {
                 Log.i(TAG, "${download.packageName} already downloaded, installing directly")
-                runCatching {
-                    appInstaller.getPreferredInstaller(notifyOnFallback = true).install(existing)
-                }.onFailure { Log.e(TAG, "Failed to install ${download.packageName}", it) }
+                // Staging copies every APK and the root probe blocks: keep it off the caller's
+                // thread, which is the main one when this comes from a view model.
+                withContext(Dispatchers.IO) {
+                    runCatching {
+                        appInstaller.getPreferredInstaller(notifyOnFallback = true)
+                            .install(existing)
+                    }.onFailure { Log.e(TAG, "Failed to install ${download.packageName}", it) }
+                }
                 return
             }
             if (existing.isActive) {
@@ -322,12 +329,14 @@ class DownloadHelper @Inject constructor(
         }
         Log.i(TAG, "Re-triggering install for $packageName")
         NotificationUtil.clearAppNotification(context, packageName)
-        return runCatching {
-            appInstaller.getPreferredInstaller(notifyOnFallback = true).install(existing)
-            true
-        }.getOrElse {
-            Log.e(TAG, "Failed to install $packageName", it)
-            false
+        return withContext(Dispatchers.IO) {
+            runCatching {
+                appInstaller.getPreferredInstaller(notifyOnFallback = true).install(existing)
+                true
+            }.getOrElse {
+                Log.e(TAG, "Failed to install $packageName", it)
+                false
+            }
         }
     }
 
