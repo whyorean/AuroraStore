@@ -43,6 +43,8 @@ fun AuroraListItem(
     tertiary: String? = null,
     onClick: (() -> Unit)? = null,
     onLongClick: (() -> Unit)? = null,
+    onClickLabel: String? = null,
+    onLongClickLabel: String? = null,
     selected: Boolean = false,
     verticalPadding: Dp = dimensionResource(R.dimen.spacing_xsmall),
     enabled: Boolean = true,
@@ -60,11 +62,17 @@ fun AuroraListItem(
                 when {
                     onLongClick != null -> Modifier.combinedClickable(
                         enabled = enabled,
+                        onClickLabel = onClickLabel,
                         onClick = { onClick?.invoke() },
+                        onLongClickLabel = onLongClickLabel,
                         onLongClick = onLongClick
                     )
 
-                    onClick != null -> Modifier.clickable(enabled = enabled, onClick = onClick)
+                    onClick != null -> Modifier.clickable(
+                        enabled = enabled,
+                        onClickLabel = onClickLabel,
+                        onClick = onClick
+                    )
                     else -> Modifier
                 }
             )

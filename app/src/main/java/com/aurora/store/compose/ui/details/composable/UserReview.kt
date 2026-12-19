@@ -6,7 +6,6 @@
 package com.aurora.store.compose.ui.details.composable
 
 import android.text.format.DateUtils
-import android.widget.RatingBar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -15,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -36,16 +36,19 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
-import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.aurora.gplayapi.model.Review
 import com.aurora.store.R
 import com.aurora.store.compose.composable.SectionHeader
+import com.aurora.store.compose.composable.StarRating
 import com.aurora.store.compose.preview.ThemePreviewProvider
 
 /**
@@ -152,20 +155,7 @@ private fun ReviewSummary(review: Review, busy: Boolean, onEdit: () -> Unit, onD
                     ),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    AndroidView(
-                        factory = { context ->
-                            RatingBar(
-                                context,
-                                null,
-                                android.R.attr.ratingBarStyleIndicator
-                            ).apply {
-                                numStars = 5
-                                stepSize = 1F
-                                setIsIndicator(true)
-                            }
-                        },
-                        update = { it.rating = review.rating.toFloat() }
-                    )
+                    StarRating(rating = review.rating, starSize = 20.dp)
                     if (review.timeStamp > 0L) {
                         Text(text = "·", style = MaterialTheme.typography.bodySmall)
                         Text(
@@ -226,25 +216,18 @@ private fun ReviewForm(
             .padding(horizontal = dimensionResource(R.dimen.spacing_medium)),
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
     ) {
-        AndroidView(
-            factory = { context ->
-                RatingBar(context, null, android.R.attr.ratingBarStyle).apply {
-                    numStars = 5
-                    stepSize = 1F
-                    setOnRatingBarChangeListener { _, value, fromUser ->
-                        if (fromUser) rating = value.toInt()
-                    }
-                }
-            },
-            update = { it.rating = rating.toFloat() }
-        )
+        StarRating(rating = rating, starSize = 32.dp, onRatingChange = { rating = it })
 
         OutlinedTextField(
             modifier = Modifier.fillMaxWidth(),
             value = title,
             onValueChange = { title = it },
-            placeholder = { Text(text = stringResource(R.string.details_ratings_title_hint)) },
+            label = { Text(text = stringResource(R.string.details_ratings_title_hint)) },
             singleLine = true,
+            keyboardOptions = KeyboardOptions(
+                capitalization = KeyboardCapitalization.Sentences,
+                imeAction = ImeAction.Next
+            ),
             shape = RoundedCornerShape(dimensionResource(R.dimen.radius_medium))
         )
 
@@ -252,10 +235,19 @@ private fun ReviewForm(
             modifier = Modifier.fillMaxWidth(),
             value = comment,
             onValueChange = { comment = it },
-            placeholder = { Text(text = stringResource(R.string.details_review_comment_hint)) },
+            label = { Text(text = stringResource(R.string.details_review_comment_hint)) },
             minLines = 3,
+            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
             shape = RoundedCornerShape(dimensionResource(R.dimen.radius_medium))
         )
+
+        if (rating == 0) {
+            Text(
+                text = stringResource(R.string.details_review_rating_needed),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
 
         Button(
             modifier = Modifier.align(Alignment.End),

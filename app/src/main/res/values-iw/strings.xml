@@ -367,7 +367,6 @@
     <string name="select_app_for_details">יש לבחור יישום כדי להציג פרטים נוספים</string>
     <string name="action_filter_no_ads">ללא פרסומות</string>
     <string name="loading">הטעינה מתבצעת</string>
-    <string name="page">עמוד <xliff:g id="number">%1$d</xliff:g></string>
     <string name="action_retry">נסה שנית</string>
     <string name="action_view_on_play">הצגה ב־Play Store</string>
     <string name="download_failed_storage">אין מספיק שטח אחסון כדי להוריד את האפליקציה הזו</string>

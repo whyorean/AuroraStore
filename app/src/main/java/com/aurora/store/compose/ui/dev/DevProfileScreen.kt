@@ -132,7 +132,7 @@ fun DevProfileScreen(
 ) {
     val apps = viewModel.apps.collectAsLazyPagingItems()
 
-    LaunchedEffect(key1 = Unit) { viewModel.search("pub:$publisherId") }
+    LaunchedEffect(key1 = Unit) { viewModel.search("pub:$publisherId", isUserSearch = false) }
 
     ScreenContent(
         apps = apps,

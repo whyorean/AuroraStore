@@ -45,6 +45,7 @@ fun DeveloperDetails(address: String, website: String, email: String) {
                 title = AnnotatedString(text = stringResource(R.string.details_dev_website)),
                 description = AnnotatedString(text = website),
                 painter = painterResource(R.drawable.ic_network),
+                onClickLabel = stringResource(R.string.action_open_in_browser),
                 onClick = { context.browse(website) }
             )
         }
@@ -54,6 +55,7 @@ fun DeveloperDetails(address: String, website: String, email: String) {
                 title = AnnotatedString(text = stringResource(R.string.details_dev_email)),
                 description = AnnotatedString(text = email),
                 painter = painterResource(R.drawable.ic_mail),
+                onClickLabel = stringResource(R.string.action_send_email),
                 onClick = { context.mailTo(email) }
             )
         }
@@ -63,6 +65,7 @@ fun DeveloperDetails(address: String, website: String, email: String) {
                 title = AnnotatedString(text = stringResource(R.string.details_dev_address)),
                 description = AnnotatedString.fromHtml(htmlString = address),
                 painter = painterResource(R.drawable.ic_person_location),
+                onClickLabel = stringResource(R.string.action_copy),
                 // As shown: the raw value is HTML (<br> between lines)
                 onClick = { context.copyToClipBoard(AnnotatedString.fromHtml(address).text) }
             )

@@ -365,7 +365,6 @@
     <string name="permission_required">Требуется разрешение</string>
     <string name="permissions_required">Требуются разрешения</string>
     <string name="loading">Загрузка в прогрессе</string>
-    <string name="page">Страница <xliff:g id="number">%1$d</xliff:g></string>
     <string name="installer_microg_misconfigured">Установщик MicroG не смог установить приложение, вероятнее всего, из-за проблем с конфигурацией.</string>
     <string name="pref_install_mode_microg">Установщик MicroG</string>
     <string name="action_skip">Пропустить</string>

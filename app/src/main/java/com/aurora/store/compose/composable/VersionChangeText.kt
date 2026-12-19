@@ -39,6 +39,7 @@ fun VersionChangeText(
         PackageUtil.getInstalledVersionName(context, packageName),
         PackageUtil.getInstalledVersionCode(context, packageName)
     )
+    val arrowText = stringResource(R.string.version_change_to)
     Text(
         modifier = modifier,
         style = style,
@@ -46,7 +47,7 @@ fun VersionChangeText(
         text = buildAnnotatedString {
             append(localVersion)
             append(" ")
-            appendInlineContent("iconId", "[arrow]")
+            appendInlineContent("iconId", arrowText)
             append(" ")
             append(updateVersion)
         },

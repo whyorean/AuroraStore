@@ -488,7 +488,6 @@
     <string name="installed_filter_system_apps">Sistem tətbiqləri</string>
     <string name="installed_updated_at"><xliff:g id="when">%1$s</xliff:g> yeniləndi</string>
     <string name="loading">Yüklənir</string>
-    <string name="page">Səhifə <xliff:g id="number">%1$d</xliff:g></string>
     <plurals name="notification_installed_summary">
         <item quantity="one">%d tətbiq quraşdırılıb</item>
         <item quantity="other">%d tətbiqlər quraşdırılıb</item>

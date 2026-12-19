@@ -339,7 +339,6 @@
         <item quantity="many"><xliff:g id="number_of_permissions">%1$d</xliff:g> permissões</item>
         <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> permissões</item>
     </plurals>
-    <string name="page">Página <xliff:g id="number">%1$d</xliff:g></string>
     <string name="loading">Carregamento em progresso</string>
     <string name="details_data_safety_collect">Dados que este aplicativo pode coletar</string>
     <string name="details_data_safety_collect_none">O desenvolvedor afirma que este aplicativo não coleta dados do usuário.</string>

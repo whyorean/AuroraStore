@@ -535,5 +535,4 @@
     <string name="select_app_for_details">Seletziona un\'aplicatzione pro àteros detàllios</string>
     <string name="action_filter_no_ads">Peruna publitzidade</string>
     <string name="loading">Carrighende</string>
-    <string name="page">Pàgina <xliff:g id="number">%1$d</xliff:g></string>
 </resources>

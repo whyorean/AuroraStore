@@ -51,7 +51,9 @@ fun InstalledAppListItem(
     installerLabel: String? = null,
     selected: Boolean = false,
     onClick: () -> Unit = {},
-    onLongClick: (() -> Unit)? = null
+    onLongClick: (() -> Unit)? = null,
+    onClickLabel: String? = null,
+    onLongClickLabel: String? = null
 ) {
     AuroraListItem(
         modifier = if (selected) modifier.semantics { this.selected = true } else modifier,
@@ -63,6 +65,8 @@ fun InstalledAppListItem(
         tertiaryMaxLines = 2,
         onClick = onClick,
         onLongClick = onLongClick,
+        onClickLabel = onClickLabel,
+        onLongClickLabel = onLongClickLabel,
         selected = selected,
         verticalPadding = dimensionResource(R.dimen.spacing_small),
         trailing = if (selected) {

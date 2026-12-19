@@ -26,7 +26,6 @@ import com.aurora.store.compose.composable.app.AnimatedAppIcon
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.compose.theme.colorGreen
-import com.aurora.store.compose.theme.colorRed
 import com.aurora.store.data.model.DownloadStatus
 import com.aurora.store.data.room.download.Download
 import com.aurora.store.util.CommonUtil.getETAString
@@ -80,13 +79,22 @@ fun DownloadListItem(modifier: Modifier = Modifier, download: Download, onClick:
                 }
             }
 
-            DownloadStatus.CANCELLED, DownloadStatus.FAILED
-            -> {
+            DownloadStatus.FAILED -> {
+                {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_disclaimer),
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.error
+                    )
+                }
+            }
+
+            DownloadStatus.CANCELLED -> {
                 {
                     Icon(
                         painter = painterResource(R.drawable.ic_cancel),
                         contentDescription = null,
-                        tint = colorRed
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }

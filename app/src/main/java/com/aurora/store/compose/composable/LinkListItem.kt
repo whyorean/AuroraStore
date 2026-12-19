@@ -30,6 +30,7 @@ fun LinkListItem(
     modifier: Modifier = Modifier,
     link: Link,
     onClick: () -> Unit = {},
+    onClickLabel: String? = null,
     iconTint: Color? = null
 ) {
     AuroraListItem(
@@ -37,6 +38,7 @@ fun LinkListItem(
         headline = link.title,
         supporting = link.subtitle,
         onClick = onClick,
+        onClickLabel = onClickLabel,
         leading = {
             AsyncImage(
                 model = ImageRequest.Builder(LocalContext.current)

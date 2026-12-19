@@ -365,7 +365,6 @@
     <string name="microg_installer_subtitle">Necesită instalarea aplicației companion microG</string>
     <string name="microg_installer_desc">Ajută la ocolirea verificării integrității aplicației (numai instalator)</string>
     <string name="loading">Încărcare în curs</string>
-    <string name="page">Pagina <xliff:g id="number">%1$d</xliff:g></string>
     <string name="action_skip">Omite</string>
     <string name="force_restart_snack">Repornești pentru a aplica modificările?</string>
     <string name="preparing_to_download">Se pregătește pentru descărcare</string>

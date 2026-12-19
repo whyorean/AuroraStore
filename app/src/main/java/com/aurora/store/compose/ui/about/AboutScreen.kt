@@ -227,7 +227,17 @@ private fun ScreenContent() {
     fun LazyListScope.section(title: Int, links: List<Link>) {
         item(key = "header_$title") { PreferenceHeader(title = stringResource(title)) }
         items(items = links, key = { item -> item.id }) { link ->
-            LinkListItem(link = link, onClick = { open(link) })
+            LinkListItem(
+                link = link,
+                onClick = { open(link) },
+                onClickLabel = stringResource(
+                    if (link.url.startsWith("http")) {
+                        R.string.action_open_in_browser
+                    } else {
+                        R.string.action_copy
+                    }
+                )
+            )
         }
     }
 

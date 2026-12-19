@@ -535,7 +535,6 @@
     <string name="select_app_for_details">Selecciona unha aplicación para obter máis detalles</string>
     <string name="action_filter_no_ads">Sen anuncios</string>
     <string name="loading">Carga en curso</string>
-    <string name="page">Páxina <xliff:g id="number">%1$d</xliff:g></string>
     <string name="download_version_unavailable">A versión %1$d non está dispoñible para este dispositivo</string>
     <string name="download_signing_key_rotated">Inicia sesión cunha conta de Google para actualizar esta aplicación: a súa clave de sinatura cambiou e as descargas anónimas non a poden xestionar</string>
     <string name="installer_status_aborted">Instalación cancelada</string>

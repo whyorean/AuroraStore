@@ -359,7 +359,6 @@
     <string name="select_app_for_details">ເລືອກແອັບເພື່ອເບິ່ງລາຍລະອຽດເພີ່ມເຕີມ</string>
     <string name="action_filter_no_ads">ບໍ່ມີໂຄສະນາ</string>
     <string name="loading">ກຳລັງໂຫລດ…</string>
-    <string name="page">ໜ້າ <xliff:g id="number">%1$d</xliff:g></string>
     <string name="account_set_default">ຕັ້ງເປັນຄ່າເລີ່ມຕົ້ນ</string>
     <string name="account_default">ຄ່າເລີ່ມຕົ້ນ</string>
     <string name="account_remove">ລຶບອອກ</string>

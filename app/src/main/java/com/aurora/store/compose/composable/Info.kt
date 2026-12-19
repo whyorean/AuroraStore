@@ -24,6 +24,8 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.fromHtml
 import androidx.compose.ui.text.style.TextOverflow
@@ -42,6 +44,7 @@ import com.aurora.store.compose.preview.ThemePreviewProvider
  * @param description Information to show
  * @param painter Optional painter to draw the icon
  * @param titleColor Optional color for the title
+ * @param onClickLabel What tapping does, for TalkBack ("Copy", "Open in browser")
  * @param onClick Callback when this composable is clicked
  */
 @Composable
@@ -53,13 +56,27 @@ fun Info(
     titleColor: Color = Color.Unspecified,
     titleMaxLines: Int = 2,
     trailing: (@Composable () -> Unit)? = null,
+    onClickLabel: String? = null,
     onClick: (() -> Unit)? = null
 ) {
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .then(if (onClick != null) Modifier.minimumInteractiveComponentSize() else Modifier)
-            .clickable(onClick = { if (onClick != null) onClick() }, enabled = onClick != null)
+            .then(
+                // A disabled clickable would announce the row as "disabled": static rows are
+                // only grouped, so the title and value read together
+                if (onClick != null) {
+                    Modifier
+                        .minimumInteractiveComponentSize()
+                        .clickable(
+                            onClickLabel = onClickLabel,
+                            role = Role.Button,
+                            onClick = onClick
+                        )
+                } else {
+                    Modifier.semantics(mergeDescendants = true) {}
+                }
+            )
             .padding(
                 horizontal = dimensionResource(R.dimen.spacing_medium),
                 vertical = dimensionResource(R.dimen.spacing_xsmall)

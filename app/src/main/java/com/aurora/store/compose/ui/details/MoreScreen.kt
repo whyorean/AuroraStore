@@ -273,6 +273,7 @@ private fun AppInfoMore(app: App) {
             Info(
                 title = AnnotatedString(text = title),
                 description = AnnotatedString(text = certHash),
+                onClickLabel = stringResource(R.string.action_copy),
                 onClick = { context.copyToClipBoard(certHash) }
             )
         }

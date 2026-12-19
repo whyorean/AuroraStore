@@ -369,7 +369,6 @@
     <string name="select_app_for_details">Выберыце праграму для атрымання дадатковых звестак</string>
     <string name="action_filter_no_ads">Без рэкламы</string>
     <string name="loading">Адбываецца загрузка</string>
-    <string name="page">Старонка <xliff:g id="number">%1$d</xliff:g></string>
     <string name="action_skip">Прапусціць</string>
     <string name="force_restart_snack">Перазапусціць, каб прымяніць змены?</string>
     <string name="account_set_default">Задаць у якасці прадвызначанага</string>

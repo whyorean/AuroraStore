@@ -73,20 +73,21 @@ fun Testing(
         ) {
             if (isUpdating) {
                 CircularProgressIndicator(
-                    modifier = Modifier.size(18.dp),
+                    modifier = Modifier
+                        .padding(end = dimensionResource(R.dimen.spacing_xsmall))
+                        .size(18.dp),
                     strokeWidth = 2.dp
                 )
-            } else {
-                Text(
-                    text = if (isSubscribed) {
-                        stringResource(R.string.action_leave)
-                    } else {
-                        stringResource(R.string.action_join)
-                    },
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
             }
+            Text(
+                text = if (isSubscribed) {
+                    stringResource(R.string.action_leave)
+                } else {
+                    stringResource(R.string.action_join)
+                },
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
         }
     }
 }

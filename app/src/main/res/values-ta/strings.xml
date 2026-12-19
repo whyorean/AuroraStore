@@ -504,5 +504,4 @@
     <string name="select_app_for_details">மேலும் விவரங்களுக்கு பயன்பாட்டைத் தேர்ந்தெடுக்கவும்</string>
     <string name="action_filter_no_ads">விளம்பரங்கள் இல்லை</string>
     <string name="loading">ஏற்றப்படுகிறது</string>
-    <string name="page">பக்கம் <xliff:g id="number">%1$d</xliff:g></string>
 </resources>

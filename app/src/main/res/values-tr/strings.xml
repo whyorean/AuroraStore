@@ -361,7 +361,6 @@
     <string name="microg_installer_subtitle">microG yardımcı uygulamasının kurulmasını gerektirir</string>
     <string name="microg_installer_desc">Uygulama Tümlüğü (yalnızca kurucu) denetimini atlamanıza yardımcı olur</string>
     <string name="loading">Yükleme sürüyor</string>
-    <string name="page">Sayfa <xliff:g id="number">%1$d</xliff:g></string>
     <string name="action_skip">Atla</string>
     <string name="force_restart_snack">Değişiklikleri uygulamak için yeniden başlatılsın mı?</string>
     <string name="preparing_to_download">İndirmeye hazırlanıyor</string>

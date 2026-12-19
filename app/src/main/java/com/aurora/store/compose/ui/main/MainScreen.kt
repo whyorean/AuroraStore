@@ -40,6 +40,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.extensions.canWriteObbs
@@ -322,7 +323,22 @@ fun MainScreen(
                         },
                         icon = {
                             if (tab == MainTab.UPDATES && updateCount > 0) {
-                                BadgedBox(badge = { Badge { Text("$updateCount") } }) {
+                                val badgeLabel = pluralStringResource(
+                                    R.plurals.notification_updates_available,
+                                    updateCount,
+                                    updateCount
+                                )
+                                BadgedBox(
+                                    badge = {
+                                        Badge(
+                                            modifier = Modifier.clearAndSetSemantics {
+                                                contentDescription = badgeLabel
+                                            }
+                                        ) {
+                                            Text("$updateCount")
+                                        }
+                                    }
+                                ) {
                                     Icon(
                                         painter = painterResource(tab.iconRes),
                                         contentDescription = null

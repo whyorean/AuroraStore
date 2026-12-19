@@ -70,6 +70,12 @@
     <string name="action_save">Save</string>
     <string name="action_turn_off">Turn off</string>
     <string name="action_copy_details">Copy details</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_open_in_browser">Open in browser</string>
+    <string name="action_send_email">Send email</string>
+    <string name="action_select">Select</string>
+    <string name="action_deselect">Deselect</string>
+    <string name="action_clear_selection">Clear selection</string>
     <string name="action_export">"Export"</string>
     <string name="action_import">"Import"</string>
     <string name="action_favourite">Favorite</string>
@@ -802,6 +808,7 @@
 
     <!-- DownloadFragment -->
     <string name="status_downloading">Downloading</string>
+    <string name="details_downloading_percent">Downloading, <xliff:g id="percent">%1$s</xliff:g></string>
     <string name="status_failed">Failed</string>
     <string name="status_cancelled">Canceled</string>
     <string name="status_completed">Completed</string>
@@ -814,7 +821,7 @@
 
     <!-- Notifications -->
     <string name="notification_install_prompt_pending">Tap to finish installing</string>
-    <string name="notification_none">Nothing to see here</string>
+    <string name="notification_none">No notifications</string>
 
     <!-- UnarchivePackageReceiver -->
     <string name="authentication_required_title">Sign-in needed</string>
@@ -842,6 +849,15 @@
     <plurals name="downloads_in_progress">
         <item quantity="one">Downloads, <xliff:g id="count">%1$d</xliff:g> in progress</item>
         <item quantity="other">Downloads, <xliff:g id="count">%1$d</xliff:g> in progress</item>
+    </plurals>
+    <string name="details_rating_out_of_5">Rated %1$s out of 5</string>
+    <string name="details_rating_row">%1$s, %2$s</string>
+    <string name="details_review_rating_needed">Select a star rating to post</string>
+    <string name="details_review_next">Next review</string>
+    <string name="details_review_previous">Previous review</string>
+    <plurals name="details_stars">
+        <item quantity="one">%1$d star</item>
+        <item quantity="other">%1$d stars</item>
     </plurals>
     <plurals name="details_reviews_count">
         <item quantity="one"><xliff:g id="count">%1$s</xliff:g> review</item>
@@ -958,7 +974,10 @@
 
     <!-- Misc -->
     <string name="loading">Loading in progress</string>
-    <string name="page">Page <xliff:g id="number">%1$d</xliff:g></string>
+    <string name="page_of">Page <xliff:g id="number">%1$d</xliff:g> of <xliff:g id="total">%2$d</xliff:g></string>
+    <string name="action_grant_named">Grant <xliff:g id="permission">%1$s</xliff:g></string>
+    <string name="remove_named">Remove <xliff:g id="name">%1$s</xliff:g></string>
+    <string name="version_change_to">to</string>
 
     <!-- Network Dialog -->
 </resources>

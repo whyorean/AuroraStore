@@ -103,6 +103,8 @@ private fun ScreenContent(
     ) { mutableStateListOf<String>() }
 
     BackHandler(enabled = selected.isNotEmpty()) { selected.clear() }
+    val selectLabel = stringResource(R.string.action_select)
+    val deselectLabel = stringResource(R.string.action_deselect)
 
     fun toggle(app: App) {
         if (!selected.remove(app.packageName)) selected.add(app.packageName)
@@ -152,7 +154,7 @@ private fun ScreenContent(
                         selected.size
                     ),
                     navigationIcon = painterResource(R.drawable.ic_cancel),
-                    navigationLabel = stringResource(R.string.action_cancel),
+                    navigationLabel = stringResource(R.string.action_clear_selection),
                     actions = {
                         TooltipIconButton(
                             painter = painterResource(R.drawable.ic_favorite_checked),
@@ -240,7 +242,17 @@ private fun ScreenContent(
                                                     )
                                                 }
                                             },
-                                            onLongClick = { toggle(app) }
+                                            onLongClick = { toggle(app) },
+                                            onClickLabel = when {
+                                                selected.isEmpty() -> null
+                                                app.packageName in selected -> deselectLabel
+                                                else -> selectLabel
+                                            },
+                                            onLongClickLabel = if (app.packageName in selected) {
+                                                deselectLabel
+                                            } else {
+                                                selectLabel
+                                            }
                                         )
                                     }
                                 }

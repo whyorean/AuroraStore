@@ -6,7 +6,6 @@
 package com.aurora.store.compose.composable.details
 
 import android.text.format.DateUtils
-import android.widget.RatingBar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -23,29 +22,37 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewWrapper
-import androidx.compose.ui.viewinterop.AndroidView
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.aurora.gplayapi.model.Review
 import com.aurora.store.R
+import com.aurora.store.compose.composable.StarRating
 import com.aurora.store.compose.preview.ReviewPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
 
 /**
- * Composable for viewing a review about an app
+ * Composable for viewing a review about an app, read by TalkBack as one item
  * @param modifier The modifier to be applied to the composable
  * @param review [Review] about an app
+ * @param maxCommentLines Lines of the comment to show before an ellipsis
  */
 @Composable
-fun ReviewListItem(modifier: Modifier = Modifier, review: Review, showReply: Boolean = false) {
+fun ReviewListItem(
+    modifier: Modifier = Modifier,
+    review: Review,
+    showReply: Boolean = false,
+    maxCommentLines: Int = Int.MAX_VALUE
+) {
     Row(
         modifier = modifier
             .fillMaxWidth()
+            .semantics(mergeDescendants = true) {}
             .padding(
                 horizontal = dimensionResource(R.dimen.spacing_medium),
                 vertical = dimensionResource(R.dimen.spacing_small)
@@ -79,17 +86,11 @@ fun ReviewListItem(modifier: Modifier = Modifier, review: Review, showReply: Boo
                 ),
                 style = MaterialTheme.typography.bodySmall
             )
-            AndroidView(
-                factory = { context ->
-                    RatingBar(context, null, android.R.attr.ratingBarStyleSmall)
-                },
-                update = { view ->
-                    view.rating = review.rating.toFloat()
-                }
-            )
+            StarRating(rating = review.rating)
             Text(
                 text = review.comment,
                 style = MaterialTheme.typography.bodySmall,
+                maxLines = maxCommentLines,
                 overflow = TextOverflow.Ellipsis
             )
             if (showReply && review.replyText.isNotBlank()) {

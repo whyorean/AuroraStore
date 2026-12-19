@@ -23,12 +23,20 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.WindowAdaptiveInfo
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
@@ -46,6 +54,8 @@ import com.aurora.store.compose.composable.details.ReviewListItem
 import com.aurora.store.compose.composable.fontScaled
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
+import java.text.NumberFormat
+import kotlinx.coroutines.launch
 
 /**
  * Composable to display reviews of the app, supposed to be used as a part
@@ -100,8 +110,19 @@ fun RatingAndReviews(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_large))
     ) {
+        val locale = LocalLocale.current.platformLocale
+        val reviews = reviewsLabel(rating) ?: rating.abbreviatedLabel
+        val summary = listOf(
+            stringResource(
+                R.string.details_rating_out_of_5,
+                String.format(locale, "%.1f", rating.average)
+            ),
+            reviews
+        ).filter { it.isNotBlank() }.joinToString(", ")
         Column(
-            modifier = Modifier.padding(dimensionResource(R.dimen.spacing_medium)),
+            modifier = Modifier
+                .padding(dimensionResource(R.dimen.spacing_medium))
+                .clearAndSetSemantics { contentDescription = summary },
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -112,7 +133,7 @@ fun RatingAndReviews(
                 overflow = TextOverflow.Ellipsis
             )
             Text(
-                text = reviewsLabel(rating) ?: rating.abbreviatedLabel,
+                text = reviews,
                 maxLines = 1,
                 style = MaterialTheme.typography.bodySmall,
                 overflow = TextOverflow.Ellipsis
@@ -122,15 +143,40 @@ fun RatingAndReviews(
         Column(
             verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
         ) {
+            val percent = remember(locale) { NumberFormat.getPercentInstance(locale) }
             histogramRows(stars).fastForEach { (label, fraction) ->
-                RatingListItem(label = label, rating = fraction)
+                val count = label.toInt()
+                RatingListItem(
+                    label = label,
+                    rating = fraction,
+                    description = stringResource(
+                        R.string.details_rating_row,
+                        pluralStringResource(R.plurals.details_stars, count, count),
+                        percent.format(fraction)
+                    )
+                )
             }
         }
     }
 
     if (featuredReviews.isNotEmpty()) {
         val pagerState = rememberPagerState { featuredReviews.size }
+        val coroutineScope = rememberCoroutineScope()
+        val nextLabel = stringResource(R.string.details_review_next)
+        val previousLabel = stringResource(R.string.details_review_previous)
+        fun pageBy(step: Int): Boolean {
+            val target = pagerState.currentPage + step
+            if (target !in 0 until pagerState.pageCount) return false
+            coroutineScope.launch { pagerState.animateScrollToPage(target) }
+            return true
+        }
         HorizontalPager(
+            modifier = Modifier.semantics {
+                customActions = listOf(
+                    CustomAccessibilityAction(nextLabel) { pageBy(1) },
+                    CustomAccessibilityAction(previousLabel) { pageBy(-1) }
+                )
+            },
             state = pagerState,
             contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.spacing_medium)),
             pageSpacing = dimensionResource(R.dimen.spacing_medium)
@@ -142,13 +188,17 @@ fun RatingAndReviews(
                     .background(color = MaterialTheme.colorScheme.surfaceContainer)
                     .requiredHeight(fontScaled(dimensionResource(R.dimen.review_height)))
             ) {
-                ReviewListItem(review = featuredReviews[page])
+                ReviewListItem(
+                    review = featuredReviews[page],
+                    maxCommentLines = FEATURED_REVIEW_LINES
+                )
             }
         }
     }
 }
 
 private const val MAX_RATING = 5F
+private const val FEATURED_REVIEW_LINES = 6
 
 @PreviewWrapper(ThemePreviewProvider::class)
 @Preview(showBackground = true)

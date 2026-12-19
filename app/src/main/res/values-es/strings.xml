@@ -365,7 +365,6 @@
     <string name="permission_required">Permiso requerido</string>
     <string name="permissions_required">Permisos requeridos</string>
     <string name="loading">Se está cargando</string>
-    <string name="page">Página <xliff:g id="number">%1$d</xliff:g></string>
     <string name="action_skip">Omitir</string>
     <string name="force_restart_snack">¿Reiniciar para aplicar los cambios?</string>
     <string name="preparing_to_download">Preparando la descarga</string>

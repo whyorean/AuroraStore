@@ -90,9 +90,9 @@ class SearchViewModel @Inject constructor(
         savedStateHandle[KEY_FILTER] = filter
     }
 
-    fun search(query: String) {
+    fun search(query: String, isUserSearch: Boolean = true) {
         if (query.isBlank()) return
-        recentSearchesProvider.add(query)
+        if (isUserSearch) recentSearchesProvider.add(query)
         savedStateHandle[KEY_QUERY] = query
     }
 

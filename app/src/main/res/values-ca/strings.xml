@@ -338,7 +338,6 @@
     <string name="select_app_for_details">Selecciona una aplicació per a veure més detalls</string>
     <string name="action_filter_no_ads">Cap anunci</string>
     <string name="loading">Carregant</string>
-    <string name="page">Pàgina <xliff:g id="number">%1$d</xliff:g></string>
     <string name="action_install_microG">Instal·la el paquet microG</string>
     <string name="details_data_safety_collect">Dades que aquesta aplicació pot recopilar</string>
     <string name="details_data_safety_collect_none">El desenvolupador diu que aquesta aplicació no recull dades de l\'usuari.</string>

@@ -356,7 +356,6 @@
     <string name="preparing_to_install">Voorbereiden om te installeren</string>
     <string name="permission_required">Recht vereist</string>
     <string name="permissions_required">Rechten vereist</string>
-    <string name="page">Page <xliff:g id="nummer">%1$d</xliff:g></string>
     <string name="installer_microg_misconfigured">MicroG-installateur kon de app niet installeren, waarschijnlijk vanwege een verkeerde configuratie.</string>
     <string name="pref_install_mode_microg">MicroG-installateur</string>
     <string name="action_skip">Overslaan</string>

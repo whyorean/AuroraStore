@@ -363,7 +363,6 @@
     <string name="details_more_content_rating">Αξιολόγηση περιεχομένου</string>
     <string name="preparing_to_install">Προετοιμασία για εγκατάσταση</string>
     <string name="loading">Φόρτωση σε εξέλιξη</string>
-    <string name="page">Σελίδα <xliff:g id="number">%1$d</xliff:g></string>
     <string name="action_retry">Επανάληψη</string>
     <string name="action_view_on_play">Δείτε στο Play Store</string>
     <string name="microg_removed_auth_warning">microG δεν είναι πλέον εγκατεστημένο. Εκτελέστε ξανά τη ρύθμιση για να συνεχίσουν όλα να λειτουργούν ομαλά.</string>
