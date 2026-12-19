@@ -32,6 +32,7 @@ import com.aurora.store.util.Preferences
 import com.google.android.material.color.DynamicColors
 import com.jakewharton.processphoenix.ProcessPhoenix
 import dagger.hilt.android.HiltAndroidApp
+import java.util.Collections
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import kotlinx.coroutines.MainScope
@@ -65,7 +66,10 @@ class AuroraApp : Application(), Configuration.Provider, SingletonImageLoader.Fa
         var scope = MainScope()
             private set
 
-        val enqueuedInstalls: MutableSet<String> = ConcurrentHashMap.newKeySet()
+        // Packages with an install running. Thread safe: installs start from several workers.
+        // Not ConcurrentHashMap.newKeySet(): API 24, and this runs at start on minSdk 23
+        val enqueuedInstalls: MutableSet<String> =
+            Collections.newSetFromMap(ConcurrentHashMap<String, Boolean>())
         val events = EventFlow()
 
         private var startedActivities = 0

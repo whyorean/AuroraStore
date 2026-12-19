@@ -133,12 +133,17 @@ fun Context.getEmptyActivityBundle(): Bundle? = ActivityOptionsCompat.makeCustom
     android.R.anim.fade_out
 ).toBundle()
 
+private const val EXTRA_IS_SENSITIVE = "android.content.extra.IS_SENSITIVE"
+
 fun Context.copyToClipBoard(data: String?, sensitive: Boolean = false) {
     val clipboard = getSystemService<ClipboardManager>()
     val clip = ClipData.newPlainText(getString(R.string.app_name), data)
-    if (sensitive) {
+    // Android 13's clipboard preview masks it, and keyboards may keep it out of their clipboard
+    // history before that. setExtras is API 24 (minSdk 23); the key is the constant's value,
+    // which only exists from API 33
+    if (sensitive && isNAndAbove) {
         clip.description.extras = PersistableBundle().apply {
-            putBoolean("android.content.extra.IS_SENSITIVE", true)
+            putBoolean(EXTRA_IS_SENSITIVE, true)
         }
     }
     clipboard?.setPrimaryClip(clip)

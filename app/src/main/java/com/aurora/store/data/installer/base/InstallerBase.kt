@@ -91,10 +91,6 @@ abstract class InstallerBase(private val context: Context) : IInstaller {
         pendingDownloads[download.packageName] = download
     }
 
-    override fun clearQueue() {
-        AuroraApp.enqueuedInstalls.clear()
-    }
-
     override fun isAlreadyQueued(packageName: String): Boolean =
         AuroraApp.enqueuedInstalls.contains(packageName)
 

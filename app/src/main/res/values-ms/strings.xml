@@ -16,7 +16,6 @@
     <string name="about_gitlab_summary">Dapatkan kod sumber Aurora Store daripada Aurora OSS di GitLab.</string>
     <string name="about_libera">Liberapay</string>
     <string name="about_libera_summary">Jadi penaung di Liberapay</string>
-    <string name="about_paypal">PayPal</string>
     <string name="about_paypal_summary">Derma melalui PayPal</string>
     <string name="about_telegram">Telegram</string>
     <string name="about_telegram_summary">Sertai kumpulan Sokongan Aurora untuk berbincang atau memberi cadangan.</string>
@@ -24,42 +23,27 @@
     <string name="about_xda_summary">Lihat topik XDA Aurora Store untuk berbincang atau memberi cadangan.</string>
     <string name="account_anonymous">Tanpa nama</string>
     <string name="account_google">Google</string>
-    <string name="account_login_using">Log masuk menggunakan</string>
-    <string name="account_logout">Log keluar daripada Aurora</string>
     <string name="action_back">Kembali</string>
-    <string name="action_blacklist">Senarai hitam</string>
     <string name="action_blacklist_add">Tambah ke senarai hitam</string>
     <string name="action_cancel">Batal</string>
     <string name="action_clear">Kosongkan</string>
     <string name="action_close">Tutup</string>
     <string name="action_copy">Salin</string>
-    <string name="action_copy_link">Salin pautan</string>
-    <string name="action_disable">Nyahdayakan</string>
     <string name="action_export">Eksport</string>
     <string name="action_import">Import</string>
     <string name="action_favourite">Kegemaran</string>
-    <string name="action_filter">Penapis</string>
     <string name="action_filter_all">Semua</string>
-    <string name="action_filter_apply">Gunakan</string>
-    <string name="action_filter_apps_with_ads">Apl ada iklan</string>
-    <string name="action_filter_downloads">Muat turun</string>
-    <string name="action_filter_gsf_dependent_apps">Perlukan GSF</string>
-    <string name="action_filter_misc">Lain-lain</string>
-    <string name="action_filter_paid_apps">Berbayar</string>
     <string name="action_filter_rating">Penilaian</string>
     <string name="action_finish">Selesai</string>
-    <string name="action_get_local_apk">Simpan berkas apl</string>
     <string name="action_grant">Benarkan</string>
     <string name="action_granted">Dibenarkan</string>
     <string name="action_ignore">Abaikan</string>
     <string name="action_install">Pasang</string>
     <string name="action_install_microG">Pasang microG Bundle</string>
-    <string name="action_installations">Pemasangan</string>
     <string name="action_installing">Memasang</string>
     <string name="action_join">Sertai</string>
     <string name="action_later">Kemudian</string>
     <string name="action_leave">Keluar</string>
-    <string name="action_logout">Log keluar</string>
     <string name="action_next">Seterusnya</string>
     <string name="action_ok">Ok</string>
     <string name="action_open">Buka</string>
@@ -68,13 +52,11 @@
     <string name="action_remove_all">Alih keluar semua</string>
     <string name="action_request_analysis">Mohon analisis baru</string>
     <string name="action_restart">Mula semula</string>
-    <string name="action_resume">Sambung</string>
     <string name="action_retry">Cuba semula</string>
     <string name="action_search">Cari</string>
     <string name="action_select_all">Pilih semua</string>
     <string name="action_share">Kongsi</string>
     <string name="action_uninstall">Nyahpasang</string>
-    <string name="action_uninstall_success">Nyahpasang berjaya</string>
     <string name="action_home_screen">Tambah ke skrin utama</string>
     <string name="action_info">Info apl</string>
     <string name="action_update">Kemas kini</string>
@@ -94,13 +76,11 @@
     <string name="details_dev_address">Alamat</string>
     <string name="details_dev_details">Hubungi pembangun</string>
     <string name="details_dev_email">Emel</string>
-    <string name="details_dev_profile">Profil pembangun</string>
     <string name="details_dev_website">Laman web</string>
     <string name="details_free">Percuma</string>
     <string name="details_gsf_dependent">Memerlukan GSF</string>
     <string name="details_more_about_app">Lebih lagi tentang apl</string>
     <string name="details_no_ads">Tiada iklan</string>
-    <string name="details_no_app_match">Tiada apl sepadan ditemui</string>
     <string name="details_no_favourites">Tiada apl kegemaran ditemui</string>
     <string name="details_no_dependencies">Tiada kebergantungan</string>
     <string name="details_no_permission">Tiada kebenaran</string>
@@ -128,19 +108,13 @@
     <string name="download_failed">Muat turun gagal</string>
     <string name="download_failed_storage">Storan tidak mencukupi untuk memuat turun apl ini</string>
     <string name="download_force_clear_all">Padam paksa semua</string>
-    <string name="download_metadata">Mendapatkan metadata</string>
     <string name="download_none">Tiada muat turun</string>
-    <string name="download_pause_all">Jeda semua</string>
-    <string name="download_paused">Dijeda • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g></string>
     <string name="download_progress">Memuat turun • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
     <string name="download_queued">Dalam barisan</string>
-    <string name="download_resume_all">Sambung semula semua</string>
-    <string name="download_speed_estimating">Mengira</string>
     <string name="exodus_no_tracker">Tiada penjejak dikesan</string>
     <string name="exodus_tracker_desc">Versi apl ini mungkin masih mengandungi penjejak yang belum ada dalam pangkalan data Exodus Privacy.</string>
     <string name="exodus_powered">Dikuasakan oleh Exodus Privacy</string>
     <string name="exodus_progress">Mengesan penjejak…</string>
-    <string name="exodus_substring">Penjejak yang diketahui ditemui dalam</string>
     <plurals name="exodus_report_trackers">
         <item quantity="other"><xliff:g id="number_of_trackers">%1$d</xliff:g> penjejak yang diketahui ditemui dalam <xliff:g id="app_version_name">%2$s</xliff:g></item>
     </plurals>
@@ -181,12 +155,7 @@
     <string name="menu_disclaimer">Penafian</string>
     <string name="menu_license">Lesen</string>
     <string name="menu_terms">Terma perkhidmatan</string>
-    <string name="device_miui_title">MIUI dikesan!</string>
-    <string name="device_miui_subtitle">Pemasang sesi tidak dapat memasang apl disebabkan oleh pengoptimuman MIUI.</string>
     <string name="device_miui_description">Sila matikan pengoptimuman MIUI untuk membenarkan pemasangan, atau anda boleh memilih pemasang Root atau Services.</string>
-    <string name="device_miui_extra">Sebagai pilihan, anda boleh memilih pemasang lalai (Native), tetapi anda tidak akan dapat memasang berkas APK (split), jadi pilihan di tangan anda.</string>
-    <string name="dialog_title_self_update">Kemas kini baru tersedia</string>
-    <string name="dialog_desc_native_split">Anda tidak boleh memasang apl berkas (split) melalui pemasang lalai (Native). Tukar pemasang anda kepada Sesi (Session), Services atau Root.</string>
     <string name="notification_channel_alerts">Ralat &amp; amaran</string>
     <string name="notification_group_activity">Muat turun &amp; kemas kini</string>
     <string name="notification_group_alerts">Amaran</string>
@@ -214,13 +183,10 @@
     <string name="pref_ui_title">Penyesuaian</string>
     <string name="pref_ui_no_for_you">Halaman untuk anda</string>
     <string name="pref_ui_no_for_you_desc">Tunjukkan Halaman untuk anda di skrin utama</string>
-    <string name="pref_ui_similar_apps">Apl serupa dan berkaitan</string>
     <string name="pref_updates_incompatible">Tunjukkan kemas kini yang mungkin gagal</string>
     <string name="pref_updates_incompatible_desc">Tunjukkan kemas kini untuk apl tidak serasi atau dinyahdayakan yang mungkin gagal untuk dipasang.</string>
     <string name="pref_self_update">Kemas kini kendiri</string>
     <string name="pref_self_update_desc">Tawarkan binaan Aurora Store baharu dalam tab Kemas Kini.</string>
-    <string name="pref_aurora_only">Tapis apl daripada sumber lain.</string>
-    <string name="pref_aurora_only_desc">Jangan periksa kemas kini untuk apl yang dipasang di luar daripada Aurora Store</string>
     <string name="pref_source_filters_title">Tapis apl daripada sumber lain</string>
     <string name="pref_source_filters_desc_all">Langkau setiap apl yang tidak dipasang oleh Aurora Store</string>
     <string name="pref_source_filters_desc_none">Tiada pemasang dikecualikan</string>
@@ -233,24 +199,12 @@
     <string name="source_filters_add">Tambah pemasang</string>
     <string name="source_filters_add_dialog_hint">Masukkan nama pakej</string>
     <string name="source_filters_remove">Alih keluar pemasang</string>
-    <string name="purchase_failed">Muat turun gagal</string>
-    <string name="purchase_invalid">Apl tidak dibeli</string>
-    <string name="purchase_unsupported">Apl tidak disokong</string>
-    <string name="purchase_not_found">Apl tidak ditemui</string>
     <string name="purchase_no_file">Gagal mendapatkan fail</string>
-    <string name="purchase_session_expired">Sesi tamat tempoh, log masuk semula untuk mendapatkan sesi baharu.</string>
-    <string name="session_enjoy">Log masuk dan terokailah.</string>
     <string name="session_good">Tiada masalah.</string>
     <string name="session_init">Sedang menyediakan…</string>
     <string name="session_login">Sila log masuk ke akaun Google Play anda</string>
-    <string name="session_login_failed_google">Tidak dapat log masuk melalui Google</string>
-    <string name="session_scrapped">Sesi terakhir dibuang</string>
     <string name="session_verifying">Mengesahkan sesi</string>
-    <string name="session_verifying_google">Mengesahkan sesi Google</string>
-    <string name="spoof_apply">Pastikan anda log masuk semula untuk menggunakan penyamaran</string>
-    <string name="insecure_anonymous_apply">Pastikan anda log masuk semula dan mulakan semula apl untuk menerapkan perubahan.</string>
     <string name="tab_categories">Kategori</string>
-    <string name="tab_editor_choice">Pilihan editor</string>
     <string name="tab_for_you">Untuk anda</string>
     <string name="tab_top_charts">Carta popular</string>
     <string name="tab_top_free">Percuma paling popular</string>
@@ -260,21 +214,16 @@
     <string name="title_about">Tentang</string>
     <string name="title_account_manager">Akaun</string>
     <string name="title_apps">Apl</string>
-    <string name="title_app_settings">Tetapan apl</string>
     <string name="title_apps_games">Apl dan permainan saya</string>
-    <string name="title_apps_library">Apl dalam pustaka</string>
     <string name="title_blacklist_manager">Pengurus senarai hitam</string>
     <string name="title_favourites_manager">Apl kegemaran</string>
     <string name="title_device">Peranti</string>
     <string name="title_download_manager">Muat turun</string>
-    <string name="title_download_playstore">Play Store</string>
     <string name="title_games">Permainan</string>
     <string name="title_installation">Pemasangan</string>
     <string name="title_installed">Dipasang</string>
     <string name="title_installer">Pemasang apl</string>
-    <string name="title_library">Pustaka</string>
     <string name="title_no_network">Tiada rangkaian</string>
-    <string name="title_purchase_history">Sejarah pembelian</string>
     <string name="title_settings">Tetapan</string>
     <string name="title_notifications">Pemberitahuan</string>
     <string name="pref_notification_progress">Papar kemajuan muat turun</string>
@@ -284,23 +233,12 @@
     <string name="pref_notification_disabled">Pemberitahuan dimatikan</string>
     <string name="pref_notification_disabled_desc">Tekan untuk hidupkan pemberitahuan Aurora Store</string>
     <string name="title_spoof_manager">Pengurus penyamaran</string>
-    <string name="title_search_suggestion">Cadangan carian</string>
-    <string name="title_search_results">Hasil carian</string>
     <string name="title_updates">Kemas kini</string>
-    <string name="title_advanced">Lanjutan</string>
     <string name="title_manual_download">Muat turun manual</string>
-    <string name="toast_anonymous_restriction">Tidak tersedia bagi akaun tanpa nama</string>
     <string name="toast_apk_blacklisted">Disenaraihitamkan</string>
     <string name="toast_apk_whitelisted">Dibenarkan</string>
     <string name="toast_app_unavailable">Apl tidak tersedia untuk peranti anda</string>
     <string name="toast_clipboard_copied">Disalin ke papan klip</string>
-    <string name="toast_developer_setting_failed">Hidupkan tetapan pembangun daripada tetapan peranti untuk membukanya.</string>
-    <string name="toast_permission_granted">Kebenaran diberikan</string>
-    <string name="toast_spoof_applied">Penyamaran peranti digunakan.</string>
-    <string name="toast_purchase_blocked">Pembelian aplikasi tidak tersedia bagi akaun tanpa nama.</string>
-    <string name="toast_manual_unavailable">Kod versi yang anda mohon tidak tersedia.</string>
-    <string name="toast_manual_available">Tahniah, kod versi yang dimohon tersedia, memuat turun sekarang.</string>
-    <string name="toast_page_unavailable">Halaman tidak tersedia</string>
     <string name="toast_rated_success">Penarafan dinilai, ia mungkin mengambil masa untuk ditunjukkan</string>
     <string name="toast_rated_failed">Gagal menghantar penarafan</string>
     <string name="toast_aas_token_failed">Gagal menjana Token AAS</string>
@@ -309,8 +247,6 @@
     <string name="toast_import_success">Konfigurasi peranti diimport</string>
     <string name="toast_import_failed">Gagal mengimport konfigurasi peranti</string>
     <string name="toast_proxy_invalid">Proksi URL tidak sah, sila periksa semula format!</string>
-    <string name="toast_proxy_success">Proksi berjaya ditetapkan</string>
-    <string name="toast_proxy_failed">Gagal menetapkan proksi</string>
     <string name="app_updater_service_notif_text">Dayakan muat turun apl di latar belakang</string>
     <string name="app_updater_service_notif_title">Muat turun apl latar belakang</string>
     <string name="updates_self_header">Kemas kini kendiri</string>
@@ -327,15 +263,12 @@
     <string name="action_unignore">Jangan abaikan</string>
     <string name="error">Berlaku ralat!</string>
     <string name="menu">Menu</string>
-    <string name="expand">Kembangkan</string>
-    <string name="spoof_property"><xliff:g id="manufacturer">%1$s</xliff:g> • API <xliff:g id="api">%2$s</xliff:g></string>
     <string name="item_required">Diperlukan</string>
     <string name="item_optional">Pilihan</string>
     <string name="permissions_denied">Kebenaran yang diperlukan telah ditolak. Sila benarkannya untuk meneruskan</string>
     <string name="search_hint">Cari apl &amp; permainan</string>
     <string name="requesting_new_session">Meminta sesi baharu</string>
     <string name="server_maintenance">Pelayan ditutup untuk penyelenggaraan</string>
-    <string name="downloading_dep">Memuat turun fail tambahan untuk <xliff:g id="app">%1$s</xliff:g></string>
     <string name="notification_channel_updates">Pemberitahuan kemas kini</string>
     <plurals name="notification_updates_available">
         <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> kemas kini tersedia</item>
@@ -347,12 +280,10 @@
         <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> dan <xliff:g id="apps_count">%4$d</xliff:g> lagi</item>
     </plurals>
     <string name="pref_updates_auto">Kemas kini automatik</string>
-    <string name="pref_updates_auto_desc">Tetapan kemas kini automatik</string>
     <string name="pref_updates_auto_off">Jangan kemas kini apl secara automatik</string>
     <string name="pref_updates_auto_notify">Semak dan beritahu kemas kini yang tersedia</string>
     <string name="pref_updates_auto_install">Semak dan pasang kemas kini yang tersedia secara automatik</string>
     <string name="pref_updates_check_frequency">Kekerapan kemas kini automatik</string>
-    <string name="pref_updates_check_frequency_desc">Seberapa kerap Aurora memeriksa kemas kini apl.</string>
     <string name="pref_updates_check_frequency_3h">Setiap 3 jam</string>
     <string name="pref_updates_check_frequency_6h">Setiap 6 jam</string>
     <string name="pref_updates_check_frequency_12h">Setiap 12 jam</string>
@@ -377,16 +308,10 @@
     <string name="pref_ui_layout_tab">Pilih tab asal</string>
     <string name="app_links_title">Pautan apl</string>
     <string name="app_links_desc">Benarkan Aurora Store untuk membuka pautan yang disokong</string>
-    <string name="google_play_store_desc">Google Play, juga dikenali sebagai Gedung Google Play dan dahulunya Android Market.</string>
-    <string name="android_market_desc">Android Market ialah kedai dalam talian yang menawarkan aplikasi perisian yang direka bentuk untuk peranti Android, ditamatkan pada tahun 2017.</string>
     <string name="failed_apk_export">Gagal mengeksport APKs</string>
     <string name="no_apps_available">Tiada apl tersedia</string>
     <string name="app_info_downloads">Muat turun</string>
-    <string name="app_info_updated_on">Kemas kini terakhir</string>
-    <string name="app_info_min_android">Versi Android minimum</string>
-    <string name="app_info_target_android">Level API disasarkan</string>
     <string name="action_skip">Langkau</string>
-    <string name="onboarding_title_installer">Pemasang</string>
     <string name="onboarding_title_gsf">Keserasian apl</string>
     <string name="onboarding_title_gsf_desc">Komponen kebergantungan hilang</string>
     <string name="onboarding_title_permissions">Kebenaran</string>
@@ -403,7 +328,6 @@
     <string name="onboarding_permission_doze_desc">Benarkan Aurora Store memuat turun dan mengemas kini apl di latar belakang</string>
     <string name="onboarding_permission_select">Aurora Store memerlukan kebenaran berikut</string>
     <string name="onboarding_gms_agreement">Saya telah membaca dan bersetuju dengan Terma Perkhidmatan dan Dasar Privasi microG</string>
-    <string name="onboarding_gms_missing">Kami tidak dapat menemui Perkhidmatan Google Play pada peranti anda, beberapa apl popular sekarang memerlukannya untuk berfungsi dengan baik!</string>
     <string name="onboarding_gms_microg">microG ialah pelaksanaan sumber terbuka dan percuma yang menyediakan kefungsian serupa untuk menjalankan aplikasi yang bergantung pada Perkhidmatan Google Play untuk peranti Android melalui pelaksanaan semula.\n\nmicroG membolehkan aplikasi mengakses API Google, meningkatkan keserasian untuk pengguna di samping menawarkan faedah privasi.\n\nmicroG akan berjalan secara automatik di latar belakang apabila anda membuka aplikasi yang bergantung pada Perkhidmatan Mudah Alih Google.</string>
     <string name="microg_privacy_policy">Baca Dasar Privasi microG</string>
     <string name="microg_license_agreement">Baca Lesen dan Perjanjian microG</string>
@@ -445,7 +369,6 @@
     <string name="no_dispensers_available">Tiada penyedia yang tersedia</string>
     <string name="add_dispenser_title">Tambah penyedia</string>
     <string name="add_dispenser_summary">Tambah penyedia token ke Aurora Store. Penyedia token membekalkan maklumat log masuk akaun kepada Aurora Store untuk log masuk tanpa nama.</string>
-    <string name="add_dispenser_error">URL tidak sah</string>
     <string name="add_dispenser_hint">URL penyedia</string>
     <string name="remove_dispenser_title">Alih keluar penyedia?</string>
     <string name="remove_dispenser_summary">Adakah anda pasti untuk mengalih keluar penyedia \"<xliff:g id="url">%1$s</xliff:g>\"?</string>
@@ -463,8 +386,6 @@
     <string name="export_app_summary">Tunggu sebentar, mengeksport fail anda</string>
     <string name="export_app_summary_success">Berkas aplikasi berjaya dieksport</string>
     <string name="export_app_summary_fail">Berkas aplikasi gagal dieksport</string>
-    <string name="action_logout_confirmation_title">Log keluar?</string>
-    <string name="action_logout_confirmation_message">Anda pasti ingin log keluar?</string>
     <string name="check_updates">Periksa kemas kini</string>
     <string name="checking_updates">Memeriksa kemas kini</string>
     <string name="force_restart_snack">Mulakan semula untuk menerapkan perubahan?</string>
@@ -538,7 +459,6 @@
     <string name="pref_network_microg_login_desc">Sahkan identiti menggunakan microG apabila log masuk ke akaun Google bagi memudahkan proses log masuk</string>
     <string name="set">Tetapkan</string>
     <string name="disable">Nyahdayakan</string>
-    <string name="toast_proxy_disabled">Proksi berhasil dinyahdayakan</string>
     <string name="pref_network_proxy_desc">Lihat dan urus tetapan proksi</string>
     <string name="pref_common_advanced">Lanjutan</string>
     <string name="pref_updates_restrictions_title">Sekatan kemas kini automatik</string>
@@ -613,7 +533,6 @@
     <plurals name="exodus_history_subtitle">
         <item quantity="other">%1$s • %2$d alat penjejak</item>
     </plurals>
-    <string name="exodus_history_version">%1$s (%2$s)</string>
     <string name="exodus_latest">Terkini</string>
     <string name="pref_updates_warn_trackers">Berikan amaran tentang penjejak baharu dalam kemas kini aplikasi</string>
     <string name="pref_updates_warn_trackers_desc">Paparkan amaran sebelum mengemas kini apabila versi baharu menambah penjejak yang tiada dalam versi yang dipasang</string>

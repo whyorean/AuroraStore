@@ -5,8 +5,6 @@
 
 package com.aurora.store.data.work
 
-import java.util.concurrent.ConcurrentHashMap
-
 /**
  * How many failures in a row without progress a download may have before it's given up.
  * Not WorkManager's runAttemptCount, which every system stop raises. Kept for the life of
@@ -14,15 +12,18 @@ import java.util.concurrent.ConcurrentHashMap
  */
 internal class RetryBudget(private val maxFailures: Int) {
 
-    private val failures = ConcurrentHashMap<String, Int>()
+    // Synchronized, not ConcurrentHashMap.compute: that is API 24, and minSdk is 23
+    private val failures = HashMap<String, Int>()
 
+    @Synchronized
     fun onFailure(key: String, madeProgress: Boolean): Boolean {
-        val count = failures.compute(key) { _, previous ->
-            if (madeProgress || previous == null) 1 else previous + 1
-        }!!
+        val previous = failures[key]
+        val count = if (madeProgress || previous == null) 1 else previous + 1
+        failures[key] = count
         return count <= maxFailures
     }
 
+    @Synchronized
     fun reset(key: String) {
         failures.remove(key)
     }

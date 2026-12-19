@@ -9,7 +9,6 @@ import com.aurora.store.data.room.download.Download
 
 interface IInstaller {
     fun install(download: Download)
-    fun clearQueue()
     fun isAlreadyQueued(packageName: String): Boolean
     fun removeFromInstallQueue(packageName: String)
 

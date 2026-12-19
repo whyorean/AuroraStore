@@ -14,36 +14,24 @@
     <string name="toast_apk_blacklisted">Messo in lista nera</string>
     <string name="title_updates">Aggiornamenti</string>
     <string name="title_settings">Impostazioni</string>
-    <string name="title_purchase_history">Cronologia degli acquisti</string>
     <string name="title_no_network">Nessuna connessione</string>
-    <string name="title_library">Raccolta</string>
     <string name="title_installed">Installate</string>
     <string name="title_installation">Installazione</string>
     <string name="title_games">Giochi</string>
     <string name="title_device">Dispositivo</string>
     <string name="title_blacklist_manager">Gestore lista nera</string>
-    <string name="title_download_playstore">Play Store</string>
     <string name="title_download_manager">Scaricamenti</string>
-    <string name="purchase_failed">Scaricamento fallito</string>
     <string name="onboarding_permission_esa_desc">Per salvare i file di estensione APK (OBB) per app e giochi di grandi dimensioni.</string>
-    <string name="download_resume_all">Riprendi tutti</string>
     <string name="download_queued">In coda</string>
-    <string name="download_pause_all">Metti in pausa tutti</string>
     <string name="download_none">Nessuno scaricamento</string>
-    <string name="download_metadata">Recupero metadati</string>
     <string name="download_failed">Scaricamento fallito</string>
     <string name="download_eta_calculating">Calcolo in corso</string>
     <string name="download_completed">Scaricamento completato</string>
     <string name="download_canceled">Annullato/i</string>
     <string name="download_cancel_all">Annulla tutti</string>
-    <string name="action_filter_downloads">Scaricamenti</string>
     <string name="title_installer">Installatore delle app</string>
-    <string name="title_apps_library">App nella libreria</string>
     <string name="title_apps_games">Le mie app e i miei giochi</string>
     <string name="title_apps">App</string>
-    <string name="purchase_not_found">Applicazione non trovata</string>
-    <string name="purchase_unsupported">Applicazione non supportata</string>
-    <string name="purchase_invalid">Applicazione non acquistata</string>
     <string name="pref_filter_fdroid_title">Escludi le app provenienti da F-Droid</string>
     <string name="pref_filter_fdroid_summary">Non controllare gli aggiornamenti per le app installate da F-Droid</string>
     <string name="onboarding_permission_installer_desc">Consenti l\'installazione di app da Aurora Store</string>
@@ -51,15 +39,9 @@
     <string name="details_think_this_app">Cosa ne pensi di questa app?</string>
     <string name="details_more_about_app">Altre informazioni sull\'app</string>
     <string name="action_info">Informazioni sull\'app</string>
-    <string name="action_get_local_apk">Salva il pacchetto dell\'app</string>
-    <string name="action_filter_paid_apps">A pagamento</string>
-    <string name="action_filter_gsf_dependent_apps">Dipendente da GSF</string>
-    <string name="action_filter_apps_with_ads">App con annunci</string>
-    <string name="action_filter_apply">Applica</string>
     <string name="exodus_progress">Controllo della presenza di tracker…</string>
     <string name="exodus_powered">Dati forniti da Exodus Privacy</string>
     <string name="exodus_no_tracker">Non contiene tracker noti</string>
-    <string name="download_speed_estimating">Stima in corso</string>
     <string name="download_force_clear_all">Rimuovi tutti</string>
     <string name="details_ratings">Valutazione e recensioni</string>
     <string name="details_privacy">Privacy</string>
@@ -71,7 +53,6 @@
     <string name="details_no_ads">Senza annunci</string>
     <string name="details_gsf_dependent">Richiede GSF</string>
     <string name="details_free">Gratuita</string>
-    <string name="details_dev_profile">Profilo sviluppatore</string>
     <string name="details_dependencies">Dipendenze</string>
     <string name="details_beta_delay">L\'iscrizione potrebbe richiedere del tempo, potrai verificarne lo stato più tardi.</string>
     <string name="details_beta_description">Vedrai nuove funzionalità e bug prima che lo faccia il pubblico. Scrivi i tuoi commenti agli sviluppatori per aiutarli a migliorare.</string>
@@ -84,7 +65,6 @@
     <string name="action_uninstall">Disinstalla</string>
     <string name="action_share">Condividi</string>
     <string name="action_search">Cerca</string>
-    <string name="action_resume">Riprendi</string>
     <string name="about_xda_summary">Vedi la discussione su Aurora Store nel forum XDA per dibattiti o suggerimenti.</string>
     <string name="about_xda">Forum XDA</string>
     <string name="about_telegram_summary">Unisciti al gruppo di supporto Aurora per discussioni o suggerimenti.</string>
@@ -94,38 +74,28 @@
     <string name="action_open">Apri</string>
     <string name="action_ok">Va bene</string>
     <string name="action_next">Successivo</string>
-    <string name="action_logout">Esci</string>
     <string name="action_leave">Lascia</string>
     <string name="action_later">Più tardi</string>
     <string name="action_join">Partecipa</string>
     <string name="action_installing">Installazione</string>
-    <string name="action_installations">Installazioni</string>
     <string name="action_install">Installa</string>
     <string name="action_ignore">Ignora</string>
     <string name="action_granted">Concesso</string>
     <string name="action_grant">Concedi</string>
     <string name="action_finish">Termina</string>
     <string name="action_filter_rating">Valutazioni</string>
-    <string name="action_filter_misc">Varie</string>
     <string name="action_filter_all">Tutto</string>
-    <string name="action_filter">Filtri</string>
     <string name="action_export">Esporta</string>
-    <string name="action_disable">Disabilita</string>
-    <string name="action_copy_link">Copia collegamento</string>
     <string name="action_copy">Copia</string>
     <string name="action_close">Chiudi</string>
     <string name="action_clear">Cancella</string>
     <string name="action_cancel">Annulla</string>
     <string name="action_blacklist_add">Aggiungi alla lista nera</string>
-    <string name="action_blacklist">Lista nera</string>
     <string name="action_back">Indietro</string>
-    <string name="account_logout">Esci da Aurora</string>
-    <string name="account_login_using">Accedi usando</string>
     <string name="account_google">Google</string>
     <string name="account_anonymous">Anonimo</string>
     <string name="about_telegram">Telegram</string>
     <string name="about_paypal_summary">Dona via PayPal</string>
-    <string name="about_paypal">PayPal</string>
     <string name="about_libera_summary">Diventa sostenitore su Liberapay</string>
     <string name="about_libera">Liberapay</string>
     <string name="about_gitlab_summary">Ottieni il codice sorgente di Aurora Store da Aurora OSS su GitLab.</string>
@@ -140,10 +110,6 @@
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
     <string name="about_bhim_summary">Dona via UPI</string>
     <string name="about_bhim">BHIM - UPI</string>
-    <string name="toast_spoof_applied">Contraffazione dispositivo applicata.</string>
-    <string name="toast_permission_granted">Autorizzazione concessa</string>
-    <string name="toast_developer_setting_failed">Attiva le impostazioni sviluppatore dalle impostazioni del dispositivo per aprirle.</string>
-    <string name="toast_anonymous_restriction">Non disponibile su profili anonimi</string>
     <string name="title_spoof_manager">Gestore simulazione</string>
     <string name="title_account_manager">Profili</string>
     <string name="title_about">Informazioni</string>
@@ -153,10 +119,7 @@
     <string name="tab_top_free">Principali gratis</string>
     <string name="tab_top_charts">Classifiche</string>
     <string name="tab_for_you">Per te</string>
-    <string name="tab_editor_choice">Da non perdere</string>
     <string name="tab_categories">Categorie</string>
-    <string name="spoof_apply">Assicurati di effettuare nuovamente l\'accesso per applicare la contraffazione</string>
-    <string name="purchase_session_expired">Sessione scaduta, accedi nuovamente per ottenere una nuova sessione.</string>
     <string name="pref_ui_title">Personalizzazione</string>
     <string name="pref_install_mode_title">Metodo di installazione</string>
     <string name="pref_install_mode_session">Installatore di sessione</string>
@@ -170,13 +133,8 @@
     <string name="onboarding_welcome_select">Come va\?</string>
     <string name="onboarding_title_welcome">Benvenuti</string>
     <string name="onboarding_title_permissions">Autorizzazioni</string>
-    <string name="onboarding_title_installer">Installatore</string>
     <string name="onboarding_permission_select">Aurora Store richiede le seguenti autorizzazioni</string>
-    <string name="dialog_title_self_update">Nuovo aggiornamento disponibile</string>
-    <string name="device_miui_extra">Facoltativamente puoi scegliere l\'installatore nativo, ma in tal caso non sarà possibile installare APK in bundle (divisi).</string>
     <string name="device_miui_description">Si prega di disattivare le ottimizzazioni MIUI per consentire le installazioni, altrimenti è possibile scegliere installatore Root o Services.</string>
-    <string name="device_miui_subtitle">L\'installatore di sessione non è in grado di installare app a causa delle ottimizzazioni MIUI.</string>
-    <string name="device_miui_title">Dispositivo MIUI rilevato!</string>
     <string name="menu_terms">Termini di servizio</string>
     <string name="menu_license">Licenza</string>
     <string name="menu_disclaimer">Avvertenza</string>
@@ -200,25 +158,16 @@
     <string name="filter_review_critical">Critiche</string>
     <string name="filter_review_all">Tutte</string>
     <string name="exodus_view_report">Visualizza rapporto</string>
-    <string name="exodus_substring">tracker noti trovati in</string>
-    <string name="toast_purchase_blocked">Gli acquisti di app non sono disponibili sui profili anonimi.</string>
-    <string name="insecure_anonymous_apply">Assicurati di effettuare nuovamente l\'accesso e di riavviare l\'app per applicare le modifiche.</string>
     <string name="pref_network_title">Rete</string>
-    <string name="pref_ui_similar_apps">App simili e correlate</string>
     <string name="pref_ui_no_for_you_desc">Visualizza le pagine «Per te» sulla schermata iniziale</string>
     <string name="pref_ui_no_for_you">Pagine «Per te»</string>
     <string name="pref_ui_layout_tab">Seleziona la scheda predefinita</string>
     <string name="pref_ui_layout">Disposizione</string>
     <string name="pref_common_extra">Opzioni aggiuntive</string>
-    <string name="details_no_app_match">Nessuna app corrispondente trovata</string>
-    <string name="toast_manual_available">Congratulazioni, il codice di versione richiesto è disponibile; scaricamento in corso.</string>
-    <string name="toast_manual_unavailable">Il codice di versione richiesto non è disponibile.</string>
     <string name="title_manual_download">Scaricamento manuale</string>
-    <string name="dialog_desc_native_split">Non è possibile installare app in bundle (divise) con l\'installatore nativo. Cambia l\'installatore e scegline uno fra quello di sessione, Root o Aurora Services.</string>
     <string name="toast_aas_token_failed">Impossibile generare un token AAS</string>
     <string name="toast_rated_failed">Impossibile inviare la valutazione</string>
     <string name="toast_rated_success">Valutato, potrebbe volerci del tempo per mostrarlo</string>
-    <string name="toast_page_unavailable">Pagina non disponibile</string>
     <string name="toast_export_failed">Impossibile esportare la configurazione del dispositivo</string>
     <string name="toast_export_success">Configurazione del dispositivo esportata</string>
     <string name="app_updater_service_notif_text">Abilita lo scaricamento di app in background</string>
@@ -229,27 +178,18 @@
     <string name="download_progress">Download in corso • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
     <string name="onboarding_permission_notifications_desc">Invia notifiche sullo stato delle installazioni</string>
     <string name="session_verifying">Verifica della sessione</string>
-    <string name="title_advanced">Avanzato</string>
     <string name="toast_import_success">Configurazione del dispositivo importata</string>
     <string name="toast_import_failed">Impossibile importare la configurazione del dispositivo</string>
-    <string name="spoof_property"><xliff:g id="manufacturer">%1$s</xliff:g> • API <xliff:g id="api">%2$s</xliff:g></string>
-    <string name="downloading_dep">Scaricamento di file aggiuntivi per <xliff:g id="app">%1$s</xliff:g></string>
-    <string name="download_paused">In pausa • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g></string>
     <string name="requesting_new_session">Richiesta di una nuova sessione</string>
     <string name="server_maintenance">Server inattivo per manutenzione</string>
     <string name="onboarding_permission_notifications">Notifiche</string>
-    <string name="session_login_failed_google">Non è stato possibile accedere tramite Google</string>
-    <string name="session_scrapped">Ultima sessione eliminata</string>
-    <string name="session_verifying_google">Verifica della sessione di Google</string>
     <string name="error">Si è verificato un errore!</string>
     <string name="menu">Menù</string>
-    <string name="expand">Espandi</string>
     <string name="permissions_denied">Le autorizzazioni richieste sono state negate. Si prega di concederle per continuare il processo</string>
     <string name="search_hint">Cerca app e giochi</string>
     <string name="download_eta_hrs">%1$d o %2$d m %3$d s rimanenti</string>
     <string name="download_eta_min">%1$d m %2$d s rimanenti</string>
     <string name="download_eta_sec">%1$d s rimanenti</string>
-    <string name="session_enjoy">Accedi e divertiti.</string>
     <string name="session_good">Tutto ok.</string>
     <string name="session_init">Preparazione in corso…</string>
     <plurals name="notification_updates_available">
@@ -268,8 +208,6 @@
         <item quantity="many"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> e altre <xliff:g id="apps_count">%4$d</xliff:g></item>
         <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> e altre <xliff:g id="apps_count">%4$d</xliff:g></item>
     </plurals>
-    <string name="title_search_suggestion">Suggerimenti di ricerca</string>
-    <string name="title_search_results">Risultati della ricerca</string>
     <string name="access_denied_using_vpn">Accesso negato! Stai usando VPN o Tor\?</string>
     <string name="login_rate_limited">La tua velocità è stata limitata</string>
     <string name="server_unreachable">Server non raggiungibile</string>
@@ -281,26 +219,17 @@
     <string name="failed_to_generate_session">Impossibile generare la sessione</string>
     <string name="verifying_new_session">Verifica della nuova sessione</string>
     <string name="app_links_title">Collegamenti app</string>
-    <string name="google_play_store_desc">Google Play, noto anche come Google Play Store e precedentemente Android Market.</string>
     <string name="details_ratings_title_hint">Titolo della recensione</string>
-    <string name="android_market_desc">Android Market era un negozio online che offriva applicazioni software progettate per dispositivi Android, chiuso nel 2017.</string>
     <string name="pref_network_proxy_url">URL del proxy</string>
-    <string name="pref_updates_check_frequency_desc">La frequenza con cui Aurora Store controlla gli aggiornamenti delle app.</string>
-    <string name="toast_proxy_success">Proxy impostato con successo</string>
-    <string name="title_app_settings">Impostazioni app</string>
     <string name="pref_updates_check_frequency">Frequenza degli aggiornamenti automatici</string>
-    <string name="toast_proxy_failed">È stato impossibile impostare il proxy</string>
     <string name="pref_vending_version_device">Predefinito/a (dalla configurazione del dispositivo)</string>
     <string name="pref_vending_version_title">Versione di Google Play</string>
-    <string name="pref_aurora_only">Escludi le app installate da altre fonti</string>
     <string name="onboarding_permission_doze">Scaricamenti in background</string>
     <string name="toast_proxy_invalid">URL proxy non valido, controlla il formato!</string>
-    <string name="pref_aurora_only_desc">Non controllare gli aggiornamenti per le app installate da altre fonti</string>
     <string name="onboarding_permission_doze_desc">Consenti ad Aurora Store di scaricare e aggiornare le app in background</string>
     <string name="pref_updates_auto">Aggiornamenti automatici</string>
     <string name="pref_updates_auto_notify">Controlla e segnala gli aggiornamenti disponibili</string>
     <string name="pref_updates_auto_off">Non aggiornare le app automaticamente</string>
-    <string name="pref_updates_auto_desc">Configura il comportamento degli aggiornamenti automatici</string>
     <string name="pref_updates_auto_install">Controlla e installa gli aggiornamenti disponibili automaticamente</string>
     <string name="action_request_analysis">Richiedi nuova analisi</string>
     <string name="failed_apk_export">Esportazioni degli APK fallita</string>
@@ -338,7 +267,6 @@
     <string name="about_wiki_summary">Trova le risposte alle domande più frequenti, i passaggi per la risoluzione dei problemi e altro ancora</string>
     <string name="pref_clear_device_owner_title">Cancella il proprietario del dispositivo</string>
     <string name="pref_clear_device_owner_summary">Rimuove Aurora Store come app proprietaria del dispositivo</string>
-    <string name="add_dispenser_error">URL non valido</string>
     <string name="pref_clear_device_owner_desc">L\'autorizzazione dell\'installatore di sessione a installare silenziosamente l\'app verrà revocata. Procedere con la cancellazione della proprietà del dispositivo?</string>
     <string name="pref_dispenser_summary">Visualizza e gestisci i distributori di token per i login anonimi</string>
     <string name="no_dispensers_available">Nessun distributore disponibile</string>
@@ -357,15 +285,12 @@
     <string name="onboarding_permission_installer_legacy_desc">Consenti l\'installazione di app da fonti sconosciute</string>
     <string name="item_required">Obbligatorio</string>
     <string name="item_optional">Opzionale</string>
-    <string name="action_uninstall_success">Disinstallato con successo</string>
     <string name="toast_fav_export_success">Preferiti esportati!</string>
     <string name="toast_fav_import_failed">Importazione dei preferiti fallita!</string>
     <string name="toast_fav_export_failed">Esportazione dei preferiti fallita!</string>
     <string name="toast_fav_import_success">Preferiti importati!</string>
     <string name="details_no_favourites">Nessuna app preferita trovata</string>
     <string name="pref_network_proxy_url_message">Inserisci un URL proxy valido per passare tutti i dati tramite il proxy.</string>
-    <string name="action_logout_confirmation_title">Uscire?</string>
-    <string name="action_logout_confirmation_message">Vuoi davvero disconnetterti?</string>
     <string name="export_app_title">Esportazione file</string>
     <string name="check_updates">Controlla gli aggiornamenti</string>
     <string name="force_restart_title">Riavvia Aurora Store</string>
@@ -405,7 +330,6 @@
     <string name="details_compatibility_title">Compatibilità</string>
     <string name="details_compatibility_status_compatible">Compatibile: Funziona senza alcun problema</string>
     <string name="details_compatibility_status_unknown">Sconosciuto: Non ancora controllato</string>
-    <string name="toast_proxy_disabled">Proxy disattivato con successo</string>
     <string name="pref_network_microg_login_title">Usa microG per accedere agli account</string>
     <string name="plexus_powered">Fornito da Plexus</string>
     <string name="details_compatibility_gms_not_required_title">Funziona senza Google Play Services</string>
@@ -424,11 +348,8 @@
     <string name="verification_failed">Verifica dei file scaricati non riuscita</string>
     <string name="pref_network_microg_login_desc">Effettua l\'autenticazione agli account Google usando microG per semplificare la procedura di accesso</string>
     <string name="details_compatibility_status_limited">Limitato: Funzionante ma con funzionalità limitate</string>
-    <string name="app_info_min_android">Versione minima di Android</string>
-    <string name="app_info_updated_on">Ultimo aggiornamento</string>
     <string name="app_info_downloads">Download</string>
     <string name="pref_updates_app_source">Fonti delle app</string>
-    <string name="app_info_target_android">Livello API target</string>
     <plurals name="permissions_requested">
         <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> autorizzazioni</item>
         <item quantity="many"><xliff:g id="number_of_permissions">%1$d</xliff:g> autorizzazioni</item>
@@ -439,7 +360,6 @@
     <string name="onboarding_title_gsf">Compatibilità delle app</string>
     <string name="onboarding_title_gsf_desc">Componenti mancanti</string>
     <string name="onboarding_gms_agreement">Ho letto e accetto i Termini di servizio e l\'Informativa sulla privacy di microG</string>
-    <string name="onboarding_gms_missing">Non abbiamo trovare Google Play Services sul tuo dispositivo, molte applicazioni popolari lo richiedono per funzionare correttamente!</string>
     <string name="onboarding_gms_microg">microG è un\'implementazione gratuita e open-source che fornisce funzionalità simili per l\'esecuzione di applicazioni che dipendono da Google Play Services per dispositivi Android attraverso una re-implementazione.\n\nmicroG consente alle app di accedere alle API di Google, migliorando la compatibilità per gli utenti e offrendo vantaggi in termini di privacy.\n\nmicroG viene eseguito automaticamente in background quando si aprono applicazioni che dipendono da Google Mobile Services.</string>
     <string name="microg_privacy_policy">Leggi l\'informativa sulla privacy di microG</string>
     <string name="microg_license_agreement">Leggi la licenza e il l\'accordo di microG</string>
@@ -602,7 +522,6 @@
     </plurals>
     <string name="pref_notification_categories_desc">Imposta il suono e l\'importanza di ciascun tipo di notifica</string>
     <string name="title_notifications">Notifiche</string>
-    <string name="exodus_history_version">%1$s (%2$s)</string>
     <string name="pref_source_filters_title">Escludi app da altre fonti</string>
     <string name="action_ignore_version">Ignora la versione <xliff:g id="version_name">%1$s</xliff:g></string>
     <string name="action_check">Controlla</string>
@@ -673,7 +592,6 @@
     <string name="app_links_owned_open">Apri le impostazioni</string>
     <string name="review_developer_reply">Risposta dello sviluppatore</string>
     <string name="permission_group_system">Sistema Android</string>
-    <string name="permission_group_google">Google</string>
     <string name="permission_group_other">Altri</string>
     <string name="toast_beta_failed">Impossibile aggiornare l\'iscrizione alla versione beta</string>
     <string name="toast_beta_left">Hai abbandonato il programma beta</string>

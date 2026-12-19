@@ -14,7 +14,6 @@ import android.os.Build
 import android.util.Log
 import androidx.core.content.ContextCompat
 import androidx.core.content.pm.PackageInfoCompat
-import com.aurora.Constants.PACKAGE_NAME_GMS
 import com.aurora.extensions.getUpdateOwnerPackageNameCompat
 import com.aurora.extensions.isOAndAbove
 import com.aurora.extensions.isPAndAbove
@@ -280,22 +279,6 @@ class AppInstaller @Inject constructor(
             false
         }
 
-        // TODO: Use microG's proposed API instead of relying on a hardcoded metadata flag that can be misleading (e.g. user can enable the installer from UI)
-        fun hasMicroGInstaller(context: Context): Boolean {
-            if (!PackageUtil.hasMicroGCompanion(context)) return false
-            return try {
-                val metadata = PackageUtil.getPackageInfo(
-                    context,
-                    PACKAGE_NAME_GMS,
-                    PackageManager.GET_META_DATA
-                ).applicationInfo?.metaData
-
-                metadata?.getBoolean("org.microg.gms.settings.vending_apps_install", false) ?: false
-            } catch (_: Exception) {
-                false
-            }
-        }
-
         fun hasAppManager(context: Context): Boolean =
             PackageUtil.isInstalled(context, AMInstaller.AM_PACKAGE_NAME) or
                 PackageUtil.isInstalled(context, AMInstaller.AM_DEBUG_PACKAGE_NAME)
@@ -357,8 +340,6 @@ class AppInstaller @Inject constructor(
 
     private val defaultInstaller: IInstaller
         get() = sessionInstaller
-
-    fun getMicroGInstaller(): IInstaller = microGInstaller
 
     /**
      * Returns the installer for the user's chosen mode, transparently falling back to the

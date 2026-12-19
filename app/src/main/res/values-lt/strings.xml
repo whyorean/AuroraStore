@@ -12,16 +12,12 @@
     <string name="about_telegram">Telegram</string>
     <string name="action_back">Atgal</string>
     <string name="action_export">Eksportuoti</string>
-    <string name="action_filter_apply">Taikyti</string>
-    <string name="action_filter_downloads">Atsiuntimai</string>
     <string name="action_ignore">Nepaisyti</string>
     <string name="action_installing">Įdiegiama</string>
-    <string name="action_logout">Atsijungti</string>
     <string name="action_next">Kitas</string>
     <string name="action_ok">Gerai</string>
     <string name="action_open">Atverti</string>
     <string name="action_restart">Paleisti iš naujo</string>
-    <string name="action_resume">Pratęsti</string>
     <string name="action_uninstall">Pašalinti</string>
     <string name="details_description">Aprašas</string>
     <string name="details_dev_address">Adresas</string>
@@ -32,18 +28,11 @@
     <string name="menu_disclaimer">Atsakomybės ribojimas</string>
     <string name="menu_license">Licencija</string>
     <string name="menu_terms">Paslaugų teikimo sąlygos</string>
-    <string name="device_miui_title">Aptiktas „MIUI“!</string>
-    <string name="device_miui_subtitle">Seanso diegimo programa negali įdiegti programėlių dėl „MIUI“ optimizavimų.</string>
-    <string name="dialog_title_self_update">Yra prieinamas naujas atnaujinimas</string>
     <string name="onboarding_title_welcome">Sveiki</string>
     <string name="onboarding_permission_installer">Diegimo programos leidimas</string>
     <string name="pref_ui_layout">Išdėstymas</string>
     <string name="pref_ui_layout_tab">Pasirinkti numatytąją kortelę</string>
-    <string name="pref_ui_similar_apps">Panašios ir susijusios programėlės</string>
-    <string name="purchase_failed">Nepavyko atsisiųsti</string>
-    <string name="purchase_invalid">Programėlė neįsigyta</string>
     <string name="purchase_no_file">Nepavyko gauti failų</string>
-    <string name="purchase_session_expired">Pasibaigė seanso laikas. Prisijunkite iš naujo, norėdami gauti naują seansą.</string>
     <string name="tab_categories">Kategorijos</string>
     <string name="title_device">Įrenginys</string>
     <string name="title_download_manager">Atsiuntimai</string>
@@ -54,13 +43,9 @@
     <string name="title_settings">Nustatymai</string>
     <string name="title_updates">Atnaujinimai</string>
     <string name="title_manual_download">Rankinis atsiuntimas</string>
-    <string name="toast_anonymous_restriction">Neprieinama anoniminėse paskyrose</string>
     <string name="toast_clipboard_copied">Nukopijuota į iškarpinę</string>
-    <string name="toast_permission_granted">Leidimas suteiktas</string>
-    <string name="toast_manual_unavailable">Jūsų užklaustas versijos kodas yra neprieinamas.</string>
     <string name="about_bitcoin_eth">Ethereum</string>
     <string name="about_libera">Liberapay</string>
-    <string name="about_paypal">PayPal</string>
     <string name="toast_aas_token_failed">Nepavyko sugeneruoti AAS prieigos rakto</string>
     <string name="toast_export_success">Įrenginio konfigūracija eksportuota</string>
     <string name="toast_export_failed">Nepavyko eksportuoti įrenginio konfigūracijos</string>
@@ -69,44 +54,30 @@
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
     <string name="action_close">Užverti</string>
     <string name="action_copy">Kopijuoti</string>
-    <string name="action_copy_link">Kopijuoti nuorodą</string>
-    <string name="action_disable">Išjungti</string>
     <string name="pref_ui_title">Tinkinimas</string>
-    <string name="purchase_not_found">Programėlė nerasta</string>
-    <string name="account_logout">Atsijungti iš Aurora</string>
     <string name="action_clear">Išvalyti</string>
     <string name="action_later">Vėliau</string>
-    <string name="action_installations">Įdiegimai</string>
     <string name="action_update">Atnaujinti</string>
     <string name="download_failed">Nepavyko atsisiųsti</string>
     <string name="onboarding_welcome_select">Kaip sekasi\?</string>
     <string name="details_changelog_unavailable">Keitinių žurnalas nepateiktas</string>
     <string name="details_dependencies">Priklausomybės</string>
     <string name="details_dev_email">El. paštas</string>
-    <string name="download_metadata">Gaunami metaduomenys</string>
     <string name="installer_status_failure_session">Nepavyko sukurti seanso</string>
     <string name="details_changelog">Keitinių žurnalas</string>
     <string name="details_permission">Leidimas</string>
     <string name="details_privacy">Privatumas</string>
     <string name="installer_status_failure_conflict">Yra konfliktuojantis paketas</string>
     <string name="installer_status_failure_incompatible">Nesuderinama programėlė</string>
-    <string name="onboarding_title_installer">Diegimo programa</string>
     <string name="pref_network_title">Darbas tinkle</string>
     <string name="onboarding_title_permissions">Leidimai</string>
     <string name="pref_install_mode_title">Įdiegimo būdas</string>
-    <string name="purchase_unsupported">Programėlė nepalaikoma</string>
     <string name="title_account_manager">Paskyros</string>
     <string name="title_apps">Programėlės</string>
     <string name="title_apps_games">Mano programėlės ir žaidimai</string>
-    <string name="toast_manual_available">Sveikiname, jūsų užklaustas versijos kodas yra prieinamas, atsisiunčiama.</string>
-    <string name="title_library">Biblioteka</string>
     <string name="about_paypal_summary">Paaukoti per „PayPal“</string>
-    <string name="account_login_using">Prisijungti naudojant</string>
-    <string name="action_blacklist">Juodasis sąrašas</string>
     <string name="action_blacklist_add">Pridėti į juodąjį sąrašą</string>
-    <string name="action_filter_apps_with_ads">Programėlės su reklamomis</string>
     <string name="account_google">„Google“</string>
-    <string name="action_filter_gsf_dependent_apps">Priklausomos nuo GSF</string>
     <string name="details_dev_website">Internetinė svetainė</string>
     <string name="details_paid">Mokama</string>
     <string name="download_none">Nėra atsiuntimų</string>
@@ -124,7 +95,6 @@
     <string name="download_eta_calculating">Skaičiuojama</string>
     <string name="pref_filter_fdroid_summary">Nepaisyti F-Droid programėlių Atnaujinimuose ir Įdiegtų programėlių sąraše</string>
     <string name="pref_filter_fdroid_title">Filtruoti F-Droid programėles</string>
-    <string name="action_filter_paid_apps">Mokamos</string>
     <string name="action_info">Informacija apie programėlę</string>
     <string name="details_free">Nemokama</string>
     <string name="details_gsf_dependent">Reikalauja GSF</string>
@@ -137,7 +107,6 @@
     <string name="about_fdroid_summary">Gauti Aurora Store per F-Droid.</string>
     <string name="about_libera_summary">Tapti rėmėju naudojant Liberapay</string>
     <string name="about_xda">XDA forumai</string>
-    <string name="action_filter">Filtrai</string>
     <string name="action_search">Ieškoti</string>
     <string name="action_join">Prisijungti</string>
     <string name="action_leave">Išeiti</string>
@@ -147,13 +116,9 @@
     <string name="details_beta_subscribed">Jūs esate beta testuotojas</string>
     <string name="details_beta_available">Prisijungti prie beta testavimo programos?</string>
     <string name="download_force_clear_all">Priverstinai išvalyti visus</string>
-    <string name="download_pause_all">Pristabdyti visus</string>
     <string name="pref_ui_no_for_you">„Jums“ puslapiai</string>
-    <string name="tab_editor_choice">Redaktoriaus pasirinkimas</string>
     <string name="tab_for_you">Jums</string>
-    <string name="title_apps_library">Programėlės bibliotekoje</string>
     <string name="action_cancel">Atsisakyti</string>
-    <string name="action_filter_misc">Įvairūs</string>
     <string name="action_grant">Suteikti</string>
     <string name="action_granted">Suteiktas</string>
     <string name="action_update_all">Atnaujinti visas</string>
@@ -161,17 +126,12 @@
     <string name="details_beta_delay">Registracija gali šiek tiek užtrukti, galite pasitikrinti būseną vėliau.</string>
     <string name="details_contains_ads">Yra reklamų</string>
     <string name="details_dev_details">Plėtotojo kontaktai</string>
-    <string name="details_dev_profile">Plėtotojo profilis</string>
     <string name="details_no_ads">Be reklamų</string>
-    <string name="details_no_app_match">Nerasta programėlių pagal atitikmenį</string>
     <string name="details_no_dependencies">Nėra priklausomybių</string>
     <string name="details_no_permission">Nėra leidimų</string>
     <string name="download_cancel_all">Atsisakyti visų</string>
-    <string name="download_resume_all">Pratęsti visus</string>
-    <string name="download_speed_estimating">Apskaičiuojama</string>
     <string name="exodus_no_tracker">Programėlėje nėra žinomų seklių</string>
     <string name="exodus_progress">Tikrinama, ar yra seklių…</string>
-    <string name="exodus_substring">žinomi sekliai(-ių) rasti versijoje</string>
     <string name="filter_review_all">Visi</string>
     <string name="filter_review_critical">Neigiami</string>
     <string name="installer_status_failure_blocked">Įdiegimas buvo užblokuotas</string>
@@ -206,8 +166,6 @@
     <string name="pref_ui_no_for_you_desc">Rodyti pradžios ekrane puslapius „Jums“</string>
     <string name="toast_apk_blacklisted">Pridėta į juodąjį sąrašą</string>
     <string name="toast_apk_whitelisted">Pridėta į baltąjį sąrašą</string>
-    <string name="toast_page_unavailable">Naršomas puslapis neprieinamas</string>
-    <string name="spoof_property"><xliff:g id="manufacturer">%1$s</xliff:g> • API <xliff:g id="api">%2$s</xliff:g></string>
     <string name="server_unreachable">Serveris nepasiekiamas</string>
     <plurals name="notification_updates_available_desc_4">
         <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> ir dar <xliff:g id="apps_count">%4$d</xliff:g></item>
@@ -215,7 +173,6 @@
         <item quantity="many"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> ir dar <xliff:g id="apps_count">%4$d</xliff:g></item>
         <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> ir dar <xliff:g id="apps_count">%4$d</xliff:g></item>
     </plurals>
-    <string name="downloading_dep">Atsiunčiami papildomi failai, skirti <xliff:g id="app">%1$s</xliff:g></string>
     <string name="check_connectivity">Tikrinti interneto jungiamumą</string>
     <string name="failed_generating_session">Nepavyko sugeneruoti seanso, klaidos kodas: <xliff:g id="status_code">%1$d</xliff:g></string>
     <string name="failed_to_generate_session">Nepavyko sugeneruoti seanso</string>
@@ -228,18 +185,11 @@
     <string name="search_hint">Ieškoti programėlių ir žaidimų</string>
     <string name="action_import">Importuoti</string>
     <string name="toast_proxy_invalid">Neteisingas įgaliotojo serverio URL, patikrinkite formatą!</string>
-    <string name="title_advanced">Išplėstiniai</string>
     <string name="menu">Meniu</string>
-    <string name="toast_proxy_success">Įgaliotasis serveris sėkmingai nustatytas</string>
-    <string name="download_paused">Pristabdyta • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g></string>
     <string name="session_good">Valio! Viskas gerai.</string>
     <string name="toast_import_success">Įrenginio konfigūracija importuota</string>
-    <string name="title_app_settings">Programėlės nustatymai</string>
-    <string name="session_enjoy">Prisijunkite ir mėgaukitės.</string>
     <string name="error">Įvyko klaida!</string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> ir <xliff:g id="app_three_name">%3$s</xliff:g></string>
-    <string name="toast_proxy_failed">Nepavyko nustatyti įgaliotojo serverio</string>
-    <string name="title_search_results">Paieškos rezultatai</string>
     <string name="notification_channel_updates">Pranešimai apie atnaujinimus</string>
     <string name="download_progress">Atsiunčiama • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
     <string name="onboarding_permission_notifications_desc">Siųsti pranešimus apie įdiegimo būseną</string>
@@ -249,8 +199,6 @@
     <string name="title_more">Daugiau</string>
     <string name="session_init">Paruošiama…</string>
     <string name="session_verifying">Tikrinamas seansas</string>
-    <string name="session_verifying_google">Tikrinamas „Google“ seansas</string>
-    <string name="pref_updates_auto_desc">Konfigūruoti automatinių atnaujinimų elgseną</string>
     <string name="session_login">Prisijunkite prie „Google Play“ paskyros</string>
     <string name="source_code_subtitle">Sužinokite, kas yra viduje</string>
     <string name="privacy_policy_subtitle">Sužinokite, kaip Auror Store naudoja jūsų duomenis</string>
@@ -266,12 +214,8 @@
     <string name="pref_updates_auto">Automatiškai atnaujinti programėles</string>
     <string name="privacy_policy_title">Privatumo politika</string>
     <string name="manage_account">Tvarkyti paskyrą</string>
-    <string name="add_dispenser_error">Neteisingas URL</string>
     <string name="add">Pridėti</string>
     <string name="remove">Šalinti</string>
-    <string name="action_uninstall_success">Sėkmingai pašalinta</string>
-    <string name="action_logout_confirmation_title">Atsijungti?</string>
-    <string name="action_logout_confirmation_message">Ar tikrai norite atsijungti?</string>
     <string name="pref_vending_version_title">„Google Play“ versija</string>
     <string name="download_eta_min">Liko %1$d min. %2$d sek.</string>
     <string name="details_no_favourites">Nerasta jokių mėgstamų programėlių</string>
@@ -279,7 +223,6 @@
     <string name="download_eta_sec">Liko %1$d sek.</string>
     <string name="title_favourites_manager">Mėgstamos programėlės</string>
     <string name="toast_fav_import_failed">Nepavyko importuoti mėgstamų!</string>
-    <string name="session_login_failed_google">Nepavyko prisijungti per „Google“</string>
     <string name="disclaimer_subtitle">Atskaitomybė ir atsakomybė</string>
     <string name="about_aurora_store_title">Apie Aurora Store</string>
     <string name="about_aurora_store_subtitle">Sužinokite daugiau apie Aurora Store</string>
@@ -292,7 +235,6 @@
     <string name="faqs_subtitle">Turite klausimų? Sužinokite atsakymus</string>
     <string name="export_app_summary">Palaukite, eksportuojamas jūsų failas</string>
     <string name="about_wiki_title">Viki</string>
-    <string name="title_search_suggestion">Paieškos pasiūlymai</string>
     <string name="status_failed">Nepavyko</string>
     <string name="status_cancelled">Atsisakyta</string>
     <string name="status_completed">Užbaigta</string>
@@ -314,10 +256,7 @@
     <string name="download_clear_finished">Išvalyti užbaigtus</string>
     <string name="onboarding_permission_installer_legacy_desc">Leisti programėlių iš nežinomų šaltinių įdiegimą</string>
     <string name="pref_network_proxy_url_message">Įveskite tinkamą įgaliotojo serverio URL, kad perduotumėte visą duomenų srautą per įgaliotąjį serverį.</string>
-    <string name="pref_aurora_only_desc">Rodyti tik Aurora Store įdiegtas programėles Atnaujinimuose ir Įdiegtų programėlių sąraše</string>
     <string name="pref_vending_version_device">Numatytoji (iš įrenginio konfigūracijos)</string>
-    <string name="pref_aurora_only">Filtruoti programėles iš kitų šaltinių</string>
-    <string name="insecure_anonymous_apply">Nepamirškite ir naujo prisijungti ir paleisti programėlę iš naujo, kad pritaikytumėte pakeitimus.</string>
     <string name="export_app_title">Failų eksportavimo įrankis</string>
     <string name="details_data_safety_collect">Duomenys, kuriuos ši programėlė gali rinkti</string>
     <string name="details_data_safety_collect_none">Plėtotojas teigia, jog ši programėlė nerenka naudotojo duomenų.</string>

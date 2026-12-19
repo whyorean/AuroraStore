@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="details_dev_profile">Hồ sơ nhà phát triển</string>
     <string name="details_dev_email">Thư điện tử</string>
     <string name="details_dev_details">Liên hệ nhà phát triển</string>
     <string name="details_dev_address">Địa chỉ</string>
@@ -21,45 +20,29 @@
     <string name="action_uninstall">Gỡ cài đặt</string>
     <string name="action_share">Chia sẻ</string>
     <string name="action_search">Tìm kiếm</string>
-    <string name="action_resume">Tiếp tục</string>
     <string name="action_restart">Khởi động lại</string>
     <string name="action_post">Đăng</string>
     <string name="action_pending">Đang chờ</string>
     <string name="action_open">Mở</string>
     <string name="action_ok">Được</string>
     <string name="action_next">Tiếp</string>
-    <string name="action_logout">Đăng xuất</string>
     <string name="action_leave">Thoát</string>
     <string name="action_join">Tham gia</string>
     <string name="action_installing">Đang cài đặt</string>
-    <string name="action_installations">Các cài đặt</string>
     <string name="action_install">Cài đặt</string>
     <string name="action_ignore">Từ chối</string>
     <string name="action_granted">Đã cấp</string>
     <string name="action_grant">Cấp</string>
-    <string name="action_get_local_apk">Lưu gói ứng dụng</string>
     <string name="action_finish">Hoàn thành</string>
     <string name="action_filter_rating">Đánh giá</string>
-    <string name="action_filter_paid_apps">Trả phí</string>
-    <string name="action_filter_misc">Khác</string>
-    <string name="action_filter_gsf_dependent_apps">Phụ thuộc GSF</string>
-    <string name="action_filter_downloads">Tải xuống</string>
-    <string name="action_filter_apps_with_ads">Ứng dụng có chứa quảng cáo</string>
-    <string name="action_filter_apply">Áp dụng</string>
     <string name="action_filter_all">Tất cả</string>
-    <string name="action_filter">Bộ lọc</string>
     <string name="action_export">Xuất</string>
-    <string name="action_disable">Tắt</string>
-    <string name="action_copy_link">Sao chép liên kết</string>
     <string name="action_copy">Sao chép</string>
     <string name="action_close">Đóng</string>
     <string name="action_clear">Xoá</string>
     <string name="action_cancel">Huỷ bỏ</string>
     <string name="action_blacklist_add">Thêm vô danh sách đen</string>
-    <string name="action_blacklist">Danh sách đen</string>
     <string name="action_back">Trở về</string>
-    <string name="account_logout">Đăng xuất khỏi Aurora</string>
-    <string name="account_login_using">Đăng nhập bằng</string>
     <string name="account_google">Google</string>
     <string name="account_anonymous">Ẩn danh</string>
     <string name="about_xda_summary">Xem chủ đề XDA Aurora Store để thảo luận và góp ý.</string>
@@ -67,7 +50,6 @@
     <string name="about_telegram_summary">Tham gia nhóm Hỗ trợ Aurora để thảo luận và đề xuất.</string>
     <string name="about_telegram">Telegram</string>
     <string name="about_paypal_summary">Ủng hộ qua PayPal</string>
-    <string name="about_paypal">PayPal</string>
     <string name="about_libera_summary">Trở thành một người ủng hộ trên Liberapay</string>
     <string name="about_libera">Liberapay</string>
     <string name="about_gitlab_summary">Lấy mã nguồn của Aurora Store từ Aurora OSS trên GitLab.</string>
@@ -84,31 +66,21 @@
     <string name="about_bhim_summary">Ủng hộ bằng UPI</string>
     <string name="details_dev_website">Trang web</string>
     <string name="filter_review_critical">Quan trọng</string>
-    <string name="device_miui_extra">Tuỳ bạn có thể chọn trình cài đặt Gốc, nhưng bạn sẽ không cài được gói APKs (tách rời), lựa chọn là của bạn.</string>
     <string name="action_later">Để sau</string>
-    <string name="toast_purchase_blocked">Mua ứng dụng không khả dụng trên tài khoản Ẩn danh.</string>
-    <string name="toast_spoof_applied">Đã áp dụng giả mạo thiết bị.</string>
-    <string name="toast_permission_granted">Đã cấp quyền</string>
-    <string name="toast_developer_setting_failed">Bật thiết đặt của nhà phát triển từ thiết đặt thiết bị để mở chúng.</string>
     <string name="toast_clipboard_copied">Đã chép vào bộ nhớ tạm</string>
     <string name="toast_apk_whitelisted">Đã vào danh sách trắng</string>
     <string name="toast_apk_blacklisted">Đã vào danh dách đen</string>
-    <string name="toast_anonymous_restriction">Không khả dụng trên tài khoản ẩn danh</string>
     <string name="title_updates">Cập nhật</string>
     <string name="title_spoof_manager">Trình quản lý giả mạo</string>
     <string name="title_settings">Thiết đặt</string>
-    <string name="title_purchase_history">Lịch sử giao dịch</string>
     <string name="title_no_network">Không có mạng</string>
-    <string name="title_library">Thư viện</string>
     <string name="title_installer">Trình cài đặt ứng dụng</string>
     <string name="title_installed">Đã cài đặt</string>
     <string name="title_installation">Cài đặt</string>
     <string name="title_games">Trò chơi</string>
-    <string name="title_download_playstore">Cửa hàng Play</string>
     <string name="title_download_manager">Tải xuống</string>
     <string name="title_device">Thiết bị</string>
     <string name="title_blacklist_manager">Trình quản lý danh sách đen</string>
-    <string name="title_apps_library">Ứng dụng trong thư viện</string>
     <string name="title_apps_games">Ứng dụng &amp; trò chơi của tôi</string>
     <string name="title_apps">Ứng dụng</string>
     <string name="title_account_manager">Tài khoản</string>
@@ -119,16 +91,8 @@
     <string name="tab_top_free">Miễn phí</string>
     <string name="tab_top_charts">Bảng xếp hạng</string>
     <string name="tab_for_you">Cho bạn</string>
-    <string name="tab_editor_choice">Lựa chọn của biên tập viên</string>
     <string name="tab_categories">Thể loại</string>
-    <string name="insecure_anonymous_apply">Đảm bảo bạn đã đăng nhập lại và khởi động lại ứng dụng để áp dụng các thay đổi.</string>
-    <string name="spoof_apply">Hãy chắc rằng bạn đã đăng nhập lại để áp dụng sự giả mạo</string>
-    <string name="purchase_session_expired">Phiên đã hết hạn, đăng nhập lại để có phiên mới.</string>
     <string name="purchase_no_file">Không thể lấy được tệp</string>
-    <string name="purchase_not_found">Không tìm thấy ứng dụng</string>
-    <string name="purchase_unsupported">Ứng dụng không được hỗ trợ</string>
-    <string name="purchase_invalid">Ứng dụng chưa được mua</string>
-    <string name="purchase_failed">Tải xuống thất bại</string>
     <string name="pref_ui_title">Tùy chỉnh</string>
     <string name="pref_network_title">Kết nối mạng</string>
     <string name="pref_install_mode_title">Phương thức cài đặt</string>
@@ -147,11 +111,7 @@
     <string name="onboarding_welcome_select">Bạn tốt chứ\?</string>
     <string name="onboarding_title_welcome">Chào mừng</string>
     <string name="onboarding_title_permissions">Quyền</string>
-    <string name="onboarding_title_installer">Trình cài đặt</string>
-    <string name="dialog_title_self_update">Có bản cập nhật mới</string>
     <string name="device_miui_description">Vui lòng tắt tối ưu hóa MIUI để có thể cài đặt, nếu không, bạn có thể chọn trình cài đặt Root hoặc Trình cài đặt dịch vụ.</string>
-    <string name="device_miui_subtitle">Trình cài đặt phiên không thể cài đặt ứng dụng do có Tối ưu hóa MIUI.</string>
-    <string name="device_miui_title">Đã phát hiện MIUI!</string>
     <string name="onboarding_permission_select">Aurora Store yêu cầu các quyền sau</string>
     <string name="menu_terms">Điều khoản dịch vụ</string>
     <string name="menu_license">Giấy phép</string>
@@ -176,16 +136,11 @@
     <string name="filter_review_five">Năm</string>
     <string name="filter_review_all">Tất cả</string>
     <string name="exodus_view_report">Xem báo cáo</string>
-    <string name="exodus_substring">(các) trình theo dõi đã biết được tìm thấy trong</string>
     <string name="exodus_progress">Đang kiểm tra các trình theo dõi…</string>
     <string name="exodus_powered">Được hỗ trợ bởi Exodus Privacy</string>
     <string name="exodus_no_tracker">Không chứa trình theo dõi đã biết nào</string>
-    <string name="download_speed_estimating">Đang ước tính</string>
-    <string name="download_resume_all">Tiếp tục tất cả</string>
     <string name="download_queued">Đang chờ</string>
-    <string name="download_pause_all">Tạm dừng tất cả</string>
     <string name="download_none">Không có tải xuống</string>
-    <string name="download_metadata">Đang lấy metadata</string>
     <string name="download_force_clear_all">Buộc dọn dẹp tất cả</string>
     <string name="download_failed">Tải xuống thất bại</string>
     <string name="download_eta_calculating">Đang tính toán</string>
@@ -208,13 +163,7 @@
     <string name="toast_aas_token_failed">Không thể tạo Token AAS</string>
     <string name="toast_rated_failed">Không thể gửi đánh giá</string>
     <string name="toast_rated_success">Đã xếp hạng, có thể mất một lúc để hiển thị</string>
-    <string name="dialog_desc_native_split">Bạn không thể cài đặt ứng dụng gói(tách) bằng trình cài đặt gốc. Hãy thay đổi trình cài đặt thành Phiên, Dịch vụ hoặc Root.</string>
-    <string name="details_no_app_match">Không tìm thấy ứng dụng nào trùng khớp</string>
-    <string name="toast_page_unavailable">Trang đang duyệt không có sẵn</string>
-    <string name="toast_manual_available">Chúc mừng, mã phiên bản được yêu cầu đang có sẵn, đang tải xuống ngay bây giờ.</string>
-    <string name="toast_manual_unavailable">Mã phiên bản bạn đang yêu cầu không có sẵn.</string>
     <string name="title_manual_download">Tải xuống thủ công</string>
-    <string name="pref_ui_similar_apps">Các ứng dụng tương tự và liên quan</string>
     <string name="pref_ui_no_for_you_desc">Hiển thị trang Cho bạn trên màn hình chính</string>
     <string name="pref_ui_no_for_you">Trang Cho Bạn</string>
     <string name="pref_ui_layout_tab">Chọn tab mặc định</string>
@@ -227,7 +176,6 @@
     <string name="installer_am_unavailable">Hãy cài đặt App Manager hoặc đổi trình cài đặt.</string>
     <string name="requesting_new_session">Đang yêu cầu phiên dùng mới</string>
     <string name="session_good">Wow! Tất cả đều ổn.</string>
-    <string name="title_advanced">Nâng cao</string>
     <string name="search_hint">Tìm kiếm Ứng dụng &amp; Trò chơi</string>
     <string name="server_maintenance">Máy chủ đang bảo trì</string>
     <string name="action_import">Nhập</string>
@@ -237,26 +185,18 @@
     <string name="notification_channel_updates">Thông báo cập nhật</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> và <xliff:g id="app_two_name">%2$s</xliff:g></string>
     <string name="download_eta_min">Còn %1$d phút, %2$ds giây</string>
-    <string name="download_paused">Đã tạm dừng• <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g></string>
     <string name="download_progress">Đang tải xuống • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
-    <string name="session_login_failed_google">Không thể đăng nhập qua Google</string>
     <string name="toast_import_failed">Không thể nhập cấu hình thiết bị</string>
     <string name="permissions_denied">Những quyền bắt buộc đã không được cho phép. Hãy cho phép để tiếp tục</string>
-    <string name="downloading_dep">Đang tải thêm tệp cho <xliff:g id="app">%1$s</xliff:g></string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> và <xliff:g id="app_three_name">%3$s</xliff:g></string>
     <plurals name="notification_updates_available_desc_4">
         <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> và <xliff:g id="apps_count">%4$d</xliff:g> nữa</item>
     </plurals>
-    <string name="expand">Mở rộng</string>
-    <string name="spoof_property"><xliff:g id="manufacturer">%1$s</xliff:g> • API <xliff:g id="api">%2$s</xliff:g></string>
     <string name="installer_shizuku_unavailable">Shizuku không được cài đặt hay được thiết lập đúng.</string>
     <string name="onboarding_permission_notifications">Thông báo</string>
     <string name="pref_install_mode_shizuku">Cài đặt bằng Shizuku</string>
-    <string name="session_enjoy">Đăng nhập và tận hưởng.</string>
     <string name="session_init">Chuẩn bị…</string>
-    <string name="session_scrapped">Phiên dùng trước đã bị bỏ</string>
     <string name="session_verifying">Xác minh phiên dùng</string>
-    <string name="session_verifying_google">Xác minh phiên dùng Google</string>
     <string name="toast_import_success">Cấu hình thiết bị được nhập</string>
     <string name="error">Có lỗi xảy ra!</string>
     <string name="menu">Menu</string>
@@ -264,39 +204,28 @@
         <item quantity="other">có <xliff:g id="apps_count">%1$d</xliff:g> cập nhật</item>
     </plurals>
     <string name="notification_updates_available_desc_1">Có phiên bản mới cho <xliff:g id="app_one_name">%1$s</xliff:g></string>
-    <string name="title_search_suggestion">Gợi ý tìm kiếm</string>
-    <string name="title_search_results">Kết quả tìm kiếm</string>
     <string name="failed_to_fetch_report">Không thể lấy báo cáo riêng tư</string>
     <string name="access_denied_using_vpn">Truy cập bị từ chối! Bạn có đang dùng VPN hay Tor không\?</string>
     <string name="failed_generating_session">Không thể tạo phiên session, mã lỗi: <xliff:g id="status_code">%1$d</xliff:g></string>
     <string name="bad_request">Lỗi nội bộ! Hãy thử lại sau một thời gian</string>
     <string name="login_rate_limited">Rất tiếc, bạn đã bị giới hạn</string>
     <string name="server_unreachable">Không thể tiếp cận máy chủ</string>
-    <string name="toast_proxy_failed">Không đặt được proxy</string>
-    <string name="toast_proxy_success">Đã đặt proxy thành công</string>
-    <string name="pref_updates_check_frequency_desc">Định cấu hình khoảng thời gian để tự động và tự cập nhật, tính bằng giờ.</string>
     <string name="pref_updates_check_frequency">Tần suất cập nhật tự động</string>
     <string name="app_links_desc">Cho phép Aurora Store mở các liên kết được hỗ trợ</string>
     <string name="pref_updates_auto_install">Tự động kiểm tra &amp; cài đặt các bản cập nhật có sẵn</string>
     <string name="failed_apk_export">Không xuất được APK</string>
     <string name="onboarding_permission_doze_desc">Cho phép Aurora Store tải xuống và cập nhật ứng dụng trong nền</string>
     <string name="pref_vending_version_device">Mặc định (từ cấu hình thiết bị)</string>
-    <string name="title_app_settings">Thiết đặt ứng dụng</string>
     <string name="toast_proxy_invalid">URL proxy không hợp lệ, hãy kiểm tra định dạng!</string>
     <string name="check_connectivity">Kiểm tra kết nối internet</string>
     <string name="app_links_title">Liên kết ứng dụng</string>
     <string name="pref_updates_auto">Tự động cập nhật ứng dụng</string>
-    <string name="pref_updates_auto_desc">Định cấu hình hành vi cập nhật tự động</string>
     <string name="pref_vending_version_title">Phiên bản Google Play</string>
-    <string name="pref_aurora_only">Chỉ ứng dụng của Aurora Store</string>
     <string name="pref_updates_auto_off">Không tự động cập nhật ứng dụng</string>
     <string name="pref_updates_auto_notify">Kiểm tra &amp; thông báo các bản cập nhật có sẵn</string>
-    <string name="android_market_desc">Android Market là cửa hàng trực tuyến cung cấp các ứng dụng phần mềm được thiết kế cho thiết bị Android, đã ngừng hoạt động vào năm 2017.</string>
     <string name="failed_to_generate_session">Không thể tạo phiên</string>
     <string name="verifying_new_session">Xác minh phiên mới</string>
-    <string name="google_play_store_desc">Google Play, còn được gọi là Cửa hàng Google Play và trước đây là Android Market.</string>
     <string name="action_request_analysis">Yêu cầu phân tích mới</string>
-    <string name="pref_aurora_only_desc">Chỉ kiểm tra cập nhật cho các ứng dụng được cài đặt từ Aurora Store</string>
     <string name="pref_updates_incompatible">Cập nhật không tương thích</string>
     <string name="pref_updates_incompatible_desc">Hiển thị các bản cập nhật cho các ứng dụng không tương thích hoặc bị vô hiệu hóa có thể không cài đặt được</string>
     <string name="action_home_screen">Thêm vào màn hình chính</string>
@@ -329,7 +258,6 @@
     <string name="pref_clear_device_owner_summary">Xóa Aurora Store làm ứng dụng của chủ sở hữu thiết bị</string>
     <string name="pref_clear_device_owner_desc">Điều này sẽ thu hồi quyền cài đặt ứng dụng một cách âm thầm của trình cài đặt phiên. Tiếp tục xóa quyền sở hữu thiết bị?</string>
     <string name="add_dispenser_title">Thêm bộ phân phối</string>
-    <string name="add_dispenser_error">URL không hợp lệ</string>
     <string name="remove_dispenser_title">Loại bỏ bộ phân phối</string>
     <string name="about_wiki_summary">Tìm câu trả lời cho các câu hỏi thường gặp (F.A.Q.), các bước khắc phục sự cố và hơn thế nữa</string>
     <string name="pref_dispenser_summary">Xem và quản lý bộ phân phối mã thông báo cho thông tin đăng nhập ẩn danh</string>
@@ -362,13 +290,10 @@
     <string name="toast_fav_export_failed">Không thể xuất ra dữ liệu yêu thích!</string>
     <string name="export_app_summary_success">Xuất ra gói ứng dụng thành công</string>
     <string name="export_app_summary_fail">Không thể xuất ra gói ứng dụng</string>
-    <string name="action_uninstall_success">Đã xoá hoàn công</string>
     <string name="details_no_favourites">Không có app yêu thích</string>
     <string name="pref_dispenser_title">Quản lý bộ phân phối</string>
     <string name="about_aurora_store_summary">Aurora Store cho phép bạn tìm kiếm và tải về những ứng dụng bạn thích từ chính Cửa hàng Google Play. Bạn có thể kiểm tra mô tả ứng dụng, những ảnh chụp ứng dụng, những cập nhật ứng dụng, những đánh giá từ những người khác, và tải về APK của ứng dụng từ Google Play vào máy của bạn. Để dùng Aurora Store, bạn cần có một tài khoản Google Play, và đăng nhập vào tài khoản Google Play của bạn khi bạn đã vào và chỉnh cài đặt của Aurora Store lần đầu tiên. \n \nKhông giống như một cửa hàng ứng dụng bình thường, Aurora Store không có sở hữu, cấp phép li-xăng hay phát ra ứng dụng nào hết. Tất cả các ứng dụng, mô tả ứng dụng và những nội dung ứng dụng khác trong Aurora Store đều được trực tiếp truy cập, tải về, và/hay hiển thị từ Google Play. Aurora Store hoạt động như một cái cửa hay là một trình duyệt, cho phép bạn để đăng nhập vào tài khoản Google Play của bạn và tìm những ứng dụng từ Google Play. \n \nXin lưu ý rằng Aurora Store không có quyền cho phép, tiền tài trợ, hay quyền phép từ Google, Google Play, những ứng dụng tải qua Aurora Store, hay bất cứ nhà phát triển nào; Aurora Store cũng không có liên kết nào, hợp tác hay kết nồi nào với họ.</string>
     <string name="toast_fav_export_success">Dữ liệu yêu thích đã được xuất ra!</string>
-    <string name="action_logout_confirmation_title">Đăng xuất?</string>
-    <string name="action_logout_confirmation_message">Bạn có chắc muốn đăng xuất hay không?</string>
     <string name="made_with_love">Được làm bằng <xliff:g id="heart_emoji">%1$s</xliff:g> ở Ấn Độ</string>
     <string name="status_unavailable">Không có sẵn</string>
     <string name="authentication_required_title">Yêu cầu xác thực</string>
@@ -406,10 +331,8 @@
     <string name="details_data_safety_shared">Dữ liệu mà ứng dụng này có thể chia sẻ</string>
     <string name="details_data_safety_share_none">Nhà phát triển cho biết ứng dụng này không chia sẻ dữ liệu người dùng với các công ty hoặc tổ chức khác.</string>
     <string name="app_info_downloads">Tải xuống</string>
-    <string name="app_info_updated_on">Cập nhật mới nhất</string>
     <string name="onboarding_title_gsf">Tương thích ứng dụng</string>
     <string name="onboarding_gms_agreement">Tôi đã đọc và đồng ý với Điều khoản dịch vụ và Chính sách bảo mật của microG</string>
-    <string name="onboarding_gms_missing">Chúng tôi không tìm thấy Dịch vụ Google Play trên thiết bị của bạn, một số ứng dụng phổ biến hiện nay yêu cầu dịch vụ này để hoạt động bình thường!</string>
     <string name="microg_privacy_policy">Đọc Chính sách bảo mật của microG</string>
     <string name="microg_license_agreement">Đọc Giấy phép và Thỏa thuận microG</string>
     <string name="details_more_info">Thông tin thêm</string>

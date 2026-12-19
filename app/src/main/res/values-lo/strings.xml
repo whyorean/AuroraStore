@@ -16,7 +16,6 @@
     <string name="about_gitlab_summary">ຮັບຊອດໂຄ້ດຂອງ Aurora Store ຈາກ Aurora OSS ໃນ GitLab.</string>
     <string name="about_libera">Liberapay</string>
     <string name="about_libera_summary">ສະໜັບສະໜູນຜ່ານ Liberapay</string>
-    <string name="about_paypal">PayPal</string>
     <string name="about_paypal_summary">ບໍລິຈາກຜ່ານ PayPal</string>
     <string name="about_telegram">Telegram</string>
     <string name="about_telegram_summary">ເຂົ້າຮ່ວມກຸ່ມ Aurora Support ເພື່ອສົນທະນາ ຫຼື ແນະນຳ.</string>
@@ -24,42 +23,27 @@
     <string name="about_xda_summary">ເບິ່ງຫົວຂໍ້ Aurora Store ໃນ XDA ເພື່ອສົນທະນາ ຫຼື ແນະນຳ.</string>
     <string name="account_anonymous">ບໍ່ລະບຸຕົວຕົນ</string>
     <string name="account_google">Google</string>
-    <string name="account_login_using">ເຂົ້າສູ່ລະບົບໂດຍໃຊ້</string>
-    <string name="account_logout">ອອກຈາກລະບົບ Aurora</string>
     <string name="action_back">ກັບຄືນ</string>
-    <string name="action_blacklist">ບັນຊີດຳ</string>
     <string name="action_blacklist_add">ເພີ່ມເຂົ້າໃນບັນຊີດຳ</string>
     <string name="action_cancel">ຍົກເລີກ</string>
     <string name="action_clear">ລ້າງຂໍ້ມູນ</string>
     <string name="action_close">ປິດ</string>
     <string name="action_copy">ສຳເນົາ</string>
-    <string name="action_copy_link">ສຳເນົາລິ້ງ</string>
-    <string name="action_disable">ປິດໃຊ້ງານ</string>
     <string name="action_export">ສົ່ງອອກ</string>
     <string name="action_import">ນຳເຂົ້າ</string>
     <string name="action_favourite">ລາຍການທີ່ມັກ</string>
-    <string name="action_filter">ຕົວຕອງ</string>
     <string name="action_filter_all">ທັງໝົດ</string>
-    <string name="action_filter_apply">ນຳໃຊ້</string>
-    <string name="action_filter_apps_with_ads">ແອັບທີ່ມີໂຄສະນາ</string>
-    <string name="action_filter_downloads">ການດາວໂຫລດ</string>
-    <string name="action_filter_gsf_dependent_apps">ຕ້ອງໃຊ້ GSF</string>
-    <string name="action_filter_misc">ອື່ນໆ</string>
-    <string name="action_filter_paid_apps">ເສຍເງິນ</string>
     <string name="action_filter_rating">ຄະແນນ</string>
     <string name="action_finish">ສຳເລັດ</string>
-    <string name="action_get_local_apk">ບັນທຶກ App Bundle</string>
     <string name="action_grant">ອະນຸຍາດ</string>
     <string name="action_granted">ອະນຸຍາດແລ້ວ</string>
     <string name="action_ignore">ລະເລີຍ</string>
     <string name="action_install">ຕິດຕັ້ງ</string>
     <string name="action_install_microG">ຕິດຕັ້ງ microG Bundle</string>
-    <string name="action_installations">ການຕິດຕັ້ງ</string>
     <string name="action_installing">ກຳລັງຕິດຕັ້ງ</string>
     <string name="action_join">ເຂົ້າຮ່ວມ</string>
     <string name="action_later">ພາຍຫຼັງ</string>
     <string name="action_leave">ອອກຈາກ</string>
-    <string name="action_logout">ອອກຈາກລະບົບ</string>
     <string name="action_next">ຖັດໄປ</string>
     <string name="action_ok">ຕົກລົງ</string>
     <string name="action_open">ເປີດ</string>
@@ -68,12 +52,10 @@
     <string name="action_remove_all">ລຶບທັງໝົດ</string>
     <string name="action_request_analysis">ຮ້ອງຂໍການວິເຄາະໃໝ່</string>
     <string name="action_restart">ເລີ່ມໃໝ່</string>
-    <string name="action_resume">ສືບຕໍ່</string>
     <string name="action_search">ຄົ້ນຫາ</string>
     <string name="action_select_all">ເລືອກທັງໝົດ</string>
     <string name="action_share">ແບ່ງປັນ</string>
     <string name="action_uninstall">ຖອນການຕິດຕັ້ງ</string>
-    <string name="action_uninstall_success">ຖອນການຕິດຕັ້ງສຳເລັດແລ້ວ</string>
     <string name="action_home_screen">ເພີ່ມໃສ່ໜ້າຈໍຫຼັກ</string>
     <string name="action_info">ຂໍ້ມູນແອັບ</string>
     <string name="action_update">ອັບເດດ</string>
@@ -92,13 +74,11 @@
     <string name="details_dev_address">ທີ່ຢູ່</string>
     <string name="details_dev_details">ຂໍ້ມູນຕິດຕໍ່ຜູ້ພັດທະນາ</string>
     <string name="details_dev_email">ອີເມວ</string>
-    <string name="details_dev_profile">ໂປຣໄຟລ໌ຜູ້ພັດທະນາ</string>
     <string name="details_dev_website">ເວັບໄຊທ໌</string>
     <string name="details_free">ຟຣີ</string>
     <string name="details_gsf_dependent">ຕ້ອງໃຊ້ GSF</string>
     <string name="details_more_about_app">ເພີ່ມເຕີມກ່ຽວກັບແອັບ</string>
     <string name="details_no_ads">ບໍ່ມີໂຄສະນາ</string>
-    <string name="details_no_app_match">ບໍ່ພົບແອັບທີ່ກົງກັນ</string>
     <string name="details_no_favourites">ບໍ່ພົບແອັບທີ່ມັກ</string>
     <string name="details_no_dependencies">ບໍ່ມີສິ່ງທີ່ຈຳເປັນຕ້ອງໃຊ້ຮ່ວມ</string>
     <string name="details_no_permission">ບໍ່ມີການຂໍອະນຸຍາດ</string>
@@ -125,19 +105,13 @@
     <string name="download_eta_sec">ເຫຼືອ %1$d ວິ</string>
     <string name="download_failed">ດາວໂຫລດບໍ່ສຳເລັດ</string>
     <string name="download_force_clear_all">ບັງຄັບລ້າງທັງໝົດ</string>
-    <string name="download_metadata">ກຳລັງດຶງຂໍ້ມູນ Metadata</string>
     <string name="download_none">ບໍ່ມີການດາວໂຫລດ</string>
-    <string name="download_pause_all">ຢຸດຊົ່ວຄາວທັງໝົດ</string>
-    <string name="download_paused">ຢຸດຊົ່ວຄາວ • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g></string>
     <string name="download_progress">ກຳລັງດາວໂຫລດ • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
     <string name="download_queued">ຢູ່ໃນຄິວ</string>
-    <string name="download_resume_all">ສືບຕໍ່ທັງໝົດ</string>
-    <string name="download_speed_estimating">ກຳລັງປະເມີນ</string>
     <string name="exodus_no_tracker">ບໍ່ພົບຕົວຕິດຕາມທີ່ຮູ້ຈັກ</string>
     <string name="exodus_tracker_desc">ແອັບເວີຊັນນີ້ອາດຍັງມີຕົວຕິດຕາມອື່ນໆ ທີ່ຍັງບໍ່ທັນມີຢູ່ໃນຖານຂໍ້ມູນຂອງ Exodus Privacy.</string>
     <string name="exodus_powered">ສະໜັບສະໜູນໂດຍ Exodus Privacy</string>
     <string name="exodus_progress">ກຳລັງກວດສອບຕົວຕິດຕາມ…</string>
-    <string name="exodus_substring">ພົບຕົວຕິດຕາມທີ່ຮູ້ຈັກໃນ</string>
     <plurals name="exodus_report_trackers">
         <item quantity="other">ພົບ <xliff:g id="number_of_trackers">%1$d</xliff:g> ຕົວຕິດຕາມທີ່ຮູ້ຈັກໃນ <xliff:g id="app_version_name">%2$s</xliff:g></item>
     </plurals>
@@ -169,12 +143,7 @@
     <string name="menu_disclaimer">ຂໍ້ຄວາມປະຕິເສດຄວາມຮັບຜິດຊອບ</string>
     <string name="menu_license">ໃບອະນຸຍາດ</string>
     <string name="menu_terms">ເງື່ອນໄຂການໃຫ້ບໍລິການ</string>
-    <string name="device_miui_title">ກວດພົບ MIUI!</string>
-    <string name="device_miui_subtitle">ຕົວຕິດຕັ້ງແບບ Session ບໍ່ສາມາດຕິດຕັ້ງແອັບໄດ້ ເນື່ອງຈາກການປັບແຕ່ງຂອງ MIUI.</string>
     <string name="device_miui_description">ກະລຸນາປິດການເພີ່ມປະສິດທິພາບຂອງ MIUI ເພື່ອໃຫ້ສາມາດຕິດຕັ້ງໄດ້, ຫຼື ເລືອກໃຊ້ຕົວຕິດຕັ້ງແບບ Root ຫຼື Services ແທນ.</string>
-    <string name="device_miui_extra">ທ່ານສາມາດເລືອກຕົວຕິດຕັ້ງແບບ Native ໄດ້, ແຕ່ຈະບໍ່ສາມາດຕິດຕັ້ງແອັບແບບແຍກໄຟລ໌ (split APKs) ໄດ້.</string>
-    <string name="dialog_title_self_update">ມີອັບເດດໃໝ່</string>
-    <string name="dialog_desc_native_split">ທ່ານບໍ່ສາມາດຕິດຕັ້ງແອັບແບບແຍກໄຟລ໌ (split) ຜ່ານ Native Installer ໄດ້. ກະລຸນາປ່ຽນເປັນ Session, Services ຫຼື Root.</string>
     <string name="notification_channel_export">ການແຈ້ງເຕືອນການສົ່ງອອກແອັບ</string>
     <string name="notification_channel_install">ການແຈ້ງເຕືອນການຕິດຕັ້ງ</string>
     <string name="notification_channel_downloads">ການແຈ້ງເຕືອນການດາວໂຫລດ</string>
@@ -199,29 +168,14 @@
     <string name="pref_ui_title">ການປັບແຕ່ງ</string>
     <string name="pref_ui_no_for_you">ໜ້າ \"ສຳລັບທ່ານ\"</string>
     <string name="pref_ui_no_for_you_desc">ສະແດງໜ້າ \"ສຳລັບທ່ານ\" ໃນໜ້າຈໍຫຼັກ</string>
-    <string name="pref_ui_similar_apps">ແອັບທີ່ຄ້າຍຄືກັນ ແລະ ກ່ຽວຂ້ອງ</string>
     <string name="pref_updates_incompatible">ສະແດງອັບເດດທີ່ອາດຈະຕິດຕັ້ງບໍ່ໄດ້</string>
     <string name="pref_updates_incompatible_desc">ສະແດງອັບເດດສຳລັບແອັບທີ່ບໍ່ຮອງຮັບ ຫຼື ຖືກປິດໃຊ້ງານ ເຊິ່ງອາດຈະຕິດຕັ້ງບໍ່ສຳເລັດ.</string>
-    <string name="pref_aurora_only">ກັ່ນຕອງແອັບຈາກແຫຼ່ງອື່ນ.</string>
-    <string name="pref_aurora_only_desc">ບໍ່ຕ້ອງກວດສອບອັບເດດສຳລັບແອັບທີ່ຕິດຕັ້ງຈາກແຫຼ່ງອື່ນນອກເໜືອຈາກ Aurora Store</string>
-    <string name="purchase_failed">ດາວໂຫລດບໍ່ສຳເລັດ</string>
-    <string name="purchase_invalid">ຍັງບໍ່ໄດ້ຊື້ແອັບນີ້</string>
-    <string name="purchase_unsupported">ແອັບບໍ່ຮອງຮັບ</string>
-    <string name="purchase_not_found">ບໍ່ພົບແອັບ</string>
     <string name="purchase_no_file">ບໍ່ສາມາດດຶງຂໍ້ມູນໄຟລ໌ໄດ້</string>
-    <string name="purchase_session_expired">Session ໝົດອາຍຸ, ກະລຸນາເຂົ້າສູ່ລະບົບໃໝ່.</string>
-    <string name="session_enjoy">ເຂົ້າສູ່ລະບົບ ແລະ ເພີດເພີນໄດ້ເລີຍ.</string>
     <string name="session_good">ທຸກຢ່າງຮຽບຮ້ອຍດີ.</string>
     <string name="session_init">ກຳລັງກະກຽມຄວາມພ້ອມ…</string>
     <string name="session_login">ກະລຸນາເຂົ້າສູ່ລະບົບບັນຊີ Google Play ຂອງທ່ານ</string>
-    <string name="session_login_failed_google">ບໍ່ສາມາດເຂົ້າສູ່ລະບົບຜ່ານ Google ໄດ້</string>
-    <string name="session_scrapped">Session ຫຼ້າສຸດຖືກຍົກເລີກ</string>
     <string name="session_verifying">ກຳລັງກວດສອບ Session</string>
-    <string name="session_verifying_google">ກຳລັງກວດສອບ Google Session</string>
-    <string name="spoof_apply">ກະລຸນາເຂົ້າສູ່ລະບົບໃໝ່ເພື່ອໃຫ້ການປອມແປງຂໍ້ມູນ (Spoof) ມີຜົນ</string>
-    <string name="insecure_anonymous_apply">ກະລຸນາເຂົ້າສູ່ລະບົບໃໝ່ ແລະ ເລີ່ມແອັບໃໝ່ເພື່ອໃຫ້ການປ່ຽນແປງມີຜົນ.</string>
     <string name="tab_categories">ໝວດໝູ່</string>
-    <string name="tab_editor_choice">ສິ່ງທີ່ບັນນາທິການເລືອກ</string>
     <string name="tab_for_you">ສຳລັບທ່ານ</string>
     <string name="tab_top_charts">ອັນດັບຍອດນິຍົມ</string>
     <string name="tab_top_free">ຟຣີຍອດນິຍົມ</string>
@@ -231,40 +185,24 @@
     <string name="title_about">ກ່ຽວກັບ</string>
     <string name="title_account_manager">ບັນຊີ</string>
     <string name="title_apps">ແອັບ</string>
-    <string name="title_app_settings">ການຕັ້ງຄ່າແອັບ</string>
     <string name="title_apps_games">ແອັບ ແລະ ເກມຂອງຂ້ອຍ</string>
-    <string name="title_apps_library">ແອັບໃນຄັງຮູບ</string>
     <string name="title_blacklist_manager">ຈັດການບັນຊີດຳ</string>
     <string name="title_favourites_manager">ແອັບທີ່ມັກ</string>
     <string name="title_device">ອຸປະກອນ</string>
     <string name="title_download_manager">ການດາວໂຫລດ</string>
-    <string name="title_download_playstore">Play Store</string>
     <string name="title_games">ເກມ</string>
     <string name="title_installation">ການຕິດຕັ້ງ</string>
     <string name="title_installed">ຕິດຕັ້ງແລ້ວ</string>
     <string name="title_installer">ຕົວຕິດຕັ້ງແອັບ</string>
-    <string name="title_library">ຄັງຮູບ</string>
     <string name="title_no_network">ບໍ່ມີເຄືອຂ່າຍ</string>
-    <string name="title_purchase_history">ປະຫວັດການຊື້</string>
     <string name="title_settings">ການຕັ້ງຄ່າ</string>
     <string name="title_spoof_manager">ຈັດການການປອມແປງຂໍ້ມູນ</string>
-    <string name="title_search_suggestion">ຄຳແນະນຳການຄົ້ນຫາ</string>
-    <string name="title_search_results">ຜົນການຄົ້ນຫາ</string>
     <string name="title_updates">ອັບເດດ</string>
-    <string name="title_advanced">ຂັ້ນສູງ</string>
     <string name="title_manual_download">ດາວໂຫລດດ້ວຍຕົນເອງ</string>
-    <string name="toast_anonymous_restriction">ບໍ່ສາມາດໃຊ້ງານໄດ້ໃນບັນຊີທີ່ບໍ່ລະບຸຕົວຕົນ</string>
     <string name="toast_apk_blacklisted">ຖືກເພີ່ມເຂົ້າໃນບັນຊີດຳແລ້ວ</string>
     <string name="toast_apk_whitelisted">ຖືກເພີ່ມເຂົ້າໃນບັນຊີຂາວແລ້ວ</string>
     <string name="toast_app_unavailable">ແອັບບໍ່ຮອງຮັບກັບອຸປະກອນຂອງທ່ານ</string>
     <string name="toast_clipboard_copied">ສຳເນົາໃສ່ຄລິບບອດແລ້ວ</string>
-    <string name="toast_developer_setting_failed">ກະລຸນາເປີດ \"ຕົວເລືອກຜູ້ພັດທະນາ\" ໃນການຕັ້ງຄ່າອຸປະກອນກ່ອນ.</string>
-    <string name="toast_permission_granted">ອະນຸຍາດສິດແລ້ວ</string>
-    <string name="toast_spoof_applied">ນຳໃຊ້ການປອມແປງອຸປະກອນແລ້ວ.</string>
-    <string name="toast_purchase_blocked">ການຊື້ແອັບບໍ່ສາມາດເຮັດໄດ້ໃນບັນຊີທີ່ບໍ່ລະບຸຕົວຕົນ.</string>
-    <string name="toast_manual_unavailable">ບໍ່ມີເວີຊັນໂຄ້ດທີ່ທ່ານຕ້ອງການ.</string>
-    <string name="toast_manual_available">ຍິນດີດ້ວຍ, ມີເວີຊັນໂຄ້ດທີ່ທ່ານຕ້ອງການ, ກຳລັງດາວໂຫລດ.</string>
-    <string name="toast_page_unavailable">ບໍ່ສາມາດເປີດໜ້າການທ່ອງເວັບໄດ້</string>
     <string name="toast_rated_success">ໃຫ້ຄະແນນແລ້ວ, ອາດຈະໃຊ້ເວລາຄາວໜຶ່ງກ່ອນຈະສະແດງຜົນ</string>
     <string name="toast_rated_failed">ບໍ່ສາມາດສົ່ງຄະແນນໄດ້</string>
     <string name="toast_aas_token_failed">ບໍ່ສາມາດສ້າງ AAS Token ໄດ້</string>
@@ -273,21 +211,16 @@
     <string name="toast_import_success">ນຳເຂົ້າການຕັ້ງຄ່າອຸປະກອນສຳເລັດແລ້ວ</string>
     <string name="toast_import_failed">ບໍ່ສາມາດນຳເຂົ້າການຕັ້ງຄ່າອຸປະກອນໄດ້</string>
     <string name="toast_proxy_invalid">URL ຂອງ Proxy ບໍ່ຖືກຕ້ອງ, ກະລຸນາກວດສອບຮູບແບບ!</string>
-    <string name="toast_proxy_success">ຕັ້ງຄ່າ Proxy ສຳເລັດແລ້ວ</string>
-    <string name="toast_proxy_failed">ຕັ້ງຄ່າ Proxy ບໍ່ສຳເລັດ</string>
     <string name="app_updater_service_notif_title">ດາວໂຫລດແອັບໃນພື້ນຫຼັງ</string>
     <string name="app_updater_service_notif_text">ເປີດໃຊ້ການດາວໂຫລດແອັບໃນພື້ນຫຼັງ</string>
     <string name="error">ເກີດຂໍ້ຜິດພາດ!</string>
     <string name="menu">ເມນູ</string>
-    <string name="expand">ຂະຫຍາຍ</string>
-    <string name="spoof_property"><xliff:g id="manufacturer">%1$s</xliff:g> • API <xliff:g id="api">%2$s</xliff:g></string>
     <string name="item_required">ຈຳເປັນ</string>
     <string name="item_optional">ບໍ່ບັງຄັບ</string>
     <string name="permissions_denied">ການອະນຸຍາດທີ່ຈຳເປັນຖືກປະຕິເສດ. ກະລຸນາອະນຸຍາດເພື່ອດຳເນີນການຕໍ່</string>
     <string name="search_hint">ຄົ້ນຫາແອັບ ແລະ ເກມ</string>
     <string name="requesting_new_session">ກຳລັງຮ້ອງຂໍ Session ໃໝ່</string>
     <string name="server_maintenance">ເຊີບເວີປິດປັບປຸງ</string>
-    <string name="downloading_dep">ກຳລັງດາວໂຫລດໄຟລ໌ເພີ່ມເຕີມສຳລັບ <xliff:g id="app">%1$s</xliff:g></string>
     <string name="notification_channel_updates">ການແຈ້ງເຕືອນອັບເດດ</string>
     <plurals name="notification_updates_available">
         <item quantity="other">ມີອັບເດດໃໝ່ <xliff:g id="apps_count">%1$d</xliff:g> ລາຍການ</item>
@@ -299,12 +232,10 @@
         <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> ແລະ ອີກ <xliff:g id="apps_count">%4$d</xliff:g> ແອັບ</item>
     </plurals>
     <string name="pref_updates_auto">ອັບເດດອັດຕະໂນມັດ</string>
-    <string name="pref_updates_auto_desc">ຕັ້ງຄ່າຮູບແບບການອັບເດດອັດຕະໂນມັດ</string>
     <string name="pref_updates_auto_off">ບໍ່ຕ້ອງອັບເດດແອັບອັດຕະໂນມັດ</string>
     <string name="pref_updates_auto_notify">ກວດສອບ ແລະ ແຈ້ງເຕືອນເມື່ອມີອັບເດດ</string>
     <string name="pref_updates_auto_install">ກວດສອບ ແລະ ຕິດຕັ້ງອັບເດດໃຫ້ອັດຕະໂນມັດ</string>
     <string name="pref_updates_check_frequency">ຄວາມຖີ່ໃນການກວດສອບອັບເດດ</string>
-    <string name="pref_updates_check_frequency_desc">ຕັ້ງຄ່າຊ່ວງເວລາໃນການກວດສອບອັບເດດ.</string>
     <string name="failed_to_fetch_report">ດຶງຂໍ້ມູນລາຍງານຄວາມເປັນສ່ວນຕົວບໍ່ສຳເລັດ</string>
     <string name="access_denied_using_vpn">ການເຂົ້າເຖິງຖືກປະຕິເສດ! ທ່ານກຳລັງໃຊ້ VPN ຫຼື Tor ຢູ່ຫຼືບໍ່?</string>
     <string name="bad_request">ເກີດຂໍ້ຜິດພາດພາຍໃນ! ກະລຸນາລອງໃໝ່ໃນພາຍຫຼັງ</string>
@@ -318,16 +249,10 @@
     <string name="pref_ui_layout_tab">ເລືອກແຖບເລີ່ມຕົ້ນ</string>
     <string name="app_links_title">ລິ້ງຂອງແອັບ</string>
     <string name="app_links_desc">ອະນຸຍາດໃຫ້ Aurora Store ເປີດລິ້ງທີ່ຮອງຮັບ</string>
-    <string name="google_play_store_desc">Google Play, ຫຼື ທີ່ຮູ້ຈັກກັນໃນຊື່ Google Play Store ແລະ ອະດີດແມ່ນ Android Market.</string>
-    <string name="android_market_desc">Android Market ແມ່ນຮ້ານຄ້າອອນລາຍສຳລັບແອັບພລິເຄຊັນ Android ເຊິ່ງໄດ້ປິດໂຕລົງໃນປີ 2017.</string>
     <string name="failed_apk_export">ສົ່ງອອກ APK ບໍ່ສຳເລັດ</string>
     <string name="no_apps_available">ບໍ່ມີແອັບທີ່ພ້ອມໃຊ້ງານ</string>
     <string name="app_info_downloads">ການດາວໂຫລດ</string>
-    <string name="app_info_updated_on">ອັບເດດຫຼ້າສຸດ</string>
-    <string name="app_info_min_android">ເວີຊັນ Android ຂັ້ນຕ່ຳ</string>
-    <string name="app_info_target_android">ລະດັບ API ທີ່ກຳນົດ</string>
     <string name="action_skip">ຂ້າມ</string>
-    <string name="onboarding_title_installer">ຕົວຕິດຕັ້ງ</string>
     <string name="onboarding_title_gsf">ຄວາມເຂົ້າກັນໄດ້ຂອງແອັບ</string>
     <string name="onboarding_title_gsf_desc">ຂາດສິ່ງທີ່ຈຳເປັນຕ້ອງໃຊ້ຮ່ວມ</string>
     <string name="onboarding_title_permissions">ການອະນຸຍາດ</string>
@@ -344,7 +269,6 @@
     <string name="onboarding_permission_doze_desc">ອະນຸຍາດໃຫ້ Aurora Store ດາວໂຫລດ ແລະ ອັບເດດແອັບໃນພື້ນຫຼັງ</string>
     <string name="onboarding_permission_select">Aurora Store ຕ້ອງການການອະນຸຍາດດັ່ງຕໍ່ໄປນີ້</string>
     <string name="onboarding_gms_agreement">ຂ້ອຍໄດ້ອ່ານ ແລະ ຍອມຮັບເງື່ອນໄຂການໃຫ້ບໍລິການ ແລະ ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວຂອງ microG</string>
-    <string name="onboarding_gms_missing">ພວກເຮົາບໍ່ພົບ Google Play Services ໃນອຸປະກອນຂອງທ່ານ, ແອັບຍອດນິຍົມຫຼາຍແອັບຈຳເປັນຕ້ອງໃຊ້ເພື່ອໃຫ້ເຮັດວຽກໄດ້ຢ່າງຖືກຕ້ອງ!</string>
     <string name="onboarding_gms_microg">microG ແມ່ນໂຄງການໂອເພນຊອດທີ່ໃຫ້ການເຮັດວຽກຄ້າຍຄືກັບ Google Play Services ເພື່ອໃຫ້ແອັບຕ່າງໆ ສາມາດເຮັດວຽກໄດ້ໃນອຸປະກອນ Android.\n\nmicroG ຊ່ວຍໃຫ້ແອັບເຂົ້າເຖິງ Google APIs ໄດ້, ເພີ່ມຄວາມເຂົ້າກັນໄດ້ ແລະ ໃຫ້ຄວາມເປັນສ່ວນຕົວຫຼາຍຂຶ້ນ.\n\nmicroG ຈະເຮັດວຽກໂດຍອັດຕະໂນມັດໃນພື້ນຫຼັງເມື່ອທ່ານເປີດແອັບທີ່ຕ້ອງການ Google Mobile Services.</string>
     <string name="microg_privacy_policy">ອ່ານນະໂຍບາຍຄວາມເປັນສ່ວນຕົວຂອງ microG</string>
     <string name="microg_license_agreement">ອ່ານໃບອະນຸຍາດ ແລະ ຂໍ້ຕົກລົງຂອງ microG</string>
@@ -385,7 +309,6 @@
     <string name="no_dispensers_available">ບໍ່ມີຕົວຈ່າຍ Token ທີ່ພ້ອມໃຊ້ງານ</string>
     <string name="add_dispenser_title">ເພີ່ມຕົວຈ່າຍ Token</string>
     <string name="add_dispenser_summary">ເພີ່ມຕົວຈ່າຍ Token ໃຫ້ກັບ Aurora Store ເພື່ອໃຊ້ໃນການເຂົ້າສູ່ລະບົບແບບບໍ່ລະບຸຕົວຕົນ.</string>
-    <string name="add_dispenser_error">URL ບໍ່ຖືກຕ້ອງ</string>
     <string name="add_dispenser_hint">URL ຂອງຕົວຈ່າຍ Token</string>
     <string name="remove_dispenser_title">ລຶບຕົວຈ່າຍ Token ຫຼືບໍ່?</string>
     <string name="remove_dispenser_summary">ທ່ານຕ້ອງການລຶບຕົວຈ່າຍ Token \"<xliff:g id="url">%1$s</xliff:g>\" ຫຼືບໍ່?</string>
@@ -403,8 +326,6 @@
     <string name="export_app_summary">ກະລຸນາລໍຖ້າ, ກຳລັງສົ່ງອອກໄຟລ໌ຂອງທ່ານ</string>
     <string name="export_app_summary_success">ສົ່ງອອກ App Bundle ສຳເລັດແລ້ວ</string>
     <string name="export_app_summary_fail">ສົ່ງອອກ App Bundle ບໍ່ສຳເລັດ</string>
-    <string name="action_logout_confirmation_title">ອອກຈາກລະບົບ?</string>
-    <string name="action_logout_confirmation_message">ທ່ານແນ່ໃຈຫຼືບໍ່ວ່າຕ້ອງການອອກຈາກລະບົບ?</string>
     <string name="check_updates">ກວດສອບອັບເດດ</string>
     <string name="checking_updates">ກຳລັງກວດສອບອັບເດດ</string>
     <string name="force_restart_snack">ເລີ່ມແອັບໃໝ່ເພື່ອໃຫ້ການປ່ຽນແປງມີຜົນ?</string>
@@ -451,7 +372,6 @@
     <string name="pref_network_microg_login_desc">ໃຊ້ microG ໃນການຢືນຢັນຕົວຕົນເມື່ອເຂົ້າສູ່ລະບົບ Google ເພື່ອໃຫ້ຂັ້ນຕອນງ່າຍຂຶ້ນ</string>
     <string name="set">ຕັ້ງຄ່າ</string>
     <string name="disable">ປິດໃຊ້ງານ</string>
-    <string name="toast_proxy_disabled">ປິດໃຊ້ງານ Proxy ສຳເລັດແລ້ວ</string>
     <string name="pref_network_proxy_desc">ເບິ່ງ ແລະ ຈັດການການຕັ້ງຄ່າ Proxy</string>
     <string name="pref_common_advanced">ຂັ້ນສູງ</string>
     <string name="pref_updates_restrictions_title">ຂໍ້ຈຳກັດການອັບເດດອັດຕະໂນມັດ</string>
@@ -499,7 +419,6 @@
     <string name="details_your_review">ການຣີວິວຂອງທ່ານ</string>
     <string name="download_failed_storage">ພື້ນທີ່ຈັດເກັບຂໍ້ມູນບໍ່ພຽງພໍເພື່ອດາວໂຫຼດແອັບນີ້</string>
     <string name="exodus_report_history">ປະຫວັດເວີຊັນ</string>
-    <string name="exodus_history_version">%1$s (%2$s)</string>
     <plurals name="exodus_history_subtitle">
         <item quantity="other">%1$s • ຕົວຕິດຕາມ %2$d ຕົວ</item>
     </plurals>
