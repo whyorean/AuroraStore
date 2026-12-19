@@ -15,7 +15,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -23,17 +26,25 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
+import androidx.compose.ui.unit.dp
 import com.aurora.store.R
+import com.aurora.store.compose.composable.VersionChangeText
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.data.model.DownloadStatus
 import com.aurora.store.data.room.download.Download
 import com.aurora.store.data.room.update.Update
 import com.aurora.store.data.room.update.UpdateRefusal
+import java.text.NumberFormat
 
 @Composable
 fun AppUpdateItem(
@@ -41,7 +52,7 @@ fun AppUpdateItem(
     update: Update,
     download: Download? = null,
     isChecking: Boolean = false,
-    onClick: () -> Unit = {},
+    onClick: (() -> Unit)? = null,
     onUpdate: () -> Unit = {},
     onCancel: () -> Unit = {},
     onUnignore: (() -> Unit)? = null,
@@ -62,17 +73,32 @@ fun AppUpdateItem(
         0f
     }
 
+    val optionsLabel = stringResource(R.string.updates_more_options, update.displayName)
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick)
+            .then(
+                if (onClick != null) {
+                    Modifier.clickable(onClickLabel = optionsLabel, onClick = onClick)
+                } else {
+                    Modifier
+                }
+            )
             .padding(
                 horizontal = dimensionResource(R.dimen.spacing_medium),
                 vertical = dimensionResource(R.dimen.spacing_small)
             ),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(modifier = Modifier.requiredSize(dimensionResource(R.dimen.icon_size_medium))) {
+        Box(
+            modifier = Modifier
+                .requiredSize(dimensionResource(R.dimen.icon_size_medium))
+                .semantics {
+                    if (download?.status == DownloadStatus.DOWNLOADING) {
+                        progressBarRangeInfo = ProgressBarRangeInfo(progress / 100f, 0f..1f)
+                    }
+                }
+        ) {
             AnimatedAppIcon(
                 modifier = Modifier.requiredSize(dimensionResource(R.dimen.icon_size_medium)),
                 iconUrl = update.iconURL,
@@ -97,17 +123,25 @@ fun AppUpdateItem(
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
-            Text(
-                text = listOfNotNull(
-                    shownSize.takeIf { it > 0 }
-                        ?.let { Formatter.formatShortFileSize(LocalContext.current, it) },
-                    update.versionName
-                ).joinToString("  •  "),
-                style = MaterialTheme.typography.bodySmall,
+            VersionChangeText(
+                packageName = update.packageName,
+                versionName = update.versionName,
+                versionCode = update.versionCode,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
+                showVersionCodes = false,
+                prefix = shownSize.takeIf { it > 0 }
+                    ?.let { "${Formatter.formatShortFileSize(LocalContext.current, it)}  •  " },
+                maxLines = 1
             )
+            updateStatus(isChecking, download)?.let { status ->
+                Text(
+                    text = status,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.primary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
             if (refusal != null) {
                 Text(
                     text = stringResource(R.string.update_refused, stringResource(refusal.label)),
@@ -123,31 +157,59 @@ fun AppUpdateItem(
             }
         }
         Spacer(Modifier.width(dimensionResource(R.dimen.spacing_small)))
+        val slot = Modifier.widthIn(min = ACTION_MIN_WIDTH)
         when {
             onUnignore != null -> {
-                OutlinedButton(onClick = onUnignore) {
+                OutlinedButton(modifier = slot, onClick = onUnignore) {
                     Text(stringResource(R.string.action_unignore))
                 }
             }
 
             installing -> {
-                OutlinedButton(onClick = {}, enabled = false) {
+                OutlinedButton(modifier = slot, onClick = {}, enabled = false) {
                     Text(stringResource(R.string.action_installing))
                 }
             }
 
             inProgress -> {
-                OutlinedButton(onClick = onCancel) {
+                OutlinedButton(modifier = slot, onClick = onCancel) {
                     Text(stringResource(R.string.action_cancel))
                 }
             }
 
             else -> {
-                Button(onClick = onUpdate) {
+                Button(modifier = slot, onClick = onUpdate) {
                     Text(stringResource(R.string.action_update))
                 }
             }
         }
+        if (onClick != null) {
+            IconButton(onClick = onClick) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_more_vert),
+                    contentDescription = optionsLabel
+                )
+            }
+        }
+    }
+}
+
+private val ACTION_MIN_WIDTH = 96.dp
+
+@Composable
+private fun updateStatus(isChecking: Boolean, download: Download?): String? = when {
+    isChecking -> stringResource(R.string.preparing_to_download)
+    download == null || download.isFinished || download.isAwaitingInstall -> null
+    else -> when (download.status) {
+        DownloadStatus.QUEUED -> stringResource(R.string.status_queued)
+        DownloadStatus.PURCHASING -> stringResource(R.string.preparing_to_download)
+        DownloadStatus.DOWNLOADING -> stringResource(
+            R.string.details_downloading_percent,
+            NumberFormat.getPercentInstance(LocalLocale.current.platformLocale)
+                .format(download.progress / 100.0)
+        )
+        DownloadStatus.VERIFYING -> stringResource(R.string.verifying_downloads)
+        else -> null
     }
 }
 

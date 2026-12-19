@@ -112,6 +112,18 @@ interface InstalledAppMeta {
     val installer: String?
 }
 
+val SortFilterState.isFiltering: Boolean
+    get() = appTypes != SortFilterState().appTypes || installer != null
+
+fun <T : InstalledAppMeta> List<T>.applySearch(query: String): List<T> {
+    val needle = query.trim()
+    if (needle.isEmpty()) return this
+    return filter {
+        it.label.contains(needle, ignoreCase = true) ||
+            it.packageName.contains(needle, ignoreCase = true)
+    }
+}
+
 fun <T : InstalledAppMeta> List<T>.applyFilter(state: SortFilterState): List<T> {
     val typeFilter: (T) -> Boolean = when {
         state.appTypes.containsAll(listOf(AppType.USER, AppType.SYSTEM)) -> { _ -> true }

@@ -51,6 +51,7 @@ import com.aurora.store.compose.composable.PermissionUpdateWarningDialog
 import com.aurora.store.compose.composable.TooltipIconButton
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.TrackerUpdateWarningDialog
+import com.aurora.store.compose.composable.badgeText
 import com.aurora.store.compose.composable.collapsingBar
 import com.aurora.store.compose.composable.rememberShortWindowBarBehavior
 import com.aurora.store.compose.composition.LocalMessenger
@@ -198,6 +199,15 @@ fun MainScreen(
         }
     }
 
+    fun cancelUpdate(packageName: String) {
+        if (downloads.any { it.packageName == packageName && !it.isFinished }) {
+            checkingJobs.remove(packageName)
+            updatesViewModel.cancelDownload(packageName)
+        } else {
+            checkingJobs.remove(packageName)?.cancel()
+        }
+    }
+
     fun requestUpdate(request: UpdateRequest) {
         if (warnPermissions && request.update.newPermissions.isNotEmpty()) {
             permissionWarning = request
@@ -222,6 +232,10 @@ fun MainScreen(
             update = app,
             onDismiss = { appUpdateTarget = null },
             onUpdateWith = { accountId -> requestUpdate(UpdateRequest(app, accountId)) },
+            onUpdate = { requestUpdate(UpdateRequest(app)) },
+            onCancel = { cancelUpdate(app.packageName) },
+            inProgress = app.packageName in checkingJobs ||
+                downloads.any { it.packageName == app.packageName && !it.isFinished },
             onNavigateTo = { destination ->
                 appUpdateTarget = null
                 onNavigateTo(destination)
@@ -246,7 +260,7 @@ fun MainScreen(
                             badge = {
                                 if (notificationCount > 0) {
                                     Badge(modifier = Modifier.clearAndSetSemantics {}) {
-                                        Text("$notificationCount")
+                                        Text(badgeText(notificationCount))
                                     }
                                 }
                             }
@@ -273,7 +287,7 @@ fun MainScreen(
                             badge = {
                                 if (activeDownloads > 0) {
                                     Badge(modifier = Modifier.clearAndSetSemantics {}) {
-                                        Text("$activeDownloads")
+                                        Text(badgeText(activeDownloads))
                                     }
                                 }
                             }
@@ -335,7 +349,7 @@ fun MainScreen(
                                                 contentDescription = badgeLabel
                                             }
                                         ) {
-                                            Text("$updateCount")
+                                            Text(badgeText(updateCount))
                                         }
                                     }
                                 ) {
@@ -427,17 +441,7 @@ fun MainScreen(
                                     messenger.show(skipped.joinToString("\n"))
                                 }
                             },
-                            onCancelUpdate = { packageName ->
-                                if (downloads.any {
-                                        it.packageName == packageName && !it.isFinished
-                                    }
-                                ) {
-                                    checkingJobs.remove(packageName)
-                                    updatesViewModel.cancelDownload(packageName)
-                                } else {
-                                    checkingJobs.remove(packageName)?.cancel()
-                                }
-                            },
+                            onCancelUpdate = ::cancelUpdate,
                             onCancelAll = { packageNames ->
                                 packageNames.forEach { checkingJobs.remove(it)?.cancel() }
                                 updatesViewModel.cancelDownloads(packageNames)

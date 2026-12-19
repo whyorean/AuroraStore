@@ -22,6 +22,7 @@ import com.aurora.store.compose.ui.commons.InstalledAppMeta
 import com.aurora.store.compose.ui.commons.SortFilterPrefKeys
 import com.aurora.store.compose.ui.commons.SortFilterState
 import com.aurora.store.compose.ui.commons.applyFilter
+import com.aurora.store.compose.ui.commons.applySearch
 import com.aurora.store.compose.ui.commons.applySort
 import com.aurora.store.compose.ui.commons.loadSortFilterState
 import com.aurora.store.compose.ui.commons.save
@@ -40,10 +41,13 @@ import javax.inject.Inject
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.launch
 
@@ -67,6 +71,12 @@ class InstalledViewModel @Inject constructor(
 
     private val _metadata = MutableStateFlow<Map<String, InstalledAppMeta>>(emptyMap())
     val metadata = _metadata.asStateFlow()
+
+    private val _query = MutableStateFlow("")
+    val query = _query.asStateFlow()
+
+    private val _listed = MutableStateFlow<List<String>>(emptyList())
+    val listed = _listed.asStateFlow()
 
     /**
      * Enumerates installed packages and resolves per-package metadata used for sorting
@@ -104,13 +114,24 @@ class InstalledViewModel @Inject constructor(
         packages
     }
 
-    @OptIn(ExperimentalCoroutinesApi::class)
-    val apps: Flow<PagingData<App>> = _state
-        .flatMapLatest { state ->
-            val filteredSorted = enrichedPackages.await().applyFilter(state).applySort(state)
+    @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
+    val apps: Flow<PagingData<App>> = combine(
+        _state,
+        _query.debounce(SEARCH_DEBOUNCE_MS)
+    ) { state, query -> state to query }
+        .flatMapLatest { (state, query) ->
+            val filteredSorted = enrichedPackages.await()
+                .applyFilter(state)
+                .applySearch(query)
+                .applySort(state)
+            _listed.value = filteredSorted.map { it.packageName }
             pagerFor(filteredSorted.chunked(GenericPagingSource.DEFAULT_PAGE_SIZE))
         }
         .cachedIn(viewModelScope)
+
+    fun search(query: String) {
+        _query.value = query
+    }
 
     private fun pagerFor(chunks: List<List<InstalledAppMeta>>): Flow<PagingData<App>> =
         manualPager(pageSize = GenericPagingSource.DEFAULT_PAGE_SIZE) { page ->
@@ -126,9 +147,24 @@ class InstalledViewModel @Inject constructor(
             PageResult(mergeWithLocal(chunk, fromPlay), hasMore = page < chunks.size)
         }.flow
 
-    fun favourite(apps: List<App>) {
+    fun favourite(packageNames: Collection<String>, loaded: List<App>) {
+        val byName = loaded.associateBy { it.packageName }
         viewModelScope.launch(Dispatchers.IO) {
-            favouriteDao.insertAll(apps.map { Favourite.fromApp(it, Favourite.Mode.MANUAL) })
+            val local = enrichedPackages.await().associateBy { it.packageName }
+            favouriteDao.insertAll(
+                packageNames.mapNotNull { name ->
+                    byName[name]?.let { Favourite.fromApp(it, Favourite.Mode.MANUAL) }
+                        ?: local[name]?.let {
+                            Favourite(
+                                packageName = name,
+                                displayName = it.label,
+                                iconURL = String(),
+                                added = System.currentTimeMillis(),
+                                mode = Favourite.Mode.MANUAL
+                            )
+                        }
+                }
+            )
         }
     }
 
@@ -164,6 +200,8 @@ class InstalledViewModel @Inject constructor(
     }
 
     companion object {
+        private const val SEARCH_DEBOUNCE_MS = 300L
+
         private val PREF_KEYS = SortFilterPrefKeys(
             sortBy = Preferences.PREFERENCE_INSTALLED_SORT_BY,
             sortOrder = Preferences.PREFERENCE_INSTALLED_SORT_ORDER,

@@ -13,6 +13,7 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -24,12 +25,14 @@ import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -78,6 +81,9 @@ fun AppUpdateSheet(
     onDismiss: () -> Unit,
     onNavigateTo: (Destination) -> Unit = {},
     onUpdateWith: (accountId: String) -> Unit = {},
+    onUpdate: (() -> Unit)? = null,
+    onCancel: () -> Unit = {},
+    inProgress: Boolean = false,
     viewModel: AppUpdateViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
@@ -95,155 +101,188 @@ fun AppUpdateSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-        ) {
-            AppHeader(
-                update = update,
-                onShowDetails = {
-                    onNavigateTo(Destination.AppDetails(update.packageName))
-                    onDismiss()
-                }
-            )
-
-            if (update.changelog.isNotEmpty()) {
-                ChangelogSection(html = update.changelog)
-            }
-
-            SheetDivider()
-
-            Text(
-                text = stringResource(R.string.update_sheet_stop_header),
-                style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+        Column(modifier = Modifier.fillMaxWidth()) {
+            Column(
                 modifier = Modifier
-                    .padding(
-                        horizontal = dimensionResource(R.dimen.spacing_large),
-                        vertical = dimensionResource(R.dimen.spacing_xsmall)
-                    )
-                    .semantics { heading() }
-            )
+                    .fillMaxWidth()
+                    .weight(1F, fill = false)
+                    .verticalScroll(rememberScrollState())
+            ) {
+                AppHeader(
+                    update = update,
+                    onShowDetails = {
+                        onNavigateTo(Destination.AppDetails(update.packageName))
+                        onDismiss()
+                    }
+                )
 
-            Item(
-                label = stringResource(R.string.action_ignore_version, update.versionName),
-                description = stringResource(R.string.action_ignore_version_desc),
-                onClick = {
-                    viewModel.ignoreVersion(update.packageName, update.versionCode)
-                    messenger.show(
-                        message = resources.getString(
-                            R.string.ignored_version_snackbar,
-                            update.displayName,
-                            update.versionName
-                        ),
-                        actionLabel = undo
-                    ) { viewModel.unignore(update.packageName) }
-                    onDismiss()
+                if (update.changelog.isNotEmpty()) {
+                    ChangelogSection(html = update.changelog)
                 }
-            )
 
-            Item(
-                label = stringResource(R.string.action_ignore_all),
-                description = stringResource(R.string.action_ignore_all_desc),
-                onClick = {
-                    viewModel.ignoreAllUpdates(update.packageName)
-                    messenger.show(
-                        message = resources.getString(
-                            R.string.ignored_all_snackbar,
-                            update.displayName
-                        ),
-                        actionLabel = undo
-                    ) { viewModel.unignore(update.packageName) }
-                    onDismiss()
-                }
-            )
+                SheetDivider()
 
-            if (isBlacklisted) {
-                Item(
-                    label = stringResource(R.string.action_whitelist),
-                    onClick = {
-                        messenger.show(
-                            if (viewModel.unhide(update)) {
-                                resources.getString(
-                                    R.string.shown_again_snackbar,
-                                    update.displayName
-                                )
-                            } else {
-                                resources.getString(R.string.toast_blacklist_unreadable)
-                            }
+                Text(
+                    text = stringResource(R.string.update_sheet_stop_header),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier
+                        .padding(
+                            horizontal = dimensionResource(R.dimen.spacing_large),
+                            vertical = dimensionResource(R.dimen.spacing_xsmall)
                         )
+                        .semantics { heading() }
+                )
+
+                Item(
+                    label = stringResource(R.string.action_ignore_version, update.versionName),
+                    description = stringResource(R.string.action_ignore_version_desc),
+                    onClick = {
+                        viewModel.ignoreVersion(update.packageName, update.versionCode)
+                        messenger.show(
+                            message = resources.getString(
+                                R.string.ignored_version_snackbar,
+                                update.displayName,
+                                update.versionName
+                            ),
+                            actionLabel = undo
+                        ) { viewModel.unignore(update.packageName) }
                         onDismiss()
                     }
                 )
-            } else {
+
                 Item(
-                    label = stringResource(R.string.action_blacklist_add),
-                    description = stringResource(R.string.action_hide_desc),
+                    label = stringResource(R.string.action_ignore_all),
+                    description = stringResource(R.string.action_ignore_all_desc),
                     onClick = {
-                        if (viewModel.hide(update.packageName)) {
+                        viewModel.ignoreAllUpdates(update.packageName)
+                        messenger.show(
+                            message = resources.getString(
+                                R.string.ignored_all_snackbar,
+                                update.displayName
+                            ),
+                            actionLabel = undo
+                        ) { viewModel.unignore(update.packageName) }
+                        onDismiss()
+                    }
+                )
+
+                if (isBlacklisted) {
+                    Item(
+                        label = stringResource(R.string.action_whitelist),
+                        onClick = {
                             messenger.show(
-                                message = resources.getString(
-                                    R.string.hidden_snackbar,
-                                    update.displayName
-                                ),
-                                actionLabel = undo
-                            ) { viewModel.unhide(update, restore = true) }
-                        } else {
-                            messenger.show(resources.getString(R.string.toast_blacklist_unreadable))
+                                if (viewModel.unhide(update)) {
+                                    resources.getString(
+                                        R.string.shown_again_snackbar,
+                                        update.displayName
+                                    )
+                                } else {
+                                    resources.getString(R.string.toast_blacklist_unreadable)
+                                }
+                            )
+                            onDismiss()
                         }
-                        onDismiss()
-                    }
-                )
-            }
-
-            // Per-app update override: only meaningful with more than one account. The primary
-            // update button keeps using the default (or the app's existing binding).
-            if (accounts.size > 1) {
-                SheetDivider()
-
-                AccountAccordion(
-                    expanded = showAccounts,
-                    onToggle = { showAccounts = !showAccounts },
-                    accounts = accounts,
-                    onSelect = { account ->
-                        onUpdateWith(account.id)
-                        onDismiss()
-                    }
-                )
-            }
-
-            SheetDivider()
-
-            Item(
-                label = stringResource(R.string.action_info),
-                onClick = {
-                    context.openInfo(update.packageName)
-                    onDismiss()
+                    )
+                } else {
+                    Item(
+                        label = stringResource(R.string.action_blacklist_add),
+                        description = stringResource(R.string.action_hide_desc),
+                        onClick = {
+                            if (viewModel.hide(update.packageName)) {
+                                messenger.show(
+                                    message = resources.getString(
+                                        R.string.hidden_snackbar,
+                                        update.displayName
+                                    ),
+                                    actionLabel = undo
+                                ) { viewModel.unhide(update, restore = true) }
+                            } else {
+                                messenger.show(
+                                    resources.getString(R.string.toast_blacklist_unreadable)
+                                )
+                            }
+                            onDismiss()
+                        }
+                    )
                 }
-            )
 
-            if (isPlayStoreInstalled) {
-                Item(
-                    label = stringResource(R.string.action_view_on_play),
-                    onClick = {
-                        context.openPlayStore(update.packageName)
-                        onDismiss()
-                    }
-                )
-            }
+                // Per-app update override: only meaningful with more than one account. The primary
+                // update button keeps using the default (or the app's existing binding).
+                if (accounts.size > 1) {
+                    SheetDivider()
 
-            if (PackageUtil.canUninstall(context, update.packageName)) {
+                    AccountAccordion(
+                        expanded = showAccounts,
+                        onToggle = { showAccounts = !showAccounts },
+                        accounts = accounts,
+                        onSelect = { account ->
+                            onUpdateWith(account.id)
+                            onDismiss()
+                        }
+                    )
+                }
+
                 SheetDivider()
 
                 Item(
-                    label = stringResource(R.string.action_uninstall),
-                    color = MaterialTheme.colorScheme.error,
+                    label = stringResource(R.string.action_info),
                     onClick = {
-                        AppInstaller.uninstall(context, update.packageName)
+                        context.openInfo(update.packageName)
                         onDismiss()
                     }
                 )
+
+                if (isPlayStoreInstalled) {
+                    Item(
+                        label = stringResource(R.string.action_view_on_play),
+                        onClick = {
+                            context.openPlayStore(update.packageName)
+                            onDismiss()
+                        }
+                    )
+                }
+
+                if (PackageUtil.canUninstall(context, update.packageName)) {
+                    SheetDivider()
+
+                    Item(
+                        label = stringResource(R.string.action_uninstall),
+                        color = MaterialTheme.colorScheme.error,
+                        onClick = {
+                            AppInstaller.uninstall(context, update.packageName)
+                            onDismiss()
+                        }
+                    )
+                }
+            }
+
+            if (onUpdate != null) {
+                HorizontalDivider()
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(
+                            horizontal = dimensionResource(R.dimen.spacing_medium),
+                            vertical = dimensionResource(R.dimen.spacing_small)
+                        )
+                ) {
+                    if (inProgress) {
+                        OutlinedButton(modifier = Modifier.fillMaxWidth(), onClick = onCancel) {
+                            Text(stringResource(R.string.action_cancel))
+                        }
+                    } else {
+                        Button(
+                            modifier = Modifier.fillMaxWidth(),
+                            onClick = {
+                                onUpdate()
+                                onDismiss()
+                            }
+                        ) {
+                            Text(stringResource(R.string.action_update))
+                        }
+                    }
+                }
             }
 
             Spacer(Modifier.navigationBarsPadding())

@@ -20,6 +20,7 @@ import androidx.compose.ui.text.Placeholder
 import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextOverflow
 import com.aurora.store.R
 import com.aurora.store.util.PackageUtil
 
@@ -30,25 +31,42 @@ fun VersionChangeText(
     versionCode: Long,
     modifier: Modifier = Modifier,
     style: TextStyle = MaterialTheme.typography.bodySmall,
-    color: Color = Color.Unspecified
+    color: Color = Color.Unspecified,
+    showVersionCodes: Boolean = true,
+    prefix: String? = null,
+    maxLines: Int = Int.MAX_VALUE
 ) {
     val context = LocalContext.current
-    val updateVersion = stringResource(R.string.version, versionName, versionCode)
-    val localVersion = stringResource(
-        R.string.version,
-        PackageUtil.getInstalledVersionName(context, packageName),
-        PackageUtil.getInstalledVersionCode(context, packageName)
-    )
+    val installedName = PackageUtil.getInstalledVersionName(context, packageName)
+    val updateVersion = if (showVersionCodes) {
+        stringResource(R.string.version, versionName, versionCode)
+    } else {
+        versionName
+    }
+    val localVersion = if (showVersionCodes) {
+        stringResource(
+            R.string.version,
+            installedName,
+            PackageUtil.getInstalledVersionCode(context, packageName)
+        )
+    } else {
+        installedName
+    }
     val arrowText = stringResource(R.string.version_change_to)
     Text(
         modifier = modifier,
         style = style,
         color = color,
+        maxLines = maxLines,
+        overflow = TextOverflow.Ellipsis,
         text = buildAnnotatedString {
-            append(localVersion)
-            append(" ")
-            appendInlineContent("iconId", arrowText)
-            append(" ")
+            prefix?.let { append(it) }
+            if (installedName.isNotBlank()) {
+                append(localVersion)
+                append(" ")
+                appendInlineContent("iconId", arrowText)
+                append(" ")
+            }
             append(updateVersion)
         },
         inlineContent = mapOf(

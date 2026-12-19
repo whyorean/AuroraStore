@@ -68,6 +68,7 @@
     <string name="action_buy">Buy for %1$s</string>
     <string name="action_cancel">"Cancel"</string>
     <string name="action_clear">"Clear"</string>
+    <string name="action_reset">Reset</string>
     <string name="action_discard">Discard</string>
     <string name="action_close">"Close"</string>
     <string name="action_done">Done</string>
@@ -79,6 +80,9 @@
     <string name="action_send_email">Send email</string>
     <string name="action_select">Select</string>
     <string name="action_deselect">Deselect</string>
+    <string name="action_select_all">Select all</string>
+    <string name="action_add_favourites">Add to favorites</string>
+    <string name="action_more_options">More options</string>
     <string name="action_clear_selection">Clear selection</string>
     <string name="action_export">"Export"</string>
     <string name="action_import">"Import"</string>
@@ -544,6 +548,7 @@
     <string name="updates_approval_header">Updates requiring approval</string>
     <string name="updates_approval_desc">These apps were not installed by Aurora. Updating them prompts to transfer app update ownership.</string>
     <string name="updates_app_details">Details</string>
+    <string name="updates_more_options">More options for %1$s</string>
     <string name="updates_ignored_header">Ignored</string>
     <string name="updates_ignored_desc">Aurora Store won\'t offer these updates until you stop ignoring them</string>
     <string name="updates_checking">Checking for updates…</string>
@@ -860,6 +865,7 @@
     <string name="status_verifying">Verifying</string>
     <string name="status_installing">Installing</string>
     <string name="status_installed">Installed</string>
+    <string name="download_uninstalled">Since uninstalled</string>
     <string name="status_awaiting_install">Waiting for confirmation</string>
 
     <!-- Notifications -->
@@ -975,6 +981,28 @@
 
     <!-- InstalledScreen sort / filter / group sheet -->
     <string name="installed_sort_filter">Sort and filter</string>
+    <string name="installed_sort_filter_on">Sort and filter, filters on</string>
+    <string name="installed_search_hint">Search your apps</string>
+    <plurals name="installed_count">
+        <item quantity="one">%1$d app</item>
+        <item quantity="other">%1$d apps</item>
+    </plurals>
+    <string name="installed_no_match">No apps match</string>
+    <plurals name="installed_uninstall_title">
+        <item quantity="one">Uninstall %1$d app?</item>
+        <item quantity="other">Uninstall %1$d apps?</item>
+    </plurals>
+    <plurals name="installed_uninstall_more">
+        <item quantity="one">and %1$d more</item>
+        <item quantity="other">and %1$d more</item>
+    </plurals>
+    <plurals name="installed_uninstall_skipped">
+        <item quantity="one">%1$d selected app is part of the system and can\'t be uninstalled.</item>
+        <item quantity="other">%1$d selected apps are part of the system and can\'t be uninstalled.</item>
+    </plurals>
+    <string name="installed_uninstall_each">Android asks you to confirm each one.</string>
+    <string name="installed_uninstall_none">Nothing to uninstall</string>
+    <string name="installed_no_match_desc">Try another search, or reset the search and filters.</string>
     <string name="installed_sort_by">Sort by</string>
     <string name="installed_sort_name">Name</string>
     <string name="installed_sort_date_installed">Date installed</string>

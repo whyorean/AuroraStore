@@ -174,7 +174,6 @@ fun UpdatesScreen(
                                 isChecking = update.packageName in checkingPackages,
                                 // Served from the Aurora OSS feed, not Play — there is
                                 // no app details page to open.
-                                onClick = {},
                                 onUpdate = { onRequestUpdate(update) },
                                 onCancel = { onCancelUpdate(update.packageName) }
                             )
@@ -262,7 +261,6 @@ fun UpdatesScreen(
                         ) { update ->
                             AppUpdateItem(
                                 update = update,
-                                onClick = {},
                                 onUnignore = { viewModel.unignore(update.packageName) }
                             )
                         }

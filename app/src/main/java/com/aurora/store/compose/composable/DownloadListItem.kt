@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
@@ -29,12 +30,33 @@ import com.aurora.store.compose.theme.colorGreen
 import com.aurora.store.data.model.DownloadStatus
 import com.aurora.store.data.room.download.Download
 import com.aurora.store.util.CommonUtil.getETAString
+import com.aurora.store.util.PackageUtil
 
 @Composable
 fun DownloadListItem(modifier: Modifier = Modifier, download: Download, onClick: () -> Unit = {}) {
     val context = LocalContext.current
 
-    val statusLine = stringResource(download.status.localized)
+    val installedVersionCode = remember(download.packageName, download.status) {
+        PackageUtil.getInstalledVersionCode(context, download.packageName)
+    }
+    val uninstalled = download.status == DownloadStatus.INSTALLED && installedVersionCode == 0L
+    val versionLabel = remember(download.packageName, download.versionCode, installedVersionCode) {
+        if (installedVersionCode == download.versionCode) {
+            PackageUtil.getInstalledVersionName(context, download.packageName)
+                .ifBlank { download.versionCode.toString() }
+        } else {
+            download.versionCode.toString()
+        }
+    }
+    val statusLine = listOfNotNull(
+        if (uninstalled) {
+            stringResource(R.string.download_uninstalled)
+        } else {
+            stringResource(download.status.localized)
+        },
+        versionLabel.takeIf { download.versionCode > 0 },
+        download.size.takeIf { it > 0 }?.let { Formatter.formatShortFileSize(context, it) }
+    ).joinToString(" • ")
     val tertiaryLine = if (download.failureReason != null) {
         download.failureReason
     } else if (download.status in DownloadStatus.running) {
@@ -68,42 +90,49 @@ fun DownloadListItem(modifier: Modifier = Modifier, download: Download, onClick:
                 progress = download.progress.toFloat()
             )
         },
-        trailing = when (download.status) {
-            DownloadStatus.COMPLETED, DownloadStatus.INSTALLED -> {
-                {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_check),
-                        contentDescription = null,
-                        tint = colorGreen
-                    )
-                }
-            }
+        trailing = when {
+            uninstalled -> null
 
-            DownloadStatus.FAILED -> {
-                {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_disclaimer),
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.error
-                    )
-                }
-            }
-
-            DownloadStatus.CANCELLED -> {
-                {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_cancel),
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            }
-
-            else -> {
-                null
-            }
+            else -> downloadMark(download.status)
         }
     )
+}
+
+@Composable
+private fun downloadMark(status: DownloadStatus): (@Composable () -> Unit)? = when (status) {
+    DownloadStatus.COMPLETED, DownloadStatus.INSTALLED -> {
+        {
+            Icon(
+                painter = painterResource(R.drawable.ic_check),
+                contentDescription = null,
+                tint = colorGreen
+            )
+        }
+    }
+
+    DownloadStatus.FAILED -> {
+        {
+            Icon(
+                painter = painterResource(R.drawable.ic_disclaimer),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.error
+            )
+        }
+    }
+
+    DownloadStatus.CANCELLED -> {
+        {
+            Icon(
+                painter = painterResource(R.drawable.ic_cancel),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+
+    else -> {
+        null
+    }
 }
 
 @PreviewWrapper(ThemePreviewProvider::class)
