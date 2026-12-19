@@ -4,9 +4,6 @@
     <string name="action_install">Įdiegti</string>
     <string name="about_bhim_summary">Paaukoti per UPI</string>
     <string name="about_bhim">BHIM - UPI</string>
-    <string name="about_bitcoin_bch_summary">Paaukoti per Bitcoin Cash (BCH)</string>
-    <string name="about_bitcoin_btc_summary">Paaukoti per Bitcoin (BTC)</string>
-    <string name="about_bitcoin_eth_summary">Paaukoti per Ethereum (ETH)</string>
     <string name="about_fdroid">F-Droid</string>
     <string name="about_gitlab">GitLab</string>
     <string name="about_telegram">Telegram</string>
@@ -15,7 +12,6 @@
     <string name="action_ignore">Nepaisyti</string>
     <string name="action_installing">Įdiegiama</string>
     <string name="action_next">Kitas</string>
-    <string name="action_ok">Gerai</string>
     <string name="action_open">Atverti</string>
     <string name="action_restart">Paleisti iš naujo</string>
     <string name="action_uninstall">Pašalinti</string>
@@ -30,7 +26,6 @@
     <string name="menu_terms">Paslaugų teikimo sąlygos</string>
     <string name="onboarding_title_welcome">Sveiki</string>
     <string name="onboarding_permission_installer">Diegimo programos leidimas</string>
-    <string name="pref_ui_layout">Išdėstymas</string>
     <string name="pref_ui_layout_tab">Pasirinkti numatytąją kortelę</string>
     <string name="purchase_no_file">Nepavyko gauti failų</string>
     <string name="tab_categories">Kategorijos</string>
@@ -67,9 +62,7 @@
     <string name="details_privacy">Privatumas</string>
     <string name="installer_status_failure_conflict">Yra konfliktuojantis paketas</string>
     <string name="installer_status_failure_incompatible">Nesuderinama programėlė</string>
-    <string name="pref_network_title">Darbas tinkle</string>
     <string name="onboarding_title_permissions">Leidimai</string>
-    <string name="pref_install_mode_title">Įdiegimo būdas</string>
     <string name="title_account_manager">Paskyros</string>
     <string name="title_apps">Programėlės</string>
     <string name="title_apps_games">Mano programėlės ir žaidimai</string>
@@ -232,7 +225,6 @@
     <string name="status_queued">Eilėje</string>
     <string name="status_unavailable">Neprieinama</string>
     <string name="about_wiki_summary">Raskite atsakymus į dažnai užduodamus klausimus (DUK), nesklandumų šalinimo žingsnius ir kt.</string>
-    <string name="pref_common_extra">Papildomai</string>
     <string name="session_installer_desc">Rekomenduojama, įtaisyta ir palaiko visas „Android“ versijas</string>
     <string name="status_downloading">Atsiunčiama</string>
     <string name="checking_updates">Tikrinama, ar yra atnaujinimų</string>

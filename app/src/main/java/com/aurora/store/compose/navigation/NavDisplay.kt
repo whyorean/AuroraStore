@@ -64,10 +64,10 @@ import com.aurora.store.compose.ui.onboarding.OnboardingScreen
 import com.aurora.store.compose.ui.preferences.NotificationPreferenceScreen
 import com.aurora.store.compose.ui.preferences.SettingsScreen
 import com.aurora.store.compose.ui.preferences.UIPreferenceScreen
+import com.aurora.store.compose.ui.preferences.accounts.AccountsPreferenceScreen
+import com.aurora.store.compose.ui.preferences.compatibility.CompatibilityPreferenceScreen
 import com.aurora.store.compose.ui.preferences.installation.InstallationPreferenceScreen
-import com.aurora.store.compose.ui.preferences.installation.InstallerScreen
 import com.aurora.store.compose.ui.preferences.language.LanguagePreferenceScreen
-import com.aurora.store.compose.ui.preferences.network.NetworkPreferenceScreen
 import com.aurora.store.compose.ui.preferences.security.SecurityPreferenceScreen
 import com.aurora.store.compose.ui.preferences.updates.SourceFiltersScreen
 import com.aurora.store.compose.ui.preferences.updates.UpdatesPreferenceScreen
@@ -228,8 +228,9 @@ fun NavDisplay(startDestination: NavKey) {
             Destination.Settings -> backstack.pushIfNew(Screen.Settings)
             Destination.InstallationPreference -> backstack.pushIfNew(Screen.InstallationPreference)
             Destination.LanguagePreference -> backstack.pushIfNew(Screen.LanguagePreference)
-            Destination.Installer -> backstack.pushIfNew(Screen.Installer)
-            Destination.NetworkPreference -> backstack.pushIfNew(Screen.NetworkPreference)
+            Destination.AccountsPreference -> backstack.pushIfNew(Screen.AccountsPreference)
+            Destination.CompatibilityPreference ->
+                backstack.pushIfNew(Screen.CompatibilityPreference)
             Destination.Dispenser -> backstack.pushIfNew(Screen.Dispenser)
             Destination.UIPreference -> backstack.pushIfNew(Screen.UIPreference)
             Destination.NotificationPreference -> backstack.pushIfNew(Screen.NotificationPreference)
@@ -333,9 +334,7 @@ fun NavDisplay(startDestination: NavKey) {
                 )
             }
 
-            entry<Screen.InstallationPreference> {
-                InstallationPreferenceScreen(onNavigateTo = ::navigate)
-            }
+            entry<Screen.InstallationPreference> { InstallationPreferenceScreen() }
 
             entry<Screen.LanguagePreference> {
                 LanguagePreferenceScreen(onNavigateTo = ::navigate)
@@ -385,10 +384,12 @@ fun NavDisplay(startDestination: NavKey) {
             entry<Screen.Favourite> { FavouriteScreen(onNavigateTo = ::navigate) }
             entry<Screen.Spoof> { SpoofScreen(onNavigateTo = ::navigate) }
             entry<Screen.Dispenser> { DispenserScreen() }
-            entry<Screen.Installer> { InstallerScreen() }
             entry<Screen.Installed> { InstalledScreen(onNavigateTo = ::navigate) }
             entry<Screen.Settings> { SettingsScreen(onNavigateTo = ::navigate) }
-            entry<Screen.NetworkPreference> { NetworkPreferenceScreen(onNavigateTo = ::navigate) }
+            entry<Screen.AccountsPreference> { AccountsPreferenceScreen(onNavigateTo = ::navigate) }
+            entry<Screen.CompatibilityPreference> {
+                CompatibilityPreferenceScreen(onNavigateTo = ::navigate)
+            }
             entry<Screen.UIPreference> { UIPreferenceScreen() }
             entry<Screen.NotificationPreference> { NotificationPreferenceScreen() }
             entry<Screen.UpdatesPreference> { UpdatesPreferenceScreen(onNavigateTo = ::navigate) }

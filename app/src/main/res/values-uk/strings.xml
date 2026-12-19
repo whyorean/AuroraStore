@@ -50,7 +50,6 @@
     <string name="action_post">Опублікувати</string>
     <string name="action_pending">Очікує</string>
     <string name="action_open">Відкрити</string>
-    <string name="action_ok">Гаразд</string>
     <string name="action_next">Далі</string>
     <string name="action_leave">Залишити</string>
     <string name="action_later">Пізніше</string>
@@ -80,11 +79,8 @@
     <string name="about_gitlab">GitLab</string>
     <string name="about_fdroid_summary">Завантажити Aurora Store з F-Droid.</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth_summary">Допомогти через Ethereum (ETH)</string>
     <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_btc_summary">Допомогти через Bitcoin (BTC)</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_bch_summary">Допомогти через Bitcoin Cash (BCH)</string>
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
     <string name="about_bhim_summary">Допомогти через UPI</string>
     <string name="about_bhim">BHIM - UPI</string>
@@ -115,10 +111,7 @@
     <string name="pref_ui_no_for_you_desc">Показувати сторінки для вас на головному екрані</string>
     <string name="pref_ui_no_for_you">Персоналізовані сторінки</string>
     <string name="pref_ui_layout_tab">Оберіть типову вкладку</string>
-    <string name="pref_ui_layout">Макет</string>
     <string name="pref_ui_title">Зовнішній вигляд</string>
-    <string name="pref_network_title">Мережа</string>
-    <string name="pref_install_mode_title">Спосіб установлення</string>
     <string name="pref_install_mode_session">Установлювач Android</string>
     <string name="pref_install_mode_services">Сервіси Aurora (застарілі)</string>
     <string name="pref_install_mode_root">Root-установлювач</string>
@@ -158,7 +151,6 @@
     <string name="filter_review_critical">Критичні</string>
     <string name="pref_filter_fdroid_title">Фільтрувати застосунки з F-Droid</string>
     <string name="pref_filter_fdroid_summary">Не перевіряти оновлення для застосунків, встановлених з F-Droid</string>
-    <string name="pref_common_extra">Додаткові</string>
     <string name="toast_aas_token_failed">Не вдалося створити токен AAS</string>
     <string name="toast_rated_failed">Не вдалося надіслати оцінку</string>
     <string name="toast_rated_success">Оцінено, може знадобитися деякий час для показу</string>
@@ -337,8 +329,6 @@
     <string name="pref_network_proxy_desc">Перегляд та керування налаштуваннями проксі</string>
     <string name="pref_updates_restrictions_battery">Коли акумулятор не розряджений</string>
     <string name="verification_failed">Не вдалося перевірити завантажені файли</string>
-    <string name="pref_common_advanced">Розширені</string>
-    <string name="pref_updates_app_source">Джерело застосунку</string>
     <string name="app_info_downloads">Завантаження</string>
     <plurals name="permissions_requested">
         <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> дозволи</item>
@@ -443,8 +433,6 @@
     <string name="installed_filter_all">Усі</string>
     <string name="installed_updated_at">Оновлено <xliff:g id="when">%1$s</xliff:g></string>
     <string name="download_failed_storage">Недостатньо місця в пам’яті для завантаження цього застосунку</string>
-    <string name="installer_fallback_session">Вибраний встановлювач недоступний, замість нього використовується стандартний.</string>
-    <string name="title_security">Безпека</string>
     <string name="app_lock_title">Блокування застосунку</string>
     <string name="app_lock_summary">Вимагати біометричну автентифікацію або блокування екрана для відкриття Aurora Store.</string>
     <string name="app_lock_no_credential">Спочатку встановіть блокування екрана (PIN-код, графічний ключ, пароль або біометричні дані) на своєму пристрої.</string>
@@ -605,7 +593,6 @@
     <string name="toast_spoof_import_invalid">Некоректна конфігурація пристрою, відсутні або неправильно сформовані поля</string>
     <string name="toast_spoof_device_invalid">Активна підробка пристрою недійсна, повернуто до типової</string>
     <string name="session_rejected">Google Play продовжує відхиляти цей сеанс. Якщо ви використовуєте VPN, спробуйте інший сервер, а потім увійдіть знову.</string>
-    <string name="pref_ui_appearance">Вигляд</string>
     <string name="authentication_required_update_check">Для перевірки оновлень потрібен обліковий запис Google Play, який увійшов у систему; анонімні сеанси поки що не можна перевіряти масово.</string>
     <string name="action_unfavourite">Вилучити з улюбленого</string>
     <plurals name="installed_selected">

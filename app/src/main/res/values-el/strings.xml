@@ -4,7 +4,6 @@
     <string name="details_dev_email">Ηλεκτρονικό ταχυδρομείο</string>
     <string name="action_pending">Εκκρεμούν</string>
     <string name="action_open">Άνοιγμα</string>
-    <string name="action_ok">Εντάξει</string>
     <string name="action_next">Επόμενο</string>
     <string name="action_leave">Αποχώρηση</string>
     <string name="action_later">Αργότερα</string>
@@ -25,17 +24,14 @@
     <string name="about_telegram_summary">Γίνετε μέλος της ομάδας Υποστήριξης Aurora για συζητήσεις ή προτάσεις.</string>
     <string name="about_telegram">Telegram</string>
     <string name="about_paypal_summary">Δωρεά μέσω PayPal</string>
-    <string name="about_bitcoin_btc_summary">Δωρεά μέσω Bitcoin (BTC)</string>
     <string name="about_libera">Liberapay</string>
     <string name="about_gitlab_summary">Αποκτήστε τον πηγαίο κώδικα του Aurora Store από το Aurora OSS στο GitLab.</string>
     <string name="about_gitlab">GitLab</string>
     <string name="about_fdroid_summary">Αποκτήστε το Aurora Store μέσω του F-Droid.</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth_summary">Δωρεά μέσω Ethereum (ETH)</string>
     <string name="about_bitcoin_eth">Ethereum</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
     <string name="about_bitcoin_bch">Bitcοin Cash</string>
-    <string name="about_bitcoin_bch_summary">Δωρεά μέσω Bitcoin Cash (BCH)</string>
     <string name="about_bhim_summary">Δωρεά μέσω UPI</string>
     <string name="title_manual_download">Χειροκίνητη λήψη</string>
     <string name="title_download_manager">Λήψεις</string>
@@ -124,7 +120,6 @@
     <string name="pref_filter_fdroid_summary">Να μην γίνεται έλεγχος για ενημερώσεις εφαρμογών που εγκαταστάθηκαν από το F-Droid</string>
     <string name="pref_ui_layout_tab">Επιλέξτε προεπιλεγμένη καρτέλα</string>
     <string name="pref_install_delete_summary">Τα κατεβασμένα APK θα διαγραφούν αμέσως μετά την εγκατάσταση</string>
-    <string name="pref_network_title">Δικτύωση</string>
     <string name="pref_ui_title">Προσαρμογή</string>
     <string name="pref_ui_no_for_you_desc">Εμφάνιση σελίδων για εσάς στην αρχική οθόνη</string>
     <string name="tab_top_paid">Κορυφαίες επί πληρωμή</string>
@@ -133,13 +128,10 @@
     <string name="title_account_manager">Λογαριασμοί</string>
     <string name="pref_install_mode_services">Υπηρεσίες Aurora (Απαρχαιωμένο)</string>
     <string name="tab_for_you">Για εσάς</string>
-    <string name="pref_common_extra">Πρόσθετα</string>
     <string name="onboarding_welcome_select">Πώς είσαι;</string>
     <string name="pref_install_mode_native">Εγγενής εγκαταστάτης (Απαρχαιωμένος)</string>
     <string name="title_updates">Ενημερώσεις</string>
     <string name="pref_filter_fdroid_title">Φιλτράρετε εφαρμογές F-Droid</string>
-    <string name="pref_ui_layout">Διάταξη</string>
-    <string name="pref_install_mode_title">Μέθοδος εγκατάστασης</string>
     <string name="title_apps">Εφαρμογές</string>
     <string name="tab_top_free">Κορυφαίες δωρεάν</string>
     <string name="onboarding_permission_installer">Δικαίωμα εγκατάστασης</string>
@@ -347,7 +339,6 @@
     <string name="details_more_info">Περισσότερες πληροφορίες</string>
     <string name="details_more_target_api">Στόχοι</string>
     <string name="details_more_package_name">Όνομα πακέτου</string>
-    <string name="pref_updates_app_source">Πηγή εφαρμογής</string>
     <string name="select_app_for_details">Επιλέξτε μια εφαρμογή για περισσότερες λεπτομέρειες</string>
     <string name="action_filter_no_ads">Δεν υπάρχουν διαφημίσεις</string>
     <plurals name="exodus_report_trackers">
@@ -373,7 +364,6 @@
     <string name="permissions_required">Απαιτούνται δικαιώματα</string>
     <string name="details_more_content_rating">Αξιολόγηση περιεχομένου</string>
     <string name="preparing_to_install">Προετοιμασία για εγκατάσταση</string>
-    <string name="pref_common_advanced">Προχωρημένες</string>
     <string name="loading">Φόρτωση σε εξέλιξη</string>
     <string name="page">Σελίδα <xliff:g id="number">%1$d</xliff:g></string>
     <string name="action_retry">Επανάληψη</string>
@@ -386,7 +376,6 @@
     <string name="installed_sort_name">Όνομα</string>
     <string name="account_default">Προεπιλογή</string>
     <string name="account_remove">Αφαίρεση</string>
-    <string name="title_security">Ασφάλεια</string>
     <string name="pref_ui_theme">Θέμα</string>
     <string name="pref_theme_style_system">Βάσει συστήματος</string>
     <string name="pref_theme_style_light">Φωτεινό</string>
@@ -463,7 +452,6 @@
     <string name="permission_warning_title">Ζητήθηκαν νέα δικαιώματα</string>
     <string name="permission_warning_desc">Αυτή η ενημέρωση ζητά δικαιώματα που δεν διαθέτει η εγκατεστημένη έκδοση:</string>
     <string name="updates_app_details">Λεπτομέρειες</string>
-    <string name="pref_ui_appearance">Εμφάνιση</string>
     <string name="details_more_files">Αρχεία</string>
     <string name="manual_download_no_versions">Δεν βρέθηκαν γνωστές εκδόσεις</string>
     <string name="installed_sort_filter">Ταξινόμηση και φιλτράρισμα</string>

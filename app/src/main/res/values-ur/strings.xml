@@ -5,11 +5,8 @@
     <string name="about_bhim">بھیم - یو پی آئی</string>
     <string name="about_bhim_summary">UPI کے ذریعے عطیہ کریں</string>
     <string name="about_bitcoin_bch">بٹ کوائن کیش</string>
-    <string name="about_bitcoin_bch_summary">بٹ کوائن کیش (BCH) کے ذریعے عطیہ کریں</string>
     <string name="about_bitcoin_btc">بٹ کوائن</string>
-    <string name="about_bitcoin_btc_summary">بٹ کوائن (BTC) کے ذریعے عطیہ کریں</string>
     <string name="about_bitcoin_eth">ایتھریم</string>
-    <string name="about_bitcoin_eth_summary">ایتھرئم (ای ٹی ایچ) کے ذریعے عطیہ کریں</string>
     <string name="about_fdroid">ایف ڈروڈ</string>
     <string name="about_fdroid_summary">ایف ڈروڈ کے ذریعے ارورہ اسٹور حاصل کریں۔</string>
     <string name="about_xda_summary">بات چیت یا تجاویز کے لئے ارورہ اسٹور XDA تھریڈ دیکھیں۔</string>
@@ -81,7 +78,6 @@
     <string name="action_leave">چھوڑ دو</string>
     <string name="action_next">اگلا</string>
     <string name="action_request_analysis">نئے تجزیہ کی درخواست کریں</string>
-    <string name="action_ok">ٹھیک ہے</string>
     <string name="action_open">کھلا</string>
     <string name="action_pending">زیر التوا</string>
     <string name="action_post">پوسٹ</string>
@@ -171,7 +167,6 @@
     <string name="onboarding_permission_installer_legacy_desc">نامعلوم ذرائع سے ایپس کی تنصیب کی اجازت دیں</string>
     <string name="onboarding_permission_notifications">اطلاعات</string>
     <string name="onboarding_permission_notifications_desc">تنصیبات کی حیثیت سے متعلق اطلاعات بھیجیں</string>
-    <string name="pref_common_extra">ایکسٹرا</string>
     <string name="pref_filter_fdroid_summary">ایف ڈروڈ سے ڈاؤن لوڈ یا انسٹال کردہ ایپس کے لئے اپ ڈیٹس چیک نہ کریں</string>
     <string name="pref_filter_fdroid_title">فلٹر ایف ڈروڈ ایپس</string>
     <string name="pref_install_delete_summary">ڈاؤن لوڈ کردہ APKs انسٹالیشن کے فورا. بعد حذف کردیئے جائیں گے</string>
@@ -182,10 +177,8 @@
     <string name="pref_install_mode_root">روٹ انسٹالر</string>
     <string name="pref_install_mode_services">ارورہ سروسز (فرسودہ)</string>
     <string name="pref_install_mode_session">سیشن انسٹالر</string>
-    <string name="pref_install_mode_title">تنصیب کا طریقہ</string>
     <string name="pref_vending_version_title">گوگل پلے ورژن</string>
     <string name="pref_vending_version_device">ڈیفالٹ (ڈیوائس کنفیگ سے)</string>
-    <string name="pref_network_title">نیٹ ورکنگ</string>
     <string name="pref_network_proxy_url">پراکسی یو آر ایل</string>
     <string name="pref_network_proxy_url_message">پراکسی کے ذریعے تمام ڈیٹا کو منتقل کرنے کے لئے ایک درست پراکسی یو آر ایل درج کریں۔</string>
     <string name="pref_ui_title">تخصیص</string>
@@ -255,7 +248,6 @@
     <string name="failed_to_generate_session">سیشن پیدا نہیں کرسکا</string>
     <string name="verifying_new_session">نئے سیشن کی تصدیق کرنا</string>
     <string name="check_connectivity">انٹرنیٹ کنیکٹیویٹی چیک کریں</string>
-    <string name="pref_ui_layout">لے آؤٹ</string>
     <string name="no_apps_available">کوئی ایپس دستیاب نہیں ہے</string>
     <string name="session_installer_subtitle">بنڈل/اسپلٹ APKs کے لئے سیشن پر مبنی انسٹالر</string>
     <string name="session_installer_desc">تجویز کردہ ، ان بلٹ اور تمام Android ورژن کی حمایت کرتا ہے</string>

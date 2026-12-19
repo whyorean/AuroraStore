@@ -72,7 +72,7 @@ fun MicroGInstallerPrerequisiteDialog(onConfirm: () -> Unit = {}, onDismiss: () 
         onDismissRequest = onDismiss,
         confirmButton = {
             TextButton(onClick = onConfirm) {
-                Text(text = stringResource(R.string.action_ok))
+                Text(text = stringResource(R.string.microg_installer_use))
             }
         },
         dismissButton = {

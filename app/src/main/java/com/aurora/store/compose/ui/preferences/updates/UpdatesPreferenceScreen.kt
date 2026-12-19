@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
@@ -57,11 +56,12 @@ import com.aurora.extensions.isIgnoringBatteryOptimizations
 import com.aurora.extensions.isTAndAbove
 import com.aurora.store.R
 import com.aurora.store.compose.composable.CheckboxRow
+import com.aurora.store.compose.composable.PreferenceHeader
 import com.aurora.store.compose.composable.SwitchListItem
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.preview.ThemePreviewProvider
-import com.aurora.store.compose.ui.preferences.network.SingleChoiceDialog
+import com.aurora.store.compose.ui.preferences.SingleChoiceDialog
 import com.aurora.store.compose.ui.preferences.openAppNotificationSettings
 import com.aurora.store.data.installer.AppInstaller
 import com.aurora.store.data.model.UpdateMode
@@ -359,12 +359,7 @@ private fun ScreenContent(
                     )
                 }
             }
-            item { HorizontalDivider() }
-            item {
-                ListItem(headlineContent = {
-                    Text(stringResource(R.string.pref_updates_app_source))
-                })
-            }
+            item { PreferenceHeader(title = stringResource(R.string.pref_group_which_apps)) }
             item {
                 ListItem(
                     modifier = Modifier.clickable {
@@ -377,10 +372,6 @@ private fun ScreenContent(
                         Text(sourceFiltersSummary(filterAuroraOnly, installerCount))
                     }
                 )
-            }
-            item { HorizontalDivider() }
-            item {
-                ListItem(headlineContent = { Text(stringResource(R.string.pref_common_advanced)) })
             }
             item {
                 SwitchListItem(
@@ -402,17 +393,13 @@ private fun ScreenContent(
                 )
             }
             item {
-                SwitchListItem(
-                    title = stringResource(R.string.pref_updates_incompatible),
-                    summary = stringResource(R.string.pref_updates_incompatible_desc),
-                    checked = updatesExtended,
-                    onCheckedChange = { checked ->
-                        updatesExtended = checked
-                        context.save(PREFERENCE_UPDATES_EXTENDED, checked)
-                        onCheckUpdatesNow()
-                    }
+                ListItem(
+                    modifier = Modifier.clickable { onNavigateTo(Destination.Blacklist) },
+                    headlineContent = { Text(stringResource(R.string.title_blacklist_manager)) },
+                    supportingContent = { Text(stringResource(R.string.hidden_apps_desc)) }
                 )
             }
+            item { PreferenceHeader(title = stringResource(R.string.pref_group_before_updating)) }
             item {
                 SwitchListItem(
                     title = stringResource(R.string.pref_updates_warn_trackers),
@@ -432,6 +419,19 @@ private fun ScreenContent(
                     onCheckedChange = { checked ->
                         warnPermissions = checked
                         context.save(PREFERENCE_UPDATES_WARN_PERMISSIONS, checked)
+                    }
+                )
+            }
+            item { PreferenceHeader(title = stringResource(R.string.pref_group_more)) }
+            item {
+                SwitchListItem(
+                    title = stringResource(R.string.pref_updates_incompatible),
+                    summary = stringResource(R.string.pref_updates_incompatible_desc),
+                    checked = updatesExtended,
+                    onCheckedChange = { checked ->
+                        updatesExtended = checked
+                        context.save(PREFERENCE_UPDATES_EXTENDED, checked)
+                        onCheckUpdatesNow()
                     }
                 )
             }
@@ -533,9 +533,9 @@ private fun batteryExemptionRequest(context: Context): Intent = Intent(
  * match a preset are mapped to the nearest one for display via [selectedFrequencyIndex],
  * but the stored value is left untouched until the user actively picks a new option.
  */
-private val UPDATE_INTERVAL_HOURS = intArrayOf(3, 6, 12, 24, 72, 168, 360)
+internal val UPDATE_INTERVAL_HOURS = intArrayOf(3, 6, 12, 24, 72, 168, 360)
 
-private fun selectedFrequencyIndex(storedHours: Int): Int {
+internal fun selectedFrequencyIndex(storedHours: Int): Int {
     val exact = UPDATE_INTERVAL_HOURS.indexOf(storedHours)
     if (exact >= 0) return exact
     return UPDATE_INTERVAL_HOURS.indices.minBy { abs(UPDATE_INTERVAL_HOURS[it] - storedHours) }

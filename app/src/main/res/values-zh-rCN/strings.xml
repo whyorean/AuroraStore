@@ -56,7 +56,6 @@
     <string name="action_share">分享</string>
     <string name="action_search">搜索</string>
     <string name="action_post">发布</string>
-    <string name="action_ok">好的</string>
     <string name="action_restart">重启</string>
     <string name="action_install">安装</string>
     <string name="action_ignore">忽略</string>
@@ -81,11 +80,8 @@
     <string name="about_gitlab">GitLab</string>
     <string name="about_fdroid_summary">在 F-Droid 获取 Aurora Store。</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth_summary">通过以太坊 (ETH) 捐款</string>
     <string name="about_bitcoin_eth">以太坊</string>
-    <string name="about_bitcoin_btc_summary">通过比特币 (BTC) 捐款</string>
     <string name="about_bitcoin_btc">比特币</string>
-    <string name="about_bitcoin_bch_summary">通过比特币现金 (BCH) 捐款</string>
     <string name="about_bitcoin_bch">比特币现金</string>
     <string name="about_bhim_summary">通过 UPI 捐款</string>
     <string name="about_bhim">BHIM - UPI</string>
@@ -122,7 +118,6 @@
     <string name="tab_categories">类别</string>
     <string name="purchase_no_file">无法获得文件</string>
     <string name="pref_ui_title">定制</string>
-    <string name="pref_install_mode_title">安装方式</string>
     <string name="pref_install_mode_session">会话安装器</string>
     <string name="pref_install_mode_services">Aurora 服务（已废弃）</string>
     <string name="pref_install_mode_root">Root 安装器</string>
@@ -152,12 +147,9 @@
     <string name="installer_status_failure">安装失败</string>
     <string name="installer_service_misconfigured">配置 Aurora 服务并首先授予所有权限。</string>
     <string name="installer_service_unavailable">安装 Aurora 服务 1.09 或以上版本，或更改安装程序。</string>
-    <string name="pref_network_title">网络</string>
     <string name="pref_ui_no_for_you_desc">在主页展示 For You 页面</string>
     <string name="pref_ui_no_for_you">For You 页面</string>
     <string name="pref_ui_layout_tab">选择默认标签</string>
-    <string name="pref_ui_layout">布局</string>
-    <string name="pref_common_extra">附加</string>
     <string name="title_manual_download">手动下载</string>
     <string name="toast_aas_token_failed">无法生成 AAS 令牌</string>
     <string name="toast_rated_failed">提交评分失败</string>
@@ -336,8 +328,6 @@
     <string name="pref_updates_restrictions_idle">当设备闲置时</string>
     <string name="pref_updates_restrictions_battery">当电量不低时</string>
     <string name="verification_failed">验证已下载文件失败</string>
-    <string name="pref_common_advanced">高级</string>
-    <string name="pref_updates_app_source">应用来源</string>
     <string name="app_info_downloads">下载</string>
     <plurals name="permissions_requested">
         <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> 个权限</item>
@@ -433,8 +423,6 @@
     <string name="installed_filter_all">所有</string>
     <string name="installed_updated_at">更新于 <xliff:g id="when">%1$s</xliff:g></string>
     <string name="download_failed_storage">存储空间不足以下载此应用</string>
-    <string name="installer_fallback_session">所选的安装器不可用，改用默认安装器。</string>
-    <string name="title_security">安全</string>
     <string name="app_lock_title">应用锁</string>
     <string name="app_lock_summary">需要生物特征或屏幕锁身份认证来打开 Aurora 商店。</string>
     <string name="app_lock_no_credential">请先在设备上设置屏幕锁（PIN、图案、密码或生物特征）。</string>
@@ -568,7 +556,6 @@
     <string name="toast_spoof_import_invalid">无效的设备配置，字段缺失或畸形</string>
     <string name="toast_spoof_device_invalid">活跃的设备伪装无效，已退回到默认</string>
     <string name="session_rejected">Google Play 一直拒绝此会话。如果你正在使用 VPN，请尝试别的服务器，然后再次登录。</string>
-    <string name="pref_ui_appearance">外观</string>
     <string name="authentication_required_update_check">检查更新需要已登录的 Google Play 账户；匿名会话还无法批量检查。</string>
     <string name="action_unfavourite">从收藏中删除</string>
     <plurals name="installed_selected">

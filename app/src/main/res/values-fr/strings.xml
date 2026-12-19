@@ -21,7 +21,6 @@
     <string name="onboarding_welcome_select">Comment allez-vous ?</string>
     <string name="onboarding_title_welcome">Bienvenue</string>
     <string name="pref_filter_fdroid_title">Filtrer les applis provenant de F-Droid</string>
-    <string name="pref_install_mode_title">Mode d’installation</string>
     <string name="title_about">À propos</string>
     <string name="tab_trending">Tendances</string>
     <string name="title_apps_games">Mes applis et jeux</string>
@@ -37,11 +36,8 @@
     <string name="title_spoof_manager">Gestionnaire d’usurpations</string>
     <string name="toast_clipboard_copied">Copié dans le presse-papier</string>
     <string name="about_xda_summary">Consultez le fil de discussion d’Aurora Store sur XDA où vous trouverez discussions et suggestions.</string>
-    <string name="about_bitcoin_eth_summary">Faites un don avec Ethereum (ETH)</string>
     <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_btc_summary">Faites un don avec Bitcoin (BTC)</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_bch_summary">Faites un don avec Bitcoin Cash (BCH)</string>
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
     <string name="about_bhim_summary">Faites un don avec UPI</string>
     <string name="about_bhim">BHIM – UPI</string>
@@ -83,7 +79,6 @@
     <string name="action_post">Publier</string>
     <string name="action_pending">En attente</string>
     <string name="action_open">Ouvrir</string>
-    <string name="action_ok">Valider</string>
     <string name="action_next">Suivant</string>
     <string name="action_leave">Quitter</string>
     <string name="action_later">Plus tard</string>
@@ -152,12 +147,9 @@
     <string name="exodus_powered">Analyse propulsée par Exodus Privacy</string>
     <string name="exodus_no_tracker">Ne comprend aucun traqueur connu</string>
     <string name="download_queued">En attente</string>
-    <string name="pref_network_title">Mise en réseau</string>
     <string name="pref_ui_no_for_you">Pages « Pour vous »</string>
     <string name="pref_ui_no_for_you_desc">Afficher les pages « Pour vous » sur l’écran d’accueil</string>
     <string name="pref_ui_layout_tab">Choisir l’onglet par défaut</string>
-    <string name="pref_ui_layout">Disposition</string>
-    <string name="pref_common_extra">Autres options</string>
     <string name="title_manual_download">Téléchargement manuel</string>
     <string name="toast_aas_token_failed">Impossible de générer le jeton AAS</string>
     <string name="toast_rated_failed">Impossible de transmettre l’évaluation</string>
@@ -335,8 +327,6 @@
     <string name="pref_updates_restrictions_battery">Quand le niveau de la batterie est suffisant</string>
     <string name="pref_updates_restrictions_title">Restrictions des mises à jour automatiques</string>
     <string name="verification_failed">Échec de vérification des fichiers téléchargés</string>
-    <string name="pref_common_advanced">Avancé</string>
-    <string name="pref_updates_app_source">Source des applis</string>
     <string name="app_info_downloads">Téléchargements</string>
     <plurals name="permissions_requested">
         <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> autorisations</item>
@@ -438,8 +428,6 @@
     <string name="installed_updated_at">Mises à jour de <xliff:g id="when">%1$s</xliff:g></string>
     <string name="pref_theme_style_system">Thème du système</string>
     <string name="download_failed_storage">L’espace de stockage est insuffisant pour télécharger cette appli</string>
-    <string name="installer_fallback_session">Le programme d’installation choisi est inaccessible. Le programme d’installation par défaut sera utilisé.</string>
-    <string name="title_security">Sécurité</string>
     <string name="app_lock_title">Verrouillage d\'appli</string>
     <string name="app_lock_summary">Exige une authentification par biométrie ou par code d’accès pour ouvrir Aurora Store.</string>
     <string name="app_lock_no_credential">Définissez d’abord un verrouillage d’écran (code, schéma, mot de passe ou biométrie) sur votre appareil.</string>
@@ -573,7 +561,6 @@
     <string name="toast_spoof_import_invalid">La configuration du périphérique est invalide. Des champs manquent ou sont mal formés</string>
     <string name="toast_spoof_device_invalid">L’usurpation de l’appareil actif est invalide ; retour aux paramètres par défaut</string>
     <string name="session_rejected">Google Play refuse systématiquement cette session. Si vous utilisez un RPV/VPN, essayez un autre serveur, puis reconnectez-vous.</string>
-    <string name="pref_ui_appearance">Apparence</string>
     <string name="authentication_required_update_check">Pour vérifier la présence de mises à jour, une connexion à un compte Google Play est necessaire ; les sessions anonymes ne permettent pas encore d’effectuer des vérifications groupées.</string>
     <string name="permission_new">Nouvelle</string>
     <string name="details_play_listing">Sur Google Play</string>

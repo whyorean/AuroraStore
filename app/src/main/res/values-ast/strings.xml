@@ -20,14 +20,12 @@
     <string name="title_installation">Instalación</string>
     <string name="title_settings">Configuración</string>
     <string name="title_manual_download">Descarga manual</string>
-    <string name="pref_install_mode_title">Métodu d\'instalación</string>
     <string name="toast_clipboard_copied">Copióse nel cartafueyu</string>
     <string name="about_gitlab">GitLab</string>
     <string name="about_telegram">Telegram</string>
     <string name="filter_review_positive">Reseña positiva</string>
     <string name="about_xda">Foros de XDA</string>
     <string name="about_bhim_summary">Dona per UPI</string>
-    <string name="about_bitcoin_btc_summary">Dona per Bitcoin (BTC)</string>
     <string name="action_update">Anovar</string>
     <string name="action_update_all">Anovar too</string>
     <string name="details_beta_available">¿Quies xunite al programa Beta?</string>
@@ -44,9 +42,7 @@
     <string name="pref_ui_no_for_you">Páxines «Pa ti»</string>
     <string name="filter_review_one">Una estrella</string>
     <string name="pref_install_delete_title">Desaniciar los APKs dempués d\'instalales</string>
-    <string name="action_ok">D\'acuerdu</string>
     <string name="details_no_dependencies">Nun tien dependencies</string>
-    <string name="pref_ui_layout">Distribución</string>
     <string name="onboarding_permission_esa_desc">Pa guardar los ficheros d\'espansión d\'APK (OBBs) p\'aplicaciones y xuegos grandes.</string>
     <string name="toast_rated_success">Rated, it may take a while to show</string>
     <string name="installer_service_available">Los servicios d\'Aurora tán disponibles y yá se puen instalar.</string>
@@ -75,7 +71,6 @@
     <string name="details_free">De baldre</string>
     <string name="action_export">Esportar</string>
     <string name="details_permission">Permisos</string>
-    <string name="about_bitcoin_bch_summary">Dona per Bitcoin Cash (BCH)</string>
     <string name="about_bhim">BHIM - UPI</string>
     <string name="action_back">Atrás</string>
     <string name="action_open">Abrir</string>
@@ -93,7 +88,6 @@
     <string name="details_beta_description">You will see new features and bugs before the public does. Give your feedback to developers to help them improve.</string>
     <string name="details_beta_delay">El rexistru pue tardar un tiempu mas pues comprobar dempués l\'estáu.</string>
     <string name="details_changelog">Rexistru de cambeos</string>
-    <string name="about_bitcoin_eth_summary">Dona per Ethereum (ETH)</string>
     <string name="about_libera">Liberapay</string>
     <string name="action_grant">Conceder</string>
     <string name="about_xda_summary">Visita\'l filu d\'Aurora Store en XDA p\'aldericar o consiguir suxerencies.</string>
@@ -121,7 +115,6 @@
     <string name="onboarding_permission_installer_desc">Permite la instalación d\'aplicaciones dende Aurora Store</string>
     <string name="onboarding_permission_notifications">Avisos</string>
     <string name="onboarding_permission_notifications_desc">Unvia avisos rellacionaos col estáu de los procesos d\'instalación</string>
-    <string name="pref_common_extra">Configuración adicional</string>
     <string name="pref_install_mode_root">Instalador de superusuariu</string>
     <string name="pref_ui_no_for_you_desc">Amuesa les páxines «Pa ti» na pantalla d\'aniciu</string>
     <string name="purchase_no_file">Nun se pudieron consiguir los ficheros</string>
@@ -143,7 +136,6 @@
     <string name="exodus_progress">Comprobando los rastrexadores…</string>
     <string name="pref_install_mode_services">Servicios d\'Aurora (obsoletos)</string>
     <string name="pref_install_mode_session">Instalador de la sesión</string>
-    <string name="pref_network_title">Rede</string>
     <string name="pref_ui_layout_tab">Llingüeta predeterminada</string>
     <string name="download_progress">En descarga • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
     <string name="download_queued">Na cola</string>

@@ -5,9 +5,7 @@
     <string name="about_gitlab">GitLab</string>
     <string name="about_fdroid_summary">Iegūt Aurora Store no F-Droid.</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_btc_summary">Ziedot ar Bitcoin (BTC)</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_bch_summary">Ziedot ar Bitcoin Cash (BCH)</string>
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
     <string name="about_bhim_summary">Ziedot ar UPI</string>
     <string name="action_leave">Pamest</string>
@@ -31,7 +29,6 @@
     <string name="about_libera_summary">Kļūt par labvēli Liberapay</string>
     <string name="about_gitlab_summary">Iegūt Aurora Store pirmkodu no Aurora OSS GitLab.</string>
     <string name="details_dev_website">Tīmekļa vietne</string>
-    <string name="about_bitcoin_eth_summary">Ziedot ar Ethereum (ETH)</string>
     <string name="about_bitcoin_eth">Ethereum</string>
     <string name="about_telegram">Telegram</string>
     <string name="details_beta_available">Pievienoties beta programmai?</string>
@@ -111,7 +108,6 @@
     <string name="app_updater_service_notif_title">Lietotnes lejupielāde fonā</string>
     <string name="action_next">Nākamais</string>
     <string name="action_open">Atvērt</string>
-    <string name="action_ok">Labi</string>
     <string name="download_eta_calculating">Aprēķina</string>
     <string name="download_queued">Ierindota</string>
     <string name="details_changelog_unavailable">Nav izmaiņu žurnāla</string>
@@ -119,9 +115,7 @@
     <string name="details_dev_address">Adrese</string>
     <string name="download_none">Nav lejupielāžu</string>
     <string name="menu_disclaimer">Atruna</string>
-    <string name="pref_common_extra">Papildu</string>
     <string name="onboarding_permission_select">Aurora Store ir nepieciešamas šādas atļaujas</string>
-    <string name="pref_ui_layout">Izkārtojums</string>
     <string name="pref_ui_title">Pielāgošana</string>
     <string name="purchase_no_file">Nevarēja iegūt datnes</string>
     <string name="tab_top_charts">Top sadaļas</string>
@@ -160,7 +154,6 @@
     <string name="pref_install_mode_native">Iebūvētais uzstādītājs (novecojis)</string>
     <string name="pref_install_mode_root">Superlietotāja uzstādītājs</string>
     <string name="pref_install_mode_session">Sesijas uzstādītājs</string>
-    <string name="pref_install_mode_title">Uzstādīšanas veids</string>
     <plurals name="notification_updates_available">
         <item quantity="zero">Pieejami <xliff:g id="apps_count">%1$d</xliff:g> atjauninājumi</item>
         <item quantity="one">Pieejams <xliff:g id="apps_count">%1$d</xliff:g> atjauninājums</item>
@@ -194,7 +187,6 @@
     <string name="onboarding_permission_esa_desc">Lai saglabātu APK paplašināšanas datnes (OBB) lielām lietotnēm un spēlēm.</string>
     <string name="onboarding_permission_notifications">Paziņojumi</string>
     <string name="pref_filter_fdroid_title">Atsijāt F-Droid lietotnes</string>
-    <string name="pref_network_title">Tīklošana</string>
     <string name="toast_aas_token_failed">Nebija iespējams izveidot AAS piekļuves pilnvaru</string>
     <string name="toast_import_success">Ierīces uzstādījumi ir ievietoti</string>
     <string name="toast_import_failed">Nebija iespējams ievietot ierīces uzstādījumus</string>
@@ -335,8 +327,6 @@
     <string name="pref_updates_restrictions_idle">Kad ierīce ir dīkstāvē</string>
     <string name="pref_updates_restrictions_battery">Kad akumulators nav tukšs</string>
     <string name="verification_failed">Neizdevās lejupielādēto datņu apliecināšana</string>
-    <string name="pref_common_advanced">Papildu</string>
-    <string name="pref_updates_app_source">Lietotnes avots</string>
     <string name="app_info_downloads">Lejupielādes</string>
     <plurals name="permissions_requested">
         <item quantity="zero"><xliff:g id="number_of_permissions">%1$d</xliff:g> atļaujas</item>
@@ -392,8 +382,6 @@
     </plurals>
     <string name="source_filters_all">Atsijāt visus citus uzstādītājus</string>
     <string name="download_failed_storage">Nav pietiekami daudz vietas krātuvē, lai lejupielādētu šo lietotni</string>
-    <string name="installer_fallback_session">Izvēlētais uzstādītājs nav pieejams, tā vietā tiks izmantots noklusējuma uzstādītājs.</string>
-    <string name="title_security">Drošība</string>
     <string name="app_lock_title">Lietotnes aizslēgšana</string>
     <string name="app_lock_summary">Pieprasīt biometriju vai ekrāna aizslēgšanas autentificēšanos, lai atvērtu Aurora Store.</string>
     <string name="app_lock_no_credential">Vispirms ierīcē jāiestata ekrāna slēgšana (PIN, zīmējums, parole vai biometrija).</string>
@@ -556,7 +544,6 @@
     <string name="action_ignore_version">Izlaist versiju <xliff:g id="version_name">%1$s</xliff:g></string>
     <string name="action_unignore">Atcelt neņemšanu vērā</string>
     <string name="session_rejected">Google Play turpina noraidīt šo sesiju. Ja izmanto VPN, jāmēģina cits serveris, tad vēlreiz jāpiesakās.</string>
-    <string name="pref_ui_appearance">Izskats</string>
     <string name="microg_removed_auth_warning">microG vairs nav uzstādīta. Atkārtoti jāpalaiž iestatīšana, lai nodrošinātu plūdenu darbību.</string>
     <string name="manual_download_no_versions">Nav atrasta neviena zināma versija</string>
     <string name="manual_download_availability_warning">Dažas versijas var nebūt pieejamas lejupielādei vai būt nesaderīgas ar ierīci.</string>

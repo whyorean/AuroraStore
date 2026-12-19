@@ -2,13 +2,10 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="about_gitlab_summary">Obține codul sursă Aurora Store de la Aurora OSS pe GitLab.</string>
     <string name="about_libera_summary">Devino patron pe Liberapay</string>
-    <string name="about_bitcoin_btc_summary">Donează prin Bitcoin (BTC)</string>
     <string name="about_bhim_summary">Donează prin UPI</string>
     <string name="about_bitcoin_bch">Numerar Bitcoin</string>
     <string name="about_fdroid_summary">Obține Aurora Store prin intermediul F-Droid.</string>
     <string name="about_bhim">BHIM - UPI</string>
-    <string name="about_bitcoin_bch_summary">Donează prin Bitcoin Cash (BCH)</string>
-    <string name="about_bitcoin_eth_summary">Donează prin Ethereum (ETH)</string>
     <string name="about_paypal_summary">Donează prin PayPal</string>
     <string name="about_telegram_summary">Alătură-te grupului de suport Aurora pentru discuții sau sugestii.</string>
     <string name="about_xda_summary">Consultă forumul XDA Aurora Store pentru discuții sau sugestii.</string>
@@ -70,7 +67,6 @@
     <string name="action_leave">Ieși</string>
     <string name="action_next">Următorul</string>
     <string name="details_no_updates">Nu sunt disponibile actualizări</string>
-    <string name="action_ok">Bine</string>
     <string name="action_pending">În așteptare</string>
     <string name="download_completed">Descărcare finalizată</string>
     <string name="details_beta_description">Vei vedea noi caracteristici și bug-uri înainte ca publicul să o facă. Oferă feedback dezvoltatorilor pentru a-i ajuta să devină mai buni.</string>
@@ -120,7 +116,6 @@
     <string name="onboarding_permission_installer">Permisiune de instalare</string>
     <string name="onboarding_permission_notifications">Notificări</string>
     <string name="onboarding_permission_notifications_desc">Trimite notificări cu privire la starea instalărilor</string>
-    <string name="pref_common_extra">Extra</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
     <string name="about_bitcoin_eth">Ethereum</string>
     <string name="about_fdroid">F-Droid</string>
@@ -154,12 +149,9 @@
     <string name="app_updater_service_notif_title">Descărcare aplicațiilor în fundal</string>
     <string name="toast_clipboard_copied">Copiat în clipboard</string>
     <string name="pref_install_mode_session">Instalator sesiune</string>
-    <string name="pref_install_mode_title">Metoda de instalare</string>
-    <string name="pref_network_title">Rețea</string>
     <string name="session_good">Toate bune.</string>
     <string name="pref_ui_title">Personalizare</string>
     <string name="purchase_no_file">Nu s-au putut obține fișiere</string>
-    <string name="pref_ui_layout">Aspect</string>
     <string name="pref_ui_layout_tab">Selectează fila implicită</string>
     <string name="pref_ui_no_for_you_desc">Afișare Recomandări pe ecranul de pornire</string>
     <string name="pref_ui_no_for_you">Pagina de recomandări</string>
@@ -335,8 +327,6 @@
     <string name="pref_network_microg_login_desc">Autentifică-te folosind microG atunci când te conectezi la conturile Google, pentru un proces simplificat de conectare</string>
     <string name="pref_network_microg_login_title">Utilizează microG pentru a te conecta la conturi</string>
     <string name="set">Setează</string>
-    <string name="pref_common_advanced">Avansat</string>
-    <string name="pref_updates_app_source">Sursa aplicației</string>
     <string name="app_info_downloads">Descărcări</string>
     <plurals name="permissions_requested">
         <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> permisiuni</item>
@@ -388,8 +378,6 @@
     <string name="header_blacklist_selected">În lista neagră</string>
     <string name="header_blacklist_others">Altele</string>
     <string name="download_failed_storage">Nu este suficient spațiu de stocare pentru a descărca această aplicație</string>
-    <string name="installer_fallback_session">Programul de instalare ales nu este disponibil, se utilizează programul de instalare implicit.</string>
-    <string name="title_security">Securitate</string>
     <string name="app_lock_title">Blocare aplicație</string>
     <string name="app_lock_summary">Solicită autentificare biometrică sau deblocarea ecranului pentru a deschide Magazinul Aurora.</string>
     <string name="app_lock_no_credential">Configurează mai întâi o blocare a ecranului (cod PIN, model, parolă sau amprentă) pe dispozitiv.</string>
@@ -591,7 +579,6 @@
     <string name="toast_spoof_import_invalid">Configurație nevalidă a dispozitivului, câmpuri lipsă sau incorecte</string>
     <string name="toast_spoof_device_invalid">Falsificarea dispozitivului activ este nevalidă; s-a revenit la setările implicite</string>
     <string name="session_rejected">Google Play respinge în mod repetat această sesiune. Dacă folosești un VPN, încearcă un alt server, apoi conectează-te din nou.</string>
-    <string name="pref_ui_appearance">Aspect</string>
     <string name="authentication_required_update_check">Pentru a verifica dacă există actualizări, este necesar să ai un cont Google Play cu care să fii autentificat; sesiunile anonime nu permit încă verificarea în bloc.</string>
     <string name="action_unfavourite">Elimină din favorite</string>
     <plurals name="installed_selected">

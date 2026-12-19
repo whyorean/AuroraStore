@@ -24,10 +24,7 @@
     <string name="tab_categories">Kategorier</string>
     <string name="purchase_no_file">Kunde inte hämta filer</string>
     <string name="pref_ui_layout_tab">Välj standardflik</string>
-    <string name="pref_ui_layout">Layout</string>
     <string name="pref_ui_title">Anpassning</string>
-    <string name="pref_network_title">Nätverk</string>
-    <string name="pref_install_mode_title">Installationsmetod</string>
     <string name="pref_install_mode_session">Installationsprogrammet för Sessionen</string>
     <string name="pref_install_mode_services">Aurora-tjänster (Föråldrat)</string>
     <string name="pref_install_mode_root">Installationsprogrammet för Root</string>
@@ -102,7 +99,6 @@
     <string name="action_search">Sök</string>
     <string name="action_restart">Starta om</string>
     <string name="action_open">Öppna</string>
-    <string name="action_ok">Okej</string>
     <string name="action_next">Nästa</string>
     <string name="action_leave">Lämna</string>
     <string name="action_later">Senare</string>
@@ -128,11 +124,8 @@
     <string name="about_gitlab">GitLab</string>
     <string name="about_fdroid_summary">Hämta Aurora-butiken via F-Droid.</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth_summary">Donera via Ethereum (ETH)</string>
     <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_btc_summary">Donera via Bitcoin (BTC)</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_bch_summary">Donera via Bitcoin-pengar (BCH)</string>
     <string name="about_bitcoin_bch">Bitcoin-pengar</string>
     <string name="about_bhim_summary">Donera via UPI</string>
     <string name="about_bhim">BHIM - UPI</string>
@@ -160,7 +153,6 @@
     <string name="installer_service_misconfigured">Ställ in Aurora-tjänster och godkänn alla behörigheter först.</string>
     <string name="device_miui_description">Snälla, inaktivera MIUI-optimeringar för att tillåta installationer, annars kan du välja installationsprogrammet för Root eller Tjänster.</string>
     <string name="installer_am_unavailable">Installera app-hanteraren eller ändra på installationsprogrammet.</string>
-    <string name="pref_common_extra">Extra</string>
     <string name="pref_install_mode_am">Installationsprogrammet AM</string>
     <string name="pref_install_mode_native">Inbyggt installationsprogram (Föråldrat)</string>
     <string name="title_blacklist_manager">Hanterare av svartlista</string>
@@ -364,13 +356,11 @@
     <string name="pref_network_microg_login_title">Använd microG för att logga in på konton</string>
     <string name="pref_network_microg_login_desc">Autentisera med mikroG när du loggar in på Google konton för ett enklare inloggningsflöde</string>
     <string name="pref_network_proxy_desc">Visa och hantera proxykonfiguration</string>
-    <string name="pref_common_advanced">Avancerat</string>
     <string name="pref_updates_restrictions_title">Automatiska uppdateringsbegränsningar</string>
     <string name="pref_updates_restrictions_desc">Konfigurera enhetsbegränsningar för automatiserade uppdateringar</string>
     <string name="pref_updates_restrictions_metered">Endast på obevakade nätverk</string>
     <string name="pref_updates_restrictions_idle">När enheten är inaktiv</string>
     <string name="pref_updates_restrictions_battery">När batteriet inte är lågt</string>
-    <string name="pref_updates_app_source">Appkälla</string>
     <string name="verification_failed">Misslyckades med att verifiera nedladdade filer</string>
     <string name="select_app_for_details">Välj en app för mer detaljer</string>
     <string name="action_filter_no_ads">Ingen reklam</string>
@@ -413,7 +403,6 @@
         <item quantity="other">%1$s • %2$d spårare</item>
     </plurals>
     <string name="exodus_latest">Senaste</string>
-    <string name="title_security">Säkerhet</string>
     <string name="app_lock_title">Applås</string>
     <string name="app_lock_locked_message">Autentisering krävs för att komma åt Aurora Store</string>
     <string name="app_lock_unlock">Lås upp</string>
@@ -483,7 +472,6 @@
     <string name="installed_filter_installer">Installerad från</string>
     <string name="installed_filter_all">Alla</string>
     <string name="installed_updated_at">Uppdaterad <xliff:g id="when">%1$s</xliff:g></string>
-    <string name="installer_fallback_session">Det valda installationsprogrammet är inte tillgängligt. Standardinstallationsprogrammet används i stället.</string>
     <string name="app_lock_summary">Kräv biometrisk autentisering eller skärmlåsautentisering för att öppna Aurora Store.</string>
     <string name="app_lock_no_credential">Konfigurera först ett skärmlås (PIN-kod, mönster, lösenord eller biometrisk autentisering) på enheten.</string>
     <string name="app_lock_prompt_subtitle">Ange telefonens skärmlåsmönster, PIN-kod, lösenord eller fingeravtryck</string>
@@ -577,7 +565,6 @@
     <string name="toast_spoof_import_invalid">Ogiltig enhetskonfiguration; fält saknas eller är felaktigt utformade</string>
     <string name="toast_spoof_device_invalid">Förfalskning av aktiv enhet är ogiltig; återställd till standardvärde</string>
     <string name="session_rejected">Google Play avvisar upprepade gånger den här sessionen. Om du använder en VPN, prova en annan server och logga sedan in igen.</string>
-    <string name="pref_ui_appearance">Utseende</string>
     <string name="authentication_required_update_check">För att söka efter uppdateringar krävs ett inloggat Google Play-konto; anonyma sessioner kan ännu inte utföra sökningar i grupp.</string>
     <string name="action_unfavourite">Ta bort från favoriter</string>
     <plurals name="installed_selected">

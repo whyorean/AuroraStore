@@ -24,7 +24,6 @@
     <string name="action_post">Đăng</string>
     <string name="action_pending">Đang chờ</string>
     <string name="action_open">Mở</string>
-    <string name="action_ok">Được</string>
     <string name="action_next">Tiếp</string>
     <string name="action_leave">Thoát</string>
     <string name="action_join">Tham gia</string>
@@ -53,12 +52,9 @@
     <string name="about_gitlab">GitLab</string>
     <string name="about_fdroid_summary">Cài đặt Aurora Store qua F-Droid.</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth_summary">Ủng hộ bằng Ethereum (ETH)</string>
     <string name="about_bitcoin_eth">Ethereum</string>
     <string name="about_bhim">BHIM - UPI</string>
-    <string name="about_bitcoin_btc_summary">Ủng hộ bằng Bitcoin (BTC)</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_bch_summary">Ủng hộ bằng Bitcoin Cash (BCH)</string>
     <string name="about_bitcoin_bch">Tiền Bitcoin</string>
     <string name="about_bhim_summary">Ủng hộ bằng UPI</string>
     <string name="details_dev_website">Trang web</string>
@@ -88,8 +84,6 @@
     <string name="tab_categories">Thể loại</string>
     <string name="purchase_no_file">Không thể lấy được tệp</string>
     <string name="pref_ui_title">Tùy chỉnh</string>
-    <string name="pref_network_title">Kết nối mạng</string>
-    <string name="pref_install_mode_title">Phương thức cài đặt</string>
     <string name="pref_install_mode_session">Trình cài đặt phiên</string>
     <string name="pref_install_mode_services">Dịch vụ Aurora (Không dùng nữa)</string>
     <string name="pref_install_mode_root">Trình cài đặt root</string>
@@ -153,7 +147,6 @@
     <string name="details_more_about_app">Thêm về ứng dụng</string>
     <string name="details_gsf_dependent">Yêu cầu GSF</string>
     <string name="details_free">Miễn phí</string>
-    <string name="pref_common_extra">Thêm</string>
     <string name="toast_aas_token_failed">Không thể tạo Token AAS</string>
     <string name="toast_rated_failed">Không thể gửi đánh giá</string>
     <string name="toast_rated_success">Đã xếp hạng, có thể mất một lúc để hiển thị</string>
@@ -161,7 +154,6 @@
     <string name="pref_ui_no_for_you_desc">Hiển thị trang Cho bạn trên màn hình chính</string>
     <string name="pref_ui_no_for_you">Trang Cho Bạn</string>
     <string name="pref_ui_layout_tab">Chọn tab mặc định</string>
-    <string name="pref_ui_layout">Bố cục</string>
     <string name="toast_export_failed">Không thể xuất thiết lập thiết bị</string>
     <string name="toast_export_success">Đã xuất thiết lập thiết bị</string>
     <string name="app_updater_service_notif_text">Bật tải xuống ứng dụng trong nền</string>

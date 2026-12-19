@@ -2,9 +2,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="about_bitcoin_bch">Të holla Bitcoin</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_btc_summary">Dhuroni përmes Bitcoin (BTC)</string>
     <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_eth_summary">Dhuroni përmes Ethereum (ETH)</string>
     <string name="about_fdroid">F-Droid</string>
     <string name="about_fdroid_summary">Merreni Aurora Store-in përmes F-Droid-it.</string>
     <string name="about_gitlab">GitLab</string>
@@ -16,7 +14,6 @@
     <string name="about_xda">Forume XDA</string>
     <string name="about_gitlab_summary">Merrni kodin burim të Aurora Store-it prej Aurora OSS në GitLab.</string>
     <string name="about_bhim_summary">Dhuroni përmes UPI-t</string>
-    <string name="about_bitcoin_bch_summary">Dhuroni përmes Bitcoin Cash (BCH)</string>
     <string name="details_description">Përshkrim</string>
     <string name="details_dev_website">Sajt</string>
     <string name="details_dev_address">Adresë</string>
@@ -43,7 +40,6 @@
     <string name="action_later">Më vonë</string>
     <string name="action_leave">Ikni</string>
     <string name="action_next">Pasuesi</string>
-    <string name="action_ok">Ne rregull</string>
     <string name="action_open">Hape</string>
     <string name="action_pending">Pezull</string>
     <string name="action_post">Postoje</string>
@@ -120,7 +116,6 @@
     <string name="onboarding_permission_esa_desc">Për ruajtje kartelash zgjerimi APK (OBBs) për aplikacione &amp; lojëra të mëdha.</string>
     <string name="onboarding_permission_installer">Leje instaluesi</string>
     <string name="onboarding_permission_installer_desc">Lejo instalim aplikacionesh prej Shitores Aurora</string>
-    <string name="pref_common_extra">Ekstra</string>
     <string name="pref_filter_fdroid_summary">Mos kontrollo për përditësime për aplikacione të instaluar nga F-Droid</string>
     <string name="pref_filter_fdroid_title">Filtro aplikacione F-Droid</string>
     <string name="pref_install_delete_summary">APK-të e shkarkuara do të fshihen menjëherë pas instalimit</string>
@@ -129,10 +124,7 @@
     <string name="pref_install_mode_root">Instalues rrënjë</string>
     <string name="pref_install_mode_services">Shërbime Aurora (Nxjerrë nga përdorimi)</string>
     <string name="pref_install_mode_session">Instalues sesioni</string>
-    <string name="pref_install_mode_title">Metodë instalimi</string>
-    <string name="pref_network_title">Punim Në Rrjet</string>
     <string name="pref_ui_title">Përshtatje</string>
-    <string name="pref_ui_layout">Skemë</string>
     <string name="pref_ui_layout_tab">Përzgjidhni skedën parazgjedhje</string>
     <string name="pref_ui_no_for_you">Faqe “Për ju”</string>
     <string name="pref_ui_no_for_you_desc">Shfaq te skena e kreut faqe “Për ju”</string>
@@ -326,8 +318,6 @@
     <string name="pref_updates_restrictions_idle">Kur pajisja është e plogësht</string>
     <string name="verification_failed">S’u arrit të verifikohen kartelat e shkarkuara</string>
     <string name="app_info_downloads">Shkarkime</string>
-    <string name="pref_common_advanced">Të mëtejshme</string>
-    <string name="pref_updates_app_source">Burim aplikacioni</string>
     <string name="permission_required">Lyp leje</string>
     <string name="permissions_required">Lyp leje</string>
     <string name="set">Ujdiseni</string>
@@ -436,8 +426,6 @@
     <string name="pref_notification_disabled">Njoftimet janë të çaktivizuara</string>
     <string name="pref_notification_disabled_desc">Prekeni që të aktivizohen njoftime për Aurora Store</string>
     <string name="download_failed_storage">Hapësirë e pamjaftueshme depozitimi për shkarkimin e këtij aplikacioni</string>
-    <string name="installer_fallback_session">Instaluesi i zgjedhur s’është i përdorshëm, në vend të tij po përdoret instaluesi parazgjedhje.</string>
-    <string name="title_security">Siguri</string>
     <string name="app_lock_title">Kyçje aplikacioni</string>
     <string name="app_lock_summary">Lyp doemos mirëfilltësim biometrik, ose kyçje ekrani për hapjen e Aurora Store-it.</string>
     <string name="app_lock_no_credential">Së pari ujdisni në pajisjen tuaj kyçje ekrani (PIN, rregullsi, fjalëkalim apo mirëfilltësim biometrik).</string>
@@ -576,7 +564,6 @@
     <string name="permission_group_system">Sistem Android</string>
     <string name="permission_group_other">Tjetër</string>
     <string name="session_rejected">Google Play vazhdon të mos e pranojë këtë sesion. Nëse po përdorni një VPN, provoni një tjetër shërbyes, mandej ribëni hyrjen.</string>
-    <string name="pref_ui_appearance">Dukje</string>
     <string name="status_awaiting_install">Po pritet për ripohim</string>
     <string name="notification_install_prompt_pending">Prekeni, që të përfundojë instalimi</string>
     <string name="notification_none">S’ka ç’shihet këtu</string>

@@ -29,7 +29,6 @@
     <string name="tab_for_you">لك انت</string>
     <string name="tab_categories">الفئات</string>
     <string name="pref_ui_title">التخصيص</string>
-    <string name="pref_install_mode_title">طريقة التثبيت</string>
     <string name="pref_install_mode_session">مثبِّت الجلسة</string>
     <string name="pref_install_mode_services">خدمات Aurora (مهمل)</string>
     <string name="pref_install_mode_root">مثبِّت الجذر</string>
@@ -90,7 +89,6 @@
     <string name="action_restart">أعد تشغيل</string>
     <string name="action_pending">قيد الانتظار</string>
     <string name="action_open">افتح</string>
-    <string name="action_ok">حسناً</string>
     <string name="action_next">التالي</string>
     <string name="action_leave">غادر</string>
     <string name="action_later">لاحقًا</string>
@@ -142,22 +140,16 @@
     <string name="about_gitlab">جيت لاب</string>
     <string name="about_fdroid_summary">احصل على متجر Aurora عبر F-Droid.</string>
     <string name="about_fdroid">اف-درويد</string>
-    <string name="about_bitcoin_eth_summary">التبرع عن طريق الإيثريوم (ETH)</string>
     <string name="about_bitcoin_eth">الإيثريوم</string>
-    <string name="about_bitcoin_btc_summary">التبرع عن طريق بيتكوين (BTC)</string>
     <string name="about_bitcoin_btc">بيتكوين</string>
-    <string name="about_bitcoin_bch_summary">التبرع عبر بيتكوين كاش (BCH)</string>
     <string name="about_bitcoin_bch">بيتكوين كاش</string>
     <string name="about_bhim_summary">التبرع عبر UPI</string>
     <string name="title_updates">التحديثات</string>
     <string name="title_settings">الإعدادات</string>
     <string name="title_no_network">لا توجد شبكة</string>
-    <string name="pref_network_title">الشبكات</string>
     <string name="pref_ui_no_for_you_desc">عرض صفحات لك على الشاشة الرئيسية</string>
     <string name="pref_ui_no_for_you">صفحات لك</string>
     <string name="pref_ui_layout_tab">حدّد علامة التبويب الافتراضية</string>
-    <string name="pref_ui_layout">التخطيط</string>
-    <string name="pref_common_extra">الإضافات</string>
     <string name="title_manual_download">تنزيل يدوي</string>
     <string name="toast_aas_token_failed">تعذر توليد الرمز المميز ل AAS</string>
     <string name="toast_rated_failed">تعذر إرسال التقييم</string>
@@ -341,8 +333,6 @@
     <string name="pref_updates_restrictions_battery">عندما لا تكون البطارية منخفضة</string>
     <string name="pref_updates_restrictions_title">التحديثات التلقائية مقيدة</string>
     <string name="verification_failed">فشل في التحقق من الملفات المُنزلة</string>
-    <string name="pref_common_advanced">متقدّم</string>
-    <string name="pref_updates_app_source">مصدر التطبيق</string>
     <string name="app_info_downloads">التنزيلات</string>
     <plurals name="permissions_requested">
         <item quantity="zero"><xliff:g id="number_of_permissions">%1$d</xliff:g> الأذونات</item>
@@ -453,8 +443,6 @@
     <string name="installed_filter_all">الكل</string>
     <string name="installed_updated_at">حُدث <xliff:g id="when">%1$s</xliff:g></string>
     <string name="download_failed_storage">لا توجد مساحة تخزين كافية لتنزيل هذا التطبيق</string>
-    <string name="installer_fallback_session">المثبّت المختار غير متاح، يتم استخدام المثبّت الافتراضي بدلاً منه.</string>
-    <string name="title_security">الأمن</string>
     <string name="app_lock_title">قفل التطبيق</string>
     <string name="app_lock_summary">تتطلب الاستيثاق الحيوي أو قفل الشاشة لفتح متجر Aurora.</string>
     <string name="app_lock_no_credential">أعدَ قفل شاشة (رمز PIN، أو نمط، أو كلمة مرور، أو بصمة حيوية) على جهازك أولاً.</string>
@@ -603,7 +591,6 @@
         <item quantity="other">تحتاج %1$d تطبيق إلى %2$s، لكن المتاح هو %3$s فقط.</item>
     </plurals>
     <string name="authentication_required_update_check">البحث عن المستجدات يحتاج إلى حساب موقّع في \"غوغل بلاي\"، جلسات مجهولة لا يمكن التحقق منها بعد.</string>
-    <string name="pref_ui_appearance">المظهر</string>
     <string name="action_unfavourite">أزِل من المفضلات</string>
     <string name="download_version_unavailable">الإصدار %1$d غير متوفر لهذا الجهاز</string>
     <string name="download_signing_key_rotated">سجّل الدخول بحساب Google لتحديث هذا التطبيق: فقد تغيّر مفتاح التوقيع الخاص به، ولا تدعم التنزيلات المجهولة ذلك</string>

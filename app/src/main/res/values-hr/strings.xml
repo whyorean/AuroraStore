@@ -22,7 +22,6 @@
     <string name="action_post">Pošalji</string>
     <string name="action_pending">Na čekanju</string>
     <string name="action_open">Otvori</string>
-    <string name="action_ok">U redu</string>
     <string name="action_next">Sljedeće</string>
     <string name="action_leave">Napusti</string>
     <string name="action_later">Kasnije</string>
@@ -52,11 +51,8 @@
     <string name="about_gitlab">GitLab</string>
     <string name="about_fdroid_summary">Nabavi Aurora Store putem F-Droida.</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth_summary">Doniraj putem usluge Ethereum (ETH)</string>
     <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_btc_summary">Doniraj putem usluge Bitcoin (BTC)</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_bch_summary">Doniraj putem usluge Bitcoin Cash (BCH)</string>
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
     <string name="about_bhim_summary">Doniraj putem usluge UPI</string>
     <string name="about_bhim">BHIM – UPI</string>
@@ -87,8 +83,6 @@
     <string name="tab_categories">Kategorije</string>
     <string name="purchase_no_file">Neuspjelo dohvaćanje datoteka</string>
     <string name="pref_ui_title">Prilagođavanje</string>
-    <string name="pref_network_title">Umrežavanje</string>
-    <string name="pref_install_mode_title">Način instaliranja</string>
     <string name="pref_install_mode_session">Instalacija sesija</string>
     <string name="pref_install_mode_services">Aurora usluge (zastarjelo)</string>
     <string name="pref_install_mode_root">Administratorska instalacija</string>
@@ -157,8 +151,6 @@
     <string name="pref_ui_no_for_you_desc">Prikaži „Stranice za tebe” na početnom ekranu</string>
     <string name="pref_ui_no_for_you">Stranice za tebe</string>
     <string name="pref_ui_layout_tab">Odaberi standardnu karticu</string>
-    <string name="pref_ui_layout">Raspored</string>
-    <string name="pref_common_extra">Dodatno</string>
     <string name="toast_aas_token_failed">Neuspjelo generiranje AAS tokena</string>
     <string name="toast_rated_failed">Neuspjelo slanje ocjene</string>
     <string name="toast_rated_success">Ocjenjeno, može potrajati da bude vidljivo</string>
@@ -357,8 +349,6 @@
     <string name="details_more_target_api">Ciljevi</string>
     <string name="details_more_package_name">Ime paketa</string>
     <string name="details_more_content_rating">Dobna ocjena</string>
-    <string name="pref_common_advanced">Napredno</string>
-    <string name="pref_updates_app_source">Izvor aplikacije</string>
     <string name="verification_failed">Neuspjela provjera preuzetih datoteka</string>
     <string name="select_app_for_details">Odaberite aplikaciju za više detalja</string>
     <string name="action_filter_no_ads">Bez oglasa</string>

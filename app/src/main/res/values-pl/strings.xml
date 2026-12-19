@@ -31,7 +31,6 @@
     <string name="action_post">Wyślij</string>
     <string name="action_pending">Oczekujące</string>
     <string name="action_open">Otwórz</string>
-    <string name="action_ok">Okej</string>
     <string name="action_next">Następna</string>
     <string name="action_leave">Zrezygnuj</string>
     <string name="action_later">Później</string>
@@ -59,11 +58,8 @@
     <string name="about_gitlab">GitLab</string>
     <string name="about_fdroid_summary">Pobierz Aurora Store z repozytorium F-Droid.</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth_summary">Przekaż darowiznę za pomocą Ethereum (ETH)</string>
     <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_btc_summary">Przekaż darowiznę za pomocą Bitcoin (BTC)</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_bch_summary">Przekaż darowiznę za pomocą Bitcoin Cash (BCH)</string>
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
     <string name="about_bhim_summary">Przekaż darowiznę za pomocą UPI</string>
     <string name="about_bhim">BHIM - UPI</string>
@@ -100,7 +96,6 @@
     <string name="pref_filter_fdroid_title">Filtruj aplikacje F-Droid</string>
     <string name="pref_filter_fdroid_summary">Nie sprawdzaj aktualizacji dla aplikacji zainstalowanych z F-Droid</string>
     <string name="title_installation">Instalacja</string>
-    <string name="pref_install_mode_title">Metoda instalacji</string>
     <string name="pref_ui_title">Dostosowywanie</string>
     <string name="onboarding_permission_installer_desc">Zezwól na instalację aplikacji z Aurora Store</string>
     <string name="onboarding_permission_installer">Uprawnienia instalatora</string>
@@ -152,12 +147,9 @@
     <string name="details_permission">Uprawnienia</string>
     <string name="details_paid">Płatna</string>
     <string name="details_no_updates">Brak dostępnych aktualizacji</string>
-    <string name="pref_network_title">Sieć</string>
-    <string name="pref_common_extra">Dodatkowe</string>
     <string name="pref_ui_no_for_you">Strony dla Ciebie</string>
     <string name="pref_ui_no_for_you_desc">Wyświetl strony Dla Ciebie na ekranie głównym</string>
     <string name="pref_ui_layout_tab">Wybierz domyślną kartę</string>
-    <string name="pref_ui_layout">Układ</string>
     <string name="title_manual_download">Pobierz ręcznie</string>
     <string name="toast_rated_success">Oceniono (może upłynąć trochę czasu, zanim recenzja się pojawi)</string>
     <string name="toast_aas_token_failed">Nie można wygenerować tokena AAS</string>
@@ -337,8 +329,6 @@
     <string name="pref_updates_restrictions_battery">Gdy poziom baterii jest wysoki</string>
     <string name="verification_failed">Nie udało się zweryfikować pobranych plików</string>
     <string name="pref_network_microg_login_desc">Uwierzytelnij się za pomocą microG podczas logowania do kont Google, aby uprościć proces logowania</string>
-    <string name="pref_common_advanced">Zaawansowane</string>
-    <string name="pref_updates_app_source">Źródło aplikacji</string>
     <string name="app_info_downloads">Pobrane</string>
     <plurals name="permissions_requested">
         <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> uprawnień</item>
@@ -443,14 +433,12 @@
     <string name="updates_incompatible_desc">Te aktualizacje aplikacji systemowych nie są kompatybilne z tym systemem operacyjnym</string>
     <string name="source_filters_installers_header">Wykluczone instalatory</string>
     <string name="download_failed_storage">Za mało miejsca w pamięci urządzenia, aby pobrać tę aplikację</string>
-    <string name="installer_fallback_session">Wybrany instalator jest niedostępny, użyto domyślnego instalatora.</string>
     <string name="app_lock_summary">Wymagaj uwierzytelnienia biometrycznego lub odblokowania ekranu do otwarcia Aurora Store.</string>
     <string name="app_lock_title">Blokada aplikacji</string>
     <string name="app_lock_locked_message">Aby uzyskać dostęp do Aurora Store, wymagane jest uwierzytelnienie</string>
     <string name="app_lock_unlock">Odblokuj</string>
     <string name="app_lock_prompt_title">Odblokuj Aurora Store</string>
     <string name="app_lock_prompt_subtitle">Wprowadź wzór blokady ekranu, PIN, hasło lub użyj odcisku palca</string>
-    <string name="title_security">Bezpieczeństwo</string>
     <string name="app_lock_no_credential">Najpierw skonfiguruj blokadę ekranu (PIN, wzór, hasło lub dane biometryczne) na swoim urządzeniu.</string>
     <string name="notification_channel_alerts">Błędy i alerty</string>
     <string name="notification_group_alerts">Alerty</string>
@@ -595,7 +583,6 @@
     <string name="review_developer_reply">Odpowiedź od dewelopera</string>
     <string name="permission_group_system">System Android</string>
     <string name="permission_group_other">Inna</string>
-    <string name="pref_ui_appearance">Wygląd</string>
     <string name="toast_spoof_import_invalid">Nieprawidłowa konfiguracja urządzenia: brak wymaganych pól lub błędnie sformatowane pola</string>
     <string name="google_login_timeout">Google nie odpowiedział w wyznaczonym czasie. Zaloguj się ponownie.</string>
     <string name="toast_beta_left">Opuściłeś program beta</string>

@@ -2,10 +2,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="about_bhim_summary">UPI donacija</string>
     <string name="action_share">Deli</string>
-    <string name="about_bitcoin_bch_summary">Bitcoin Cash (BCH) donacija</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_btc_summary">Bitcoin (BTC) donacija</string>
-    <string name="about_bitcoin_eth_summary">Ethereum (ETH) donacija</string>
     <string name="about_fdroid">F-Droid</string>
     <string name="about_fdroid_summary">Namestite Aurora Store iz F-Droid.</string>
     <string name="about_gitlab">GitLab</string>
@@ -27,7 +24,6 @@
     <string name="action_join">Pridruži</string>
     <string name="action_later">Kasneje</string>
     <string name="action_next">Naslednji</string>
-    <string name="action_ok">V redu</string>
     <string name="action_open">Odpri</string>
     <string name="action_pending">V teku</string>
     <string name="action_post">Objavi</string>
@@ -119,7 +115,6 @@
     <string name="pref_install_mode_native">Izvorni namestitveni program (zastarelo)</string>
     <string name="pref_install_mode_root">Korenski namestitveni program</string>
     <string name="pref_install_mode_services">Aurora storitve (zastarelo)</string>
-    <string name="pref_install_mode_title">Način namestitve</string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> in <xliff:g id="app_three_name">%3$s</xliff:g></string>
     <plurals name="notification_updates_available_desc_4">
         <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> in <xliff:g id="apps_count">%4$d</xliff:g> še</item>
@@ -132,14 +127,12 @@
     <string name="purchase_no_file">Datotek ni bilo mogoče dobiti</string>
     <string name="onboarding_permission_select">Trgovina Aurora zahteva naslednja dovoljenja</string>
     <string name="onboarding_title_permissions">Dovoljenja</string>
-    <string name="pref_common_extra">Dodatki</string>
     <string name="action_import">Uvozi</string>
     <string name="download_eta_hrs">še %1$dh %2$dm %3$ds</string>
     <string name="download_eta_min">še %1$dm %2$ds</string>
     <string name="download_eta_sec">še %1$ds</string>
     <string name="download_progress">Prenašanje • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
     <string name="pref_install_mode_session">Sejni namestitveni program</string>
-    <string name="pref_network_title">Omreženje</string>
     <string name="tab_top_grossing">Najboljše dobičkonosne</string>
     <string name="tab_top_paid">Najboljše plačane</string>
     <string name="title_blacklist_manager">Upravitelj črnega seznama</string>
@@ -230,7 +223,6 @@
     <string name="pref_network_proxy_url_message">Vnesite veljaven URL posrednika za prenos vseh podatkov skozi posrednika.</string>
     <string name="pref_updates_auto_off">Ne posodobi aplikacij samodejno</string>
     <string name="app_links_title">Povezave aplikacij</string>
-    <string name="pref_ui_layout">Razporeditev</string>
     <string name="pref_network_proxy_url">URL posrednika</string>
     <string name="session_login">Prijavite se v vaš Google Play račun</string>
     <string name="pref_updates_auto_notify">Preveri in obvesti za razpoložljivimi posodobitvami</string>

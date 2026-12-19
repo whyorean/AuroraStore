@@ -5,11 +5,8 @@
     <string name="about_bhim">BHIM - UPI</string>
     <string name="about_bhim_summary">Mag donate gamit ng UPI</string>
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
-    <string name="about_bitcoin_bch_summary">Mag donate gamit ng Bitcoin Cash (BCH)</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_btc_summary">Mag donate gamit ng Bitcoin (BTC)</string>
     <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_eth_summary">Mag donate gamit ng Ethereum (ETH)</string>
     <string name="about_fdroid">F-Droid</string>
     <string name="about_fdroid_summary">Kunin ang Aurora Store gamit ng F-Droid.</string>
     <string name="about_gitlab">GitLab</string>
@@ -64,7 +61,6 @@
     <string name="action_later">Mamaya</string>
     <string name="action_leave">Umalis</string>
     <string name="action_next">Sumunod</string>
-    <string name="action_ok">Sige</string>
     <string name="action_open">Buksan</string>
     <string name="action_pending">Pending</string>
     <string name="action_post">I-post</string>
@@ -162,8 +158,6 @@
     <string name="installer_am_unavailable">I-install ang App Manager o baguhin ang installer.</string>
     <string name="installer_root_unavailable">Walang root access. Ibigay o baguhin ang installer.</string>
     <string name="installer_shizuku_unavailable">Ang Shizuku ay hindi naka install o naka set up ng maayos.</string>
-    <string name="installer_fallback_session">Ang napiling installer ay hindi nagpapakita, maaring gamitin ang default na installer nalang.</string>
-    <string name="title_security">Sekyuridad</string>
     <string name="app_lock_title">Lock ng app</string>
     <string name="app_lock_summary">I-require ang biometric o screen-lock authentication upang mabuksan ang Aurora Store.</string>
     <string name="app_lock_no_credential">I-set up ang screen lock (PIN, pattern, password o biometric) sa iyong device muna.</string>
@@ -198,7 +192,6 @@
     <string name="notification_channel_export">Export notification ng app</string>
     <string name="notification_channel_install">Notification ng install</string>
     <string name="notification_channel_downloads">Notification ng downloads</string>
-    <string name="pref_common_extra">Mga extra</string>
     <string name="pref_filter_fdroid_summary">Wag tumingin ng updates ng apps na galing sa F-Droid</string>
     <string name="pref_filter_fdroid_title">I-filter ang F-Droid na apps</string>
     <string name="pref_install_delete_summary">Ang mga na-download na APK ay matatanggal ng kaagad-agadan pagkatapos mag-install</string>
@@ -210,10 +203,8 @@
     <string name="pref_install_mode_services">Aurora Services (Hindi na ginagamit)</string>
     <string name="pref_install_mode_session">Installer ng session</string>
     <string name="pref_install_mode_microg">Installer ng MicroG</string>
-    <string name="pref_install_mode_title">Method ng pag-install</string>
     <string name="pref_vending_version_title">Version ng Google Play</string>
     <string name="pref_vending_version_device">Default (galing sa config ng device)</string>
-    <string name="pref_network_title">Network</string>
     <string name="pref_network_proxy_url">URL ng Proxy</string>
     <string name="pref_network_proxy_url_message">Maglagay ng valid na proxy URL upang mapayagan lahat ng data sa proxy.</string>
     <string name="pref_ui_title">I-customize</string>
@@ -347,7 +338,6 @@
     <string name="pref_theme_style_dark">Madilim</string>
     <string name="pref_ui_dynamic_color">Dinamiko na mga kulay</string>
     <string name="pref_ui_dynamic_color_desc">Gumamit ng mga kulay na galing sa iyong wallpaper. Patayin para sa brand palette ng Aurora.</string>
-    <string name="pref_ui_layout">Pag-layout</string>
     <string name="pref_ui_layout_tab">I-select ang default tab</string>
     <string name="app_links_title">Mga link ng app</string>
     <string name="app_links_desc">Payagan ang Aurora Store na gumamit ng mga link</string>

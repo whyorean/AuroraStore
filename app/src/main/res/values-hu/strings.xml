@@ -23,7 +23,6 @@
     <string name="action_post">Közzététel</string>
     <string name="action_pending">Függőben</string>
     <string name="action_open">Megnyitás</string>
-    <string name="action_ok">Rendben</string>
     <string name="action_next">Következő</string>
     <string name="action_leave">Elhagyás</string>
     <string name="action_later">Később</string>
@@ -52,11 +51,8 @@
     <string name="about_gitlab">GitLab</string>
     <string name="about_fdroid_summary">Az Aurora Store beszerzése az F-Droidból.</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth_summary">Adakozás Ethereum (ETH) segítségével</string>
     <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_btc_summary">Adakozás Bitcoin (BTC) segítségével</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_bch_summary">Adakozás Bitcoin Cash (BCH) segítségével</string>
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
     <string name="about_bhim_summary">Adakozás UPI segítségével</string>
     <string name="about_bhim">BHIM – UPI</string>
@@ -138,8 +134,6 @@
     <string name="tab_categories">Kategóriák</string>
     <string name="purchase_no_file">Fájlok lekérése sikertelen</string>
     <string name="pref_ui_title">Testreszabás</string>
-    <string name="pref_network_title">Hálózat</string>
-    <string name="pref_install_mode_title">Telepítési mód</string>
     <string name="pref_install_mode_services">Aurora-szolgáltatások (elavult)</string>
     <string name="pref_install_mode_root">Root-telepítő</string>
     <string name="pref_install_mode_native">Natív telepítő (elavult)</string>
@@ -156,8 +150,6 @@
     <string name="pref_ui_no_for_you_desc">„Ajánlott” oldal megjelenítése a kezdőlapon</string>
     <string name="pref_ui_no_for_you">Ajánlott oldalak</string>
     <string name="pref_ui_layout_tab">Alapértelmezett lap kiválasztása</string>
-    <string name="pref_ui_layout">Elrendezés</string>
-    <string name="pref_common_extra">Extrák</string>
     <string name="title_manual_download">Kézi letöltés</string>
     <string name="toast_aas_token_failed">Az AAS token létrehozása sikertelen</string>
     <string name="toast_rated_failed">Az értékelés elküldése sikertelen</string>
@@ -338,8 +330,6 @@
         <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> engedélyek</item>
     </plurals>
     <string name="app_info_downloads">Letöltések</string>
-    <string name="pref_common_advanced">Speciális</string>
-    <string name="pref_updates_app_source">Alkalmazás forrása</string>
     <string name="action_install_microG">microG-csomag telepítése</string>
     <string name="onboarding_title_gsf">Alkalmazáskompatibilitás</string>
     <string name="onboarding_title_gsf_desc">Hiányzó függőségek</string>
@@ -433,8 +423,6 @@
     <string name="installed_filter_all">Összes</string>
     <string name="installed_updated_at">Frissítve: <xliff:g id="when">%1$s</xliff:g></string>
     <string name="download_failed_storage">Nincs elég tárhely az alkalmazás letöltéséhez</string>
-    <string name="installer_fallback_session">A kiválasztott telepítő nem érhető el, helyette az alapértelmezett telepítő lesz használva.</string>
-    <string name="title_security">Biztonság</string>
     <string name="app_lock_title">Alkalmazás zárolása</string>
     <string name="app_lock_summary">Az Aurora Store megnyitásához biometrikus vagy képernyőzáras hitelesítés szükséges.</string>
     <string name="app_lock_no_credential">Először állítson be egy képernyőzárat (PIN-kód, minta, jelszó vagy biometrikus) az eszközén.</string>
@@ -577,7 +565,6 @@
     <string name="toast_spoof_import_invalid">Érvénytelen eszközbeállítás: hiányzó vagy hibás formátumú mezők</string>
     <string name="toast_spoof_device_invalid">Az aktív eszközálca érvénytelen, visszaállítva az alapértelmezett értékre</string>
     <string name="session_rejected">A Google Play folyamatosan elutasítja ezt a munkamenetet. Ha VPN-t használ, próbáljon meg egy másik kiszolgálót, majd jelentkezzen be újra.</string>
-    <string name="pref_ui_appearance">Megjelenés</string>
     <string name="authentication_required_update_check">A frissítések kereséséhez be kell jelentkezni egy Google Play-fiókba. A névtelen munkamenetekben egyelőre nem lehetséges a tömeges frissítéskeresés.</string>
     <string name="action_unfavourite">Eltávolítás a kedvencekből</string>
     <plurals name="installed_selected">

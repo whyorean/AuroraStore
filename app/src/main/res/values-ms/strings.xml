@@ -5,11 +5,8 @@
     <string name="about_bhim">BHIM - UPI</string>
     <string name="about_bhim_summary">Derma melalui UPI</string>
     <string name="about_bitcoin_bch">BitCoin Cash</string>
-    <string name="about_bitcoin_bch_summary">Derma melalui Bitcoin Cash (BCH)</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_btc_summary">Derma melalui Bitcoin (BTC)</string>
     <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_eth_summary">Derma melalui Ethereum (ETH)</string>
     <string name="about_fdroid">F-Droid</string>
     <string name="about_fdroid_summary">Dapatkan Aurora Store melalui F-Droid.</string>
     <string name="about_gitlab">GitLab</string>
@@ -42,7 +39,6 @@
     <string name="action_later">Kemudian</string>
     <string name="action_leave">Keluar</string>
     <string name="action_next">Seterusnya</string>
-    <string name="action_ok">Ok</string>
     <string name="action_open">Buka</string>
     <string name="action_pending">Menunggu</string>
     <string name="action_post">Hantar</string>
@@ -126,8 +122,6 @@
     <string name="installer_am_unavailable">Pasang pengurus apl atau tukar pemasang.</string>
     <string name="installer_root_unavailable">Tiada akses root. Berikan kebenaran atau tukar pemasang.</string>
     <string name="installer_shizuku_unavailable">Shizuku tidak dipasang atau tidak disediakan dengan betul.</string>
-    <string name="installer_fallback_session">Pemasang yang dipilih tidak tersedia, menggunakan pemasang lalai sebagai ganti.</string>
-    <string name="title_security">Keselamatan</string>
     <string name="app_lock_title">Kunci apl</string>
     <string name="app_lock_summary">Memerlukan biometrik atau pengesahan kunci skrin untuk membuka Aurora Store.</string>
     <string name="app_lock_no_credential">Sediakan kunci skrin (PIN, corak, kata laluan atau biometrik) pada peranti anda terlebih dahulu.</string>
@@ -157,7 +151,6 @@
     <string name="notification_channel_export">Pemberitahuan eksport apl</string>
     <string name="notification_channel_install">Pemberitahuan pemasangan</string>
     <string name="notification_channel_downloads">Pemberitahuan muat turun</string>
-    <string name="pref_common_extra">Lebih lagi</string>
     <string name="pref_filter_fdroid_summary">Jangan periksa kemas kini untuk apl yang dipasang daripada F-Droid</string>
     <string name="pref_filter_fdroid_title">Tapis apl F-Droid</string>
     <string name="pref_install_delete_summary">APK yang dimuat turun akan segera dipadam setelah dipasang</string>
@@ -169,10 +162,8 @@
     <string name="pref_install_mode_services">Aurora Services (telah usang)</string>
     <string name="pref_install_mode_session">Pemasang sesi</string>
     <string name="pref_install_mode_microg">Pemasang microG</string>
-    <string name="pref_install_mode_title">Cara pemasangan</string>
     <string name="pref_vending_version_title">Versi Google Play</string>
     <string name="pref_vending_version_device">Lalai (ikut tetapan peranti)</string>
-    <string name="pref_network_title">Rangkaian</string>
     <string name="pref_network_proxy_url">Proksi URL</string>
     <string name="pref_network_proxy_url_message">Masukkan URL proksi yang sah untuk menyalurkan semua data melalui proksi.</string>
     <string name="pref_ui_title">Penyesuaian</string>
@@ -296,7 +287,6 @@
     <string name="pref_theme_style_system">Ikuti sistem</string>
     <string name="pref_theme_style_light">Terang</string>
     <string name="pref_theme_style_dark">Gelap</string>
-    <string name="pref_ui_layout">Susun atur</string>
     <string name="pref_ui_layout_tab">Pilih tab asal</string>
     <string name="app_links_title">Pautan apl</string>
     <string name="app_links_desc">Benarkan Aurora Store untuk membuka pautan yang disokong</string>
@@ -447,13 +437,11 @@
     <string name="set">Tetapkan</string>
     <string name="disable">Nyahdayakan</string>
     <string name="pref_network_proxy_desc">Lihat dan urus tetapan proksi</string>
-    <string name="pref_common_advanced">Lanjutan</string>
     <string name="pref_updates_restrictions_title">Sekatan kemas kini automatik</string>
     <string name="pref_updates_restrictions_desc">Tetapkan sekatan peranti untuk kemas kini automatik</string>
     <string name="pref_updates_restrictions_metered">Hanya melalui Wi-Fi</string>
     <string name="pref_updates_restrictions_idle">Apabila peranti sedang melahu</string>
     <string name="pref_updates_restrictions_battery">Apabila bateri mencukupi</string>
-    <string name="pref_updates_app_source">Sumber apl</string>
     <string name="verification_failed">Gagal mengesahkan fail yang dimuat turun</string>
     <string name="select_app_for_details">Pilih apl untuk butiran lebih lanjut</string>
     <string name="action_filter_no_ads">Tiada pengiklanan</string>

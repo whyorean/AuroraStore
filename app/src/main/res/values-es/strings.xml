@@ -24,7 +24,6 @@
     <string name="tab_categories">Categorías</string>
     <string name="purchase_no_file">No se pueden obtener los archivos</string>
     <string name="pref_ui_title">Personalización</string>
-    <string name="pref_install_mode_title">Método de instalación</string>
     <string name="pref_install_mode_session">Instalador de sesión</string>
     <string name="pref_install_mode_services">Servicios de Aurora (Obsoleto)</string>
     <string name="pref_install_mode_root">Instalador root</string>
@@ -117,7 +116,6 @@
     <string name="action_post">Publicar</string>
     <string name="action_pending">Pendiente</string>
     <string name="action_open">Abrir</string>
-    <string name="action_ok">Vale</string>
     <string name="action_next">Siguiente</string>
     <string name="action_leave">Salir</string>
     <string name="action_later">Más tarde</string>
@@ -145,20 +143,14 @@
     <string name="about_gitlab_summary">Obtén el código fuente de Aurora Store desde Aurora OSS en GitLab.</string>
     <string name="about_gitlab">GitLab</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth_summary">Donar mediante Ethereum (ETH)</string>
     <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_btc_summary">Donar mediante Bitcoin (BTC)</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_bch_summary">Donar mediante Bitcoin Cash (BCH)</string>
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
     <string name="about_bhim_summary">Donar mediante UPI</string>
-    <string name="pref_network_title">Redes</string>
     <string name="title_manual_download">Descarga manual</string>
     <string name="pref_ui_no_for_you_desc">Mostrar las páginas Para ti en la pantalla de inicio</string>
     <string name="pref_ui_no_for_you">Páginas para ti</string>
     <string name="pref_ui_layout_tab">Elegir pestaña predeterminada</string>
-    <string name="pref_ui_layout">Disposición</string>
-    <string name="pref_common_extra">Extras</string>
     <string name="toast_aas_token_failed">No se ha podido generar el token AAS</string>
     <string name="toast_rated_failed">No se ha podido enviar la valoración</string>
     <string name="toast_rated_success">Valorado, puede tardar un rato en aparecer</string>
@@ -335,8 +327,6 @@
     <string name="pref_updates_restrictions_battery">Cuando la batería no está baja</string>
     <string name="pref_updates_restrictions_desc">Configurar restricciones del dispositivo para actualizaciones automáticas</string>
     <string name="verification_failed">Ha fallado al verificar archivos descargados</string>
-    <string name="pref_common_advanced">Avanzado</string>
-    <string name="pref_updates_app_source">Fuente de la aplicación</string>
     <string name="action_install_microG">Instalar Paquete microG</string>
     <string name="app_info_downloads">Descargas</string>
     <string name="onboarding_title_gsf">Compatibilidad de la aplicación</string>
@@ -438,8 +428,6 @@
     <string name="installed_filter_all">Todo</string>
     <string name="installed_updated_at">Actualizada <xliff:g id="when">%1$s</xliff:g></string>
     <string name="download_failed_storage">No hay suficiente espacio de almacenamiento para descargar esta aplicación</string>
-    <string name="installer_fallback_session">El instalador elegido no está disponible; se usará el instalador predeterminado.</string>
-    <string name="title_security">Seguridad</string>
     <string name="app_lock_title">Bloqueo de aplicaciones</string>
     <string name="app_lock_summary">Requerir autenticación biométrica o bloqueo de pantalla para abrir Aurora Store.</string>
     <string name="app_lock_no_credential">Configura primero un bloqueo de pantalla (PIN, patrón, contraseña o biométrico) en tu dispositivo.</string>
@@ -591,7 +579,6 @@
     <string name="toast_spoof_import_invalid">Configuración de dispositivo inválido, campos desaparecidos o malformados</string>
     <string name="toast_spoof_device_invalid">La suplantación activa de dispositivo es inválida, se revirtió al predeterminado</string>
     <string name="session_rejected">Google Play sigue rechazando esta sesión. Si estás utilizando una VPN, intenta con otro servidor, luego vuelve a iniciar sesión.</string>
-    <string name="pref_ui_appearance">Apariencia</string>
     <string name="authentication_required_update_check">La comprobación de actualizaciones requiere de una sesión iniciada de Google Play; las sesiones anónimas aún no pueden realizar búsquedas masivas.</string>
     <string name="action_unfavourite">Quitar de favoritos</string>
     <plurals name="installed_selected">

@@ -69,7 +69,6 @@
     <string name="action_post">Pubblica</string>
     <string name="action_pending">In sospeso</string>
     <string name="action_open">Apri</string>
-    <string name="action_ok">Va bene</string>
     <string name="action_next">Successivo</string>
     <string name="action_leave">Lascia</string>
     <string name="action_later">Più tardi</string>
@@ -96,11 +95,8 @@
     <string name="about_gitlab">GitLab</string>
     <string name="about_fdroid_summary">Ottieni Aurora Store tramite F-Droid.</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth_summary">Dona via Ethereum (ETH)</string>
     <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_btc_summary">Dona via Bitcoin (BTC)</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_bch_summary">Dona via Bitcoin Cash (BCH)</string>
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
     <string name="about_bhim_summary">Dona via UPI</string>
     <string name="about_bhim">BHIM - UPI</string>
@@ -115,7 +111,6 @@
     <string name="tab_for_you">Per te</string>
     <string name="tab_categories">Categorie</string>
     <string name="pref_ui_title">Personalizzazione</string>
-    <string name="pref_install_mode_title">Metodo di installazione</string>
     <string name="pref_install_mode_session">Installatore di sessione</string>
     <string name="pref_install_mode_services">Servizi Aurora (Deprecato)</string>
     <string name="pref_install_mode_root">Installatore Root</string>
@@ -152,12 +147,9 @@
     <string name="filter_review_critical">Critiche</string>
     <string name="filter_review_all">Tutte</string>
     <string name="exodus_view_report">Visualizza rapporto</string>
-    <string name="pref_network_title">Rete</string>
     <string name="pref_ui_no_for_you_desc">Visualizza le pagine «Per te» sulla schermata iniziale</string>
     <string name="pref_ui_no_for_you">Pagine «Per te»</string>
     <string name="pref_ui_layout_tab">Seleziona la scheda predefinita</string>
-    <string name="pref_ui_layout">Disposizione</string>
-    <string name="pref_common_extra">Opzioni aggiuntive</string>
     <string name="title_manual_download">Scaricamento manuale</string>
     <string name="toast_aas_token_failed">Impossibile generare un token AAS</string>
     <string name="toast_rated_failed">Impossibile inviare la valutazione</string>
@@ -336,13 +328,11 @@
     <string name="pref_network_microg_login_desc">Effettua l\'autenticazione agli account Google usando microG per semplificare la procedura di accesso</string>
     <string name="details_compatibility_status_limited">Limitato: Funzionante ma con funzionalità limitate</string>
     <string name="app_info_downloads">Download</string>
-    <string name="pref_updates_app_source">Fonti delle app</string>
     <plurals name="permissions_requested">
         <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> autorizzazioni</item>
         <item quantity="many"><xliff:g id="number_of_permissions">%1$d</xliff:g> autorizzazioni</item>
         <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> autorizzazioni</item>
     </plurals>
-    <string name="pref_common_advanced">Avanzate</string>
     <string name="action_install_microG">Installa pacchetto microG</string>
     <string name="onboarding_title_gsf">Compatibilità delle app</string>
     <string name="onboarding_title_gsf_desc">Componenti mancanti</string>
@@ -414,7 +404,6 @@
     <string name="download_failed_storage">Non c\'è abbastanza spazio di archiviazione per scaricare questa app</string>
     <string name="exodus_report_history">Storico versioni</string>
     <string name="exodus_latest">Ultima</string>
-    <string name="title_security">Sicurezza</string>
     <string name="app_lock_title">Blocco app</string>
     <string name="app_lock_summary">Richiedi l\'autenticazione biometrica o blocco schermo per aprire Aurora Store.</string>
     <string name="app_lock_no_credential">Configura prima un blocco dello schermo (PIN, modello, password o biometrico) sul dispositivo.</string>
@@ -533,7 +522,6 @@
     <string name="action_free_up_space">Libera spazio</string>
     <string name="download_version_unavailable">La versione %1$d non è disponibile per questo dispositivo</string>
     <string name="download_signing_key_rotated">Accedi con un account Google per aggiornare questa app: la sua chiave di firma è cambiata e gli scaricamenti anonimi non possono gestire quello</string>
-    <string name="installer_fallback_session">L\'installatore scelto non è disponibile. L\'installatore predefinito sarà usato invece.</string>
     <string name="installer_provider">%1$s · Servito da %2$s</string>
     <string name="installer_status_aborted">Installazione annullata</string>
     <string name="pref_updates_warn_permissions">Segnala le nuove autorizzazioni negli aggiornamenti delle app</string>
@@ -579,7 +567,6 @@
     <string name="toast_spoof_device_invalid">La contraffazione del dispositivo attivo non è valida; si è tornati alle impostazioni predefinite</string>
     <string name="updates_self_header">Autoaggiornamento</string>
     <string name="session_rejected">Google Play continua a rifiutare questa sessione. Se stai utilizzando una VPN, prova un altro server, quindi effettua nuovamente l\'accesso.</string>
-    <string name="pref_ui_appearance">Aspetto</string>
     <string name="status_awaiting_install">In attesa di conferma</string>
     <string name="notification_install_prompt_pending">Tocca per completare l\'installazione</string>
     <string name="notification_none">Non c\'è niente da vedere qui</string>

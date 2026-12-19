@@ -25,7 +25,6 @@
     <string name="tab_categories">Категорије</string>
     <string name="purchase_no_file">Није могуће преузети фајлове</string>
     <string name="pref_ui_title">Прилагођавање</string>
-    <string name="pref_install_mode_title">Начин инсталације</string>
     <string name="pref_install_mode_session">Програм за инсталацију „Сесија”</string>
     <string name="pref_install_mode_services">Aurora услуге (застареле)</string>
     <string name="pref_install_mode_root">Програм за инсталацију „Root”</string>
@@ -115,7 +114,6 @@
     <string name="action_post">Објави</string>
     <string name="action_pending">На чекању</string>
     <string name="action_open">Отвори</string>
-    <string name="action_ok">у реду</string>
     <string name="action_next">Следеће</string>
     <string name="action_leave">Напусти</string>
     <string name="action_later">Касније</string>
@@ -143,11 +141,8 @@
     <string name="about_gitlab_summary">Набавите изворни кôд Aurora Store-а путем Aurora OSS на GitLab-у.</string>
     <string name="about_gitlab">GitLab</string>
     <string name="about_bhim_summary">Донирајте преко UPI-ја</string>
-    <string name="about_bitcoin_bch_summary">Донирајте преко Bitcoin Cash-а (BCH)</string>
-    <string name="about_bitcoin_btc_summary">Донирајте преко Bitcoin-а (BTC)</string>
     <string name="about_fdroid_summary">Набавите Aurora Store преко F-Droid-а.</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth_summary">Донирајте преко Ethereum-а (ETH)</string>
     <string name="about_bitcoin_eth">Ethereum</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
@@ -158,10 +153,7 @@
     <string name="title_manual_download">Ручно преузимање</string>
     <string name="pref_ui_no_for_you_desc">Прикажите странице за вас на почетном екрану</string>
     <string name="pref_ui_no_for_you">Странице за вас</string>
-    <string name="pref_ui_layout">Распоред</string>
     <string name="pref_ui_layout_tab">Избор подразумеване картице</string>
-    <string name="pref_network_title">Умрежавање</string>
-    <string name="pref_common_extra">Додатно</string>
     <string name="toast_export_failed">Није могуће извести конфигурацију уређаја</string>
     <string name="toast_export_success">Конфигурација уређаја је извезена</string>
     <string name="session_init">Припремање ствари…</string>
@@ -369,8 +361,6 @@
     <string name="pref_updates_restrictions_battery">Када батерија није празна</string>
     <string name="pref_updates_restrictions_title">Ограничења аутоматских ажурирања</string>
     <string name="verification_failed">Верификација преузетих фајлова није успела</string>
-    <string name="pref_common_advanced">Напредно</string>
-    <string name="pref_updates_app_source">Извор апликације</string>
     <string name="app_info_downloads">Преузимања</string>
     <plurals name="permissions_requested">
         <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> дозвола</item>

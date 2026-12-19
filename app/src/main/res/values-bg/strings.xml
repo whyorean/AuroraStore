@@ -6,10 +6,7 @@
     <string name="about_bhim">BHIM - UPI</string>
     <string name="about_bhim_summary">Дарете чрез UPI</string>
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
-    <string name="about_bitcoin_bch_summary">Дарете чрез Bitcoin Cash (BCH)</string>
-    <string name="about_bitcoin_btc_summary">Дарете чрез Bitcoin (BTC)</string>
     <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_eth_summary">Дарете чрез Ethereum (ETH)</string>
     <string name="about_fdroid">F-Droid</string>
     <string name="about_fdroid_summary">Вземете Aurora Магазин чрез F-Droid.</string>
     <string name="about_gitlab">GitLab</string>
@@ -78,7 +75,6 @@
     <string name="installer_status_failure">Инсталаторът е неуспешен</string>
     <string name="installer_status_failure_storage">Недостатъчно място в паметта</string>
     <string name="onboarding_permission_installer_desc">Разрешете инсталирането на приложения от Aurora Store</string>
-    <string name="pref_common_extra">Екстри</string>
     <string name="details_privacy">Поверителност</string>
     <string name="download_cancel_all">Отмени всички</string>
     <string name="action_search">Търси</string>
@@ -95,7 +91,6 @@
     <string name="download_queued">На опашка</string>
     <string name="download_force_clear_all">Принудително изчистване на всички</string>
     <string name="pref_install_mode_session">Инсталатор на сесии</string>
-    <string name="pref_network_title">Работа в мрежа</string>
     <string name="action_import">Импортиране</string>
     <string name="details_beta_description">Ще видите нови функции и грешки преди обществеността. Дайте вашите отзиви на разработчиците, за да им помогнете да се подобрят.</string>
     <string name="download_eta_calculating">Изчисляване</string>
@@ -134,7 +129,6 @@
     <string name="onboarding_permission_notifications">Известия</string>
     <string name="onboarding_permission_notifications_desc">Изпращайте известия относно състоянието на инсталациите</string>
     <string name="pref_install_mode_shizuku">Shizuku инсталатор</string>
-    <string name="pref_install_mode_title">Метод на инсталиране</string>
     <string name="purchase_no_file">Файловете не могат да бъдат получени</string>
     <string name="session_good">Уау! Всичко е наред.</string>
     <string name="session_verifying">Сесията се проверява</string>
@@ -147,7 +141,6 @@
     <string name="notification_channel_updates">Известия за актуализации</string>
     <string name="notification_updates_available_desc_1">Налична е нова версия на <xliff:g id="app_one_name">%1$s</xliff:g></string>
     <string name="action_whitelist">списък с желания</string>
-    <string name="action_ok">Добре</string>
     <string name="details_beta">Бета програма</string>
     <string name="details_beta_available">Присъединяване към бета програма?</string>
     <string name="details_no_dependencies">Без зависимости</string>

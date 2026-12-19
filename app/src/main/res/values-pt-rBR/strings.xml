@@ -18,7 +18,6 @@
     <string name="about_bitcoin_btc">Bitcoin</string>
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
     <string name="about_bhim">BHIM - UPI</string>
-    <string name="action_ok">OK</string>
     <string name="action_export">Exportar</string>
     <string name="action_blacklist_add">Bloquear atualizações</string>
     <string name="about_xda">Fóruns XDA</string>
@@ -127,9 +126,6 @@
     <string name="about_libera_summary">Torne-se um apoiador no Liberapay</string>
     <string name="about_gitlab_summary">Baixe o código-fonte da Aurora Store do Aurora OSS no GitLab.</string>
     <string name="about_fdroid_summary">Instale a Aurora Store pelo F-Droid.</string>
-    <string name="about_bitcoin_eth_summary">Doar via Ethereum (ETH)</string>
-    <string name="about_bitcoin_btc_summary">Doar via Bitcoin (BTC)</string>
-    <string name="about_bitcoin_bch_summary">Doar via Bitcoin Cash (BCH)</string>
     <string name="about_bhim_summary">Doar via UPI</string>
     <string name="title_device">Dispositivo</string>
     <string name="title_apps_games">Meus apps e jogos</string>
@@ -144,7 +140,6 @@
     <string name="tab_categories">Categorias</string>
     <string name="purchase_no_file">Não foi possível obter os arquivos</string>
     <string name="pref_ui_title">Personalização</string>
-    <string name="pref_install_mode_title">Método de instalação</string>
     <string name="pref_install_mode_session">Instalador de sessão</string>
     <string name="pref_install_mode_root">Instalador root</string>
     <string name="pref_install_mode_native">Instalador nativo (descontinuado)</string>
@@ -155,10 +150,7 @@
     <string name="pref_ui_no_for_you">Páginas de recomendação</string>
     <string name="title_manual_download">Baixar manualmente</string>
     <string name="pref_ui_no_for_you_desc">Exibir páginas de recomendação na tela inicial</string>
-    <string name="pref_network_title">Rede</string>
     <string name="pref_ui_layout_tab">Alterar aba padrão</string>
-    <string name="pref_ui_layout">Organização</string>
-    <string name="pref_common_extra">Extras</string>
     <string name="toast_aas_token_failed">Não foi possível gerar o token AAS</string>
     <string name="toast_rated_failed">Não foi possível enviar a avaliação</string>
     <string name="toast_rated_success">Limitado, pode levar um tempo para aparecer</string>
@@ -335,8 +327,6 @@
     <string name="pref_updates_restrictions_idle">Apenas quando o dispositivo estiver em repouso</string>
     <string name="pref_updates_restrictions_battery">Quando a bateria não estiver baixa</string>
     <string name="verification_failed">Falha ao verificar os arquivos baixados</string>
-    <string name="pref_updates_app_source">Fonte do aplicativo</string>
-    <string name="pref_common_advanced">Avançado</string>
     <string name="app_info_downloads">Downloads</string>
     <plurals name="permissions_requested">
         <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> permissões</item>
@@ -438,8 +428,6 @@
     <string name="installed_filter_all">Tudo</string>
     <string name="installed_updated_at">Atualizado em <xliff:g id="when">%1$s</xliff:g></string>
     <string name="download_failed_storage">Não há espaço suficiente para baixar este app</string>
-    <string name="installer_fallback_session">O instalador escolhido está indisponível, usando o instalando padrão em seu lugar.</string>
-    <string name="title_security">Segurança</string>
     <string name="app_lock_title">Bloqueio de app</string>
     <string name="app_lock_summary">Requeira biometria ou autenticação da tela de bloqueio para abrir a Aurora Store.</string>
     <string name="app_lock_no_credential">Defina um bloqueio de tela (PIN, padrão, senha ou biometria) em seu dispositivo primeiro.</string>
@@ -591,7 +579,6 @@
     <string name="toast_spoof_import_invalid">Configuração do dispositivo inválida, campos faltando ou malformados</string>
     <string name="toast_spoof_device_invalid">A simulação ativa do dispositivo é inválida, revertendo à padrão</string>
     <string name="session_rejected">O Google Play está rejeitando esta sessão. Se estiver usando uma VPN, tente outro servidor, e então conecte-se novamente.</string>
-    <string name="pref_ui_appearance">Aparência</string>
     <string name="authentication_required_update_check">Buscar atualizações requer uma conta do Google Play conectada; sessões anônimas não conseguem fazer a verificação em massa ainda.</string>
     <string name="action_unfavourite">Remover dos curtidos</string>
     <plurals name="installed_selected">

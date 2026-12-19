@@ -21,7 +21,6 @@
     <string name="action_join">Ttekki</string>
     <string name="action_later">Ticki</string>
     <string name="action_next">Uḍfiṛ</string>
-    <string name="action_ok">Ih</string>
     <string name="action_open">Ldi</string>
     <string name="action_pending">Yettraǧu</string>
     <string name="action_restart">Ales asekker</string>
@@ -59,7 +58,6 @@
     <string name="title_updates">Ileqman</string>
     <string name="menu">Umuɣ</string>
     <string name="item_optional">D axetṛan</string>
-    <string name="pref_ui_layout">Taneɣruft</string>
     <string name="action_skip">Zgel-it</string>
     <string name="onboarding_title_permissions">Tisirag</string>
     <string name="onboarding_title_welcome">Ansuf</string>
@@ -77,7 +75,6 @@
     <string name="details_no_ads">war adellel</string>
     <string name="download_cancel_all">Semmet-iten akk</string>
     <string name="installer_status_success">Yedda usbeddi akken iwata</string>
-    <string name="pref_install_mode_title">Askar n usbeddi</string>
     <string name="tab_for_you">I kečč·kem</string>
     <string name="title_no_network">Ulac aẓeṭṭa</string>
     <string name="title_manual_download">Asader s ufus</string>

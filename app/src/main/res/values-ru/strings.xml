@@ -5,7 +5,6 @@
     <string name="action_restart">Перезапустить</string>
     <string name="action_pending">Ожидает</string>
     <string name="action_open">Открыть</string>
-    <string name="action_ok">Oкей</string>
     <string name="action_next">Далее</string>
     <string name="action_leave">Покинуть</string>
     <string name="action_later">Позже</string>
@@ -39,9 +38,6 @@
     <string name="about_libera_summary">Стать спонсором на Liberapay</string>
     <string name="about_gitlab_summary">Исходный код Aurora Store в Aurora OSS на GitLab.</string>
     <string name="about_fdroid_summary">Скачать Aurora Store из репозитория F-Droid.</string>
-    <string name="about_bitcoin_eth_summary">Пожертвовать через Ethereum (ETH)</string>
-    <string name="about_bitcoin_btc_summary">Пожертвовать через Bitcoin (BTC)</string>
-    <string name="about_bitcoin_bch_summary">Пожертвовать через Bitcoin Cash (BCH)</string>
     <string name="about_bhim_summary">Пожертвовать через UPI</string>
     <string name="installer_status_failure_blocked">Установка заблокирована</string>
     <string name="installer_service_misconfigured">Сначала установите Сервисы Aurora и предоставьте все разрешения.</string>
@@ -125,7 +121,6 @@
     <string name="tab_categories">Категории</string>
     <string name="purchase_no_file">Не удалось получить файлы</string>
     <string name="pref_ui_title">Внешний вид</string>
-    <string name="pref_install_mode_title">Способ установки</string>
     <string name="pref_install_mode_services">Сервисы Aurora (Устарел)</string>
     <string name="pref_install_mode_root">Root-установщик</string>
     <string name="pref_install_mode_native">Системный установщик (Устарел)</string>
@@ -152,11 +147,8 @@
     <string name="installer_status_failure_session">Невозможно создать сеанс</string>
     <string name="title_no_network">Нет соединения</string>
     <string name="installer_status_failure">Ошибка установки</string>
-    <string name="pref_network_title">Сеть</string>
     <string name="pref_ui_no_for_you_desc">Показать страницу рекомендаций на главном экране</string>
     <string name="pref_ui_layout_tab">Вкладка по умолчанию</string>
-    <string name="pref_ui_layout">Вкладки</string>
-    <string name="pref_common_extra">Дополнительно</string>
     <string name="pref_ui_no_for_you">Страница рекомендаций</string>
     <string name="title_manual_download">Ручная загрузка</string>
     <string name="toast_aas_token_failed">Не удалось сгенерировать AAS-токен</string>
@@ -337,7 +329,6 @@
     <string name="pref_updates_restrictions_desc">Настроить ограничения устройства для автоматических обновлений</string>
     <string name="pref_updates_restrictions_battery">Когда батарея не разряжена</string>
     <string name="verification_failed">Не удалось проверить загруженные файлы</string>
-    <string name="pref_updates_app_source">Источник приложения</string>
     <plurals name="permissions_requested">
         <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> разрешений</item>
         <item quantity="few"><xliff:g id="number_of_permissions">%1$d</xliff:g> разрешений</item>
@@ -345,7 +336,6 @@
         <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> разрешений</item>
     </plurals>
     <string name="app_info_downloads">Загрузки</string>
-    <string name="pref_common_advanced">Расширенные</string>
     <string name="onboarding_title_gsf">Совместимость приложений</string>
     <string name="onboarding_title_gsf_desc">Отсутствующие зависимости</string>
     <string name="onboarding_gms_agreement">Я прочитал и согласен с условиями предоставления услуг и политикой конфиденциальности microG</string>
@@ -392,8 +382,6 @@
     <string name="preparing_to_download">Подготовка к загрузке</string>
     <string name="verifying_downloads">Проверка загрузок</string>
     <string name="download_failed_storage">Недостаточно места для загрузки этого приложения</string>
-    <string name="installer_fallback_session">Выбранный установщик недоступен, вместо него используется установщик по умолчанию.</string>
-    <string name="title_security">Безопасность</string>
     <string name="app_lock_title">Блокировка приложения</string>
     <string name="app_lock_summary">Требовать биометрическую аутентификацию или блокировку экрана, чтобы открыть Aurora Store.</string>
     <string name="app_lock_no_credential">Сначала настройте блокировку экрана (PIN-код, графический ключ, пароль или биометрию) на своем устройстве.</string>
@@ -605,7 +593,6 @@
     <string name="toast_spoof_import_invalid">Неверная конфигурация устройства: отсутствуют или неправильно сформированы поля</string>
     <string name="toast_spoof_device_invalid">Спуфинг активного устройства недопустим, восстановлены настройки по умолчанию</string>
     <string name="session_rejected">Google Play продолжает отклонять эту сессию. Если вы используете VPN, попробуйте подключиться к другому серверу, а затем повторите авторизацию.</string>
-    <string name="pref_ui_appearance">Внешний вид</string>
     <string name="authentication_required_update_check">Для проверки обновлений требуется авторизоваться в аккаунте Google Play; в режиме анонимного доступа проверка сразу нескольких обновлений пока невозможна.</string>
     <string name="action_unfavourite">Удалить из избранного</string>
     <plurals name="installed_selected">

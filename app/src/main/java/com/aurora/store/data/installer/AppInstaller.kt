@@ -18,12 +18,11 @@ import com.aurora.extensions.getUpdateOwnerPackageNameCompat
 import com.aurora.extensions.isOAndAbove
 import com.aurora.extensions.isPAndAbove
 import com.aurora.extensions.isSAndAbove
-import com.aurora.extensions.toast
 import com.aurora.store.BuildConfig
-import com.aurora.store.R
 import com.aurora.store.data.installer.base.IInstaller
 import com.aurora.store.data.model.Installer
 import com.aurora.store.data.model.InstallerInfo
+import com.aurora.store.util.NotificationUtil
 import com.aurora.store.util.PackageUtil
 import com.aurora.store.util.PackageUtil.hasMicroGCompanion
 import com.aurora.store.util.Preferences
@@ -107,6 +106,44 @@ class AppInstaller @Inject constructor(
             if (hasMicroGCompanion(context)) MicroGInstaller.installerInfo else null,
             getDhizukuInstallerInfo(context)
         )
+
+        fun getSupportedInstallersInfo(context: Context): List<InstallerInfo> = listOfNotNull(
+            SessionInstaller.installerInfo,
+            RootInstaller.installerInfo,
+            if (isOAndAbove) {
+                ShizukuInstaller.installerInfo.copy(
+                    provider = ShizukuInstaller.getProviderPackage(context)
+                        ?.let { PackageUtil.getPackageLabel(context, it) }
+                )
+            } else {
+                null
+            },
+            if (isOAndAbove) {
+                getDhizukuInstallerInfo(context) ?: DhizukuInstaller.installerInfo
+            } else {
+                null
+            },
+            AMInstaller.installerInfo,
+            MicroGInstaller.installerInfo,
+            NativeInstaller.installerInfo,
+            ServiceInstaller.installerInfo
+        )
+
+        /**
+         * Whether [installer] can install now. For [Installer.ROOT] this waits on the root
+         * manager's prompt: never call it on the main thread.
+         */
+        fun isUsable(context: Context, installer: Installer): Boolean = when (installer) {
+            Installer.SESSION, Installer.NATIVE -> true
+            Installer.ROOT -> hasRootAccess()
+            Installer.SERVICE -> hasAuroraService(context)
+            Installer.AM -> hasAppManager(context)
+            Installer.SHIZUKU -> hasShizukuOrSui(context) && hasShizukuPerm(context)
+            Installer.MICROG -> hasMicroGCompanion(context)
+            Installer.DHIZUKU -> hasDhizuku(context) &&
+                !DhizukuInstaller.isOutdated(context) &&
+                DhizukuInstaller.hasPermission(context)
+        }
 
         // Listed even when inactive or outdated; selecting it then explains what is missing
         private fun getDhizukuInstallerInfo(context: Context): InstallerInfo? {
@@ -345,50 +382,26 @@ class AppInstaller @Inject constructor(
      * Returns the installer for the user's chosen mode, transparently falling back to the
      * default (session) installer when that mode is currently unavailable, e.g. the chosen
      * Shizuku installer when Shizuku is disabled.
-     * @param notifyOnFallback Whether to inform the user via a toast when a fallback happens
+     * @param notifyOnFallback Whether to tell the user, with a way to change the installer,
+     * when a fallback happens
      */
     fun getPreferredInstaller(notifyOnFallback: Boolean = false): IInstaller {
         val selected = getCurrentInstaller(context)
-        val installer = when (selected) {
-            Installer.SESSION -> sessionInstaller
-
-            Installer.NATIVE -> nativeInstaller
-
-            Installer.ROOT -> if (hasRootAccess()) rootInstaller else defaultInstaller
-
-            Installer.SERVICE -> if (hasAuroraService(context)) {
-                serviceInstaller
-            } else {
-                defaultInstaller
-            }
-
-            Installer.AM -> if (hasAppManager(context)) amInstaller else defaultInstaller
-
-            Installer.SHIZUKU -> if (hasShizukuOrSui(context) && hasShizukuPerm(context)) {
-                shizukuInstaller
-            } else {
-                defaultInstaller
-            }
-
-            Installer.MICROG -> if (hasMicroGCompanion(context)) {
-                microGInstaller
-            } else {
-                defaultInstaller
-            }
-
-            Installer.DHIZUKU -> {
-                val available = hasDhizuku(context)
-                val outdated = DhizukuInstaller.isOutdated(context)
-                val permission = DhizukuInstaller.hasPermission(context)
-                if (available && !outdated && permission) dhizukuInstaller else defaultInstaller
-            }
-        }
-
-        if (selected != Installer.SESSION && installer === defaultInstaller) {
+        if (!isUsable(context, selected)) {
             Log.i(TAG, "$selected installer unavailable, falling back to session installer")
-            if (notifyOnFallback) context.toast(R.string.installer_fallback_session)
+            if (notifyOnFallback) NotificationUtil.notifyInstallerFallback(context, selected)
+            return defaultInstaller
         }
 
-        return installer
+        return when (selected) {
+            Installer.SESSION -> sessionInstaller
+            Installer.NATIVE -> nativeInstaller
+            Installer.ROOT -> rootInstaller
+            Installer.SERVICE -> serviceInstaller
+            Installer.AM -> amInstaller
+            Installer.SHIZUKU -> shizukuInstaller
+            Installer.MICROG -> microGInstaller
+            Installer.DHIZUKU -> dhizukuInstaller
+        }
     }
 }

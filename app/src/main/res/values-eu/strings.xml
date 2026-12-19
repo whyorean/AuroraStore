@@ -26,7 +26,6 @@
     <string name="tab_categories">Kategoriak</string>
     <string name="purchase_no_file">Ez da artxiborik aurkitu</string>
     <string name="pref_ui_title">Personalizazioa</string>
-    <string name="pref_install_mode_title">Instalazio modua</string>
     <string name="pref_install_mode_session">Saio instalatzailea</string>
     <string name="pref_install_mode_services">Aurora zerbitzuak (zaharkitua)</string>
     <string name="pref_install_mode_root">Root instalatzailea</string>
@@ -114,7 +113,6 @@
     <string name="action_post">Argitaratu</string>
     <string name="action_pending">Egiteke</string>
     <string name="action_open">Ireki</string>
-    <string name="action_ok">Ados</string>
     <string name="action_next">Hurrengoa</string>
     <string name="action_leave">Atera</string>
     <string name="action_later">Geroago</string>
@@ -144,11 +142,8 @@
     <string name="about_gitlab">Gitlab</string>
     <string name="about_fdroid_summary">Eskuratu Aurora Store F-Droid-en bidez.</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth_summary">Eman Ethereum (ETH)</string>
     <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_btc_summary">Eman Bitcoin (BTC)</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_bch_summary">Eman Bitcoin Cash (BCH) bitartez</string>
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
     <string name="about_bhim_summary">Egin doaintza UPI-ren bidez</string>
     <string name="about_bhim">BHIM - UPI</string>
@@ -161,9 +156,6 @@
     <string name="pref_ui_no_for_you_desc">Erakutsi zuretzako orriak hasierako pantailan</string>
     <string name="pref_ui_no_for_you">Zuretzako orrialdeak</string>
     <string name="pref_ui_layout_tab">Fitxa lehentsia hautatu</string>
-    <string name="pref_ui_layout">Diseinua</string>
-    <string name="pref_network_title">Sarea</string>
-    <string name="pref_common_extra">Extrak</string>
     <string name="installer_am_unavailable">Instalatu App Manager edo aldatu instalatzailea.</string>
     <string name="app_updater_service_notif_text">Aplikazioak atzeko planoan deskargatzea ahalbidetzen du</string>
     <string name="pref_install_mode_am">AM instalatzailea</string>
@@ -333,8 +325,6 @@
     <string name="pref_updates_restrictions_idle">Gailua inaktibo dagoenean</string>
     <string name="pref_updates_restrictions_metered">Neurririk gabeko sareetan bakarrik</string>
     <string name="verification_failed">Deskargatutako fitxategiak ezin izan dira egiaztatu</string>
-    <string name="pref_common_advanced">Aurreratua</string>
-    <string name="pref_updates_app_source">Aplikazioaren iturria</string>
     <string name="app_info_downloads">Deskargak</string>
     <plurals name="permissions_requested">
         <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> baimenak</item>
@@ -384,8 +374,6 @@
     <string name="preparing_to_download">Deskargatzeko prestatzen</string>
     <string name="verifying_downloads">Deskargak berifikatzen</string>
     <string name="download_failed_storage">Ez dago aplikazio hau deskargatzeko biltegiratze leku nahikorik</string>
-    <string name="installer_fallback_session">Aukeratutako instalatzailea ez dago erabilgarri, lehenetsitako instalatzailea erabiltzen ari da.</string>
-    <string name="title_security">Segurtasuna</string>
     <string name="app_lock_title">Aplikazioen blokeoa</string>
     <string name="app_lock_summary">Beharrezkoa da autentifikazio biometrikoa edo pantaila blokeatzearen bidezko identifikazioa Aurora denda irekitzeko.</string>
     <string name="app_lock_no_credential">Lehenik eta behin, konfiguratu pantaila-blokeo bat (PINa, eredua, pasahitza edo datu biometrikoak) zure gailuan.</string>
@@ -573,7 +561,6 @@
     <string name="toast_spoof_import_invalid">Gailu-konfigurazio baliogabea: eremuak falta dira edo gaizki eratuta daude</string>
     <string name="toast_spoof_device_invalid">Gailu-faltsutze aktiboa baliogabea da; balio lehenetsira itzuli da</string>
     <string name="session_rejected">Google Play-k saio hau baztertzen jarraitzen du. VPN bat erabiltzen ari bazara, probatu beste zerbitzari bat eta hasi saioa berriro.</string>
-    <string name="pref_ui_appearance">Itxura</string>
     <string name="authentication_required_update_check">Eguneratzeak egiaztatzeko, Google Play kontu batekin saioa hasita egon behar da; saio anonimoek ezin dituzte oraindik eguneratzeak multzoka egiaztatu.</string>
     <plurals name="updates_skipped_new_permissions">
         <item quantity="one">Baimen berriak eskatzen dituen eguneratze %1$d saltatu da</item>

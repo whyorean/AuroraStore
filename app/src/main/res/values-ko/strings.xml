@@ -9,9 +9,7 @@
     <string name="about_bhim">BHIM - UPI</string>
     <string name="about_bhim_summary">UPI로 후원</string>
     <string name="about_bitcoin_bch">비트코인 캐시</string>
-    <string name="about_bitcoin_bch_summary">비트코인 캐시(BCH)로 후원</string>
     <string name="about_bitcoin_btc">비트코인</string>
-    <string name="about_bitcoin_btc_summary">비트코인(BTC)으로 후원</string>
     <string name="about_bitcoin_eth">이더리움</string>
     <string name="about_fdroid">F-Droid</string>
     <string name="about_fdroid_summary">F-Droid에서 Aurora Store를 가져옵니다.</string>
@@ -24,10 +22,8 @@
     <string name="account_anonymous">익명</string>
     <string name="action_blacklist_add">블랙리스트에 추가</string>
     <string name="action_open">열기</string>
-    <string name="action_ok">확인</string>
     <string name="action_whitelist">화이트리스트</string>
     <string name="details_no_dependencies">종속성 없음</string>
-    <string name="about_bitcoin_eth_summary">이더리움(ETH)으로 후원</string>
     <string name="about_xda_summary">토의나 제안 사항은 Aurora Store XDA 스레드를 참조하세요.</string>
     <string name="about_xda">XDA 포럼</string>
     <string name="action_cancel">취소</string>
@@ -116,7 +112,6 @@
     <string name="onboarding_permission_installer_desc">Aurora Store에서 앱 설치 허용하기</string>
     <string name="onboarding_permission_notifications">알림</string>
     <string name="onboarding_permission_notifications_desc">설치 상태에 대한 알림 보내기</string>
-    <string name="pref_common_extra">추가 기능</string>
     <string name="pref_filter_fdroid_summary">업데이트 및 설치된 앱에서 F-Droid 앱 무시</string>
     <string name="pref_filter_fdroid_title">F-Droid 앱 필터링</string>
     <string name="installer_status_failure">설치 실패</string>
@@ -141,10 +136,8 @@
     <string name="pref_install_mode_root">루트 설치 프로그램</string>
     <string name="pref_install_mode_services">Aurora 서비스 (비권장)</string>
     <string name="pref_install_mode_session">세션 설치 프로그램</string>
-    <string name="pref_install_mode_title">설치 방식</string>
     <string name="pref_vending_version_title">Google Play 버전</string>
     <string name="pref_network_proxy_url">프록시 URL</string>
-    <string name="pref_network_title">네트워킹</string>
     <string name="pref_ui_title">사용자화</string>
     <string name="pref_ui_no_for_you">맞춤 추천 페이지</string>
     <string name="pref_vending_version_device">기본값(장치 구성에서)</string>
@@ -205,7 +198,6 @@
     <string name="failed_to_generate_session">세션 생성 불가</string>
     <string name="title_installed">설치됨</string>
     <string name="title_spoof_manager">스푸핑 관리자</string>
-    <string name="pref_ui_layout">레이아웃</string>
     <string name="pref_ui_layout_tab">기본 탭 선택</string>
     <string name="tab_categories">카테고리</string>
     <string name="notification_updates_available_desc_1">새로운 버전의 <xliff:g id="app_one_name">%1$s</xliff:g> 가 대기 중</string>
@@ -356,13 +348,11 @@
     <string name="disable">비활성화</string>
     <string name="set">설정</string>
     <string name="pref_network_proxy_desc">프록시 구성 보기 및 관리</string>
-    <string name="pref_common_advanced">고급</string>
     <string name="pref_updates_restrictions_title">자동 업데이트 제한 사항</string>
     <string name="pref_updates_restrictions_desc">자동 업데이트를 위한 장치 제한 설정</string>
     <string name="pref_updates_restrictions_metered">(Wi-Fi 등의)비종량제 네트워크에서만</string>
     <string name="pref_updates_restrictions_idle">기기가 대기 상태일 때</string>
     <string name="pref_updates_restrictions_battery">배터리 부족 상태가 아닐 때</string>
-    <string name="pref_updates_app_source">앱 소스</string>
     <string name="verification_failed">파일 검증 실패</string>
     <string name="select_app_for_details">앱을 선택하여 상세 정보 확인</string>
     <string name="action_filter_no_ads">광고 없음</string>
@@ -395,7 +385,6 @@
     <string name="details_your_review">내 리뷰</string>
     <string name="details_review_delete_title">리뷰를 삭제할까요?</string>
     <string name="details_review_delete_message">내 평가와 리뷰가 Google Play에서 삭제됩니다.</string>
-    <string name="title_security">보안</string>
     <string name="app_lock_title">앱 잠금</string>
     <string name="app_lock_summary">Aurora Store를 열 때 생체 인증이나 잠금화면 인증을 요구합니다.</string>
     <string name="app_lock_no_credential">먼저 기기에 잠금화면(PIN, 패턴, 비밀번호, 생체 인증)을 설정하세요.</string>
@@ -474,7 +463,6 @@
     <string name="source_filters_add">설치 프로그램 추가</string>
     <string name="source_filters_add_dialog_hint">패키지 이름 입력</string>
     <string name="source_filters_remove">설치 프로그램 제거</string>
-    <string name="installer_fallback_session">선택한 설치 프로그램을 사용할 수 없어, 대신 기본 설치 프로그램을 사용합니다.</string>
     <string name="updates_approval_header">업데이트에 승인 필요</string>
     <string name="updates_approval_desc">Aurora에서 설치한 앱이 아닙니다. 업데이트하면 앱 업데이트 권한을 이전하는 알림을 받게 됩니다.</string>
     <string name="install_favourites_warning">각 앱마다 별도의 설치 화면이 표시될 수 있습니다.</string>
@@ -553,7 +541,6 @@
     <string name="toast_beta_left">베타 프로그램을 떠났습니다</string>
     <string name="google_login_timeout">Google이 제시간에 응답하지 않습니다. 다시 로그인해주세요.</string>
     <string name="authentication_required_update_check">여러 업데이트를 확인하려면 Google Play 계정에 로그인해야 합니다. 익명 세션에서는 한번에 확인할 수 없습니다.</string>
-    <string name="pref_ui_appearance">외관</string>
     <string name="app_links_owned_open">설정 열기</string>
     <string name="review_developer_reply">개발자 답변</string>
     <string name="session_rejected">Google Play가 이 세션을 계속 거부하고 있습니다. VPN을 사용한다면, 다른 서버에 연결한 뒤 다시 로그인을 시도하세요.</string>

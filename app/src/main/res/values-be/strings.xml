@@ -5,9 +5,7 @@
     <string name="about_bhim">BHIM - UPI</string>
     <string name="about_bhim_summary">Ахвяраваць праз UPI</string>
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
-    <string name="about_bitcoin_bch_summary">Ахвяраваць праз Bitcoin Cash (BCH)</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_btc_summary">Ахвяраваць праз Bitcoin (BTC)</string>
     <string name="about_fdroid">F-Droid</string>
     <string name="about_fdroid_summary">Атрымаць Aurora Store праз F-Droid.</string>
     <string name="about_gitlab">GitLab</string>
@@ -33,7 +31,6 @@
     <string name="action_later">Пазней</string>
     <string name="action_leave">Выйсці</string>
     <string name="action_next">Далей</string>
-    <string name="action_ok">OK</string>
     <string name="action_open">Адкрыць</string>
     <string name="action_pending">У чаканні</string>
     <string name="action_post">Апублікаваць</string>
@@ -121,7 +118,6 @@
     <string name="failed_to_fetch_report">Не ўдалося атрымаць справаздачу аб прыватнасці</string>
     <string name="failed_generating_session">Не ўдалося згенерыраваць сеанс, код памылкі: <xliff:g id="status_code">%1$d</xliff:g></string>
     <string name="check_connectivity">Праверце падключэнне да інтэрнэту</string>
-    <string name="pref_ui_layout">Макет</string>
     <string name="session_installer_subtitle">Праграма ўсталявання для раздзеленых/пакетных файлаў APK</string>
     <string name="root_installer_subtitle">Усталёўшчык на базе Shell з выкарыстаннем правоў суперкарыстальніка</string>
     <string name="root_installer_desc">Патрабуюцца прывілеі суперкарыстальніка для падтрымкі ўсіх версій Android.</string>
@@ -147,7 +143,6 @@
     <string name="native_installer_subtitle">Класічны ўсталёўшчык. Даступна на ўсіх прыладах</string>
     <string name="about_bitcoin_eth">Ethereum</string>
     <string name="action_close">Закрыць</string>
-    <string name="about_bitcoin_eth_summary">Ахвяраваць праз Ethereum (ETH)</string>
     <string name="about_gitlab_summary">Атрымаць зыходны код Aurora Store з Aurora OSS на GitLab.</string>
     <string name="account_anonymous">Ананімна</string>
     <string name="action_export">Экспартаваць</string>
@@ -200,7 +195,6 @@
     <string name="details_no_dependencies">Залежнасці адсутнічаюць</string>
     <string name="details_contains_ads">Прысутнічае рэклама</string>
     <string name="pref_install_mode_session">Усталёўшчык сеанса</string>
-    <string name="pref_install_mode_title">Спосаб усталявання</string>
     <string name="pref_ui_no_for_you_desc">Паказвае старонку «Для вас» на галоўным экране</string>
     <string name="toast_clipboard_copied">Скапіявана ў буфер абмену</string>
     <string name="permissions_denied">Абавязковыя дазволы былі адхілены. Забяспечце іх, каб працягнуць дзеянне</string>
@@ -213,11 +207,9 @@
     <string name="notification_channel_export">Апавяшчэнне аб экспарце праграмы</string>
     <string name="notification_channel_install">Апавяшчэнне аб усталяванні</string>
     <string name="notification_channel_downloads">Апавяшчэнне аб спампоўках</string>
-    <string name="pref_common_extra">Дадаткова</string>
     <string name="pref_install_mode_shizuku">Усталёўшчык Shizuku</string>
     <string name="pref_install_mode_native">Сістэмны ўсталёўшчык (састарэлы)</string>
     <string name="pref_vending_version_device">Прадвызначана (праз налады прылады)</string>
-    <string name="pref_network_title">Сетка</string>
     <string name="title_updates">Абнаўленні</string>
     <string name="title_no_network">Адсутнічае сетка</string>
     <string name="title_settings">Налады</string>
@@ -338,8 +330,6 @@
     <string name="authentication_required_unarchive">Увайдзіце ў свой уліковы запіс Google Play, каб выняць праграму з архіва!</string>
     <string name="verification_failed">Не ўдалося спраўдзіць спампаваныя файлы</string>
     <string name="app_info_downloads">Спампоўкі</string>
-    <string name="pref_common_advanced">Пашыраныя</string>
-    <string name="pref_updates_app_source">Крыніца праграмы</string>
     <plurals name="permissions_requested">
         <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> дазволы</item>
         <item quantity="few"><xliff:g id="number_of_permissions">%1$d</xliff:g> дазволы</item>

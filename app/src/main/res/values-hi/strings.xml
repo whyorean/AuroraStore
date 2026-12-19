@@ -19,11 +19,8 @@
     <string name="about_gitlab">GitLab</string>
     <string name="about_fdroid_summary">F-Droid के माध्यम से ऑरोरा स्टोर प्राप्त करें।</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth_summary">Ethereum (ETH) के द्वारा दान करें</string>
     <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_btc_summary">Bitcoin (BTC) के द्वारा दान करें</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_bch_summary">Bitcoin Cash (BCH) के द्वारा दान करें</string>
     <string name="about_bitcoin_bch">बिटकॉइन कैश</string>
     <string name="about_bhim_summary">UPI के द्वारा दान करें</string>
     <string name="details_dev_website">वेबसाइट</string>
@@ -77,7 +74,6 @@
     <string name="installer_service_unavailable">1.0.9 या ऊपर की Aurora Services इंस्टॉल करें, या इंस्टॉलर बदलें।</string>
     <string name="details_permission">अनुमति</string>
     <string name="title_apps_games">मेरे ऐप्स और गेम्स</string>
-    <string name="pref_ui_layout">अभिन्यास</string>
     <string name="action_update">अपडेट करें</string>
     <string name="filter_review_one">एक</string>
     <string name="pref_filter_fdroid_title">F-Droid एप्स को फिल्टर करें</string>
@@ -102,11 +98,8 @@
     <string name="title_about">ऐप के बारे में</string>
     <string name="details_dev_details">डेवलपर संपर्क</string>
     <string name="details_no_updates">कोई अपडेट मौजूद नहीं</string>
-    <string name="pref_common_extra">अतिरिक्त</string>
     <string name="pref_install_mode_session">सत्र इंस्टॉलर</string>
     <string name="pref_ui_title">कस्टमाइजेशन (अनुकूलन)</string>
-    <string name="action_ok">ठीक है</string>
-    <string name="pref_install_mode_title">इंस्टॉल करने का तरीका</string>
     <string name="title_account_manager">खाते</string>
     <string name="installer_status_failure_incompatible">असंगत ऐप</string>
     <string name="menu_license">लाइसेंस</string>
@@ -127,7 +120,6 @@
     <string name="installer_status_failure_blocked">इंस्टालेशन अवरुद्ध किया गया</string>
     <string name="onboarding_permission_select">ऑरोरा स्टोर को निम्नलिखित अनुमतियों की आवश्यकता है</string>
     <string name="onboarding_title_permissions">अनुमतियां</string>
-    <string name="pref_network_title">नेटवर्क</string>
     <string name="purchase_no_file">फाइलें नहीं मिल सकी</string>
     <string name="tab_top_paid">शीर्ष सशुल्क</string>
     <string name="toast_export_success">डिवाइस विन्यास निर्यात किया गया</string>
@@ -362,8 +354,6 @@
     <string name="details_more_package_name">पैकेज का नाम</string>
     <string name="details_more_content_rating">सामग्री मूल्यांकन</string>
     <string name="preparing_to_install">इंस्टॉल करने की तैयारी</string>
-    <string name="pref_common_advanced">उन्नत (एडवांस)</string>
-    <string name="pref_updates_app_source">ऐप स्रोत</string>
     <string name="select_app_for_details">अधिक जानकारी के लिए कोई ऐप चुनें</string>
     <string name="action_filter_no_ads">कोई विज्ञापन नहीं</string>
 </resources>

@@ -35,14 +35,11 @@
     <string name="pref_ui_no_for_you_desc">ਖਾਸ ਤੁਹਾਡੇ ਲਈ ਚੁਣੇ ਹੋਏ ਐਪਸ ਵਾਲਾ ਪੰਨਾ ਵਿਖਾਓ</string>
     <string name="pref_ui_no_for_you">ਤੁਹਾਡੇ ਲਈ ਚੁਣੇ ਹੋਏ ਐਪਸ</string>
     <string name="pref_ui_layout_tab">ਮੂਲ Tab ਚੁਣੋ</string>
-    <string name="pref_ui_layout">ਇੰਟਰਫੇਸ ਸਟਾਈਲ</string>
     <string name="pref_ui_title">ਪਸੰਦੀਦਾ ਇੰਟਰਫੇਸ</string>
-    <string name="pref_network_title">ਨੈਟਵਰਕਿੰਗ</string>
     <string name="device_miui_description">ਸੈਸ਼ਨ ਐਪ ਇੰਸਟਾਲੇਸ਼ਨ ਵਿਧੀ ਵਰਤਣ ਲਈ ਕਿਰਪਾ ਕਰਕੇ MIUI optimizations ਨੂੰ ਬੰਦ ਕਰੋ, ਜਾਂ ਫਿਰ ਰੂਟ ਜਾਂ ਔਰੋਰਾ ਸਰਵੀਸਿਜ਼ ਵਿਚੋਂ ਕੋਈ ਇੱਕ ਤਰੀਕਾ ਵਰਤੋ।</string>
     <string name="installer_service_misconfigured">ਔਰੋਰਾ ਸਰਵਿਸਿਜ਼ ਨੂੰ ਖੋਲੋ ਅਤੇ ਸਾਰੇ ਲੋੜੀਂਦੇ ਅਧਿਕਾਰ ਦਿਓ।</string>
     <string name="installer_service_unavailable">ਔਰੋਰਾ ਸਰਵਿਸਿਜ਼ ਦਾ 1.0 .9 ਜਾਂ ਇਸਤੋਂ ਉੱਪਰ ਦਾ ਸੰਸਕਰਣ ਵਰਤੋਂ ਜਾਂ ਐਪ ਇੰਸਟਾਲੇਸ਼ਨ ਦਾ ਤਰੀਕਾ ਬਦਲੋ।</string>
     <string name="installer_service_available">ਔਰੋਰਾ ਸਰਵਿਸਿਜ਼ ਉਪਲਬੱਧ ਹਨ ਅਤੇ ਇੰਸਟਾਲੇਸ਼ਨ ਲਈ ਤਿਆਰ ਹਨ।</string>
-    <string name="pref_install_mode_title">ਇੰਸਟਾਲੇਸ਼ਨ ਦੀ ਵਿਧੀ</string>
     <string name="pref_install_mode_session">ਸੈਸ਼ਨ ਇੰਸਟਾਲਰ</string>
     <string name="pref_install_mode_services">ਔਰੋਰਾ ਸਰਵਿਸਿਜ਼(ਡੇਪ੍ਰਕੇਟਡ)</string>
     <string name="pref_install_mode_root">ਰੂਟ ਇੰਸਟਾਲਰ</string>
@@ -51,7 +48,6 @@
     <string name="pref_install_delete_summary">ਐਪ ਇੰਸਟਾਲ ਹੋਣ ਦੇ ਤੁਰੰਤ ਬਾਅਦ ਉਸਦਾ APK ਸੈੱਟਅਪ ਮਿਟਾ ਦਿਤਾ ਜਾਵੇਗਾ</string>
     <string name="pref_filter_fdroid_title">ਫਿਲਟਰ F-Droid ਐਪਸ</string>
     <string name="pref_filter_fdroid_summary">ਅੱਪਡੇਟਸ ਅਤੇ ਇੰਸਟਾਲ ਐਪ ਟੈਬ ਚੋਂ F-Droid ਐਪਸ ਅਣਡਿੱਠ ਕਰੋ</string>
-    <string name="pref_common_extra">ਕੁੱਝ ਹੋਰ</string>
     <string name="onboarding_permission_installer_desc">ਔਰੋਰਾ ਸਟੋਰ ਨੂੰ ਐਪਸ ਇੰਸਟਾਲ ਕਰਨ ਦਾ ਅਧਿਕਾਰ ਦਿਓ</string>
     <string name="onboarding_permission_installer">ਇੰਸਟਾਲਰ ਦੇ ਅਧਿਕਾਰ</string>
     <string name="onboarding_permission_esa_desc">ਵੱਡੀਆਂ ਐਪਾਂ ਅਤੇ ਗੇਮਾਂ ਲਈ ਏਪੀਕੇ ਐਕਸਪੈਂਸ਼ਨ ਫਾਈਲਾਂ (OBBs) ਨੂੰ ਸੇਵ ਕਰਨ ਲਈ।</string>
@@ -131,7 +127,6 @@
     <string name="action_post">ਬਾਅਦ ਵਿੱਚ</string>
     <string name="action_pending">ਅਧੂਰਾ</string>
     <string name="action_open">ਖੋਲ੍ਹੋ</string>
-    <string name="action_ok">ਠੀਕ ਹੈ</string>
     <string name="action_next">ਅੱਗੇ</string>
     <string name="action_leave">ਛੱਡੋ</string>
     <string name="action_later">ਬਾਅਦ ਵਿੱਚ</string>
@@ -153,16 +148,13 @@
     <string name="about_xda_summary">ਕੋਈ ਚਰਚਾ ਜਾਂ ਸੁਝਾਅ ਵਾਸਤੇ ਔਰੋਰਾ ਸਟੋਰ ਦੀ XDA ਵੈੱਬਸਾਈਟ ਵੇਖੋ।</string>
     <string name="about_xda">XDA ਫ਼ੋਰਮ</string>
     <string name="about_telegram_summary">ਕੋਈ ਚਰਚਾ ਜਾਂ ਸੁਝਾਅ ਵਾਸਤੇ ਔਰੋਰਾ ਸਹਾਇਤਾ ਟੈਲੀਗ੍ਰਾਮ ਗਰੁੱਪ ਨਾਲ ਜੁੜੋ।</string>
-    <string name="about_bitcoin_btc_summary">ਬਿੱਟ-ਕੋਇਨ (BTC) ਜ਼ਰੀਏ ਦਾਨ ਕਰੋ</string>
     <string name="about_libera_summary">Liberapay ਤੇ ਸਰਪ੍ਰਸਤ ਬਣੋ</string>
     <string name="about_libera">Liberapay</string>
     <string name="about_gitlab">GitLab</string>
     <string name="about_fdroid">F-Droid</string>
     <string name="about_bitcoin_eth">ਐਥੇਰੀਅਮ</string>
     <string name="about_bitcoin_btc">ਬਿੱਟ-ਕੋਇਨ</string>
-    <string name="about_bitcoin_bch_summary">ਬਿੱਟ-ਕੋਆਇਨ ਕੈਸ਼ (BCH) ਜ਼ਰੀਏ ਦਾਨ ਕਰੋ</string>
     <string name="about_bitcoin_bch">ਬਿੱਟ-ਕੋਆਇਨ ਕੈਸ਼</string>
-    <string name="about_bitcoin_eth_summary">ਐਥੇਰੀਅਮ (ETH) ਜ਼ਰੀਏ ਦਾਨ ਕਰੋ</string>
     <string name="about_telegram">ਟੈਲੀਗ੍ਰਾਮ</string>
     <string name="about_paypal_summary">PayPal ਜ਼ਰੀਏ ਦਾਨ ਕਰੋ</string>
     <string name="about_gitlab_summary">ਔਰੋਰਾ ਸਟੋਰ ਦਾ ਸ੍ਰੋਤ-ਕੋਡ ਗਿਟ-ਲੈਬ ਤੇ ਮੌਜੂਦ Aurora OSS ਤੋਂ ਪ੍ਰਾਪਤ ਕਰੋ।</string>

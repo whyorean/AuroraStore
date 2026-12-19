@@ -5,11 +5,8 @@
     <string name="about_bhim">BHIM - UPI</string>
     <string name="about_bhim_summary">Dona pro mèdiu de UPI</string>
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
-    <string name="about_bitcoin_bch_summary">Dona pro mèdiu de Bitcoin Cash (BCH)</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_btc_summary">Dona pro mèdiu de Bitcoin (BTC)</string>
     <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_eth_summary">Dona pro mèdiu de Ethereum (ETH)</string>
     <string name="about_fdroid">F-Droid</string>
     <string name="about_fdroid_summary">Otene Aurora Store pro mèdiu de F-Droid.</string>
     <string name="about_gitlab">GitLab</string>
@@ -64,7 +61,6 @@
     <string name="action_later">Prus a tardu</string>
     <string name="action_leave">Abbandona</string>
     <string name="action_next">Imbeniente</string>
-    <string name="action_ok">AB</string>
     <string name="action_open">Aberi</string>
     <string name="action_pending">In suspesu</string>
     <string name="action_post">Pùblica</string>
@@ -163,9 +159,7 @@
     <string name="installer_am_unavailable">Installa su gestore de aplicatzione o muda s\'installadore.</string>
     <string name="installer_root_unavailable">Chene atzessu de raighina. Fruni·lu o muda s\'installadore.</string>
     <string name="installer_shizuku_unavailable">Shizuku no est installadu o no est impostadu bene.</string>
-    <string name="installer_fallback_session">S\'installadore ischertadu no est a disponimentu, si imprea s\'installadore predefinidu.</string>
     <string name="installer_provider">%1$s · Frunidu dae %2$s</string>
-    <string name="title_security">Seguresa</string>
     <string name="app_lock_title">Blocu de s\'aplicatzione</string>
     <string name="app_lock_summary">Pedi s\'autenticatzione biomètrica o cun su blocu de s\'ischermu pro abèrrere Aurora Store.</string>
     <string name="app_lock_no_credential">A primu imposta unu blocu de s\'ischermu (PIN, sèrie, crae o biomètricu) in su dispositivu.</string>
@@ -200,7 +194,6 @@
     <string name="notification_channel_export">Notìfica de esportatzione de sas aplicatziones</string>
     <string name="notification_channel_install">Notìfica de installatzione</string>
     <string name="notification_channel_downloads">Notìfica de iscarrigamentu</string>
-    <string name="pref_common_extra">Extras</string>
     <string name="pref_filter_fdroid_summary">Non chirches agiornamentos pro sas aplicatziones installadas dae F-Droid</string>
     <string name="pref_filter_fdroid_title">Filtra sas aplicatziones de F-Droid</string>
     <string name="pref_install_delete_summary">Sos APK iscarrigados ant a èssere iscantzellados deretu a pustis de s\'installatzione</string>
@@ -212,10 +205,8 @@
     <string name="pref_install_mode_services">Servìtzios de Aurora (non prus suportados)</string>
     <string name="pref_install_mode_session">Installadore de sessione</string>
     <string name="pref_install_mode_microg">Installadore MicroG</string>
-    <string name="pref_install_mode_title">Manera de installatzione</string>
     <string name="pref_vending_version_title">Versione de Google Play</string>
     <string name="pref_vending_version_device">Predefinida (dae sa configuratzione de su dispositivu)</string>
-    <string name="pref_network_title">Retze</string>
     <string name="pref_network_proxy_url">URL de su serbidore intermediàriu (proxy)</string>
     <string name="pref_network_proxy_url_message">Inserta un\'URL vàlida de su serbidore intermediàriu pro chi totu sos datos passent pro cussu.</string>
     <string name="pref_ui_title">Personalizatzione</string>
@@ -352,7 +343,6 @@
     <string name="pref_theme_style_dark">Iscuru</string>
     <string name="pref_ui_dynamic_color">Colores dinàmicos</string>
     <string name="pref_ui_dynamic_color_desc">Imprea sos colores de s\'isfundu de s\'ischermu. Istuda·lu pro sos colores de Aurora.</string>
-    <string name="pref_ui_layout">Dispositzione</string>
     <string name="pref_ui_layout_tab">Ischerta s\'ischeda predefinida</string>
     <string name="app_links_title">Ligàmenes de sas aplicatziones</string>
     <string name="app_links_desc">Permite a Aurora Store de abèrrere sos ligàmenes suportados</string>
@@ -538,13 +528,11 @@
     <string name="set">Imposta</string>
     <string name="disable">Disabìlita</string>
     <string name="pref_network_proxy_desc">Abbàida e gesti sa configuratzione de su serbidore intermediàriu (proxy)</string>
-    <string name="pref_common_advanced">Avantzadas</string>
     <string name="pref_updates_restrictions_title">Restritziones de sos agiornamentos automàticos</string>
     <string name="pref_updates_restrictions_desc">Cunfigura sas restritziones de su dispositivu pro sos agiornamentos automàticos</string>
     <string name="pref_updates_restrictions_metered">Petzi in retzes chene lìmite de datos</string>
     <string name="pref_updates_restrictions_idle">Cando su dispositivu no est impreadu</string>
     <string name="pref_updates_restrictions_battery">Cando sa bateria no est bassa</string>
-    <string name="pref_updates_app_source">Fonte de sas aplicatziones</string>
     <string name="verification_failed">Verìfica de sos archìvios iscarrigados fallida</string>
     <string name="select_app_for_details">Seletziona un\'aplicatzione pro àteros detàllios</string>
     <string name="action_filter_no_ads">Peruna publitzidade</string>

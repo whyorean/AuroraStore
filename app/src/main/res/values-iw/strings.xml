@@ -8,7 +8,6 @@
     <string name="about_gitlab">‏GitLab</string>
     <string name="about_fdroid_summary">הורדת Aurora Store דרך F-Droid.</string>
     <string name="about_fdroid">‏F-Droid</string>
-    <string name="about_bitcoin_btc_summary">תרומה דרך ביטקוין (BTC)</string>
     <string name="about_bitcoin_btc">ביטקוין</string>
     <string name="title_games">משחקים</string>
     <string name="title_apps_games">היישומים והמשחקים שלי</string>
@@ -43,11 +42,8 @@
     <string name="about_telegram_summary">הצטרף לקבוצת Aurora Support לדיונים או הצעות.</string>
     <string name="about_libera_summary">תמיכה ב-Liberapay</string>
     <string name="about_gitlab_summary">השג את קוד המקור של Aurora Store מ-Aurora OSS ב-GitLab.</string>
-    <string name="about_bitcoin_eth_summary">תרומה דרך אתריום (ETH)</string>
     <string name="about_bitcoin_eth">אתריום</string>
-    <string name="about_bitcoin_bch_summary">תרומה דרך ביטקוין קאש (BCH)</string>
     <string name="about_bitcoin_bch">ביטקוין קאש</string>
-    <string name="action_ok">אישור</string>
     <string name="action_pending">בהמתנה</string>
     <string name="details_no_permission">ללא הרשאות</string>
     <string name="details_no_dependencies">ללא תלויות</string>
@@ -68,7 +64,6 @@
     <string name="action_later">מאוחר יותר</string>
     <string name="download_failed">ההורדה נכשלה</string>
     <string name="title_download_manager">הורדות</string>
-    <string name="pref_ui_layout">פריסה</string>
     <string name="tab_top_paid">המובילים בתשלום</string>
     <string name="toast_clipboard_copied">הועתק ללוח</string>
     <string name="pref_ui_no_for_you">עמודים בשבילך</string>
@@ -99,7 +94,6 @@
     <string name="details_permission">הרשאה</string>
     <string name="details_dev_details">יצירת קשר עם המפתחים</string>
     <string name="download_cancel_all">לבטל הכול</string>
-    <string name="pref_install_mode_title">שיטת התקנה</string>
     <string name="tab_categories">קטגוריות</string>
     <string name="title_apps">יישומים</string>
     <string name="title_blacklist_manager">מנהל רשימת החסימה</string>
@@ -116,7 +110,6 @@
     <string name="download_queued">מחכה בתור</string>
     <string name="pref_install_delete_title">מחיקת קובצי ה־APK לאחר ההתקנה</string>
     <string name="pref_install_mode_services">שירותי Aurora (לא עדכני)</string>
-    <string name="pref_network_title">תעבורת רשת</string>
     <string name="title_manual_download">הורדה ידנית</string>
     <string name="exodus_progress">מתבצעת בדיקת עוקבנים…</string>
     <string name="onboarding_permission_esa">גישה לאחסון חיצוני</string>
@@ -160,7 +153,6 @@
     <string name="installer_status_failure_storage">האחסון כמעט מלא</string>
     <string name="installer_shizuku_unavailable">Shizuku לא מותקן או לא הוגדר כראוי.</string>
     <string name="login_rate_limited">מגבלת השימוש מונעת ממך להיכנס</string>
-    <string name="pref_common_extra">תוספים</string>
     <string name="toast_export_failed">לא הצליח לייצא תצורת מכשיר</string>
     <string name="server_unreachable">לא ניתן לגשת לשרת</string>
     <plurals name="notification_updates_available_desc_4">
@@ -346,13 +338,11 @@
     <string name="set">הגדרה</string>
     <string name="disable">השבתה</string>
     <string name="pref_network_proxy_desc">תצוגה וניהול תצורת Proxy</string>
-    <string name="pref_common_advanced">מתקדם</string>
     <string name="pref_updates_restrictions_title">הגבלות על עדכונים אוטומטיים</string>
     <string name="pref_updates_restrictions_desc">הגדרת מגבלות למכשיר בשביל עדכונים אוטומטיים</string>
     <string name="pref_updates_restrictions_metered">ברשתות לא מוגבלות בלבד</string>
     <string name="pref_updates_restrictions_idle">כאשר ההתקן בהמתנה</string>
     <string name="pref_updates_restrictions_battery">כאשר הסוללה אינה חלשה</string>
-    <string name="pref_updates_app_source">מקור היישום</string>
     <string name="verification_failed">אימות הקבצים שהורדו נכשל</string>
     <string name="details_data_safety_collect">נתונים שאפליקציה זו עשויה לאסוף</string>
     <string name="details_data_safety_collect_none">המפַתח מסר שהוא לא יאסוף את הנתונים שלך ולא ישתמש בהם.</string>
@@ -383,7 +373,6 @@
     <string name="action_retry">נסה שנית</string>
     <string name="action_view_on_play">הצגה ב־Play Store</string>
     <string name="download_failed_storage">אין מספיק שטח אחסון כדי להוריד את האפליקציה הזו</string>
-    <string name="title_security">אבטחה</string>
     <string name="title_notifications">התראות</string>
     <string name="pref_notification_categories">קטגוריות</string>
     <string name="updates_app_details">פרטים</string>
@@ -421,7 +410,6 @@
     <string name="details_review_delete_title">למחוק ביקורת?</string>
     <string name="details_review_delete_message">הדירוג והביקורת שלך יוסרו מ־Google Play.</string>
     <string name="details_your_review">הביקורת שלך</string>
-    <string name="installer_fallback_session">המתקין שנבחר אינו זמין, משתמש במתקין ברירת המחדל במקום זאת.</string>
     <string name="app_lock_title">נעילת יישומון</string>
     <string name="app_lock_summary">דרוש אימות ביומטרי או באמצעות נעילת מסך כדי לפתוח את Aurora Store.</string>
     <string name="app_lock_no_credential">הגדר קודם נעילת מסך במכשיר שלך (קוד PIN, תבנית, סיסמה או ביומטריה).</string>

@@ -7,6 +7,8 @@ package com.aurora.store.compose.ui.sheets
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -39,7 +41,7 @@ import com.aurora.extensions.copyToClipBoard
 import com.aurora.gplayapi.model.App
 import com.aurora.store.R
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun InstallErrorSheet(
     app: App,
@@ -48,6 +50,7 @@ fun InstallErrorSheet(
     isAnonymous: Boolean = true,
     onBuy: () -> Unit = {},
     onRetry: (() -> Unit)? = null,
+    onChangeInstaller: (() -> Unit)? = null,
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
@@ -85,7 +88,7 @@ fun InstallErrorSheet(
                 )
             }
 
-            Row(
+            FlowRow(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(
@@ -95,7 +98,8 @@ fun InstallErrorSheet(
                 horizontalArrangement = Arrangement.spacedBy(
                     dimensionResource(R.dimen.spacing_xsmall),
                     Alignment.End
-                )
+                ),
+                itemVerticalAlignment = Alignment.CenterVertically
             ) {
                 TextButton(
                     onClick = {
@@ -108,16 +112,18 @@ fun InstallErrorSheet(
                 ) {
                     Text(text = stringResource(R.string.action_copy_details))
                 }
-                if (onRetry != null) {
-                    TextButton(onClick = onDismiss) {
-                        Text(text = stringResource(R.string.action_close))
+                if (onChangeInstaller != null) {
+                    TextButton(onClick = onChangeInstaller) {
+                        Text(text = stringResource(R.string.installer_change))
                     }
+                }
+                if (onRetry != null) {
                     Button(onClick = onRetry) {
                         Text(text = stringResource(R.string.action_try_again))
                     }
                 } else {
                     Button(onClick = onDismiss) {
-                        Text(text = stringResource(R.string.action_ok))
+                        Text(text = stringResource(R.string.action_close))
                     }
                 }
             }

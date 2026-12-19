@@ -14,11 +14,8 @@
     <string name="about_libera">Liberapay</string>
     <string name="about_gitlab">GitLab</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth_summary">Doar através de Ethereum (ETH)</string>
     <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_btc_summary">Doar através de Bitcoin (BTC)</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_bch_summary">Doar através de Bitcoin Cash (BCH)</string>
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
     <string name="about_bhim_summary">Doar através de UPI</string>
     <string name="details_dev_address">Endereço</string>
@@ -55,10 +52,7 @@
     <string name="pref_ui_no_for_you_desc">Exibir páginas de recomendação no ecrã inicial</string>
     <string name="pref_ui_no_for_you">Páginas de recomendação</string>
     <string name="pref_ui_layout_tab">Selecione o separador padrão</string>
-    <string name="pref_ui_layout">Apresentação</string>
     <string name="pref_ui_title">Personalização</string>
-    <string name="pref_network_title">Rede</string>
-    <string name="pref_install_mode_title">Método de instalação</string>
     <string name="pref_install_mode_session">Instalador de sessão</string>
     <string name="pref_install_mode_root">Instalador root</string>
     <string name="pref_install_mode_native">Instalador nativo (descontinuado)</string>
@@ -66,7 +60,6 @@
     <string name="pref_install_delete_summary">Os APKs descarregados serão eliminados imediatamente após a instalação</string>
     <string name="pref_filter_fdroid_summary">Não procurar por atualizações para as aplicações instaladas do F-Droid</string>
     <string name="pref_filter_fdroid_title">Filtrar aplicações F-Droid</string>
-    <string name="pref_common_extra">Extras</string>
     <string name="onboarding_permission_installer">Permissão de instalação</string>
     <string name="onboarding_permission_esa_desc">Para guardar ficheiros de expansão APK (OBBs) para aplicações e jogos de grande dimensão.</string>
     <string name="onboarding_permission_esa">Acesso ao armazenamento externo</string>
@@ -145,7 +138,6 @@
     <string name="action_post">Publicar</string>
     <string name="action_pending">Pendente</string>
     <string name="action_open">Abrir</string>
-    <string name="action_ok">Ok</string>
     <string name="action_next">Seguinte</string>
     <string name="action_leave">Sair</string>
     <string name="action_later">Mais tarde</string>
@@ -343,8 +335,6 @@
     <string name="microg_privacy_policy">Ler \'Política de Privacidade\' de microG</string>
     <string name="microg_license_agreement">Ler \'Licença e Acordo\' de microG</string>
     <string name="microg_website">Visitar o \'\'site\'\' da Web do Projeto microG</string>
-    <string name="pref_common_advanced">Avançado</string>
-    <string name="pref_updates_app_source">Fonte da app</string>
     <string name="onboarding_gms_microg">micro G é uma implementação gratuita e de código aberto que fornece funcionalidade semelhante para executar apps dependentes do Google Play Services para dispositivos com Android através da re-implementação.\n\nmicro O G permite que as apps acedam essas APIs do Google, melhorando a compatibilidade para os utilizadores ao oferecer benefícios de privacidade.\n\nmicro G será executado automaticamente em segundo plano quando abre aplicações dependentes do Google Mobile Services.</string>
     <plurals name="permissions_requested">
         <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> permissões</item>
@@ -465,8 +455,6 @@
     <string name="details_review_delete_message">A sua avaliação será removida do Google Play.</string>
     <string name="details_your_review">A sua avaliação</string>
     <string name="download_failed_storage">Não há espaço suficiente para descarregar esta app</string>
-    <string name="installer_fallback_session">O instalador escolhido está indisponível, usando o instalador predefinido ao invés.</string>
-    <string name="title_security">Segurança</string>
     <string name="app_lock_title">Bloqueio da app</string>
     <string name="app_lock_summary">Requeira biometria ou autenticação do ecrã de bloqueio para abrir a Aurora Store.</string>
     <string name="app_lock_no_credential">Defina um bloqueio de ecrã (PIN, modelo, palavra-passe ou biometria) primeiro no seu dispositivo.</string>

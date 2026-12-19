@@ -209,6 +209,10 @@ fun AppDetailsScreen(
                 isAnonymous = viewModel.authProvider.isAnonymous,
                 onBuy = { context.openPlayStore(loadedApp.packageName) },
                 onRetry = viewModel::retryInstall,
+                onChangeInstaller = {
+                    viewModel.dismissInstallError()
+                    onNavigateTo(Destination.InstallationPreference)
+                },
                 onDismiss = viewModel::dismissInstallError
             )
         }

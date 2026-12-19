@@ -15,6 +15,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import com.aurora.store.R
 import com.aurora.store.compose.preview.ThemePreviewProvider
+import com.aurora.store.data.installer.RootInstaller
 import com.aurora.store.data.installer.SessionInstaller
 import com.aurora.store.data.model.InstallerInfo
 
@@ -23,9 +24,11 @@ fun InstallerListItem(
     modifier: Modifier = Modifier,
     installerInfo: InstallerInfo,
     isSelected: Boolean = false,
+    isSetUp: Boolean? = true,
     onClick: () -> Unit = {}
 ) {
     val description = stringResource(installerInfo.description)
+    val subtitle = stringResource(installerInfo.subtitle)
 
     AuroraListItem(
         modifier = modifier.selectable(
@@ -34,7 +37,15 @@ fun InstallerListItem(
             onClick = onClick
         ),
         headline = stringResource(installerInfo.title),
-        supporting = stringResource(installerInfo.subtitle),
+        supporting = if (isSetUp == false) {
+            stringResource(
+                R.string.pref_summary_joined,
+                stringResource(R.string.installer_not_set_up),
+                subtitle
+            )
+        } else {
+            subtitle
+        },
         // Name the app providing this installer, where several can serve the same one
         tertiary = installerInfo.provider
             ?.let { stringResource(R.string.installer_provider, description, it) }
@@ -48,6 +59,13 @@ fun InstallerListItem(
 @Composable
 private fun InstallerListItemPreview() {
     InstallerListItem(installerInfo = SessionInstaller.installerInfo, isSelected = true)
+}
+
+@PreviewWrapper(ThemePreviewProvider::class)
+@Preview(showBackground = true)
+@Composable
+private fun InstallerListItemNotSetUpPreview() {
+    InstallerListItem(installerInfo = RootInstaller.installerInfo, isSetUp = false)
 }
 
 @PreviewWrapper(ThemePreviewProvider::class)

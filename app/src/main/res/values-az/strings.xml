@@ -10,7 +10,6 @@
     <string name="action_granted">İcazə verildi</string>
     <string name="action_install">Quraşdır</string>
     <string name="action_later">Daha sonra</string>
-    <string name="action_ok">Oldu</string>
     <string name="action_installing">Quraşdırılır</string>
     <string name="action_leave">Çıx</string>
     <string name="action_open">Aç</string>
@@ -64,11 +63,9 @@
     <string name="about_bhim">BHIM - UPI</string>
     <string name="action_export">İxrac et</string>
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
-    <string name="about_bitcoin_bch_summary">Bitcoin Cash (BCH) vasitəsilə ianə edin</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
     <string name="about_fdroid_summary">Aurora Store-u F-Droid-dən əldə et.</string>
     <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_eth_summary">Ethereum (ETH) vasitəsilə ianə edin</string>
     <string name="about_fdroid">F-Droid</string>
     <string name="about_gitlab">GitLab</string>
     <string name="about_gitlab_summary">Aurora Store-un mənbə kodun GitLab-da Aurora OSS-dən əldə et.</string>
@@ -125,7 +122,6 @@
     <string name="onboarding_permission_esa">Xarici yaddaş girişi</string>
     <string name="onboarding_permission_esa_desc">Böyük tətbiqlər &amp; oyunlar üçün APK genişlətmə faylların (OBB) saxlamaq üçün.</string>
     <string name="onboarding_permission_installer">Quraşdırıcı icazəsi</string>
-    <string name="pref_common_extra">Əlavələr</string>
     <string name="pref_filter_fdroid_title">F-Droid tətbiqlərini filtrlə</string>
     <string name="pref_install_delete_summary">Yüklənən APK-lar quraşdırıldıqdan sonra dərhal silinəcək</string>
     <string name="pref_install_delete_title">Quraşdırıldıqdan sonra APK-nı silin</string>
@@ -134,10 +130,7 @@
     <string name="pref_install_mode_root">Root(kök) quraşdırıcı</string>
     <string name="pref_install_mode_services">Aurora Xidmətləri (köhnəlmişdir)</string>
     <string name="pref_install_mode_session">Hesab quraşdırıcısı</string>
-    <string name="pref_install_mode_title">Quraşdırma vasitəsi</string>
-    <string name="pref_network_title">Şəbəkə yaratma</string>
     <string name="pref_ui_title">Fərdiləşdirmə</string>
-    <string name="pref_ui_layout">Tərtibat</string>
     <string name="pref_ui_layout_tab">İlkin səhifəni seç</string>
     <string name="purchase_no_file">Faylları əldə etmək olmadı</string>
     <string name="tab_categories">Kateqoriyalar</string>
@@ -163,7 +156,6 @@
     <string name="app_updater_service_notif_title">Arxa planda tətbiq endirmə</string>
     <string name="app_updater_service_notif_text">Arxa planda tətbiq endirilməsini aktivləşdirir</string>
     <string name="about_bhim_summary">UPI vasitəsilə ianə edin</string>
-    <string name="about_bitcoin_btc_summary">Bitcoin (BTC) vasitəsilə ianə edin</string>
     <string name="about_paypal_summary">PayPal vasitəsilə ianə edin</string>
     <string name="about_telegram">Telegram</string>
     <string name="about_telegram_summary">Müzakirələr və ya təkliflər üçün Aurora Dəstək qrupuna qoşulun.</string>
@@ -354,13 +346,11 @@
     <string name="set">Təyin et</string>
     <string name="disable">Qapat</string>
     <string name="pref_network_proxy_desc">Proksi konfiqurasiyasına bax və idarə et</string>
-    <string name="pref_common_advanced">Qabaqcıl</string>
     <string name="pref_updates_restrictions_title">Birbaşa yeniləmə məhdudiyyətləri</string>
     <string name="pref_updates_restrictions_desc">Avtomatlaşdırılan yeniləmələr üçün cihaz məhdudiyyətlərini tənzimlə</string>
     <string name="pref_updates_restrictions_metered">Yalnız ölçülməyən şəbəkələrdə</string>
     <string name="pref_updates_restrictions_idle">Cihaz boş olduqda</string>
     <string name="pref_updates_restrictions_battery">Batareya zəif olmayanda</string>
-    <string name="pref_updates_app_source">Tətbiq mənbəyi</string>
     <string name="verification_failed">Endirilmiş faylları təsdiqləmək alınmadı</string>
     <string name="select_app_for_details">Ətraflı məlumat üçün tətbiq seç</string>
     <string name="action_filter_no_ads">Reklam yoxdur</string>
@@ -394,8 +384,6 @@
     <string name="details_review_delete_message">Reytinqiniz və rəyiniz Google Play-dən silinəcək.</string>
     <string name="details_your_review">Rəyiniz</string>
     <string name="download_failed_storage">Bu tətbiqi yükləmək üçün kifayət qədər yaddaş yeri yoxdur</string>
-    <string name="installer_fallback_session">Seçilmiş quraşdırıcı mövcud deyil, əvəzinə standart quraşdırıcıdan istifadə olunur.</string>
-    <string name="title_security">Təhlükəsizlik</string>
     <string name="app_lock_title">Tətbiq kilidi</string>
     <string name="app_lock_summary">Aurora Mağazasını açmaq üçün biometrik və ya ekran kilidi identifikasiyası tələb olunur.</string>
     <string name="app_lock_no_credential">Əvvəlcə cihazınızda ekran kilidi (PIN, model, parol və ya biometrik) qurun.</string>

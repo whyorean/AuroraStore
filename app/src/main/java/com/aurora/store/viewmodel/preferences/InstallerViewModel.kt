@@ -19,9 +19,11 @@ import com.aurora.store.data.installer.AppInstaller
 import com.aurora.store.data.installer.DhizukuInstaller
 import com.aurora.store.data.model.Installer
 import com.aurora.store.data.model.InstallerInfo
+import com.aurora.store.util.PackageUtil
 import com.aurora.store.util.Preferences
 import com.aurora.store.util.Preferences.PREFERENCE_INSTALLER_ID
 import com.aurora.store.util.save
+import com.topjohnwu.superuser.Shell
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
@@ -36,6 +38,8 @@ import rikka.shizuku.Shizuku
 import rikka.sui.Sui
 
 private const val TAG = "InstallerViewModel"
+
+data class InstallerOption(val info: InstallerInfo, val isSetUp: Boolean?)
 
 @HiltViewModel
 class InstallerViewModel @Inject constructor(
@@ -65,8 +69,8 @@ class InstallerViewModel @Inject constructor(
         valueProvider = { installerId }
     )
 
-    private val _availableInstallers = MutableStateFlow<List<InstallerInfo>>(emptyList())
-    val availableInstallers = _availableInstallers.asStateFlow()
+    private val _installers = MutableStateFlow<List<InstallerOption>>(emptyList())
+    val installers = _installers.asStateFlow()
 
     init {
         Shizuku.addBinderReceivedListenerSticky(this)
@@ -86,14 +90,22 @@ class InstallerViewModel @Inject constructor(
     private fun refreshInstallers() {
         viewModelScope.launch(Dispatchers.IO) {
             // Root is probed last: it waits on the root manager's prompt for as long as it shows
-            _availableInstallers.value =
-                AppInstaller.getAvailableInstallersInfo(context, rootAccess = false)
-            _availableInstallers.value = AppInstaller.getAvailableInstallersInfo(
-                context,
-                rootAccess = AppInstaller.hasRootAccess(recheck = true)
-            )
+            _installers.value = installerOptions(rootAccess = Shell.isAppGrantedRoot())
+            _installers.value = installerOptions(AppInstaller.hasRootAccess(recheck = true))
         }
     }
+
+    private fun installerOptions(rootAccess: Boolean?) =
+        AppInstaller.getSupportedInstallersInfo(context).map { info ->
+            InstallerOption(
+                info = info,
+                isSetUp = if (info.installer == Installer.ROOT) {
+                    rootAccess
+                } else {
+                    AppInstaller.isUsable(context, info.installer)
+                }
+            )
+        }
 
     override fun onBinderReceived() {
         isShizukuAlive = true
@@ -198,11 +210,20 @@ class InstallerViewModel @Inject constructor(
                     }
                 }
 
+                Installer.MICROG -> {
+                    if (!PackageUtil.hasMicroGCompanion(context)) {
+                        Log.e(TAG, "Trying to set microG installer without the companion app")
+                        _error.emit(context.getString(R.string.installer_microg_unavailable))
+                        return@launch
+                    }
+                }
+
                 else -> Log.i(TAG, "Trying to set ${installer.name} installer without any checks")
             }
 
             awaitingShizukuGrant = false
             context.save(PREFERENCE_INSTALLER_ID, installer.ordinal)
+            refreshInstallers()
         }
     }
 }

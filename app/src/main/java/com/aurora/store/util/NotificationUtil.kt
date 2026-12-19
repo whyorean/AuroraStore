@@ -17,9 +17,11 @@ import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.PendingIntentCompat
 import androidx.core.content.getSystemService
 import com.aurora.Constants
+import com.aurora.extensions.toast
 import com.aurora.store.ComposeActivity
 import com.aurora.store.R
 import com.aurora.store.compose.navigation.NavigationToken.putScreen
@@ -28,6 +30,7 @@ import com.aurora.store.data.activity.InstallActivity
 import com.aurora.store.data.helper.DownloadHelper
 import com.aurora.store.data.installer.AppInstaller
 import com.aurora.store.data.model.DownloadStatus
+import com.aurora.store.data.model.Installer
 import com.aurora.store.data.receiver.DownloadCancelReceiver
 import com.aurora.store.data.receiver.DownloadRetryReceiver
 import com.aurora.store.data.room.download.Download
@@ -52,6 +55,7 @@ object NotificationUtil {
     // (packageName.hashCode()) and the worker IDs (100/200/500/501).
     private const val SUMMARY_ID_INSTALLED = 1_000_001
     private const val SUMMARY_ID_FAILED = 1_000_002
+    private const val ID_INSTALLER_FALLBACK = 1_000_003
 
     // Successful installs are informational, so they expire on their own rather than
     // lingering. Failures are actionable and persist until handled.
@@ -385,6 +389,41 @@ object NotificationUtil {
         refreshGroupSummaries(context)
     }
 
+    fun notifyInstallerFallback(context: Context, installer: Installer) {
+        val text = context.getString(
+            R.string.installer_unavailable_fallback,
+            context.getString(AppInstaller.getInstallerInfo(installer).title)
+        )
+        if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) {
+            context.toast(text)
+            return
+        }
+
+        val contentIntent = getContentIntentForInstallation(context)
+        val notification = NotificationCompat.Builder(
+            context,
+            Constants.NOTIFICATION_CHANNEL_ALERTS
+        )
+            .setSmallIcon(R.drawable.ic_installation)
+            .setContentTitle(context.getString(R.string.installer_fallback_title))
+            .setContentText(text)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+            .setContentIntent(contentIntent)
+            .addAction(
+                NotificationCompat.Action.Builder(
+                    null,
+                    context.getString(R.string.installer_change),
+                    contentIntent
+                ).build()
+            )
+            .setCategory(NotificationCompat.CATEGORY_STATUS)
+            .setOnlyAlertOnce(true)
+            .setAutoCancel(true)
+            .build()
+        context.getSystemService<NotificationManager>()!!
+            .notify(ID_INSTALLER_FALLBACK, notification)
+    }
+
     /**
      * Cancels the per-app notification for [packageName] (e.g. once the user retries a failed
      * install) and reconciles the group summaries.
@@ -670,6 +709,23 @@ object NotificationUtil {
             context,
             packageName.hashCode().absoluteValue,
             arrayOf(main, details),
+            PendingIntent.FLAG_UPDATE_CURRENT,
+            false
+        )
+    }
+
+    private fun getContentIntentForInstallation(context: Context): PendingIntent? {
+        val tab = Preferences.getInteger(context, Preferences.PREFERENCE_DEFAULT_SELECTED_TAB)
+        val main = Intent(context, ComposeActivity::class.java).apply {
+            putScreen(context, Screen.Main(tab))
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        }
+        val installation = Intent(context, ComposeActivity::class.java)
+            .putScreen(context, Screen.InstallationPreference)
+        return PendingIntentCompat.getActivities(
+            context,
+            ID_INSTALLER_FALLBACK,
+            arrayOf(main, installation),
             PendingIntent.FLAG_UPDATE_CURRENT,
             false
         )

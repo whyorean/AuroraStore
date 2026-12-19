@@ -10,8 +10,6 @@
     <string name="details_dev_address">Adres</string>
     <string name="details_description">Beschrijving</string>
     <string name="details_dev_email">E-mail</string>
-    <string name="about_bitcoin_bch_summary">Doneer via Bitcoin Cash (BCH)</string>
-    <string name="about_bitcoin_btc_summary">Doneer via Bitcoin (BTC)</string>
     <string name="about_bhim_summary">Doneer via UPI</string>
     <string name="installer_root_unavailable">Geen root-toegang. Sta toe of verander de installatiemethode.</string>
     <string name="about_gitlab_summary">Download de broncode van Aurora Store via Aurora OSS op GitLab.</string>
@@ -45,10 +43,7 @@
     <string name="pref_ui_no_for_you_desc">Pagina met aanbevelingen op thuisscherm tonen</string>
     <string name="pref_ui_no_for_you">Voor jou pagina\'s</string>
     <string name="pref_ui_layout_tab">Standaard tabblad selecteren</string>
-    <string name="pref_ui_layout">Lay-out</string>
     <string name="pref_ui_title">Aanpassing</string>
-    <string name="pref_network_title">Netwerken</string>
-    <string name="pref_install_mode_title">Installatiemethode</string>
     <string name="pref_install_mode_session">Session installateur</string>
     <string name="pref_install_mode_services">Aurora Diensten (Verouderd)</string>
     <string name="pref_install_mode_root">Root installateur</string>
@@ -57,7 +52,6 @@
     <string name="pref_install_delete_summary">Gedownloade APK\'s zullen onmiddellijk worden verwijderd na installatie</string>
     <string name="pref_filter_fdroid_title">F-Droid-apps filteren</string>
     <string name="pref_filter_fdroid_summary">Niet op updates controleren voor apps geïnstalleerd van F-Droid</string>
-    <string name="pref_common_extra">Extra\'s</string>
     <string name="onboarding_permission_installer_desc">Sta installeren van apps met Aurora Store toe</string>
     <string name="onboarding_permission_installer">Installatierecht</string>
     <string name="onboarding_permission_esa_desc">Voor het opslaan van APK-extensiebestanden (OBB\'s) voor grote apps en spellen</string>
@@ -131,7 +125,6 @@
     <string name="action_post">Publiceren</string>
     <string name="action_pending">In afwachting</string>
     <string name="action_open">Openen</string>
-    <string name="action_ok">Oké</string>
     <string name="action_next">Volgende</string>
     <string name="action_leave">Verlaten</string>
     <string name="action_later">Later</string>
@@ -157,7 +150,6 @@
     <string name="about_libera">Liberapay</string>
     <string name="about_gitlab">GitLab</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth_summary">Doneer via Ethereum (ETH)</string>
     <string name="about_bitcoin_eth">Ethereum</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
@@ -333,8 +325,6 @@
     <string name="pref_updates_restrictions_battery">Als de batterij niet laag is</string>
     <string name="verification_failed">Gedownloade bestanden verifiëren mislukt</string>
     <string name="about_aurora_store_summary">Met Aurora Store kunt u apps zoeken en downloaden uit de officiële Google Play Store. U kunt app-beschrijvingen, screenshots, updates en reacties van andere gebruikers bekijken en de APK rechtstreeks vanuit Google Play naar uw apparaat downloaden. Wanneer u Aurora Store voor het eerst opent en configureert, moet u inloggen met uw Google Play-account.\n\nIn tegenstelling tot een traditionele app store bezit, licentieert of distribueert Aurora Store geen apps. Alle apps, app-beschrijvingen, screenshots en andere content in Aurora Store worden rechtstreeks geopend, gedownload en/of weergegeven via Google Play. Aurora Store werkt precies zoals een deur of een browser, waarmee u kunt inloggen op uw Google Play-account en de apps vanuit Google Play kunt vinden.\n\nHoud er rekening mee dat Aurora Store geen goedkeuring, sponsoring of autorisatie heeft van Google, Google Play, apps die via Aurora Store zijn gedownload of app-ontwikkelaars; Aurora Store heeft ook geen enkele band, samenwerking of connectie met hen.</string>
-    <string name="pref_common_advanced">Geavanceerd</string>
-    <string name="pref_updates_app_source">App-bron</string>
     <string name="app_info_downloads">Downloads</string>
     <plurals name="permissions_requested">
         <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> rechten</item>
@@ -446,8 +436,6 @@
         <item quantity="other">%d apps mislukt</item>
     </plurals>
     <string name="download_failed_storage">Onvoldoende opslagruimte om deze app te installeren</string>
-    <string name="installer_fallback_session">Gekozen installatiemethode is niet beschikbaar, de standaard methode wordt in plaats daarvan gebruikt.</string>
-    <string name="title_security">Veiligheid</string>
     <string name="app_lock_title">Appvergrendeling</string>
     <string name="app_lock_summary">Vereis biometrische authenticatie of schermvergrendeling om Aurora Store te openen.</string>
     <string name="app_lock_no_credential">Stel eerst een schermvergrendeling (pincode, patroon, wachtwoord of biometrie) in op je apparaat.</string>

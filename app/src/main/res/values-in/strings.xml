@@ -30,11 +30,8 @@
     <string name="about_xda_summary">Lihat utas Aurora Store XDA untuk diskusi atau saran.</string>
     <string name="about_xda">Forum XDA</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth_summary">Donasi via Ethereum (ETH)</string>
     <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_btc_summary">Donasi via Bitcoin (BTC)</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_bch_summary">Donasi via Bitcoin Tunai (BCH)</string>
     <string name="about_bitcoin_bch">Bitcoin Tunai</string>
     <string name="about_libera_summary">Jadilah patron di Liberapay</string>
     <string name="details_beta">Program beta</string>
@@ -49,7 +46,6 @@
     <string name="action_post">Kirim</string>
     <string name="action_pending">Tertunda</string>
     <string name="action_open">Buka</string>
-    <string name="action_ok">Oke</string>
     <string name="action_next">Berikutnya</string>
     <string name="action_grant">Izinkan</string>
     <string name="toast_clipboard_copied">Disalin ke papan klip</string>
@@ -71,10 +67,8 @@
     <string name="toast_rated_success">Dinilai, mungkin perlu beberapa saat untuk muncul</string>
     <string name="toast_rated_failed">Tidak dapat mengirimkan peringkat</string>
     <string name="toast_aas_token_failed">Tidak dapat membuat Token AAS</string>
-    <string name="pref_install_mode_title">Metode pemasangan</string>
     <string name="pref_filter_fdroid_title">Saring aplikasi F-droid</string>
     <string name="pref_filter_fdroid_summary">Jangan periksa pembaruan untuk aplikasi yang terpasang dari F-Droid</string>
-    <string name="pref_common_extra">Ekstra</string>
     <string name="onboarding_permission_installer_desc">Izinkan memasang aplikasi dari Aurora Store</string>
     <string name="onboarding_permission_installer">Perizinan pemasang</string>
     <string name="onboarding_permission_esa_desc">Untuk menyimpan berkas ekspansi APK (OBB) untuk aplikasi &amp; game berukuran besar.</string>
@@ -147,9 +141,7 @@
     <string name="pref_ui_no_for_you_desc">Tampilkan halaman Untuk Anda di layar beranda</string>
     <string name="pref_ui_no_for_you">Halaman Untuk Anda</string>
     <string name="pref_ui_layout_tab">Pilih tab bawaan</string>
-    <string name="pref_ui_layout">Tata letak</string>
     <string name="pref_ui_title">Kostumisasi</string>
-    <string name="pref_network_title">Jaringan</string>
     <string name="pref_install_mode_session">Pemasang sesi</string>
     <string name="pref_install_mode_services">Layanan Aurora (Tidak digunakan lagi)</string>
     <string name="pref_install_mode_root">Pemasang root</string>
@@ -332,8 +324,6 @@
     <string name="pref_updates_restrictions_battery">Saat baterai tidak lemah</string>
     <string name="verification_failed">Gagal memverifikasi berkas terunduh</string>
     <string name="app_info_downloads">Unduhan</string>
-    <string name="pref_common_advanced">Tingkat Lanjut</string>
-    <string name="pref_updates_app_source">Sumber aplikasi</string>
     <plurals name="permissions_requested">
         <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> perizinan</item>
     </plurals>
@@ -436,8 +426,6 @@
     <string name="details_review_delete_message">Rating dan ulasan Anda akan dihapus dari Google Play.</string>
     <string name="details_your_review">Ulasan Anda</string>
     <string name="download_failed_storage">Ruang penyimpanan tidak cukup untuk mengunduh aplikasi ini</string>
-    <string name="installer_fallback_session">Penginstal yang dipilih tidak tersedia, menggunakan penginstal default sebagai gantinya.</string>
-    <string name="title_security">Keamanan</string>
     <string name="app_lock_title">Kunci aplikasi</string>
     <string name="app_lock_summary">Wajibkan autentikasi biometrik atau kunci layar untuk membuka Aurora Store.</string>
     <string name="app_lock_no_credential">Siapkan kunci layar (PIN, pola, sandi, atau biometrik) di perangkat Anda terlebih dahulu.</string>
@@ -563,6 +551,5 @@
     <string name="toast_spoof_import_invalid">Konfigurasi perangkat tidak valid, ada kolom yang hilang atau tidak sesuai format</string>
     <string name="toast_spoof_device_invalid">Penyamaran perangkat yang aktif tidak valid, dikembalikan ke pengaturan default</string>
     <string name="session_rejected">Google Play terus menolak sesi ini. Jika Anda menggunakan VPN, coba server lain, lalu masuk kembali.</string>
-    <string name="pref_ui_appearance">Tampilan</string>
     <string name="authentication_required_update_check">Pemeriksaan pembaruan memerlukan akun Google Play yang sudah masuk; sesi anonim belum dapat memeriksa pembaruan secara massal.</string>
 </resources>

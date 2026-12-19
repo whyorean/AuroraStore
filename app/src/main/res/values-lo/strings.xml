@@ -5,11 +5,8 @@
     <string name="about_bhim">BHIM - UPI</string>
     <string name="about_bhim_summary">ບໍລິຈາກຜ່ານ UPI</string>
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
-    <string name="about_bitcoin_bch_summary">ບໍລິຈາກຜ່ານ Bitcoin Cash (BCH)</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_btc_summary">ບໍລິຈາກຜ່ານ Bitcoin (BTC)</string>
     <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_eth_summary">ບໍລິຈາກຜ່ານ Ethereum (ETH)</string>
     <string name="about_fdroid">F-Droid</string>
     <string name="about_fdroid_summary">ດາວໂຫລດ Aurora Store ຜ່ານ F-Droid.</string>
     <string name="about_gitlab">GitLab</string>
@@ -42,7 +39,6 @@
     <string name="action_later">ພາຍຫຼັງ</string>
     <string name="action_leave">ອອກຈາກ</string>
     <string name="action_next">ຖັດໄປ</string>
-    <string name="action_ok">ຕົກລົງ</string>
     <string name="action_open">ເປີດ</string>
     <string name="action_pending">ກຳລັງລໍຖ້າ</string>
     <string name="action_post">ໂພສ</string>
@@ -142,7 +138,6 @@
     <string name="notification_channel_export">ການແຈ້ງເຕືອນການສົ່ງອອກແອັບ</string>
     <string name="notification_channel_install">ການແຈ້ງເຕືອນການຕິດຕັ້ງ</string>
     <string name="notification_channel_downloads">ການແຈ້ງເຕືອນການດາວໂຫລດ</string>
-    <string name="pref_common_extra">ເພີ່ມເຕີມ</string>
     <string name="pref_filter_fdroid_summary">ບໍ່ຕ້ອງກວດສອບອັບເດດສຳລັບແອັບທີ່ຕິດຕັ້ງຈາກ F-Droid</string>
     <string name="pref_filter_fdroid_title">ກັ່ນຕອງແອັບຈາກ F-Droid</string>
     <string name="pref_install_delete_summary">ໄຟລ໌ APK ທີ່ດາວໂຫລດມາຈະຖືກລຶບທັນທີຫຼັງຈາກຕິດຕັ້ງສຳເລັດ</string>
@@ -154,10 +149,8 @@
     <string name="pref_install_mode_services">Aurora Services (ບໍ່ແນະນຳໃຫ້ໃຊ້ແລ້ວ)</string>
     <string name="pref_install_mode_session">ຕົວຕິດຕັ້ງ Session</string>
     <string name="pref_install_mode_microg">ຕົວຕິດຕັ້ງ MicroG</string>
-    <string name="pref_install_mode_title">ວິທີການຕິດຕັ້ງ</string>
     <string name="pref_vending_version_title">ເວີຊັນຂອງ Google Play</string>
     <string name="pref_vending_version_device">ຄ່າເລີ່ມຕົ້ນ (ຈາກການຕັ້ງຄ່າອຸປະກອນ)</string>
-    <string name="pref_network_title">ເຄືອຂ່າຍ</string>
     <string name="pref_network_proxy_url">URL ຂອງ Proxy</string>
     <string name="pref_network_proxy_url_message">ປ້ອນ URL ຂອງ Proxy ທີ່ຖືກຕ້ອງເພື່ອສົ່ງຂໍ້ມູນທັງໝົດຜ່ານ Proxy.</string>
     <string name="pref_ui_title">ການປັບແຕ່ງ</string>
@@ -237,7 +230,6 @@
     <string name="verifying_new_session">ກຳລັງກວດສອບ Session ໃໝ່</string>
     <string name="failed_generating_session">ສ້າງ Session ບໍ່ສຳເລັດ, ລະຫັດຂໍ້ຜິດພາດ: <xliff:g id="status_code">%1$d</xliff:g></string>
     <string name="check_connectivity">ກວດສອບການເຊື່ອມຕໍ່ອິນເຕີເນັດ</string>
-    <string name="pref_ui_layout">ຮູບແບບການສະແດງຜົນ</string>
     <string name="pref_ui_layout_tab">ເລືອກແຖບເລີ່ມຕົ້ນ</string>
     <string name="app_links_title">ລິ້ງຂອງແອັບ</string>
     <string name="app_links_desc">ອະນຸຍາດໃຫ້ Aurora Store ເປີດລິ້ງທີ່ຮອງຮັບ</string>
@@ -360,13 +352,11 @@
     <string name="set">ຕັ້ງຄ່າ</string>
     <string name="disable">ປິດໃຊ້ງານ</string>
     <string name="pref_network_proxy_desc">ເບິ່ງ ແລະ ຈັດການການຕັ້ງຄ່າ Proxy</string>
-    <string name="pref_common_advanced">ຂັ້ນສູງ</string>
     <string name="pref_updates_restrictions_title">ຂໍ້ຈຳກັດການອັບເດດອັດຕະໂນມັດ</string>
     <string name="pref_updates_restrictions_desc">ຕັ້ງຄ່າຂໍ້ຈຳກັດຂອງອຸປະກອນສຳລັບການອັບເດດອັດຕະໂນມັດ</string>
     <string name="pref_updates_restrictions_metered">ສະເພາະເຄືອຂ່າຍທີ່ບໍ່ຈຳກັດປະລິມານຂໍ້ມູນ (Wi-Fi)</string>
     <string name="pref_updates_restrictions_idle">ເມື່ອອຸປະກອນບໍ່ໄດ້ໃຊ້ງານ</string>
     <string name="pref_updates_restrictions_battery">ເມື່ອແບັດເຕີຣີບໍ່ຕ່ຳ</string>
-    <string name="pref_updates_app_source">ແຫຼ່ງທີ່ມາຂອງແອັບ</string>
     <string name="verification_failed">ກວດສອບໄຟລ໌ທີ່ດາວໂຫລດບໍ່ສຳເລັດ</string>
     <string name="select_app_for_details">ເລືອກແອັບເພື່ອເບິ່ງລາຍລະອຽດເພີ່ມເຕີມ</string>
     <string name="action_filter_no_ads">ບໍ່ມີໂຄສະນາ</string>
@@ -409,8 +399,6 @@
         <item quantity="other">%1$s • ຕົວຕິດຕາມ %2$d ຕົວ</item>
     </plurals>
     <string name="exodus_latest">ຫຼ້າສຸດ</string>
-    <string name="installer_fallback_session">ຕົວຕິດຕັ້ງທີ່ເລືອກບໍ່ພ້ອມໃຊ້ງານ, ກຳລັງໃຊ້ຕົວຕິດຕັ້ງເລີ່ມຕົ້ນແທນ.</string>
-    <string name="title_security">ຄວາມປອດໄພ</string>
     <string name="app_lock_title">ລັອກແອັບ</string>
     <string name="app_lock_summary">ຕ້ອງມີການຢືນຢັນຕົວຕົນດ້ວຍຊີວະມິຕິ ຫຼື ການລັອກໜ້າຈໍເພື່ອເປີດ Aurora Store.</string>
     <string name="app_lock_no_credential">ຕັ້ງຄ່າການລັອກໜ້າຈໍ (PIN, ຮູບແບບ, ລະຫັດຜ່ານ ຫຼື ຊີວະມິຕິ) ໃນອຸປະກອນຂອງທ່ານກ່ອນ.</string>

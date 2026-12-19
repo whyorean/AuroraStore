@@ -5,12 +5,9 @@
     <string name="details_dev_website">Lloc web</string>
     <string name="details_dev_email">Correu electrònic</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth_summary">Feu una donació mitjançant Ethereum (ETH)</string>
     <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_btc_summary">Feu una donació mitjançant Bitcoin (BTC)</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
     <string name="about_bhim">BHIM - UPI</string>
-    <string name="about_bitcoin_bch_summary">Feu una donació amb Bitcoin Cash (BCH)</string>
     <string name="about_bitcoin_bch">Bitcoins</string>
     <string name="about_bhim_summary">Feu una donació mitjançant UPI</string>
     <string name="about_gitlab">GitLab</string>
@@ -74,7 +71,6 @@
     <string name="action_installing">Instal·lant</string>
     <string name="action_join">Unir-se</string>
     <string name="action_later">Més tard</string>
-    <string name="action_ok">D\'acord</string>
     <string name="action_open">Obrir</string>
     <string name="action_post">Publicar</string>
     <string name="action_search">Cercar</string>
@@ -120,10 +116,8 @@
     <string name="app_updater_service_notif_text">Habilita la baixada d\'aplicacions en segon pla</string>
     <string name="onboarding_permission_esa_desc">Per desar fitxers d\'expansió d\'APKs (OBBs) per a aplicacions i jocs pesats.</string>
     <string name="pref_install_mode_root">Instal·lador root</string>
-    <string name="pref_network_title">Xarxes</string>
     <string name="onboarding_permission_installer">Permís de l\'instal·lador</string>
     <string name="onboarding_permission_installer_desc">Permet instal·lar aplicacions des d\'Aurora Store</string>
-    <string name="pref_common_extra">Extres</string>
     <string name="pref_filter_fdroid_summary">No comproves actualitzacions per a les aplicacions F-Droid</string>
     <string name="pref_filter_fdroid_title">Filtra les aplicacions de F-Droid</string>
     <string name="pref_install_delete_summary">Les APKs baixades es suprimiran després d\'instal·lar</string>
@@ -132,9 +126,7 @@
     <string name="pref_install_mode_native">Instal·lador natiu (obsolet)</string>
     <string name="pref_install_mode_services">Serveis d\'Aurora (obsolet)</string>
     <string name="pref_install_mode_session">Instal·lador de sessió</string>
-    <string name="pref_install_mode_title">Mètode d\'instal·lació</string>
     <string name="pref_ui_title">Personalització</string>
-    <string name="pref_ui_layout">Disposició</string>
     <string name="pref_ui_layout_tab">Seleccionar la pestanya per defecte</string>
     <string name="pref_ui_no_for_you">Pàgines per a tu</string>
     <string name="title_blacklist_manager">Gestor de llistes negres</string>
@@ -339,13 +331,11 @@
     <string name="set">Aplica</string>
     <string name="disable">Deshabilita</string>
     <string name="pref_network_proxy_desc">Veu i gestiona la configuració del servidor intermediari</string>
-    <string name="pref_common_advanced">Avançat</string>
     <string name="pref_updates_restrictions_title">Restriccions d\'actualitzacions automàtiques</string>
     <string name="pref_updates_restrictions_desc">Configura restriccions al dispositiu per a les actualitzacions automàtiques</string>
     <string name="pref_updates_restrictions_metered">Sols en xarxes no mesurades</string>
     <string name="pref_updates_restrictions_idle">Quan el dispositiu està desocupat</string>
     <string name="pref_updates_restrictions_battery">Quan la bateria és molt baixa</string>
-    <string name="pref_updates_app_source">Font de l\'aplicació</string>
     <string name="verification_failed">Error al verificar fitxers baixats</string>
     <string name="select_app_for_details">Selecciona una aplicació per a veure més detalls</string>
     <string name="action_filter_no_ads">Cap anunci</string>
@@ -419,8 +409,6 @@
         <item quantity="other">%1$s · %2$d seguidors</item>
     </plurals>
     <string name="exodus_latest">Ultims</string>
-    <string name="installer_fallback_session">L\'instal·lador seleccionat no està disponible, utilitzant l\'instal·lador per defecte.</string>
-    <string name="title_security">Seguretat</string>
     <string name="app_lock_title">Aplicació bloquejada</string>
     <string name="app_lock_summary">Demana autenticació biomètrica o de bloqueig de pantalla per obrir Aurora Store.</string>
     <string name="app_lock_no_credential">Primer, activa el bloqueig de pantalla (PIN, patró, contrasenya o biomètric) al teu dispositiu.</string>

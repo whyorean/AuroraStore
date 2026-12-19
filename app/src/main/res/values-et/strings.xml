@@ -14,9 +14,7 @@
     <string name="about_bhim">BHIM - UPI</string>
     <string name="about_bhim_summary">Anneta UPI kaudu</string>
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
-    <string name="about_bitcoin_bch_summary">Anneta Bitcoin Cashi (BCH) kaudu</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_btc_summary">Anneta Bitcoini (BTC) kaudu</string>
     <string name="about_bitcoin_eth">Ethereum</string>
     <string name="about_fdroid">F-Droid</string>
     <string name="about_fdroid_summary">Laadi Aurora pood F-Droidist.</string>
@@ -63,13 +61,11 @@
     <string name="about_libera_summary">Hakka Liberapay patrooniks</string>
     <string name="action_export">Ekspordi</string>
     <string name="action_open">Ava</string>
-    <string name="about_bitcoin_eth_summary">Anneta Ethereumi (ETH) kaudu</string>
     <string name="details_no_updates">Uuendusi pole</string>
     <string name="about_telegram_summary">Liitu Aurora tugirühmaga vestluste või ettepanekute jaoks.</string>
     <string name="about_xda">XDA foorumid</string>
     <string name="action_finish">Lõpeta</string>
     <string name="action_filter_rating">Hinnangud</string>
-    <string name="action_ok">Olgu</string>
     <string name="action_leave">Lahku</string>
     <string name="details_changelog">Muudatuste logi</string>
     <string name="details_free">Tasuta</string>
@@ -146,13 +142,11 @@
     <string name="onboarding_permission_esa">Juurdepääs välisele salvestusruumile</string>
     <string name="onboarding_permission_esa_desc">APK laiendusfailide (OBB) salvestamiseks suurte rakenduste ja mängude jaoks.</string>
     <string name="pref_install_delete_summary">Allalaaditud APK-d kustutatakse kohe pärast paigaldamist</string>
-    <string name="pref_install_mode_title">Paigaldusmeetod</string>
     <string name="pref_install_mode_services">Aurora teenused (aegunud)</string>
     <string name="pref_install_delete_title">Kustuta APK pärast paigaldamist</string>
     <string name="pref_install_mode_am">AM paigaldusrakendus</string>
     <string name="pref_vending_version_title">Google Play versioon</string>
     <string name="pref_vending_version_device">Vaikimisi (seadme seadetest)</string>
-    <string name="pref_network_title">Võrguühendus</string>
     <string name="pref_network_proxy_url">Puhverserveri URL</string>
     <string name="toast_rated_success">Hinnatud, kuvamine võib veidi aega võtta</string>
     <string name="error">Ilmnes viga!</string>
@@ -224,7 +218,6 @@
     <string name="pref_updates_check_frequency">Automaatsete uuenduste sagedus</string>
     <string name="pref_ui_layout_tab">Vali vaikekaart</string>
     <string name="app_links_desc">Luba Aurora rakendustepoel avada toetatud linke</string>
-    <string name="pref_ui_layout">Asetus</string>
     <string name="no_apps_available">Rakendusi pole saadaval</string>
     <string name="am_installer_subtitle">Täisfunktsionaalne avatud lähtekoodiga paketihaldur</string>
     <string name="faqs_subtitle">Kas on küsimusi? Otsi vastuseid</string>
@@ -293,7 +286,6 @@
     <string name="bad_request">Sisemine viga! Proovi mõne aja pärast uuesti</string>
     <string name="failed_to_generate_session">Seanssi loomine ei õnnestunud</string>
     <string name="status_verifying">Kontrollimine</string>
-    <string name="pref_common_extra">Lisaks</string>
     <string name="pref_install_mode_shizuku">Shizuku paigaldaja</string>
     <string name="pref_install_mode_native">Süsteemne paigaldaja (vananenud)</string>
     <string name="pref_install_mode_root">Root-paigalgaja</string>
@@ -333,8 +325,6 @@
     <string name="authentication_required_unarchive">Selle rakenduse arhiivist eemaldamiseks logi sisse oma Google Play kasutajakontoga!</string>
     <string name="action_unarchive">Eemalda arhiivist</string>
     <string name="plexus_powered">Teenust toetab Plexus</string>
-    <string name="pref_common_advanced">Täiendavad seadistused</string>
-    <string name="pref_updates_app_source">Rakenduse allikas</string>
     <string name="app_info_downloads">Allalaadimised</string>
     <plurals name="permissions_requested">
         <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> luba</item>
@@ -433,8 +423,6 @@
     <string name="action_ignore_version">Jäta versioon <xliff:g id="version_name">%1$s</xliff:g> vahele</string>
     <string name="action_unignore">Lõpeta eiramine</string>
     <string name="download_failed_storage">Selle rakenduse allalaadimiseks pole piisavalt vaba andmeruumi</string>
-    <string name="installer_fallback_session">Valitud paigaldaja pole saadaval, kasutan selle asemel vaikimisi paigaldajat.</string>
-    <string name="title_security">Turvalisus</string>
     <string name="app_lock_title">Rakenduse lukustus</string>
     <string name="app_lock_summary">Kasuta Aurora rakendustepoe avamisel biomeetrilist või muud ekraanilukustust.</string>
     <string name="app_lock_no_credential">Esmalt seadista ekraanilukustus (PIN-kood, viipemuster, salasõna või biomeetriline).</string>
@@ -586,7 +574,6 @@
     <string name="details_top_chart">%1$s teenuses %2$s</string>
     <string name="action_continue">Jätka</string>
     <string name="app_links_owned_title">Play lingid avavad rakenduses %1$s</string>
-    <string name="pref_ui_appearance">Välimus</string>
     <string name="language_primary">Primaarne · rakenduse ja Google Play keel</string>
     <string name="toast_spoof_device_invalid">Seadme aktiivne hämamine on vigane, kasutan vaikimisi väärtust</string>
     <string name="app_links_owned_desc">Android ei luba Aurora rakendustepoel üle võtta, mida %1$s on kinnitanud. Esmalt lülita välja „Ava toetatud lingid“ ja siis anna need õigused Aurora rakendustepoele.</string>

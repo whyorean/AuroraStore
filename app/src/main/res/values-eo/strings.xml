@@ -51,7 +51,6 @@
     <string name="action_share">Kunigi</string>
     <string name="action_search">Serĉi</string>
     <string name="action_open">Malfermi</string>
-    <string name="action_ok">En ordo</string>
     <string name="action_next">Sekva</string>
     <string name="action_leave">Eliri</string>
     <string name="action_later">Poste</string>
@@ -88,8 +87,6 @@
     <string name="pref_install_delete_title">Forigi APK post instalado</string>
     <string name="pref_install_mode_native">Operaciuma instalilo (troantikva)</string>
     <string name="pref_install_mode_root">Ĉefuzanta instalilo</string>
-    <string name="pref_install_mode_title">Instalada maniero</string>
-    <string name="pref_ui_layout">Aranĝo</string>
     <string name="tab_categories">Kategorioj</string>
     <string name="tab_top_free">Senkostaj</string>
     <string name="title_about">Pri</string>
@@ -124,11 +121,8 @@
     <string name="about_wiki_title">Viki</string>
     <string name="download_eta_hrs">ankoraŭ %1$d h %2$d m %3$d s</string>
     <string name="menu_terms">Servkondiĉaro</string>
-    <string name="about_bitcoin_btc_summary">Donaci per Bitcoin (BTC)</string>
     <string name="about_paypal_summary">Donaci per PayPal</string>
     <string name="about_fdroid_summary">Elŝuti Aurora store per F-Droid.</string>
-    <string name="about_bitcoin_bch_summary">Donaci per Bitcoin Cash (BCH)</string>
-    <string name="about_bitcoin_eth_summary">Donaci per Ethereum (ETH)</string>
     <string name="about_xda">XDA Forumoj</string>
     <string name="about_bhim_summary">Donaci per UPI</string>
     <string name="pref_ui_no_for_you_desc">Vidigi “Por vi” paĝojn en hejmpaĝo</string>
@@ -152,7 +146,6 @@
     <string name="pref_updates_incompatible">Neakordigeblaj ĝisdatoj</string>
     <string name="pref_updates_incompatible_desc">Vidigi ĝisdatigojn al neakordigeblaj aŭ malaktivigitaj apoj kiujn eble malsukcese instalos</string>
     <string name="installer_service_misconfigured">Agordu Aurora services kaj donu ĉiujn permesojn unue.</string>
-    <string name="pref_network_title">Reto-konekto</string>
     <string name="installer_service_unavailable">Instalu Aurora services 1.0.9 aŭ supra, aŭ ŝanĝu la instalilon.</string>
     <string name="installer_service_available">Aurora services estas havebla kaj preta por la instalado.</string>
     <string name="onboarding_permission_notifications_desc">Sendi sciigojn pri instaladoj statojn</string>
@@ -268,7 +261,6 @@
     <string name="pref_network_proxy_url">Prokuran servilon URL</string>
     <string name="toast_proxy_invalid">Malvalida prokuran servilon URL, kontrolu la formaton!</string>
     <string name="pref_network_proxy_url_message">Enigu validan prokuran servilon URL por pasigi ĉiujn datuĵmojn tra la prokura servilo.</string>
-    <string name="pref_common_extra">Ekstraĵoj</string>
     <string name="pref_dispenser_summary">Vidi kaj administri ĵetondistribuilojn por anonimaj ensalutadoj</string>
     <string name="details_beta_description">Vi vidos novajn funkciarojn kaj cimojn pli frue ol la publiko. Donu vian opinion al programistoj por helpi ilin plibonigi la apon.</string>
     <string name="details_beta_delay">Anigado eble daŭros iom tempon, vi povos kontroli la anigstaton poste.</string>

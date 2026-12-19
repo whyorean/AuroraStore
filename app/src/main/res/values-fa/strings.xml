@@ -35,13 +35,11 @@
     <string name="title_download_manager">بارگیری‌ها</string>
     <string name="title_device">دستگاه</string>
     <string name="pref_install_mode_native">نصب کننده بومی</string>
-    <string name="pref_install_mode_title">روش نصب</string>
     <string name="pref_install_mode_services">خدمات آرورا</string>
     <string name="pref_install_mode_root">نصب کننده روت</string>
     <string name="pref_ui_no_for_you">برگه‌های برای شما</string>
     <string name="pref_ui_layout_tab">برگزیدن برگه پیش فرض</string>
     <string name="pref_ui_title">سفارشی سازی</string>
-    <string name="pref_ui_layout">چیدمان</string>
     <string name="tab_trending">پرطرفدار</string>
     <string name="tab_top_paid">برترین پولی‌ها</string>
     <string name="tab_top_grossing">پرفروش‌ترین</string>
@@ -54,8 +52,6 @@
     <string name="about_bitcoin_bch">بیتکوین کش</string>
     <string name="about_telegram_summary">به گروه پشتیبانی آرورا جهت بحث و پیشنهاد بپیوندید.</string>
     <string name="action_filter_rating">امتیازها</string>
-    <string name="about_bitcoin_eth_summary">حمایت از طریق اتریوم (ETH)</string>
-    <string name="action_ok">تایید</string>
     <string name="action_whitelist">لیست سفید</string>
     <string name="details_beta_subscribed">شما یه آزمایش کننده هستید</string>
     <string name="account_anonymous">ناشناس</string>
@@ -73,11 +69,9 @@
     <string name="about_bitcoin_eth">اتریوم</string>
     <string name="action_restart">شروع مجدد</string>
     <string name="details_beta">برنامه ی آزمایشی</string>
-    <string name="about_bitcoin_btc_summary">حمایت از طریق بیتکوین (BTC)</string>
     <string name="about_libera">LibraPay</string>
     <string name="action_update_all">به‌روزرسانی همه</string>
     <string name="action_back">عقب</string>
-    <string name="about_bitcoin_bch_summary">حمایت از طریق بیتکوین کش (BCH)</string>
     <string name="action_granted">مجوز داده شد</string>
     <string name="action_close">بستن</string>
     <string name="about_telegram">تلگرام</string>
@@ -133,9 +127,7 @@
     <string name="installer_status_failure_invalid">APK نامعتبر یا خراب است</string>
     <string name="installer_status_failure_conflict">بسته متناقض وجود دارد</string>
     <string name="installer_service_unavailable">خدمات آرورا 1.0.9 یا بالاتر را نصب کنید، یا نصب کننده را تغییر دهید.</string>
-    <string name="pref_common_extra">موارد اضافی</string>
     <string name="toast_export_failed">پیکربندی دستگاه صادر نشد</string>
-    <string name="pref_network_title">شبکه سازی</string>
     <string name="pref_install_mode_session">نصب کننده جلسه</string>
     <string name="about_xda_summary">برای بحث ها یا پیشنهادها به تاپیک XDA فروشگاه آرورا نگاه کنید.</string>
     <string name="details_gsf_dependent">نیاز به GSF</string>

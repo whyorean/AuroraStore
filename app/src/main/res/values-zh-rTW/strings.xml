@@ -8,7 +8,6 @@
     <string name="action_post">發佈</string>
     <string name="action_pending">等候</string>
     <string name="action_open">開啟</string>
-    <string name="action_ok">確定</string>
     <string name="action_next">下一個</string>
     <string name="action_leave">離開</string>
     <string name="action_later">稍後</string>
@@ -36,11 +35,8 @@
     <string name="about_gitlab">GitLab</string>
     <string name="about_fdroid_summary">從 F-Droid 取得 Aurora Store。</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth_summary">透過 Ethereum (ETH) 捐款</string>
     <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_btc_summary">透過 Bitcoin (BTC) 捐款</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_bch_summary">透過 Bitcoin Cash (BCH) 捐款</string>
     <string name="about_bitcoin_bch">比特幣現金</string>
     <string name="about_bhim_summary">透過 UPI 捐款</string>
     <string name="app_updater_service_notif_text">啟用背景程式下載</string>
@@ -77,10 +73,7 @@
     <string name="pref_ui_no_for_you_desc">在首頁顯示「為你精選」頁面</string>
     <string name="pref_ui_no_for_you">為你精選頁面</string>
     <string name="pref_ui_layout_tab">選擇預設標籤頁</string>
-    <string name="pref_ui_layout">佈局</string>
     <string name="pref_ui_title">個人化</string>
-    <string name="pref_network_title">網路</string>
-    <string name="pref_install_mode_title">安裝方式</string>
     <string name="pref_install_mode_session">階段安裝程式</string>
     <string name="pref_install_mode_services">Aurora 服務（已棄用）</string>
     <string name="pref_install_mode_root">Root 安裝方式</string>
@@ -89,7 +82,6 @@
     <string name="pref_install_delete_summary">已下載的 APK 將在安裝後立即刪除</string>
     <string name="pref_filter_fdroid_title">篩選 F-Droid 應用程式</string>
     <string name="pref_filter_fdroid_summary">不檢查從 F-Droid 安裝的應用程式更新</string>
-    <string name="pref_common_extra">額外功能</string>
     <string name="onboarding_permission_installer_desc">允許從 Aurora Store 安裝應用程式</string>
     <string name="onboarding_permission_installer">安裝器權限</string>
     <string name="onboarding_permission_esa_desc">儲存大型應用程式與遊戲的 APK 擴展檔案 (OBBs)。</string>
@@ -345,13 +337,11 @@
     <string name="set">確認</string>
     <string name="disable">停用</string>
     <string name="pref_network_proxy_desc">檢視並管理代理伺服器設定</string>
-    <string name="pref_common_advanced">更多</string>
     <string name="pref_updates_restrictions_title">自動更新限制</string>
     <string name="pref_updates_restrictions_desc">設定自動更新的裝置限制</string>
     <string name="pref_updates_restrictions_metered">僅限於非計量付費網路</string>
     <string name="pref_updates_restrictions_idle">於裝置閒置時</string>
     <string name="pref_updates_restrictions_battery">於裝置電量足夠時</string>
-    <string name="pref_updates_app_source">應用程式來源</string>
     <string name="verification_failed">檢驗檔案失敗</string>
     <string name="details_data_safety_collect">此應用程式可能收集的資料</string>
     <string name="details_data_safety_collect_none">開發者表示此應用程式不會收集使用者資料。</string>
@@ -416,8 +406,6 @@
     <string name="details_review_delete_message">你的評分和評論將從 Google Play 刪除。</string>
     <string name="details_your_review">你的評論</string>
     <string name="download_failed_storage">儲存空間不足以下載這個應用程式</string>
-    <string name="installer_fallback_session">已選安裝程式不可用，將換用默認安裝程式。</string>
-    <string name="title_security">安全</string>
     <string name="app_lock_title">應用程式鎖定</string>
     <string name="app_lock_summary">要求生物辨識或螢幕鎖定驗證以打開 Aurora Store。</string>
     <string name="app_lock_no_credential">請先在你的裝置設定一個螢幕鎖定（PIN 碼、圖案、密碼或生物辨識）。</string>
@@ -575,7 +563,6 @@
     <string name="toast_spoof_import_invalid">無效的裝置設定，缺少或格式錯誤的欄位</string>
     <string name="toast_spoof_device_invalid">作用中的裝置偽裝無效，已還原為預設值</string>
     <string name="session_rejected">Google Play 持續拒絕此工作階段。如果您正在使用 VPN，請嘗試其他伺服器，然後重新登入。</string>
-    <string name="pref_ui_appearance">外觀</string>
     <string name="authentication_required_update_check">檢查更新需要已登入的 Google Play 帳號；匿名工作階段目前無法批次檢查。</string>
     <string name="action_unfavourite">從最愛中移除</string>
     <string name="title_languages">語言</string>

@@ -14,11 +14,8 @@
     <string name="about_gitlab">GitLab</string>
     <string name="about_fdroid_summary">Aurora Store は F-Droid で入手できます</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth_summary">Ethereum (ETH) で寄付する</string>
     <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_btc_summary">Bitcoin (BTC) で寄付する</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_bch_summary">Bitcoin Cash (BCH) で寄付する</string>
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
     <string name="about_bhim_summary">UPI で寄付する</string>
     <string name="about_bhim">BHIM - UPI</string>
@@ -98,7 +95,6 @@
     <string name="action_post">投稿</string>
     <string name="action_pending">待機中</string>
     <string name="action_open">開く</string>
-    <string name="action_ok">OK</string>
     <string name="action_next">次へ</string>
     <string name="action_leave">退出する</string>
     <string name="action_later">後で</string>
@@ -141,7 +137,6 @@
     <string name="tab_for_you">おすすめ</string>
     <string name="purchase_no_file">ファイルを取得できません</string>
     <string name="pref_ui_title">カスタマイズ</string>
-    <string name="pref_install_mode_title">インストール方法</string>
     <string name="pref_install_mode_session">セッションインストーラー</string>
     <string name="pref_install_mode_services">Aurora Services (非推奨)</string>
     <string name="pref_install_mode_root">Root インストーラー</string>
@@ -152,13 +147,10 @@
     <string name="pref_filter_fdroid_summary">F-Droidからインストールしたアプリのアップデートを無視する</string>
     <string name="onboarding_permission_installer_desc">Aurora Store からのアプリのインストールを許可</string>
     <string name="onboarding_permission_installer">インストーラー権限</string>
-    <string name="pref_network_title">ネットワーク</string>
-    <string name="pref_common_extra">その他</string>
     <string name="title_manual_download">手動ダウンロード</string>
     <string name="pref_ui_no_for_you_desc">ホーム画面におすすめページを表示する</string>
     <string name="pref_ui_no_for_you">おすすめページ</string>
     <string name="pref_ui_layout_tab">デフォルトタブを設定</string>
-    <string name="pref_ui_layout">レイアウト</string>
     <string name="toast_aas_token_failed">AASトークンを生成できませんでした</string>
     <string name="toast_rated_failed">評価に失敗しました</string>
     <string name="toast_rated_success">評価完了、表示まで時間がかかる場合があります</string>
@@ -304,9 +296,7 @@
     <string name="details_data_safety_shared">このアプリが共有する可能性のあるデータ</string>
     <string name="details_data_safety_share_none">デベロッパーによると、このアプリはユーザーデータを他の企業や組織と共有しません。</string>
     <string name="exodus_tracker_desc">このバージョンのアプリには、Exodus Privacyのデータベースにまだ存在しないトラッカーがまだ含まれている可能性があります。</string>
-    <string name="pref_common_advanced">もっと</string>
     <string name="onboarding_title_gsf">アプリ互換性</string>
-    <string name="pref_updates_app_source">アプリソース</string>
     <string name="pref_network_microg_login_desc">Googleアカウントへのサインイン時にmicroGを使用した認証を行い、よりシンプルなサインインフローを実現します</string>
     <string name="authentication_required_title">認証する必要があります</string>
     <string name="pref_updates_restrictions_title">自動更新の制限</string>

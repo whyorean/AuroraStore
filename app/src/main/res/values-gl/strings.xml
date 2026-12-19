@@ -13,10 +13,7 @@
     <string name="pref_ui_no_for_you_desc">Amosar Suxestións Personalizadas na pantalla de inicio</string>
     <string name="pref_ui_no_for_you">Suxestións personalizadas</string>
     <string name="pref_ui_layout_tab">Seleccione a lapela por defecto</string>
-    <string name="pref_ui_layout">Deseño</string>
     <string name="pref_ui_title">Personalización</string>
-    <string name="pref_network_title">Rede</string>
-    <string name="pref_install_mode_title">Método de instalación</string>
     <string name="pref_install_mode_session">Instalador de sesión</string>
     <string name="pref_install_mode_services">Servizos Aurora (Obsoleto)</string>
     <string name="pref_install_mode_root">Instalador root</string>
@@ -25,7 +22,6 @@
     <string name="pref_install_delete_summary">As APKs descargadas serán eliminadas por defecto trala instalación</string>
     <string name="pref_filter_fdroid_title">Filtrar aplicacións de F-Droid</string>
     <string name="pref_filter_fdroid_summary">Non comprobar actualizacións para as aplicacións descargadas por F-Droid</string>
-    <string name="pref_common_extra">Extras</string>
     <string name="onboarding_permission_installer_desc">Permitir instalación de aplicacións desde a Aurora Store</string>
     <string name="onboarding_permission_installer">Permisos do Instalador</string>
     <string name="onboarding_permission_esa_desc">Para gardar arquivos de expansión APK (OBBs) de aplicacións e xogos grandes.</string>
@@ -96,7 +92,6 @@
     <string name="action_post">Publicar</string>
     <string name="action_pending">Pendente</string>
     <string name="action_open">Abrir</string>
-    <string name="action_ok">Ok</string>
     <string name="action_next">Seguinte</string>
     <string name="action_leave">Saír</string>
     <string name="action_later">Máis tarde</string>
@@ -124,11 +119,8 @@
     <string name="about_gitlab">GitLab</string>
     <string name="about_fdroid_summary">Obteña a Aurora Store através do F-Droid.</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth_summary">Doar vía Ethereum (ETH)</string>
     <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_btc_summary">Doar vía Bitcoin (BTC)</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_bch_summary">Doar vía Bitcoin Cash (BCH)</string>
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
     <string name="about_bhim_summary">Doar vía UPI</string>
     <string name="about_bhim">BHIM - UPI</string>
@@ -332,13 +324,11 @@
     <string name="set">Establecer</string>
     <string name="disable">Desactivar</string>
     <string name="pref_network_proxy_desc">Ver e xestionar a configuración do proxy</string>
-    <string name="pref_common_advanced">Avanzado</string>
     <string name="pref_updates_restrictions_title">Restricións das actualizacións automáticas</string>
     <string name="pref_updates_restrictions_desc">Configurar restricións do dispositivo para as actualizacións automáticas</string>
     <string name="pref_updates_restrictions_metered">Só en redes sen restrición de uso</string>
     <string name="pref_updates_restrictions_idle">Cando o dispositivo está inactivo</string>
     <string name="pref_updates_restrictions_battery">Cando a batería non está baixa</string>
-    <string name="pref_updates_app_source">Fonte da aplicación</string>
     <string name="verification_failed">Fallou ao verificar os arquivos descargados</string>
     <string name="action_install_microG">Instalar paquete de microG</string>
     <string name="onboarding_title_gsf">Compatibilidade da App</string>
@@ -392,9 +382,7 @@
         <item quantity="other">%1$s • %2$d rastrexadores</item>
     </plurals>
     <string name="exodus_latest">Derradeiro</string>
-    <string name="installer_fallback_session">O instalador escollido non está dispoñible; usarase o instalador predeterminado.</string>
     <string name="installer_provider">%1$s · Servido por %2$s</string>
-    <string name="title_security">Seguridade</string>
     <string name="app_lock_title">Bloqueo da aplicación</string>
     <string name="app_lock_summary">Require autenticación biométrica ou de bloqueo de pantalla para abrir Aurora Store.</string>
     <string name="app_lock_no_credential">Primeiro, configura un bloqueo de pantalla (PIN, patrón, contrasinal ou biométrico) no teu dispositivo.</string>
@@ -577,7 +565,6 @@
     <string name="toast_spoof_import_invalid">A configuración do dispositivo non é válida, faltan campos ou están mal formados</string>
     <string name="toast_spoof_device_invalid">A suplantación do dispositivo activo non é válida, volveuse ao valor predeterminado</string>
     <string name="session_rejected">Google Play segue rexeitando esta sesión. Se estás a usar unha VPN, proba con outro servidor e inicia sesión de novo.</string>
-    <string name="pref_ui_appearance">Aparencia</string>
     <string name="authentication_required_update_check">Para comprobar se hai actualizacións, é preciso ter unha conta de Google Play iniciada; as sesións anónimas aínda non se poden rexistrar en bloque.</string>
     <string name="action_unfavourite">Eliminar dos favoritos</string>
     <plurals name="installed_selected">

@@ -47,7 +47,6 @@
     <string name="action_search">සොයන්න</string>
     <string name="action_restart">නැවත අරඹන්න</string>
     <string name="action_open">විවෘත කරන්න</string>
-    <string name="action_ok">හරි</string>
     <string name="action_next">ඊළඟ</string>
     <string name="action_leave">හැරයන්න</string>
     <string name="action_later">පසුව</string>
@@ -84,9 +83,7 @@
     <string name="title_blacklist_manager">කළු ලේඛන කළමනාකරු</string>
     <string name="title_games">ක්‍රීඩා</string>
     <string name="title_apps_games">මාගේ යෙදුම් සහ ක්‍රීඩා</string>
-    <string name="pref_install_mode_title">ස්ථාපන ක්‍රමය</string>
     <string name="pref_ui_title">අභිරුචිකරණය</string>
-    <string name="pref_ui_layout">පිරිසැලසුම</string>
     <string name="pref_ui_no_for_you_desc">මුල් තිරය මත ඔබ සඳහා පිටු ප්‍රදර්ශනය කරන්න</string>
     <string name="purchase_no_file">ගොනු ගැනීමට නොහැකි විය</string>
     <string name="toast_clipboard_copied">පසුරු පුවරුවට පිටපත් විය</string>
@@ -117,7 +114,6 @@
     <string name="installer_am_unavailable">යෙදුම් කළමණාකරු ස්ථාපනය හෝ ස්ථාපකය වෙනස් කරන්න.</string>
     <string name="filter_review_critical">තීරණාත්මක</string>
     <string name="installer_status_failure_storage">මතකයේ ඉඩ ප්‍රමාණවත් නැත</string>
-    <string name="pref_network_title">ජාලකරණය</string>
     <string name="pref_ui_layout_tab">පෙරනිමි පටිත්ත තෝරන්න</string>
     <string name="tab_trending">නැගී එන</string>
     <string name="tab_top_free">ප්‍රචලිත නොමිලේ</string>
@@ -125,12 +121,9 @@
     <string name="title_manual_download">අතින් බාගැනීම</string>
     <string name="toast_export_failed">උපාංගයේ වින්‍යාසය නිර්යාත නොකෙරිණි</string>
     <string name="toast_rated_failed">ඇගැයුම යොමුකිරීමට නොහැකි විය</string>
-    <string name="about_bitcoin_eth_summary">ඊතරම් (ETH) මගින් පරිත්‍යාග</string>
     <string name="about_paypal_summary">පේපෑල් මගින් පරිත්‍යාග</string>
     <string name="about_telegram_summary">සාකච්ඡා හා යෝජනා සඳහා අවුරෝරා සහාය සමූහයට එක්වන්න.</string>
     <string name="action_finish">අවසන්</string>
-    <string name="about_bitcoin_btc_summary">බිට්කොයින් (BTC) මගින් පරිත්‍යාග</string>
-    <string name="about_bitcoin_bch_summary">බිට්කොයින් මුදල් (BCH) මගින් පරිත්‍යාග</string>
     <string name="about_libera_summary">ලිබෙරාපේ හරහා සම්පාදකයෙකු වන්න</string>
     <string name="about_xda_summary">සාකච්ඡා හා යෝජනා සඳහා අවුරෝරා ස්ටෝර් XDA පිටුව බලන්න.</string>
     <string name="title_spoof_manager">රැවටීම් කළමණාකරු</string>
@@ -153,7 +146,6 @@
     <string name="onboarding_welcome_select">ඔබට කොහොමද\?</string>
     <string name="installer_service_misconfigured">අවුරෝරා සේවා පිහිටුවන්න හා පළමුව සියළු අවසර පිරිනමන්න.</string>
     <string name="installer_status_failure_invalid">APK වලංගු නොවේ හෝ හානි වී ඇත</string>
-    <string name="pref_common_extra">අමතර වැඩ</string>
     <string name="tab_top_paid">ප්‍රචලිත ගෙවන</string>
     <string name="pref_install_mode_session">වාර ස්ථාපකය</string>
     <string name="pref_install_mode_root">මූල ස්ථාපකය</string>

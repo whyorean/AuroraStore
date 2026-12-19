@@ -22,9 +22,6 @@
     <string name="about_fdroid">F-Droid</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
     <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_eth_summary">Ethereum (ETH) ile bağış yapın</string>
-    <string name="about_bitcoin_btc_summary">Bitcoin (BTC) ile bağış yapın</string>
-    <string name="about_bitcoin_bch_summary">Bitcoin Cash (BCH) ile bağış yapın</string>
     <string name="about_bhim_summary">UPI aracılığıyla bağış yapın</string>
     <string name="toast_clipboard_copied">Panoya kopyalandı</string>
     <string name="title_manual_download">Elle indir</string>
@@ -53,10 +50,7 @@
     <string name="pref_ui_no_for_you_desc">Ana ekranda Sana özel sayfaları göster</string>
     <string name="pref_ui_no_for_you">Sana özel sayfalar</string>
     <string name="pref_ui_layout_tab">Öntanımlı sekmeyi seç</string>
-    <string name="pref_ui_layout">Yerleşim</string>
     <string name="pref_ui_title">Özelleştirme</string>
-    <string name="pref_network_title">Ağ oluşturma</string>
-    <string name="pref_install_mode_title">Kurulum yöntemi</string>
     <string name="pref_install_mode_session">Oturum kurucu</string>
     <string name="pref_install_mode_services">Aurora Hizmetleri (Kullanılmıyor)</string>
     <string name="pref_install_mode_root">Kök kurucu</string>
@@ -65,7 +59,6 @@
     <string name="pref_install_delete_summary">İndirilen APK\'lar kurulumdan hemen sonra silinecek</string>
     <string name="pref_filter_fdroid_title">F-Droid uygulamalarını süz</string>
     <string name="pref_filter_fdroid_summary">F-Droid\'den kurulan uygulamaların güncellemelerini denetleme</string>
-    <string name="pref_common_extra">Ekler</string>
     <string name="onboarding_permission_installer_desc">Aurora Store\'dan uygulama kurmaya izin ver</string>
     <string name="onboarding_permission_installer">Kurucu izni</string>
     <string name="onboarding_permission_esa_desc">Büyük uygulamalar ve oyunlar için APK genişletme dosyalarını (OBB\'ler) kaydetmek için.</string>
@@ -145,7 +138,6 @@
     <string name="action_post">Paylaş</string>
     <string name="action_pending">Bekleniyor</string>
     <string name="action_open">Aç</string>
-    <string name="action_ok">Tamam</string>
     <string name="action_next">İleri</string>
     <string name="action_leave">Ayrıl</string>
     <string name="action_later">Sonra</string>
@@ -333,8 +325,6 @@
     <string name="pref_network_proxy_desc">Vekil yapılandırmasını göster ve yönet</string>
     <string name="pref_updates_restrictions_title">Kendiliğinden güncelleme kısıtları</string>
     <string name="pref_updates_restrictions_desc">Kendiliğinden güncellemeler için aygıt kısıtlarını yapılandır</string>
-    <string name="pref_common_advanced">Gelişmiş</string>
-    <string name="pref_updates_app_source">Uygulama kaynağı</string>
     <string name="app_info_downloads">İndirme</string>
     <plurals name="permissions_requested">
         <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> izin</item>
@@ -384,8 +374,6 @@
     <string name="header_blacklist_others">Diğerleri</string>
     <string name="microg_removed_auth_warning">microG artık kurulu değil. Her şeyin sorunsuzca çalışabilmesi için kurulumu yeniden çalıştırın.</string>
     <string name="download_failed_storage">Bu uygulamayı indirecek yeterli depolama alanı yok</string>
-    <string name="installer_fallback_session">Seçili kurucu kullanılamıyor, yerine öntanımlı kurucu kullanılıyor.</string>
-    <string name="title_security">Güvenlik</string>
     <string name="app_lock_title">Uygulama kilidi</string>
     <string name="app_lock_summary">Aurora Store\'u açmak için ekran kilidi ya da biyometrik kimlik doğrulaması gerekli.</string>
     <string name="app_lock_no_credential">Önce aygıtınızda (PIN, örüntü, parola ya da biyometrik) ekran kilidi kurun.</string>
@@ -571,7 +559,6 @@
     <string name="toast_spoof_import_invalid">Geçersiz aygıt yapılandırması, eksik veya hatalı alanlar</string>
     <string name="toast_spoof_device_invalid">Etkin aygıt kandırması geçersiz, öntanımlı ayarlara geri döndürüldü</string>
     <string name="session_rejected">Google Play bu oturumu sürekli reddediyor. VPN kullanıyorsanız, başka bir sunucu deneyin ve tekrar giriş yapın.</string>
-    <string name="pref_ui_appearance">Görünüm</string>
     <string name="authentication_required_update_check">Güncellemeleri kontrol etmek için oturum açmış bir Google Play hesabına ihtiyacınız var; anonim oturumlar henüz toplu güncelleme kontrolü yapamıyor.</string>
     <string name="download_version_unavailable">Bu aygıt için %1$d sürümü yok</string>
     <plurals name="updates_skipped_new_permissions">

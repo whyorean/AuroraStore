@@ -27,6 +27,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
+import com.aurora.Constants.URL_DISCLAIMER
+import com.aurora.Constants.URL_LICENSE
+import com.aurora.Constants.URL_POLICY
 import com.aurora.extensions.browse
 import com.aurora.store.R
 import com.aurora.store.compose.composable.LinkListItem
@@ -78,21 +81,21 @@ private fun PageContent(onAboutAurora: () -> Unit = {}) {
             title = stringResource(R.string.menu_license),
             subtitle = stringResource(R.string.license_subtitle),
             icon = R.drawable.ic_license,
-            url = "https://gitlab.com/AuroraOSS/AuroraStore/-/blob/master/LICENSE"
+            url = URL_LICENSE
         ),
         Link(
             id = 4,
             title = stringResource(R.string.privacy_policy_title),
             subtitle = stringResource(R.string.privacy_policy_subtitle),
             icon = R.drawable.ic_privacy,
-            url = "https://gitlab.com/AuroraOSS/AuroraStore/-/blob/master/POLICY.md"
+            url = URL_POLICY
         ),
         Link(
             id = 5,
             title = stringResource(R.string.menu_disclaimer),
             subtitle = stringResource(R.string.disclaimer_subtitle),
             icon = R.drawable.ic_disclaimer,
-            url = "https://gitlab.com/AuroraOSS/AuroraStore/-/blob/master/DISCLAIMER.md"
+            url = URL_DISCLAIMER
         )
     )
 

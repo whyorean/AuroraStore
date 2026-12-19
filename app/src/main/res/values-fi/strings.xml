@@ -15,12 +15,9 @@
     <string name="details_dev_address">Osoite</string>
     <string name="toast_clipboard_copied">Kopioitu leikepöydälle</string>
     <string name="about_paypal_summary">Lahjoita PayPalilla</string>
-    <string name="about_bitcoin_bch_summary">Lahjoita Bitcoin Cashia (BCH)</string>
     <string name="about_bitcoin_bch">Bitcoin-valuutta</string>
     <string name="about_gitlab_summary">Hanki lähdekoodi Aurora OSS:ta tai GitLabista.</string>
     <string name="about_fdroid_summary">Lataa Aurora Store F-Droidista.</string>
-    <string name="about_bitcoin_eth_summary">Lahjoita Ethereumia</string>
-    <string name="about_bitcoin_btc_summary">Lahjoita Bitcoinia</string>
     <string name="about_bhim_summary">Lahjoita UPI:n kautta</string>
     <string name="about_libera">Liberapay</string>
     <string name="about_bhim">BHIM - UPI</string>
@@ -105,7 +102,6 @@
     <string name="action_post">Julkaise</string>
     <string name="action_pending">Odottaa</string>
     <string name="action_open">Avaa</string>
-    <string name="action_ok">Hyvä on</string>
     <string name="action_next">Seuraava</string>
     <string name="action_leave">Poistu</string>
     <string name="action_later">Myöhemmin</string>
@@ -136,17 +132,13 @@
     <string name="tab_top_charts">Suosituimmat</string>
     <string name="pref_ui_no_for_you_desc">Näytä Sinulle räätälöity-sivut kotinäytöllä</string>
     <string name="pref_ui_layout_tab">Valitse oletusvälilehti</string>
-    <string name="pref_ui_layout">Ulkoasu</string>
     <string name="pref_ui_title">Mukauttaminen</string>
-    <string name="pref_network_title">Verkkoyhteys</string>
-    <string name="pref_install_mode_title">Asennustapa</string>
     <string name="pref_install_mode_session">Sessioasentaja</string>
     <string name="pref_install_mode_services">Aurora-palvelut (Vanhentunut)</string>
     <string name="pref_install_mode_root">Root-asentaja</string>
     <string name="pref_install_mode_native">Natiiviasentaja (Vanhentunut)</string>
     <string name="pref_install_delete_title">Poista APK:t asennuksen jälkeen</string>
     <string name="pref_install_delete_summary">APK:t poistetaan oletuksena</string>
-    <string name="pref_common_extra">Extrat</string>
     <string name="onboarding_permission_installer_desc">Hyväksy sovellusten asentaminen Aurora Storen kautta</string>
     <string name="onboarding_permission_installer">Asentajan käyttöoikeus</string>
     <string name="onboarding_permission_esa_desc">Isojen sovellusten ja pelien APK-laajennuspakettien (OBB) tallentamiseen.</string>
@@ -333,8 +325,6 @@
     <string name="pref_updates_restrictions_idle">Kun laite on toimeton</string>
     <string name="pref_updates_restrictions_battery">Kun akun varaus ei ole vähäinen</string>
     <string name="verification_failed">Ladattujen tiedostojen varmentaminen epäonnistui</string>
-    <string name="pref_common_advanced">Edistynyt</string>
-    <string name="pref_updates_app_source">Sovelluslähde</string>
     <string name="app_info_downloads">Lataukset</string>
     <plurals name="permissions_requested">
         <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> käyttöoikeutta</item>
@@ -410,8 +400,6 @@
     <string name="details_review_delete_message">Arvostelusi poistetaan Google Playstä.</string>
     <string name="details_your_review">Arvostelusi</string>
     <string name="download_failed_storage">Ei tarpeeksi tallennustilaa tämän sovelluksen lataamiseen</string>
-    <string name="installer_fallback_session">Valittu asennusohjelma ei ole saatavilla, käytetään oletusasennusohjelmaa sen sijaan.</string>
-    <string name="title_security">Turvallisuus</string>
     <string name="app_lock_title">Sovelluksen lukitus</string>
     <string name="app_lock_summary">Vaadi biometrisiä tunnistetietoja tai näytön lukituksen avaamistapaa Aurora Storen avaamiseen.</string>
     <string name="app_lock_no_credential">Aseta näytön lukitus (PIN, kuvio, salasana tai biometriikka) laitteellesi ensin.</string>
@@ -575,7 +563,6 @@
     <string name="toast_spoof_import_invalid">Laitteen määritykset ovat virheelliset, kenttiä puuttuu tai ne ovat virheellisiä</string>
     <string name="toast_spoof_device_invalid">Aktiivisen laitteen väärentäminen on virheellinen, palautettu oletusasetuksiin</string>
     <string name="session_rejected">Google Play hylkää tämän istunnon jatkuvasti. Jos käytät VPN:ää, kokeile toista palvelinta ja kirjaudu sitten uudelleen sisään.</string>
-    <string name="pref_ui_appearance">Ulkonäkö</string>
     <string name="authentication_required_update_check">Päivitysten tarkistaminen edellyttää kirjautumista Google Play -tiliin; nimettömissä istunnoissa ei vielä voi tarkistaa päivityksiä kerralla.</string>
     <string name="app_links_owned_desc">Android ei salli Aurora Storen avata linkkejä, jotka %1$s on vahvistanut. Poista ensin käytöstä ”Avaa tuetut linkit” -asetus ja myönnä sitten tämä oikeus Aurora Storelle.</string>
 </resources>

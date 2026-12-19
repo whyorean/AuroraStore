@@ -9,7 +9,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -29,10 +28,10 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import com.aurora.extensions.isSAndAbove
 import com.aurora.extensions.setAppTheme
 import com.aurora.store.R
+import com.aurora.store.compose.composable.PreferenceHeader
 import com.aurora.store.compose.composable.SwitchListItem
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.preview.ThemePreviewProvider
-import com.aurora.store.compose.ui.preferences.network.SingleChoiceDialog
 import com.aurora.store.util.Preferences
 import com.aurora.store.util.Preferences.PREFERENCE_DEFAULT_SELECTED_TAB
 import com.aurora.store.util.Preferences.PREFERENCE_DYNAMIC_COLORS
@@ -116,9 +115,6 @@ private fun ScreenContent() {
                 .fillMaxSize()
         ) {
             item {
-                ListItem(headlineContent = { Text(stringResource(R.string.pref_ui_appearance)) })
-            }
-            item {
                 ListItem(
                     modifier = Modifier.clickable { showThemeDialog = true },
                     headlineContent = { Text(stringResource(R.string.pref_ui_theme)) },
@@ -138,20 +134,13 @@ private fun ScreenContent() {
                     )
                 }
             }
-            item { HorizontalDivider() }
-            item {
-                ListItem(headlineContent = { Text(stringResource(R.string.pref_ui_layout)) })
-            }
+            item { PreferenceHeader(title = stringResource(R.string.pref_group_home_screen)) }
             item {
                 ListItem(
                     modifier = Modifier.clickable { showTabDialog = true },
                     headlineContent = { Text(stringResource(R.string.pref_ui_layout_tab)) },
                     supportingContent = { Text(tabEntries.getOrElse(selectedTab) { "" }) }
                 )
-            }
-            item { HorizontalDivider() }
-            item {
-                ListItem(headlineContent = { Text(stringResource(R.string.pref_common_extra)) })
             }
             item {
                 SwitchListItem(
