@@ -59,4 +59,19 @@ class AuthFailureTest {
             .isEqualTo(fallback)
         assertThat(authFailureRes(IllegalStateException(), fallback)).isEqualTo(fallback)
     }
+
+    @Test
+    fun anotherDispenserMightHelpWhenOneRefusedOrBrokeOff() {
+        assertThat(isDispenserProblem(DispenserException("No dispensers available"))).isTrue()
+        assertThat(isDispenserProblem(PlayException.RateLimited())).isTrue()
+        assertThat(isDispenserProblem(SocketTimeoutException("timeout"))).isTrue()
+        assertThat(isDispenserProblem(IOException("unexpected end of stream"))).isTrue()
+    }
+
+    @Test
+    fun noNetworkOrAnUnknownFailureIsNotADispenserProblem() {
+        assertThat(isDispenserProblem(UnknownHostException("auroraoss.com"))).isFalse()
+        assertThat(isDispenserProblem(ConnectException("failed to connect"))).isFalse()
+        assertThat(isDispenserProblem(IllegalStateException())).isFalse()
+    }
 }

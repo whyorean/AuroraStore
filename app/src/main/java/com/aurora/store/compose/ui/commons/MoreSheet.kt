@@ -189,8 +189,12 @@ private fun AccountHeader(viewModel: MoreViewModel, onNavigateToAccounts: () -> 
                 overflow = TextOverflow.Ellipsis
             )
             Text(
-                text = viewModel.authProvider.authData?.userProfile?.email
-                    ?: stringResource(R.string.status_unavailable),
+                text = if (isAnonymous) {
+                    stringResource(R.string.account_anonymous_summary)
+                } else {
+                    viewModel.authProvider.authData?.userProfile?.email
+                        ?: stringResource(R.string.status_unavailable)
+                },
                 style = MaterialTheme.typography.bodySmall,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis

@@ -32,6 +32,13 @@ internal fun authFailureRes(exception: Throwable, @StringRes fallback: Int): Int
         else -> fallback
     }
 
+internal fun isDispenserProblem(exception: Throwable): Boolean = when (exception) {
+    is DispenserException, is PlayException.RateLimited -> true
+    is UnknownHostException, is ConnectException -> false
+    is IOException -> true
+    else -> false
+}
+
 internal fun Context.authFailureMessage(exception: Throwable, @StringRes fallback: Int): String =
     authFailureRes(exception, fallback)?.let(::getString)
         ?: exception.message?.takeIf { it.isNotBlank() }

@@ -9,7 +9,6 @@
     <string name="filter_review_one">واحده</string>
     <string name="filter_review_four">أربع</string>
     <string name="filter_review_five">خمس</string>
-    <string name="account_google">حساب Google</string>
     <string name="title_spoof_manager">مدير المحاكاة الوهمية</string>
     <string name="toast_clipboard_copied">نُسخ الى الحافظة</string>
     <string name="toast_apk_whitelisted">مدرج في القائمة البيضاء</string>

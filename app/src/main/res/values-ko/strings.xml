@@ -22,7 +22,6 @@
     <string name="about_paypal_summary">PayPal로 후원</string>
     <string name="about_telegram_summary">Aurora 지원 그룹에 가입해 토의 및 제안하세요.</string>
     <string name="account_anonymous">익명</string>
-    <string name="account_google">구글</string>
     <string name="action_blacklist_add">블랙리스트에 추가</string>
     <string name="action_open">열기</string>
     <string name="action_ok">확인</string>

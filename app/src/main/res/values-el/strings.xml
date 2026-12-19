@@ -23,7 +23,6 @@
     <string name="action_cancel">Ακύρωση</string>
     <string name="action_blacklist_add">Προσθήκη στη μαύρη λίστα</string>
     <string name="action_back">Επιστροφή</string>
-    <string name="account_google">Google</string>
     <string name="account_anonymous">Ανώνυμος</string>
     <string name="about_telegram_summary">Γίνετε μέλος της ομάδας Υποστήριξης Aurora για συζητήσεις ή προτάσεις.</string>
     <string name="about_telegram">Telegram</string>

@@ -69,6 +69,8 @@ fun AccountPickerSheet(
 
                     val suffix = if (account.isDefault) {
                         " · " + stringResource(R.string.account_default)
+                    } else if (account.isAnonymous) {
+                        ""
                     } else {
                         " · " + account.email
                     }

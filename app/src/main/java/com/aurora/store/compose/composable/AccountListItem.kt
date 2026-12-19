@@ -69,7 +69,11 @@ fun AccountListItem(account: Account, onClick: () -> Unit, modifier: Modifier = 
                 overflow = TextOverflow.Ellipsis
             )
             Text(
-                text = account.email,
+                text = if (account.isAnonymous) {
+                    stringResource(R.string.account_anonymous_summary)
+                } else {
+                    account.email
+                },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,

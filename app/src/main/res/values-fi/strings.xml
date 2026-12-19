@@ -6,7 +6,6 @@
     <string name="action_cancel">Peruuta</string>
     <string name="action_blacklist_add">Lisää mustalle listalle</string>
     <string name="action_back">Takaisin</string>
-    <string name="account_google">Google</string>
     <string name="about_telegram">Telegram</string>
     <string name="about_fdroid">F-Droid</string>
     <string name="about_bitcoin_eth">Ethereum</string>

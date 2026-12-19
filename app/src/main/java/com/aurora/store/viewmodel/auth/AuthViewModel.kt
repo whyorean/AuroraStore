@@ -23,6 +23,7 @@ import com.aurora.store.data.providers.AuthProvider
 import com.aurora.store.data.providers.GoogleAccountTokenProvider
 import com.aurora.store.data.providers.SpoofProvider
 import com.aurora.store.data.providers.authFailureMessage
+import com.aurora.store.data.providers.isDispenserProblem
 import com.aurora.store.util.AC2DMTask
 import com.aurora.store.util.PackageUtil
 import com.aurora.store.util.Preferences
@@ -169,7 +170,8 @@ class AuthViewModel @Inject constructor(
         } catch (exception: Exception) {
             Log.e(TAG, "Failed to generate Session", exception)
             _authState.value = AuthState.Failed(
-                context.authFailureMessage(exception, R.string.failed_to_generate_session)
+                status = context.authFailureMessage(exception, R.string.failed_to_generate_session),
+                dispenserProblem = isDispenserProblem(exception)
             )
         }
     }
@@ -221,6 +223,9 @@ class AuthViewModel @Inject constructor(
         )
 
     fun retry() = updateAuthState()
+
+    val canRetrySavedSession: Boolean
+        get() = AccountProvider.isLoggedIn(context) && !authProvider.isSessionRepeatedlyRejected
 
     private fun updateAuthState() {
         if (_authState.value != AuthState.Fetching) {

@@ -26,6 +26,7 @@
 
 
     <dimen name="width_button">200dp</dimen>
+    <dimen name="width_sign_in">320dp</dimen>
 
     <dimen name="review_height">200dp</dimen>
 

@@ -92,7 +92,6 @@
     <string name="action_cancel">Annulla</string>
     <string name="action_blacklist_add">Aggiungi alla lista nera</string>
     <string name="action_back">Indietro</string>
-    <string name="account_google">Google</string>
     <string name="account_anonymous">Anonimo</string>
     <string name="about_telegram">Telegram</string>
     <string name="about_paypal_summary">Dona via PayPal</string>

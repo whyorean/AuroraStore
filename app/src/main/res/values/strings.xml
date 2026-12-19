@@ -30,7 +30,7 @@
     <string name="about_xda">"XDA Forums"</string>
     <string name="about_xda_summary">"See the Aurora Store XDA thread for discussions or suggestions."</string>
     <string name="account_anonymous">"Anonymous"</string>
-    <string name="account_google">"Google"</string>
+    <string name="account_anonymous_summary">Shared account · free apps only</string>
     <string name="account_set_default">Set as default</string>
     <string name="account_default">Default</string>
     <string name="account_remove">Remove</string>
@@ -146,6 +146,8 @@
     <string name="details_review_delete_title">"Delete review?"</string>
     <string name="details_review_delete_message">"Your rating and review will be removed from Google Play."</string>
     <string name="details_your_review">"Your review"</string>
+    <string name="details_review_needs_account">Sign in with a Google account to rate and review this app.</string>
+    <string name="details_beta_needs_account">Sign in with a Google account to join this app\'s beta program.</string>
     <string name="details_think_this_app">"What do you think about this app?"</string>
     <string name="download_cancel_all">"Cancel all"</string>
     <string name="download_canceled">"Cancelled"</string>
@@ -306,7 +308,7 @@
     <string name="purchase_no_file">"Could not get files"</string>
     <string name="session_good">"All good."</string>
     <string name="session_init">"Getting things ready…"</string>
-    <string name="session_login">"Please log in to your Google Play account"</string>
+    <string name="session_login">Sign in to browse and download apps</string>
     <string name="session_verifying">"Verifying session"</string>
     <string name="tab_categories">"Categories"</string>
     <string name="tab_for_you">"For you"</string>
@@ -439,6 +441,11 @@
     <string name="updates_notice_off_desc">Aurora Store checks only when you ask.</string>
     <string name="action_sign_in">Sign in</string>
     <string name="action_turn_on">Turn on</string>
+    <string name="action_try_again">Try again</string>
+    <string name="splash_other_account">Use a different account</string>
+    <string name="splash_continue_anonymous">Continue anonymously</string>
+    <string name="splash_google_desc">Your own Google account: apps you bought, reviews and beta programs. Aurora Store keeps a sign-in token, never your password.</string>
+    <string name="splash_anonymous_desc">No account needed. A shared account gets you free apps; you can\'t buy apps, write reviews or join beta programs.</string>
     <string name="action_ignore_all">Ignore all updates</string>
     <string name="action_ignore_version">Skip version <xliff:g id="version_name">%1$s</xliff:g></string>
     <string name="action_unignore">Unignore</string>
@@ -453,7 +460,7 @@
     <string name="permission_blocked_desc">Android won\'t ask for this permission again. You can still allow it in Aurora Store\'s settings.</string>
     <string name="search_hint">Search for apps &amp; games</string>
     <string name="requesting_new_session">Requesting new session</string>
-    <string name="server_maintenance">Server down for maintenance</string>
+    <string name="server_maintenance">The server is down for maintenance. Try again later.</string>
     <string name="notification_channel_updates">Update notifications</string>
     <plurals name="notification_updates_available">
         <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> update available</item>
@@ -482,14 +489,14 @@
     <string name="pref_updates_check_frequency_7d">Every 7 days</string>
     <string name="pref_updates_check_frequency_15d">Every 15 days</string>
     <string name="failed_to_fetch_report">Failed to fetch privacy report</string>
-    <string name="access_denied_using_vpn">Access denied! Are you using VPN or Tor?</string>
-    <string name="bad_request">Internal error! Please retry after sometime</string>
-    <string name="login_rate_limited">You are rate limited</string>
-    <string name="server_unreachable">Server unreachable</string>
-    <string name="failed_to_generate_session">Could not generate session</string>
+    <string name="access_denied_using_vpn">The server refused the request. If you use a VPN or Tor, turn it off or try another dispenser, then try again.</string>
+    <string name="bad_request">Something went wrong. Try again in a few minutes.</string>
+    <string name="login_rate_limited">Too many attempts. Wait a few minutes, then try again.</string>
+    <string name="server_unreachable">Can\'t reach the server. Check your connection, then try again.</string>
+    <string name="failed_to_generate_session">Couldn\'t sign you in. Check your connection and try again.</string>
     <string name="session_rejected">Google Play keeps rejecting this session. If you are using a VPN, try another server, then sign in again.</string>
     <string name="verifying_new_session">Verifying new session</string>
-    <string name="failed_generating_session">Failed to generate session, error code: <xliff:g id="status_code">%1$d</xliff:g></string>
+    <string name="failed_generating_session">Couldn\'t sign you in (error <xliff:g id="status_code">%1$d</xliff:g>). Try again later.</string>
     <string name="check_connectivity">Check internet connectivity</string>
     <string name="dispenser_bad_response">The token dispenser\'s answer can\'t be read. If this network has a sign-in page, sign in there first.</string>
     <string name="pref_ui_theme">Theme</string>
@@ -592,7 +599,7 @@
     <string name="pref_dispenser_summary">View and manage token dispensers for anonymous logins</string>
 
     <!-- DialogDispenserInput-->
-    <string name="no_dispensers_available">No dispensers available</string>
+    <string name="no_dispensers_available">No dispenser is set up. Anonymous sign-in needs one.</string>
     <string name="add_dispenser_title">Add dispenser</string>
     <string name="add_dispenser_summary">Add a token dispenser to Aurora Store. Token dispensers provide account credentials to Aurora Store for logging in anonymously.</string>
     <string name="add_dispenser_hint">Dispenser URL</string>

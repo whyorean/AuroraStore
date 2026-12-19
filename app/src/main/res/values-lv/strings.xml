@@ -27,7 +27,6 @@
     <string name="action_cancel">Atcelt</string>
     <string name="action_blacklist_add">Pievienot izņēmumiem</string>
     <string name="action_back">Atpakaļ</string>
-    <string name="account_google">Google</string>
     <string name="account_anonymous">Anonīms</string>
     <string name="about_telegram_summary">Pievienoties Aurora atbalsta kopai apspriedēm un ieteikumiem.</string>
     <string name="about_paypal_summary">Ziedot ar PayPal</string>

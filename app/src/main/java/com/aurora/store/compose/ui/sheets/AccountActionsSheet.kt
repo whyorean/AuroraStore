@@ -87,7 +87,11 @@ fun AccountActionsSheet(
                     )
 
                     Text(
-                        text = account.email,
+                        text = if (account.isAnonymous) {
+                            stringResource(R.string.account_anonymous_summary)
+                        } else {
+                            account.email
+                        },
                         style = MaterialTheme.typography.titleSmall,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis

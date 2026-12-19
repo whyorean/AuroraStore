@@ -99,6 +99,7 @@ import com.aurora.store.compose.ui.details.composable.Compatibility
 import com.aurora.store.compose.ui.details.composable.DataSafety
 import com.aurora.store.compose.ui.details.composable.Details
 import com.aurora.store.compose.ui.details.composable.DeveloperDetails
+import com.aurora.store.compose.ui.details.composable.NeedsGoogleAccount
 import com.aurora.store.compose.ui.details.composable.PlayListing
 import com.aurora.store.compose.ui.details.composable.Privacy
 import com.aurora.store.compose.ui.details.composable.RatingAndReviews
@@ -836,25 +837,41 @@ private fun ScreenContentApp(
 
                     item {
                         // Reviews can only be submitted by personal accounts for installed apps.
-                        if (!isAnonymous && isInstalled) {
-                            UserReview(
-                                review = userReview,
-                                busy = reviewBusy,
-                                posted = reviewsPosted,
-                                onSubmit = onSubmitReview,
-                                onDelete = onDeleteReview
-                            )
+                        if (isInstalled) {
+                            if (isAnonymous) {
+                                NeedsGoogleAccount(
+                                    title = stringResource(R.string.details_your_review),
+                                    reason = stringResource(R.string.details_review_needs_account),
+                                    onSignIn = { onNavigateTo(Destination.Accounts) }
+                                )
+                            } else {
+                                UserReview(
+                                    review = userReview,
+                                    busy = reviewBusy,
+                                    posted = reviewsPosted,
+                                    onSubmit = onSubmitReview,
+                                    onDelete = onDeleteReview
+                                )
+                            }
                         }
                     }
 
                     item {
-                        if (!isAnonymous && app.testingProgram?.isAvailable == true) {
-                            Testing(
-                                isSubscribed = testingProgramSubscribed
-                                    ?: app.testingProgram!!.isSubscribed,
-                                isUpdating = testingProgramUpdating,
-                                onTestingSubscriptionChange = onTestingSubscriptionChange
-                            )
+                        if (app.testingProgram?.isAvailable == true) {
+                            if (isAnonymous) {
+                                NeedsGoogleAccount(
+                                    title = stringResource(R.string.details_beta),
+                                    reason = stringResource(R.string.details_beta_needs_account),
+                                    onSignIn = { onNavigateTo(Destination.Accounts) }
+                                )
+                            } else {
+                                Testing(
+                                    isSubscribed = testingProgramSubscribed
+                                        ?: app.testingProgram!!.isSubscribed,
+                                    isUpdating = testingProgramUpdating,
+                                    onTestingSubscriptionChange = onTestingSubscriptionChange
+                                )
+                            }
                         }
                     }
 

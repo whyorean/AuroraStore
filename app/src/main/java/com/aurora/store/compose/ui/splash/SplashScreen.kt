@@ -10,14 +10,17 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -27,6 +30,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -34,6 +38,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -43,6 +48,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -137,6 +146,11 @@ fun SplashScreen(
         authState is AuthState.Failed ||
         authState is AuthState.SignedOut
 
+    val failure = authState as? AuthState.Failed
+
+    var wantsOtherAccount by rememberSaveable { mutableStateOf(false) }
+    val offerRetry = failure != null && !wantsOtherAccount && viewModel.canRetrySavedSession
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -162,21 +176,28 @@ fun SplashScreen(
             )
         }
     ) { paddingValues ->
-        Column(
+        BoxWithConstraints(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
                 .navigationBarsPadding()
         ) {
-            Box(
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .weight(0.50f),
-                contentAlignment = Alignment.BottomCenter
+                    .verticalScroll(rememberScrollState())
+                    .heightIn(min = maxHeight)
+                    .padding(
+                        horizontal = dimensionResource(R.dimen.spacing_xlarge),
+                        vertical = dimensionResource(R.dimen.spacing_large)
+                    ),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(
+                    dimensionResource(R.dimen.spacing_large),
+                    Alignment.CenterVertically
+                )
             ) {
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Image(
                         painter = painterResource(R.drawable.ic_logo_alt),
                         contentDescription = null,
@@ -194,52 +215,54 @@ fun SplashScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
-            }
 
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(0.1f)
-                    .padding(horizontal = dimensionResource(R.dimen.spacing_xlarge)),
-                contentAlignment = Alignment.Center
-            ) {
                 val (statusText, statusColor) = when {
                     !isOnline && showLoginButtons -> stringResource(R.string.title_no_network) to
                         MaterialTheme.colorScheme.error
-                    authState is AuthState.Failed -> (authState as AuthState.Failed).status to
-                        MaterialTheme.colorScheme.error
+                    failure != null -> failure.status to MaterialTheme.colorScheme.error
                     else -> statusText(authState) to MaterialTheme.colorScheme.onSurfaceVariant
                 }
                 Text(
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                     text = statusText,
                     style = MaterialTheme.typography.bodyMedium,
                     color = statusColor,
                     textAlign = TextAlign.Center
                 )
-            }
 
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(0.40f),
-                contentAlignment = Alignment.TopCenter
-            ) {
-                if (isLoading) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(24.dp),
-                        strokeWidth = 2.dp
+                val loadingLabel = stringResource(R.string.loading)
+                Column(
+                    modifier = Modifier.widthIn(max = dimensionResource(R.dimen.width_sign_in)),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.spacing_small)
                     )
-                } else if (showLoginButtons) {
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(
-                            dimensionResource(R.dimen.spacing_small)
+                ) {
+                    when {
+                        isLoading -> CircularProgressIndicator(
+                            modifier = Modifier
+                                .size(24.dp)
+                                .semantics { contentDescription = loadingLabel },
+                            strokeWidth = 2.dp
                         )
-                    ) {
-                        Button(
-                            modifier = Modifier.width(dimensionResource(R.dimen.width_button)),
+
+                        offerRetry -> {
+                            Button(
+                                modifier = Modifier.fillMaxWidth(),
+                                enabled = isOnline,
+                                onClick = { viewModel.retry() }
+                            ) {
+                                Text(stringResource(R.string.action_try_again))
+                            }
+                            TextButton(onClick = { wantsOtherAccount = true }) {
+                                Text(stringResource(R.string.splash_other_account))
+                            }
+                        }
+
+                        showLoginButtons -> SignInChoices(
                             enabled = !isPickingAccount && isOnline,
-                            onClick = {
+                            isPickingAccount = isPickingAccount,
+                            onGoogle = {
                                 if (canMicroGLogin) {
                                     isPickingAccount = true
                                     accountLauncher.launch(
@@ -256,30 +279,65 @@ fun SplashScreen(
                                 } else {
                                     onNavigateTo(Destination.GoogleLogin())
                                 }
-                            }
-                        ) {
-                            Text(stringResource(R.string.account_google))
-                        }
-                        if (BuildConfig.SHOW_ANONYMOUS_LOGIN) {
-                            OutlinedButton(
-                                modifier = Modifier.width(dimensionResource(R.dimen.width_button)),
-                                enabled = !isPickingAccount && isOnline,
-                                onClick = { viewModel.buildAnonymousAuthData() }
-                            ) {
-                                Text(stringResource(R.string.account_anonymous))
-                            }
-                        }
-                        if (isPickingAccount) {
-                            CircularProgressIndicator(
-                                modifier = Modifier.size(24.dp),
-                                strokeWidth = 2.dp
-                            )
+                            },
+                            onAnonymous = { viewModel.buildAnonymousAuthData() }
+                        )
+                    }
+
+                    if (failure?.dispenserProblem == true && !isLoading) {
+                        TextButton(onClick = { onNavigateTo(Destination.Dispenser) }) {
+                            Text(stringResource(R.string.pref_dispenser_title))
                         }
                     }
                 }
             }
         }
     }
+}
+
+@Composable
+private fun SignInChoices(
+    enabled: Boolean,
+    isPickingAccount: Boolean,
+    onGoogle: () -> Unit,
+    onAnonymous: () -> Unit
+) {
+    Button(
+        modifier = Modifier.fillMaxWidth(),
+        enabled = enabled,
+        onClick = onGoogle
+    ) {
+        Text(stringResource(R.string.account_add_google))
+    }
+    ChoiceDescription(stringResource(R.string.splash_google_desc))
+    if (BuildConfig.SHOW_ANONYMOUS_LOGIN) {
+        OutlinedButton(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = dimensionResource(R.dimen.spacing_small)),
+            enabled = enabled,
+            onClick = onAnonymous
+        ) {
+            Text(stringResource(R.string.splash_continue_anonymous))
+        }
+        ChoiceDescription(stringResource(R.string.splash_anonymous_desc))
+    }
+    if (isPickingAccount) {
+        CircularProgressIndicator(
+            modifier = Modifier.size(24.dp),
+            strokeWidth = 2.dp
+        )
+    }
+}
+
+@Composable
+private fun ChoiceDescription(text: String) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = TextAlign.Center
+    )
 }
 
 @Composable
