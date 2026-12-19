@@ -74,6 +74,15 @@ class InstallerViewModel @Inject constructor(
         Shizuku.addRequestPermissionResultListener(this)
     }
 
+    // Shizuku holds its listeners statically: without this every visit to the installer
+    // settings leaked a view model
+    override fun onCleared() {
+        Shizuku.removeBinderReceivedListener(this)
+        Shizuku.removeBinderDeadListener(this)
+        Shizuku.removeRequestPermissionResultListener(this)
+        super.onCleared()
+    }
+
     private fun refreshInstallers() {
         viewModelScope.launch(Dispatchers.IO) {
             // Root is probed last: it waits on the root manager's prompt for as long as it shows

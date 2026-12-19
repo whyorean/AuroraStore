@@ -166,8 +166,7 @@ fun Context.isDomainVerified(domain: String): Boolean = when {
     isSAndAbove -> {
         val domainVerificationManager = getSystemService<DomainVerificationManager>()
         val userState = domainVerificationManager!!.getDomainVerificationUserState(packageName)
-        val domainMap = userState?.hostToStateMap?.filterKeys { it == domain }
-        domainMap?.values?.first() == DomainVerificationUserState.DOMAIN_STATE_SELECTED
+        userState?.hostToStateMap?.get(domain) == DomainVerificationUserState.DOMAIN_STATE_SELECTED
     }
 
     else -> true

@@ -111,8 +111,9 @@ private fun ScreenContent(
                     dimensionResource(R.dimen.spacing_medium)
                 )
             ) {
-                groups.forEach { group ->
-                    item(key = "group-${group.label}") {
+                // A platform group and an app-defined one can share a label
+                groups.forEachIndexed { index, group ->
+                    item(key = "group-$index-${group.label}") {
                         SectionHeader(title = group.label)
                     }
                     items(items = group.permissions, key = { it }) { permission ->

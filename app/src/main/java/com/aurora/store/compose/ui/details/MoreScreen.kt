@@ -24,6 +24,7 @@ import androidx.compose.material3.adaptive.WindowAdaptiveInfo
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -165,7 +166,12 @@ private fun AppDependencies(dependencies: List<App>, onNavigateTo: (Destination)
         )
     } else {
         LazyRow(modifier = Modifier.fillMaxWidth()) {
-            items(items = dependencies, key = { item -> item.id }) { app ->
+            // Play can list a package twice, and the id is only a hash: either repeats a key,
+            // which crashes the list
+            items(
+                items = dependencies.distinctBy { it.packageName },
+                key = { item -> item.packageName }
+            ) { app ->
                 AppListItem(
                     app = app,
                     onClick = { onNavigateTo(Destination.AppDetails(app.packageName)) }
@@ -189,9 +195,19 @@ private fun AppFiles(files: List<AppFile>) {
     }
 }
 
+/**
+ * Play sends the certificate hash as base64url, sometimes plain base64; null when it
+ * doesn't decode, so one odd hash can't crash the page.
+ */
 @OptIn(ExperimentalStdlibApi::class)
-private fun decodeBase64UrlToHex(base64Url: String) =
-    Base64.decode(base64Url, Base64.URL_SAFE).toHexString()
+private fun decodeBase64UrlToHex(base64: String): String? {
+    val flags = if (base64.any { it == '+' || it == '/' }) Base64.DEFAULT else Base64.URL_SAFE
+    return try {
+        Base64.decode(base64, flags).toHexString()
+    } catch (exception: IllegalArgumentException) {
+        null
+    }
+}
 
 /**
  * Composable to show more information about the app that maybe advanced
@@ -238,8 +254,10 @@ private fun AppInfoMore(app: App) {
         )
     }
 
-    val certHashes = app.certificateSetList.mapNotNull { it.sha256.takeIf { s -> s.isNotBlank() } }
-        .map { decodeBase64UrlToHex(it) }
+    val certHashes = remember(app.certificateSetList) {
+        app.certificateSetList.mapNotNull { it.sha256.takeIf { s -> s.isNotBlank() } }
+            .mapNotNull { decodeBase64UrlToHex(it) }
+    }
     if (certHashes.isNotEmpty()) {
         val context = LocalContext.current
         certHashes.forEachIndexed { index, certHash ->

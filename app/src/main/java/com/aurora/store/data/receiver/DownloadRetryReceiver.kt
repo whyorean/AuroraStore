@@ -37,8 +37,13 @@ class DownloadRetryReceiver : BroadcastReceiver() {
             // Clear the failure notification immediately for responsive feedback; the
             // download worker re-posts progress once it runs.
             NotificationUtil.clearAppNotification(context, packageName)
+            val pendingResult = goAsync()
             AuroraApp.scope.launch(Dispatchers.IO) {
-                downloadHelper.retryDownload(packageName)
+                try {
+                    downloadHelper.retryDownload(packageName)
+                } finally {
+                    pendingResult.finish()
+                }
             }
         }
     }

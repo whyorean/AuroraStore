@@ -9,6 +9,7 @@ import android.content.Context
 import android.util.Log
 import com.aurora.extensions.isQAndAbove
 import com.aurora.store.R
+import com.aurora.store.data.model.DownloadMath
 import com.aurora.store.data.model.ProxyInfo
 import java.util.Locale
 import kotlin.math.ln
@@ -53,11 +54,7 @@ object CommonUtil {
         if (etaInMilliSeconds < 0) {
             return context.getString(R.string.download_eta_calculating)
         }
-        var seconds = (etaInMilliSeconds / 1000).toInt()
-        val hours = (seconds / 3600).toLong()
-        seconds -= (hours * 3600).toInt()
-        val minutes = (seconds / 60).toLong()
-        seconds -= (minutes * 60).toInt()
+        val (hours, minutes, seconds) = DownloadMath.etaParts(etaInMilliSeconds)
         return when {
             hours > 0 -> {
                 context.getString(R.string.download_eta_hrs, hours, minutes, seconds)

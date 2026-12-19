@@ -6,6 +6,7 @@
 package com.aurora.store.compose.ui.preferences.installation
 
 import android.app.admin.DevicePolicyManager
+import android.util.Log
 import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxSize
@@ -39,15 +40,19 @@ import com.aurora.store.util.Preferences
 import com.aurora.store.util.Preferences.PREFERENCE_AUTO_DELETE
 import com.aurora.store.util.save
 
+private const val TAG = "InstallationPreferences"
+
 @Composable
 fun InstallationPreferenceScreen(onNavigateTo: (Destination) -> Unit) {
     val context = LocalContext.current
     val devicePolicyManager = context.getSystemService<DevicePolicyManager>()
-    val isDeviceOwner = devicePolicyManager?.isDeviceOwnerApp(context.packageName) ?: false
+    fun readDeviceOwner() = devicePolicyManager?.isDeviceOwnerApp(context.packageName) ?: false
+    var isDeviceOwner by remember { mutableStateOf(readDeviceOwner()) }
     var installer by remember { mutableStateOf(AppInstaller.getCurrentInstaller(context)) }
 
     LifecycleResumeEffect(Unit) {
         installer = AppInstaller.getCurrentInstaller(context)
+        isDeviceOwner = readDeviceOwner()
         onPauseOrDispose {}
     }
 
@@ -56,8 +61,14 @@ fun InstallationPreferenceScreen(onNavigateTo: (Destination) -> Unit) {
         installerTitle = AppInstaller.getInstallerInfo(installer).title,
         isDeviceOwner = isDeviceOwner,
         onClearDeviceOwner = {
-            @Suppress("DEPRECATION")
-            devicePolicyManager?.clearDeviceOwnerApp(context.packageName)
+            // Clearing throws once Aurora Store is no longer the owner
+            try {
+                @Suppress("DEPRECATION")
+                devicePolicyManager?.clearDeviceOwnerApp(context.packageName)
+            } catch (exception: SecurityException) {
+                Log.w(TAG, "Could not clear device owner", exception)
+            }
+            isDeviceOwner = readDeviceOwner()
         }
     )
 }

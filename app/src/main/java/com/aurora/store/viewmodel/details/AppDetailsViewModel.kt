@@ -342,8 +342,17 @@ class AppDetailsViewModel @Inject constructor(
         if (browseUrl.isBlank()) return
         viewModelScope.launch(Dispatchers.IO) {
             _categoryIconUrl.value = ContentType.entries.firstNotNullOfOrNull { type ->
-                val categories = categoryCache.getOrPut(type) {
-                    runCatching { playClient.categories.all(type) }.getOrDefault(emptyList())
+                // Only a real list is cached: the empty result of a failed fetch (offline) would
+                // hide every category icon until the process ends
+                val categories = categoryCache[type] ?: try {
+                    playClient.categories.all(type).also {
+                        if (it.isNotEmpty()) categoryCache[type] = it
+                    }
+                } catch (exception: CancellationException) {
+                    throw exception
+                } catch (exception: Exception) {
+                    Log.w(TAG, "Could not fetch $type categories", exception)
+                    emptyList()
                 }
                 categories.firstOrNull { it.browseUrl == browseUrl }?.imageUrl
             }

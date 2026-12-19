@@ -63,6 +63,9 @@ class PermissionViewModel @AssistedInject constructor(
         val newPermissions = PackageUtil.getNewPermissions(context, packageName, requested).toSet()
 
         val platformGroups = platformGroupsOf(infos.keys)
+        // Rows read these, so they go out before the groups that list the rows
+        _newPermissions.value = newPermissions
+        _permissionsInfo.value = infos
         _groups.value = groupPermissions(
             permissions = requested,
             newPermissions = newPermissions,
@@ -73,8 +76,6 @@ class PermissionViewModel @AssistedInject constructor(
             },
             unknownLabel = context.getString(R.string.permission_group_unknown)
         )
-        _newPermissions.value = newPermissions
-        _permissionsInfo.value = infos
     }
 
     // Most platform permissions report an UNDEFINED group since Android 10

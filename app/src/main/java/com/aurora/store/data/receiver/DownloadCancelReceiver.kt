@@ -29,8 +29,13 @@ class DownloadCancelReceiver : BroadcastReceiver() {
 
         if (packageName.isNotBlank()) {
             Log.d(TAG, "Received cancel download request for $packageName")
+            val pendingResult = goAsync()
             AuroraApp.scope.launch(Dispatchers.IO) {
-                downloadHelper.cancelDownload(packageName)
+                try {
+                    downloadHelper.cancelDownload(packageName)
+                } finally {
+                    pendingResult.finish()
+                }
             }
         }
     }

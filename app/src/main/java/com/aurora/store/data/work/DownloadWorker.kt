@@ -42,6 +42,7 @@ import com.aurora.store.data.helper.DownloadHelper
 import com.aurora.store.data.installer.AppInstaller
 import com.aurora.store.data.model.Algorithm
 import com.aurora.store.data.model.DownloadInfo
+import com.aurora.store.data.model.DownloadMath
 import com.aurora.store.data.model.DownloadStatus
 import com.aurora.store.data.model.DownloadStatus.Companion.installerStates
 import com.aurora.store.data.providers.AuthProvider
@@ -190,10 +191,11 @@ class DownloadWorker @AssistedInject constructor(
         // failure (unreachable/pinned host, non-HTTP url, undecodable image) must never abort
         // the download itself.
         try {
-            val response = get(download.iconURL).body
-            val bitmap = BitmapFactory.decodeStream(
-                withContext(Dispatchers.IO) { response.byteStream() }
-            )
+            val bitmap = get(download.iconURL).use { response ->
+                BitmapFactory.decodeStream(
+                    withContext(Dispatchers.IO) { response.body.byteStream() }
+                )
+            }
             icon = bitmap?.scale(96, 96)
         } catch (exception: Exception) {
             Log.w(TAG, "Failed to fetch icon for ${download.packageName}", exception)
@@ -976,9 +978,9 @@ class DownloadWorker @AssistedInject constructor(
         if (!isStopped && !download.isFinished) {
             downloadedBytes += downloadInfo.bytesCopied
 
-            val progress = ((downloadedBytes * 100L) / totalBytes).toInt()
+            val progress = DownloadMath.percent(downloadedBytes, totalBytes)
             val bytesRemaining = totalBytes - downloadedBytes
-            val speed = if (downloadInfo.speed == 0L) 1L else downloadInfo.speed
+            val speed = downloadInfo.speed
 
             // Consider a 10% change in speed
             val speedChanged = if (download.speed > 0) {
@@ -995,7 +997,7 @@ class DownloadWorker @AssistedInject constructor(
                 download.apply {
                     this.progress = progress
                     this.speed = speed
-                    this.timeRemaining = (bytesRemaining / speed) * 1000
+                    this.timeRemaining = DownloadMath.etaMillis(bytesRemaining, speed)
                 }
 
                 downloadDao.updateProgress(

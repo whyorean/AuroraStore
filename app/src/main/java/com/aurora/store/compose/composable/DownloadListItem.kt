@@ -37,10 +37,14 @@ fun DownloadListItem(modifier: Modifier = Modifier, download: Download, onClick:
 
     val statusLine = stringResource(download.status.localized)
     val tertiaryLine = if (download.status in DownloadStatus.running) {
-        val progress = "${download.progress}%"
-        val speed = "${Formatter.formatShortFileSize(context, download.speed)}/s"
-        val eta = getETAString(context, download.timeRemaining)
-        "$progress • $speed • $eta"
+        if (download.status == DownloadStatus.DOWNLOADING) {
+            val progress = "${download.progress}%"
+            val speed = "${Formatter.formatShortFileSize(context, download.speed)}/s"
+            val eta = getETAString(context, download.timeRemaining)
+            "$progress • $speed • $eta"
+        } else {
+            null
+        }
     } else {
         DateUtils.formatDateTime(context, download.downloadedAt, DateUtils.FORMAT_SHOW_DATE)
     }

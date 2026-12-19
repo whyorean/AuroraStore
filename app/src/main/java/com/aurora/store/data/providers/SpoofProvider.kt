@@ -62,11 +62,14 @@ class SpoofProvider @Inject constructor(
     }
 
     val availableSpoofDeviceProperties get() = availableDeviceProperties
-    val availableLocales: List<Locale> = Locale.getAvailableLocales()
-        .map { it.withPlayRegion() }
-        .filter { it.language.isNotBlank() }
-        .distinct()
-        .sortedBy { it.displayName }
+
+    val availableLocales: List<Locale> by lazy {
+        Locale.getAvailableLocales()
+            .map { it.withPlayRegion() }
+            .filter { it.language.isNotBlank() }
+            .distinct()
+            .sortedBy { it.displayName }
+    }
 
     val deviceProperties: Properties
         get() {

@@ -250,11 +250,17 @@ fun AppDetailsScreen(
                     onCancelDownload = { viewModel.cancelDownload(loadedApp) },
                     onUninstall = { AppInstaller.uninstall(context, packageName) },
                     onOpen = {
+                        // The app may have been disabled since the page checked it could open
+                        val launchIntent = PackageUtil.getLaunchIntent(context, packageName)
                         try {
-                            context.startActivity(
-                                PackageUtil.getLaunchIntent(context, packageName)
-                            )
+                            if (launchIntent != null) {
+                                context.startActivity(launchIntent)
+                            } else {
+                                context.toast(R.string.unable_to_open)
+                            }
                         } catch (_: ActivityNotFoundException) {
+                            context.toast(R.string.unable_to_open)
+                        } catch (_: SecurityException) {
                             context.toast(R.string.unable_to_open)
                         }
                     },
