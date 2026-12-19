@@ -81,7 +81,7 @@ private fun ScreenContent() {
             onSelect = { index ->
                 themeStyle = index
                 context.save(PREFERENCE_THEME_STYLE, index)
-                setAppTheme(index)
+                setAppTheme(context, index)
                 showThemeDialog = false
             },
             onDismiss = { showThemeDialog = false }

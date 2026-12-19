@@ -86,7 +86,7 @@ class AuroraApp : Application(), Configuration.Provider, SingletonImageLoader.Fa
 
         // Set the app theme
         val themeStyle = Preferences.getInteger(this, Preferences.PREFERENCE_THEME_STYLE)
-        setAppTheme(themeStyle)
+        setAppTheme(this, themeStyle)
 
         // Apply dynamic colors to activities, unless disabled (opt-out, off by default on One UI)
         val dynamicColors = Preferences.getBoolean(

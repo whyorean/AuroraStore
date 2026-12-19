@@ -23,6 +23,19 @@ import kotlin.coroutines.cancellation.CancellationException
 
 private const val TAG = "AuthWorker"
 
+enum class AuthOutcome {
+    VALID,
+
+    RETRY,
+
+    FAILED;
+
+    companion object {
+        fun of(exception: Throwable): AuthOutcome =
+            if (isTransientFailure(exception)) RETRY else FAILED
+    }
+}
+
 /**
  * Worker to refresh [AuthenticatedSession] in background
  * @see UpdateWorker
@@ -35,17 +48,20 @@ open class AuthWorker @AssistedInject constructor(
     @Assisted workerParams: WorkerParameters
 ) : CoroutineWorker(context, workerParams) {
 
-    override suspend fun doWork(): Result {
+    override suspend fun doWork(): Result =
+        if (refreshAuth() == AuthOutcome.VALID) Result.success() else Result.failure()
+
+    protected suspend fun refreshAuth(): AuthOutcome {
         if (!AccountProvider.isLoggedIn(context)) {
             Log.i(TAG, "User has logged out!")
-            return Result.failure()
+            return AuthOutcome.FAILED
         }
 
         // Checked under the lock, so a session another refresh just made is used, not re-minted
         return authProvider.exclusiveRefresh { refreshDefaultSession() }
     }
 
-    private suspend fun refreshDefaultSession(): Result {
+    private suspend fun refreshDefaultSession(): AuthOutcome {
         val isValid = try {
             authProvider.isSavedAuthDataValid()
         } catch (exception: CancellationException) {
@@ -55,12 +71,12 @@ open class AuthWorker @AssistedInject constructor(
             // as a probe and ignores the result, so an uncaught failure here would leave the
             // download queued with no notification instead of reaching its own error handling.
             Log.e(TAG, "Couldn't validate AuthData with Play", exception)
-            return Result.failure()
+            return AuthOutcome.of(exception)
         }
 
         if (isValid) {
             Log.i(TAG, "Saved AuthData is valid")
-            return Result.success()
+            return AuthOutcome.VALID
         }
 
         // Generate and validate new auth
@@ -112,12 +128,12 @@ open class AuthWorker @AssistedInject constructor(
                 makeDefault = true
             )
             Log.i(TAG, "Refreshed AuthData successfully")
-            return Result.success()
+            return AuthOutcome.VALID
         } catch (exception: CancellationException) {
             throw exception
         } catch (exception: Exception) {
             Log.e(TAG, "Failed to refresh authData!", exception)
-            return Result.failure()
+            return AuthOutcome.of(exception)
         }
     }
 

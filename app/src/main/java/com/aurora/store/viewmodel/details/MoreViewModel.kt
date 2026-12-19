@@ -19,6 +19,7 @@ import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
@@ -36,15 +37,24 @@ class MoreViewModel @AssistedInject constructor(
         fun create(dependencies: List<String>): MoreViewModel
     }
 
-    private val _dependentApps = MutableStateFlow<List<App>?>(emptyList())
+    // Null while loading or after a failure, not empty: empty means "No dependencies"
+    private val _dependentApps =
+        MutableStateFlow(if (dependencies.isEmpty()) emptyList<App>() else null)
     val dependentApps = _dependentApps.asStateFlow()
+
+    private var fetchJob: Job? = null
 
     init {
         fetchDependencies()
     }
 
-    private fun fetchDependencies() {
-        viewModelScope.launch(Dispatchers.IO) {
+    /**
+     * Called again when the screen opens: this model outlives it, and a failure would
+     * otherwise hide the section until the details page is reopened.
+     */
+    fun fetchDependencies() {
+        if (_dependentApps.value != null || fetchJob?.isActive == true) return
+        fetchJob = viewModelScope.launch(Dispatchers.IO) {
             try {
                 _dependentApps.value = playClient.apps.details(dependencies)
             } catch (exception: PlayException.Unauthorized) {

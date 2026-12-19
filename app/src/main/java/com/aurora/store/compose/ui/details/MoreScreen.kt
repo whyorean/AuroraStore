@@ -23,6 +23,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.WindowAdaptiveInfo
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -70,6 +71,8 @@ fun MoreScreen(
 ) {
     val app by appDetailsViewModel.app.collectAsStateWithLifecycle()
     val dependencies by moreViewModel.dependentApps.collectAsStateWithLifecycle()
+
+    LaunchedEffect(Unit) { moreViewModel.fetchDependencies() }
 
     ScreenContent(
         app = app!!,

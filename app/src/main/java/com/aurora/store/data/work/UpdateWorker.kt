@@ -12,6 +12,7 @@ import android.util.Log
 import androidx.core.content.getSystemService
 import androidx.hilt.work.HiltWorker
 import androidx.work.ForegroundInfo
+import androidx.work.ListenableWorker.Result
 import androidx.work.WorkerParameters
 import com.aurora.Constants
 import com.aurora.extensions.canWriteObbs
@@ -61,6 +62,16 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 
 private const val TAG = "UpdateWorker"
+
+internal const val MAX_AUTH_RETRIES = 3
+
+internal fun authFailureResult(outcome: AuthOutcome, runAttemptCount: Int): Result? =
+    when (outcome) {
+        AuthOutcome.VALID -> null
+        AuthOutcome.RETRY ->
+            if (runAttemptCount < MAX_AUTH_RETRIES) Result.retry() else Result.failure()
+        AuthOutcome.FAILED -> Result.failure()
+    }
 
 /**
  * A worker that drives periodic app-update checks. The repeat interval is configurable
@@ -123,8 +134,6 @@ class UpdateWorker @AssistedInject constructor(
         get() = Preferences.getBoolean(context, Preferences.PREFERENCE_UPDATES_EXTENDED)
 
     override suspend fun doWork(): Result {
-        val authResult = super.doWork()
-
         Log.i(TAG, "Checking for app updates")
         val updateMode = UpdateMode.fromOrdinal(
             inputData.getInt(
@@ -142,11 +151,11 @@ class UpdateWorker @AssistedInject constructor(
             return Result.failure()
         }
 
-        // Result.Success is restricted to androidx.work; Result compares by type and output
-        // data, and AuthWorker only ever succeeds with an empty Result.success().
-        if (authResult != Result.success()) {
-            Log.i(TAG, "AuthData is not valid, retrying later!")
-            return Result.retry()
+        // After the mode check, so disabled updates don't refresh a session
+        val authOutcome = refreshAuth()
+        authFailureResult(authOutcome, runAttemptCount)?.let {
+            Log.i(TAG, "AuthData is not valid ($authOutcome), attempt $runAttemptCount")
+            return it
         }
 
         try {

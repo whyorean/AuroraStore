@@ -64,6 +64,7 @@ import javax.inject.Inject
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -79,6 +80,8 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import okhttp3.HttpUrl.Companion.toHttpUrl
@@ -181,6 +184,8 @@ class AppDetailsViewModel @Inject constructor(
 
     private val _favourite = MutableStateFlow(false)
     val favourite = _favourite.asStateFlow()
+    private var favouriteJob: Job? = null
+    private val favouriteToggle = Mutex()
 
     private val _installError = MutableStateFlow<InstallError?>(null)
     val installError = _installError.asStateFlow()
@@ -501,21 +506,23 @@ class AppDetailsViewModel @Inject constructor(
 
     fun toggleFavourite(app: App) {
         viewModelScope.launch(Dispatchers.IO) {
-            if (favourite.value) {
-                favouriteDao.delete(app.packageName)
-            } else {
-                favouriteDao.insert(
-                    Favourite(
-                        packageName = app.packageName,
-                        displayName = app.displayName,
-                        iconURL = app.iconArtwork.url,
-                        mode = Favourite.Mode.MANUAL,
-                        added = System.currentTimeMillis()
-                    )
-                )
-            }
+            favouriteToggle.withLock { toggleFavouriteNow(app) }
+        }
+    }
 
-            _favourite.value = !favourite.value
+    private suspend fun toggleFavouriteNow(app: App) {
+        if (favouriteDao.isFavourite(app.packageName)) {
+            favouriteDao.delete(app.packageName)
+        } else {
+            favouriteDao.insert(
+                Favourite(
+                    packageName = app.packageName,
+                    displayName = app.displayName,
+                    iconURL = app.iconArtwork.url,
+                    mode = Favourite.Mode.MANUAL,
+                    added = System.currentTimeMillis()
+                )
+            )
         }
     }
 
@@ -559,8 +566,9 @@ class AppDetailsViewModel @Inject constructor(
     }
 
     private fun fetchFavourite(packageName: String) {
-        viewModelScope.launch(Dispatchers.IO) {
-            _favourite.value = favouriteDao.isFavourite(packageName)
+        favouriteJob?.cancel()
+        favouriteJob = viewModelScope.launch(Dispatchers.IO) {
+            favouriteDao.observeFavourite(packageName).collect { _favourite.value = it }
         }
     }
 
