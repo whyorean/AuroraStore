@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -32,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import com.aurora.extensions.browse
 import com.aurora.store.R
 import com.aurora.store.compose.composable.ExternalLinkIcon
+import com.aurora.store.compose.composable.LabelBadge
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.data.model.ExodusTracker
 
@@ -94,7 +94,7 @@ private fun TrackerDetails(modifier: Modifier, tracker: ExodusTracker, showSigna
                 verticalArrangement = Arrangement.spacedBy(4.dp),
                 modifier = Modifier.padding(vertical = 4.dp)
             ) {
-                tracker.categories.forEach { category -> CategoryChip(category) }
+                tracker.categories.forEach { category -> LabelBadge(text = category) }
             }
         }
         if (showSignature && tracker.signature.isNotBlank()) {
@@ -104,24 +104,6 @@ private fun TrackerDetails(modifier: Modifier, tracker: ExodusTracker, showSigna
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
-    }
-}
-
-@Composable
-private fun CategoryChip(category: String) {
-    Surface(
-        color = MaterialTheme.colorScheme.secondaryContainer,
-        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-        shape = MaterialTheme.shapes.small
-    ) {
-        Text(
-            text = category,
-            style = MaterialTheme.typography.labelSmall,
-            modifier = Modifier.padding(
-                horizontal = dimensionResource(R.dimen.spacing_small),
-                vertical = 2.dp
-            )
-        )
     }
 }
 

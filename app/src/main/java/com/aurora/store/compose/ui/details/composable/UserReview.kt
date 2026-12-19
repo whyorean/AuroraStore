@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -131,7 +130,7 @@ private fun ReviewSummary(review: Review, busy: Boolean, onEdit: () -> Unit, onD
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .requiredSize(dimensionResource(R.dimen.icon_size_small))
-                    .clip(RoundedCornerShape(dimensionResource(R.dimen.radius_medium)))
+                    .clip(MaterialTheme.shapes.medium)
             )
             Column {
                 Text(
@@ -218,8 +217,7 @@ private fun ReviewForm(
             keyboardOptions = KeyboardOptions(
                 capitalization = KeyboardCapitalization.Sentences,
                 imeAction = ImeAction.Next
-            ),
-            shape = RoundedCornerShape(dimensionResource(R.dimen.radius_medium))
+            )
         )
 
         OutlinedTextField(
@@ -228,8 +226,7 @@ private fun ReviewForm(
             onValueChange = { comment = it },
             label = { Text(text = stringResource(R.string.details_review_comment_hint)) },
             minLines = 3,
-            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
-            shape = RoundedCornerShape(dimensionResource(R.dimen.radius_medium))
+            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences)
         )
 
         if (rating == 0) {

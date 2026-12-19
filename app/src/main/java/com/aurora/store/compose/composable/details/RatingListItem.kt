@@ -55,7 +55,7 @@ fun RatingListItem(
         LinearProgressIndicator(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(dimensionResource(R.dimen.radius_small)),
+                .height(dimensionResource(R.dimen.spacing_small)),
             progress = { rating }
         )
     }

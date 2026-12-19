@@ -223,8 +223,6 @@
     <string name="pref_updates_incompatible">Показывать обновления которые могут не сработать</string>
     <string name="pref_updates_incompatible_desc">Отображать обновления для несовместимых или отключенных приложений, которые могут не установиться.</string>
     <string name="action_home_screen">Добавить на главный экран</string>
-    <string name="faqs_subtitle">У вас есть вопросы? Узнайте ответы</string>
-    <string name="source_code_title">Исходный код</string>
     <string name="privacy_policy_title">Политика конфиденциальности</string>
     <string name="disclaimer_subtitle">Подотчетность и ответственность</string>
     <string name="session_installer_subtitle">Сеансовый установщик для разделенных/пакетных файлов APK</string>
@@ -237,7 +235,6 @@
     <string name="am_installer_subtitle">Полнофункциональный менеджер пакетов с открытым исходным кодом</string>
     <string name="shizuku_installer_desc">Требуется Shizuku или Sui, нужно настроить и выдать разрешения</string>
     <string name="manual_download_hint">Введите код версии, которую необходимо загрузить</string>
-    <string name="source_code_subtitle">Узнайте, что внутри</string>
     <string name="privacy_policy_subtitle">Узнайте, как Aurora Store использует ваши данные</string>
     <string name="native_installer_subtitle">Классический установщик, доступный на всех устройствах</string>
     <string name="am_installer_desc">Требуется диспетчер приложений, необходим режим adb/root, чтобы произвести установку при включенной оптимизации MIUI</string>
@@ -365,7 +362,6 @@
     <string name="loading">Загрузка в прогрессе</string>
     <string name="installer_microg_misconfigured">Установщик MicroG не смог установить приложение, вероятнее всего, из-за проблем с конфигурацией.</string>
     <string name="pref_install_mode_microg">Установщик MicroG</string>
-    <string name="action_skip">Пропустить</string>
     <string name="microg_installer_subtitle">Требует установки дополнительного приложения microG</string>
     <string name="microg_installer_desc">Помогает пропустить проверку целостности приложения (только для установщика)</string>
     <string name="force_restart_snack">Перезапустить чтобы применить изменения?</string>

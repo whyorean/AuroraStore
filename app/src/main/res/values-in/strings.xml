@@ -227,9 +227,6 @@
     <string name="add">Tambah</string>
     <string name="pref_updates_incompatible_desc">Tampilkan pembaruan untuk aplikasi yang tidak kompatibel atau aplikasi yang dinonaktifkan yang mungkin gagal terpasang.</string>
     <string name="manual_download_hint">Masukkan kode versi yang ingin Anda unduh</string>
-    <string name="source_code_title">Kode sumber</string>
-    <string name="source_code_subtitle">Cari tahu apa yang ada di dalamnya</string>
-    <string name="faqs_subtitle">Ada pertanyaan? Temukan jawabannya</string>
     <string name="privacy_policy_title">Kebijakan privasi</string>
     <string name="privacy_policy_subtitle">Pelajari bagaimana Aurora Store menggunakan data Anda</string>
     <string name="disclaimer_subtitle">Akuntabilitas dan tanggung jawab</string>
@@ -355,7 +352,6 @@
     <string name="microg_installer_subtitle">Membutuhkan aplikasi pendamping microG untuk dipasang</string>
     <string name="microg_installer_desc">Membantu Anda melewati pemeriksaan Integritas Aplikasi (hanya untuk pemasang)</string>
     <string name="loading">Pemuatan sedang berlangsung</string>
-    <string name="action_skip">Lewat</string>
     <string name="force_restart_snack">Mulai ulang untuk menerapkan perubahan?</string>
     <string name="action_retry">Coba lagi</string>
     <string name="action_view_on_play">Lihat di Play Store</string>

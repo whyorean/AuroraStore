@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -47,7 +46,7 @@ fun LoadingDialog(message: String, onCancel: (() -> Unit)? = null) {
         )
     ) {
         Surface(
-            shape = RoundedCornerShape(dimensionResource(R.dimen.radius_large)),
+            shape = MaterialTheme.shapes.extraLarge,
             tonalElevation = dimensionResource(R.dimen.spacing_xsmall)
         ) {
             Column(

@@ -251,9 +251,6 @@
     <string name="shizuku_installer_subtitle">Uso directo das API do sistema con privilexios ADB/root</string>
     <string name="shizuku_installer_desc">Require que primeiro se configure e se lle concedan permisos a aplicación Shizuku ou Sui</string>
     <string name="manual_download_hint">Introduce o código da versión que desexas descargar</string>
-    <string name="faqs_subtitle">Tes preguntas? Descubre as respostas</string>
-    <string name="source_code_title">Código Fonte</string>
-    <string name="source_code_subtitle">Descubre qué hai dentro</string>
     <string name="privacy_policy_title">Política de privacidade</string>
     <string name="privacy_policy_subtitle">Aprende sobre como usa Aurora Store os teus datos</string>
     <string name="disclaimer_subtitle">Responsabilidade</string>
@@ -451,7 +448,6 @@
     <string name="pref_theme_style_dark">Escuro</string>
     <string name="pref_ui_dynamic_color">Cores dinámicas</string>
     <string name="pref_ui_dynamic_color_desc">Emprega cores do teu fondo da pantalla. Desactívao para usar a paleta de Aurora.</string>
-    <string name="action_skip">Omitir</string>
     <string name="microg_removed_auth_warning">microG xa non está instalado. Executa a configuración de novo para garantir un funcionamento correcto.</string>
     <string name="microg_installer_subtitle">Require a instalación da aplicación complementaria microG</string>
     <string name="microg_installer_desc">Axúdache a omitir a comprobación de integridade da aplicación (só para o instalador)</string>

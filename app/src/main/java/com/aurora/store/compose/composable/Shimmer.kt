@@ -23,7 +23,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -37,6 +37,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -98,12 +99,12 @@ private fun ProvideShimmer(content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun ShimmerBlock(modifier: Modifier, radiusRes: Int = R.dimen.radius_small) {
+private fun ShimmerBlock(modifier: Modifier, shape: Shape = MaterialTheme.shapes.small) {
     val progress = LocalShimmerProgress.current
     val base = MaterialTheme.colorScheme.onSurface
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(dimensionResource(radiusRes)))
+            .clip(shape)
             .then(
                 if (progress != null) {
                     Modifier.shimmer(progress, base)
@@ -154,7 +155,7 @@ private fun ShimmerListRow(showTrailing: Boolean) {
                 modifier = Modifier
                     .width(80.dp)
                     .height(36.dp),
-                radiusRes = R.dimen.radius_large
+                shape = CircleShape
             )
         }
     }
@@ -218,7 +219,7 @@ internal fun ShimmerCarouselSection() = ProvideShimmer {
                 ) {
                     ShimmerBlock(
                         modifier = Modifier.size(dimensionResource(R.dimen.icon_size_cluster)),
-                        radiusRes = R.dimen.radius_medium
+                        shape = MaterialTheme.shapes.large
                     )
                     ShimmerBlock(
                         modifier = Modifier
@@ -242,7 +243,7 @@ internal fun ShimmerAppListItem() = ProvideShimmer {
         modifier = Modifier
             .padding(dimensionResource(R.dimen.spacing_xsmall))
             .size(dimensionResource(R.dimen.icon_size_cluster)),
-        radiusRes = R.dimen.radius_medium
+        shape = MaterialTheme.shapes.large
     )
 }
 

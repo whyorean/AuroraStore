@@ -235,12 +235,9 @@
     <string name="native_installer_desc">Vhodný pro zařízení se systémem starším než Android 4.4</string>
     <string name="services_installer_subtitle">Instalátor pro instalace na pozadí</string>
     <string name="shizuku_installer_desc">Vyžaduje aplikaci Shizuku nebo Sui, kterou je třeba nejprve nastavit a udělit jí oprávnění</string>
-    <string name="source_code_title">Zdrojový kód</string>
     <string name="privacy_policy_title">Ochrana soukromí</string>
     <string name="disclaimer_subtitle">Odpovědnost</string>
     <string name="manual_download_hint">Zadejte kód verze, kterou si přejete stáhnout</string>
-    <string name="faqs_subtitle">Máte otázky? Máme odpovědi</string>
-    <string name="source_code_subtitle">Mrkněte, co je uvnitř</string>
     <string name="privacy_policy_subtitle">Podívejte se, jak Obchod Aurora používá vaše data</string>
     <string name="manage_account">Správa účtu</string>
     <string name="pref_clear_device_owner_title">Odstranit majitele zařízení</string>
@@ -367,7 +364,6 @@
     <string name="microg_installer_subtitle">Vyžaduje nainstalovanou Doprovodnou aplikaci microG</string>
     <string name="microg_installer_desc">Pomáhá obejít kontrolu integrity aplikací (pouze instalátor)</string>
     <string name="loading">Probíhá načítání</string>
-    <string name="action_skip">Přeskočit</string>
     <string name="force_restart_snack">Restartovat pro použití změn?</string>
     <string name="action_retry">Opakovat</string>
     <string name="preparing_to_download">Příprava ke stažení</string>

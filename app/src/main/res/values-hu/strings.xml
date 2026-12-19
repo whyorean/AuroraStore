@@ -219,9 +219,6 @@
     <string name="pref_updates_incompatible">Sikertelen frissítések megjelenítése</string>
     <string name="pref_updates_incompatible_desc">Megjeleníti a nem kompatibilis vagy letiltott alkalmazások frissítéseit, amelyek telepítése sikertelen lehet.</string>
     <string name="action_home_screen">Főképernyőhöz adás</string>
-    <string name="faqs_subtitle">Kérdései vannak? Itt találja a válaszokat</string>
-    <string name="source_code_title">Forráskód</string>
-    <string name="source_code_subtitle">Tudja meg, mi van belül</string>
     <string name="privacy_policy_title">Adatvédelmi irányelvek</string>
     <string name="privacy_policy_subtitle">Ismerje meg, hogyan használja az Aurora Store az adatait</string>
     <string name="session_installer_subtitle">Munkamenet-alapú telepítő a kötegelt/felosztott APK-khoz</string>
@@ -359,7 +356,6 @@
     <string name="microg_installer_subtitle">A microG kiegészítő alkalmazás telepítése szükséges</string>
     <string name="microg_installer_desc">Segít megkerülni az App Integrity (csak telepítő) ellenőrzést</string>
     <string name="loading">Betöltés folyamatban</string>
-    <string name="action_skip">Kihagyás</string>
     <string name="force_restart_snack">Újraindítás a változtatások alkalmazásához?</string>
     <string name="preparing_to_download">Felkészülés a letöltésre</string>
     <string name="verifying_downloads">Letöltések ellenőrzése</string>

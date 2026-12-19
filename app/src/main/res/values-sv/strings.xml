@@ -228,7 +228,6 @@
     <string name="manage_account">Hantera ditt konto</string>
     <string name="add">Lägg till</string>
     <string name="manual_download_hint">Ange versionskoden som du vill hämta</string>
-    <string name="source_code_subtitle">Ta reda på vad som finns inuti</string>
     <string name="export_app_title">Fil-exporterare</string>
     <string name="status_unavailable">Ej tillgänglig</string>
     <string name="session_login">Vänligen logga in på ditt Google Play-konto</string>
@@ -246,7 +245,6 @@
     <string name="pref_network_proxy_url_message">Ange en giltig URL för proxyn för att skicka vidare all data genom proxyn.</string>
     <string name="session_installer_desc">Rekommenderas, inbyggd och har stöd för alla Android-versioner</string>
     <string name="native_installer_subtitle">Avsiktsbaserat installationsprogram, tillgängligt på alla enheter</string>
-    <string name="source_code_title">Källkod</string>
     <string name="privacy_policy_title">Sekretesspolicy</string>
     <string name="about_aurora_store_subtitle">Lär dig mer om Aurora Store</string>
     <string name="pref_clear_device_owner_summary">Tar bort Aurora Store som enhetens ägare i appen</string>
@@ -260,7 +258,6 @@
     <string name="force_restart_title">Starta om Aurora Store</string>
     <string name="toast_fav_import_failed">Importeringen av favoriterna misslyckades!</string>
     <string name="export_app_summary">Vänta lite, exporterar din fil</string>
-    <string name="faqs_subtitle">Har du frågor? Ta reda på svaren</string>
     <string name="privacy_policy_subtitle">Lär dig hur Aurora Store använder din data</string>
     <string name="toast_app_unavailable">Appen är inte tillgänglig för din enhet</string>
     <string name="item_required">Krävs</string>
@@ -284,7 +281,6 @@
     <string name="pref_install_mode_microg">MicroG-installerare</string>
     <string name="no_apps_available">Inga appar tillgängliga</string>
     <string name="app_info_downloads">Nedladdningar</string>
-    <string name="action_skip">Hoppa över</string>
     <string name="onboarding_title_gsf">Appkompatibilitet</string>
     <string name="onboarding_title_gsf_desc">Saknade beroenden</string>
     <string name="onboarding_gms_agreement">Jag har läst och gått med på mikroG användarvillkor och sekretesspolicy</string>

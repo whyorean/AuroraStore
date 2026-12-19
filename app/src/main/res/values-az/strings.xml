@@ -248,7 +248,6 @@
     <string name="toast_black_import_failed">Qara siyahını idxal etmək alınmadı!</string>
     <string name="export_app_summary_fail">Tətbiq paketi ixrac edilmədi</string>
     <string name="authentication_required_unarchive">Tətbiqi arxivdən çıxarmaq üçün Google Play hesabınıza daxil olun!</string>
-    <string name="source_code_title">Mənbə kodu</string>
     <string name="disclaimer_subtitle">Hesabat vermə və məsuliyyət</string>
     <string name="made_with_love">Hindistanda <xliff:g id="heart_emoji"> %1$s</xliff:g> ilə hazırlanıb</string>
     <string name="force_restart_summary">Yeni dəyişdirilən tənzimləmələri tətbiq etmək üçün Aurora Store təkrar başladılmalıdır</string>
@@ -263,11 +262,9 @@
     <string name="pref_clear_device_owner_summary">Aurora Store cihaz imtiyaz tətbiqi kimi silinir</string>
     <string name="am_installer_desc">App Manager tələb olunur, miui optimallaşması aktivdirsə quraşdırmaq üçün adb/root üsulu lazımdır</string>
     <string name="shizuku_installer_subtitle">Sistem API-lərin birbaşa adb/root icazələri ilə istifadə</string>
-    <string name="faqs_subtitle">Suallarınız var? Cavabları öyrənin</string>
     <string name="am_installer_subtitle">Tam xüsusiyyətli, açıq mənbə paket idarəedici</string>
     <string name="root_installer_desc">Root/superuser imtiyazları tələb edir, bütün Android versiyalarını dəstəkləyir.</string>
     <string name="services_installer_subtitle">Arxa plan quraşdırmalar üçün quraşdırıcı</string>
-    <string name="source_code_subtitle">İçində nə olduğunu öyrənin</string>
     <string name="root_installer_subtitle">Root icazələrin işlədən Shell əsaslı quraşdırıcı</string>
     <string name="services_installer_desc">Aurora Xidmətlərini icazəli sistem tətbiqi kimi quraşdırmağı tələb edir</string>
     <string name="toast_fav_import_failed">Sevimliləri idxal etmək alınmadı!</string>
@@ -445,7 +442,6 @@
     <string name="pref_theme_style_dark">Qaranlıq</string>
     <string name="pref_ui_dynamic_color">Dinamik rənglər</string>
     <string name="pref_ui_dynamic_color_desc">Divar kağızınızdakı rənglərdən istifadə edin. Aurora brend palitrası üçün söndürün.</string>
-    <string name="action_skip">Keçmək</string>
     <string name="microg_removed_auth_warning">microG artıq quraşdırılmayıb. İşlərin problemsiz işləməsi üçün quraşdırmanı yenidən başladın.</string>
     <string name="microg_installer_subtitle">microG müşayiətçi tətbiqinin quraşdırılması tələb olunur</string>
     <string name="microg_installer_desc">Tətbiq Bütövlüyü (yalnız quraşdırıcı) yoxlamasını keçməyə kömək edir</string>

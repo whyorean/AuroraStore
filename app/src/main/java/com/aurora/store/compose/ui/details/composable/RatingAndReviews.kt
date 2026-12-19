@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredHeight
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.WindowAdaptiveInfo
@@ -187,7 +186,7 @@ fun RatingAndReviews(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(dimensionResource(R.dimen.radius_small)))
+                    .clip(MaterialTheme.shapes.small)
                     .background(color = MaterialTheme.colorScheme.surfaceContainer)
                     .clickable(
                         onClickLabel = readAllLabel,

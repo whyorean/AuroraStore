@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -55,7 +54,7 @@ fun CategoryItem(modifier: Modifier = Modifier, category: Category, onClick: () 
             colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.primary),
             modifier = Modifier
                 .requiredSize(dimensionResource(R.dimen.icon_size_category))
-                .clip(RoundedCornerShape(dimensionResource(R.dimen.radius_small)))
+                .clip(MaterialTheme.shapes.small)
         )
 
         Text(

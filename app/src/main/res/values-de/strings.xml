@@ -219,10 +219,7 @@
     <string name="pref_updates_incompatible">Updates anzeigen, die fehlschlagen könnten</string>
     <string name="pref_updates_incompatible_desc">Updates für inkompatible oder deaktivierte Apps anzeigen, die möglicherweise nicht installiert werden können.</string>
     <string name="action_home_screen">Zur Startseite hinzufügen</string>
-    <string name="source_code_title">Quellcode</string>
     <string name="privacy_policy_title">Datenschutzerklärung</string>
-    <string name="source_code_subtitle">Finde heraus, was drin steckt</string>
-    <string name="faqs_subtitle">Hast du Fragen? Hier findest du die Antworten</string>
     <string name="privacy_policy_subtitle">Erfahre, wie Aurora Store deine Daten verwendet</string>
     <string name="disclaimer_subtitle">Haftung und Verantwortung</string>
     <string name="manage_account">Dein Konto verwalten</string>
@@ -359,7 +356,6 @@
     <string name="microg_installer_subtitle">Erfordert die Installation der microG-Companion-App</string>
     <string name="microg_installer_desc">Hilft, die App-Integritätsprüfung (nur Installer) zu umgehen</string>
     <string name="loading">Ladevorgang läuft</string>
-    <string name="action_skip">Überspringen</string>
     <string name="force_restart_snack">Neu starten, um Änderungen zu übernehmen?</string>
     <string name="preparing_to_download">Vorbereiten zum Herunterladen</string>
     <string name="verifying_downloads">Downloads werden überprüft</string>

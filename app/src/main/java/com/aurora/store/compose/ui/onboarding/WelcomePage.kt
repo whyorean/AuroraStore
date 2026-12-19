@@ -6,13 +6,18 @@
 
 package com.aurora.store.compose.ui.onboarding
 
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,18 +26,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
-import com.aurora.Constants.URL_DISCLAIMER
-import com.aurora.Constants.URL_LICENSE
-import com.aurora.Constants.URL_POLICY
-import com.aurora.extensions.browse
 import com.aurora.store.R
 import com.aurora.store.compose.composable.LinkListItem
 import com.aurora.store.compose.composable.pinnableHeader
@@ -52,55 +53,28 @@ fun WelcomePage() {
     PageContent(onAboutAurora = { shouldShowAboutDialog = true })
 }
 
+private data class Fact(
+    @DrawableRes val icon: Int,
+    @StringRes val title: Int,
+    @StringRes val text: Int
+)
+
+private val facts = listOf(
+    Fact(
+        R.drawable.ic_download_manager,
+        R.string.onboarding_fact_play,
+        R.string.onboarding_fact_play_desc
+    ),
+    Fact(
+        R.drawable.ic_anonymous,
+        R.string.onboarding_fact_account,
+        R.string.onboarding_fact_account_desc
+    ),
+    Fact(R.drawable.ic_code, R.string.onboarding_fact_open, R.string.onboarding_fact_open_desc)
+)
+
 @Composable
 private fun PageContent(onAboutAurora: () -> Unit = {}) {
-    val context = LocalContext.current
-
-    val links = listOf(
-        Link(
-            id = 0,
-            title = stringResource(R.string.title_about),
-            subtitle = stringResource(R.string.about_aurora_store_subtitle),
-            icon = R.drawable.ic_menu_about,
-            url = "https://auroraoss.com/"
-        ),
-        Link(
-            id = 1,
-            title = stringResource(R.string.faqs_title),
-            subtitle = stringResource(R.string.faqs_subtitle),
-            icon = R.drawable.ic_faq,
-            url = "https://gitlab.com/AuroraOSS/AuroraStore/-/wikis/Frequently%20Asked%20Questions"
-        ),
-        Link(
-            id = 2,
-            title = stringResource(R.string.source_code_title),
-            subtitle = stringResource(R.string.source_code_subtitle),
-            icon = R.drawable.ic_code,
-            url = "https://gitlab.com/AuroraOSS/AuroraStore/"
-        ),
-        Link(
-            id = 3,
-            title = stringResource(R.string.menu_license),
-            subtitle = stringResource(R.string.license_subtitle),
-            icon = R.drawable.ic_license,
-            url = URL_LICENSE
-        ),
-        Link(
-            id = 4,
-            title = stringResource(R.string.privacy_policy_title),
-            subtitle = stringResource(R.string.privacy_policy_subtitle),
-            icon = R.drawable.ic_privacy,
-            url = URL_POLICY
-        ),
-        Link(
-            id = 5,
-            title = stringResource(R.string.menu_disclaimer),
-            subtitle = stringResource(R.string.disclaimer_subtitle),
-            icon = R.drawable.ic_disclaimer,
-            url = URL_DISCLAIMER
-        )
-    )
-
     val pinned = roomForPinnedHeaders()
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -127,16 +101,46 @@ private fun PageContent(onAboutAurora: () -> Unit = {}) {
             }
         }
 
-        items(items = links, key = { item -> item.id }) { link ->
+        items(items = facts, key = { fact -> fact.title }) { fact -> FactItem(fact) }
+
+        item(key = "learn_more") {
             LinkListItem(
-                link = link,
-                onClick = {
-                    when (link.id) {
-                        0 -> onAboutAurora()
-                        else -> context.browse(link.url)
-                    }
-                },
+                link = Link(
+                    id = 0,
+                    title = stringResource(R.string.onboarding_learn_more),
+                    subtitle = stringResource(R.string.onboarding_learn_more_desc),
+                    url = "",
+                    icon = R.drawable.ic_menu_about
+                ),
+                onClick = onAboutAurora,
                 iconTint = MaterialTheme.colorScheme.primary
+            )
+        }
+    }
+}
+
+@Composable
+private fun FactItem(fact: Fact) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(dimensionResource(R.dimen.spacing_medium))
+            .semantics(mergeDescendants = true) {},
+        horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium))
+    ) {
+        Icon(
+            painter = painterResource(fact.icon),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary
+        )
+        Column(
+            verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_xsmall))
+        ) {
+            Text(text = stringResource(fact.title), style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = stringResource(fact.text),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
     }

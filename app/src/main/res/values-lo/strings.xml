@@ -234,7 +234,6 @@
     <string name="app_links_desc">ອະນຸຍາດໃຫ້ Aurora Store ເປີດລິ້ງທີ່ຮອງຮັບ</string>
     <string name="no_apps_available">ບໍ່ມີແອັບທີ່ພ້ອມໃຊ້ງານ</string>
     <string name="app_info_downloads">ການດາວໂຫລດ</string>
-    <string name="action_skip">ຂ້າມ</string>
     <string name="onboarding_title_gsf">ຄວາມເຂົ້າກັນໄດ້ຂອງແອັບ</string>
     <string name="onboarding_title_gsf_desc">ຂາດສິ່ງທີ່ຈຳເປັນຕ້ອງໃຊ້ຮ່ວມ</string>
     <string name="onboarding_title_permissions">ການອະນຸຍາດ</string>
@@ -271,9 +270,6 @@
     <string name="shizuku_installer_desc">ຕ້ອງການ Shizuku ຫຼື Sui, ຕ້ອງຕັ້ງຄ່າ ແລະ ອະນຸຍາດສິດກ່ອນ</string>
     <string name="manual_download_hint">ປ້ອນເວີຊັນໂຄ້ດທີ່ທ່ານຕ້ອງການດາວໂຫລດ</string>
     <string name="manual_download_version_error">ເວີຊັນໂຄ້ດຕ້ອງເປັນຕົວເລກເທົ່ານັ້ນ</string>
-    <string name="faqs_subtitle">ມີຄຳຖາມບໍ່? ຊອກຫາຄຳຕອບໄດ້ທີ່ນີ້</string>
-    <string name="source_code_title">ຊອດໂຄ້ດ (Source code)</string>
-    <string name="source_code_subtitle">ເບິ່ງວ່າຂ້າງໃນມີຫຍັງແດ່</string>
     <string name="privacy_policy_title">ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ</string>
     <string name="privacy_policy_subtitle">ສຶກສາວິທີທີ່ Aurora Store ໃຊ້ຂໍ້ມູນຂອງທ່ານ</string>
     <string name="disclaimer_subtitle">ຄວາມຮັບຜິດຊອບ</string>

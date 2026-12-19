@@ -264,9 +264,6 @@
     <string name="am_installer_desc">Vyžaduje správcu aplikácií, keď je zapnutá optimalizácia MIUI, je potrebné nainštalovať režim adb/root</string>
     <string name="shizuku_installer_subtitle">Používanie systémových rozhraní API priamo s oprávneniami adb/root</string>
     <string name="shizuku_installer_desc">Vyžaduje Shizuku alebo Sui, je potrebné nastaviť a udeliť povolenie</string>
-    <string name="faqs_subtitle">Máte otázky? Pozrite odpovede</string>
-    <string name="source_code_title">Zdrojový kód</string>
-    <string name="source_code_subtitle">Zistite, čo je vo vnútri</string>
     <string name="privacy_policy_subtitle">Zistite ako Aurora používa vaše údaje</string>
     <string name="disclaimer_subtitle">Zodpovednosť</string>
     <string name="about_aurora_store_title">O aplikácií Aurora</string>
@@ -368,7 +365,6 @@
     <string name="microg_installer_desc">Pomáha obísť kontrolu App Integrity (iba inštalátor)</string>
     <string name="loading">Prebieha načítanie</string>
     <string name="force_restart_snack">Reštartovať pre uplatnenie zmien?</string>
-    <string name="action_skip">Preskočiť</string>
     <string name="action_retry">Skúsiť znova</string>
     <string name="verifying_downloads">Overovanie stiahnutí</string>
     <string name="action_view_on_play">Zobraziť v obchode Play</string>

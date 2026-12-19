@@ -219,9 +219,6 @@
     <string name="pref_vending_version_device">Noklusējuma (no ierīces konfigurācijas)</string>
     <string name="pref_updates_incompatible_desc">Rādīt atjauninājumus nesaderīgām vai atspējotām lietotnēm, kuru uzstādīšana var neizdoties.</string>
     <string name="manual_download_hint">Norādiet lejupielādējamās versijas kodu</string>
-    <string name="faqs_subtitle">Ir jautājumi? Atrodi atbildes</string>
-    <string name="source_code_title">Pirmkods</string>
-    <string name="source_code_subtitle">Atklāj, kas ir iekšā</string>
     <string name="privacy_policy_subtitle">Uzzini, kā Aurora veikals izmanto Tavus datus</string>
     <string name="disclaimer_subtitle">Uzskaitāmība un atbildība</string>
     <string name="root_installer_subtitle">Čaulā balstīts uzstādītājs ar superlietotāja atļaujām</string>
@@ -363,7 +360,6 @@
     <string name="microg_installer_subtitle">Nepieciešams uzstādīt microG pavadošo lietotni</string>
     <string name="microg_installer_desc">Palīdz apiet lietotņu veseluma (tikai uzstādītājs) pārbaudi</string>
     <string name="loading">Notiek ielādēšana</string>
-    <string name="action_skip">Izlaist</string>
     <string name="force_restart_snack">Palaist no jauna, lai pielietotu izmaiņas?</string>
     <string name="action_retry">Mēģināt vēlreiz</string>
     <string name="action_view_on_play">Apskatīt Play veikalā</string>

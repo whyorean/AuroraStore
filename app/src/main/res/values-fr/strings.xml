@@ -221,11 +221,8 @@
     <string name="pref_updates_incompatible">Afficher les mises à jour susceptibles d’échouer</string>
     <string name="pref_updates_incompatible_desc">Afficher les mises à jour pour les applis incompatibles ou désactivées dont l’installation peut échouer.</string>
     <string name="action_home_screen">Ajouter à l’écran d’accueil</string>
-    <string name="faqs_subtitle">Des questions ? Trouvez les réponses</string>
-    <string name="source_code_title">Code source</string>
     <string name="privacy_policy_subtitle">Découvrez comment Aurora Store utilise vos données</string>
     <string name="manual_download_hint">Saisissez le code de la version que vous voulez télécharger</string>
-    <string name="source_code_subtitle">Découvrez ce qu’il y a à l’intérieur</string>
     <string name="privacy_policy_title">Politique de confidentialité</string>
     <string name="disclaimer_subtitle">Imputabilité et responsabilité</string>
     <string name="shizuku_installer_desc">Shizuku ou Sui est nécessaire. Doit être configuré et l’autorisation doit être accordée</string>
@@ -363,7 +360,6 @@
     <string name="microg_installer_subtitle">L’appli compagnon microG doit être installée</string>
     <string name="microg_installer_desc">Vous permet de contourner la vérification de l\'intégrité de l\'appli (uniquement pour le programme d\'installation)</string>
     <string name="loading">En cours de chargement</string>
-    <string name="action_skip">Ignorer</string>
     <string name="force_restart_snack">Redémarrer pour appliquer les changements ?</string>
     <string name="preparing_to_download">Préparation du téléchargement</string>
     <string name="verifying_downloads">Vérification des téléchargements</string>

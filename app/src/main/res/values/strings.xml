@@ -327,6 +327,8 @@
     <string name="confirm_deeplink_sheet_message">Another app wants to open this in Aurora Store</string>
     <string name="confirm_deeplink_sheet_source">Opened from %1$s</string>
     <string name="confirm_deeplink_search">Search for “%1$s”</string>
+    <string name="confirm_deeplink_developer">Developer page: %1$s</string>
+    <string name="title_developer">Developer</string>
     <string name="installer_service_available">"Aurora Services is available and ready to install."</string>
     <string name="installer_service_unavailable">Install Aurora Services 1.0.9 or above, or change the installer.</string>
     <string name="installer_service_misconfigured">Set up Aurora Services and grant all permissions first.</string>
@@ -662,12 +664,19 @@
     <string name="app_info_downloads">"Downloads"</string>
 
     <!-- OnBoarding Fragment -->
-    <string name="action_skip">Skip</string>
     <string name="onboarding_title_gsf">App compatibility</string>
     <string name="onboarding_title_gsf_desc">Some apps need Google Play services</string>
     <string name="onboarding_title_permissions">"Permissions"</string>
     <string name="onboarding_title_welcome">"Welcome"</string>
     <string name="onboarding_welcome_select">"A few things to know before you start"</string>
+    <string name="onboarding_fact_play">Apps come from Google Play</string>
+    <string name="onboarding_fact_play_desc">Aurora Store downloads apps and their updates straight from Google Play: the same files the Play Store installs.</string>
+    <string name="onboarding_fact_account">Sign in, or don\'t</string>
+    <string name="onboarding_fact_account_desc">Use a shared anonymous account, or sign in with your own Google account to get apps you have bought.</string>
+    <string name="onboarding_fact_open">Independent and open source</string>
+    <string name="onboarding_fact_open_desc">Aurora Store is free software. It isn\'t made or endorsed by Google.</string>
+    <string name="onboarding_learn_more">Learn more</string>
+    <string name="onboarding_learn_more_desc">What Aurora Store is, and what it isn\'t</string>
     <string name="onboarding_permission_esa">Storage access</string>
     <string name="onboarding_permission_esa_desc">Lets Aurora Store save the extra files some large games need.</string>
     <string name="onboarding_permission_installer">Install apps</string>
@@ -729,10 +738,6 @@
     <string name="manual_download_availability_warning">Some versions may be unavailable to download or incompatible with your device.</string>
 
     <!-- WelcomeFragment -->
-    <string name="faqs_title" translatable="false">FAQs</string>
-    <string name="faqs_subtitle">Have questions? Find out the answers</string>
-    <string name="source_code_title">Source code</string>
-    <string name="source_code_subtitle">Find out what\'s inside</string>
     <string name="license_subtitle" translatable="false">The GNU General Public License v3.0</string>
     <string name="privacy_policy_title">Privacy policy</string>
     <string name="privacy_policy_subtitle">Learn how Aurora Store uses your data</string>

@@ -9,7 +9,6 @@ import android.text.format.DateUtils
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.requiredSize
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -125,7 +124,7 @@ fun FavouriteListItem(
                         contentScale = ContentScale.Crop,
                         modifier = Modifier
                             .requiredSize(dimensionResource(R.dimen.icon_size_medium))
-                            .clip(RoundedCornerShape(dimensionResource(R.dimen.radius_medium)))
+                            .clip(MaterialTheme.shapes.medium)
                     )
                 }
             },

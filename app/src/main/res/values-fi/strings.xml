@@ -231,9 +231,7 @@
     <string name="session_login">Kirjaudu Google Play -tilillesi</string>
     <string name="onboarding_permission_installer_legacy_desc">Salli sovellusten lataus tuntemattomista lähteistä</string>
     <string name="about_wiki_summary">Löydä vastauksia usein kysyttyihin kysymyksiin (UKK), vianetsinnän vaiheisiin ja muihin asioihin</string>
-    <string name="source_code_title">Lähdekoodi</string>
     <string name="filter_latest">Viimeisimmät</string>
-    <string name="faqs_subtitle">Kysymyksiä? Löydä vastaukset</string>
     <string name="export_app_summary_fail">Sovellusnipun vienti epäonnistui</string>
     <string name="item_optional">Valinnainen</string>
     <string name="item_required">Vaadittu</string>
@@ -272,7 +270,6 @@
     <string name="root_installer_desc">Vaatii root/järjestelmänvalvojan oikeudet, tukee kaikkia Android-versioita.</string>
     <string name="services_installer_subtitle">Asentaja tausta-asennuksille</string>
     <string name="services_installer_desc">Vaatii Aurora Services -sovelluksen asennettuna etuoikeutettuna järjestelmäsovelluksena</string>
-    <string name="source_code_subtitle">Näe mitä sisältä löytyy</string>
     <string name="shizuku_installer_desc">Vaatii Shizuku tai Sui -sovelluksen, käytteenotettuna ja luvat myönnettyinä</string>
     <string name="pref_dispenser_title">Hallitse jakelijoita</string>
     <string name="default_spoof">Oletus</string>
@@ -356,7 +353,6 @@
     <string name="permissions_required">Lupia tarvitaan</string>
     <string name="installer_microg_misconfigured">MicroG-asentaja epäonnistui sovelluksen asennuksessa, todennäköisesti konfiguraatiovirheen johdosta.</string>
     <string name="pref_install_mode_microg">MicroG-asentaja</string>
-    <string name="action_skip">Ohita</string>
     <string name="microg_installer_subtitle">Vaatii microG-liitännäissovelluksen olevan asennettuna</string>
     <string name="microg_installer_desc">Auttaa App Integrity -tarkistuksen ohittamisessa (vain asentajan osalta)</string>
     <string name="force_restart_snack">Uudelleenkäynnistä muutoksien käyttöönottamiseksi?</string>

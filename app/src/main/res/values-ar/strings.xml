@@ -241,9 +241,6 @@
     <string name="shizuku_installer_desc">يتطلب Shizuku أو Sui، ويحتاج إلى الإعداد ومنح الإذن</string>
     <string name="disclaimer_subtitle">المساءلة والمسؤولية</string>
     <string name="manual_download_hint">أدخل رمز الإصدار الذي ترغب في تنزيله</string>
-    <string name="faqs_subtitle">ألديك أسئلة؟ تعرّف على الإجابات</string>
-    <string name="source_code_title">المصدر البرمجي</string>
-    <string name="source_code_subtitle">اكتشف ما بداخله</string>
     <string name="privacy_policy_title">سياسة الخصوصية</string>
     <string name="privacy_policy_subtitle">تعرّف على كيفية استخدام Aurora Store لبياناتك</string>
     <string name="manage_account">أدر حسابك</string>
@@ -375,7 +372,6 @@
     <string name="microg_installer_subtitle">يتطلب تثبيت تطبيق microG المصاحب</string>
     <string name="microg_installer_desc">يساعدك على تجاوز فحص سلامة التطبيق (المثبت فقط)</string>
     <string name="loading">جارِ التحميل</string>
-    <string name="action_skip">تخطي</string>
     <string name="force_restart_snack">أعد التشغيل لتطبيق التغييرات؟</string>
     <string name="preparing_to_download">يجهز التنزيل</string>
     <string name="verifying_downloads">يتحقق من التنزيلات</string>

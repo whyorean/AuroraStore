@@ -222,9 +222,6 @@
     <string name="pref_updates_incompatible_desc">Mostra gli aggiornamenti per le app incompatibili o disabilitate che potrebbero non essere installabili.</string>
     <string name="action_home_screen">Aggiungi alla pagina principale</string>
     <string name="manual_download_hint">Inserisci il codice della versione che vuoi scaricare</string>
-    <string name="faqs_subtitle">Domande? Trova le risposte</string>
-    <string name="source_code_title">Codice sorgente</string>
-    <string name="source_code_subtitle">Scopri cosa c\'è dentro</string>
     <string name="privacy_policy_title">Informativa sulla privacy</string>
     <string name="privacy_policy_subtitle">Scopri come Aurora Store utilizza i tuoi dati</string>
     <string name="disclaimer_subtitle">Responsabilità</string>
@@ -349,7 +346,6 @@
     </plurals>
     <string name="installer_microg_misconfigured">L\'installatore MicroG non è riuscito a installare l\'app, probabilmente a causa di una configurazione errata.</string>
     <string name="pref_install_mode_microg">Installatore MicroG</string>
-    <string name="action_skip">Salta</string>
     <string name="microg_installer_subtitle">Richiede l\'installazione dell\'app microG companion</string>
     <string name="microg_installer_desc">Aiuta a bypassare l\'integrità dell\'app (solo installatore)</string>
     <string name="manual_download_version_error">Il codice di versione può contenere solo cifre</string>

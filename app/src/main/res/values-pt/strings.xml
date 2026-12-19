@@ -222,9 +222,6 @@
     <string name="download_clear_finished">Limpeza efetuada</string>
     <string name="pref_updates_incompatible_desc">Exibir atualizações de apps incompatíveis ou desativados que podem falhar ao instalar.</string>
     <string name="manual_download_hint">Insira o código da versão que pretende descarregar</string>
-    <string name="faqs_subtitle">Tem perguntas? Encontre as respostas</string>
-    <string name="source_code_title">Código fonte</string>
-    <string name="source_code_subtitle">Descubra o que está no interior</string>
     <string name="privacy_policy_title">Política de privacidade</string>
     <string name="privacy_policy_subtitle">Saiba como a Loja Aurora utiliza os seus dados</string>
     <string name="disclaimer_subtitle">Responsabilidade e Prestação de Contas</string>
@@ -350,7 +347,6 @@
     </plurals>
     <string name="installer_microg_misconfigured">O instalador MicroG não conseguiu instalar o aplicativo, provavelmente devido a uma configuração incorreta.</string>
     <string name="pref_install_mode_microg">Instalador MicroG</string>
-    <string name="action_skip">Pular</string>
     <string name="microg_installer_subtitle">Requer a instalação do aplicativo complementar microG</string>
     <string name="microg_installer_desc">Ajuda você a ignorar a verificação de integridade do aplicativo (somente instalador)</string>
     <string name="manual_download_version_error">O código da versão só pode conter dígitos</string>

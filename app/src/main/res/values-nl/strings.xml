@@ -251,10 +251,8 @@
     <string name="title_favourites_manager">Favoriete apps</string>
     <string name="toast_proxy_invalid">Ongeldige proxy-URL, controleer indeling!</string>
     <string name="notification_channel_downloads">Melding met downloads</string>
-    <string name="source_code_title">Broncode</string>
     <string name="about_aurora_store_title">Over Aurora Store</string>
     <string name="no_dispensers_available">Geen distributeurs beschikbaar</string>
-    <string name="source_code_subtitle">Ondek wat erin zit</string>
     <string name="item_optional">Optioneel</string>
     <string name="no_apps_available">Geen apps beschikbaar</string>
     <string name="about_aurora_store_subtitle">Leer meer over Aurora Store</string>
@@ -266,7 +264,6 @@
     <string name="pref_clear_device_owner_title">Apparaateigenaar wissen</string>
     <string name="pref_updates_auto">Automatische updates</string>
     <string name="pref_updates_check_frequency">Frequentie van automatische updates</string>
-    <string name="faqs_subtitle">Vragen? Ontdek de antwoorden</string>
     <string name="pref_dispenser_title">Distributeurs beheren</string>
     <string name="privacy_policy_title">Privacybeleid</string>
     <string name="disclaimer_subtitle">Verantwoording</string>
@@ -356,7 +353,6 @@
     <string name="permissions_required">Rechten vereist</string>
     <string name="installer_microg_misconfigured">MicroG-installateur kon de app niet installeren, waarschijnlijk vanwege een verkeerde configuratie.</string>
     <string name="pref_install_mode_microg">MicroG-installateur</string>
-    <string name="action_skip">Overslaan</string>
     <string name="microg_installer_subtitle">Vereist installatie van microG Companion app</string>
     <string name="microg_installer_desc">Hiermee kun je de app-integriteitscontrole omzeilen (alleen voor installatieprogramma\'s)</string>
     <string name="loading">Bezig met laden</string>

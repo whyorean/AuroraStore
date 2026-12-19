@@ -342,7 +342,6 @@
     <string name="app_links_desc">Payagan ang Aurora Store na gumamit ng mga link</string>
     <string name="no_apps_available">Walang mga app ang available</string>
     <string name="app_info_downloads">Mga downloads</string>
-    <string name="action_skip">I-skip</string>
     <string name="onboarding_title_gsf">Compatibility ng App</string>
     <string name="onboarding_title_gsf_desc">Mga nawawalang dependency</string>
     <string name="onboarding_title_permissions">Mga Pahintulot</string>
@@ -384,9 +383,6 @@
     <string name="manual_download_select_version">Sumelekta ng bersyon</string>
     <string name="manual_download_no_versions">Walang bersyon ang nahanap</string>
     <string name="manual_download_availability_warning">May mga bersyon na maaring hindi pwede ma-download o hindi ito compatible sa iyong device.</string>
-    <string name="faqs_subtitle">May mga tanong? Hanapin ang iyong sagot</string>
-    <string name="source_code_title">Code ng source</string>
-    <string name="source_code_subtitle">Tignan kung ano ang nasa loob</string>
     <string name="privacy_policy_title">Pribadong polisiya</string>
     <string name="privacy_policy_subtitle">Matuto upang malaman kung paano ginagamit ng Aurora Store ang iyong data</string>
     <string name="disclaimer_subtitle">Accountability at responsibilidad</string>

@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ContainedLoadingIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -39,6 +38,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.aurora.store.R
+import com.aurora.store.compose.composable.LabelBadge
 import com.aurora.store.data.model.VersionEntry
 import com.aurora.store.data.model.formatExodusDate
 
@@ -128,7 +128,7 @@ fun VersionPickerSheet(
                         .fillMaxWidth()
                         .heightIn(max = 480.dp)
                         .padding(horizontal = dimensionResource(R.dimen.spacing_small))
-                        .clip(RoundedCornerShape(dimensionResource(R.dimen.radius_medium)))
+                        .clip(MaterialTheme.shapes.medium)
                         .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                 ) {
                     // Positional keys: Exodus can hold more than one report per version code
@@ -154,7 +154,7 @@ fun VersionPickerSheet(
 private fun AvailabilityWarning(modifier: Modifier = Modifier) {
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(dimensionResource(R.dimen.radius_medium)),
+        shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.secondaryContainer,
         contentColor = MaterialTheme.colorScheme.onSecondaryContainer
     ) {
@@ -207,8 +207,13 @@ private fun VersionRow(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            if (installed) VersionBadge(stringResource(R.string.manual_download_installed))
-            if (latest) VersionBadge(stringResource(R.string.manual_download_on_play))
+            if (installed) LabelBadge(stringResource(R.string.manual_download_installed))
+            if (latest) {
+                LabelBadge(
+                    text = stringResource(R.string.manual_download_on_play),
+                    emphasized = true
+                )
+            }
         }
         if (entry.date.isNotBlank()) {
             Text(
@@ -217,24 +222,6 @@ private fun VersionRow(
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
-    }
-}
-
-@Composable
-private fun VersionBadge(label: String) {
-    Surface(
-        color = MaterialTheme.colorScheme.primaryContainer,
-        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-        shape = MaterialTheme.shapes.small
-    ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelSmall,
-            modifier = Modifier.padding(
-                horizontal = dimensionResource(R.dimen.spacing_small),
-                vertical = 2.dp
-            )
-        )
     }
 }
 

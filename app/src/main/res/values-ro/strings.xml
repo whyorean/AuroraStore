@@ -221,9 +221,6 @@
     <string name="action_home_screen">Adaugă la ecranul de pornire</string>
     <string name="pref_updates_incompatible">Afișează actualizările ce pot eșua</string>
     <string name="pref_updates_incompatible_desc">Afișează actualizări pentru aplicațiile incompatibile sau dezactivate pentru care ar putea eșua instalarea.</string>
-    <string name="faqs_subtitle">Ai întrebări? Află răspunsurile</string>
-    <string name="source_code_title">Cod sursă</string>
-    <string name="source_code_subtitle">Află ce se află înăuntru</string>
     <string name="disclaimer_subtitle">Responsabilitate și responsabilitate</string>
     <string name="native_installer_subtitle">Program de instalare bazat pe intenție, disponibil pe toate dispozitivele</string>
     <string name="services_installer_subtitle">Instalator pentru instalări în fundal</string>
@@ -363,7 +360,6 @@
     <string name="microg_installer_subtitle">Necesită instalarea aplicației companion microG</string>
     <string name="microg_installer_desc">Ajută la ocolirea verificării integrității aplicației (numai instalator)</string>
     <string name="loading">Încărcare în curs</string>
-    <string name="action_skip">Omite</string>
     <string name="force_restart_snack">Repornești pentru a aplica modificările?</string>
     <string name="preparing_to_download">Se pregătește pentru descărcare</string>
     <string name="verifying_downloads">Verificarea descărcărilor</string>

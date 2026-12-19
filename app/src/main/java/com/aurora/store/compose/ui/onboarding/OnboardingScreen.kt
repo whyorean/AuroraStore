@@ -10,6 +10,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -122,28 +123,23 @@ private fun ScreenContent(
                         else -> Modifier.widthIn(min = dimensionResource(R.dimen.width_button))
                     }
 
-                    TextButton(
-                        modifier = buttonWidthModifier,
-                        onClick = {
-                            when (pagerState.currentPage) {
-                                0 -> onFinishOnboarding()
-
-                                else -> {
-                                    coroutineScope.launch {
-                                        pagerState.animateScrollToPage(pagerState.currentPage - 1)
-                                    }
+                    if (pagerState.currentPage == 0) {
+                        Spacer(modifier = buttonWidthModifier)
+                    } else {
+                        TextButton(
+                            modifier = buttonWidthModifier,
+                            onClick = {
+                                coroutineScope.launch {
+                                    pagerState.animateScrollToPage(pagerState.currentPage - 1)
                                 }
                             }
+                        ) {
+                            Text(
+                                text = stringResource(R.string.action_back),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
                         }
-                    ) {
-                        Text(
-                            text = when (pagerState.currentPage) {
-                                0 -> stringResource(R.string.action_skip)
-                                else -> stringResource(R.string.action_back)
-                            },
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
                     }
 
                     Button(

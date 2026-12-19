@@ -251,9 +251,6 @@
     <string name="shizuku_installer_desc">Requereix Shizuku o Sui, necessita posta a punt i concessió de permisos</string>
     <string name="manual_download_hint">Introdueix el codi de versió que vols baixar</string>
     <string name="manual_download_version_error">El codi de versió sols pot contindre dígits</string>
-    <string name="faqs_subtitle">Tens dubtes? Troba respostes</string>
-    <string name="source_code_title">Codi font</string>
-    <string name="source_code_subtitle">Esbrina què hi ha dins</string>
     <string name="privacy_policy_title">Política de privacitat</string>
     <string name="privacy_policy_subtitle">Aprén com l\'Aurora Store gestiona les teues dades</string>
     <string name="disclaimer_subtitle">Responsabilitat i obligacions</string>
@@ -363,7 +360,6 @@
     </plurals>
     <string name="permission_required">Permís requerit</string>
     <string name="permissions_required">Permisos requerits</string>
-    <string name="action_skip">Ometre</string>
     <string name="force_restart_snack">Reiniciar per tal d\'aplicar els canvis?</string>
     <string name="account_set_default">Estableix com a predeterminat</string>
     <string name="account_default">Per defecte</string>

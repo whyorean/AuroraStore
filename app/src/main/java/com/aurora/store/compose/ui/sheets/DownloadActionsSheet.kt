@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
@@ -188,7 +187,7 @@ private fun Item(label: String, enabled: Boolean = true, onClick: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = dimensionResource(R.dimen.spacing_xsmall))
-            .clip(RoundedCornerShape(dimensionResource(R.dimen.radius_medium)))
+            .clip(MaterialTheme.shapes.medium)
             .minimumInteractiveComponentSize()
             .clickable(enabled = enabled, onClick = onClick)
             .padding(

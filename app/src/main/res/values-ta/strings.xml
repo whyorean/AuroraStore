@@ -160,7 +160,6 @@
     <string name="pref_install_mode_am">நான் நிறுவி</string>
     <string name="app_links_title">பயன்பாட்டு இணைப்புகள்</string>
     <string name="about_wiki_title">விக்கி</string>
-    <string name="faqs_subtitle">கேள்விகள் உள்ளதா? பதில்களைக் கண்டறியவும்</string>
     <string name="pref_clear_device_owner_title">சாதன உரிமையாளரை அழிக்கவும்</string>
     <string name="status_cancelled">ரத்து செய்யப்பட்டது</string>
     <string name="menu">பட்டியல்</string>
@@ -194,7 +193,6 @@
     <string name="am_installer_subtitle">முழு அம்சமான திறந்த மூல தொகுப்பு மேலாளர்</string>
     <string name="am_installer_desc">பயன்பாட்டு மேலாளர் தேவை, miui தேர்வுமுறை இயக்கத்தில் இருக்கும்போது நிறுவ adb/root பயன்முறை தேவை</string>
     <string name="shizuku_installer_desc">சிசுகு அல்லது சூய் தேவை, அமைவு மற்றும் இசைவு வழங்கப்பட வேண்டும்</string>
-    <string name="source_code_subtitle">உள்ளே என்ன இருக்கிறது என்பதைக் கண்டறியவும்</string>
     <string name="privacy_policy_title">தனியுரிமைக் கொள்கை</string>
     <string name="made_with_love"><xliff:g id="heart_emoji">%1$s</xliff:g> உடன் இந்தியாவில் தயாரிக்கப்பட்டது</string>
     <string name="checking_updates">புதுப்பிப்புகளைச் சரிபார்க்கிறது</string>
@@ -216,7 +214,6 @@
     <string name="toast_fav_import_failed">பிடித்தவைகளை இறக்குமதி செய்யத் தவறிவிட்டது!</string>
     <string name="export_app_summary_fail">பயன்பாட்டுத் தொகுப்பை ஏற்றுமதி செய்ய முடியவில்லை</string>
     <string name="check_updates">புதுப்பிப்புகளை சரிபார்க்கவும்</string>
-    <string name="source_code_title">மூலக் குறியீடு</string>
     <string name="privacy_policy_subtitle">அரோரா கடை உங்கள் தரவை எவ்வாறு பயன்படுத்துகிறது என்பதை அறிக</string>
     <string name="disclaimer_subtitle">பொறுப்புக்கூறல் மற்றும் பொறுப்பு</string>
     <string name="error">பிழை ஏற்பட்டது!</string>
@@ -427,7 +424,6 @@
     <string name="pref_ui_dynamic_color">மாறும் நிறங்கள்</string>
     <string name="pref_ui_dynamic_color_desc">உங்கள் வால்பேப்பரிலிருந்து வண்ணங்களைப் பயன்படுத்தவும். அரோராவின் சூட்டுக்குறி தட்டுக்கு அணைக்கவும்.</string>
     <string name="app_info_downloads">பதிவிறக்கங்கள்</string>
-    <string name="action_skip">தவிர்</string>
     <string name="onboarding_title_gsf">பயன்பாட்டு இணக்கத்தன்மை</string>
     <string name="onboarding_title_gsf_desc">சார்புகளைக் காணவில்லை</string>
     <string name="onboarding_gms_agreement">மைக்ரோசி பணி விதிமுறைகள் மற்றும் தனியுரிமைக் கொள்கையைப் படித்து ஒப்புக்கொண்டேன்</string>

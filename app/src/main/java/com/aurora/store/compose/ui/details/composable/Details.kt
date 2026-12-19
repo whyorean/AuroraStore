@@ -92,7 +92,8 @@ fun Details(
                 modifier = Modifier.requiredSize(dimensionResource(R.dimen.icon_size_large)),
                 iconUrl = app.iconArtwork.url,
                 inProgress = state.inProgress(),
-                progress = state.progress()
+                progress = state.progress(),
+                shape = MaterialTheme.shapes.large
             )
         }
         Column(modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.spacing_small))) {

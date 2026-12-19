@@ -14,10 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.WindowAdaptiveInfo
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
@@ -42,6 +39,7 @@ import com.aurora.extensions.isWindowCompact
 import com.aurora.gplayapi.model.App
 import com.aurora.store.R
 import com.aurora.store.compose.composable.Info
+import com.aurora.store.compose.composable.LabelBadge
 import com.aurora.store.compose.composable.ScrollHint
 import com.aurora.store.compose.composable.SectionHeader
 import com.aurora.store.compose.composable.TopAppBar
@@ -157,7 +155,12 @@ private fun ScreenContent(
                             title = AnnotatedString(text = label),
                             titleMaxLines = Int.MAX_VALUE,
                             trailing = if (permission in newPermissions) {
-                                { NewChip() }
+                                {
+                                    LabelBadge(
+                                        text = stringResource(R.string.permission_new),
+                                        emphasized = true
+                                    )
+                                }
                             } else {
                                 null
                             },
@@ -212,24 +215,6 @@ private fun SensitiveSummary(sensitiveGroups: List<String>, sensitiveCount: Int,
             )
         )
     )
-}
-
-@Composable
-private fun NewChip() {
-    Surface(
-        shape = MaterialTheme.shapes.small,
-        color = MaterialTheme.colorScheme.primaryContainer,
-        contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-    ) {
-        Text(
-            modifier = Modifier.padding(
-                horizontal = dimensionResource(R.dimen.spacing_small),
-                vertical = dimensionResource(R.dimen.spacing_xsmall)
-            ),
-            text = stringResource(R.string.permission_new),
-            style = MaterialTheme.typography.labelMedium
-        )
-    }
 }
 
 @PreviewWrapper(ThemePreviewProvider::class)

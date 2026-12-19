@@ -222,13 +222,10 @@
     <string name="services_installer_desc">Yêu cầu cài đặt Dịch vụ Aurora dưới dạng ứng dụng hệ thống đặc quyền</string>
     <string name="am_installer_desc">Yêu cầu App Manager, cần cài đặt chế độ adb/root khi bật tối ưu hóa miui</string>
     <string name="shizuku_installer_subtitle">Sử dụng API hệ thống trực tiếp với đặc quyền adb/root</string>
-    <string name="source_code_subtitle">Tìm hiểu những gì bên trong</string>
     <string name="privacy_policy_subtitle">Tìm hiểu cách Aurora Store sử dụng dữ liệu của bạn</string>
     <string name="privacy_policy_title">Chính sách bảo mật</string>
     <string name="disclaimer_subtitle">Trách nhiệm và nghĩa vụ</string>
     <string name="manual_download_hint">Nhập mã phiên bản bạn muốn tải xuống</string>
-    <string name="faqs_subtitle">Có một vài câu hỏi? Hãy tìm câu trả lời</string>
-    <string name="source_code_title">Mã nguồn</string>
     <string name="session_installer_subtitle">Trình cài đặt dựa trên phiên cho APK được nhóm/tách</string>
     <string name="session_installer_desc">Được đề xuất, tích hợp sẵn và hỗ trợ tất cả các phiên bản Android</string>
     <string name="shizuku_installer_desc">Yêu cầu Shizuku hoặc Sui, cần được thiết lập và cấp phép</string>

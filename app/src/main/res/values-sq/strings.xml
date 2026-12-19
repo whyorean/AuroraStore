@@ -228,9 +228,6 @@
     <string name="shizuku_installer_subtitle">Me përdorim drejtpërdrejt API-sh sistemi me privilegje adb/rrënjë</string>
     <string name="shizuku_installer_desc">Lyp Shizuku, ose Sui, lyp të jetë ujdisur dhe lejet të jenë akorduar</string>
     <string name="manual_download_hint">Jepni kodin e versionit që doni të shkarkohet</string>
-    <string name="faqs_subtitle">Keni pyetje? Gjeni përgjigjet</string>
-    <string name="source_code_title">Kod burim</string>
-    <string name="source_code_subtitle">Shihni ç’ka brenda</string>
     <string name="session_installer_desc">I rekomanduar, i brendshëm dhe mbulon krejt versionet Android</string>
     <string name="root_installer_subtitle">Instalues me bazë shell, që përdor leje rrënje</string>
     <string name="root_installer_desc">Lyp privilegje rrënje/superpërdoruesi, mbulon krejt versionet Android.</string>
@@ -330,7 +327,6 @@
     </plurals>
     <string name="installer_microg_misconfigured">Instaluesi MicroG s’arriti të instalojë aplikacionin, me gjasa për shkak formësimi të gabuar.</string>
     <string name="pref_install_mode_microg">Instalues MicroG</string>
-    <string name="action_skip">Anashkaloje</string>
     <string name="onboarding_title_gsf">Përputhje Aplikacioni</string>
     <string name="onboarding_title_gsf_desc">Ka varësi të paplotësuara</string>
     <string name="onboarding_gms_agreement">I kam lexuar dhe pajtohem me Kushtet e Shërbimit dhe Rregullat e Privatësisë së microG-së</string>

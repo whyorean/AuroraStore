@@ -59,7 +59,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 fun DevProfileScreen(
     developerId: String,
     onNavigateTo: (Destination) -> Unit,
-    fallbackTitle: String = developerId,
+    fallbackTitle: String? = null,
     viewModel: DevProfileViewModel = hiltViewModel()
 ) {
     val state by viewModel.liveData.observeAsState()
@@ -70,7 +70,9 @@ fun DevProfileScreen(
 
     DevStreamContent(
         // Play sends some device profiles the page's apps without its header
-        title = devStream?.title?.takeIf { it.isNotBlank() } ?: fallbackTitle,
+        title = devStream?.title?.takeIf { it.isNotBlank() }
+            ?: fallbackTitle
+            ?: stringResource(R.string.title_developer),
         streamBundle = devStream?.streamBundle,
         isError = state is ViewState.Error,
         onRetry = { viewModel.getStreamBundle(developerId) },

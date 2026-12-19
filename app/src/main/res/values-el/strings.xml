@@ -217,7 +217,6 @@
     <string name="root_installer_desc">Απαιτεί δικαιώματα root/superuser, υποστηρίζει όλες τις εκδόσεις Android.</string>
     <string name="failed_to_generate_session">Δεν μπορεί να δημιουργηθεί συνεδρία</string>
     <string name="app_links_desc">Επιτρέπεται το Aurora Store να ανοίγει συνδέσμους που υποστηρίζονται</string>
-    <string name="faqs_subtitle">Έχετε ερωτήσεις; Βρείτε τις απαντήσεις</string>
     <string name="manual_download_hint">Εισάγετε τον κωδικό έκδοσης που θέλετε να κατεβάσετε</string>
     <string name="privacy_policy_title">Πολιτική απορρήτου</string>
     <string name="privacy_policy_subtitle">Μάθετε πώς χρησιμοποιεί το Aurora Store τα δεδομένα σας</string>
@@ -236,8 +235,6 @@
     <string name="shizuku_installer_desc">Απαιτεί Shizuku ή Sui, πρέπει να ρυθμιστεί και να χορηγηθεί άδεια</string>
     <string name="root_installer_subtitle">Εγκαταστάτης με βάση το Shell που χρησιμοποιεί δικαιώματα root</string>
     <string name="manage_account">Διαχείριση λογαριασμού</string>
-    <string name="source_code_title">Πηγαίος κώδικας</string>
-    <string name="source_code_subtitle">Μάθετε τι υπάρχει μέσα</string>
     <string name="am_installer_desc">Απαιτεί App Manager, χρειάζεται λειτουργία adb/root για την εγκατάσταση όταν η βελτιστοποίηση miui είναι ενεργοποιημένη</string>
     <string name="pref_clear_device_owner_summary">Καταργεί το Aurora Store ως εφαρμογή κατόχου της συσκευής</string>
     <string name="pref_clear_device_owner_desc">Αυτό θα ανακαλέσει την άδεια του εγκαταστάτη συνεδρίας να εγκαταστήσει σιωπηρά την εφαρμογή. Να γίνει εκκαθάριση της ιδιοκτησίας της συσκευής;</string>
@@ -343,7 +340,6 @@
     </plurals>
     <string name="installer_microg_misconfigured">Το πρόγραμμα εγκατάστασης του MicroG απέτυχε να εγκαταστήσει την εφαρμογή, πιθανώς λόγω λανθασμένης διαμόρφωσης.</string>
     <string name="pref_install_mode_microg">Πρόγραμμα Εγκατάστασης MicroG</string>
-    <string name="action_skip">Παράλειψη</string>
     <string name="onboarding_gms_agreement">Έχω διαβάσει και συμφωνώ με τους Όρους Παροχής Υπηρεσιών και την Πολιτική Απορρήτου του microG</string>
     <string name="onboarding_gms_microg">Το microG είναι μια δωρεάν και ανοιχτού κώδικα υλοποίηση που παρέχει παρόμοια λειτουργικότητα για την εκτέλεση εφαρμογών που εξαρτώνται από τις Υπηρεσίες Google Play για συσκευές Android μέσω επαναυλοποίησης.\n\nΤο microG επιτρέπει στις εφαρμογές να έχουν πρόσβαση σε αυτά τα API της Google, βελτιώνοντας τη συμβατότητα για τους χρήστες, προσφέροντας παράλληλα πλεονεκτήματα απορρήτου.\n\nΤο microG θα εκτελείται αυτόματα στο παρασκήνιο όταν ανοίγετε εφαρμογές που εξαρτώνται από τις Υπηρεσίες Google Mobile.</string>
     <string name="microg_website">Επισκεφθείτε την Ιστοσελίδα του Πρότζεκτ microG</string>

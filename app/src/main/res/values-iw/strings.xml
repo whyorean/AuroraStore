@@ -227,10 +227,8 @@
     <string name="session_installer_desc">מומלץ, מובנה ותומך בכל גרסאות האנדרואיד</string>
     <string name="root_installer_desc">דורש הרשאות שורש/משתמש-על, תומך בכל גרסאות האנדרואיד.</string>
     <string name="services_installer_subtitle">מתקין להתקנות רקע</string>
-    <string name="source_code_title">קוד מקור</string>
     <string name="about_aurora_store_title">על חנות אורורה</string>
     <string name="about_aurora_store_subtitle">למידע נוסף על חנות אורורה</string>
-    <string name="source_code_subtitle">גלה מה יש בפנים</string>
     <string name="privacy_policy_title">מדיניות הפרטיות</string>
     <string name="disclaimer_subtitle">אחריות ואחריות</string>
     <string name="privacy_policy_subtitle">למד כיצד חנות אורורה משתמש בנתונים שלך</string>
@@ -238,7 +236,6 @@
     <string name="root_installer_subtitle">מתקין מבוסס מעטפת המשתמש בהרשאות שורש</string>
     <string name="session_installer_subtitle">מתקין מבוסס הפעלה עבור חבילות APK מצורפות/מפוצלות</string>
     <string name="manual_download_hint">הזן את קוד הגרסה שברצונך להוריד</string>
-    <string name="faqs_subtitle">יש שאלות? גלה את התשובות</string>
     <string name="about_wiki_title">ויקי</string>
     <string name="about_wiki_summary">מצא תשובות לשאלות נפוצות (F.A.Q.), שלבי פתרון בעיות ועוד</string>
     <string name="native_installer_subtitle">מתקין מבוסס כוונות, זמין בכל המכשירים</string>
@@ -351,7 +348,6 @@
         <item quantity="many">נמצאו <xliff:g id="number_of_trackers">%1$d</xliff:g> רכיבי מעקב מזוהים בתוך <xliff:g id="app_version_name">%2$s</xliff:g></item>
         <item quantity="other">נמצאו <xliff:g id="number_of_trackers">%1$d</xliff:g> רכיבי מעקב מזוהים בתוך <xliff:g id="app_version_name">%2$s</xliff:g></item>
     </plurals>
-    <string name="action_skip">דילוג</string>
     <string name="force_restart_snack">לפתוח מחדש לצורך החלת השינויים?</string>
     <string name="no_description">אין תיאור זמין</string>
     <string name="details_more_info">מידע נוסף</string>

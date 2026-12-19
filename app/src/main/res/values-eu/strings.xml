@@ -238,7 +238,6 @@
     <string name="default_spoof">Lehenetsia</string>
     <string name="available_spoof">Eskuragarria</string>
     <string name="services_installer_desc">Aurora Zerbitzuak sistema pribilegiatuen aplikazio gisa instalatu behar du</string>
-    <string name="faqs_subtitle">Galderarik? Aurkitu erantzunak</string>
     <string name="pref_clear_device_owner_desc">Horrek aplikazioa isilean instalatzeko saioaren instalatzailearen baimena kenduko du. Gailuaren jabetza garbitzen jarraitu nahi duzu?</string>
     <string name="onboarding_permission_installer_legacy_desc">Baimendu iturri ezezagunetako aplikazioak instalatzea</string>
     <string name="pref_updates_incompatible_desc">Erakutsi instalatzen ez diren edo desgaitutako aplikazioen eguneraketak.</string>
@@ -270,8 +269,6 @@
     <string name="native_installer_desc">Android 4.4 azpitik dabiltzan gailuetarako egokiena</string>
     <string name="services_installer_subtitle">Atzeko planoko instalazioetarako instalatzailea</string>
     <string name="shizuku_installer_desc">Shizuku edo Sui behar da, konfiguratu eta baimena eman behar da</string>
-    <string name="source_code_title">Kode-iturburua</string>
-    <string name="source_code_subtitle">Ezagutu zer dagoen barruan</string>
     <string name="remove_dispenser_summary">Nahi duzu banagailua ezabatu \"<xliff:g id="url">%1$s</xliff:g>\"?</string>
     <string name="add">Gehitu</string>
     <string name="remove">Ezabatu</string>
@@ -359,7 +356,6 @@
     <string name="microg_installer_subtitle">microG aplikazio osagarria instalatuta edukitzea eskatzen du</string>
     <string name="microg_installer_desc">Aplikazioaren Osotasun egiaztapena (instalatzailearentzat bakarrik) saihesten laguntzen dizu</string>
     <string name="loading">Kargatzen ari da</string>
-    <string name="action_skip">Saltatu</string>
     <string name="force_restart_snack">Aldaketak aplikatzeko berrabiarazi?</string>
     <string name="action_retry">Berriro saiatu</string>
     <string name="action_view_on_play">Play Store aplikazioan ikusi</string>

@@ -5,7 +5,6 @@
 
 package com.aurora.store.compose.composable
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -74,18 +73,7 @@ fun AccountListItem(account: Account, onClick: () -> Unit, modifier: Modifier = 
             )
         }
         if (account.isDefault) {
-            Text(
-                text = stringResource(R.string.account_default),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSecondaryContainer,
-                modifier = Modifier
-                    .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.secondaryContainer)
-                    .padding(
-                        horizontal = dimensionResource(R.dimen.spacing_small),
-                        vertical = dimensionResource(R.dimen.spacing_xsmall)
-                    )
-            )
+            LabelBadge(text = stringResource(R.string.account_default))
         }
     }
 }

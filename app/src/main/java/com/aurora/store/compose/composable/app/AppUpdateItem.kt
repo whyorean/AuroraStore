@@ -36,8 +36,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
-import androidx.compose.ui.unit.dp
 import com.aurora.store.R
+import com.aurora.store.compose.composable.ROW_ACTION_MIN_WIDTH
 import com.aurora.store.compose.composable.VersionChangeText
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.data.model.DownloadStatus
@@ -157,7 +157,7 @@ fun AppUpdateItem(
             }
         }
         Spacer(Modifier.width(dimensionResource(R.dimen.spacing_small)))
-        val slot = Modifier.widthIn(min = ACTION_MIN_WIDTH)
+        val slot = Modifier.widthIn(min = ROW_ACTION_MIN_WIDTH)
         when {
             onUnignore != null -> {
                 OutlinedButton(modifier = slot, onClick = onUnignore) {
@@ -193,8 +193,6 @@ fun AppUpdateItem(
         }
     }
 }
-
-private val ACTION_MIN_WIDTH = 96.dp
 
 @Composable
 private fun updateStatus(isChecking: Boolean, download: Download?): String? = when {

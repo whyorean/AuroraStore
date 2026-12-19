@@ -7,10 +7,8 @@ package com.aurora.store.compose.ui.spoof
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -59,11 +57,7 @@ private fun PageContent(
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_xsmall))
     ) {
         pinnableHeader(pinned) {
-            Surface(modifier = Modifier.fillMaxWidth()) {
-                TextDividerComposable(
-                    title = stringResource(R.string.default_spoof)
-                )
-            }
+            TextDividerComposable(title = stringResource(R.string.default_spoof))
         }
 
         item {
@@ -78,11 +72,7 @@ private fun PageContent(
         }
 
         pinnableHeader(pinned) {
-            Surface(modifier = Modifier.fillMaxWidth()) {
-                TextDividerComposable(
-                    title = stringResource(R.string.available_spoof)
-                )
-            }
+            TextDividerComposable(title = stringResource(R.string.available_spoof))
         }
 
         items(items = devices, key = { device -> device.getProperty("Build.PRODUCT") }) { device ->

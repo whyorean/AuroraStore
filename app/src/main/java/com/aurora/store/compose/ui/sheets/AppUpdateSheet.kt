@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -310,7 +309,7 @@ private fun AppHeader(update: Update, onShowDetails: () -> Unit) {
             contentDescription = null,
             modifier = Modifier
                 .requiredSize(dimensionResource(R.dimen.icon_size_medium))
-                .clip(RoundedCornerShape(dimensionResource(R.dimen.radius_medium)))
+                .clip(MaterialTheme.shapes.medium)
         )
 
         Column(modifier = Modifier.weight(1f)) {
@@ -359,7 +358,7 @@ private fun Item(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = dimensionResource(R.dimen.spacing_xsmall))
-            .clip(RoundedCornerShape(dimensionResource(R.dimen.radius_medium)))
+            .clip(MaterialTheme.shapes.medium)
             .minimumInteractiveComponentSize()
             .clickable(onClick = onClick)
             .padding(
@@ -393,7 +392,7 @@ private fun AccountAccordion(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = dimensionResource(R.dimen.spacing_xsmall))
-            .clip(RoundedCornerShape(dimensionResource(R.dimen.radius_medium)))
+            .clip(MaterialTheme.shapes.medium)
             .minimumInteractiveComponentSize()
             .clickable(onClick = onToggle)
             .padding(
@@ -433,7 +432,7 @@ private fun AccountAccordion(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = dimensionResource(R.dimen.spacing_xsmall))
-                .clip(RoundedCornerShape(dimensionResource(R.dimen.radius_medium)))
+                .clip(MaterialTheme.shapes.medium)
                 .background(MaterialTheme.colorScheme.surfaceContainerHighest)
                 .padding(vertical = dimensionResource(R.dimen.spacing_xsmall))
         ) {

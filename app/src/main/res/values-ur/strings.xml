@@ -41,7 +41,6 @@
     <string name="app_links_desc">ارورہ اسٹور کو معاون لنکس کھولنے کی اجازت دیں</string>
     <string name="services_installer_subtitle">پس منظر کی تنصیبات کے لئے انسٹالر</string>
     <string name="manual_download_hint">ورژن کوڈ درج کریں جس کی آپ ڈاؤن لوڈ کرنا چاہتے ہیں</string>
-    <string name="faqs_subtitle">سوالات ہیں؟ جوابات تلاش کریں</string>
     <string name="about_aurora_store_subtitle">ارورہ اسٹور کے بارے میں مزید معلومات حاصل کریں</string>
     <string name="pref_dispenser_summary">گمنام لاگ ان کیلئے ٹوکن ڈسپینسروں کو دیکھیں اور ان کا نظم کریں</string>
     <string name="no_dispensers_available">کوئی ڈسپینسر دستیاب نہیں ہے</string>
@@ -259,8 +258,6 @@
     <string name="am_installer_desc">ایپ مینیجر کی ضرورت ہے ، جب MIUI کی اصلاح جاری ہے تو انسٹال کرنے کے لئے ADB/روٹ موڈ کی ضرورت ہے</string>
     <string name="shizuku_installer_subtitle">ADB/جڑ کے مراعات کے ساتھ براہ راست سسٹم APIs کا استعمال</string>
     <string name="shizuku_installer_desc">شیزوکو یا سوئی کی ضرورت ہے ، سیٹ اپ اور اجازت دینے کی ضرورت ہے</string>
-    <string name="source_code_title">ماخذ کوڈ</string>
-    <string name="source_code_subtitle">معلوم کریں کہ اندر کیا ہے</string>
     <string name="privacy_policy_title">رازداری کی پالیسی</string>
     <string name="privacy_policy_subtitle">سیکھیں کہ ارورہ اسٹور آپ کے ڈیٹا کو کس طرح استعمال کرتا ہے</string>
     <string name="disclaimer_subtitle">احتساب اور ذمہ داری</string>

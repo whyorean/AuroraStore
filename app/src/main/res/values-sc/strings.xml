@@ -347,7 +347,6 @@
     <string name="app_links_desc">Permite a Aurora Store de abèrrere sos ligàmenes suportados</string>
     <string name="no_apps_available">Peruna aplicatzione a disponimentu</string>
     <string name="app_info_downloads">Iscarrigamentos</string>
-    <string name="action_skip">Brinca</string>
     <string name="onboarding_title_gsf">Cumpatibilidade de sas aplicatziones</string>
     <string name="onboarding_title_gsf_desc">Dipendèntzias chi mancant</string>
     <string name="onboarding_title_permissions">Permissos</string>
@@ -389,9 +388,6 @@
     <string name="manual_download_select_version">Seletziona una versione</string>
     <string name="manual_download_no_versions">Peruna versione connota agatada</string>
     <string name="manual_download_availability_warning">Unas cantas versiones podent no èssere a disponimentu pro s\'iscarrigamentu o non cumpatìbiles cun su dispositivu tuo.</string>
-    <string name="faqs_subtitle">Tenes preguntas? Agata sas rispostas</string>
-    <string name="source_code_title">Còdighe de orìgine</string>
-    <string name="source_code_subtitle">Iscoberi ite b\'at in intro</string>
     <string name="privacy_policy_title">Polìtica de riservadesa</string>
     <string name="privacy_policy_subtitle">Iscoberi comente Aurora Store imprea sos datos tuos</string>
     <string name="disclaimer_subtitle">Responsabilidade</string>

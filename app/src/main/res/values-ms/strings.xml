@@ -291,7 +291,6 @@
     <string name="app_links_desc">Benarkan Aurora Store untuk membuka pautan yang disokong</string>
     <string name="no_apps_available">Tiada apl tersedia</string>
     <string name="app_info_downloads">Muat turun</string>
-    <string name="action_skip">Langkau</string>
     <string name="onboarding_title_gsf">Keserasian apl</string>
     <string name="onboarding_title_gsf_desc">Komponen kebergantungan hilang</string>
     <string name="onboarding_title_permissions">Kebenaran</string>
@@ -329,9 +328,6 @@
     <string name="shizuku_installer_desc">Memerlukan Shizuku atau Sui, perlu ditetapkan dan diberi kebenaran</string>
     <string name="manual_download_hint">Masukkan kod versi yang anda ingin muat turun</string>
     <string name="manual_download_version_error">Kod versi hanya boleh mengandungi nombor (digit)</string>
-    <string name="faqs_subtitle">Ada soalan? Ketahui jawapannya</string>
-    <string name="source_code_title">Kod sumber</string>
-    <string name="source_code_subtitle">Lihat kandungan</string>
     <string name="privacy_policy_title">Dasar Privasi</string>
     <string name="privacy_policy_subtitle">Ketahui cara Aurora Store menggunakan data anda</string>
     <string name="disclaimer_subtitle">Ketelusan dan tanggungjawab</string>

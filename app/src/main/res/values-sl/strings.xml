@@ -244,8 +244,6 @@
     <string name="add_dispenser_summary">Dodaj dozirnik žetona v Aurora Store. Dozirnik žetona priskrbi podatke računa v Aurora Store, za anonimno prijavljanje.</string>
     <string name="remove_dispenser_summary">Ali želite odstraniti dozirnik \"<xliff:g id="url">%1$s</xliff:g>\"?</string>
     <string name="manual_download_hint">Vnesite kodo različice, ki jo želite prenesti</string>
-    <string name="source_code_title">Izvorna koda</string>
-    <string name="source_code_subtitle">Odkrijte, kaj se skriva znotraj</string>
     <string name="disclaimer_subtitle">Odgovornost</string>
     <string name="services_installer_subtitle">Namestitveni program za namestitve v ozadju</string>
     <string name="native_installer_subtitle">Namenski namestitveni program, na voljo na vseh napravah</string>
@@ -272,7 +270,6 @@
     <string name="root_installer_subtitle">Namestitveni program na podlagi lupine, z uporabo skrbniških dovoljenj</string>
     <string name="am_installer_subtitle">Odprtokodni upravitelj paketov z vsemi funkcijami</string>
     <string name="am_installer_desc">Zahteva upravitelja aplikacij, potrebuje adb/skrbniški način za namestitev, ko je miui optimizacija vlkopljena</string>
-    <string name="faqs_subtitle">Imate vprašanja? Najdite odgovore</string>
     <string name="pref_clear_device_owner_desc">To bo razveljavilo dovoljenje sejnega namestitvenega programa za tiho nameščanje aplikacije. Nadaljuj s čiščenjem lastništva naprave?</string>
     <string name="pref_clear_device_owner_summary">Odstrani Aurora Store kot aplikacijo lastnika naprave</string>
     <string name="check_updates">Preveri za posodobitve</string>

@@ -236,10 +236,7 @@
     <string name="am_installer_subtitle">Повнофункціональний менеджер пакунків із відкритим початковим кодом</string>
     <string name="am_installer_desc">Потребує Менеджера застосунків, для встановлення якого потрібен режим adb/root, якщо увімкнено оптимізації MIUI</string>
     <string name="manual_download_hint">Уведіть код версії, яку хочете завантажити</string>
-    <string name="faqs_subtitle">Маєте питання? Знайдіть відповіді</string>
-    <string name="source_code_subtitle">Дізнатися, що всередині</string>
     <string name="disclaimer_subtitle">Підзвітність та відповідальність</string>
-    <string name="source_code_title">Початковий код</string>
     <string name="privacy_policy_title">Політика приватності</string>
     <string name="privacy_policy_subtitle">Дізнатися, як Aurora Store використовує ваші дані</string>
     <string name="manage_account">Керувати обліковим записом</string>
@@ -367,7 +364,6 @@
     <string name="microg_installer_subtitle">Необхідно встановити супутній застосунок microG</string>
     <string name="microg_installer_desc">Допомагає обійти перевірку цілісності застосунків (тільки встановлювач)</string>
     <string name="loading">Триває завантаження</string>
-    <string name="action_skip">Пропустити</string>
     <string name="force_restart_snack">Перезапустити, щоб застосувати зміни?</string>
     <string name="preparing_to_download">Підготовка до завантаження</string>
     <string name="verifying_downloads">Перевірка завантажень</string>

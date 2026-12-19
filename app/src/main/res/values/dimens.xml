@@ -30,10 +30,6 @@
 
     <dimen name="review_height">200dp</dimen>
 
-    <dimen name="radius_small">8dp</dimen>
-    <dimen name="radius_medium">12dp</dimen>
-    <dimen name="radius_large">16dp</dimen>
-
     <dimen name="scroll_hint_padding">5dp</dimen>
     <dimen name="fab_clearance">88dp</dimen>
 </resources>

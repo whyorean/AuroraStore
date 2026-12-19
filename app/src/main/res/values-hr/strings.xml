@@ -265,11 +265,9 @@
     <string name="am_installer_subtitle">Potpuni upravljač paketa otvorenog koda</string>
     <string name="am_installer_desc">Zahtijeva „Upravljanje aplikacijama”. Za instalaciju je potreban je administratorski modus kada je MIUI optimizacija uključena</string>
     <string name="manual_download_hint">Upiši kod verzije koju želiš preuzeti</string>
-    <string name="source_code_subtitle">Saznaj što je unutra</string>
     <string name="notification_updates_available_desc_1">Dostupna je nova verzija za <xliff:g id="app_one_name">%1$s</xliff:g></string>
     <string name="failed_to_fetch_report">Dohvaćanje izvještaja o privatnosti nije uspjelo</string>
     <string name="shizuku_installer_subtitle">Korištenje API-ja sustava izravno s administratorskim pravima</string>
-    <string name="source_code_title">Izvorni kod</string>
     <string name="made_with_love">Izrađeno sa <xliff:g id="heart_emoji">%1$s</xliff:g> u Indiji</string>
     <string name="manage_account">Upravljaj tvojim računom</string>
     <string name="pref_install_mode_shizuku">Instalacija sa Shizuku</string>
@@ -283,7 +281,6 @@
         <item quantity="few"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> i još <xliff:g id="apps_count">%4$d</xliff:g></item>
         <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> i još <xliff:g id="apps_count">%4$d</xliff:g></item>
     </plurals>
-    <string name="faqs_subtitle">Imaš pitanja? Pronađi odgovore</string>
     <string name="privacy_policy_title">Politika privatnosti</string>
     <string name="notification_channel_export">Obavijest o izvozu aplikacija</string>
     <string name="notification_channel_install">Obavijest o instaliranjima</string>

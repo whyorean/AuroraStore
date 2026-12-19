@@ -9,20 +9,23 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.core.graphics.drawable.toBitmap
 import androidx.fragment.app.FragmentActivity
 import com.aurora.extensions.getPackageName
 import com.aurora.store.compose.navigation.NavigationToken.putScreen
 import com.aurora.store.compose.navigation.Screen
 import com.aurora.store.compose.theme.AuroraTheme
-import com.aurora.store.compose.ui.sheets.DeepLinkConfirmSheet
+import com.aurora.store.compose.ui.commons.DeepLinkConfirmDialog
+import com.aurora.store.compose.ui.commons.DeepLinkTarget
 import com.aurora.store.util.Preferences
 
 /**
  * Translucent trampoline that gates every external way into a listing: [Intent.ACTION_VIEW]
  * market:// and play.google.com links, shared links ([Intent.ACTION_SEND]) and
  * [Intent.ACTION_SHOW_APP_INFO]. These are the vector ads exploit to launch Aurora into a listing
- * without intent, so a Play Store-style confirmation sheet is shown floating over the launching
- * app before forwarding to [ComposeActivity], which honours only screens this app asked for.
+ * without intent, so a confirmation dialog is shown floating over the launching app before
+ * forwarding to [ComposeActivity], which honours only screens this app asked for.
  * When the user has opted out, or the intent doesn't resolve to a listing, it forwards
  * immediately without prompting.
  */
@@ -44,8 +47,8 @@ class DeepLinkConfirmActivity : FragmentActivity() {
         val referrerLabel = resolveReferrerLabel()
         setContent {
             AuroraTheme {
-                DeepLinkConfirmSheet(
-                    targetLabel = target.deepLinkLabel(),
+                DeepLinkConfirmDialog(
+                    target = target.deepLinkTarget(),
                     sourceLabel = referrerLabel,
                     onOpen = { forwardToAurora(target) },
                     onDismiss = { finish() }
@@ -97,23 +100,38 @@ class DeepLinkConfirmActivity : FragmentActivity() {
     }
 
     private fun forwardToAurora(target: Screen?) {
-        startActivity(
-            Intent(this, ComposeActivity::class.java).apply {
-                target?.let { putScreen(this@DeepLinkConfirmActivity, it) }
-                // Start ComposeActivity fresh so the parcel is honoured even when Aurora is already
-                // running; without this a reused instance keeps its current screen. Mirrors the
-                // deep-link PendingIntents in NotificationUtil.
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-            }
-        )
+        // Start ComposeActivity fresh so the parcel is honoured even when Aurora is already
+        // running; without this a reused instance keeps its current screen
+        val start = Intent(this, ComposeActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        }
+        if (target == null) {
+            startActivity(start)
+        } else {
+            val listing = Intent(this, ComposeActivity::class.java).putScreen(this, target)
+            startActivities(arrayOf(start, listing))
+        }
         finish()
     }
 
-    private fun Screen.deepLinkLabel(): String = when (this) {
-        is Screen.AppDetails -> packageName
-        is Screen.DevProfile -> developerId
-        is Screen.PublisherProfile -> publisherId
-        is Screen.Search -> getString(R.string.confirm_deeplink_search, query)
-        else -> ""
+    /** Read from the phone only: nothing is asked of Google Play before the user agrees. */
+    private fun Screen.deepLinkTarget(): DeepLinkTarget = when (this) {
+        is Screen.AppDetails -> installedApp(packageName) ?: DeepLinkTarget(title = packageName)
+        is Screen.DevProfile ->
+            DeepLinkTarget(title = getString(R.string.confirm_deeplink_developer, developerId))
+        is Screen.PublisherProfile ->
+            DeepLinkTarget(title = getString(R.string.confirm_deeplink_developer, publisherId))
+        is Screen.Search ->
+            DeepLinkTarget(title = getString(R.string.confirm_deeplink_search, query))
+        else -> DeepLinkTarget(title = "")
     }
+
+    private fun installedApp(packageName: String): DeepLinkTarget? = runCatching {
+        val info = packageManager.getApplicationInfo(packageName, 0)
+        DeepLinkTarget(
+            title = packageManager.getApplicationLabel(info).toString(),
+            id = packageName,
+            icon = packageManager.getApplicationIcon(info).toBitmap().asImageBitmap()
+        )
+    }.getOrNull()
 }

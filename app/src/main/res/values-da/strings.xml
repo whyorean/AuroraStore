@@ -200,7 +200,6 @@
     <string name="failed_to_generate_session">Kunne ikke generere session</string>
     <string name="pref_clear_device_owner_title">Ryd enhedens ejer</string>
     <string name="session_installer_desc">Anbefalet. Indbygget og understøtter alle Android-versioner</string>
-    <string name="source_code_title">Kildekode</string>
     <string name="privacy_policy_subtitle">Lær, hvordan Aurora Store bruger dine data</string>
     <string name="about_aurora_store_title">Om Aurora Store</string>
     <string name="about_aurora_store_subtitle">Lær mere om Aurora Store</string>
@@ -223,7 +222,6 @@
     <string name="details_no_favourites">Ingen favoritapps fundet</string>
     <string name="manual_download_hint">Indtast den versionskode, du vil hente</string>
     <string name="pref_install_mode_shizuku">Shizuku-installationsprogram</string>
-    <string name="faqs_subtitle">Har du spørgsmål? Find ud af svarene</string>
     <string name="server_maintenance">Serveren er nede grundet vedligeholdelse</string>
     <string name="menu">Menu</string>
     <string name="error">En fejl opstod!</string>
@@ -234,7 +232,6 @@
     <string name="pref_vending_version_title">Google Play-version</string>
     <string name="title_favourites_manager">Favoritapps</string>
     <string name="shizuku_installer_desc">Kræver Shizuku eller Sui; skal opsættes og have tilladelse</string>
-    <string name="source_code_subtitle">Find ud af, hvad der er indeni</string>
     <string name="native_installer_desc">Bedst egnet til enheder under Android 4.4</string>
     <string name="search_hint">Søg efter apps og spil</string>
     <string name="app_links_title">App-links</string>

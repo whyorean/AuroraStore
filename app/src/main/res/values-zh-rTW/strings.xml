@@ -227,7 +227,6 @@
     <string name="manage_account">管理你的帳戶</string>
     <string name="about_wiki_title">維基</string>
     <string name="session_login">請登入你的 Google Play 帳戶</string>
-    <string name="source_code_title">原始碼</string>
     <string name="session_installer_desc">推薦，內建並且支援所有 Android 版本</string>
     <string name="about_aurora_store_title">關於 Aurora 商店</string>
     <string name="toast_app_unavailable">應用程式不適用於你的裝置</string>
@@ -239,7 +238,6 @@
     <string name="shizuku_installer_subtitle">直接使用具有 adb/Root 權限的系統 API 進行操作</string>
     <string name="dhizuku_installer_subtitle">透過 Dhizuku 裝置所有者靜默安裝</string>
     <string name="manual_download_hint">輸入您想下載的版本代號</string>
-    <string name="faqs_subtitle">有疑問嗎？在這裡找到答案</string>
     <string name="action_favourite">最愛</string>
     <string name="details_no_favourites">未找到最愛的應用程式</string>
     <string name="title_favourites_manager">最愛的應用程式</string>
@@ -295,7 +293,6 @@
     <string name="notification_channel_install">安裝通知</string>
     <string name="checking_updates">正在檢查更新</string>
     <string name="no_apps_available">無應用程式可用</string>
-    <string name="source_code_subtitle">找出裡面有什麼</string>
     <string name="unable_to_open">無法打開應用程式</string>
     <string name="toast_black_import_failed">匯入黑名單失敗！</string>
     <string name="notification_channel_export">應用程式匯出通知</string>
@@ -364,7 +361,6 @@
     <string name="microg_installer_subtitle">需要安裝 microG 助手應用</string>
     <string name="microg_installer_desc">幫助繞過應用程式完整性（僅限安裝包）檢查</string>
     <string name="loading">正在加載</string>
-    <string name="action_skip">跳過</string>
     <string name="force_restart_snack">重新啟動以套用變更？</string>
     <string name="action_retry">重試</string>
     <string name="action_view_on_play">在 Play 商店中查看</string>

@@ -8,7 +8,6 @@ package com.aurora.store.compose.ui.dispenser
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
@@ -30,7 +29,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.aurora.store.R
 import com.aurora.store.viewmodel.dispenser.DispenserUrlProblem
 import com.aurora.store.viewmodel.dispenser.dispenserUrlProblem
@@ -87,7 +85,6 @@ fun InputDispenserDialog(
                     },
                     isError = error != null,
                     onValueChange = { url = it },
-                    shape = RoundedCornerShape(10.dp),
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Uri,

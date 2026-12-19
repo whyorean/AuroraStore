@@ -233,9 +233,6 @@
     <string name="shizuku_installer_subtitle">Utilizando APIs do sistema diretamente com privilégios de adb/root</string>
     <string name="session_installer_subtitle">Instalador baseado em sessão para APKs em pacote/divididos</string>
     <string name="session_installer_desc">Recomendado, é integrado e suporta todas as versões do Android</string>
-    <string name="faqs_subtitle">Tem dúvidas? Encontre as respostas</string>
-    <string name="source_code_title">Código-fonte</string>
-    <string name="source_code_subtitle">Descubra o que há por dentro</string>
     <string name="privacy_policy_title">Política de privacidade</string>
     <string name="disclaimer_subtitle">Responsabilização</string>
     <string name="privacy_policy_subtitle">Saiba mais sobre como a Aurora Store usa seus dados</string>
@@ -363,7 +360,6 @@
     <string name="microg_installer_subtitle">Requer que o app companheiro do microG esteja instalado</string>
     <string name="microg_installer_desc">Ajuda a burlar a checagem da Integridade do App (apenas o instalador)</string>
     <string name="loading">Carregando</string>
-    <string name="action_skip">Pular</string>
     <string name="force_restart_snack">Reiniciar para aplicar mudanças?</string>
     <string name="preparing_to_download">Preparando para baixar</string>
     <string name="verifying_downloads">Verificando downloads</string>

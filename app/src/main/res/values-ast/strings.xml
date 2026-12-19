@@ -177,7 +177,6 @@
     <string name="failed_generating_session">Failed to generate session, error code: <xliff:g id="status_code">%1$d</xliff:g></string>
     <string name="failed_to_fetch_report">Failed to fetch privacy report</string>
     <string name="manual_download_hint">Enter version code you wish to download</string>
-    <string name="source_code_subtitle">Descubri qué hai dientro</string>
     <string name="disclaimer_subtitle">Accountability and responsibility</string>
     <string name="action_import">Importar</string>
     <string name="pref_network_proxy_url">URL del proxy</string>
@@ -186,7 +185,6 @@
     <string name="notification_channel_install">Install notification</string>
     <string name="notification_channel_downloads">Downloads notification</string>
     <string name="toast_import_failed">Nun se pudo importar la configuración del preséu</string>
-    <string name="faqs_subtitle">¿Tienes entrugues? Atopa rempuestes</string>
     <string name="export_app_title">Esportador de ficheros</string>
     <string name="export_app_summary">Espera que se ta esportando\'l ficheru</string>
     <string name="export_app_summary_success">Successfully exported app bundle</string>
@@ -285,6 +283,5 @@
     <string name="check_updates">Check for updates</string>
     <string name="native_installer_subtitle">Intent based installer, available on all devices</string>
     <string name="shizuku_installer_desc">Requires Shizuku or Sui, needs to be setup and permission granted</string>
-    <string name="source_code_title">Códigu fonte</string>
     <string name="about_aurora_store_subtitle">Conoz más tocante a Aurora Store</string>
 </resources>

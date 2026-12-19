@@ -8,7 +8,6 @@ package com.aurora.store.compose.composable.app
 import android.text.format.DateUtils
 import android.text.format.Formatter
 import androidx.compose.foundation.layout.requiredSize
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -91,7 +90,7 @@ fun InstalledAppListItem(
             AsyncImage(
                 modifier = Modifier
                     .requiredSize(dimensionResource(R.dimen.icon_size_medium))
-                    .clip(RoundedCornerShape(dimensionResource(R.dimen.radius_medium))),
+                    .clip(MaterialTheme.shapes.medium),
                 model = ImageRequest.Builder(context)
                     .data(icon)
                     .crossfade(true)
