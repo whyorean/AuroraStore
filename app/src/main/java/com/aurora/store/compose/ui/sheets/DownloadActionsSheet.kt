@@ -73,6 +73,18 @@ fun DownloadActionsSheet(
                 }
             )
 
+            download.failureReason?.let { reason ->
+                Text(
+                    text = reason,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.padding(
+                        horizontal = dimensionResource(R.dimen.spacing_medium),
+                        vertical = dimensionResource(R.dimen.spacing_xsmall)
+                    )
+                )
+            }
+
             HorizontalDivider(
                 modifier = Modifier.padding(vertical = dimensionResource(R.dimen.spacing_xsmall))
             )

@@ -10,7 +10,6 @@
     <string name="title_spoof_manager">Správa spoofingu</string>
     <string name="title_settings">Nastavení</string>
     <string name="title_no_network">Žádná síť</string>
-    <string name="title_installer">Instalační program aplikace</string>
     <string name="title_installed">Nainstalováno</string>
     <string name="title_installation">Instalace</string>
     <string name="title_games">Hry</string>
@@ -137,7 +136,6 @@
     <string name="action_filter_rating">Hodnocení</string>
     <string name="action_filter_all">Vše</string>
     <string name="action_export">Exportovat</string>
-    <string name="action_copy">Kopírovat</string>
     <string name="action_close">Zavřít</string>
     <string name="action_clear">Vymazat</string>
     <string name="action_cancel">Zrušit</string>
@@ -231,7 +229,6 @@
     <string name="pref_updates_auto_off">Neaktualizovat automaticky aplikace</string>
     <string name="pref_updates_auto_install">Kontrolovat a automaticky instalovat dostupné aktualizace</string>
     <string name="action_request_analysis">Požádat o novou analýzu</string>
-    <string name="failed_apk_export">Nepodařilo se exportovat soubory APK</string>
     <string name="download_clear_finished">Vymazat dokončené</string>
     <string name="pref_updates_incompatible">Zobrazit aktualizace, které se nemusí povést</string>
     <string name="pref_updates_incompatible_desc">Zobrazit aktualizace pro nekompatibilní nebo zakázané aplikace, jejichž instalace může selhat.</string>
@@ -279,11 +276,9 @@
     <string name="toast_app_unavailable">Aplikace není dostupná pro vaše zařízení</string>
     <string name="details_no_favourites">Nenalezeny žádné oblíbené aplikace</string>
     <string name="title_favourites_manager">Oblíbené aplikace</string>
-    <string name="toast_fav_export_success">Oblíbené exportovány!</string>
     <string name="action_favourite">Oblíbené</string>
     <string name="toast_fav_import_failed">Nepodařilo se importovat oblíbené!</string>
     <string name="toast_fav_export_failed">Nepodařilo se exportovat oblíbené!</string>
-    <string name="toast_fav_import_success">Oblíbené importovány!</string>
     <string name="export_app_summary_success">Aplikační balíček úspěšně exportován</string>
     <string name="export_app_summary_fail">Nepodařilo se exportovat aplikační balíček</string>
     <string name="pref_network_proxy_url_message">Zadejte platnou adresu URL proxy, přes kterou budou směrována všechna data.</string>
@@ -501,13 +496,6 @@
     <string name="confirm_deeplink_sheet_title">Pokračovat do Obchodu Aurora?</string>
     <string name="confirm_deeplink_sheet_message">Externí aplikace se pokouší otevřít Obchod Aurora</string>
     <string name="confirm_deeplink_sheet_source">Otevřeno z aplikace %1$s</string>
-    <string name="title_install_favourites">Nainstalovat oblíbené?</string>
-    <plurals name="install_favourites_summary">
-        <item quantity="one">Tato možnost stáhne a nainstaluje %1$d aplikací.</item>
-        <item quantity="few">Tato možnost stáhne a nainstaluje %1$d aplikací.</item>
-        <item quantity="many">Tato možnost stáhne a nainstaluje %1$d aplikací.</item>
-        <item quantity="other">Tato možnost stáhne a nainstaluje %1$d aplikací.</item>
-    </plurals>
     <string name="install_favourites_warning">Pro každou aplikaci možná uvidíte vlastní dotaz na instalaci.</string>
     <string name="pref_ui_dynamic_color">Dynamické barvy</string>
     <string name="pref_ui_dynamic_color_desc">Použít barvy z vašeho pozadí. Vypněte pro použití barev značky Aurora.</string>

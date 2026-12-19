@@ -31,7 +31,6 @@
     <string name="about_xda_summary">토의나 제안 사항은 Aurora Store XDA 스레드를 참조하세요.</string>
     <string name="about_xda">XDA 포럼</string>
     <string name="action_cancel">취소</string>
-    <string name="action_copy">복사</string>
     <string name="action_clear">지우기</string>
     <string name="action_close">닫기</string>
     <string name="action_export">내보내기</string>
@@ -184,7 +183,6 @@
     <string name="check_connectivity">인터넷 연결 확인</string>
     <string name="login_rate_limited">로그인 속도 제한됨</string>
     <string name="server_unreachable">서버 접속 불가</string>
-    <string name="failed_apk_export">APK 내보내기 실패</string>
     <string name="access_denied_using_vpn">접근 거부됨! VPN 또는 Tor를 사용하고 있습니까?</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> 와 <xliff:g id="app_two_name">%2$s</xliff:g></string>
     <string name="failed_to_fetch_report">개인정보 보호 보고서를 가져오지 못함</string>
@@ -196,7 +194,6 @@
     <string name="tab_top_paid">인기 유료</string>
     <string name="tab_trending">인기 급상승</string>
     <string name="title_settings">설정</string>
-    <string name="title_installer">앱 설치 프로그램</string>
     <string name="notification_channel_updates">업데이트 알림</string>
     <string name="server_maintenance">유지보수를 위해 서버 점검 중</string>
     <plurals name="notification_updates_available">
@@ -267,7 +264,6 @@
     <string name="toast_fav_import_failed">즐겨찾기 가져오기 실패!</string>
     <string name="details_data_safety_subtitle">개발자가 밝힌 개인정보 보호 및 보안 정책</string>
     <string name="filter_latest">최신</string>
-    <string name="toast_fav_export_success">즐겨찾기 내보내기 완료!</string>
     <string name="toast_black_export_failed">블랙리스트 내보내기 실패!</string>
     <string name="available_spoof">사용 가능</string>
     <string name="details_no_favourites">즐겨찾는 앱을 찾을 수 없음</string>
@@ -292,7 +288,6 @@
     <string name="remove_dispenser_title">디스펜서를 제거할까요?</string>
     <string name="add">추가</string>
     <string name="about_aurora_store_subtitle">Aurora Store에 대해 자세히 알아보기</string>
-    <string name="toast_fav_import_success">즐겨찾기 가져오기 완료!</string>
     <string name="notification_channel_downloads">다운로드 알림</string>
     <string name="notification_channel_export">앱 내보내기 알림</string>
     <string name="item_optional">선택</string>
@@ -485,10 +480,6 @@
     <string name="installer_fallback_session">선택한 설치 프로그램을 사용할 수 없어, 대신 기본 설치 프로그램을 사용합니다.</string>
     <string name="updates_approval_header">업데이트에 승인 필요</string>
     <string name="updates_approval_desc">Aurora에서 설치한 앱이 아닙니다. 업데이트하면 앱 업데이트 권한을 이전하는 알림을 받게 됩니다.</string>
-    <string name="title_install_favourites">즐겨찾는 앱을 설치할까요?</string>
-    <plurals name="install_favourites_summary">
-        <item quantity="other">앱 %1$d개를 다운로드하고 설치합니다.</item>
-    </plurals>
     <string name="install_favourites_warning">각 앱마다 별도의 설치 화면이 표시될 수 있습니다.</string>
     <string name="updates_ignored_header">무시</string>
     <string name="action_ignore_all">모든 업데이트 무시</string>

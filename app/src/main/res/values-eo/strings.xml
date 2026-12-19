@@ -20,7 +20,6 @@
     <string name="action_filter_rating">Taksoj</string>
     <string name="action_filter_all">Ĉiuj</string>
     <string name="action_export">Elporti</string>
-    <string name="action_copy">Kopii</string>
     <string name="action_close">Fermi</string>
     <string name="action_cancel">Nuligi</string>
     <string name="action_back">Reen</string>
@@ -99,7 +98,6 @@
     <string name="title_device">Aparato</string>
     <string name="title_games">Ludoj</string>
     <string name="title_installation">Instalado</string>
-    <string name="title_installer">Apinstalilo</string>
     <string name="title_no_network">Sen reto</string>
     <string name="title_updates">Ĝisdatigoj</string>
     <string name="title_manual_download">Mana elŝuto</string>
@@ -235,10 +233,8 @@
     <string name="search_hint">Serĉi apojn kaj ludojn</string>
     <string name="tab_top_paid">Pagendaj</string>
     <string name="details_no_favourites">Neniuj preferataj apoj trovitaj</string>
-    <string name="toast_fav_export_success">Preferatoj eksportitaj!</string>
     <string name="toast_fav_export_failed">Eksportado de la preferatoj fiaskis!</string>
     <string name="toast_fav_import_failed">Importado de la preferatoj fiaskis!</string>
-    <string name="toast_fav_import_success">Preferatoj importitaj!</string>
     <string name="failed_generating_session">Seancon generado fiaskis, erorkodaĵo: <xliff:g id="status_code">%1$d</xliff:g></string>
     <string name="pref_clear_device_owner_title">Aparatpropulon elviŝi</string>
     <string name="manage_account">Administri vian konton</string>
@@ -246,7 +242,6 @@
     <string name="shizuku_installer_subtitle">Uzas sistemajn APIjn rekte per abd/ĉefuzantaj privilegioj</string>
     <string name="add">Aldoni</string>
     <string name="details_ratings_title_hint">Recenzon titolo</string>
-    <string name="failed_apk_export">APKjn eksportado fiaskis</string>
     <string name="force_restart_summary">La restarto de Aurora Store estas necesa por apliki la nove ŝanĝitajn agordojn</string>
     <string name="am_installer_desc">Necesigas App Manager, bezonas adb/ĉefuzantan moduson por instali kiam MIUI-optimumigo estas enŝalta</string>
     <string name="pref_clear_device_owner_summary">Eksigi Aurora Store je aparatpropula apo</string>

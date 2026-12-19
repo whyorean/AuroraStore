@@ -17,7 +17,6 @@
     <string name="action_filter_rating">Αξιολογήσεις</string>
     <string name="action_filter_all">Όλα</string>
     <string name="action_export">Εξαγωγή</string>
-    <string name="action_copy">Αντιγραφή</string>
     <string name="action_close">Κλείσιμο</string>
     <string name="action_clear">Εκκαθάριση</string>
     <string name="action_cancel">Ακύρωση</string>
@@ -133,7 +132,6 @@
     <string name="title_device">Συσκευή</string>
     <string name="title_installed">Εγκατεστημένες</string>
     <string name="title_account_manager">Λογαριασμοί</string>
-    <string name="title_installer">Εγκαταστάτης εφαρμογής</string>
     <string name="pref_install_mode_services">Υπηρεσίες Aurora (Απαρχαιωμένο)</string>
     <string name="tab_for_you">Για εσάς</string>
     <string name="pref_common_extra">Πρόσθετα</string>
@@ -229,7 +227,6 @@
     <string name="root_installer_desc">Απαιτεί δικαιώματα root/superuser, υποστηρίζει όλες τις εκδόσεις Android.</string>
     <string name="failed_to_generate_session">Δεν μπορεί να δημιουργηθεί συνεδρία</string>
     <string name="app_links_desc">Επιτρέπεται το Aurora Store να ανοίγει συνδέσμους που υποστηρίζονται</string>
-    <string name="failed_apk_export">Αποτυχία εξαγωγής APKs</string>
     <string name="faqs_subtitle">Έχετε ερωτήσεις; Βρείτε τις απαντήσεις</string>
     <string name="manual_download_hint">Εισάγετε τον κωδικό έκδοσης που θέλετε να κατεβάσετε</string>
     <string name="privacy_policy_title">Πολιτική απορρήτου</string>
@@ -279,8 +276,6 @@
     <string name="add_dispenser_hint">Διανομέας URL</string>
     <string name="toast_fav_import_failed">Αποτυχία εισαγωγής αγαπημένων!</string>
     <string name="toast_fav_export_failed">Αποτυχία εξαγωγής αγαπημένων!</string>
-    <string name="toast_fav_import_success">Τα αγαπημένα εισήχθησαν!</string>
-    <string name="toast_fav_export_success">Τα αγαπημένα εξήχθησαν!</string>
     <string name="export_app_summary_success">Επιτυχής εξαγωγή πακέτου app</string>
     <string name="export_app_summary_fail">Αποτυχία εξαγωγής πακέτου εφαρμογής</string>
     <string name="check_updates">Έλεγχος για ενημερώσεις</string>

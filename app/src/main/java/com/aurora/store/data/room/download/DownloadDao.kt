@@ -22,8 +22,21 @@ interface DownloadDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(download: Download)
 
-    @Query("UPDATE download SET downloadStatus=:downloadStatus WHERE packageName=:packageName")
+    @Query(
+        "UPDATE download SET downloadStatus=:downloadStatus, failureReason=NULL " +
+            "WHERE packageName=:packageName"
+    )
     suspend fun updateStatus(packageName: String, downloadStatus: DownloadStatus)
+
+    @Query(
+        "UPDATE download SET downloadStatus=:downloadStatus, failureReason=:reason " +
+            "WHERE packageName=:packageName"
+    )
+    suspend fun updateStatusFailed(
+        packageName: String,
+        downloadStatus: DownloadStatus,
+        reason: String?
+    )
 
     @Query("UPDATE download SET fileList=:fileList WHERE packageName=:packageName")
     suspend fun updateFiles(packageName: String, fileList: List<AppFile>)

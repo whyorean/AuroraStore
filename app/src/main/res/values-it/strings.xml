@@ -27,7 +27,6 @@
     <string name="download_completed">Scaricamento completato</string>
     <string name="download_canceled">Annullato/i</string>
     <string name="download_cancel_all">Annulla tutti</string>
-    <string name="title_installer">Installatore delle app</string>
     <string name="title_apps_games">Le mie app e i miei giochi</string>
     <string name="title_apps">App</string>
     <string name="pref_filter_fdroid_title">Escludi le app provenienti da F-Droid</string>
@@ -84,7 +83,6 @@
     <string name="action_filter_rating">Valutazioni</string>
     <string name="action_filter_all">Tutto</string>
     <string name="action_export">Esporta</string>
-    <string name="action_copy">Copia</string>
     <string name="action_close">Chiudi</string>
     <string name="action_clear">Cancella</string>
     <string name="action_cancel">Annulla</string>
@@ -229,7 +227,6 @@
     <string name="pref_updates_auto_off">Non aggiornare le app automaticamente</string>
     <string name="pref_updates_auto_install">Controlla e installa gli aggiornamenti disponibili automaticamente</string>
     <string name="action_request_analysis">Richiedi nuova analisi</string>
-    <string name="failed_apk_export">Esportazioni degli APK fallita</string>
     <string name="download_clear_finished">Rimuovi completati</string>
     <string name="pref_updates_incompatible">Mostra aggiornamenti che potrebbero fallire</string>
     <string name="pref_updates_incompatible_desc">Mostra gli aggiornamenti per le app incompatibili o disabilitate che potrebbero non essere installabili.</string>
@@ -282,10 +279,8 @@
     <string name="onboarding_permission_installer_legacy_desc">Consenti l\'installazione di app da fonti sconosciute</string>
     <string name="item_required">Obbligatorio</string>
     <string name="item_optional">Opzionale</string>
-    <string name="toast_fav_export_success">Preferiti esportati!</string>
     <string name="toast_fav_import_failed">Importazione dei preferiti fallita!</string>
     <string name="toast_fav_export_failed">Esportazione dei preferiti fallita!</string>
-    <string name="toast_fav_import_success">Preferiti importati!</string>
     <string name="details_no_favourites">Nessuna app preferita trovata</string>
     <string name="pref_network_proxy_url_message">Inserisci un URL proxy valido per passare tutti i dati tramite il proxy.</string>
     <string name="export_app_title">Esportazione file</string>
@@ -569,12 +564,6 @@
     <string name="insufficient_storage_title">Non abbastanza spazio</string>
     <string name="insufficient_storage_desc">%1$s ha bisogno di %2$s, ma lo spazio disponibile è %3$s.</string>
     <string name="insufficient_storage_hint">Libera %1$s e riprova.</string>
-    <string name="title_install_favourites">Installare i preferiti?</string>
-    <plurals name="install_favourites_summary">
-        <item quantity="one">Questo scaricherà e installerà %1$d app.</item>
-        <item quantity="many">Questo scaricherà e installerà %1$d app.</item>
-        <item quantity="other">Questo scaricherà e installerà %1$d app.</item>
-    </plurals>
     <string name="pref_notification_progress">Mostra i progressi dello scaricamento</string>
     <string name="pref_notification_progress_desc">Mostra i progressi dettagliati durante lo scaricamento e l\'aggiornamento delle app. Quando è spento, una singola notifica silenziosa mantiene lo scaricamento in esecuzione in sottofondo.</string>
     <string name="permission_new">Nuovo</string>

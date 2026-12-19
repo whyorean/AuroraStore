@@ -30,10 +30,11 @@ class DownloadActionTest {
     }
 
     @Test
-    fun failedAndCancelledCanBeRetried() {
+    fun failedAndCancelledOfferRetryFirst() {
         listOf(DownloadStatus.FAILED, DownloadStatus.CANCELLED).forEach {
             assertThat(downloadActions(it))
-                .containsExactly(DownloadAction.CLEAR, DownloadAction.RETRY)
+                .containsExactly(DownloadAction.RETRY, DownloadAction.CLEAR)
+                .inOrder()
         }
     }
 

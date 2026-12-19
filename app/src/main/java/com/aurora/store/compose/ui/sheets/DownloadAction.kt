@@ -14,8 +14,8 @@ private val inProgress =
     DownloadStatus.running + DownloadStatus.VERIFYING + DownloadStatus.INSTALLING
 
 internal fun downloadActions(status: DownloadStatus): List<DownloadAction> = buildList {
-    add(if (status in inProgress) DownloadAction.CANCEL else DownloadAction.CLEAR)
     if (status == DownloadStatus.FAILED || status == DownloadStatus.CANCELLED) {
         add(DownloadAction.RETRY)
     }
+    add(if (status in inProgress) DownloadAction.CANCEL else DownloadAction.CLEAR)
 }

@@ -27,7 +27,6 @@
     <string name="title_updates">Atualizações</string>
     <string name="title_settings">Configurações</string>
     <string name="title_no_network">Sem rede</string>
-    <string name="title_installer">Instalador de apps</string>
     <string name="title_installed">Instalados</string>
     <string name="title_installation">Instalação</string>
     <string name="title_games">Jogos</string>
@@ -118,7 +117,6 @@
     <string name="action_finish">Concluir</string>
     <string name="action_filter_rating">Avaliações</string>
     <string name="action_filter_all">Qualquer</string>
-    <string name="action_copy">Copiar</string>
     <string name="action_close">Fechar</string>
     <string name="action_clear">Limpar</string>
     <string name="action_cancel">Cancelar</string>
@@ -229,7 +227,6 @@
     <string name="pref_updates_auto_off">Não atualizar os apps automaticamente</string>
     <string name="pref_updates_auto_install">Verificar se há atualizações disponíveis e instalá-las automaticamente</string>
     <string name="action_request_analysis">Solicitar uma nova análise</string>
-    <string name="failed_apk_export">Falha ao exportar APKs</string>
     <string name="pref_updates_incompatible">Mostrar atualizações que podem falhar</string>
     <string name="pref_updates_incompatible_desc">Exibir atualizações de apps incompatíveis ou desativados que podem falhar ao instalar.</string>
     <string name="download_clear_finished">Limpar concluídos</string>
@@ -279,9 +276,7 @@
     <string name="details_no_favourites">Não há apps curtidos</string>
     <string name="title_favourites_manager">Apps curtidos</string>
     <string name="action_favourite">Curtir</string>
-    <string name="toast_fav_export_success">Favoritos exportados!</string>
     <string name="toast_fav_export_failed">Falha ao exportar os favoritos!</string>
-    <string name="toast_fav_import_success">Curtidos importados!</string>
     <string name="export_app_summary_success">Pacote de aplicativo exportado com sucesso</string>
     <string name="export_app_summary_fail">Falha ao exportar o pacote de app</string>
     <string name="pref_network_proxy_url_message">Digite uma URL de proxy válida para passar todo o tráfego pela proxy.</string>
@@ -494,12 +489,6 @@
     <string name="confirm_deeplink_sheet_title">Continuar na Aurora Store?</string>
     <string name="confirm_deeplink_sheet_message">Um app externo quer abrir a Aurora Store</string>
     <string name="confirm_deeplink_sheet_source">Aberto por %1$s</string>
-    <string name="title_install_favourites">Instalar favoritos?</string>
-    <plurals name="install_favourites_summary">
-        <item quantity="one">Fazer isso baixará e instalará %1$d apps.</item>
-        <item quantity="many">Fazer isso baixará e instalará %1$d apps.</item>
-        <item quantity="other">Fazer isso baixará e instalará %1$d apps.</item>
-    </plurals>
     <string name="install_favourites_warning">Você pode ver pedidos de instalação para cada app.</string>
     <string name="pref_ui_dynamic_color">Cores dinâmicas</string>
     <string name="pref_ui_dynamic_color_desc">Usar cores do seu plano de fundo. Desative para usar a paleta de cores da marca da Aurora.</string>

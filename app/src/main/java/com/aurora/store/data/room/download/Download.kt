@@ -47,7 +47,8 @@ data class Download(
     val downloadedAt: Long = 0,
     val requiresGMS: Boolean = false,
     @ColumnInfo(defaultValue = "0")
-    val isAutomatic: Boolean = false
+    val isAutomatic: Boolean = false,
+    val failureReason: String? = null
 ) : Parcelable {
     val isFinished get() = status in DownloadStatus.finished
     val isRunning get() = status in DownloadStatus.running

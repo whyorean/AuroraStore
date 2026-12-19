@@ -10,7 +10,6 @@
     <string name="details_dev_website">Situs web</string>
     <string name="details_dev_email">Surel</string>
     <string name="action_export">Ekspor</string>
-    <string name="action_copy">Salin</string>
     <string name="action_close">Tutup</string>
     <string name="action_clear">Hapus</string>
     <string name="action_cancel">Batalkan</string>
@@ -64,7 +63,6 @@
     <string name="title_spoof_manager">Pengelola pemalsuan</string>
     <string name="title_settings">Pengaturan</string>
     <string name="title_no_network">Tidak ada jaringan</string>
-    <string name="title_installer">Pemasang aplikasi</string>
     <string name="title_installed">Terpasang</string>
     <string name="title_installation">Pemasangan</string>
     <string name="title_games">Permainan</string>
@@ -250,7 +248,6 @@
     <string name="about_aurora_store_title">Tentang Aurora Store</string>
     <string name="about_aurora_store_subtitle">Pelajari lebih lanjut tentang Aurora Store</string>
     <string name="pref_updates_incompatible">Tampilkan pembaruan yang mungkin gagal</string>
-    <string name="failed_apk_export">Gagal mengekspor APK</string>
     <string name="session_installer_subtitle">Pemasang berbasis sesi untuk APK dipaketkan/terpisah</string>
     <string name="session_installer_desc">Direkomendasikan, sudah terpasang dan mendukung semua versi Android</string>
     <string name="root_installer_subtitle">Pemasang berbasis shell menggunakan izin root</string>
@@ -271,8 +268,6 @@
     <string name="add_dispenser_hint">URL Dispenser</string>
     <string name="toast_fav_import_failed">Gagal mengimpor favorit!</string>
     <string name="toast_fav_export_failed">Gagal mengekspor favorit!</string>
-    <string name="toast_fav_import_success">Favorit diimpor!</string>
-    <string name="toast_fav_export_success">Favorit diekspor!</string>
     <string name="native_installer_subtitle">Pemasang berbasis intent, tersedia di semua perangkat</string>
     <string name="pref_clear_device_owner_summary">Hapus Aurora Store sebagai aplikasi pemilik perangkat</string>
     <string name="export_app_summary_success">Berhasil mengekspor paket aplikasi</string>
@@ -463,10 +458,6 @@
     <string name="notification_group_alerts">Peringatan</string>
     <string name="pref_self_update">Pembaruan mandiri</string>
     <string name="pref_self_update_desc">Tawarkan build Aurora Store terbaru di tab Pembaruan.</string>
-    <string name="title_install_favourites">Instal favorit?</string>
-    <plurals name="install_favourites_summary">
-        <item quantity="other">Ini akan mengunduh dan menginstal %1$d aplikasi.</item>
-    </plurals>
     <string name="install_favourites_warning">Anda mungkin akan melihat prompt instalasi terpisah untuk setiap aplikasi.</string>
     <string name="title_notifications">Notifikasi</string>
     <string name="pref_notification_progress">Tampilkan progres unduhan</string>

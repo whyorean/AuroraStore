@@ -6,7 +6,6 @@
 package com.aurora.store.compose.ui.accounts
 
 import android.accounts.AccountManager
-import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
@@ -63,6 +62,8 @@ import com.aurora.store.R
 import com.aurora.store.compose.composable.AccountListItem
 import com.aurora.store.compose.composable.SectionHeader
 import com.aurora.store.compose.composable.TopAppBar
+import com.aurora.store.compose.composition.LocalMessenger
+import com.aurora.store.compose.composition.MessengerHost
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.compose.ui.commons.LoadingDialog
@@ -82,6 +83,7 @@ fun AccountsScreen(
 ) {
     val context = LocalContext.current
     val resources = LocalResources.current
+    val messenger = LocalMessenger.current
     val accounts by viewModel.accounts.collectAsStateWithLifecycle()
     var showAddSheet by remember { mutableStateOf(false) }
     var selectedAccount by remember { mutableStateOf<Account?>(null) }
@@ -104,11 +106,7 @@ fun AccountsScreen(
             accountName.isNullOrBlank() -> isAddingAccount = false
             accounts.any { it.email.equals(accountName, ignoreCase = true) } -> {
                 isAddingAccount = false
-                Toast.makeText(
-                    context,
-                    resources.getString(R.string.account_exists),
-                    Toast.LENGTH_SHORT
-                ).show()
+                messenger.show(resources.getString(R.string.account_exists))
             }
             else -> viewModel.addSystemAccount(accountName)
         }
@@ -120,11 +118,7 @@ fun AccountsScreen(
                 RestartUtil.restart(context)
             } else {
                 isSwitchingDefault = false
-                Toast.makeText(
-                    context,
-                    resources.getString(R.string.account_switch_failed),
-                    Toast.LENGTH_SHORT
-                ).show()
+                messenger.show(resources.getString(R.string.account_switch_failed))
             }
         }
     }
@@ -141,13 +135,7 @@ fun AccountsScreen(
     LaunchedEffect(Unit) {
         viewModel.addResult.collect { added ->
             isAddingAccount = false
-            if (!added) {
-                Toast.makeText(
-                    context,
-                    resources.getString(R.string.account_add_failed),
-                    Toast.LENGTH_SHORT
-                ).show()
-            }
+            if (!added) messenger.show(resources.getString(R.string.account_add_failed))
         }
     }
 
@@ -163,7 +151,7 @@ fun AccountsScreen(
                     failures
                 )
             }
-            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+            messenger.show(message)
         }
     }
 
@@ -363,6 +351,7 @@ private fun ScreenContent(
     onRefreshAll: () -> Unit = {}
 ) {
     Scaffold(
+        snackbarHost = { MessengerHost() },
         topBar = {
             TopAppBar(
                 title = stringResource(R.string.title_account_manager),

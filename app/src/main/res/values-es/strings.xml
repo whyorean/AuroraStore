@@ -5,7 +5,6 @@
     <string name="title_spoof_manager">Gestor de suplantación de dispositivo</string>
     <string name="title_settings">Ajustes</string>
     <string name="title_no_network">Sin conexión</string>
-    <string name="title_installer">Instalador de apps</string>
     <string name="title_installed">Instalado</string>
     <string name="title_installation">Instalación</string>
     <string name="title_games">Juegos</string>
@@ -130,7 +129,6 @@
     <string name="action_filter_rating">Valoraciones</string>
     <string name="action_filter_all">Todo</string>
     <string name="action_export">Exportar</string>
-    <string name="action_copy">Copiar</string>
     <string name="action_close">Cerrar</string>
     <string name="action_clear">Limpiar</string>
     <string name="action_cancel">Cancelar</string>
@@ -229,7 +227,6 @@
     <string name="pref_updates_auto_off">No actualizar automáticamente las aplicaciones</string>
     <string name="pref_updates_auto_install">Comprobar e instalar actualizaciones disponibles automáticamente</string>
     <string name="action_request_analysis">Solicitar un nuevo análisis</string>
-    <string name="failed_apk_export">Error al exportar los APKs</string>
     <string name="download_clear_finished">Limpiar lo finalizado</string>
     <string name="pref_updates_incompatible">Mostrar actualizaciones que podrían fallar</string>
     <string name="pref_updates_incompatible_desc">Mostrar actualizaciones de aplicaciones incompatibles o deshabilitadas que podrían fallar al instalarse.</string>
@@ -276,8 +273,6 @@
     <string name="session_login">Por favor, inicia sesión con tu cuenta de Google Play</string>
     <string name="toast_app_unavailable">Aplicación no disponible para tu dispositivo</string>
     <string name="toast_fav_export_failed">¡Error al exportar favoritos!</string>
-    <string name="toast_fav_import_success">¡Favoritos importados!</string>
-    <string name="toast_fav_export_success">¡Favoritos exportados!</string>
     <string name="export_app_summary_success">El paquete de aplicaciones se ha exportado correctamente</string>
     <string name="export_app_summary_fail">Error al exportar el paquete de aplicaciones</string>
     <string name="action_favourite">Favorita</string>
@@ -494,12 +489,6 @@
     <string name="confirm_deeplink_sheet_title">¿Continuar a Aurora Store?</string>
     <string name="confirm_deeplink_sheet_message">Una aplicación externa quiere abrir Aurora Store</string>
     <string name="confirm_deeplink_sheet_source">Abierto desde %1$s</string>
-    <string name="title_install_favourites">¿Instalar favoritos?</string>
-    <plurals name="install_favourites_summary">
-        <item quantity="one">Esto descargará e instalará %1$d aplicaciones.</item>
-        <item quantity="many">Esto descargará e instalará %1$d aplicaciones.</item>
-        <item quantity="other">Esto descargará e instalará %1$d aplicaciones.</item>
-    </plurals>
     <string name="install_favourites_warning">Es posible que veas un aviso de instalación por separado para cada aplicación.</string>
     <string name="pref_ui_dynamic_color">Colores dinámicos</string>
     <string name="pref_ui_dynamic_color_desc">Usar los colores de tu fondo de pantalla. Desactívalo para usar la paleta de marca de Aurora.</string>

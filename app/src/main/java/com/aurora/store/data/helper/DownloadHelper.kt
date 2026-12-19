@@ -23,6 +23,7 @@ import com.aurora.store.AuroraApp
 import com.aurora.store.data.AccountRepository
 import com.aurora.store.data.event.InstallerEvent
 import com.aurora.store.data.installer.AppInstaller
+import com.aurora.store.data.model.DownloadGroup
 import com.aurora.store.data.model.DownloadSortBy
 import com.aurora.store.data.model.DownloadStatus
 import com.aurora.store.data.room.download.Download
@@ -96,8 +97,13 @@ class DownloadHelper @Inject constructor(
             DownloadSortBy.SIZE -> "size"
         }
         val direction = if (ascending) "ASC" else "DESC"
+        // Grouped first, so work in progress stays on top whatever the sort, and the list's
+        // section headers each appear once
+        val group = DownloadGroup.sqlOrder("downloadStatus")
         return downloadDao.pagedDownloads(
-            SimpleSQLiteQuery("SELECT * FROM download ORDER BY $column $direction, packageName")
+            SimpleSQLiteQuery(
+                "SELECT * FROM download ORDER BY $group, $column $direction, packageName"
+            )
         )
     }
 
@@ -218,13 +224,14 @@ class DownloadHelper @Inject constructor(
                         DownloadStatus.AWAITING_INSTALL
                     )
                 ) {
-                    downloadDao.updateStatus(
+                    downloadDao.updateStatusFailed(
                         event.packageName,
                         if (existing.hasDownloadedFiles(context)) {
                             DownloadStatus.AWAITING_INSTALL
                         } else {
                             DownloadStatus.COMPLETED
-                        }
+                        },
+                        event.error?.takeUnless { event.cancelled }
                     )
                 }
 
@@ -313,6 +320,8 @@ class DownloadHelper @Inject constructor(
         if (existing != null && download.isSameBuild(existing)) {
             if (existing.canInstall(context)) {
                 Log.i(TAG, "${download.packageName} already downloaded, installing directly")
+                // Same status on purpose: this clears the last attempt's failure reason
+                downloadDao.updateStatus(existing.packageName, existing.status)
                 // Staging copies every APK and the root probe blocks: keep it off the caller's
                 // thread, which is the main one when this comes from a view model.
                 withContext(Dispatchers.IO) {
@@ -372,6 +381,7 @@ class DownloadHelper @Inject constructor(
             return false
         }
         Log.i(TAG, "Re-triggering install for $packageName")
+        downloadDao.updateStatus(packageName, existing.status)
         NotificationUtil.clearAppNotification(context, packageName)
         return withContext(Dispatchers.IO) {
             runCatching {

@@ -39,7 +39,6 @@
     <string name="title_games">Žaidimai</string>
     <string name="title_installation">Įdiegimas</string>
     <string name="title_installed">Įdiegta</string>
-    <string name="title_installer">Programėlių diegimo programėlė</string>
     <string name="title_settings">Nustatymai</string>
     <string name="title_updates">Atnaujinimai</string>
     <string name="title_manual_download">Rankinis atsiuntimas</string>
@@ -53,7 +52,6 @@
     <string name="app_updater_service_notif_text">Įgalina foninį programėlių atsisiuntimą</string>
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
     <string name="action_close">Užverti</string>
-    <string name="action_copy">Kopijuoti</string>
     <string name="pref_ui_title">Tinkinimas</string>
     <string name="action_clear">Išvalyti</string>
     <string name="action_later">Vėliau</string>
@@ -224,8 +222,6 @@
     <string name="about_aurora_store_title">Apie Aurora Store</string>
     <string name="about_aurora_store_subtitle">Sužinokite daugiau apie Aurora Store</string>
     <string name="toast_fav_export_failed">Nepavyko eksportuoti mėgstamų!</string>
-    <string name="toast_fav_import_success">Mėgstamos importuotos!</string>
-    <string name="toast_fav_export_success">Mėgstamos eksportuotos!</string>
     <string name="force_restart_title">Paleisti Aurora Store iš naujo</string>
     <string name="pref_updates_incompatible_desc">Rodyti nesuderinamų ar išjungtų programėlių atnaujinimus, kurių gali nepavykti įdiegti</string>
     <string name="am_installer_subtitle">Visiškai parengta atvirojo kodo paketų tvarkytuvė</string>
@@ -247,7 +243,6 @@
     <string name="onboarding_permission_doze_desc">Leisti Aurora Store atsisiųsti ir atnaujinti programėles fone</string>
     <string name="app_links_desc">Leisti Aurora Store atverti palaikomas nuorodas</string>
     <string name="app_links_title">Nuorodos į programėles</string>
-    <string name="failed_apk_export">Nepavyko eksportuoti APK paketų</string>
     <string name="native_installer_desc">Geriausiai tinka įrenginiams naudojantiems „Android 4.4“ ir senesnę versiją</string>
     <string name="services_installer_subtitle">Foninių įdiegimų diegimo programa</string>
     <string name="download_clear_finished">Išvalyti užbaigtus</string>

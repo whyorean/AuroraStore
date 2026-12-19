@@ -34,7 +34,6 @@
     <string name="title_spoof_manager">Gerir disfarce</string>
     <string name="title_settings">Definições</string>
     <string name="title_no_network">Sem rede</string>
-    <string name="title_installer">Instalador de apps</string>
     <string name="title_installed">Instaladas</string>
     <string name="title_installation">Instalação</string>
     <string name="title_games">Jogos</string>
@@ -159,7 +158,6 @@
     <string name="action_finish">Terminar</string>
     <string name="action_filter_all">Tudo</string>
     <string name="action_export">Exportar</string>
-    <string name="action_copy">Copiar</string>
     <string name="action_close">Fechar</string>
     <string name="action_clear">Limpar</string>
     <string name="action_cancel">Cancelar</string>
@@ -229,7 +227,6 @@
     <string name="pref_updates_auto_install">Verificar e instalar atualizações disponíveis automaticamente</string>
     <string name="pref_updates_auto_off">Não atualizar automaticamente as aplicações</string>
     <string name="action_request_analysis">Requisitar nova análise</string>
-    <string name="failed_apk_export">Falha ao exportar APK</string>
     <string name="pref_updates_incompatible">Mostrar atualizações que possam falhar</string>
     <string name="action_home_screen">Adicionar ao ecrã inicial</string>
     <string name="download_clear_finished">Limpeza efetuada</string>
@@ -280,7 +277,6 @@
     <string name="title_favourites_manager">Apps curtidos</string>
     <string name="item_required">Obrigatório</string>
     <string name="item_optional">Opcional</string>
-    <string name="toast_fav_export_success">Favoritos exportados!</string>
     <string name="export_app_summary_success">Pacote de aplicações exportado com êxito</string>
     <string name="export_app_summary_fail">Não foi possível exportar o pacote de aplicações</string>
     <string name="details_no_favourites">Não foram encontradas aplicações favoritas</string>
@@ -288,7 +284,6 @@
     <string name="about_aurora_store_subtitle">Saiba mais sobre a Loja Aurora</string>
     <string name="toast_fav_import_failed">Falha na importação dos favoritos!</string>
     <string name="toast_fav_export_failed">Falha na exportação dos favoritos!</string>
-    <string name="toast_fav_import_success">Favoritos importados!</string>
     <string name="export_app_title">Exportador de ficheiro</string>
     <string name="export_app_summary">Aguarde. A exportar o seu ficheiro</string>
     <string name="check_updates">Verificar se há atualizações</string>
@@ -492,12 +487,6 @@
     <string name="notification_group_alerts">Alertas</string>
     <string name="pref_self_update">Autoatualizar</string>
     <string name="pref_self_update_desc">Oferecer novas compilações da Aurora Store na guia de Atualizações.</string>
-    <string name="title_install_favourites">Instalar favoritos?</string>
-    <plurals name="install_favourites_summary">
-        <item quantity="one">Fazer isso descarregará e instalará %1$d apps.</item>
-        <item quantity="many">Fazer isso descarregará e instalará %1$d apps.</item>
-        <item quantity="other">Fazer isso descarregará e instalará %1$d apps.</item>
-    </plurals>
     <string name="install_favourites_warning">Pode ver pedidos de instalação para cada app.</string>
     <string name="title_notifications">Notificações</string>
     <string name="pref_notification_progress">Mostrar o progresso da descarga</string>

@@ -42,12 +42,12 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.extensions.canWriteObbs
 import com.aurora.extensions.requiresObbDir
-import com.aurora.extensions.toast
 import com.aurora.store.R
 import com.aurora.store.compose.composable.InsufficientStorageDialog
 import com.aurora.store.compose.composable.PermissionUpdateWarningDialog
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.TrackerUpdateWarningDialog
+import com.aurora.store.compose.composition.LocalMessenger
 import com.aurora.store.compose.composition.LocalNetworkStatus
 import com.aurora.store.compose.composition.MessengerHost
 import com.aurora.store.compose.navigation.Destination
@@ -96,6 +96,7 @@ fun MainScreen(
 ) {
     val context = LocalContext.current
     val resources = LocalResources.current
+    val messenger = LocalMessenger.current
     val networkStatus = LocalNetworkStatus.current
     val updateGroups by updatesViewModel.groups.collectAsStateWithLifecycle()
     val updateCount = updateGroups?.installableCount ?: 0
@@ -322,13 +323,12 @@ fun MainScreen(
                                 val (refused, selectedUpdates) = requested.partition {
                                     it.refusalIn(refusals) != null
                                 }
+                                val skipped = mutableListOf<String>()
                                 if (refused.isNotEmpty()) {
-                                    context.toast(
-                                        resources.getQuantityString(
-                                            R.plurals.updates_skipped_refused,
-                                            refused.size,
-                                            refused.size
-                                        )
+                                    skipped += resources.getQuantityString(
+                                        R.plurals.updates_skipped_refused,
+                                        refused.size,
+                                        refused.size
                                     )
                                 }
                                 val needsObb = selectedUpdates.any {
@@ -343,15 +343,16 @@ fun MainScreen(
                                         warnPermissions && it.newPermissions.isNotEmpty()
                                     }
                                     if (heldBack.isNotEmpty()) {
-                                        context.toast(
-                                            resources.getQuantityString(
-                                                R.plurals.updates_skipped_new_permissions,
-                                                heldBack.size,
-                                                heldBack.size
-                                            )
+                                        skipped += resources.getQuantityString(
+                                            R.plurals.updates_skipped_new_permissions,
+                                            heldBack.size,
+                                            heldBack.size
                                         )
                                     }
                                     updatesViewModel.downloadAll(toUpdate)
+                                }
+                                if (skipped.isNotEmpty()) {
+                                    messenger.show(skipped.joinToString("\n"))
                                 }
                             },
                             onCancelUpdate = { packageName ->

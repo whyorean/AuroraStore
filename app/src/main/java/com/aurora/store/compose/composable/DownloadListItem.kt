@@ -36,7 +36,9 @@ fun DownloadListItem(modifier: Modifier = Modifier, download: Download, onClick:
     val context = LocalContext.current
 
     val statusLine = stringResource(download.status.localized)
-    val tertiaryLine = if (download.status in DownloadStatus.running) {
+    val tertiaryLine = if (download.failureReason != null) {
+        download.failureReason
+    } else if (download.status in DownloadStatus.running) {
         if (download.status == DownloadStatus.DOWNLOADING) {
             val progress = "${download.progress}%"
             val speed = "${Formatter.formatShortFileSize(context, download.speed)}/s"
@@ -70,7 +72,7 @@ fun DownloadListItem(modifier: Modifier = Modifier, download: Download, onClick:
                 {
                     Icon(
                         painter = painterResource(R.drawable.ic_check),
-                        contentDescription = stringResource(R.string.download_completed),
+                        contentDescription = null,
                         tint = colorGreen
                     )
                 }
@@ -81,7 +83,7 @@ fun DownloadListItem(modifier: Modifier = Modifier, download: Download, onClick:
                 {
                     Icon(
                         painter = painterResource(R.drawable.ic_cancel),
-                        contentDescription = stringResource(R.string.download_canceled),
+                        contentDescription = null,
                         tint = colorRed
                     )
                 }

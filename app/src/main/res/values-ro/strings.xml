@@ -57,7 +57,6 @@
     <string name="details_no_permission">Fără permisiuni</string>
     <string name="action_clear">Elimină</string>
     <string name="action_close">Închide</string>
-    <string name="action_copy">Copiază</string>
     <string name="action_filter_all">Toate</string>
     <string name="action_installing">Se instalează</string>
     <string name="action_later">Mai târziu</string>
@@ -169,7 +168,6 @@
     <string name="session_init">Se pregătesc lucrurile…</string>
     <string name="session_verifying">Verificare sesiune</string>
     <string name="title_settings">Setări</string>
-    <string name="title_installer">Instalator de aplicații</string>
     <string name="title_installed">Instalat</string>
     <string name="title_download_manager">Descărcări</string>
     <string name="title_games">Jocuri</string>
@@ -229,7 +227,6 @@
     <string name="action_request_analysis">Solicită o nouă analiză</string>
     <string name="onboarding_permission_doze">Descărcări în fundal</string>
     <string name="onboarding_permission_doze_desc">Permite magazinului Aurora să descarce și să actualizeze aplicațiile în fundal</string>
-    <string name="failed_apk_export">Fișierele APK nu au putut fi exportate</string>
     <string name="download_clear_finished">Curățare finalizată</string>
     <string name="action_home_screen">Adaugă la ecranul de pornire</string>
     <string name="pref_updates_incompatible">Afișează actualizările ce pot eșua</string>
@@ -279,8 +276,6 @@
     <string name="details_no_favourites">Nu s-a găsit nici-o aplicație favorită</string>
     <string name="title_favourites_manager">Aplicații favorite</string>
     <string name="toast_fav_export_failed">Exportul favoritelor a eșuat!</string>
-    <string name="toast_fav_import_success">Favoritele au fost importate!</string>
-    <string name="toast_fav_export_success">Favoritele au fost exportate!</string>
     <string name="toast_fav_import_failed">Importul favoritelor a eșuat!</string>
     <string name="export_app_summary_success">Pachet de aplicații exportat cu succes</string>
     <string name="export_app_summary_fail">Exportul pachetului de aplicații a eșuat</string>
@@ -494,12 +489,6 @@
     <string name="confirm_deeplink_sheet_title">Continui către Aurora Store?</string>
     <string name="confirm_deeplink_sheet_message">O aplicație externă dorește să deschidă Aurora Store</string>
     <string name="confirm_deeplink_sheet_source">Deschis din %1$s</string>
-    <string name="title_install_favourites">Instalezi favorite?</string>
-    <plurals name="install_favourites_summary">
-        <item quantity="one">Aceasta va descărca și instala %1$d aplicații.</item>
-        <item quantity="few">Aceasta va descărca și instala %1$d aplicații.</item>
-        <item quantity="other">Aceasta va descărca și instala %1$d aplicații.</item>
-    </plurals>
     <string name="install_favourites_warning">Este posibil să vezi o solicitare de instalare separat pentru fiecare aplicație.</string>
     <string name="pref_ui_dynamic_color">Culori dinamice</string>
     <string name="pref_ui_dynamic_color_desc">Utilizează culorile din imaginea de fundal. Dezactivează paleta de culori Aurora.</string>

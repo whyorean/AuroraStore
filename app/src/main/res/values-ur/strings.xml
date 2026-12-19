@@ -35,7 +35,6 @@
     <string name="title_about">کے بارے میں</string>
     <string name="title_account_manager">اکاؤنٹس</string>
     <string name="title_apps">ایپس</string>
-    <string name="title_installer">ایپ انسٹالر</string>
     <string name="title_manual_download">دستی ڈاؤن لوڈ</string>
     <string name="search_hint">ایپس اور کھیلوں کی تلاش کریں</string>
     <string name="requesting_new_session">نئے سیشن کی درخواست کرنا</string>
@@ -50,7 +49,6 @@
     <string name="about_aurora_store_subtitle">ارورہ اسٹور کے بارے میں مزید معلومات حاصل کریں</string>
     <string name="pref_dispenser_summary">گمنام لاگ ان کیلئے ٹوکن ڈسپینسروں کو دیکھیں اور ان کا نظم کریں</string>
     <string name="no_dispensers_available">کوئی ڈسپینسر دستیاب نہیں ہے</string>
-    <string name="toast_fav_export_success">پسندیدہ برآمد!</string>
     <string name="toast_black_import_failed">بلیک لسٹ درآمد کرنے میں ناکام!</string>
     <string name="authentication_required_unarchive">براہ کرم ایپ کو غیر سنجیدہ کرنے کے لئے اپنے گوگل پلے اکاؤنٹ میں لاگ ان کریں!</string>
     <string name="default_spoof">پہلے سے طے شدہ</string>
@@ -72,7 +70,6 @@
     <string name="action_blacklist_add">بلیکلسٹ میں شامل کریں</string>
     <string name="action_clear">صاف</string>
     <string name="action_close">بند کرو</string>
-    <string name="action_copy">کاپی</string>
     <string name="action_export">برآمد</string>
     <string name="action_import">درآمد</string>
     <string name="action_favourite">پسندیدہ</string>
@@ -260,7 +257,6 @@
     <string name="verifying_new_session">نئے سیشن کی تصدیق کرنا</string>
     <string name="check_connectivity">انٹرنیٹ کنیکٹیویٹی چیک کریں</string>
     <string name="pref_ui_layout">لے آؤٹ</string>
-    <string name="failed_apk_export">APKs برآمد کرنے میں ناکام</string>
     <string name="no_apps_available">کوئی ایپس دستیاب نہیں ہے</string>
     <string name="session_installer_subtitle">بنڈل/اسپلٹ APKs کے لئے سیشن پر مبنی انسٹالر</string>
     <string name="session_installer_desc">تجویز کردہ ، ان بلٹ اور تمام Android ورژن کی حمایت کرتا ہے</string>
@@ -299,7 +295,6 @@
     <string name="remove">ہٹا دیں</string>
     <string name="toast_fav_import_failed">پسندیدہ درآمد کرنے میں ناکام!</string>
     <string name="toast_fav_export_failed">پسندیدہ برآمد کرنے میں ناکام!</string>
-    <string name="toast_fav_import_success">پسندیدہ درآمد!</string>
     <string name="toast_black_export_failed">بلیک لسٹ برآمد کرنے میں ناکام!</string>
     <string name="toast_black_export_success">بلیک لسٹ برآمد!</string>
     <string name="export_app_title">فائل برآمد کنندہ</string>

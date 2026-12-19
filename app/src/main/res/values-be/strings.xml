@@ -22,7 +22,6 @@
     <string name="action_blacklist_add">Дадаць у чорны спіс</string>
     <string name="action_cancel">Скасаваць</string>
     <string name="action_clear">Ачысціць</string>
-    <string name="action_copy">Скапіяваць</string>
     <string name="action_import">Імпартаваць</string>
     <string name="action_favourite">Абраныя</string>
     <string name="action_filter_rating">Рэйтынг</string>
@@ -141,13 +140,10 @@
     <string name="pref_dispenser_summary">Прагляд і кіраванне размеркавальнікамі токенаў для ананімных уваходаў</string>
     <string name="no_dispensers_available">Размеркавальнікі недаступны</string>
     <string name="add_dispenser_hint">URL-адрас размеркавальніка</string>
-    <string name="toast_fav_import_success">Абранае імпартавана!</string>
-    <string name="toast_fav_export_success">Абранае экспартавана!</string>
     <string name="export_app_summary">Пачакайце… Адбываецца экспартаванне файла</string>
     <string name="export_app_title">Праграма экспарту файлаў</string>
     <string name="action_update_all">Абнавіць усе</string>
     <string name="pref_ui_layout_tab">Выберыце прадвызначаную ўкладку</string>
-    <string name="failed_apk_export">Не ўдалося экспартаваць APK</string>
     <string name="app_links_desc">Дазволіць Aurora Store адкрываць спасылкі, якія падтрымліваюцца</string>
     <string name="native_installer_subtitle">Класічны ўсталёўшчык. Даступна на ўсіх прыладах</string>
     <string name="about_bitcoin_eth">Ethereum</string>
@@ -240,7 +236,6 @@
     <string name="title_games">Гульні</string>
     <string name="title_installation">Усталяванне</string>
     <string name="title_installed">Усталявана</string>
-    <string name="title_installer">Усталёўшчык праграм</string>
     <string name="error">Адбылася памылка!</string>
     <string name="menu">Меню</string>
     <string name="item_optional">Не абавязкова</string>

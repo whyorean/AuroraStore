@@ -6,7 +6,6 @@
     <string name="action_back">返轉頭</string>
     <string name="action_cancel">取消</string>
     <string name="action_close">關閉</string>
-    <string name="action_copy">複製</string>
     <string name="action_export">匯出</string>
     <string name="action_filter_all">全部</string>
     <string name="details_dev_email">電子郵件</string>

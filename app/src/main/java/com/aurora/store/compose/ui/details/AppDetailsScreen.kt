@@ -46,6 +46,7 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -62,7 +63,6 @@ import com.aurora.extensions.openPlayStore
 import com.aurora.extensions.requiresGMS
 import com.aurora.extensions.requiresObbDir
 import com.aurora.extensions.share
-import com.aurora.extensions.toast
 import com.aurora.gplayapi.model.App
 import com.aurora.gplayapi.model.DataSafetyReport
 import com.aurora.gplayapi.model.Review
@@ -86,6 +86,8 @@ import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.TrackerUpdateWarningDialog
 import com.aurora.store.compose.composable.offersNoVersion
 import com.aurora.store.compose.composable.shouldWarnAboutAssetPacks
+import com.aurora.store.compose.composition.LocalMessenger
+import com.aurora.store.compose.composition.MessengerHost
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.navigation.NavigationToken.putScreen
 import com.aurora.store.compose.navigation.Screen
@@ -153,6 +155,8 @@ fun AppDetailsScreen(
     val reviewBusy by viewModel.reviewBusy.collectAsStateWithLifecycle()
     var reviewsPosted by rememberSaveable { mutableIntStateOf(0) }
     val favorite by viewModel.favourite.collectAsStateWithLifecycle()
+    val messenger = LocalMessenger.current
+    val resources = LocalResources.current
     val exodusReport by viewModel.exodusReport.collectAsStateWithLifecycle()
     val exodusReportMissing by viewModel.exodusReportMissing.collectAsStateWithLifecycle()
     val dataSafetyReport by viewModel.dataSafetyReport.collectAsStateWithLifecycle()
@@ -177,15 +181,17 @@ fun AppDetailsScreen(
     LaunchedEffect(Unit) {
         viewModel.reviewPosted.collect { success ->
             if (success) reviewsPosted++
-            context.toast(
-                if (success) R.string.toast_rated_success else R.string.toast_rated_failed
+            messenger.show(
+                resources.getString(
+                    if (success) R.string.toast_rated_success else R.string.toast_rated_failed
+                )
             )
         }
     }
 
     LaunchedEffect(Unit) {
         viewModel.reviewDeleteFailed.collect {
-            context.toast(R.string.toast_review_delete_failed)
+            messenger.show(resources.getString(R.string.toast_review_delete_failed))
         }
     }
 
@@ -197,6 +203,7 @@ fun AppDetailsScreen(
                 extra = err.extra,
                 isAnonymous = viewModel.authProvider.isAnonymous,
                 onBuy = { context.openPlayStore(loadedApp.packageName) },
+                onRetry = viewModel::retryInstall,
                 onDismiss = viewModel::dismissInstallError
             )
         }
@@ -249,23 +256,30 @@ fun AppDetailsScreen(
                     onDownloadWith = { requestedApp, accountId ->
                         viewModel.enqueueDownloadWith(requestedApp, accountId)
                     },
-                    onFavorite = { viewModel.toggleFavourite(loadedApp) },
+                    onFavorite = {
+                        val add = !favorite
+                        viewModel.setFavourite(loadedApp, add)
+                        messenger.show(
+                            message = resources.getString(
+                                if (add) R.string.favorite_added else R.string.favorite_removed,
+                                loadedApp.displayName
+                            ),
+                            actionLabel = resources.getString(R.string.action_undo)
+                        ) { viewModel.setFavourite(loadedApp, !add) }
+                    },
                     onCancelDownload = { viewModel.cancelDownload(loadedApp) },
                     onUninstall = { AppInstaller.uninstall(context, packageName) },
                     onOpen = {
                         // The app may have been disabled since the page checked it could open
                         val launchIntent = PackageUtil.getLaunchIntent(context, packageName)
-                        try {
-                            if (launchIntent != null) {
-                                context.startActivity(launchIntent)
-                            } else {
-                                context.toast(R.string.unable_to_open)
-                            }
+                        val opened = try {
+                            launchIntent?.let { context.startActivity(it) } != null
                         } catch (_: ActivityNotFoundException) {
-                            context.toast(R.string.unable_to_open)
+                            false
                         } catch (_: SecurityException) {
-                            context.toast(R.string.unable_to_open)
+                            false
                         }
+                        if (!opened) messenger.show(resources.getString(R.string.unable_to_open))
                     },
                     onTestingSubscriptionChange = { subscribe ->
                         viewModel.updateTestingProgramStatus(packageName, subscribe)
@@ -382,6 +396,8 @@ private fun ScreenContentApp(
     onForceRestart: () -> Unit = {}
 ) {
     val context = LocalContext.current
+    val messenger = LocalMessenger.current
+    val resources = LocalResources.current
 
     // Gated decision 1 (phase-6 migration plan): gate on the session's DOWNLOAD capability
     // rather than on account presence. Aurora's isAnonymous ("dispensed Play account") is a
@@ -423,7 +439,7 @@ private fun ScreenContentApp(
             if (cluster != null) {
                 onNavigateTo(Destination.StreamBrowse(cluster))
             } else {
-                context.toast(R.string.no_apps_available)
+                messenger.show(resources.getString(R.string.no_apps_available))
             }
         }
     }
@@ -751,6 +767,7 @@ private fun ScreenContentApp(
     @Composable
     fun MainPane() {
         Scaffold(
+            snackbarHost = { MessengerHost() },
             topBar = {
                 TopAppBar(
                     actions = { if (shouldShowMenuOnMainPane) SetupMenu() }

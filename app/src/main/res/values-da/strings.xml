@@ -21,7 +21,6 @@
     <string name="action_installing">Installerer</string>
     <string name="action_back">Tilbage</string>
     <string name="action_close">Luk</string>
-    <string name="action_copy">Kopiér</string>
     <string name="action_ignore">Ignorer</string>
     <string name="action_filter_rating">Bedømmelser</string>
     <string name="action_granted">Tilladt</string>
@@ -131,7 +130,6 @@
     <string name="purchase_no_file">Kunne ikke hente filerne</string>
     <string name="tab_categories">Kategorier</string>
     <string name="title_installed">Installeret</string>
-    <string name="title_installer">App-installationsprogram</string>
     <string name="title_no_network">Intet netværk</string>
     <string name="title_settings">Indstillinger</string>
     <string name="title_spoof_manager">Spoof-administrator</string>
@@ -203,7 +201,6 @@
     <string name="pref_updates_auto_off">Opdater ikke apps automatisk</string>
     <string name="pref_updates_auto_notify">Søg efter og underret om tilgængelige opdateringer</string>
     <string name="pref_updates_auto_install">Søg efter og installer tilgængelige opdateringer automatisk</string>
-    <string name="failed_apk_export">Kunne ikke eksportere APK\'er</string>
     <string name="verifying_new_session">Verificerer ny session</string>
     <string name="about_wiki_summary">Find svar på ofte stillede spørgsmål (F.A.Q.), trin til fejlfinding og mere</string>
     <string name="check_connectivity">Tjek internetforbindelse</string>
@@ -229,8 +226,6 @@
     <string name="manage_account">Administrer din konto</string>
     <string name="toast_fav_import_failed">Kunne ikke importere favoritter!</string>
     <string name="toast_fav_export_failed">Kunne ikke eksportere favoritter!</string>
-    <string name="toast_fav_import_success">Favoritter importeret!</string>
-    <string name="toast_fav_export_success">Favoritter eksporteret!</string>
     <string name="download_progress">Henter • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
     <string name="pref_vending_version_device">Standard (fra enhedskonfiguration)</string>
     <string name="notification_updates_available_desc_1">En ny version af <xliff:g id="app_one_name">%1$s</xliff:g> er tilgængelig</string>

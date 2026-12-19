@@ -42,7 +42,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.extensions.adaptiveNavigationIcon
 import com.aurora.extensions.copyToClipBoard
 import com.aurora.extensions.isWindowCompact
-import com.aurora.extensions.toast
 import com.aurora.gplayapi.model.App
 import com.aurora.gplayapi.model.AppFile
 import com.aurora.store.R
@@ -272,10 +271,7 @@ private fun AppInfoMore(app: App) {
             Info(
                 title = AnnotatedString(text = title),
                 description = AnnotatedString(text = certHash),
-                onClick = {
-                    context.copyToClipBoard(certHash)
-                    context.toast(R.string.toast_clipboard_copied)
-                }
+                onClick = { context.copyToClipBoard(certHash) }
             )
         }
     }

@@ -1083,7 +1083,11 @@ class DownloadWorker @AssistedInject constructor(
     ) {
         // Update status in database
         download.status = status
-        downloadDao.updateStatus(download.packageName, status)
+        if (status == DownloadStatus.FAILED) {
+            downloadDao.updateStatusFailed(download.packageName, status, message)
+        } else {
+            downloadDao.updateStatus(download.packageName, status)
+        }
 
         when (status) {
             // Internal phases the user doesn't need a separate notification for: the ongoing

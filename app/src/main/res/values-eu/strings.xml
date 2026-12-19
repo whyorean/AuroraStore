@@ -7,7 +7,6 @@
     <string name="title_spoof_manager">Simulazio gestorea</string>
     <string name="title_settings">Doikuntzak</string>
     <string name="title_no_network">Konexiorik gabe</string>
-    <string name="title_installer">Aplikazioen instalatzailea</string>
     <string name="title_installed">Instalatuta</string>
     <string name="title_installation">Instalazioa</string>
     <string name="title_games">Jokoak</string>
@@ -129,7 +128,6 @@
     <string name="action_filter_rating">Iritziak</string>
     <string name="action_filter_all">Dena</string>
     <string name="action_export">Esportatu</string>
-    <string name="action_copy">Kopiatu</string>
     <string name="action_close">Itxi</string>
     <string name="action_clear">Garbitu</string>
     <string name="action_cancel">Bertan utzi</string>
@@ -220,7 +218,6 @@
     <string name="export_app_summary">Zaude, zure fitxategoa esportatzen ari da</string>
     <string name="session_login">Hasi saioa zure Google Play kontuan</string>
     <string name="verifying_new_session">Saio berria egiaztatzen</string>
-    <string name="failed_apk_export">Ezin izan dira APK-ak esportatu</string>
     <string name="manual_download_hint">Sartu deskargatu nahi duzun bertsio-kodea</string>
     <string name="download_clear_finished">Garbiketa bukatu da</string>
     <string name="pref_updates_auto_off">Ez eguneratu automatikoki aplikazioak</string>
@@ -268,10 +265,8 @@
     <string name="failed_to_generate_session">Ezin izan da saioa sortu</string>
     <string name="action_favourite">Gustukoena</string>
     <string name="app_links_desc">Baimena eman Aurora Store-i onartzen diren estekak irekitzeko</string>
-    <string name="toast_fav_import_success">Gogokoenak inportatu dira!</string>
     <string name="toast_fav_import_failed">Ezin izan dira inportatu zure gogokoenak!</string>
     <string name="toast_fav_export_failed">Ezin izan dira zure gogokoenak esportatu!</string>
-    <string name="toast_fav_export_success">Gogokoenak esportatu dira!</string>
     <string name="pref_updates_incompatible">Erakutsi huts egin dezaketen eguneraketak</string>
     <string name="app_links_title">Aplikazioaren estekak</string>
     <string name="action_request_analysis">Eskatu azterketa berria</string>
@@ -523,11 +518,6 @@
     <string name="insufficient_storage_title">Ez dago leku nahikorik</string>
     <string name="insufficient_storage_desc">%1$s aplikazioak %2$s behar ditu, baina %3$s bakarrik dago erabilgarri.</string>
     <string name="insufficient_storage_hint">Egin %1$s-ko lekua eta saiatu berriz.</string>
-    <string name="title_install_favourites">Gogokoak instalatu?</string>
-    <plurals name="install_favourites_summary">
-        <item quantity="one">Honek %1$d aplikazio deskargatu eta instalatuko ditu.</item>
-        <item quantity="other">Honek %1$d aplikazio deskargatu eta instalatuko ditu.</item>
-    </plurals>
     <string name="install_favourites_warning">Baliteke aplikazio bakoitzerako instalazio-eskaera bat ikustea.</string>
     <string name="pref_ui_dynamic_color">Kolore dinamikoak</string>
     <string name="pref_ui_dynamic_color_desc">Erabili horma-paperaren koloreak. Desaktibatu Auroraren marka-paleta erabiltzeko.</string>

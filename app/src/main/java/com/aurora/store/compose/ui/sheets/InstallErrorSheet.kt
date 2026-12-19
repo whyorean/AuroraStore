@@ -47,6 +47,7 @@ fun InstallErrorSheet(
     extra: String?,
     isAnonymous: Boolean = true,
     onBuy: () -> Unit = {},
+    onRetry: (() -> Unit)? = null,
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
@@ -91,7 +92,10 @@ fun InstallErrorSheet(
                         horizontal = dimensionResource(R.dimen.spacing_xsmall),
                         vertical = dimensionResource(R.dimen.spacing_xsmall)
                     ),
-                horizontalArrangement = Arrangement.End
+                horizontalArrangement = Arrangement.spacedBy(
+                    dimensionResource(R.dimen.spacing_xsmall),
+                    Alignment.End
+                )
             ) {
                 TextButton(
                     onClick = {
@@ -102,10 +106,19 @@ fun InstallErrorSheet(
                         )
                     }
                 ) {
-                    Text(text = stringResource(R.string.action_copy))
+                    Text(text = stringResource(R.string.action_copy_details))
                 }
-                TextButton(onClick = onDismiss) {
-                    Text(text = stringResource(R.string.action_ok))
+                if (onRetry != null) {
+                    TextButton(onClick = onDismiss) {
+                        Text(text = stringResource(R.string.action_close))
+                    }
+                    Button(onClick = onRetry) {
+                        Text(text = stringResource(R.string.action_try_again))
+                    }
+                } else {
+                    Button(onClick = onDismiss) {
+                        Text(text = stringResource(R.string.action_ok))
+                    }
                 }
             }
 
@@ -138,7 +151,7 @@ private fun Header(app: App, showBuy: Boolean = false, onBuy: () -> Unit = {}) {
         )
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = stringResource(R.string.title_installer),
+                text = stringResource(R.string.install_error_title),
                 style = MaterialTheme.typography.titleSmall,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis

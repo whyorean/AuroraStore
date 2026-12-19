@@ -11,7 +11,6 @@
     <string name="filter_review_five">خمس</string>
     <string name="title_spoof_manager">مدير المحاكاة الوهمية</string>
     <string name="toast_clipboard_copied">نُسخ الى الحافظة</string>
-    <string name="title_installer">مثبت التطبيق</string>
     <string name="title_installed">المثبتة</string>
     <string name="title_installation">التثبيتات</string>
     <string name="title_games">الألعاب</string>
@@ -127,7 +126,6 @@
     <string name="purchase_no_file">تعذر الحصول على الملفات</string>
     <string name="installer_status_failure_invalid">حزمة APK غير صالحة أو تالفة</string>
     <string name="action_export">صدِّر</string>
-    <string name="action_copy">انسخ</string>
     <string name="action_close">أغلق</string>
     <string name="action_clear">امسح</string>
     <string name="action_cancel">ألغِ</string>
@@ -235,7 +233,6 @@
     <string name="pref_updates_auto_off">لا تحدِّث التطبيقات تلقائيًا</string>
     <string name="pref_updates_auto_install">التحقق من التحديثات المتوفرة وتثبيتها تلقائيًا</string>
     <string name="action_request_analysis">طلب تحليل جديد</string>
-    <string name="failed_apk_export">فشل تصدير ملفات APK</string>
     <string name="download_clear_finished">مسح المكتملة</string>
     <string name="pref_updates_incompatible">أظهِر التحديثات التي قد تفشل</string>
     <string name="pref_updates_incompatible_desc">اعرض التحديثات للتطبيقات غير المتوافقة أو المعطّلة التي قد يفشل تثبيتها.</string>
@@ -282,14 +279,12 @@
     <string name="about_aurora_store_summary">يمكّنك متجر Aurora من البحث عن التطبيقات وتنزيلها من متجر Google Play الرسمي. يمكنك التحقق من أوصاف التطبيق ولقطات الشاشة والتحديثات وتعليقات المستخدمين الآخرين وتنزيل APK مباشرة من Google Play على جهازك. لاستخدام متجر Aurora، سجل الدخول بحاسب جوجل عند فتح متجر Aurora وتضبيطه لأول مرة. \n \nعلى عكس متجر التطبيقات التقليدي، لا يمتلك متجر Aurora أي تطبيقات أو يرخصها أو يوزعها. يمكن الوصول إلى جميع التطبيقات وأوصاف التطبيقات ولقطات الشاشة والمحتويات الأخرى الموجودة في متجر Aurora مباشرة و/أو تنزيلها و/أو عرضها من Google Play. يعمل متجر Aurora تمامًا مثل الباب أو المتصفح، مما يسمح لك بتسجيل الدخول إلى حساب Google Play الخاص بك والعثور على التطبيقات من Google Play. \n \nيُرجى ملاحظة أن متجر Aurora لا يحصل على أي موافقة أو رعاية أو ترخيص من Google أو Google Play أو أي تطبيقات تم تنزيلها من خلال متجر Aurora أو أي من مطوري التطبيقات؛ ولا يوجد لدى متجر Aurora أي انتماء أو تعاون أو اتصال معهم.</string>
     <string name="toast_app_unavailable">التطبيق غير متوفر لجهازك</string>
     <string name="action_favourite">المفضلة</string>
-    <string name="toast_fav_export_success">صُدِّرت المفضلة!</string>
     <string name="export_app_summary_success">صُدِّرت حزمة التطبيق بنجاح</string>
     <string name="export_app_summary_fail">تعذر تصدير حزمة التطبيق</string>
     <string name="details_no_favourites">لم يتم العثور على تطبيقات مفضلة</string>
     <string name="title_favourites_manager">التطبيقات المفضلة</string>
     <string name="toast_fav_import_failed">فشل استيراد المفضلة!</string>
     <string name="toast_fav_export_failed">فشل تصدير المفضلة!</string>
-    <string name="toast_fav_import_success">‌استوردت المفضلة!</string>
     <string name="pref_network_proxy_url_message">أدخل عنوان URL صالح للوكيل لتمرير جميع البيانات من خلال الوكيل.</string>
     <string name="check_updates">تحقق من التحديثات</string>
     <string name="item_required">المطلوبة</string>
@@ -513,15 +508,6 @@
     <string name="confirm_deeplink_sheet_title">استمر إلى متجر Aurora؟</string>
     <string name="confirm_deeplink_sheet_message">تطبيق خارجي يريد فتح متجر Aurora</string>
     <string name="confirm_deeplink_sheet_source">فُتح من %1$s</string>
-    <string name="title_install_favourites">ثبِّت المفضلات؟</string>
-    <plurals name="install_favourites_summary">
-        <item quantity="zero">هذا سيُنزِّل ويثبِّت %1$d تطبيقات.</item>
-        <item quantity="one">هذا سيُنزِّل ويثبِّت %1$d تطبيقات.</item>
-        <item quantity="two">هذا سيُنزِّل ويثبِّت %1$d تطبيقات.</item>
-        <item quantity="few">هذا سيُنزِّل ويثبِّت %1$d تطبيقات.</item>
-        <item quantity="many">هذا سيُنزِّل ويثبِّت %1$d تطبيقات.</item>
-        <item quantity="other">هذا سيُنزِّل ويثبِّت %1$d تطبيقات.</item>
-    </plurals>
     <string name="install_favourites_warning">قد ترى موجّه تثبيت منفصل لكل تطبيق.</string>
     <string name="pref_ui_dynamic_color">ألوان الديناميكية</string>
     <string name="pref_ui_dynamic_color_desc">استخدم ألوان خلفيتك. أوقِف الإشارة إلى لوحة علامات Aurora.</string>

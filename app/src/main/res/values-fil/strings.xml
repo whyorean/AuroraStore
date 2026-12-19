@@ -48,7 +48,6 @@
     <string name="action_cancel">I-kansel</string>
     <string name="action_clear">Clear</string>
     <string name="action_close">I-alis</string>
-    <string name="action_copy">I-kopy</string>
     <string name="action_export">I-export</string>
     <string name="action_import">I-import</string>
     <string name="action_favourite">I-favorite</string>
@@ -265,12 +264,6 @@
     <string name="title_games">Mga Laro</string>
     <string name="title_installation">Installation</string>
     <string name="title_installed">Naka-install</string>
-    <string name="title_installer">Installer ng mga app</string>
-    <string name="title_install_favourites">I-install ang mga paborito?</string>
-    <plurals name="install_favourites_summary">
-        <item quantity="one">Ito ay mag download at mag i-install ng %1$d na apps.</item>
-        <item quantity="other">Ito ay mag download at mag i-install ng %1$d na apps.</item>
-    </plurals>
     <string name="install_favourites_warning">Ikaw ay maari makakita ng magkaibang installation prompt para sa kada app.</string>
     <string name="title_no_network">Walang network</string>
     <string name="title_settings">Settings</string>
@@ -359,7 +352,6 @@
     <string name="pref_ui_layout_tab">I-select ang default tab</string>
     <string name="app_links_title">Mga link ng app</string>
     <string name="app_links_desc">Payagan ang Aurora Store na gumamit ng mga link</string>
-    <string name="failed_apk_export">Hindi naka export ng mga APK</string>
     <string name="no_apps_available">Walang mga app ang available</string>
     <string name="app_info_downloads">Mga downloads</string>
     <string name="action_skip">I-skip</string>
@@ -431,8 +423,6 @@
     <string name="remove">Tanggalin</string>
     <string name="toast_fav_import_failed">Hindi nagtagumpay ang pag import ng mga favorites!</string>
     <string name="toast_fav_export_failed">Hindi nag export ang favorites!</string>
-    <string name="toast_fav_import_success">Ang mga favorites ay na import!</string>
-    <string name="toast_fav_export_success">Ang mga favorite ay na export!</string>
     <plurals name="toast_fav_install_enqueued">
         <item quantity="one">Ni-install ang %1$d apps</item>
         <item quantity="other">Ni-install ang %1$d apps</item>

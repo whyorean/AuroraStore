@@ -69,7 +69,6 @@
     <string name="about_telegram_summary">Liitu Aurora tugirühmaga vestluste või ettepanekute jaoks.</string>
     <string name="about_xda">XDA foorumid</string>
     <string name="action_finish">Lõpeta</string>
-    <string name="action_copy">Kopeeri</string>
     <string name="action_filter_rating">Hinnangud</string>
     <string name="action_ok">Olgu</string>
     <string name="action_leave">Lahku</string>
@@ -193,7 +192,6 @@
     <string name="tab_categories">Kategooriad</string>
     <string name="tab_top_free">Populaarsed tasuta</string>
     <string name="title_installed">Paigaldatud</string>
-    <string name="title_installer">Paigaldusrakendus</string>
     <string name="toast_app_unavailable">Rakendus pole sinu seadme jaoks saadaval</string>
     <string name="tab_top_charts">Populaarsed</string>
     <string name="title_blacklist_manager">Keeluloendi haldur</string>
@@ -228,7 +226,6 @@
     <string name="pref_ui_layout_tab">Vali vaikekaart</string>
     <string name="app_links_desc">Luba Aurora rakendustepoel avada toetatud linke</string>
     <string name="pref_ui_layout">Asetus</string>
-    <string name="failed_apk_export">APK-failide eksport ei õnnestunud</string>
     <string name="no_apps_available">Rakendusi pole saadaval</string>
     <string name="am_installer_subtitle">Täisfunktsionaalne avatud lähtekoodiga paketihaldur</string>
     <string name="faqs_subtitle">Kas on küsimusi? Otsi vastuseid</string>
@@ -239,7 +236,6 @@
     <string name="title_more">Veel</string>
     <string name="add">Lisa</string>
     <string name="toast_fav_import_failed">Lemmikute import ei õnnestunud!</string>
-    <string name="toast_fav_import_success">Lemmikud imporditud!</string>
     <string name="toast_black_import_failed">Keeluloendi importimine ei õnnestunud!</string>
     <string name="toast_black_export_failed">Keeluloendi eksportmine ei õnnestunud!</string>
     <string name="toast_black_export_success">Keeluloend on eksporditud!</string>
@@ -281,7 +277,6 @@
     <string name="source_code_subtitle">Uuri, mis on sees</string>
     <string name="unable_to_open">Rakendust ei saa avada</string>
     <string name="toast_fav_export_failed">Lemmikute eksport ei õnnestunud!</string>
-    <string name="toast_fav_export_success">Lemmikud eksporditud!</string>
     <string name="status_queued">Järjekorras</string>
     <string name="status_unavailable">Pole saadaval</string>
     <string name="about_aurora_store_subtitle">Lisateave Aurora poe kohta</string>
@@ -488,11 +483,6 @@
     <string name="confirm_deeplink_sheet_title">Kas jätkad Aurora rakendustepoes?</string>
     <string name="confirm_deeplink_sheet_message">Väline rakendus soovib avada Aurora rakendustepoodi</string>
     <string name="confirm_deeplink_sheet_source">Avamise allikas: %1$s</string>
-    <string name="title_install_favourites">Kas paigaldad lemmikud?</string>
-    <plurals name="install_favourites_summary">
-        <item quantity="one">Järgnevaga laadid alla ja paigaldad %1$d rakendust.</item>
-        <item quantity="other">Järgnevaga laadid alla ja paigaldad %1$d rakendust.</item>
-    </plurals>
     <string name="install_favourites_warning">Iga rakenduse puhul võidakse ka paigaldusluba eraldi üle küsida.</string>
     <string name="pref_ui_dynamic_color">Dünaamilised värvid</string>
     <string name="pref_ui_dynamic_color_desc">Saad kasutada oma nutiseadme taustapildi värve. Kui soovid kindlasti kasutada Aurora värvikombinatsiooni, siis lülita see valik välja.</string>

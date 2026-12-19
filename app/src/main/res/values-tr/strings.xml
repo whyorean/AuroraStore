@@ -32,7 +32,6 @@
     <string name="title_spoof_manager">Kandırma yöneticisi</string>
     <string name="title_settings">Ayarlar</string>
     <string name="title_no_network">İnternet yok</string>
-    <string name="title_installer">Uygulama kurucu</string>
     <string name="title_installed">Kuruldu</string>
     <string name="title_installation">Kurulum</string>
     <string name="title_games">Oyunlar</string>
@@ -160,7 +159,6 @@
     <string name="action_filter_rating">Değerlendirmeler</string>
     <string name="action_filter_all">Tümü</string>
     <string name="action_export">Dışa aktar</string>
-    <string name="action_copy">Kopyala</string>
     <string name="action_close">Kapat</string>
     <string name="toast_aas_token_failed">AAS Belirteci oluşturulamadı</string>
     <string name="toast_rated_failed">Derecelendirme gönderilemedi</string>
@@ -227,7 +225,6 @@
     <string name="pref_updates_auto_off">Uygulamalar kendiliğinden güncellenmesin</string>
     <string name="pref_updates_auto_install">Kullanılabilir denetlemeleri kendiliğinden denetle ve kur</string>
     <string name="action_request_analysis">Yeni değerlendirme iste</string>
-    <string name="failed_apk_export">APK\'lar dışa aktarılamadı</string>
     <string name="download_clear_finished">Temizlendi</string>
     <string name="pref_updates_incompatible">Başarısız olabilecek güncellemeleri göster</string>
     <string name="pref_updates_incompatible_desc">Kurulamayabilecek uyumsuz veya devre dışı uygulamalar için güncellemeleri görüntüle.</string>
@@ -274,8 +271,6 @@
     <string name="session_login">Lütfen Google Play hesabınızda oturum açın</string>
     <string name="toast_app_unavailable">Uygulama aygıtınız için kullanılabilir değil</string>
     <string name="toast_fav_export_failed">Favoriler dışa aktarılamadı!</string>
-    <string name="toast_fav_import_success">Favoriler içe aktarıldı!</string>
-    <string name="toast_fav_export_success">Favoriler dışa aktarıldı!</string>
     <string name="title_favourites_manager">Favori uygulamalar</string>
     <string name="action_favourite">Favorilere ekle</string>
     <string name="details_no_favourites">Favori uygulama bulunamadı</string>
@@ -487,11 +482,6 @@
     <string name="confirm_deeplink_sheet_title">Aurora Store\'a sürdürülsün mü?</string>
     <string name="confirm_deeplink_sheet_message">Bir dış uygulama Aurora Store\'u açmak istiyor</string>
     <string name="confirm_deeplink_sheet_source">%1$s aracılığıyla açıldı</string>
-    <string name="title_install_favourites">Favori uygulamalar kurulsun mu?</string>
-    <plurals name="install_favourites_summary">
-        <item quantity="one">Bu, %1$d uygulamayı indirip kuracaktır.</item>
-        <item quantity="other">Bu, %1$d uygulamayı indirip kuracaktır.</item>
-    </plurals>
     <string name="install_favourites_warning">Her uygulama için ayrı bir kurulum isteği görebilirsiniz.</string>
     <string name="pref_ui_dynamic_color">Değişken renkler</string>
     <string name="pref_ui_dynamic_color_desc">Duvar kağıdınızdaki renkleri kullanın. Aurora\'nın marka renklerini kullanmayın.</string>

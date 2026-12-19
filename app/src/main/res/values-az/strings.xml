@@ -83,7 +83,6 @@
     <string name="action_cancel">Ləğv et</string>
     <string name="action_clear">Təmizlə</string>
     <string name="action_close">Bağla</string>
-    <string name="action_copy">Köçür</string>
     <string name="details_no_dependencies">Asılılıq yoxdur</string>
     <string name="details_no_permission">İcazə yoxdur</string>
     <string name="details_no_updates">Yeniləmə yoxdur</string>
@@ -155,7 +154,6 @@
     <string name="title_download_manager">Endirmələr</string>
     <string name="title_installation">Quraşdırma</string>
     <string name="title_installed">Quraşdırıldı</string>
-    <string name="title_installer">Tətbiq quraşdırıcısı</string>
     <string name="title_spoof_manager">Saxtalaşdırma meneceri</string>
     <string name="title_updates">Yenilənmələr</string>
     <string name="title_manual_download">Əl ilə yükləmə</string>
@@ -249,12 +247,10 @@
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> and <xliff:g id="app_two_name">%2$s</xliff:g></string>
     <string name="filter_latest">Ən son</string>
     <string name="session_installer_subtitle">Paketli/bölük APK-lar üçün hesab əsaslı quraşdırıcı</string>
-    <string name="failed_apk_export">APK-ları ixrac etmək olmadı</string>
     <string name="native_installer_subtitle">Intent əsaslı quraşdırıcı, bütün cihazlarda var</string>
     <string name="add_dispenser_title">Yaradıcı əlavə edin</string>
     <string name="export_app_summary">Gözləyin, faylınız ixrac edilir</string>
     <string name="export_app_summary_success">Tətbiq paketi uğurla ixrac edildi</string>
-    <string name="toast_fav_import_success">Sevimlilər idxal edildi!</string>
     <string name="session_installer_desc">Tövsiyə olunur, qurulan və bütün Android versiyalarını dəstəkləyir</string>
     <string name="pref_clear_device_owner_desc">Bu, hesab quraşdırıcının tətbiqi səssizcə quraşdırmaq icazəsini ləğv edəcək. Cihaz imtiyazını təmizləməyə davam edilsin?</string>
     <string name="pref_dispenser_summary">Gizli girişlər üçün nişan yaradanlara baxın və idarə edin</string>
@@ -300,7 +296,6 @@
     <string name="remove_dispenser_summary">Yaradıcını çıxarmaq istəyirsiniz\"<xliff:g id="url"> %1$s</xliff:g> \"?</string>
     <string name="add">Əlavə et</string>
     <string name="remove">Sil</string>
-    <string name="toast_fav_export_success">Sevimlilər ixrac edildi!</string>
     <string name="toast_black_export_failed">Qara siyahını ixrac etmək alınmadı!</string>
     <string name="toast_black_export_success">Qara siyahı ixrac edildi!</string>
     <string name="export_app_title">Fayl ixrac aləti</string>
@@ -436,11 +431,6 @@
     <string name="source_filters_add">Quraşdırıcı əlavə edin</string>
     <string name="source_filters_add_dialog_hint">Paket adını daxil edin</string>
     <string name="source_filters_remove">Quraşdırıcını silin</string>
-    <string name="title_install_favourites">Sevimlilər quraşdırılsın?</string>
-    <plurals name="install_favourites_summary">
-        <item quantity="one">Bu, %1$d tətbiqi yükləyəcək və quraşdıracaq.</item>
-        <item quantity="other">Bu, %1$d tətbiqi yükləyəcək və quraşdıracaq.</item>
-    </plurals>
     <string name="install_favourites_warning">Hər bir tətbiq üçün ayrıca quraşdırma sorğusu görə bilərsiniz.</string>
     <string name="title_notifications">Bildirişlər</string>
     <string name="pref_notification_progress">Yükləmə gedişatını göstər</string>

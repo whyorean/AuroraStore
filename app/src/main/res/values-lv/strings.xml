@@ -21,7 +21,6 @@
     <string name="action_filter_rating">Vērtējumi</string>
     <string name="action_filter_all">Visi</string>
     <string name="action_export">Izgūt</string>
-    <string name="action_copy">Ievietot starpliktuvē</string>
     <string name="action_close">Aizvērt</string>
     <string name="action_clear">Notīrīt</string>
     <string name="action_cancel">Atcelt</string>
@@ -107,7 +106,6 @@
     <string name="title_games">Spēles</string>
     <string name="title_installation">Uzstādīšana</string>
     <string name="title_installed">Uzstādītas</string>
-    <string name="title_installer">Lietotņu uzstādītājs</string>
     <string name="title_no_network">Nav interneta</string>
     <string name="toast_clipboard_copied">Ievietots starpliktuvē</string>
     <string name="app_updater_service_notif_text">Iespējo lietotņu lejupielādi fonā</string>
@@ -230,7 +228,6 @@
     <string name="pref_updates_auto_notify">Pārbaudīt un ziņot par pieejamajiem atjauninājumiem</string>
     <string name="pref_vending_version_device">Noklusējuma (no ierīces konfigurācijas)</string>
     <string name="pref_updates_incompatible_desc">Rādīt atjauninājumus nesaderīgām vai atspējotām lietotnēm, kuru uzstādīšana var neizdoties.</string>
-    <string name="failed_apk_export">Neizdevās izgūt APK</string>
     <string name="manual_download_hint">Norādiet lejupielādējamās versijas kodu</string>
     <string name="faqs_subtitle">Ir jautājumi? Atrodi atbildes</string>
     <string name="source_code_title">Pirmkods</string>
@@ -275,7 +272,6 @@
     <string name="pref_clear_device_owner_desc">Tas atsauks sesijas uzstādītāja atļauju nemanāmi uzstādīt lietotnes. Turpināt ar ierīces īpašumtiesību notīrīšanu?</string>
     <string name="add">Pievienot</string>
     <string name="toast_fav_export_failed">Neizdevās izgūt izlasi.</string>
-    <string name="toast_fav_export_success">Izlase izgūta.</string>
     <string name="export_app_title">Datņu izguvējs</string>
     <string name="export_app_summary">Pacietību, izgūst datni</string>
     <string name="export_app_summary_fail">Neizdevās izgūt lietotnes kopumu</string>
@@ -290,7 +286,6 @@
     <string name="toast_fav_import_failed">Neizdevās ievietot izlasi.</string>
     <string name="export_app_summary_success">Lietotnes kopums sekmīgi izgūts</string>
     <string name="title_favourites_manager">Lietotņu izlase</string>
-    <string name="toast_fav_import_success">Izlase ievietota.</string>
     <string name="force_restart_summary">Aurora Store ir jāpārsāknē, lai pielietotu tikko mainītos iestatījumus</string>
     <string name="action_favourite">Izlasē</string>
     <string name="details_data_safety_subtitle">Izstrādātāja noteikta datu privātuma un drošības prakse</string>
@@ -518,12 +513,6 @@
     <string name="insufficient_storage_title">Nav pietiekami daudz vietas</string>
     <string name="insufficient_storage_desc">%1$s nepieciešami %2$s, bet ir pieejami tikai %3$s.</string>
     <string name="insufficient_storage_hint">Jāatbrīvo %1$s un jāmēģina vēlreiz.</string>
-    <string name="title_install_favourites">Uzstādīt izlasē esošās lietotnes?</string>
-    <plurals name="install_favourites_summary">
-        <item quantity="zero">Tas lejupielādēs un uzstādīts šādu lietotņu skaitu: %1$d.</item>
-        <item quantity="one">Tas lejupielādēs un uzstādīts šādu lietotņu skaitu: %1$d.</item>
-        <item quantity="other">Tas lejupielādēs un uzstādīts šādu lietotņu skaitu: %1$d.</item>
-    </plurals>
     <string name="install_favourites_warning">Par katru lietotni var būt atsevišķa uzstādīšanas uzvedne.</string>
     <string name="pref_notification_progress">Rādīt lejupielādes virzību</string>
     <string name="pref_notification_progress_desc">Lietotņu lejupielādes un atjaunināšanas laikā rādīt izvērstu virzību. Kad izslēgts, viens klusais paziņojums nodrošina lejupielāžu darbošanos fonā.</string>

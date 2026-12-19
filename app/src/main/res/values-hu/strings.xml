@@ -37,7 +37,6 @@
     <string name="action_filter_rating">Értékelések</string>
     <string name="action_filter_all">Összes</string>
     <string name="action_export">Exportálás</string>
-    <string name="action_copy">Másolás</string>
     <string name="action_close">Bezárás</string>
     <string name="action_cancel">Mégse</string>
     <string name="action_blacklist_add">Hozzáadás a tiltólistához</string>
@@ -121,7 +120,6 @@
     <string name="title_spoof_manager">Álcakezelő</string>
     <string name="title_settings">Beállítások</string>
     <string name="title_no_network">Nincs hálózat</string>
-    <string name="title_installer">Alkalmazástelepítő</string>
     <string name="title_installed">Telepítve</string>
     <string name="title_installation">Telepítés</string>
     <string name="title_games">Játékok</string>
@@ -227,7 +225,6 @@
     <string name="onboarding_permission_doze_desc">Engedélyezi az Aurora Store-nak, hogy a háttérben töltse le és frissítse az alkalmazásokat</string>
     <string name="pref_updates_auto_install">Ellenőrizze, és automatikusan telepítse a rendelkezésre álló frissítéseket</string>
     <string name="action_request_analysis">Új elemzés kérése</string>
-    <string name="failed_apk_export">APK-k exportálása sikertelen</string>
     <string name="download_clear_finished">Törlés befejezve</string>
     <string name="pref_updates_incompatible">Sikertelen frissítések megjelenítése</string>
     <string name="pref_updates_incompatible_desc">Megjeleníti a nem kompatibilis vagy letiltott alkalmazások frissítéseit, amelyek telepítése sikertelen lehet.</string>
@@ -283,13 +280,11 @@
     <string name="remove">Eltávolítás</string>
     <string name="no_dispensers_available">Nincsenek elérhető kiosztók</string>
     <string name="add_dispenser_title">Kiosztó hozzáadása</string>
-    <string name="toast_fav_export_success">Kedvencek exportálva!</string>
     <string name="add_dispenser_summary">Kiosztótoken hozzáadása az Aurora Store-hoz. A kiosztótokenek hitelesítési adatokat biztosítanak az Aurora Store-hoz a névtelen bejelentkezéshez.</string>
     <string name="toast_fav_import_failed">Kedvencek importálása sikertelen!</string>
     <string name="toast_fav_export_failed">Kedvencek exportálása sikertelen!</string>
     <string name="pref_dispenser_summary">Névtelen bejelentkezésekhez szükséges kiosztott tokenek megtekintése és kezelése</string>
     <string name="check_updates">Frissítések ellenőrzése</string>
-    <string name="toast_fav_import_success">Kedvencek importálva!</string>
     <string name="export_app_summary_success">Sikeresen exportált alkalmazáscsomag</string>
     <string name="export_app_summary_fail">Alkalmazáscsomag exportálása sikertelen</string>
     <string name="force_restart_summary">Az Aurora Store-t újra kell indítani az újonnan módosított beállítások alkalmazásához</string>
@@ -487,11 +482,6 @@
     <string name="confirm_deeplink_sheet_title">Folytatás az Aurora Store megnyitásával?</string>
     <string name="confirm_deeplink_sheet_message">Egy külső alkalmazás meg szeretné nyitni az Aurora Store-t</string>
     <string name="confirm_deeplink_sheet_source">Megnyitva innen: %1$s</string>
-    <string name="title_install_favourites">Kedvencek telepítése?</string>
-    <plurals name="install_favourites_summary">
-        <item quantity="one">Ez %1$d alkalmazás letöltését és telepítését fogja elvégezni.</item>
-        <item quantity="other">Ez %1$d alkalmazás letöltését és telepítését fogja elvégezni.</item>
-    </plurals>
     <string name="install_favourites_warning">Lehet, hogy minden alkalmazáshoz külön telepítési megerősítés jelenik meg.</string>
     <string name="pref_ui_dynamic_color">Dinamikus színek</string>
     <string name="pref_ui_dynamic_color_desc">Használja a háttérkép színeit. Kikapcsolva az Aurora saját színpalettáját használja.</string>

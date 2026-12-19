@@ -48,7 +48,6 @@
     <string name="action_cancel">Annulla</string>
     <string name="action_clear">Isbòida</string>
     <string name="action_close">Serra</string>
-    <string name="action_copy">Còpia</string>
     <string name="action_export">Esporta</string>
     <string name="action_import">Importa</string>
     <string name="action_favourite">Preferida</string>
@@ -267,15 +266,9 @@
     <string name="title_games">Giogos</string>
     <string name="title_installation">Installatzione</string>
     <string name="title_installed">Installadas</string>
-    <string name="title_installer">Installadore de aplicatziones</string>
     <string name="insufficient_storage_title">Non b\'at bastante ispàtziu</string>
     <string name="insufficient_storage_desc">%1$s tenet bisòngiu de %2$s, ma b\'at a disponimentu petzi %3$s.</string>
     <string name="insufficient_storage_hint">Lìbera %1$s e torra a proare.</string>
-    <string name="title_install_favourites">Installare sas preferidas?</string>
-    <plurals name="install_favourites_summary">
-        <item quantity="one">Custu at a iscarrigare e installare %1$d aplicatziones.</item>
-        <item quantity="other">Custu at a iscarrigare e installare %1$d aplicatziones.</item>
-    </plurals>
     <string name="install_favourites_warning">Podes bìdere una rechesta de installatzione separada pro cada aplicatzione.</string>
     <string name="title_no_network">Peruna connessione</string>
     <string name="title_settings">Impostatziones</string>
@@ -364,7 +357,6 @@
     <string name="pref_ui_layout_tab">Ischerta s\'ischeda predefinida</string>
     <string name="app_links_title">Ligàmenes de sas aplicatziones</string>
     <string name="app_links_desc">Permite a Aurora Store de abèrrere sos ligàmenes suportados</string>
-    <string name="failed_apk_export">Esportatzione de sos APK fallida</string>
     <string name="no_apps_available">Peruna aplicatzione a disponimentu</string>
     <string name="app_info_downloads">Iscarrigamentos</string>
     <string name="action_skip">Brinca</string>
@@ -436,8 +428,6 @@
     <string name="remove">Boga</string>
     <string name="toast_fav_import_failed">Importatzione de sas preferidas fallida!</string>
     <string name="toast_fav_export_failed">Esportatzione de sas preferidas fallida!</string>
-    <string name="toast_fav_import_success">Preferidas importadas!</string>
-    <string name="toast_fav_export_success">Preferidas esportadas!</string>
     <plurals name="toast_fav_install_enqueued">
         <item quantity="one">Installende %1$d aplicatziones</item>
         <item quantity="other">Installende %1$d aplicatziones</item>

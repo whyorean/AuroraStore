@@ -504,14 +504,16 @@ class AppDetailsViewModel @Inject constructor(
         viewModelScope.launch { downloadHelper.cancelDownload(app.packageName) }
     }
 
-    fun toggleFavourite(app: App) {
+    /** A set rather than a toggle, so Undo puts back exactly what was there. */
+    fun setFavourite(app: App, favourite: Boolean) {
         viewModelScope.launch(Dispatchers.IO) {
-            favouriteToggle.withLock { toggleFavouriteNow(app) }
+            favouriteToggle.withLock { setFavouriteNow(app, favourite) }
         }
     }
 
-    private suspend fun toggleFavouriteNow(app: App) {
-        if (favouriteDao.isFavourite(app.packageName)) {
+    private suspend fun setFavouriteNow(app: App, favourite: Boolean) {
+        if (favouriteDao.isFavourite(app.packageName) == favourite) return
+        if (!favourite) {
             favouriteDao.delete(app.packageName)
         } else {
             favouriteDao.insert(
@@ -528,6 +530,12 @@ class AppDetailsViewModel @Inject constructor(
 
     fun dismissInstallError() {
         _installError.value = null
+    }
+
+    fun retryInstall() {
+        val packageName = app.value?.packageName ?: return
+        _installError.value = null
+        viewModelScope.launch(Dispatchers.IO) { downloadHelper.retryDownload(packageName) }
     }
 
     private fun observeAppState() {

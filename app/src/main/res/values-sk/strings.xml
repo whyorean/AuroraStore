@@ -23,7 +23,6 @@
     <string name="action_blacklist_add">Pridať na čiernu listinu</string>
     <string name="action_cancel">Zrušiť</string>
     <string name="action_close">Zavrieť</string>
-    <string name="action_copy">Kopírovať</string>
     <string name="action_export">Exportovať</string>
     <string name="action_import">Importovať</string>
     <string name="action_clear">Vymazať</string>
@@ -145,7 +144,6 @@
     <string name="title_apps_games">Moje aplikácie a hry</string>
     <string name="tab_for_you">Pre vás</string>
     <string name="tab_top_free">Najlepšie zdarma</string>
-    <string name="title_installer">Inštalačný program aplikácie</string>
     <string name="item_required">Požadované</string>
     <string name="item_optional">Voliteľné</string>
     <string name="server_maintenance">Server je mimo prevádzky z dôvodu údržby</string>
@@ -172,7 +170,6 @@
     <string name="verifying_new_session">Overuje sa nová relácia</string>
     <string name="pref_updates_auto_install">Automaticky skontrolovať a nainštalovať dostupné aktualizácie</string>
     <string name="pref_ui_layout_tab">Vyberte predvolenú kartu</string>
-    <string name="failed_apk_export">Export súborov APK zlyhal</string>
     <string name="session_installer_subtitle">Inštalátor balíkov/rozdelených súborov APK založený na relácii</string>
     <string name="session_installer_desc">Odporúčané, vstavané a podporuje všetky verzie systému Android</string>
     <string name="native_installer_subtitle">Inštalátor založený, dostupný na všetkých zariadeniach</string>
@@ -290,8 +287,6 @@
     <string name="add_dispenser_title">Pridať vydávač</string>
     <string name="add_dispenser_summary">Pridajte zásobník tokenov do obchodu Aurora. Zásobníky tokenov poskytujú prihlasovacie údaje účtu Aurora Store na anonymné prihlásenie.</string>
     <string name="toast_fav_export_failed">Export obľúbených položiek zlyhal!</string>
-    <string name="toast_fav_import_success">Obľúbené položky boli importované!</string>
-    <string name="toast_fav_export_success">Obľúbené položky boli exportované!</string>
     <string name="check_updates">Skontrolovať aktualizácie</string>
     <string name="force_restart_summary">Aurora obchod je potrebné reštartovať, aby ste mohli použiť novo zmenené nastavenia</string>
     <string name="force_restart_title">Reštartovať Aurora obchod</string>
@@ -520,13 +515,6 @@
     <string name="details_review_delete_title">Odstrániť recenziu?</string>
     <string name="details_review_delete_message">Vaše hodnotenie a recenzia budú z Google Play odstránené.</string>
     <string name="details_your_review">Vaša recenzia</string>
-    <string name="title_install_favourites">Nainštalovať do obľúbených?</string>
-    <plurals name="install_favourites_summary">
-        <item quantity="one">Týmto sa stiahne a nainštaluje %1$d aplikácií.</item>
-        <item quantity="few">Týmto sa stiahne a nainštaluje %1$d aplikácií.</item>
-        <item quantity="many">Týmto sa stiahne a nainštaluje %1$d aplikácií.</item>
-        <item quantity="other">Týmto sa stiahne a nainštaluje %1$d aplikácií.</item>
-    </plurals>
     <string name="install_favourites_warning">Pre každú aplikáciu sa môže zobraziť samostatná výzva na inštaláciu.</string>
     <string name="pref_ui_dynamic_color">Živé farby</string>
     <string name="pref_ui_dynamic_color_desc">Použite farby z vašej tapety. Vypnite pre farebnú paletu značky Aurora.</string>

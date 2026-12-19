@@ -3,7 +3,6 @@
     <string name="action_cancel">Semmet</string>
     <string name="action_clear">Sfeḍ</string>
     <string name="action_close">Mdel</string>
-    <string name="action_copy">Nɣel</string>
     <string name="action_export">Sifeḍ</string>
     <string name="action_import">Kter</string>
     <string name="about_wiki_title">Awiki</string>
@@ -82,7 +81,6 @@
     <string name="installer_status_success">Yedda usbeddi akken iwata</string>
     <string name="pref_install_mode_title">Askar n usbeddi</string>
     <string name="tab_for_you">I kečč·kem</string>
-    <string name="title_installer">Amesbedday n yesnasen</string>
     <string name="title_no_network">Ulac aẓeṭṭa</string>
     <string name="title_manual_download">Asader s ufus</string>
     <string name="title_download_manager">Isadaren</string>

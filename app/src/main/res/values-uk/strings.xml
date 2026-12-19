@@ -64,7 +64,6 @@
     <string name="action_filter_rating">Оцінки</string>
     <string name="action_filter_all">Усі</string>
     <string name="action_export">Експорт</string>
-    <string name="action_copy">Скопіювати</string>
     <string name="action_close">Закрити</string>
     <string name="action_clear">Очистити</string>
     <string name="action_cancel">Скасувати</string>
@@ -96,7 +95,6 @@
     <string name="title_spoof_manager">Менеджер підміни</string>
     <string name="title_settings">Налаштування</string>
     <string name="title_no_network">Немає мережі</string>
-    <string name="title_installer">Установлювач застосунків</string>
     <string name="title_installed">Установлені</string>
     <string name="title_installation">Встановлення</string>
     <string name="title_games">Ігри</string>
@@ -231,7 +229,6 @@
     <string name="pref_updates_auto_off">Не оновлювати застосунки автоматично</string>
     <string name="pref_updates_auto_install">Перевіряти та встановлювати доступні оновлення автоматично</string>
     <string name="action_request_analysis">Запросити новий аналіз</string>
-    <string name="failed_apk_export">Не вдалось експортувати APK</string>
     <string name="download_clear_finished">Очистити завершені</string>
     <string name="pref_updates_incompatible">Показувати оновлення, які можуть не вдатися</string>
     <string name="pref_updates_incompatible_desc">Показувати оновлення для несумісних або вимкнених застосунків, встановлення яких може не вдатися.</string>
@@ -281,8 +278,6 @@
     <string name="details_no_favourites">Улюблені застосунки не знайдено</string>
     <string name="toast_fav_import_failed">Не вдалось імпортувати улюблене!</string>
     <string name="toast_fav_export_failed">Не вдалось експортувати улюблене!</string>
-    <string name="toast_fav_import_success">Улюблені імпортовано!</string>
-    <string name="toast_fav_export_success">Улюблені експортовано!</string>
     <string name="export_app_summary_success">Набір застосунків успішно експортовано</string>
     <string name="export_app_summary_fail">Не вдалось експортувати набір застосунків</string>
     <string name="title_favourites_manager">Улюблені застосунки</string>
@@ -501,13 +496,6 @@
     <string name="confirm_deeplink_sheet_title">Продовжити в Aurora Store?</string>
     <string name="confirm_deeplink_sheet_message">Зовнішній застосунок хоче відкрити Aurora Store</string>
     <string name="confirm_deeplink_sheet_source">Відкрито з %1$s</string>
-    <string name="title_install_favourites">Встановити улюблене?</string>
-    <plurals name="install_favourites_summary">
-        <item quantity="one">Це завантажить і встановить %1$d застосунків.</item>
-        <item quantity="few">Це завантажить і встановить %1$d застосунків.</item>
-        <item quantity="many">Це завантажить і встановить %1$d застосунків.</item>
-        <item quantity="other">Це завантажить і встановить %1$d застосунків.</item>
-    </plurals>
     <string name="install_favourites_warning">Ви можете побачити окремий запит на встановлення для кожного застосунку.</string>
     <string name="pref_ui_dynamic_color">Динамічні кольори</string>
     <string name="pref_ui_dynamic_color_desc">Використовувати кольори з вашої шпалери. Вимкніть для фірмової палітри Aurora.</string>

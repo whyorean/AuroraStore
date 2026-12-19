@@ -54,6 +54,8 @@ fun AppUpdateItem(
         (download != null && !download.isFinished && !download.isAwaitingInstall)
     val installing = download?.status == DownloadStatus.INSTALLING
     val shownSize = if (update.downloadSize > 0) update.downloadSize else update.size
+    val failureReason = download?.failureReason
+        ?.takeIf { download.versionCode == update.versionCode && !inProgress && !installing }
     val progress = if (download?.status == DownloadStatus.DOWNLOADING) {
         download.progress.toFloat()
     } else {
@@ -109,6 +111,12 @@ fun AppUpdateItem(
             if (refusal != null) {
                 Text(
                     text = stringResource(R.string.update_refused, stringResource(refusal.label)),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error
+                )
+            } else if (failureReason != null) {
+                Text(
+                    text = failureReason,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.error
                 )

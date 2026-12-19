@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="action_filter_all">Kaikki</string>
-    <string name="action_copy">Kopioi</string>
     <string name="action_close">Sulje</string>
     <string name="action_cancel">Peruuta</string>
     <string name="action_blacklist_add">Lisää mustalle listalle</string>
@@ -61,7 +60,6 @@
     <string name="title_download_manager">Lataukset</string>
     <string name="title_device">Laite</string>
     <string name="title_games">Pelit</string>
-    <string name="title_installer">Sovellusten asennusohjelma</string>
     <string name="title_installed">Asennettu</string>
     <string name="title_installation">Asennus</string>
     <string name="title_settings">Asetukset</string>
@@ -244,7 +242,6 @@
     <string name="onboarding_permission_installer_legacy_desc">Salli sovellusten lataus tuntemattomista lähteistä</string>
     <string name="about_wiki_summary">Löydä vastauksia usein kysyttyihin kysymyksiin (UKK), vianetsinnän vaiheisiin ja muihin asioihin</string>
     <string name="source_code_title">Lähdekoodi</string>
-    <string name="failed_apk_export">APK-vienti epäonnistui</string>
     <string name="filter_latest">Viimeisimmät</string>
     <string name="faqs_subtitle">Kysymyksiä? Löydä vastaukset</string>
     <string name="export_app_summary_fail">Sovellusnipun vienti epäonnistui</string>
@@ -305,7 +302,6 @@
     <string name="manage_account">Hallitse tiliäsi</string>
     <string name="pref_dispenser_summary">Näytä ja hallitse istuntojakelijoita anonyymeille kirjautumisille</string>
     <string name="toast_fav_export_failed">Suosikkien vienti epäonnistui!</string>
-    <string name="toast_fav_import_success">Suosikit tuotu!</string>
     <string name="title_favourites_manager">Suosikkisovellukset</string>
     <string name="root_installer_subtitle">Komentotulkkipohjainen asentaja root-oikeuksia käyttäen</string>
     <string name="native_installer_subtitle">Aikomuspohjainen asentaja, saatavilla kaikilla laitteilla</string>
@@ -314,7 +310,6 @@
     <string name="privacy_policy_title">Tietosuojakäytäntö</string>
     <string name="toast_black_export_success">Estolista viety!</string>
     <string name="toast_black_import_failed">Estolistan tuonti epäonnistui!</string>
-    <string name="toast_fav_export_success">Suosikit viety!</string>
     <string name="pref_clear_device_owner_desc">Tämä poistaa istuntoasentajan oikeuden asentaa sovelluksia äänettömästi. Jatketaanko laitteen omistajuuden tyhjentämistä?</string>
     <string name="add_dispenser_title">Lisää jakelija</string>
     <string name="add_dispenser_summary">Lisää istuntojakelija Aurora Storeen. Istuntojakelijat tarjoavat tilejä Aurora Storelle anonyymiin sisäänkirjautumiseen.</string>
@@ -450,11 +445,6 @@
     <string name="source_filters_add">Lisää asennusohjelma</string>
     <string name="source_filters_add_dialog_hint">Syötä paketin nimi</string>
     <string name="source_filters_remove">Poista asennusohjelma</string>
-    <string name="title_install_favourites">Asennetaanko suosikit?</string>
-    <plurals name="install_favourites_summary">
-        <item quantity="one">Tämä lataa ja asentaa %1$d sovellukset.</item>
-        <item quantity="other">Tämä lataa ja asentaa %1$d sovellukset.</item>
-    </plurals>
     <string name="install_favourites_warning">Saatat nähdä asennuspyynnön jokaiselle sovellukselle erikseen.</string>
     <string name="title_notifications">Ilmoitukset</string>
     <string name="pref_notification_progress">Näytä latauksen edistyminen</string>

@@ -28,7 +28,6 @@
     <string name="title_spoof_manager">Toestel-identiteit beheren</string>
     <string name="title_settings">Instellingen</string>
     <string name="title_no_network">Geen netwerk</string>
-    <string name="title_installer">App-installatiemethode</string>
     <string name="title_installed">Geïnstalleerd</string>
     <string name="title_installation">Installatie</string>
     <string name="title_games">Spelletjes</string>
@@ -145,7 +144,6 @@
     <string name="action_filter_rating">Waarderingen</string>
     <string name="action_filter_all">Alles</string>
     <string name="action_export">Verzenden</string>
-    <string name="action_copy">Kopiëren</string>
     <string name="action_close">Sluiten</string>
     <string name="action_clear">Wissen</string>
     <string name="action_cancel">Annuleren</string>
@@ -263,7 +261,6 @@
     <string name="title_favourites_manager">Favoriete apps</string>
     <string name="toast_proxy_invalid">Ongeldige proxy-URL, controleer indeling!</string>
     <string name="notification_channel_downloads">Melding met downloads</string>
-    <string name="failed_apk_export">APK\'s exporteren mislukt</string>
     <string name="source_code_title">Broncode</string>
     <string name="about_aurora_store_title">Over Aurora Store</string>
     <string name="no_dispensers_available">Geen distributeurs beschikbaar</string>
@@ -299,8 +296,6 @@
     <string name="authentication_required_title">Authenticatie vereist</string>
     <string name="remove">Verwijderen</string>
     <string name="toast_fav_export_failed">Favorieten exporteren mislukt!</string>
-    <string name="toast_fav_import_success">Favorieten geïmporteerd!</string>
-    <string name="toast_fav_export_success">Favorieten geëxporteerd!</string>
     <string name="toast_black_import_failed">Zwarte lijst importeren mislukt!</string>
     <string name="toast_black_export_failed">Zwarte lijst exporteren mislukt!</string>
     <string name="check_updates">Controleren op updates</string>
@@ -500,7 +495,6 @@
     <string name="details_your_review">Uw beoordeling</string>
     <string name="confirm_deeplink_sheet_message">Een externe app wilt Aurora Store openen</string>
     <string name="confirm_deeplink_sheet_source">Geopend via %1$s</string>
-    <string name="title_install_favourites">Favorieten installeren?</string>
     <string name="pref_ui_dynamic_color">Dynamische kleuren</string>
     <plurals name="toast_fav_install_enqueued">
         <item quantity="one">%1$d apps worden geïnstalleert</item>
@@ -536,10 +530,6 @@
     <string name="pref_updates_warn_trackers_desc">Toon een waarschuwing als een update nieuwe trackers introduceert die niet aanwezig zijn in de geïnstalleerde versie</string>
     <string name="tracker_warning_title">Nieuwe trackers gedetecteerd</string>
     <string name="tracker_warning_desc">Deze update voegt trackers toe die niet aanwezig zijn in de geïnstalleerde versie:</string>
-    <plurals name="install_favourites_summary">
-        <item quantity="one">Hiermee zullen %1$d apps gedownload en geïnstalleerd worden.</item>
-        <item quantity="other">Hiermee zullen %1$d apps gedownload en geïnstalleerd worden.</item>
-    </plurals>
     <string name="manual_download_lookup">Versies bekijken</string>
     <string name="manual_download_select_version">Versie selecteren</string>
     <string name="manual_download_no_versions">Geen bekende versies gevonden</string>

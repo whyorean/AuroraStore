@@ -28,7 +28,6 @@
     <string name="action_cancel">Отказ</string>
     <string name="action_clear">Изчистване</string>
     <string name="action_close">Затваряне</string>
-    <string name="action_copy">Копиране</string>
     <string name="action_filter_all">Всички</string>
     <string name="action_grant">Разрешаване</string>
     <string name="action_granted">Разрешено</string>
@@ -146,7 +145,6 @@
     <string name="title_blacklist_manager">Мениджър на черния списък</string>
     <string name="tab_trending">Тенденция</string>
     <string name="title_installed">Инсталиран</string>
-    <string name="title_installer">Инсталатор на приложения</string>
     <string name="notification_channel_updates">Известия за актуализации</string>
     <string name="notification_updates_available_desc_1">Налична е нова версия на <xliff:g id="app_one_name">%1$s</xliff:g></string>
     <string name="action_whitelist">списък с желания</string>

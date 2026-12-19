@@ -20,19 +20,28 @@ import kotlinx.coroutines.launch
 @Stable
 class Messenger(val hostState: SnackbarHostState, private val scope: CoroutineScope) {
 
-    fun show(message: String, actionLabel: String? = null, onAction: () -> Unit = {}) {
+    fun show(
+        message: String,
+        actionLabel: String? = null,
+        onDismiss: () -> Unit = {},
+        onAction: () -> Unit = {}
+    ) {
         scope.launch {
             hostState.currentSnackbarData?.dismiss()
-            val result = hostState.showSnackbar(
-                message = message,
-                actionLabel = actionLabel,
-                duration = if (actionLabel == null) {
-                    SnackbarDuration.Short
-                } else {
-                    SnackbarDuration.Long
-                }
-            )
-            if (result == SnackbarResult.ActionPerformed) onAction()
+            var acted = false
+            try {
+                acted = hostState.showSnackbar(
+                    message = message,
+                    actionLabel = actionLabel,
+                    duration = if (actionLabel == null) {
+                        SnackbarDuration.Short
+                    } else {
+                        SnackbarDuration.Long
+                    }
+                ) == SnackbarResult.ActionPerformed
+            } finally {
+                if (acted) onAction() else onDismiss()
+            }
         }
     }
 }

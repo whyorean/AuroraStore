@@ -58,10 +58,14 @@
     <string name="action_clear">"Clear"</string>
     <string name="action_discard">Discard</string>
     <string name="action_close">"Close"</string>
-    <string name="action_copy">"Copy"</string>
+    <string name="action_copy_details">Copy details</string>
     <string name="action_export">"Export"</string>
     <string name="action_import">"Import"</string>
-    <string name="action_favourite">"Favourite"</string>
+    <string name="action_favourite">Favorite</string>
+    <string name="favorite_added">%1$s added to favorites</string>
+    <string name="favorite_removed">%1$s removed from favorites</string>
+    <string name="favorite_state_on">In favorites</string>
+    <string name="favorite_state_off">Not in favorites</string>
     <string name="action_unfavourite">Remove from favourites</string>
     <string name="action_edit_suggestion">Edit search as \"%1$s\"</string>
     <string name="action_filter_all">"All"</string>
@@ -120,12 +124,12 @@
     <string name="details_gsf_dependent">"Requires GSF"</string>
     <string name="details_more_about_app">"More about app"</string>
     <string name="details_no_ads">"No ads"</string>
-    <string name="details_no_favourites">"No favourite apps found"</string>
+    <string name="details_no_favourites">No favorites yet. Tap the heart on an app page, or select apps in My apps &amp; games.</string>
     <string name="details_no_dependencies">"No dependencies"</string>
     <string name="details_no_permission">"No permissions"</string>
     <string name="details_no_updates">"No updates available"</string>
     <string name="details_paid">"Paid"</string>
-    <string name="details_permission">"Permission"</string>
+    <string name="details_permission">Permissions</string>
     <string name="details_data_safety_collect">Data that this app may collect</string>
     <string name="details_data_safety_collect_none">The developer says this app doesn\'t collect user data.</string>
     <string name="details_data_safety_shared">Data that this app may share</string>
@@ -148,9 +152,24 @@
     <string name="details_beta_needs_account">Sign in with a Google account to join this app\'s beta program.</string>
     <string name="details_think_this_app">"What do you think about this app?"</string>
     <string name="download_cancel_all">"Cancel all"</string>
+    <plurals name="download_cancel_all_title">
+        <item quantity="one">Cancel %d download?</item>
+        <item quantity="other">Cancel %d downloads?</item>
+    </plurals>
+    <string name="download_cancel_all_confirm">Downloads in progress stop and the rest won\'t start. You can retry each one from this list.</string>
+    <string name="download_cancel_all_action">Cancel downloads</string>
+    <string name="download_keep">Keep downloading</string>
+    <string name="download_cleared">%1$s cleared</string>
+    <string name="download_group_in_progress">In progress</string>
+    <string name="download_group_waiting">Waiting to install</string>
+    <string name="download_group_finished">Finished</string>
     <string name="download_canceled">"Cancelled"</string>
     <string name="download_clear_finished">Clear finished</string>
-    <string name="download_clear_finished_confirm">Remove finished, failed and cancelled downloads from the list and delete their files?</string>
+    <plurals name="download_clear_finished_title">
+        <item quantity="one">Clear %d finished download?</item>
+        <item quantity="other">Clear %d finished downloads?</item>
+    </plurals>
+    <string name="download_clear_finished_confirm">Finished, failed and canceled downloads leave the list, and their files are deleted.</string>
     <string name="download_completed">"Download completed"</string>
     <string name="download_eta_calculating">"Calculating"</string>
     <string name="download_eta_hrs">%1$dh %2$dm %3$ds left</string>
@@ -160,8 +179,12 @@
     <string name="download_version_unavailable">Version %1$d isn\'t available for this device</string>
     <string name="download_failed_storage">Not enough storage space to download this app</string>
     <string name="download_signing_key_rotated">Sign in with a Google account to update this app: its signing key has changed, and anonymous downloads can\'t handle that</string>
-    <string name="download_force_clear_all">"Force clear all"</string>
-    <string name="download_force_clear_all_confirm">Stop every download, including those in progress, and delete all downloaded files?</string>
+    <string name="download_force_clear_all">Clear all</string>
+    <plurals name="download_force_clear_all_title">
+        <item quantity="one">Clear %d download?</item>
+        <item quantity="other">Clear all %d downloads?</item>
+    </plurals>
+    <string name="download_force_clear_all_confirm">Downloads in progress stop, and every downloaded file is deleted. Installed apps aren\'t affected.</string>
     <string name="download_none">"No downloads"</string>
     <string name="download_progress">"Downloading • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g>"</string>
     <string name="download_queued">"Queued"</string>
@@ -238,6 +261,7 @@
     <string name="installer_service_timeout">Aurora Services did not answer. Try again, or change the installer.</string>
     <string name="installer_microg_misconfigured">MicroG installer failed to install app, likely due to misconfiguration.</string>
     <string name="installer_status_failure">"Installer failed"</string>
+    <string name="install_error_title">Couldn\'t install</string>
     <string name="installer_status_aborted">"Installation cancelled"</string>
     <string name="installer_status_failure_blocked">"Installation was blocked"</string>
     <string name="installer_status_failure_session">"Could not create session"</string>
@@ -348,15 +372,18 @@
     <string name="title_games">"Games"</string>
     <string name="title_installation">"Installation"</string>
     <string name="title_installed">"Installed"</string>
-    <string name="title_installer">"App installer"</string>
     <string name="insufficient_storage_title">Not enough space</string>
     <string name="insufficient_storage_desc">%1$s needs %2$s, but only %3$s is available.</string>
     <string name="insufficient_storage_hint">Free up %1$s and try again.</string>
-    <string name="title_install_favourites">"Install favourites?"</string>
-    <plurals name="install_favourites_summary">
-        <item quantity="one">"This will download and install %1$d app."</item>
-        <item quantity="other">"This will download and install %1$d apps."</item>
+    <plurals name="install_favourites_title">
+        <item quantity="one">Install %d app?</item>
+        <item quantity="other">Install %d apps?</item>
     </plurals>
+    <plurals name="install_favourites_needed">
+        <item quantity="one">%1$d of %2$d favorites needs installing.</item>
+        <item quantity="other">%1$d of %2$d favorites need installing.</item>
+    </plurals>
+    <string name="install_favourites_size">%1$s to download.</string>
     <string name="install_favourites_warning">"You may see a separate installation prompt for each app."</string>
     <string name="title_no_network">"No network"</string>
     <string name="title_settings">"Settings"</string>
@@ -516,7 +543,6 @@
     <string name="pref_ui_layout_tab">Select default tab</string>
     <string name="app_links_title">App links</string>
     <string name="app_links_desc">Allow Aurora Store to open supported links</string>
-    <string name="failed_apk_export">Failed to export APKs</string>
     <string name="no_apps_available">No apps available</string>
     <string name="app_info_downloads">"Downloads"</string>
 
@@ -622,16 +648,23 @@
     <string name="remove">Remove</string>
 
     <!-- FavouriteFragment-->
-    <string name="toast_fav_import_failed">Failed to import favourites!</string>
-    <string name="toast_fav_export_failed">Failed to export favourites!</string>
-    <string name="toast_fav_import_success">Favourites imported!</string>
-    <string name="toast_fav_export_success">Favourites exported!</string>
+    <string name="toast_fav_import_failed">Couldn\'t import favorites from that file</string>
+    <string name="toast_fav_export_failed">Couldn\'t export favorites</string>
+    <plurals name="fav_imported">
+        <item quantity="one">Added %d favorite</item>
+        <item quantity="other">Added %d favorites</item>
+    </plurals>
+    <string name="fav_import_none">No new favorites in that file</string>
+    <plurals name="fav_exported">
+        <item quantity="one">Exported %d favorite</item>
+        <item quantity="other">Exported %d favorites</item>
+    </plurals>
     <plurals name="toast_fav_install_enqueued">
         <item quantity="one">"Installing %1$d app"</item>
         <item quantity="other">"Installing %1$d apps"</item>
     </plurals>
     <string name="toast_fav_install_none">"Nothing to install"</string>
-    <string name="toast_fav_install_failed">"Failed to fetch app details"</string>
+    <string name="toast_fav_install_failed">Couldn\'t check your favorites. Try again.</string>
 
     <!-- BlacklistFragment-->
     <string name="toast_black_import_failed">Couldn\'t import that file. Use a hidden apps list exported from Aurora Store.</string>

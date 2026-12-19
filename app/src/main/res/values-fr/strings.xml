@@ -27,7 +27,6 @@
     <string name="title_apps_games">Mes applis et jeux</string>
     <string name="title_blacklist_manager">Gestionnaire de la liste d’exclusion</string>
     <string name="title_settings">Paramètres</string>
-    <string name="title_installer">Programme d’installation d’applis</string>
     <string name="title_installed">Installée</string>
     <string name="title_installation">Installation</string>
     <string name="title_games">Jeux</string>
@@ -96,7 +95,6 @@
     <string name="action_filter_rating">Évaluations</string>
     <string name="action_filter_all">Tout</string>
     <string name="action_export">Exporter</string>
-    <string name="action_copy">Copier</string>
     <string name="action_close">Fermer</string>
     <string name="action_clear">Effacer</string>
     <string name="action_cancel">Annuler</string>
@@ -229,7 +227,6 @@
     <string name="onboarding_permission_doze_desc">Autoriser Aurora Store à télécharger et à mettre à jour les applis en arrière-plan</string>
     <string name="pref_updates_auto_install">Chercher les mises à jour et les installer automatiquement</string>
     <string name="action_request_analysis">Demander une nouvelle analyse</string>
-    <string name="failed_apk_export">Échec d’exportation des APK</string>
     <string name="download_clear_finished">Effacer les terminés</string>
     <string name="pref_updates_incompatible">Afficher les mises à jour susceptibles d’échouer</string>
     <string name="pref_updates_incompatible_desc">Afficher les mises à jour pour les applis incompatibles ou désactivées dont l’installation peut échouer.</string>
@@ -279,10 +276,8 @@
     <string name="toast_fav_export_failed">Échec d’exportation des favoris !</string>
     <string name="action_favourite">Favori</string>
     <string name="details_no_favourites">Aucune appli favorite trouvée</string>
-    <string name="toast_fav_import_success">Les favoris ont été importés !</string>
     <string name="pref_network_proxy_url_message">Saisissez une URL de mandataire valide pour faire transiter toute les données par le mandataire.</string>
     <string name="title_favourites_manager">Applis favorites</string>
-    <string name="toast_fav_export_success">Les favoris ont été exportés !</string>
     <string name="check_updates">Chercher des mises à jour</string>
     <string name="details_data_safety_title">Sécurité des données</string>
     <string name="onboarding_permission_installer_legacy_desc">Autoriser l’installation d’applis de sources inconnues</string>
@@ -494,12 +489,6 @@
     <string name="confirm_deeplink_sheet_title">Poursuivre vers Aurora Store ?</string>
     <string name="confirm_deeplink_sheet_message">Une appli externe veut ouvrir Aurora Store</string>
     <string name="confirm_deeplink_sheet_source">Ouvert à partir de %1$s</string>
-    <string name="title_install_favourites">Installer les favoris ?</string>
-    <plurals name="install_favourites_summary">
-        <item quantity="one">%1$d applis seront téléchargées et installées.</item>
-        <item quantity="many">%1$d applis seront téléchargées et installées.</item>
-        <item quantity="other">%1$d applis seront téléchargées et installées.</item>
-    </plurals>
     <string name="install_favourites_warning">Il se peut qu\'une invite d\'installation distincte s\'affiche pour chaque appli.</string>
     <string name="pref_ui_dynamic_color">Couleurs dynamiques</string>
     <string name="pref_ui_dynamic_color_desc">Utilisez les couleurs de votre fond d’écran. Désactivez la palette de couleurs d’Aurora.</string>

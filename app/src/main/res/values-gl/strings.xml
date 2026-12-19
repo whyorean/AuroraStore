@@ -144,14 +144,12 @@
     <string name="action_whitelist">Lista branca</string>
     <string name="action_update_all">Actualizar todo</string>
     <string name="action_search">Procurar</string>
-    <string name="action_copy">Copiar</string>
     <string name="action_close">Fechar</string>
     <string name="action_clear">Limpar</string>
     <string name="title_manual_download">Descarga manual</string>
     <string name="title_updates">Actualizacións</string>
     <string name="title_settings">Configuración</string>
     <string name="title_no_network">Sen conexión</string>
-    <string name="title_installer">Instalador de Aplicacións</string>
     <string name="title_installed">Instaladas</string>
     <string name="title_installation">Instalación</string>
     <string name="title_games">Xogos</string>
@@ -248,7 +246,6 @@
     <string name="check_connectivity">Comprobar a conexión</string>
     <string name="app_links_title">Ligazóns da aplicación</string>
     <string name="app_links_desc">Permitir que Aurora Store abra ligazóns compatibles</string>
-    <string name="failed_apk_export">Erro ao exportar os APKs</string>
     <string name="no_apps_available">Non hai aplicacións dispoñibles</string>
     <string name="app_info_downloads">Descargas</string>
     <string name="session_installer_subtitle">Instalador baseado en sesión para APKs emaquetados/divididos</string>
@@ -291,8 +288,6 @@
     <string name="remove">Eliminar</string>
     <string name="toast_fav_import_failed">Erro ao importar favoritos!</string>
     <string name="toast_fav_export_failed">Erro ao exportar favoritos!</string>
-    <string name="toast_fav_import_success">Favoritos importados!</string>
-    <string name="toast_fav_export_success">Favoritos exportados!</string>
     <string name="toast_black_import_failed">Erro ao importar a lista negra!</string>
     <string name="toast_black_export_failed">Erro ao exportar a lista negra!</string>
     <string name="toast_black_export_success">Lista negra exportada!</string>
@@ -441,11 +436,6 @@
     <string name="insufficient_storage_title">Non hai espazo suficiente</string>
     <string name="insufficient_storage_desc">%1$s precisa %2$s, pero só %3$s está dispoñible.</string>
     <string name="insufficient_storage_hint">Libera %1$s e téntao de novo.</string>
-    <string name="title_install_favourites">Instalar favoritos?</string>
-    <plurals name="install_favourites_summary">
-        <item quantity="one">Isto descargará e instalará %1$d aplicacións.</item>
-        <item quantity="other">Isto descargará e instalará %1$d aplicacións.</item>
-    </plurals>
     <string name="install_favourites_warning">Podes ver un aviso de instalación independente para cada aplicación.</string>
     <string name="title_notifications">Notificacións</string>
     <string name="pref_notification_progress">Amosar o progreso da descarga</string>

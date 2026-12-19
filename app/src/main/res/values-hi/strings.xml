@@ -2,7 +2,6 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="details_dev_email">ईमेल</string>
     <string name="about_bhim">BHIM - UPI</string>
-    <string name="action_copy">कॉपी करें</string>
     <string name="action_close">बंद करें</string>
     <string name="action_clear">साफ करें</string>
     <string name="action_cancel">रद्द करें</string>
@@ -85,7 +84,6 @@
     <string name="pref_filter_fdroid_title">F-Droid एप्स को फिल्टर करें</string>
     <string name="action_next">अगला</string>
     <string name="menu_disclaimer">अस्वीकरण</string>
-    <string name="title_installer">App इंस्टॉलर</string>
     <string name="title_updates">अपडेट</string>
     <string name="details_beta_subscribed">आप बीटा परीक्षक हैं</string>
     <string name="exodus_powered">Exodus Privacy द्वारा संचालित</string>
@@ -227,7 +225,6 @@
     <string name="pref_updates_auto_off">ऐप्स को स्वतः अपडेट न करें</string>
     <string name="pref_updates_auto_install">उपलब्ध अपडेट को स्वचालित रूप से जांचें और इंस्टॉल करें</string>
     <string name="action_request_analysis">नए विश्लेषण का अनुरोध करें</string>
-    <string name="failed_apk_export">APK निर्यात करने में विफल</string>
     <string name="pref_updates_incompatible_desc">असंगत या अक्षम ऐप्स के लिए अपडेट दिखाएं जो इंस्टॉल करने में विफल हो सकते हैं</string>
     <string name="download_clear_finished">समाप्त हुए साफ करें</string>
     <string name="pref_updates_incompatible">वे अपडेट दिखाएँ जो विफल हो सकते हैं</string>
@@ -278,8 +275,6 @@
     <string name="toast_fav_import_failed">पसंदीदा आयात करने में विफल!</string>
     <string name="title_favourites_manager">पसंदीदा ऐप्स</string>
     <string name="toast_fav_export_failed">पसंदीदा निर्यात करने में विफल!</string>
-    <string name="toast_fav_import_success">पसंदीदा आयातित!</string>
-    <string name="toast_fav_export_success">पसंदीदा निर्यातित!</string>
     <string name="export_app_summary_success">सफलतापूर्वक ऐप ब॔डल निर्यात हुआ</string>
     <string name="export_app_summary_fail">ऐप बंडल निर्यात करने में विफल</string>
     <string name="pref_network_proxy_url_message">प्रॉक्सी में से सारा डाटा गुजारने के लिए एक वैध प्रॉक्सी का पता भरें।</string>

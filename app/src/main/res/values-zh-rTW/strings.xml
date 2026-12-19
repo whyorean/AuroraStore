@@ -22,7 +22,6 @@
     <string name="action_filter_rating">評分</string>
     <string name="action_filter_all">全部</string>
     <string name="action_export">匯出</string>
-    <string name="action_copy">複製</string>
     <string name="action_close">關閉</string>
     <string name="action_clear">清除</string>
     <string name="action_cancel">取消</string>
@@ -58,7 +57,6 @@
     <string name="title_spoof_manager">偽裝管理</string>
     <string name="title_settings">設定</string>
     <string name="title_no_network">無網路</string>
-    <string name="title_installer">應用程式安裝器</string>
     <string name="title_installed">已安裝</string>
     <string name="title_installation">安裝</string>
     <string name="title_games">遊戲</string>
@@ -214,7 +212,6 @@
     <string name="server_unreachable">無法連接伺服器</string>
     <string name="failed_to_generate_session">無法產生工作階段</string>
     <string name="verifying_new_session">驗證新的工作階段</string>
-    <string name="failed_apk_export">匯出 APK 失敗</string>
     <string name="pref_vending_version_device">預設（來自裝置配置）</string>
     <string name="pref_network_proxy_url">代理伺服器網址</string>
     <string name="pref_updates_auto_off">不要自動更新應用程式</string>
@@ -266,8 +263,6 @@
     <string name="onboarding_permission_installer_legacy_desc">允許安裝來自未知來源的應用程式</string>
     <string name="toast_fav_import_failed">無法匯入我的最愛！</string>
     <string name="toast_fav_export_failed">匯出我的最愛失敗！</string>
-    <string name="toast_fav_import_success">已匯入我的最愛！</string>
-    <string name="toast_fav_export_success">已匯出我的最愛！</string>
     <string name="export_app_summary_success">成功匯出應用程式套件</string>
     <string name="services_installer_desc">需要將 Aurora Services 安裝為系統特權應用程式</string>
     <string name="am_installer_subtitle">全功能開源套件管理器</string>
@@ -456,11 +451,6 @@
     <string name="source_filters_add">添加安裝程式</string>
     <string name="source_filters_add_dialog_hint">鍵入包名</string>
     <string name="source_filters_remove">刪除安裝程式</string>
-    <string name="title_install_favourites">安裝最愛的應用程式嗎？</string>
-    <plurals name="install_favourites_summary">
-        <item quantity="one">這將下載並安裝 %1$d 個應用程式。</item>
-        <item quantity="other">這將下載並安裝 %1$d 個應用程式。</item>
-    </plurals>
     <string name="install_favourites_warning">您可能會看到每個應用程式單獨的安裝提示。</string>
     <string name="title_notifications">通知</string>
     <string name="pref_notification_progress">顯示下載進度</string>

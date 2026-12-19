@@ -27,7 +27,6 @@
     <string name="action_cancel">ຍົກເລີກ</string>
     <string name="action_clear">ລ້າງຂໍ້ມູນ</string>
     <string name="action_close">ປິດ</string>
-    <string name="action_copy">ສຳເນົາ</string>
     <string name="action_export">ສົ່ງອອກ</string>
     <string name="action_import">ນຳເຂົ້າ</string>
     <string name="action_favourite">ລາຍການທີ່ມັກ</string>
@@ -190,7 +189,6 @@
     <string name="title_games">ເກມ</string>
     <string name="title_installation">ການຕິດຕັ້ງ</string>
     <string name="title_installed">ຕິດຕັ້ງແລ້ວ</string>
-    <string name="title_installer">ຕົວຕິດຕັ້ງແອັບ</string>
     <string name="title_no_network">ບໍ່ມີເຄືອຂ່າຍ</string>
     <string name="title_settings">ການຕັ້ງຄ່າ</string>
     <string name="title_spoof_manager">ຈັດການການປອມແປງຂໍ້ມູນ</string>
@@ -244,7 +242,6 @@
     <string name="pref_ui_layout_tab">ເລືອກແຖບເລີ່ມຕົ້ນ</string>
     <string name="app_links_title">ລິ້ງຂອງແອັບ</string>
     <string name="app_links_desc">ອະນຸຍາດໃຫ້ Aurora Store ເປີດລິ້ງທີ່ຮອງຮັບ</string>
-    <string name="failed_apk_export">ສົ່ງອອກ APK ບໍ່ສຳເລັດ</string>
     <string name="no_apps_available">ບໍ່ມີແອັບທີ່ພ້ອມໃຊ້ງານ</string>
     <string name="app_info_downloads">ການດາວໂຫລດ</string>
     <string name="action_skip">ຂ້າມ</string>
@@ -311,8 +308,6 @@
     <string name="remove">ລຶບ</string>
     <string name="toast_fav_import_failed">ນຳເຂົ້າລາຍການທີ່ມັກບໍ່ສຳເລັດ!</string>
     <string name="toast_fav_export_failed">ສົ່ງອອກລາຍການທີ່ມັກບໍ່ສຳເລັດ!</string>
-    <string name="toast_fav_import_success">ນຳເຂົ້າລາຍການທີ່ມັກສຳເລັດແລ້ວ!</string>
-    <string name="toast_fav_export_success">ສົ່ງອອກລາຍການທີ່ມັກສຳເລັດແລ້ວ!</string>
     <string name="toast_black_import_failed">ນຳເຂົ້າບັນຊີດຳບໍ່ສຳເລັດ!</string>
     <string name="toast_black_export_failed">ສົ່ງອອກບັນຊີດຳບໍ່ສຳເລັດ!</string>
     <string name="toast_black_export_success">ສົ່ງອອກບັນຊີດຳສຳເລັດແລ້ວ!</string>
@@ -452,10 +447,6 @@
     <string name="source_filters_remove">ລຶບຕົວຕິດຕັ້ງອອກ</string>
     <string name="tracker_warning_title">ກວດພົບຕົວຕິດຕາມໃໝ່</string>
     <string name="tracker_warning_desc">ການອັບເດດນີ້ໄດ້ເພີ່ມຕົວຕິດຕາມທີ່ບໍ່ມີໃນເວີຊັນທີ່ຕິດຕັ້ງແລ້ວ:</string>
-    <string name="title_install_favourites">ຕິດຕັ້ງແອັບທີ່ມັກບໍ?</string>
-    <plurals name="install_favourites_summary">
-        <item quantity="other">ນີ້ຈະດາວໂຫຼດ ແລະ ຕິດຕັ້ງແອັບ %1$d ແອັບ.</item>
-    </plurals>
     <string name="install_favourites_warning">ທ່ານອາດຈະເຫັນໜ້າຕ່າງຢືນຢັນການຕິດຕັ້ງແຍກກັນສຳລັບແຕ່ລະແອັບ.</string>
     <string name="title_notifications">ການແຈ້ງເຕືອນ</string>
     <string name="pref_notification_progress">ສະແດງຄວາມຄືບໜ້າການດາວໂຫຼດ</string>

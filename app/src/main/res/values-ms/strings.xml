@@ -27,7 +27,6 @@
     <string name="action_cancel">Batal</string>
     <string name="action_clear">Kosongkan</string>
     <string name="action_close">Tutup</string>
-    <string name="action_copy">Salin</string>
     <string name="action_export">Eksport</string>
     <string name="action_import">Import</string>
     <string name="action_favourite">Kegemaran</string>
@@ -219,7 +218,6 @@
     <string name="title_games">Permainan</string>
     <string name="title_installation">Pemasangan</string>
     <string name="title_installed">Dipasang</string>
-    <string name="title_installer">Pemasang apl</string>
     <string name="title_no_network">Tiada rangkaian</string>
     <string name="title_settings">Tetapan</string>
     <string name="title_notifications">Pemberitahuan</string>
@@ -303,7 +301,6 @@
     <string name="pref_ui_layout_tab">Pilih tab asal</string>
     <string name="app_links_title">Pautan apl</string>
     <string name="app_links_desc">Benarkan Aurora Store untuk membuka pautan yang disokong</string>
-    <string name="failed_apk_export">Gagal mengeksport APKs</string>
     <string name="no_apps_available">Tiada apl tersedia</string>
     <string name="app_info_downloads">Muat turun</string>
     <string name="action_skip">Langkau</string>
@@ -371,8 +368,6 @@
     <string name="remove">Alih keluar</string>
     <string name="toast_fav_import_failed">Gagal mengimport kegemaran!</string>
     <string name="toast_fav_export_failed">Gagal mengeksport kegemaran!</string>
-    <string name="toast_fav_import_success">Kegemaran diimport!</string>
-    <string name="toast_fav_export_success">Kegemaran dieksport!</string>
     <string name="toast_black_import_failed">Gagal mengimport senarai hitam!</string>
     <string name="toast_black_export_failed">Gagal mengeksport senarai hitam!</string>
     <string name="toast_black_export_success">Senarai hitam dieksport!</string>
@@ -480,10 +475,6 @@
     <string name="confirm_deeplink_sheet_title">Teruskan ke Aurora Store?</string>
     <string name="confirm_deeplink_sheet_message">Apl luar mahu membuka Aurora Store</string>
     <string name="confirm_deeplink_sheet_source">Dibuka daripada %1$s</string>
-    <string name="title_install_favourites">Pasang apl kegemaran?</string>
-    <plurals name="install_favourites_summary">
-        <item quantity="other">Ini akan memuat turun dan memasang apl %1$d.</item>
-    </plurals>
     <string name="install_favourites_warning">Anda mungkin melihat gesaan pemasangan berasingan untuk setiap aplikasi.</string>
     <string name="pref_ui_dynamic_color">Warna dinamik</string>
     <string name="pref_ui_dynamic_color_desc">Gunakan warna daripada kertas dinding anda. Matikan palet jenama Aurora.</string>

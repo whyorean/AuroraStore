@@ -69,7 +69,6 @@
     <string name="action_later">מאוחר יותר</string>
     <string name="download_failed">ההורדה נכשלה</string>
     <string name="title_download_manager">הורדות</string>
-    <string name="action_copy">העתקה</string>
     <string name="pref_ui_layout">פריסה</string>
     <string name="tab_top_paid">המובילים בתשלום</string>
     <string name="toast_clipboard_copied">הועתק ללוח</string>
@@ -137,7 +136,6 @@
     <string name="installer_status_failure_session">לא היה ניתן ליצור הפעלה</string>
     <string name="pref_filter_fdroid_title">סינון יישומי F-Droid</string>
     <string name="title_installation">התקנה</string>
-    <string name="title_installer">מתקין יישומים</string>
     <string name="toast_rated_failed">לא היה ניתן לשלוח את הדירוג</string>
     <string name="app_updater_service_notif_title">הורדת יישומים ברקע</string>
     <string name="installer_root_unavailable">אין גישת רוט. אשר גישה או שנה סוג מתקין.</string>
@@ -227,7 +225,6 @@
     <string name="pref_updates_auto_off">אל תעדכן-אוטומטית יישומים</string>
     <string name="pref_updates_auto_notify">בדוק ותודיע על עדכונים זמינים</string>
     <string name="pref_updates_auto_install">בדוק והתקן עדכונים זמינים אוטומטית</string>
-    <string name="failed_apk_export">נכשל בייצוא קבצי Apk</string>
     <string name="onboarding_permission_doze">הורדות ברקע</string>
     <string name="pref_updates_auto">עדכונים אוטומטיים</string>
     <string name="action_home_screen">הוספה למסך הבית</string>
@@ -282,7 +279,6 @@
     <string name="force_restart_summary">יש להפעיל מחדש את Aurora Store כדי להחיל את ההגדרות החדשות שהשתנו</string>
     <string name="export_app_title">מייצא הקבצים</string>
     <string name="action_favourite">מועדף</string>
-    <string name="toast_fav_export_success">המועדפים יוצאו!</string>
     <string name="details_data_safety_title">בטיחות נתונים</string>
     <string name="details_data_safety_subtitle">נהלי פרטיות ואבטחה שהוכרזו על ידי המפתח</string>
     <string name="onboarding_permission_installer_legacy_desc">אפשר התקנה של אפליקציות ממקורות לא ידועים</string>
@@ -290,7 +286,6 @@
     <string name="item_optional">אופציונלי</string>
     <string name="export_app_summary_fail">ייצוא חבילת היישום נכשל</string>
     <string name="toast_fav_export_failed">ייצוא המועדפים נכשל!</string>
-    <string name="toast_fav_import_success">המועדפים יובאו!</string>
     <string name="export_app_summary_success">חבילת האפליקציות יוצאה בהצלחה</string>
     <string name="details_no_favourites">לא נמצאו אפליקציות מועדפות</string>
     <string name="pref_network_proxy_url_message">הזן כתובת פרוקסי חוקית כדי להעביר את כל הנתונים דרך פרוקסי.</string>

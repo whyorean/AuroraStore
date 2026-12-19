@@ -82,6 +82,10 @@ object MigrationHelper {
         override fun migrate(db: SupportSQLiteDatabase) = migrateFrom16To17(db)
     }
 
+    val MIGRATION_17_18 = object : Migration(17, 18) {
+        override fun migrate(db: SupportSQLiteDatabase) = migrateFrom17To18(db)
+    }
+
     val ALL_MIGRATIONS: Array<Migration> = arrayOf(
         MIGRATION_1_2,
         MIGRATION_2_3,
@@ -98,7 +102,8 @@ object MigrationHelper {
         MIGRATION_13_14,
         MIGRATION_14_15,
         MIGRATION_15_16,
-        MIGRATION_16_17
+        MIGRATION_16_17,
+        MIGRATION_17_18
     )
 
     private const val TAG = "MigrationHelper"
@@ -439,6 +444,19 @@ object MigrationHelper {
             database.setTransactionSuccessful()
         } catch (exception: Exception) {
             Log.e(TAG, "Failed while migrating from database version 16 to 17", exception)
+            throw exception
+        } finally {
+            database.endTransaction()
+        }
+    }
+
+    private fun migrateFrom17To18(database: SupportSQLiteDatabase) {
+        database.beginTransaction()
+        try {
+            database.execSQL("ALTER TABLE `download` ADD COLUMN `failureReason` TEXT")
+            database.setTransactionSuccessful()
+        } catch (exception: Exception) {
+            Log.e(TAG, "Failed while migrating from database version 17 to 18", exception)
             throw exception
         } finally {
             database.endTransaction()

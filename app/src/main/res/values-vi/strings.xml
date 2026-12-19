@@ -37,7 +37,6 @@
     <string name="action_filter_rating">Đánh giá</string>
     <string name="action_filter_all">Tất cả</string>
     <string name="action_export">Xuất</string>
-    <string name="action_copy">Sao chép</string>
     <string name="action_close">Đóng</string>
     <string name="action_clear">Xoá</string>
     <string name="action_cancel">Huỷ bỏ</string>
@@ -71,7 +70,6 @@
     <string name="title_spoof_manager">Trình quản lý giả mạo</string>
     <string name="title_settings">Thiết đặt</string>
     <string name="title_no_network">Không có mạng</string>
-    <string name="title_installer">Trình cài đặt ứng dụng</string>
     <string name="title_installed">Đã cài đặt</string>
     <string name="title_installation">Cài đặt</string>
     <string name="title_games">Trò chơi</string>
@@ -210,7 +208,6 @@
     <string name="pref_updates_check_frequency">Tần suất cập nhật tự động</string>
     <string name="app_links_desc">Cho phép Aurora Store mở các liên kết được hỗ trợ</string>
     <string name="pref_updates_auto_install">Tự động kiểm tra &amp; cài đặt các bản cập nhật có sẵn</string>
-    <string name="failed_apk_export">Không xuất được APK</string>
     <string name="onboarding_permission_doze_desc">Cho phép Aurora Store tải xuống và cập nhật ứng dụng trong nền</string>
     <string name="pref_vending_version_device">Mặc định (từ cấu hình thiết bị)</string>
     <string name="toast_proxy_invalid">URL proxy không hợp lệ, hãy kiểm tra định dạng!</string>
@@ -276,7 +273,6 @@
     <string name="force_restart_summary">Aurora Store cần được khởi động lại để áp những cài đặt mới</string>
     <string name="pref_network_proxy_url_message">Nhập URL proxy hợp lệ để truyền dữ liệu qua proxy</string>
     <string name="onboarding_permission_installer_legacy_desc">Cho phép tải những app từ những nguồn không xác định</string>
-    <string name="toast_fav_import_success">Dữ liệu yêu thích đã được nhập vào!</string>
     <string name="action_favourite">Yêu thích</string>
     <string name="details_data_safety_title">An toàn của dữ liệu</string>
     <string name="title_favourites_manager">Những ứng dụng yêu thích</string>
@@ -290,7 +286,6 @@
     <string name="details_no_favourites">Không có app yêu thích</string>
     <string name="pref_dispenser_title">Quản lý bộ phân phối</string>
     <string name="about_aurora_store_summary">Aurora Store cho phép bạn tìm kiếm và tải về những ứng dụng bạn thích từ chính Cửa hàng Google Play. Bạn có thể kiểm tra mô tả ứng dụng, những ảnh chụp ứng dụng, những cập nhật ứng dụng, những đánh giá từ những người khác, và tải về APK của ứng dụng từ Google Play vào máy của bạn. Để dùng Aurora Store, bạn cần có một tài khoản Google Play, và đăng nhập vào tài khoản Google Play của bạn khi bạn đã vào và chỉnh cài đặt của Aurora Store lần đầu tiên. \n \nKhông giống như một cửa hàng ứng dụng bình thường, Aurora Store không có sở hữu, cấp phép li-xăng hay phát ra ứng dụng nào hết. Tất cả các ứng dụng, mô tả ứng dụng và những nội dung ứng dụng khác trong Aurora Store đều được trực tiếp truy cập, tải về, và/hay hiển thị từ Google Play. Aurora Store hoạt động như một cái cửa hay là một trình duyệt, cho phép bạn để đăng nhập vào tài khoản Google Play của bạn và tìm những ứng dụng từ Google Play. \n \nXin lưu ý rằng Aurora Store không có quyền cho phép, tiền tài trợ, hay quyền phép từ Google, Google Play, những ứng dụng tải qua Aurora Store, hay bất cứ nhà phát triển nào; Aurora Store cũng không có liên kết nào, hợp tác hay kết nồi nào với họ.</string>
-    <string name="toast_fav_export_success">Dữ liệu yêu thích đã được xuất ra!</string>
     <string name="made_with_love">Được làm bằng <xliff:g id="heart_emoji">%1$s</xliff:g> ở Ấn Độ</string>
     <string name="status_unavailable">Không có sẵn</string>
     <string name="authentication_required_title">Yêu cầu xác thực</string>

@@ -95,7 +95,6 @@
     <string name="action_close">Zapri</string>
     <string name="action_cancel">Prekliči</string>
     <string name="action_clear">Počisti</string>
-    <string name="action_copy">Kopiraj</string>
     <string name="action_installing">Nameščanje</string>
     <string name="action_filter_rating">Ocene</string>
     <string name="action_finish">Zaključi</string>
@@ -180,7 +179,6 @@
     <string name="title_games">Igre</string>
     <string name="title_installation">Namestitev</string>
     <string name="title_installed">Nameščeno</string>
-    <string name="title_installer">Namestitveni program aplikacije</string>
     <string name="title_no_network">Brez omrežja</string>
     <string name="title_settings">Nastavitve</string>
     <string name="toast_clipboard_copied">Kopirano v odložišče</string>
@@ -224,7 +222,6 @@
     <string name="details_ratings_title_hint">Oceni naslov</string>
     <string name="pref_updates_incompatible_desc">Pokaži posodobitve za nezdružljive ali onemogočene aplikacije, katerih namestitev lahko spodleti</string>
     <string name="pref_updates_auto">Samodejne posodobitve</string>
-    <string name="failed_apk_export">Izvoz APKjev ni uspel</string>
     <string name="title_favourites_manager">Priljubljene aplikacije</string>
     <string name="item_required">Zahtevano</string>
     <string name="onboarding_permission_doze">Prenosi v ozadju</string>
@@ -305,8 +302,6 @@
     <string name="remove">Odstrani</string>
     <string name="toast_fav_import_failed">Uvoz priljubljenih ni uspel!</string>
     <string name="toast_fav_export_failed">Izvoz priljubljenih ni uspel!</string>
-    <string name="toast_fav_import_success">Priljubljene uvožene!</string>
-    <string name="toast_fav_export_success">Priljubljene izvožene!</string>
     <string name="pref_dispenser_title">Upravljaj dozirnike</string>
     <string name="pref_dispenser_summary">Pokaži in upravljaj dozirnike žetonov za anonimne prijave</string>
     <string name="no_dispensers_available">Na voljo ni dozirnikov</string>

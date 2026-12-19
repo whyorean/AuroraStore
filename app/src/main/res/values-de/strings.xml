@@ -9,7 +9,6 @@
     <string name="action_finish">Fertig</string>
     <string name="action_filter_rating">Bewertungen</string>
     <string name="action_filter_all">Alle</string>
-    <string name="action_copy">Kopieren</string>
     <string name="action_close">Schließen</string>
     <string name="action_clear">Löschen</string>
     <string name="action_cancel">Abbrechen</string>
@@ -40,7 +39,6 @@
     <string name="details_no_ads">Keine Werbung</string>
     <string name="details_free">Kostenlos</string>
     <string name="toast_clipboard_copied">In die Zwischenablage kopiert</string>
-    <string name="title_installer">Installationsmethode</string>
     <string name="title_apps_games">Meine Apps &amp; Spiele</string>
     <string name="title_apps">Apps</string>
     <string name="pref_filter_fdroid_title">F-Droid-Apps filtern</string>
@@ -227,7 +225,6 @@
     <string name="pref_updates_auto_off">Apps nicht automatisch aktualisieren</string>
     <string name="pref_updates_auto_install">Verfügbare Updates automatisch installieren</string>
     <string name="action_request_analysis">Neue Analyse anfordern</string>
-    <string name="failed_apk_export">Exportieren der APKs fehlgeschlagen</string>
     <string name="download_clear_finished">Fertige löschen</string>
     <string name="pref_updates_incompatible">Updates anzeigen, die fehlschlagen könnten</string>
     <string name="pref_updates_incompatible_desc">Updates für inkompatible oder deaktivierte Apps anzeigen, die möglicherweise nicht installiert werden können.</string>
@@ -278,8 +275,6 @@
     <string name="title_favourites_manager">Lieblingsapps</string>
     <string name="toast_fav_import_failed">Importieren der Favoriten fehlgeschlagen!</string>
     <string name="toast_fav_export_failed">Exportieren der Favoriten fehlgeschlagen!</string>
-    <string name="toast_fav_import_success">Favoriten importiert!</string>
-    <string name="toast_fav_export_success">Favoriten exportiert!</string>
     <string name="export_app_summary_fail">Exportieren des App-Bundles fehlgeschlagen</string>
     <string name="pref_network_proxy_url_message">Gib eine gültige Proxy-URL ein, um alle Daten durch den Proxy zu leiten.</string>
     <string name="export_app_summary_success">App-Bundle erfolgreich exportiert</string>
@@ -487,11 +482,6 @@
     <string name="confirm_deeplink_sheet_title">Weiter zu Aurora Store?</string>
     <string name="confirm_deeplink_sheet_message">Eine externe App möchte Aurora Store öffnen</string>
     <string name="confirm_deeplink_sheet_source">Geöffnet von %1$s</string>
-    <string name="title_install_favourites">Favoriten installieren?</string>
-    <plurals name="install_favourites_summary">
-        <item quantity="one">Dadurch werden %1$d Apps heruntergeladen und installiert.</item>
-        <item quantity="other">Dadurch werden %1$d Apps heruntergeladen und installiert.</item>
-    </plurals>
     <string name="install_favourites_warning">Möglicherweise wird für jede App eine eigene Installationsaufforderung angezeigt.</string>
     <string name="pref_ui_dynamic_color">Dynamische Farben</string>
     <string name="pref_ui_dynamic_color_desc">Farben aus deinem Hintergrundbild verwenden. Deaktiviert Auroras Farbpalette.</string>

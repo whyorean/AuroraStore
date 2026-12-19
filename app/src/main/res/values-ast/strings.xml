@@ -68,7 +68,6 @@
     <string name="about_telegram_summary">Xúnite al grupu de sofitu d\'Aurora p\'aldericar o suxerir.</string>
     <string name="installer_status_failure_conflict">Esiste un paquete en conflictu</string>
     <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="action_copy">Copiar</string>
     <string name="download_failed">La descarga falló</string>
     <string name="exodus_view_report">Ver l\'informe</string>
     <string name="about_paypal_summary">Dona per PayPal</string>
@@ -139,7 +138,6 @@
     <string name="pref_install_mode_am">Instalador AM</string>
     <string name="tab_for_you">Pa ti</string>
     <string name="title_installed">Instalóse</string>
-    <string name="title_installer">App Installer</string>
     <string name="title_no_network">No network</string>
     <string name="action_cancel">Encaboxar</string>
     <string name="exodus_powered">Cola teunoloxía d\'Exodus Privacy</string>
@@ -188,7 +186,6 @@
     <string name="login_rate_limited">Oops, You are rate limited</string>
     <string name="failed_generating_session">Failed to generate session, error code: <xliff:g id="status_code">%1$d</xliff:g></string>
     <string name="failed_to_fetch_report">Failed to fetch privacy report</string>
-    <string name="failed_apk_export">Failed to export APKs</string>
     <string name="manual_download_hint">Enter version code you wish to download</string>
     <string name="source_code_subtitle">Descubri qué hai dientro</string>
     <string name="disclaimer_subtitle">Accountability and responsibility</string>
@@ -285,8 +282,6 @@
     <string name="pref_updates_auto">Anovamientu automáticu d\'aplicaciones</string>
     <string name="toast_fav_export_failed">Failed to export favourites!</string>
     <string name="pref_clear_device_owner_summary">Removes Aurora Store as the device owner app</string>
-    <string name="toast_fav_import_success">¡Importáronse les aplicaciones favorites!</string>
-    <string name="toast_fav_export_success">¡Esportáronse les aplicaciones favorites!</string>
     <string name="notification_channel_export">App export notification</string>
     <string name="onboarding_permission_doze">Descargues en segundu planu</string>
     <string name="pref_vending_version_title">Versión de Google Play</string>

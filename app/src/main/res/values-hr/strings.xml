@@ -36,7 +36,6 @@
     <string name="action_filter_rating">Ocjene</string>
     <string name="action_filter_all">Sve</string>
     <string name="action_export">Izvezi</string>
-    <string name="action_copy">Kopiraj</string>
     <string name="action_close">Zatvori</string>
     <string name="action_clear">Izbriši</string>
     <string name="action_cancel">Prekini</string>
@@ -70,7 +69,6 @@
     <string name="title_spoof_manager">Upravljač lažnog predstavljanja</string>
     <string name="title_settings">Postavke</string>
     <string name="title_no_network">Nema mrežne veze</string>
-    <string name="title_installer">Program za instaliranje aplikacija</string>
     <string name="title_installed">Instalirano</string>
     <string name="title_installation">Instaliranje</string>
     <string name="title_games">Igre</string>
@@ -202,7 +200,6 @@
     <string name="status_downloading">Preuzimanje</string>
     <string name="status_failed">Neuspjelo</string>
     <string name="add_dispenser_summary">Dodaj dozator tokena u Aurora Store. Dozatori tokena pružaju podatke računa Aurora Storeu za anonimnu prijavu.</string>
-    <string name="toast_fav_export_success">Omiljeni su izvezni!</string>
     <string name="status_queued">U redu čekanja</string>
     <string name="status_unavailable">Nedostupno</string>
     <string name="add">Dodaj</string>
@@ -218,7 +215,6 @@
     <string name="no_dispensers_available">Nema dozatora</string>
     <string name="remove_dispenser_title">Ukloniti dozatora?</string>
     <string name="toast_fav_import_failed">Uvoz omiljenih nije uspio!</string>
-    <string name="toast_fav_import_success">Omiljeni su uvezni!</string>
     <string name="toast_black_export_success">Popis blokiranih je izvezen!</string>
     <string name="export_app_summary">Pričekaj, tvoja se datoteka izvozi</string>
     <string name="export_app_summary_success">Paket aplikacije je uspješno izvezen</string>
@@ -251,7 +247,6 @@
     <string name="about_wiki_summary">Pronađi odgovore na često postavljena pitanja (ČPP), korake za rješavanje problema i više</string>
     <string name="pref_clear_device_owner_desc">Ovo će opozvati dozvolu instalera sesije za instaliranje aplikacije u pozadini. Želiš li nastaviti s brisanjem vlasništva nad uređajem?</string>
     <string name="pref_vending_version_device">Zadano (iz konfiguracije uređaja)</string>
-    <string name="failed_apk_export">Izvoz APK datoteka nije uspio</string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> i <xliff:g id="app_three_name">%3$s</xliff:g></string>
     <string name="session_installer_subtitle">Program za instalaciju temeljen na sesiji za pakete/podijeljene APK datoteke</string>
     <string name="title_more">Više</string>

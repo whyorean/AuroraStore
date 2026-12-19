@@ -112,7 +112,6 @@
     <string name="action_filter_rating">レーティング</string>
     <string name="action_filter_all">すべて</string>
     <string name="action_export">エクスポート</string>
-    <string name="action_copy">コピー</string>
     <string name="action_close">閉じる</string>
     <string name="action_clear">クリア</string>
     <string name="action_cancel">キャンセル</string>
@@ -125,7 +124,6 @@
     <string name="title_spoof_manager">偽装マネージャー</string>
     <string name="title_settings">設定</string>
     <string name="title_no_network">ネットワーク接続がありません</string>
-    <string name="title_installer">アプリインストーラー</string>
     <string name="title_installed">インストール済み</string>
     <string name="title_installation">インストール</string>
     <string name="title_games">ゲーム</string>
@@ -228,7 +226,6 @@
     <string name="pref_updates_auto_notify">更新を確認して通知する</string>
     <string name="pref_updates_auto_off">自動更新しない</string>
     <string name="onboarding_permission_doze_desc">Aurora Storeがバックグラウンドでダウンロード、更新することを許可する</string>
-    <string name="failed_apk_export">APKのエクスポートに失敗しました</string>
     <string name="pref_updates_incompatible">互換性のない更新を表示する</string>
     <string name="pref_updates_incompatible_desc">インストールに失敗する可能性がある非互換、や無効化したアプリの更新を表示する</string>
     <string name="pref_clear_device_owner_title">端末所有者を解除</string>
@@ -285,8 +282,6 @@
     <string name="details_no_favourites">お気に入りのアプリがありません</string>
     <string name="title_favourites_manager">お気に入りアプリ</string>
     <string name="toast_fav_export_failed">お気に入りのエクスポートに失敗しました！</string>
-    <string name="toast_fav_import_success">お気に入りをインポートしました！</string>
-    <string name="toast_fav_export_success">お気に入りをエクスポートしました！</string>
     <string name="details_data_safety_title">データの安全性</string>
     <string name="details_data_safety_subtitle">開発者が宣言したデータのプライバシーと安全対策</string>
     <string name="onboarding_permission_installer_legacy_desc">不明なソースからのアプリのインストールを許可</string>

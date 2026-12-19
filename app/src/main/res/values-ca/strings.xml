@@ -64,7 +64,6 @@
     <string name="action_cancel">Cancel·lar</string>
     <string name="action_clear">Netejar</string>
     <string name="action_close">Tancar</string>
-    <string name="action_copy">Copiar</string>
     <string name="action_export">Exportar</string>
     <string name="action_filter_all">Tot</string>
     <string name="action_filter_rating">Valoracions</string>
@@ -153,7 +152,6 @@
     <string name="tab_trending">Tendències</string>
     <string name="title_games">Jocs</string>
     <string name="title_installation">Instal·lació</string>
-    <string name="title_installer">Instal·lador d\'aplicacions</string>
     <string name="title_no_network">Sense xarxa</string>
     <string name="title_settings">Paràmetres</string>
     <string name="title_download_manager">Descàrregues</string>
@@ -238,7 +236,6 @@
     <string name="check_connectivity">Comprovant connexió a internet</string>
     <string name="app_links_title">Enllaços d\'aplicació</string>
     <string name="app_links_desc">Permet a l\'Aurora Store obrir enllaços admesos</string>
-    <string name="failed_apk_export">Error al exportar APKs</string>
     <string name="no_apps_available">Cap aplicació disponible</string>
     <string name="app_info_downloads">Baixades</string>
     <string name="onboarding_title_gsf">Compatibilitat d\'aplicació</string>
@@ -291,8 +288,6 @@
     <string name="remove">Esborra</string>
     <string name="toast_fav_import_failed">Error al importar preferits!</string>
     <string name="toast_fav_export_failed">Error al exportar preferits!</string>
-    <string name="toast_fav_import_success">Preferits importats!</string>
-    <string name="toast_fav_export_success">Preferits exportats!</string>
     <string name="toast_black_import_failed">Error al importar llista negra!</string>
     <string name="toast_black_export_failed">Error al exportar llista negra!</string>
     <string name="toast_black_export_success">Llista negra exportada!</string>
@@ -464,12 +459,6 @@
     <string name="source_filters_remove">Elimina instal·lador</string>
     <string name="tracker_warning_title">S\'han detectat nous rastrejadors</string>
     <string name="tracker_warning_desc">Aquesta actualització afegeix rastrejadors que no hi eren a la versió instal·lada:</string>
-    <string name="title_install_favourites">Instal·lar favorits?</string>
-    <plurals name="install_favourites_summary">
-        <item quantity="one">Això descarregarà i instal·larà %1$d aplicacions.</item>
-        <item quantity="many">Això descarregarà i instal·larà %1$d aplicacions.</item>
-        <item quantity="other">Això descarregarà i instal·larà %1$d aplicacions.</item>
-    </plurals>
     <string name="install_favourites_warning">Pots veure un prompt d\'instal·lació separat per a cada aplicació.</string>
     <string name="title_notifications">Notificacions</string>
     <string name="pref_notification_progress">Mira el procés de descàrrega</string>

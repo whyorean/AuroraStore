@@ -25,8 +25,10 @@ import com.aurora.store.R
 import com.aurora.store.compose.preview.ThemePreviewProvider
 
 /**
- * Menu for the blacklist screen
+ * Menu for the Downloads screen
  * @param modifier The modifier to be applied to the composable
+ * @param canCancelAll Whether anything is left for Cancel all to stop
+ * @param canClearFinished Whether anything is finished for Clear finished to remove
  * @param onMenuItemClicked Callback when a menu item has been clicked
  * @see MenuItem
  */
@@ -34,6 +36,8 @@ import com.aurora.store.compose.preview.ThemePreviewProvider
 fun DownloadsMenu(
     modifier: Modifier = Modifier,
     isExpanded: Boolean = false,
+    canCancelAll: Boolean = true,
+    canClearFinished: Boolean = true,
     onMenuItemClicked: (menuItem: MenuItem) -> Unit = {}
 ) {
     var expanded by remember { mutableStateOf(isExpanded) }
@@ -52,10 +56,12 @@ fun DownloadsMenu(
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             DropdownMenuItem(
                 text = { Text(text = stringResource(R.string.download_cancel_all)) },
+                enabled = canCancelAll,
                 onClick = { onClick(MenuItem.CANCEL_ALL) }
             )
             DropdownMenuItem(
                 text = { Text(text = stringResource(R.string.download_clear_finished)) },
+                enabled = canClearFinished,
                 onClick = { onClick(MenuItem.CLEAR_FINISHED) }
             )
             DropdownMenuItem(

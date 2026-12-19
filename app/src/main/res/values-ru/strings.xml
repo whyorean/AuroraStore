@@ -19,7 +19,6 @@
     <string name="action_filter_rating">Рейтинги</string>
     <string name="action_filter_all">Все</string>
     <string name="action_export">Экспортировать</string>
-    <string name="action_copy">Скопировать</string>
     <string name="action_close">Закрыть</string>
     <string name="action_clear">Очистить</string>
     <string name="action_cancel">Отмена</string>
@@ -108,7 +107,6 @@
     <string name="toast_clipboard_copied">Скопировано в буфер обмена</string>
     <string name="title_updates">Обновления</string>
     <string name="title_settings">Настройки</string>
-    <string name="title_installer">Установщик приложений</string>
     <string name="title_installed">Установлено</string>
     <string name="title_installation">Установка</string>
     <string name="title_games">Игры</string>
@@ -231,7 +229,6 @@
     <string name="pref_updates_auto_off">Не обновлять приложения автоматически</string>
     <string name="pref_updates_auto_install">Проверять доступные обновления и устанавливать их автоматически</string>
     <string name="action_request_analysis">Запросить новый анализ</string>
-    <string name="failed_apk_export">Не удалось экспортировать APK-файлы</string>
     <string name="download_clear_finished">Очистить завершенные</string>
     <string name="pref_updates_incompatible">Показывать обновления которые могут не сработать</string>
     <string name="pref_updates_incompatible_desc">Отображать обновления для несовместимых или отключенных приложений, которые могут не установиться.</string>
@@ -283,8 +280,6 @@
     <string name="toast_app_unavailable">Приложение недоступно для вашего устройства</string>
     <string name="toast_fav_import_failed">Не удалось импортировать избранное!</string>
     <string name="toast_fav_export_failed">Не удалось экспортировать избранное!</string>
-    <string name="toast_fav_import_success">Избранное импортировано!</string>
-    <string name="toast_fav_export_success">Избранное экспортировано!</string>
     <string name="export_app_summary_success">Пакетное приложение успешно экспортировано</string>
     <string name="export_app_summary_fail">Не удалось экспортировать набор приложений</string>
     <string name="check_updates">Проверить обновления</string>
@@ -501,13 +496,6 @@
     <string name="confirm_deeplink_sheet_title">Перейти в Aurora Store?</string>
     <string name="confirm_deeplink_sheet_message">Внешнее приложение пытается открыть Aurora Store</string>
     <string name="confirm_deeplink_sheet_source">Открыто из %1$s</string>
-    <string name="title_install_favourites">Установить избранное?</string>
-    <plurals name="install_favourites_summary">
-        <item quantity="one">При этом будет загружено и установлено %1$d приложений.</item>
-        <item quantity="few">При этом будет загружено и установлено %1$d приложений.</item>
-        <item quantity="many">При этом будет загружено и установлено %1$d приложений.</item>
-        <item quantity="other">При этом будет загружено и установлено %1$d приложений.</item>
-    </plurals>
     <string name="install_favourites_warning">Для каждого приложения может появиться отдельное окно с запросом на установку.</string>
     <string name="pref_ui_dynamic_color">Динамические цвета</string>
     <string name="pref_ui_dynamic_color_desc">Использовать цвета обоев. Отключите для фирменной палитры Авроры.</string>

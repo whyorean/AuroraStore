@@ -4,7 +4,6 @@
     <string name="details_dev_email">විද්‍යුත් තැපෑල</string>
     <string name="action_install">ස්ථාපනය</string>
     <string name="action_filter_all">සියල්ල</string>
-    <string name="action_copy">පිටපත්</string>
     <string name="action_close">වසන්න</string>
     <string name="action_cancel">අවලංගු</string>
     <string name="action_back">ආපසු</string>
@@ -76,7 +75,6 @@
     <string name="title_updates">යාවත්කාල</string>
     <string name="title_settings">සැකසුම්</string>
     <string name="title_no_network">ජාලයක් නැත</string>
-    <string name="title_installer">යෙදුම් ස්ථාපකය</string>
     <string name="title_installed">ස්ථාපිතයි</string>
     <string name="title_download_manager">බාගැනීම්</string>
     <string name="title_device">උපාංගය</string>
@@ -244,7 +242,5 @@
     <string name="notification_channel_install">ස්ථාපන දැනුම්දීම්</string>
     <string name="notification_channel_export">යෙදුම් නිර්යාත දැනුම්දීම්</string>
     <string name="notification_channel_downloads">බාගැනීමේ දැනුම්දීම්</string>
-    <string name="toast_fav_export_success">ප්‍රියතමයන් නිර්යාත විය!</string>
-    <string name="toast_fav_import_success">ප්‍රියතමයන් ආයාත විය!</string>
     <string name="force_restart_title">යළි අරඹන්න</string>
 </resources>

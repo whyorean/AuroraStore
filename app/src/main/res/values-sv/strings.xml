@@ -116,7 +116,6 @@
     <string name="action_filter_rating">Betyg</string>
     <string name="action_filter_all">Alla</string>
     <string name="action_export">Exportera</string>
-    <string name="action_copy">Kopiera</string>
     <string name="action_close">Stäng</string>
     <string name="action_clear">Rensa</string>
     <string name="action_cancel">Avbryt</string>
@@ -165,7 +164,6 @@
     <string name="pref_common_extra">Extra</string>
     <string name="pref_install_mode_am">Installationsprogrammet AM</string>
     <string name="pref_install_mode_native">Inbyggt installationsprogram (Föråldrat)</string>
-    <string name="title_installer">Installationsprogram för appen</string>
     <string name="title_blacklist_manager">Hanterare av svartlista</string>
     <string name="app_updater_service_notif_title">Hämta appen i bakgrunden</string>
     <string name="toast_aas_token_failed">Kunde inte generera AAS-symbol</string>
@@ -227,7 +225,6 @@
     <string name="pref_updates_auto">Automatiska uppdateringar</string>
     <string name="pref_updates_auto_off">Uppdatera inte alla appar automatiskt</string>
     <string name="action_request_analysis">Begär ny analys</string>
-    <string name="failed_apk_export">Misslyckades med att exportera APKs</string>
     <string name="download_clear_finished">Rensning slutförd</string>
     <string name="pref_updates_incompatible">Visa uppdateringar som kan misslyckas</string>
     <string name="about_wiki_title">Wiki</string>
@@ -263,8 +260,6 @@
     <string name="privacy_policy_title">Sekretesspolicy</string>
     <string name="about_aurora_store_subtitle">Lär dig mer om Aurora Store</string>
     <string name="pref_clear_device_owner_summary">Tar bort Aurora Store som enhetens ägare i appen</string>
-    <string name="toast_fav_import_success">Favoriterna importerades!</string>
-    <string name="toast_fav_export_success">Favoriterna exporterades!</string>
     <string name="toast_fav_export_failed">Exporteringen av favoriterna misslyckades!</string>
     <string name="root_installer_subtitle">Skal-baserat installationsprogram med root-behörigheter</string>
     <string name="title_more">Mer</string>
@@ -439,11 +434,6 @@
     <string name="pref_source_filters_desc_all">Skippa varje app inte installerad av Aurora Store</string>
     <string name="tracker_warning_title">Inga spårare upptäckta</string>
     <string name="tracker_warning_desc">Den här uppdateringen lägger till spårare som inte fanns i den installerade versionen:</string>
-    <string name="title_install_favourites">Installera favoriter?</string>
-    <plurals name="install_favourites_summary">
-        <item quantity="one">Det har vill ladda ner och installera %1$d appar.</item>
-        <item quantity="other">Det har vill ladda ner och installera %1$d appar.</item>
-    </plurals>
     <string name="title_notifications">Notifieringar</string>
     <string name="pref_notification_progress">Visa nedladdningsförlopp</string>
     <string name="pref_notification_categories">Kategorier</string>

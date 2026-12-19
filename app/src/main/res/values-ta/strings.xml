@@ -12,7 +12,6 @@
     <string name="action_ignore">புறக்கணி</string>
     <string name="action_finish">முடிந்தது</string>
     <string name="action_filter_rating">மதிப்பீடுகள்</string>
-    <string name="action_copy">நகல்</string>
     <string name="account_anonymous">பெயர் அறியப்படாத</string>
     <string name="about_bitcoin_bch_summary">பிட்காயின் பணம் (பி.சி.எச்) வழியாக நன்கொடை</string>
     <string name="action_close">மூடுக</string>
@@ -74,7 +73,6 @@
     <string name="pref_ui_layout_tab">இயல்புநிலை தாவலைத் தேர்ந்தெடுக்கவும்</string>
     <string name="title_device">சாதனம்</string>
     <string name="title_installed">நிறவப்பட்டவை</string>
-    <string name="title_installer">செயலி நிறுவி</string>
     <string name="title_blacklist_manager">கரும்பட்டியல் நிர்வாகி</string>
     <string name="toast_rated_failed">மதிப்பீட்டைச் சமர்ப்பிக்க முடியவில்லை</string>
     <string name="toast_rated_success">மதிப்பிடப்பட்டது, காட்ட சிறிது நேரம் ஆகலாம்</string>
@@ -199,7 +197,6 @@
     <string name="login_rate_limited">நீங்கள் விகிதம் வரையறுக்கப்பட்டவர்</string>
     <string name="failed_to_generate_session">அமர்வை உருவாக்க முடியவில்லை</string>
     <string name="check_connectivity">இணைய இணைப்பை சரிபார்க்கவும்</string>
-    <string name="failed_apk_export">APKS ஐ ஏற்றுமதி செய்யத் தவறிவிட்டது</string>
     <string name="session_installer_subtitle">தொகுக்கப்பட்ட/பிளவு APKS க்கான அமர்வு அடிப்படையிலான நிறுவி</string>
     <string name="session_installer_desc">பரிந்துரைக்கப்படுகிறது, உள்ளமைக்கப்பட்ட மற்றும் அனைத்து ஆண்ட்ராய்டு பதிப்புகளையும் ஆதரிக்கிறது</string>
     <string name="services_installer_subtitle">பின்னணி நிறுவல்களுக்கான நிறுவி</string>
@@ -228,7 +225,6 @@
     <string name="remove_dispenser_summary">டிச்பென்சரை அகற்ற விரும்புகிறீர்களா \"<xliff:g id="url">%1$s</xliff:g>\"?</string>
     <string name="add">கூட்டு</string>
     <string name="toast_fav_import_failed">பிடித்தவைகளை இறக்குமதி செய்யத் தவறிவிட்டது!</string>
-    <string name="toast_fav_import_success">பிடித்தவை இறக்குமதி!</string>
     <string name="export_app_summary_fail">பயன்பாட்டுத் தொகுப்பை ஏற்றுமதி செய்ய முடியவில்லை</string>
     <string name="check_updates">புதுப்பிப்புகளை சரிபார்க்கவும்</string>
     <string name="source_code_title">மூலக் குறியீடு</string>
@@ -304,7 +300,6 @@
     <string name="download_eta_min">%1$dm %2$ds மீதமுள்ளது</string>
     <string name="installer_shizuku_unavailable">சிசுகு நிறுவப்படவில்லை அல்லது சரியாக அமைக்கப்படவில்லை.</string>
     <string name="toast_import_success">சாதன கட்டமைப்பு இறக்குமதி செய்யப்பட்டது</string>
-    <string name="toast_fav_export_success">பிடித்தவை ஏற்றுமதி!</string>
     <string name="notification_channel_export">பயன்பாட்டு ஏற்றுமதி அறிவிப்பு</string>
     <string name="notification_channel_install">அறிவிப்பை நிறுவவும்</string>
     <string name="notification_channel_downloads">பதிவிறக்க அறிவிப்பு</string>
@@ -414,11 +409,6 @@
     <string name="source_filters_add">கூட்டு installer</string>
     <string name="source_filters_add_dialog_hint">Enter தொகுப்பு பெயர்</string>
     <string name="source_filters_remove">நிறுவியை அகற்று</string>
-    <string name="title_install_favourites">பிடித்தவற்றை நிறுவவா?</string>
-    <plurals name="install_favourites_summary">
-        <item quantity="one">This will பதிவிறக்கம் and install %1$d apps.</item>
-        <item quantity="other">This will பதிவிறக்கம் and install %1$d apps.</item>
-    </plurals>
     <string name="install_favourites_warning">You சி-வைகாசி see a separate நிறுவல் prompt க்கு each app.</string>
     <string name="title_notifications">அறிவிப்புகள்</string>
     <string name="pref_notification_progress">காட்டு பதிவிறக்கம் progress</string>
