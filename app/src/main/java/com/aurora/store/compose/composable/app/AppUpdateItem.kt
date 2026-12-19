@@ -33,6 +33,7 @@ import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.data.model.DownloadStatus
 import com.aurora.store.data.room.download.Download
 import com.aurora.store.data.room.update.Update
+import com.aurora.store.data.room.update.UpdateRefusal
 
 @Composable
 fun AppUpdateItem(
@@ -43,7 +44,8 @@ fun AppUpdateItem(
     onClick: () -> Unit = {},
     onUpdate: () -> Unit = {},
     onCancel: () -> Unit = {},
-    onUnignore: (() -> Unit)? = null
+    onUnignore: (() -> Unit)? = null,
+    refusal: UpdateRefusal.Reason? = null
 ) {
     // Only the INSTALLING status shows as "Installing"; a downloaded-but-not-installed
     // (COMPLETED) app falls back to the "Update" action. isChecking is the pre-download
@@ -104,6 +106,13 @@ fun AppUpdateItem(
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
+            if (refusal != null) {
+                Text(
+                    text = stringResource(R.string.update_refused, stringResource(refusal.label)),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error
+                )
+            }
         }
         Spacer(Modifier.width(dimensionResource(R.dimen.spacing_small)))
         when {

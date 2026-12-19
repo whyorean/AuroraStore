@@ -16,6 +16,7 @@ import com.aurora.store.data.helper.UpdateHelper
 import com.aurora.store.data.model.ExodusTracker
 import com.aurora.store.data.model.StorageRequirement
 import com.aurora.store.data.room.update.Update
+import com.aurora.store.data.room.update.UpdateRefusal
 import com.aurora.store.util.Preferences
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_LAST_CHECKED
 import com.aurora.store.util.StorageUtil
@@ -65,6 +66,15 @@ class UpdatesViewModel @Inject constructor(
         }
         .flowOn(Dispatchers.IO)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    /**
+     * Versions Play refused, by package; see [UpdateRefusal]. Read again whenever a download
+     * changes, which is when one is recorded or dropped.
+     */
+    val refusals: StateFlow<Map<String, UpdateRefusal>> = downloadHelper.downloadsList
+        .map { UpdateRefusal.all(context) }
+        .flowOn(Dispatchers.IO)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
 
     val fetchingUpdates = updateHelper.isCheckingUpdates
 

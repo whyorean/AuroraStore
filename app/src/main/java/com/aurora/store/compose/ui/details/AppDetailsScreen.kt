@@ -71,9 +71,11 @@ import com.aurora.gplayapi.model.StreamCluster
 import com.aurora.gplayapi.model.TopChart
 import com.aurora.store.ComposeActivity
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AssetPackWarningDialog
 import com.aurora.store.compose.composable.ClusterRow
 import com.aurora.store.compose.composable.ContainedLoadingIndicator
 import com.aurora.store.compose.composable.InsufficientStorageDialog
+import com.aurora.store.compose.composable.NoVersionNotice
 import com.aurora.store.compose.composable.PermissionUpdateWarningDialog
 import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.ScrollHint
@@ -82,6 +84,8 @@ import com.aurora.store.compose.composable.ShimmerCarouselSection
 import com.aurora.store.compose.composable.StreamCarousel
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.TrackerUpdateWarningDialog
+import com.aurora.store.compose.composable.offersNoVersion
+import com.aurora.store.compose.composable.shouldWarnAboutAssetPacks
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.navigation.NavigationToken.putScreen
 import com.aurora.store.compose.navigation.Screen
@@ -425,6 +429,7 @@ private fun ScreenContentApp(
         Preferences.getBoolean(context, PREFERENCE_UPDATES_WARN_PERMISSIONS, false)
     }
     var permissionWarning by remember { mutableStateOf<List<String>?>(null) }
+    var showAssetPackWarning by remember { mutableStateOf(false) }
     var isChecking by remember { mutableStateOf(false) }
     var checkJob by remember { mutableStateOf<Job?>(null) }
 
@@ -466,14 +471,22 @@ private fun ScreenContentApp(
 
     var installRequest by rememberSaveable { mutableStateOf(InstallRequest()) }
 
-    fun proceedInstall(ignoreMicroG: Boolean = false) {
+    fun proceedInstall(ignoreMicroG: Boolean = false, ignoreAssetPacks: Boolean = false) {
         if (isPermittedToInstall(context, app)) {
             val shouldPromptMicroGInstall = app.requiresGMS() &&
                 FlavouredUtil.promptMicroGInstall(context)
+            val shouldWarnAssetPacks = !ignoreAssetPacks &&
+                shouldWarnAboutAssetPacks(
+                    app.assetPacks,
+                    isInstalled = PackageUtil.isInstalled(context, app.packageName)
+                )
 
             if (shouldPromptMicroGInstall && !ignoreMicroG) {
                 isChecking = false
                 showExtraPane(ExtraScreen.MicroG)
+            } else if (shouldWarnAssetPacks) {
+                isChecking = false
+                showAssetPackWarning = true
             } else {
                 val request = installRequest
                 val requestedApp = request.appFrom(app)
@@ -549,6 +562,18 @@ private fun ScreenContentApp(
                 checkTrackersThenInstall()
             },
             onDismiss = { permissionWarning = null }
+        )
+    }
+
+    if (showAssetPackWarning) {
+        AssetPackWarningDialog(
+            displayName = app.displayName,
+            onConfirm = {
+                showAssetPackWarning = false
+                // Reached only once microG was not needed or already answered
+                proceedInstall(ignoreMicroG = true, ignoreAssetPacks = true)
+            },
+            onDismiss = { showAssetPackWarning = false }
         )
     }
 
@@ -748,6 +773,12 @@ private fun ScreenContentApp(
 
                     item {
                         SetupActions()
+                    }
+
+                    if (offersNoVersion(app.versionCode)) {
+                        item {
+                            NoVersionNotice(onOpenSpoof = { onNavigateTo(Destination.Spoof) })
+                        }
                     }
 
                     item {

@@ -48,6 +48,7 @@ import com.aurora.store.data.providers.AuthProvider
 import com.aurora.store.data.providers.GoogleAccountTokenProvider
 import com.aurora.store.data.room.download.Download
 import com.aurora.store.data.room.download.DownloadDao
+import com.aurora.store.data.room.update.UpdateRefusal
 import com.aurora.store.module.NoAuth
 import com.aurora.store.util.BsPatch
 import com.aurora.store.util.CertUtil
@@ -216,11 +217,20 @@ class DownloadWorker @AssistedInject constructor(
                 resolveFiles(download.packageName, download.versionCode, download.offerType)
             }
         } catch (exception: Exception) {
+            UpdateRefusal.reasonOf(exception)?.takeIf {
+                PackageUtil.isInstalled(context, download.packageName)
+            }?.let { reason ->
+                UpdateRefusal.record(
+                    context,
+                    UpdateRefusal(download.packageName, download.versionCode, reason)
+                )
+            }
             return onFailure(exception)
         }
 
         // Bail out if file list is empty after purchase
         if (download.fileList.isEmpty()) return onFailure(NothingToDownloadException())
+        UpdateRefusal.clear(context, download.packageName)
 
         // Create dirs & generate download request for files and shared libs (if any)
         PathUtil.getAppDownloadDir(context, download.packageName, download.versionCode).mkdirs()

@@ -38,7 +38,9 @@ import com.aurora.store.data.providers.GoogleAccountTokenProvider
 import com.aurora.store.data.room.update.IgnoredUpdateDao
 import com.aurora.store.data.room.update.Update
 import com.aurora.store.data.room.update.UpdateDao
+import com.aurora.store.data.room.update.UpdateRefusal
 import com.aurora.store.data.room.update.isIgnoredBy
+import com.aurora.store.data.room.update.refusalIn
 import com.aurora.store.util.CertUtil
 import com.aurora.store.util.NotificationUtil
 import com.aurora.store.util.PackageUtil
@@ -167,9 +169,15 @@ class UpdateWorker @AssistedInject constructor(
                 .filter { if (!isExtendedUpdateEnabled) it.hasValidCert else true }
                 .filterNot { it.isIgnoredBy(ignoreRules) }
 
-            // Incompatible updates (e.g. system app updates on HyperOS / GrapheneOS) are
-            // surfaced in the UI but excluded from notifications and auto-install.
-            val updates = allUpdates.filterNot { it.isIncompatible }
+            // Incompatible updates (e.g. system app updates on HyperOS / GrapheneOS) and versions
+            // Play refused before are surfaced in the UI but excluded from notifications and
+            // auto-install: asking again would only fail the same way.
+            val refusals = UpdateRefusal.all(context)
+            val refused = allUpdates.count { it.refusalIn(refusals) != null }
+            if (refused > 0) Log.i(TAG, "Skipping $refused updates Google Play refused before")
+            val updates = allUpdates.filterNot {
+                it.isIncompatible || it.refusalIn(refusals) != null
+            }
 
             if (updates.isEmpty() || updateMode == UpdateMode.CHECK_ONLY) {
                 Log.i(TAG, "Found ${updates.size} updates")

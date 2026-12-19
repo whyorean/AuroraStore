@@ -59,6 +59,7 @@ import com.aurora.store.data.model.NetworkStatus
 import com.aurora.store.data.model.PermissionType
 import com.aurora.store.data.model.StorageRequirement
 import com.aurora.store.data.room.update.Update
+import com.aurora.store.data.room.update.refusalIn
 import com.aurora.store.util.PackageUtil
 import com.aurora.store.util.Preferences
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_WARN_PERMISSIONS
@@ -306,7 +307,20 @@ fun MainScreen(
                             viewModel = updatesViewModel,
                             onNavigateTo = ::handleNavigation,
                             onRequestUpdate = { update -> requestUpdate(UpdateRequest(update)) },
-                            onRequestUpdateAll = { selectedUpdates ->
+                            onRequestUpdateAll = { requested ->
+                                val refusals = updatesViewModel.refusals.value
+                                val (refused, selectedUpdates) = requested.partition {
+                                    it.refusalIn(refusals) != null
+                                }
+                                if (refused.isNotEmpty()) {
+                                    context.toast(
+                                        resources.getQuantityString(
+                                            R.plurals.updates_skipped_refused,
+                                            refused.size,
+                                            refused.size
+                                        )
+                                    )
+                                }
                                 val needsObb = selectedUpdates.any {
                                     it.fileList.requiresObbDir()
                                 }

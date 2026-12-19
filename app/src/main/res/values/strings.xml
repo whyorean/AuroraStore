@@ -120,6 +120,7 @@
     <string name="action_update">"Update"</string>
     <string name="action_update_all">"Update all"</string>
     <string name="action_update_anyway">Update anyway</string>
+    <string name="action_install_anyway">Install anyway</string>
     <string name="action_view_on_play">"View on Play Store"</string>
     <string name="action_whitelist">"Whitelist"</string>
     <string name="details_beta">"Beta program"</string>
@@ -362,12 +363,25 @@
     <string name="tab_trending">"Trending"</string>
     <string name="tracker_warning_title">New trackers detected</string>
     <string name="tracker_warning_desc">This update adds trackers that weren\'t in the installed version:</string>
+    <string name="asset_pack_warning_title">Some files may be missing</string>
+    <string name="asset_pack_warning_desc">%1$s comes with asset packs, extra files that the Play Store can deliver after the app is installed. Aurora Store can\'t download those later deliveries, so the app may ask for Google Play or not work fully.</string>
+    <string name="no_version_offered">Google Play offers no version of this app for this device. If every app says this, Google Play may not accept this device\'s details: try another device in the Spoof manager.</string>
     <string name="permission_warning_title">New permissions requested</string>
     <string name="permission_warning_desc">This update requests permissions the installed version doesn\'t have:</string>
     <plurals name="updates_skipped_new_permissions">
         <item quantity="one">Skipped %1$d update that requests new permissions</item>
         <item quantity="other">Skipped %1$d updates that request new permissions</item>
     </plurals>
+    <plurals name="updates_skipped_refused">
+        <item quantity="one">Skipped %1$d update that Google Play refused before</item>
+        <item quantity="other">Skipped %1$d updates that Google Play refused before</item>
+    </plurals>
+    <string name="update_refused">Google Play refused this version: %1$s. Update all skips it.</string>
+    <string name="update_refused_not_available">not available to this account</string>
+    <string name="update_refused_country">not offered in this account\'s country</string>
+    <string name="update_refused_incompatible">not compatible with this device</string>
+    <string name="update_refused_removed">removed from Google Play</string>
+    <string name="update_refused_needs_account">needs a signed-in Google account</string>
     <string name="title_about">About</string>
     <string name="title_account_manager">"Accounts"</string>
     <string name="title_apps">"Apps"</string>

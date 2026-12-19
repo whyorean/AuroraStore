@@ -268,6 +268,9 @@ class AppDetailsViewModel @Inject constructor(
                 )
                 _app.value = fetched
                 _installed.value = fetched.isInstalled
+                if (fetched.versionCode <= 0L) {
+                    Log.w(TAG, "Google Play offered no version of $packageName to this device")
+                }
                 _testingProgramSubscribed.value = fetched.testingProgram?.isSubscribed
                 val existingDownload = downloadHelper.getDownload(packageName)
 

@@ -32,6 +32,8 @@ import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.data.model.DownloadStatus
 import com.aurora.store.data.room.download.Download
 import com.aurora.store.data.room.update.Update
+import com.aurora.store.data.room.update.UpdateRefusal
+import com.aurora.store.data.room.update.refusalIn
 import com.aurora.store.viewmodel.all.SectionAction
 import com.aurora.store.viewmodel.all.UpdatesViewModel
 
@@ -50,6 +52,7 @@ fun UpdatesScreen(
     val downloads by viewModel.downloadsList.collectAsStateWithLifecycle()
     val fetchingUpdates by viewModel.fetchingUpdates.collectAsStateWithLifecycle()
     val installing by viewModel.installing.collectAsStateWithLifecycle()
+    val refusals by viewModel.refusals.collectAsStateWithLifecycle()
 
     val downloadByPackage = remember(downloads, installing) {
         downloads.associate { download ->
@@ -164,7 +167,8 @@ fun UpdatesScreen(
                             onNavigateTo = onNavigateTo,
                             onRequestUpdate = onRequestUpdate,
                             onCancelUpdate = onCancelUpdate,
-                            checkingPackages = checkingPackages
+                            checkingPackages = checkingPackages,
+                            refusals = refusals
                         )
                     }
 
@@ -186,7 +190,8 @@ fun UpdatesScreen(
                             onNavigateTo = onNavigateTo,
                             onRequestUpdate = onRequestUpdate,
                             onCancelUpdate = onCancelUpdate,
-                            checkingPackages = checkingPackages
+                            checkingPackages = checkingPackages,
+                            refusals = refusals
                         )
                     }
 
@@ -203,7 +208,8 @@ fun UpdatesScreen(
                             onNavigateTo = onNavigateTo,
                             onRequestUpdate = onRequestUpdate,
                             onCancelUpdate = onCancelUpdate,
-                            checkingPackages = checkingPackages
+                            checkingPackages = checkingPackages,
+                            refusals = refusals
                         )
                     }
 
@@ -251,7 +257,8 @@ private fun LazyListScope.updateItems(
     onNavigateTo: (Destination) -> Unit,
     onRequestUpdate: (Update) -> Unit,
     onCancelUpdate: (String) -> Unit,
-    checkingPackages: Set<String>
+    checkingPackages: Set<String>,
+    refusals: Map<String, UpdateRefusal>
 ) {
     items(
         items = entries,
@@ -265,7 +272,8 @@ private fun LazyListScope.updateItems(
                 onNavigateTo(Destination.AppUpdate(update))
             },
             onUpdate = { onRequestUpdate(update) },
-            onCancel = { onCancelUpdate(update.packageName) }
+            onCancel = { onCancelUpdate(update.packageName) },
+            refusal = update.refusalIn(refusals)?.reason
         )
     }
 }

@@ -210,10 +210,8 @@ object NotificationUtil {
 
             DownloadStatus.COMPLETED -> {
                 builder.setSmallIcon(android.R.drawable.stat_sys_download_done)
-                builder.setContentText(context.getString(R.string.download_completed))
                 builder.setAutoCancel(true)
                 builder.setCategory(Notification.CATEGORY_STATUS)
-                builder.setContentIntent(getContentIntentForDetails(context, download.packageName))
 
                 // Show install action if app cannot be silently installed
                 if (!AppInstaller.canInstallSilently(
@@ -222,12 +220,22 @@ object NotificationUtil {
                         download.targetSdk
                     )
                 ) {
+                    val installIntent = getInstallIntent(context, download)
+                    builder.setContentText(
+                        context.getString(R.string.notification_install_prompt_pending)
+                    )
+                    builder.setContentIntent(installIntent)
                     builder.addAction(
                         NotificationCompat.Action.Builder(
                             R.drawable.ic_install,
                             context.getString(R.string.action_install),
-                            getInstallIntent(context, download)
+                            installIntent
                         ).build()
+                    )
+                } else {
+                    builder.setContentText(context.getString(R.string.download_completed))
+                    builder.setContentIntent(
+                        getContentIntentForDetails(context, download.packageName)
                     )
                 }
             }
