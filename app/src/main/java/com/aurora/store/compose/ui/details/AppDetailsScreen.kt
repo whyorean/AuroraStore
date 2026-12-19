@@ -35,6 +35,7 @@ import androidx.compose.material3.adaptive.navigation.NavigableSupportingPaneSca
 import androidx.compose.material3.adaptive.navigation.rememberSupportingPaneScaffoldNavigator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -98,6 +99,7 @@ import com.aurora.store.compose.ui.commons.PermissionRationaleScreen
 import com.aurora.store.compose.ui.details.composable.Actions
 import com.aurora.store.compose.ui.details.composable.ActionsSpec
 import com.aurora.store.compose.ui.details.composable.Changelog
+import com.aurora.store.compose.ui.details.composable.CompactPrimaryAction
 import com.aurora.store.compose.ui.details.composable.Compatibility
 import com.aurora.store.compose.ui.details.composable.DataSafety
 import com.aurora.store.compose.ui.details.composable.Details
@@ -766,15 +768,20 @@ private fun ScreenContentApp(
 
     @Composable
     fun MainPane() {
+        val listState = rememberLazyListState()
+        val headerGone by remember { derivedStateOf { listState.firstVisibleItemIndex > 1 } }
         Scaffold(
             snackbarHost = { MessengerHost() },
             topBar = {
                 TopAppBar(
-                    actions = { if (shouldShowMenuOnMainPane) SetupMenu() }
+                    title = app.displayName.takeIf { headerGone },
+                    actions = {
+                        if (headerGone) CompactPrimaryAction(actionsFor(state))
+                        if (shouldShowMenuOnMainPane) SetupMenu()
+                    }
                 )
             }
         ) { paddingValues ->
-            val listState = rememberLazyListState()
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -813,20 +820,10 @@ private fun ScreenContentApp(
                     }
 
                     item {
-                        PlayListing(
-                            app = app,
-                            categoryIconUrl = categoryIconUrl,
-                            isTopChartLoading = isTopChartLoading,
-                            onCategoryClick = { onNavigateTo(Destination.CategoryBrowse(it)) },
-                            onTopChartClick = ::onTopChartClick,
-                            onBrowse = { title, browseUrl ->
-                                onNavigateTo(Destination.ExpandedStreamBrowse(title, browseUrl))
-                            }
+                        Screenshots(
+                            screenshots = app.screenshots,
+                            onNavigateToScreenshot = { showExtraPane(ExtraScreen.Screenshot(it)) }
                         )
-                    }
-
-                    item {
-                        Changelog(changelog = app.changes)
                     }
 
                     item {
@@ -838,10 +835,7 @@ private fun ScreenContentApp(
                     }
 
                     item {
-                        Screenshots(
-                            screenshots = app.screenshots,
-                            onNavigateToScreenshot = { showExtraPane(ExtraScreen.Screenshot(it)) }
-                        )
+                        Changelog(changelog = app.changes)
                     }
 
                     item {
@@ -943,6 +937,19 @@ private fun ScreenContentApp(
                                 { showExtraPane(ExtraScreen.Exodus) }
                             } else {
                                 null
+                            }
+                        )
+                    }
+
+                    item {
+                        PlayListing(
+                            app = app,
+                            categoryIconUrl = categoryIconUrl,
+                            isTopChartLoading = isTopChartLoading,
+                            onCategoryClick = { onNavigateTo(Destination.CategoryBrowse(it)) },
+                            onTopChartClick = ::onTopChartClick,
+                            onBrowse = { title, browseUrl ->
+                                onNavigateTo(Destination.ExpandedStreamBrowse(title, browseUrl))
                             }
                         )
                     }

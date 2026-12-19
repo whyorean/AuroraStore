@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import com.aurora.store.R
@@ -44,7 +45,9 @@ fun TopAppBar(
     val activity = LocalActivity.current as? ComponentActivity
     TopAppBar(
         modifier = modifier,
-        title = { if (title != null) Text(text = title) },
+        title = {
+            if (title != null) Text(text = title, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        },
         navigationIcon = {
             if (showNavigationIcon) {
                 IconButton(onClick = { activity?.onBackPressedDispatcher?.onBackPressed() }) {

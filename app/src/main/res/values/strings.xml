@@ -110,7 +110,7 @@
     <string name="details_beta_available">"Join beta program?"</string>
     <string name="details_beta_description">"You will see new features and bugs before the public does. Give your feedback to developers to help them improve."</string>
     <string name="details_beta_delay">"Enrollment may take some time, you can check status later."</string>
-    <string name="details_changelog">"Changelog"</string>
+    <string name="details_changelog">"What\'s new"</string>
     <string name="details_changelog_unavailable">"Changelog not provided"</string>
     <string name="details_contains_ads">"Contains ads"</string>
     <string name="details_dependencies">"Dependencies"</string>
