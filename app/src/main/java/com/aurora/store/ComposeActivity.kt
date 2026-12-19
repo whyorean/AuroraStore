@@ -43,6 +43,7 @@ import com.aurora.store.data.AppLockManager
 import com.aurora.store.data.model.NetworkStatus
 import com.aurora.store.data.providers.GoogleAccountTokenProvider
 import com.aurora.store.data.providers.NetworkProvider
+import com.aurora.store.data.providers.withOfflineGrace
 import com.aurora.store.data.receiver.MigrationReceiver
 import com.aurora.store.data.windowPrivacy
 import com.aurora.store.util.AppLockAuthenticator
@@ -88,7 +89,8 @@ class ComposeActivity : FragmentActivity() {
             .registerOnSharedPreferenceChangeListener(appLockPreferenceListener)
 
         setContent {
-            val networkStatus by networkProvider.status.collectAsStateWithLifecycle(
+            val statusFlow = remember { networkProvider.status.withOfflineGrace() }
+            val networkStatus by statusFlow.collectAsStateWithLifecycle(
                 initialValue = NetworkStatus.AVAILABLE
             )
             AuroraTheme {

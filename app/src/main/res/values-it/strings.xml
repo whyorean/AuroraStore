@@ -518,7 +518,6 @@
     <string name="title_notifications">Notifiche</string>
     <string name="pref_source_filters_title">Escludi app da altre fonti</string>
     <string name="action_ignore_version">Ignora la versione <xliff:g id="version_name">%1$s</xliff:g></string>
-    <string name="action_check">Controlla</string>
     <string name="details_more_certificate_hash">Hash del certificato</string>
     <string name="installed_sort_filter">Ordina e filtra</string>
     <string name="installed_sort_by">Ordina per</string>

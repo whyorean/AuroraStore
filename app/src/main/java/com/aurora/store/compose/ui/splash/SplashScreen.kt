@@ -151,6 +151,18 @@ fun SplashScreen(
     var wantsOtherAccount by rememberSaveable { mutableStateOf(false) }
     val offerRetry = failure != null && !wantsOtherAccount && viewModel.canRetrySavedSession
 
+    LaunchedEffect(isOnline, failure) {
+        val noLink = deepLinkDevId.isNullOrBlank() && deepLinkPackageName.isNullOrBlank()
+        val offlineFailure = !isOnline && failure != null
+        if (offlineFailure && !wantsOtherAccount && noLink && viewModel.canContinueOffline) {
+            onNavigateTo(
+                Destination.Main(
+                    Preferences.getInteger(context, Preferences.PREFERENCE_DEFAULT_SELECTED_TAB)
+                )
+            )
+        }
+    }
+
     Scaffold(
         topBar = {
             TopAppBar(

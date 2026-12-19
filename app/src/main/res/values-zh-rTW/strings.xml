@@ -532,7 +532,6 @@
     <string name="installed_filter_installer">安裝自</string>
     <string name="installed_filter_all">所有</string>
     <string name="installed_updated_at">已更新 <xliff:g id="when">%1$s</xliff:g></string>
-    <string name="action_check">檢查</string>
     <string name="account_exists">帳戶已存在</string>
     <string name="action_update_anyway">仍要更新</string>
     <string name="exodus_report_history">版本紀錄</string>

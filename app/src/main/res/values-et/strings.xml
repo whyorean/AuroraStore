@@ -440,7 +440,6 @@
     <string name="action_ignore_all">Eira kõiki uuendusi</string>
     <string name="action_ignore_version">Jäta versioon <xliff:g id="version_name">%1$s</xliff:g> vahele</string>
     <string name="action_unignore">Lõpeta eiramine</string>
-    <string name="action_check">Kontrolli</string>
     <string name="download_failed_storage">Selle rakenduse allalaadimiseks pole piisavalt vaba andmeruumi</string>
     <string name="installer_fallback_session">Valitud paigaldaja pole saadaval, kasutan selle asemel vaikimisi paigaldajat.</string>
     <string name="title_security">Turvalisus</string>

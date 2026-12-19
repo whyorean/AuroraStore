@@ -488,7 +488,6 @@
     <string name="installed_filter_installer">Установлено из</string>
     <string name="installed_filter_all">Все</string>
     <string name="installed_updated_at">Обновлено <xliff:g id="when">%1$s</xliff:g></string>
-    <string name="action_check">Проверить</string>
     <string name="action_buy">Купить @ %1$s</string>
     <string name="action_install_all">Установить все</string>
     <string name="details_review_comment_hint">Опишите свой опыт (необязательно)</string>

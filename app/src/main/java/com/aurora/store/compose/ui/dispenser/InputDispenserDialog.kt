@@ -5,12 +5,12 @@
 
 package com.aurora.store.compose.ui.dispenser
 
-import android.util.Patterns
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -24,25 +24,42 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.aurora.store.R
+import com.aurora.store.viewmodel.dispenser.DispenserUrlProblem
+import com.aurora.store.viewmodel.dispenser.dispenserUrlProblem
 import kotlinx.coroutines.android.awaitFrame
 
 /**
  * Dialog for adding a new token dispenser
+ * @param existing The dispensers already listed, so one is not added twice
  * @param onAdd Callback on adding a new dispenser
  * @param onDismiss Callback on dismiss
  */
 @Composable
-fun InputDispenserDialog(onAdd: (url: String) -> Unit = {}, onDismiss: () -> Unit = {}) {
-    val focusManager = LocalFocusManager.current
+fun InputDispenserDialog(
+    existing: Set<String> = emptySet(),
+    onAdd: (url: String) -> Unit = {},
+    onDismiss: () -> Unit = {}
+) {
     val focusRequester = remember { FocusRequester() }
     var url by remember { mutableStateOf(TextFieldValue()) }
+    val problem = dispenserUrlProblem(url.text, existing)
+    val error = when (problem.takeIf { url.text.isNotBlank() }) {
+        DispenserUrlProblem.NOT_HTTP -> stringResource(R.string.add_dispenser_error_url)
+        DispenserUrlProblem.DUPLICATE -> stringResource(R.string.add_dispenser_error_duplicate)
+        null -> null
+    }
+
+    fun submit() {
+        if (problem == null) onAdd(url.text.trim())
+    }
 
     LaunchedEffect(focusRequester) {
         awaitFrame()
@@ -63,20 +80,26 @@ fun InputDispenserDialog(onAdd: (url: String) -> Unit = {}, onDismiss: () -> Uni
                         .fillMaxWidth()
                         .focusRequester(focusRequester),
                     value = url,
-                    placeholder = { Text(text = stringResource(R.string.add_dispenser_hint)) },
+                    label = { Text(text = stringResource(R.string.add_dispenser_hint)) },
+                    placeholder = { Text(text = stringResource(R.string.add_dispenser_example)) },
+                    supportingText = {
+                        Text(text = error ?: stringResource(R.string.add_dispenser_format))
+                    },
+                    isError = error != null,
                     onValueChange = { url = it },
                     shape = RoundedCornerShape(10.dp),
                     singleLine = true,
-                    keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() })
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Uri,
+                        imeAction = ImeAction.Done
+                    ),
+                    keyboardActions = KeyboardActions(onDone = { submit() })
                 )
             }
         },
         onDismissRequest = onDismiss,
         confirmButton = {
-            TextButton(
-                onClick = { onAdd(url.text) },
-                enabled = Patterns.WEB_URL.matcher(url.text).matches()
-            ) {
+            TextButton(onClick = { submit() }, enabled = problem == null) {
                 Text(text = stringResource(R.string.add))
             }
         },

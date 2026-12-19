@@ -37,11 +37,13 @@ class DispenserViewModel @Inject constructor(
 
     fun addDispenser(url: String) {
         _dispensers = _dispensers.toMutableSet().apply {
-            add(url)
+            add(url.trim())
         }
     }
 
-    val canRestoreDefaults = FlavouredUtil.defaultDispensers.isNotEmpty()
+    val defaults: Set<String> = FlavouredUtil.defaultDispensers
+
+    val canRestoreDefaults = defaults.isNotEmpty()
 
     fun restoreDefaults() {
         _dispensers = _dispensers + FlavouredUtil.defaultDispensers

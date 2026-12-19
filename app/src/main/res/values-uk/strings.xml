@@ -450,7 +450,6 @@
     <string name="installed_filter_installer">Встановлено з</string>
     <string name="installed_filter_all">Усі</string>
     <string name="installed_updated_at">Оновлено <xliff:g id="when">%1$s</xliff:g></string>
-    <string name="action_check">Перевірити</string>
     <string name="download_failed_storage">Недостатньо місця в пам’яті для завантаження цього застосунку</string>
     <string name="installer_fallback_session">Вибраний встановлювач недоступний, замість нього використовується стандартний.</string>
     <string name="title_security">Безпека</string>

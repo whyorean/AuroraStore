@@ -481,7 +481,6 @@
     <string name="manual_download_version_error">Versiya kodu yalnız rəqəmlərdən ibarət ola bilər</string>
     <string name="installed_filter_installer">Quraşdırıldığı yer</string>
     <string name="installed_filter_all">Hamısı</string>
-    <string name="action_check">yoxlamaq</string>
     <plurals name="toast_fav_install_enqueued">
         <item quantity="one">%1$d tətbiq quraşdırılır</item>
         <item quantity="other">%1$d tətbiq quraşdırılır</item>

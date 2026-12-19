@@ -445,7 +445,6 @@
     <string name="installed_filter_installer">Instalado por</string>
     <string name="installed_filter_all">Tudo</string>
     <string name="installed_updated_at">Atualizado em <xliff:g id="when">%1$s</xliff:g></string>
-    <string name="action_check">Conferir</string>
     <string name="account_set_default">Configurar como predefinição</string>
     <string name="account_default">Predefinição</string>
     <string name="account_remove">Remover</string>

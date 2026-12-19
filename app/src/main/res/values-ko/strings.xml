@@ -518,7 +518,6 @@
     <string name="header_blacklist_others">기타</string>
     <string name="toast_fav_install_failed">앱 세부정보 가져오기 실패</string>
     <string name="microg_removed_auth_warning">microG가 제거되었습니다. 원활한 동작을 위해 다시 설치해 주세요.</string>
-    <string name="action_check">확인</string>
     <string name="installed_updated_at"><xliff:g id="when">%1$s</xliff:g> 업데이트함</string>
     <string name="action_buy">구매 %1$s</string>
     <string name="account_exists">계정 이미 추가됨</string>

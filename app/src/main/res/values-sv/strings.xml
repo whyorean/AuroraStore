@@ -496,7 +496,6 @@
     <string name="installed_filter_installer">Installerad från</string>
     <string name="installed_filter_all">Alla</string>
     <string name="installed_updated_at">Uppdaterad <xliff:g id="when">%1$s</xliff:g></string>
-    <string name="action_check">Kontrollera</string>
     <string name="installer_fallback_session">Det valda installationsprogrammet är inte tillgängligt. Standardinstallationsprogrammet används i stället.</string>
     <string name="app_lock_summary">Kräv biometrisk autentisering eller skärmlåsautentisering för att öppna Aurora Store.</string>
     <string name="app_lock_no_credential">Konfigurera först ett skärmlås (PIN-kod, mönster, lösenord eller biometrisk autentisering) på enheten.</string>

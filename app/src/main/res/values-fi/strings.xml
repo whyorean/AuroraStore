@@ -532,7 +532,6 @@
     <string name="installed_filter_installer">Asennettu kohteesta</string>
     <string name="installed_filter_all">Kaikki</string>
     <string name="installed_updated_at">Päivitetty <xliff:g id="when">%1$s</xliff:g></string>
-    <string name="action_check">Tarkista</string>
     <string name="account_exists">Käyttäjätili jo lisätty</string>
     <string name="action_update_anyway">Päivitä silti</string>
     <string name="exodus_report_history">Versio historia</string>

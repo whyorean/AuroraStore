@@ -183,6 +183,9 @@ class AuthProvider @Inject constructor(
         lastSessionRejectionAt = 0L
     }
 
+    val wasSessionRejected: Boolean
+        get() = lastSessionRejectionAt != 0L
+
     val isSessionRepeatedlyRejected: Boolean
         get() = previousSessionRejectionAt != 0L &&
             lastSessionRejectionAt - previousSessionRejectionAt < SESSION_REJECTION_WINDOW_MS &&

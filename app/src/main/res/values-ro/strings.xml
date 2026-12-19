@@ -481,7 +481,6 @@
     <string name="installed_filter_installer">Instalat din</string>
     <string name="installed_filter_all">Toate</string>
     <string name="installed_updated_at">Actualizat <xliff:g id="when">%1$s</xliff:g></string>
-    <string name="action_check">Verifică</string>
     <string name="action_buy">Cumpără @ %1$s</string>
     <string name="action_install_all">Instalează tot</string>
     <string name="details_review_comment_hint">Descrie experiența (opțional)</string>

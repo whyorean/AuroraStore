@@ -445,7 +445,6 @@
     <string name="installed_filter_installer">Instalada desde</string>
     <string name="installed_filter_all">Todo</string>
     <string name="installed_updated_at">Actualizada <xliff:g id="when">%1$s</xliff:g></string>
-    <string name="action_check">Comprobar</string>
     <string name="download_failed_storage">No hay suficiente espacio de almacenamiento para descargar esta aplicación</string>
     <string name="installer_fallback_session">El instalador elegido no está disponible; se usará el instalador predeterminado.</string>
     <string name="title_security">Seguridad</string>

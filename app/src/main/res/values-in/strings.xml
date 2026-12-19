@@ -435,7 +435,6 @@
     <string name="installed_filter_installer">Dipasang dari</string>
     <string name="installed_filter_all">Semua</string>
     <string name="installed_updated_at">Diperbarui <xliff:g id="when">%1$s</xliff:g></string>
-    <string name="action_check">Periksa</string>
     <string name="action_buy">Beli di %1$s</string>
     <string name="action_install_all">Instal semua</string>
     <string name="details_review_comment_hint">Ceritakan pengalaman Anda (opsional)</string>

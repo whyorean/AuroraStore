@@ -467,7 +467,6 @@
     <string name="action_filter_no_gms">Tiada Perkhidmatan Play</string>
     <string name="loading">Sedang memuatkan</string>
     <string name="page">Halaman <xliff:g id="number">%1$d</xliff:g></string>
-    <string name="action_check">Semak</string>
     <string name="action_buy">Beli @ %1$s</string>
     <string name="action_install_all">Pasang semua</string>
     <string name="details_review_comment_hint">Jelaskan pengalaman anda (Pilihan)</string>

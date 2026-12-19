@@ -562,5 +562,4 @@
     <string name="installed_filter_installer">Instal·lat des de</string>
     <string name="installed_filter_all">Tot</string>
     <string name="installed_updated_at">Actualitzat <xliff:g id="when">%1$s</xliff:g></string>
-    <string name="action_check">Comprova</string>
 </resources>

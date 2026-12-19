@@ -440,7 +440,6 @@
     <string name="installed_filter_installer">安装来源</string>
     <string name="installed_filter_all">所有</string>
     <string name="installed_updated_at">更新于 <xliff:g id="when">%1$s</xliff:g></string>
-    <string name="action_check">检查</string>
     <string name="download_failed_storage">存储空间不足以下载此应用</string>
     <string name="installer_fallback_session">所选的安装器不可用，改用默认安装器。</string>
     <string name="title_security">安全</string>

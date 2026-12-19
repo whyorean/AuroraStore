@@ -440,7 +440,6 @@
     <string name="installed_filter_installer">Installiert von</string>
     <string name="installed_filter_all">Alle</string>
     <string name="installed_updated_at">Aktualisiert <xliff:g id="when">%1$s</xliff:g></string>
-    <string name="action_check">Überprüfen</string>
     <string name="download_failed_storage">Nicht genügend Speicherplatz zum Herunterladen dieser App</string>
     <string name="installer_fallback_session">Die ausgewählte Installationsmethode ist nicht verfügbar, stattdessen wird die Standardmethode verwendet.</string>
     <string name="title_security">Sicherheit</string>

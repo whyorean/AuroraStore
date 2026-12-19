@@ -460,7 +460,6 @@
     <string name="installed_filter_installer">ثُبّت مِن</string>
     <string name="installed_filter_all">الكل</string>
     <string name="installed_updated_at">حُدث <xliff:g id="when">%1$s</xliff:g></string>
-    <string name="action_check">تحقق</string>
     <string name="download_failed_storage">لا توجد مساحة تخزين كافية لتنزيل هذا التطبيق</string>
     <string name="installer_fallback_session">المثبّت المختار غير متاح، يتم استخدام المثبّت الافتراضي بدلاً منه.</string>
     <string name="title_security">الأمن</string>

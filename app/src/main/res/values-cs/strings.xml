@@ -450,7 +450,6 @@
     <string name="installed_filter_installer">Nainstalováno z</string>
     <string name="installed_filter_all">Vše</string>
     <string name="installed_updated_at">Aktualizováno <xliff:g id="when">%1$s</xliff:g></string>
-    <string name="action_check">Zkontrolovat</string>
     <string name="download_failed_storage">Nemáte dostatek místa v úložišti pro stažení této aplikace</string>
     <string name="installer_fallback_session">Zvolený instalátor není dostupný, bude použit výchozí instalátor.</string>
     <string name="title_security">Zabezpečení</string>

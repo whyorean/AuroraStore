@@ -474,7 +474,6 @@
     <string name="installed_filter_installer">Şuradan kurulan</string>
     <string name="installed_filter_all">Tümü</string>
     <string name="installed_updated_at"><xliff:g id="when">%1$s</xliff:g> güncellendi</string>
-    <string name="action_check">Denetle</string>
     <string name="action_buy">%1$s üzerinden satın al</string>
     <string name="action_install_all">Tümünü kur</string>
     <string name="details_review_comment_hint">Deneyiminizi anlatın (isteğe bağlı)</string>

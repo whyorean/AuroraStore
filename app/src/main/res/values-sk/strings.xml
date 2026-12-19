@@ -399,7 +399,6 @@
     <string name="header_blacklist_selected">Na čiernej listine</string>
     <string name="header_blacklist_others">Ostatné</string>
     <string name="preparing_to_download">Pripravujem na stiahnutie</string>
-    <string name="action_check">Skontrolovať</string>
     <string name="download_failed_storage">Na stiahnutie tejto aplikácie nie je dostatok voľného miesta</string>
     <string name="installer_fallback_session">Zvolený inštalačný program nie je k dispozícii, namiesto neho sa použije predvolený inštalačný program.</string>
     <string name="title_security">Bezpečnosť</string>

@@ -5,16 +5,22 @@
 
 package com.aurora.store.compose.ui.dispenser
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -41,6 +47,7 @@ fun DispenserScreen(viewModel: DispenserViewModel = hiltViewModel()) {
     var shouldShowInputDialog by rememberSaveable { mutableStateOf(false) }
     if (shouldShowInputDialog) {
         InputDispenserDialog(
+            existing = dispensers,
             onAdd = { url ->
                 viewModel.addDispenser(url)
                 shouldShowInputDialog = false
@@ -53,6 +60,7 @@ fun DispenserScreen(viewModel: DispenserViewModel = hiltViewModel()) {
     shouldRemoveDispenser?.let { url ->
         RemoveDispenserDialog(
             url = url,
+            isLast = dispensers.size == 1 && url in dispensers,
             onRemove = {
                 viewModel.removeDispenser(url)
                 shouldRemoveDispenser = null
@@ -63,6 +71,7 @@ fun DispenserScreen(viewModel: DispenserViewModel = hiltViewModel()) {
 
     ScreenContent(
         dispensers = dispensers,
+        builtIn = viewModel.defaults,
         onAddDispenser = { shouldShowInputDialog = true },
         onRemoveDispenser = { url -> shouldRemoveDispenser = url },
         onRestoreDefaults = if (viewModel.canRestoreDefaults) viewModel::restoreDefaults else null
@@ -72,6 +81,7 @@ fun DispenserScreen(viewModel: DispenserViewModel = hiltViewModel()) {
 @Composable
 private fun ScreenContent(
     dispensers: Set<String> = emptySet(),
+    builtIn: Set<String> = emptySet(),
     onAddDispenser: () -> Unit = {},
     onRemoveDispenser: (url: String) -> Unit = {},
     onRestoreDefaults: (() -> Unit)? = null
@@ -81,7 +91,13 @@ private fun ScreenContent(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = stringResource(R.string.pref_dispenser_title)
+                title = stringResource(R.string.pref_dispenser_title),
+                actions = {
+                    val missingBuiltIn = !dispensers.containsAll(builtIn)
+                    if (onRestoreDefaults != null && dispensers.isNotEmpty() && missingBuiltIn) {
+                        RestoreMenu(onRestoreDefaults)
+                    }
+                }
             )
         },
         floatingActionButton = {
@@ -119,11 +135,34 @@ private fun ScreenContent(
                 items(items = dispensers.toList(), key = { url -> url }) { url ->
                     DispenserListItem(
                         url = url,
-                        onClick = { context.copyToClipBoard(url) },
+                        isBuiltIn = url in builtIn,
+                        onCopy = { context.copyToClipBoard(url) },
                         onClear = { onRemoveDispenser(url) }
                     )
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun RestoreMenu(onRestoreDefaults: () -> Unit) {
+    var expanded by remember { mutableStateOf(false) }
+    Box {
+        IconButton(onClick = { expanded = true }) {
+            Icon(
+                painter = painterResource(R.drawable.ic_more_vert),
+                contentDescription = stringResource(R.string.menu)
+            )
+        }
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            DropdownMenuItem(
+                text = { Text(text = stringResource(R.string.dispenser_restore_default)) },
+                onClick = {
+                    expanded = false
+                    onRestoreDefaults()
+                }
+            )
         }
     }
 }

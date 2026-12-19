@@ -436,7 +436,6 @@
     <string name="updates_app_details">Hollësi</string>
     <string name="header_blacklist_selected">Vënë në listë bllokimesh</string>
     <string name="updates_approval_desc">Këta aplikacione s’qenë instaluar nga Aurora. Përditësimi i tyre do të kërkojë shpërngulje pronësie përditësimesh aplikacioni.</string>
-    <string name="action_check">Kontrolloje</string>
     <string name="title_notifications">Njoftime</string>
     <string name="pref_notification_progress">Shfaq ecuri shkarkimi</string>
     <string name="pref_notification_progress_desc">Shfaq ecuri të hollësishme teksa shkarkohen dhe përditësohen aplikacione. Kur është e çaktivizuar, shfaqet vetëm një njoftim i vetëm i heshtur teksa shkarkimet kryhen në prapaskenë.</string>

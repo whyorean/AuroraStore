@@ -418,7 +418,6 @@
     <string name="installed_filter_installer">Geïnstalleerd met</string>
     <string name="installed_filter_all">Alle</string>
     <string name="installed_updated_at">Bijgewerkt <xliff:g id="when">%1$s</xliff:g></string>
-    <string name="action_check">Controleren</string>
     <string name="pref_source_filters_title">Apps van andere bronnen filteren</string>
     <string name="pref_source_filters_desc_all">Sla alle apps over die niet door Aurora Store zijn geïnstalleerd</string>
     <string name="pref_source_filters_desc_none">Geen installatiemethode uitgesloten</string>

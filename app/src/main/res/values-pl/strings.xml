@@ -431,7 +431,6 @@
     <string name="installed_filter_installer">Źródło instalacji</string>
     <string name="installed_filter_all">Wszystkie</string>
     <string name="installed_updated_at">Zaktualizowano <xliff:g id="when">%1$s</xliff:g></string>
-    <string name="action_check">Sprawdź</string>
     <string name="pref_source_filters_title">Filtruj aplikacje z innych źródeł</string>
     <string name="pref_source_filters_desc_all">Pomiń aplikacje, które nie zostały zainstalowane przez Aurora Store</string>
     <string name="pref_source_filters_desc_none">Nie wykluczono żadnych instalatorów</string>

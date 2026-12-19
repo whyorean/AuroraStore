@@ -440,7 +440,6 @@
     <string name="installed_filter_installer">Telepítve innen</string>
     <string name="installed_filter_all">Összes</string>
     <string name="installed_updated_at">Frissítve: <xliff:g id="when">%1$s</xliff:g></string>
-    <string name="action_check">Ellenőrzés</string>
     <string name="download_failed_storage">Nincs elég tárhely az alkalmazás letöltéséhez</string>
     <string name="installer_fallback_session">A kiválasztott telepítő nem érhető el, helyette az alapértelmezett telepítő lesz használva.</string>
     <string name="title_security">Biztonság</string>

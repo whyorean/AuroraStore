@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -28,6 +29,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import com.aurora.extensions.isQAndAbove
@@ -37,23 +41,24 @@ import com.aurora.store.compose.preview.ThemePreviewProvider
 private const val TAG = "OfflineBanner"
 
 @Composable
-fun OfflineBanner(modifier: Modifier = Modifier) {
+fun OfflineBanner(modifier: Modifier = Modifier, onDismiss: () -> Unit = {}) {
     val context = LocalContext.current
 
     Surface(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier
+            .fillMaxWidth()
+            .semantics { liveRegion = LiveRegionMode.Polite },
         color = MaterialTheme.colorScheme.secondaryContainer,
         contentColor = MaterialTheme.colorScheme.onSecondaryContainer
     ) {
         Row(
             modifier = Modifier.padding(
                 start = dimensionResource(R.dimen.spacing_medium),
-                end = dimensionResource(R.dimen.spacing_small),
                 top = dimensionResource(R.dimen.spacing_xsmall),
                 bottom = dimensionResource(R.dimen.spacing_xsmall)
             ),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium))
+            horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
         ) {
             Icon(
                 painter = painterResource(R.drawable.ic_network),
@@ -62,16 +67,22 @@ fun OfflineBanner(modifier: Modifier = Modifier) {
             )
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = stringResource(R.string.title_no_network),
+                    text = stringResource(R.string.offline_banner_title),
                     style = MaterialTheme.typography.titleSmall
                 )
                 Text(
-                    text = stringResource(R.string.check_connectivity),
+                    text = stringResource(R.string.offline_banner_desc),
                     style = MaterialTheme.typography.bodySmall
                 )
             }
             TextButton(onClick = { context.openConnectivitySettings() }) {
-                Text(stringResource(R.string.action_check))
+                Text(stringResource(R.string.action_network_settings))
+            }
+            IconButton(onClick = onDismiss) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_cancel),
+                    contentDescription = stringResource(R.string.action_dismiss)
+                )
             }
         }
     }

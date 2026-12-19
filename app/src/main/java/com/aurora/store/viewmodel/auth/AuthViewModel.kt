@@ -227,6 +227,15 @@ class AuthViewModel @Inject constructor(
     val canRetrySavedSession: Boolean
         get() = AccountProvider.isLoggedIn(context) && !authProvider.isSessionRepeatedlyRejected
 
+    val canContinueOffline: Boolean
+        get() {
+            if (!AccountProvider.isLoggedIn(context) || authProvider.wasSessionRejected) {
+                return false
+            }
+            val session = authProvider.authData ?: return false
+            return authProvider.matchesActiveSpoof(session.device, session.locale)
+        }
+
     private fun updateAuthState() {
         if (_authState.value != AuthState.Fetching) {
             if (authProvider.isSessionRepeatedlyRejected) {

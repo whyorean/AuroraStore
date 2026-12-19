@@ -31,6 +31,7 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -112,6 +113,11 @@ fun MainScreen(
     }
 
     var showMoreSheet by remember { mutableStateOf(false) }
+
+    var offlineBannerDismissed by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(networkStatus) {
+        if (networkStatus == NetworkStatus.AVAILABLE) offlineBannerDismissed = false
+    }
     val warnPermissions = remember {
         Preferences.getBoolean(context, PREFERENCE_UPDATES_WARN_PERMISSIONS, false)
     }
@@ -284,8 +290,10 @@ fun MainScreen(
                 .consumeWindowInsets(paddingValues)
                 .fillMaxSize()
         ) {
-            AnimatedVisibility(visible = networkStatus == NetworkStatus.UNAVAILABLE) {
-                OfflineBanner()
+            AnimatedVisibility(
+                visible = networkStatus == NetworkStatus.UNAVAILABLE && !offlineBannerDismissed
+            ) {
+                OfflineBanner(onDismiss = { offlineBannerDismissed = true })
             }
             HorizontalPager(
                 state = pagerState,

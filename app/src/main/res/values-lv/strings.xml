@@ -458,7 +458,6 @@
     <string name="installed_filter_installer">Uzstādīta no</string>
     <string name="installed_filter_all">Visas</string>
     <string name="installed_updated_at">Atjaunināta <xliff:g id="when">%1$s</xliff:g></string>
-    <string name="action_check">Pārbaudīt</string>
     <string name="source_filters_add">Pievienot uzstādītāju</string>
     <string name="source_filters_remove">Noņemt uzstādītāju</string>
     <string name="updates_incompatible_header">Nesaderīgi atjauninājumi</string>

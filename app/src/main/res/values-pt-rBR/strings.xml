@@ -445,7 +445,6 @@
     <string name="installed_filter_installer">Instalado por</string>
     <string name="installed_filter_all">Tudo</string>
     <string name="installed_updated_at">Atualizado em <xliff:g id="when">%1$s</xliff:g></string>
-    <string name="action_check">Conferir</string>
     <string name="download_failed_storage">Não há espaço suficiente para baixar este app</string>
     <string name="installer_fallback_session">O instalador escolhido está indisponível, usando o instalando padrão em seu lugar.</string>
     <string name="title_security">Segurança</string>

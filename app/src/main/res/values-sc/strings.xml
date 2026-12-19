@@ -563,5 +563,4 @@
     <string name="action_filter_no_gms">Chene servìtzios de Play</string>
     <string name="loading">Carrighende</string>
     <string name="page">Pàgina <xliff:g id="number">%1$d</xliff:g></string>
-    <string name="action_check">Verìfica</string>
 </resources>

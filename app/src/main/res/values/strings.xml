@@ -500,6 +500,10 @@
     <string name="verifying_new_session">Verifying new session</string>
     <string name="failed_generating_session">Couldn\'t sign you in (error <xliff:g id="status_code">%1$d</xliff:g>). Try again later.</string>
     <string name="check_connectivity">Check internet connectivity</string>
+    <string name="offline_banner_title">You\'re offline</string>
+    <string name="offline_banner_desc">Downloads, favorites and settings still work</string>
+    <string name="action_network_settings">Network settings</string>
+    <string name="action_dismiss">Dismiss</string>
     <string name="dispenser_bad_response">The token dispenser\'s answer can\'t be read. If this network has a sign-in page, sign in there first.</string>
     <string name="pref_ui_theme">Theme</string>
     <string name="pref_ui_appearance">Appearance</string>
@@ -598,15 +602,22 @@
 
     <!-- DispenserFragment -->
     <string name="pref_dispenser_title">Manage dispensers</string>
-    <string name="pref_dispenser_summary">View and manage token dispensers for anonymous logins</string>
+    <string name="pref_dispenser_summary">Servers that provide anonymous access to Google Play</string>
 
     <!-- DialogDispenserInput-->
-    <string name="no_dispensers_available">No dispenser is set up. Anonymous sign-in needs one.</string>
+    <string name="no_dispensers_available">No dispensers set up. Anonymous sign-in won\'t work until you add one.</string>
     <string name="add_dispenser_title">Add dispenser</string>
-    <string name="add_dispenser_summary">Add a token dispenser to Aurora Store. Token dispensers provide account credentials to Aurora Store for logging in anonymously.</string>
-    <string name="add_dispenser_hint">Dispenser URL</string>
+    <string name="add_dispenser_summary">A token dispenser lends Aurora Store a shared Google account for anonymous sign-in. Only add one you trust.</string>
+    <string name="add_dispenser_hint">Dispenser address</string>
+    <string name="add_dispenser_example" translatable="false">https://example.com/api/auth</string>
+    <string name="add_dispenser_format">Starts with https:// or http://</string>
+    <string name="add_dispenser_error_url">Enter a full address that starts with https:// or http://</string>
+    <string name="add_dispenser_error_duplicate">This dispenser is already in the list</string>
     <string name="remove_dispenser_title">Remove dispenser?</string>
-    <string name="remove_dispenser_summary">Do you wish to remove the dispenser \"<xliff:g id="url">%1$s</xliff:g>\"?</string>
+    <string name="remove_dispenser_summary">Aurora Store will stop using <xliff:g id="url">%1$s</xliff:g> for anonymous sign-in.</string>
+    <string name="remove_dispenser_last"><xliff:g id="url">%1$s</xliff:g> is your only dispenser. Without one, anonymous sign-in won\'t work until you add one.</string>
+    <string name="dispenser_built_in">Built in</string>
+    <string name="dispenser_copy_address">Copy address</string>
     <string name="add">Add</string>
     <string name="remove">Remove</string>
 
@@ -832,5 +843,4 @@
     <string name="page">Page <xliff:g id="number">%1$d</xliff:g></string>
 
     <!-- Network Dialog -->
-    <string name="action_check">"Check"</string>
 </resources>

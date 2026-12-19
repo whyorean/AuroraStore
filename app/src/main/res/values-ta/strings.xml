@@ -532,5 +532,4 @@
     <string name="action_filter_no_gms">விளையாட்டு சேவைகள் இல்லை</string>
     <string name="loading">ஏற்றப்படுகிறது</string>
     <string name="page">பக்கம் <xliff:g id="number">%1$d</xliff:g></string>
-    <string name="action_check">சரிபார்</string>
 </resources>

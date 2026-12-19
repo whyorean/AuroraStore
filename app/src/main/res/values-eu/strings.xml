@@ -474,7 +474,6 @@
     <string name="installed_filter_installer">Hemendik instalatuta</string>
     <string name="installed_filter_all">Denak</string>
     <string name="installed_updated_at">Eguneratua <xliff:g id="when">%1$s</xliff:g></string>
-    <string name="action_check">Egiaztatu</string>
     <string name="account_set_default">Ezarri lehenetsi gisa</string>
     <string name="account_default">Lehenetsia</string>
     <string name="account_remove">Kendu</string>

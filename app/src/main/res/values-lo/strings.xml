@@ -521,7 +521,6 @@
     <string name="installed_filter_installer">ຕິດຕັ້ງຈາກ</string>
     <string name="installed_filter_all">ທັງໝົດ</string>
     <string name="installed_updated_at">ອັບເດດເມື່ອ <xliff:g id="when">%1$s</xliff:g></string>
-    <string name="action_check">ກວດສອບ</string>
     <plurals name="favourites_count">
         <item quantity="other">%1$d ທີ່ມັກ</item>
     </plurals>
