@@ -881,6 +881,12 @@ class DownloadWorker @AssistedInject constructor(
                 if (!response.isSuccessful) {
                     val code = response.code
                     response.close()
+                    if (restartsFromZero(code, existingBytes)) {
+                        Log.w(TAG, "$tmpFile can't be resumed (code=$code), restarting")
+                        if (!tmpFile.delete()) throw IOException("Failed to delete $tmpFile")
+                        // No Range header on the second request: a 416 there fails like any other
+                        return@withContext transfer(url, file, expectedSize, maxSize, onLength)
+                    }
                     // Play download URLs are short-lived; a 403/410 means ours expired while
                     // the download sat queued. Drop the stale file lists so the retry
                     // re-purchases fresh URLs instead of hammering the dead one.

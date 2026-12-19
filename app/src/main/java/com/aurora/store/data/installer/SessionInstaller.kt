@@ -41,6 +41,7 @@ import com.aurora.store.data.receiver.InstallerStatusReceiver
 import com.aurora.store.data.room.download.Download
 import com.aurora.store.util.PackageUtil.isSharedLibraryInstalled
 import dagger.hilt.android.qualifiers.ApplicationContext
+import java.io.IOException
 import java.util.Collections
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
@@ -167,7 +168,7 @@ class SessionInstaller @Inject constructor(
             if (isSharedLibraryInstalled(context, lib.packageName, lib.versionCode)) continue
 
             val sessionId =
-                stageInstall(download.packageName, download.versionCode, lib.packageName)
+                stageInstall(download, lib.packageName)
             if (sessionId == null) return abandonStaged()
 
             sessionInfoSet.add(
@@ -180,7 +181,7 @@ class SessionInstaller @Inject constructor(
             )
         }
 
-        val sessionId = stageInstall(download.packageName, download.versionCode)
+        val sessionId = stageInstall(download)
             ?: return abandonStaged()
         sessionInfoSet.add(
             SessionInfo(sessionId, download.packageName, download.versionCode, download.displayName)
@@ -241,30 +242,30 @@ class SessionInstaller @Inject constructor(
         }
     }
 
-    private fun stageInstall(
-        packageName: String,
-        versionCode: Long,
-        sharedLibPkgName: String = ""
-    ): Int? {
+    private fun stageInstall(download: Download, sharedLibPkgName: String = ""): Int? {
+        val packageName = download.packageName
         val resolvedPackageName = sharedLibPkgName.ifBlank { packageName }
+        val files = getFiles(download, sharedLibPkgName)
 
         // Size hint lets the system reserve space (and evict its cache) for the staged copy.
-        val totalSize = runCatching {
-            getFiles(packageName, versionCode, sharedLibPkgName).sumOf { it.length() }
-        }.getOrDefault(0L)
+        val totalSize = runCatching { files.sumOf { it.length() } }.getOrDefault(0L)
 
         // Anything thrown here, not only an IOException (a full disk, a session the system
         // refuses), abandons the session: a staged copy left behind holds its space until the
         // next cold start
         var sessionId: Int? = null
         return try {
+            // A missing file: an incomplete set must not be installed
+            if (files.isEmpty()) {
+                throw IOException(context.getString(R.string.installer_status_failure_session))
+            }
             val id = packageInstaller.createSession(
                 buildSessionParams(resolvedPackageName, totalSize)
             )
             sessionId = id
             packageInstaller.openSession(id).use { session ->
                 Log.i(TAG, "Writing splits to session for $packageName")
-                getFiles(packageName, versionCode, sharedLibPkgName).forEach { file ->
+                files.forEach { file ->
                     file.inputStream().use { input ->
                         session.openWrite(
                             "${resolvedPackageName}_${file.name}",

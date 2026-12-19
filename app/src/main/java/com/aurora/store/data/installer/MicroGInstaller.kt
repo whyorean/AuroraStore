@@ -58,7 +58,7 @@ class MicroGInstaller @Inject constructor(
             hasMicroGCompanion(context) -> {
                 Log.i(TAG, "Received microG install request for ${download.packageName}")
 
-                val files = getFiles(download.packageName, download.versionCode)
+                val files = getFiles(download)
                 startInstallActivity(
                     download.packageName,
                     download.displayName,

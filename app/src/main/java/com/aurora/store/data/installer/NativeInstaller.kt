@@ -51,7 +51,7 @@ class NativeInstaller @Inject constructor(
             return
         }
 
-        val files = getFiles(download.packageName, download.versionCode)
+        val files = getFiles(download)
         val needsLibraries = download.sharedLibs.any {
             !isSharedLibraryInstalled(context, it.packageName, it.versionCode)
         }

@@ -19,6 +19,8 @@ object PathUtil {
     private const val DOWNLOADS = "Downloads"
     private const val SPOOF = "SpoofConfigs"
 
+    private val OBB_PARTIAL_SUFFIXES = listOf(".tmp", ".patch", ".patched")
+
     fun getOldDownloadDirectories(context: Context): List<File> = listOf(
         File(context.filesDir, DOWNLOADS), // till 4.4.2
         File(context.getExternalFilesDir(null), DOWNLOADS) // till 4.4.2
@@ -145,6 +147,17 @@ object PathUtil {
 
     fun getObbDownloadDir(packageName: String): File =
         File(Environment.getExternalStorageDirectory(), "/Android/obb/$packageName")
+
+    /**
+     * Partial downloads left in [packageName]'s OBB folder: shared storage, out of the cache
+     * cleanup's reach. Whole OBBs there are the app's data and are never listed.
+     */
+    fun getObbPartials(packageName: String): List<File> =
+        obbPartials(getObbDownloadDir(packageName))
+
+    internal fun obbPartials(dir: File): List<File> = dir.listFiles().orEmpty().filter { file ->
+        file.isFile && OBB_PARTIAL_SUFFIXES.any { file.name.endsWith(it) }
+    }
 
     fun getSpoofDirectory(context: Context): File = File(context.filesDir, SPOOF)
 

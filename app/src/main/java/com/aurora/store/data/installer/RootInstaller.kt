@@ -50,10 +50,10 @@ class RootInstaller @Inject constructor(
                 download.sharedLibs.forEach {
                     // Shared library packages cannot be updated
                     if (!isSharedLibraryInstalled(context, it.packageName, it.versionCode)) {
-                        xInstall(download.packageName, download.versionCode, it.packageName)
+                        xInstall(download, it.packageName)
                     }
                 }
-                xInstall(download.packageName, download.versionCode)
+                xInstall(download)
             } else {
                 postError(
                     download.packageName,
@@ -69,10 +69,22 @@ class RootInstaller @Inject constructor(
         if (!ran) Log.i(TAG, "${download.packageName} already queued")
     }
 
-    private fun xInstall(packageName: String, versionCode: Long, sharedLibPkgName: String = "") {
-        var totalSize = 0L
+    private fun xInstall(download: Download, sharedLibPkgName: String = "") {
+        val packageName = download.packageName
+        val files = getFiles(download, sharedLibPkgName)
+        if (files.isEmpty()) {
+            // A missing file: an incomplete set must not be installed
+            removeFromInstallQueue(packageName)
+            postError(
+                packageName,
+                context.getString(R.string.installer_status_failure),
+                context.getString(R.string.installer_status_failure_session)
+            )
+            return
+        }
 
-        for (file in getFiles(packageName, versionCode, sharedLibPkgName)) {
+        var totalSize = 0L
+        for (file in files) {
             totalSize += file.length()
         }
 
@@ -85,7 +97,7 @@ class RootInstaller @Inject constructor(
 
         if (sessionId != null) {
             if (Shell.getShell().isRoot) {
-                for (file in getFiles(packageName, versionCode, sharedLibPkgName)) {
+                for (file in files) {
                     Shell.cmd(
                         "cat ${shellQuote(file.absolutePath)} | " +
                             "pm install-write -S ${file.length()} $sessionId ${shellQuote(

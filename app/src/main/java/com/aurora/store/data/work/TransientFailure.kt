@@ -20,6 +20,9 @@ class TransientHttpException(val code: Int) : IOException("HTTP $code")
 
 internal fun isTransientHttpStatus(code: Int): Boolean = code == 408 || code == 429 || code >= 500
 
+internal fun restartsFromZero(code: Int, existingBytes: Long): Boolean =
+    code == 416 && existingBytes > 0
+
 internal fun isTransientFailure(throwable: Throwable?): Boolean = when (throwable) {
     null -> false
     is SSLPeerUnverifiedException -> false

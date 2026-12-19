@@ -54,18 +54,12 @@ class AMInstaller @Inject constructor(
             download.sharedLibs.forEach {
                 // Shared library packages cannot be updated
                 if (!isSharedLibraryInstalled(context, it.packageName, it.versionCode)) {
-                    fileList.addAll(
-                        getFiles(
-                            download.packageName,
-                            download.versionCode,
-                            it.packageName
-                        )
-                    )
+                    fileList.addAll(getFiles(download, it.packageName))
                 }
             }
 
             val zipFile = PathUtil.getZipFile(context, download.packageName, download.versionCode)
-            fileList.add(zip(getFiles(download.packageName, download.versionCode), zipFile))
+            fileList.add(zip(getFiles(download), zipFile))
 
             install(download, fileList)
         }

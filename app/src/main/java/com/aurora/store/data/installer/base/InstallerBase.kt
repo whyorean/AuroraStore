@@ -18,6 +18,7 @@ import com.aurora.store.BuildConfig
 import com.aurora.store.R
 import com.aurora.store.data.event.InstallerEvent
 import com.aurora.store.data.room.download.Download
+import com.aurora.store.data.room.download.listedApks
 import com.aurora.store.util.NotificationUtil
 import com.aurora.store.util.PathUtil
 import com.aurora.store.util.Preferences
@@ -141,17 +142,27 @@ abstract class InstallerBase(private val context: Context) : IInstaller {
         }
     }
 
-    fun getFiles(
-        packageName: String,
-        versionCode: Long,
-        sharedLibPackageName: String = ""
-    ): List<File> {
+    /** The APKs listed for [download] or its shared library; empty if one is missing. */
+    fun getFiles(download: Download, sharedLibPackageName: String = ""): List<File> {
         val downloadDir = if (sharedLibPackageName.isNotBlank()) {
-            PathUtil.getLibDownloadDir(context, packageName, versionCode, sharedLibPackageName)
+            PathUtil.getLibDownloadDir(
+                context,
+                download.packageName,
+                download.versionCode,
+                sharedLibPackageName
+            )
         } else {
-            PathUtil.getAppDownloadDir(context, packageName, versionCode)
+            PathUtil.getAppDownloadDir(context, download.packageName, download.versionCode)
         }
-        return downloadDir.listFiles().orEmpty().filter { it.path.endsWith(".apk") }
+        val fileList = if (sharedLibPackageName.isNotBlank()) {
+            download.sharedLibs.firstOrNull { it.packageName == sharedLibPackageName }
+                ?.fileList
+                .orEmpty()
+        } else {
+            download.fileList
+        }
+        return listedApks(fileList, downloadDir)
+            ?: downloadDir.listFiles().orEmpty().filter { it.path.endsWith(".apk") }
     }
 
     fun getUri(file: File): Uri = FileProvider.getUriForFile(

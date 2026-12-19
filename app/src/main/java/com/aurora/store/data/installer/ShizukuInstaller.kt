@@ -82,19 +82,20 @@ class ShizukuInstaller @Inject constructor(
             download.sharedLibs.forEach {
                 // Shared library packages cannot be updated
                 if (!isSharedLibraryInstalled(context, it.packageName, it.versionCode)) {
-                    install(download.packageName, download.versionCode, it.packageName)
+                    install(download, it.packageName)
                 }
             }
-            install(download.packageName, download.versionCode)
+            install(download)
         }
         if (!ran) Log.i(TAG, "${download.packageName} already queued")
     }
 
-    private fun install(packageName: String, versionCode: Long, sharedLibPkgName: String = "") {
+    private fun install(download: Download, sharedLibPkgName: String = "") {
+        val packageName = download.packageName
         val target = sharedLibPkgName.ifBlank { packageName }
         Log.i(TAG, "Received session install request for $target")
 
-        val files = getFiles(packageName, versionCode, sharedLibPkgName)
+        val files = getFiles(download, sharedLibPkgName)
         if (files.isEmpty()) {
             fail(packageName, context.getString(R.string.installer_status_failure_session))
             return

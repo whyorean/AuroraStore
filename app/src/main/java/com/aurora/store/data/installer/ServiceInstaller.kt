@@ -71,7 +71,7 @@ class ServiceInstaller @Inject constructor(
 
             PackageUtil.isInstalled(context, PRIVILEGED_EXTENSION_PACKAGE_NAME) -> {
                 Log.i(TAG, "Received service install request for ${download.packageName}")
-                val fileList = getFiles(download.packageName, download.versionCode)
+                val fileList = getFiles(download)
                 xInstall(
                     download.packageName,
                     fileList.map { file ->

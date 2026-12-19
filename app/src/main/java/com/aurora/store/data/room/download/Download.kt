@@ -126,12 +126,31 @@ data class Download(
         )
     }
 
+    /**
+     * Whether this is the build [other] downloads. The version code alone isn't enough: a
+     * nightly self-update keeps it from build to build, and only file hashes tell builds
+     * apart. A side without a hash (a Play download before purchase) leaves it to the code.
+     */
+    fun isSameBuild(other: Download): Boolean {
+        if (versionCode != other.versionCode) return false
+        val theirs = other.fileList.associateBy { it.name }
+        return fileList.none { file ->
+            val their = theirs[file.name] ?: return@none false
+            when {
+                file.sha256.isNotBlank() && their.sha256.isNotBlank() -> file.sha256 != their.sha256
+                file.sha1.isNotBlank() && their.sha1.isNotBlank() -> file.sha1 != their.sha1
+                else -> false
+            }
+        }
+    }
+
     fun canInstall(context: Context): Boolean = isSuccessful && hasDownloadedFiles(context)
 
     fun hasDownloadedFiles(context: Context): Boolean {
         val dir = PathUtil.getAppDownloadDir(context, packageName, versionCode)
-        // Require at least one actual APK on disk, not just that the directory exists —
-        // an empty/partially-cleaned directory must not look installable.
-        return dir.listFiles()?.any { it.name.endsWith(".apk") } == true
+        // Every APK the download lists; an empty/partially-cleaned directory must not look
+        // installable. Without a list, at least one actual APK on disk.
+        return listedApks(fileList, dir)?.isNotEmpty()
+            ?: (dir.listFiles()?.any { it.name.endsWith(".apk") } == true)
     }
 }

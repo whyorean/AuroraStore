@@ -310,7 +310,7 @@ class DownloadHelper @Inject constructor(
      */
     private suspend fun enqueue(download: Download) {
         val existing = getDownload(download.packageName)
-        if (existing != null && existing.versionCode == download.versionCode) {
+        if (existing != null && download.isSameBuild(existing)) {
             if (existing.canInstall(context)) {
                 Log.i(TAG, "${download.packageName} already downloaded, installing directly")
                 // Staging copies every APK and the root probe blocks: keep it off the caller's
@@ -345,6 +345,19 @@ class DownloadHelper @Inject constructor(
             Log.i(TAG, "Replacing ${existing.packageName} ${existing.versionCode} in flight")
             WorkManager.getInstance(context)
                 .cancelAllWorkByTag("$PACKAGE_NAME:${download.packageName}")
+        }
+        if (existing != null &&
+            existing.versionCode == download.versionCode &&
+            !download.isSameBuild(existing)
+        ) {
+            // Another build under the same version code (a nightly self-update) downloads into
+            // the same folder: drop the old build's APKs and partials, or they would be
+            // installed or resumed as the new one.
+            Log.i(TAG, "Dropping the files of an older ${download.packageName} build")
+            withContext(Dispatchers.IO) {
+                PathUtil.getAppDownloadDir(context, download.packageName, download.versionCode)
+                    .deleteRecursively()
+            }
         }
         downloadDao.insert(download)
     }
@@ -425,8 +438,17 @@ class DownloadHelper @Inject constructor(
         // files deleted under it, and report on a row that no longer exists
         WorkManager.getInstance(context).cancelAllWorkByTag("$PACKAGE_NAME:$packageName")
         downloadDao.delete(packageName)
-        PathUtil.getAppDownloadDir(context, packageName, versionCode)
-            .deleteRecursively()
+        withContext(Dispatchers.IO) {
+            PathUtil.getAppDownloadDir(context, packageName, versionCode)
+                .deleteRecursively()
+            deleteObbPartials(packageName)
+        }
+    }
+
+    private fun deleteObbPartials(packageName: String) {
+        PathUtil.getObbPartials(packageName).forEach { file ->
+            if (file.delete()) Log.i(TAG, "Deleted partial OBB $file")
+        }
     }
 
     /**
@@ -435,9 +457,13 @@ class DownloadHelper @Inject constructor(
     suspend fun clearAllDownloads() {
         Log.i(TAG, "Clearing all downloads!")
         WorkManager.getInstance(context).cancelAllWorkByTag(DOWNLOAD_WORKER)
+        val packageNames = downloadDao.downloads().firstOrNull().orEmpty().map { it.packageName }
         downloadDao.deleteAll()
-        PathUtil.getDownloadDirectory(context).deleteRecursively()
-        PathUtil.getOldDownloadDirectories(context).forEach { it.deleteRecursively() }
+        withContext(Dispatchers.IO) {
+            PathUtil.getDownloadDirectory(context).deleteRecursively()
+            PathUtil.getOldDownloadDirectories(context).forEach { it.deleteRecursively() }
+            packageNames.forEach { deleteObbPartials(it) }
+        }
     }
 
     /**

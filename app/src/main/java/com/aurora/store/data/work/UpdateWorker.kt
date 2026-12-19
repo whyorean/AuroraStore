@@ -46,6 +46,7 @@ import com.aurora.store.util.Preferences
 import com.aurora.store.util.Preferences.PREFERENCE_SELF_UPDATE_ENABLED
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_AUTO
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_LAST_CHECKED
+import com.aurora.store.util.StorageUtil
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import java.util.Locale
@@ -207,7 +208,21 @@ class UpdateWorker @AssistedInject constructor(
             }
 
             // Trigger download for apps if they can be auto-updated
-            filteredUpdates.first.forEach { downloadHelper.enqueueUpdate(it, automatic = true) }
+            val autoUpdates = filteredUpdates.first
+            val pendingSizes = autoUpdates
+                .filter { downloadHelper.needsDownload(it.packageName, it.versionCode) }
+                .map { it.size }
+            val storage = StorageUtil.check(context, pendingSizes)
+            if (!storage.isSufficient) {
+                Log.w(
+                    TAG,
+                    "Not enough storage for ${autoUpdates.size} updates " +
+                        "(${storage.required} needed, ${storage.available} available)"
+                )
+                notifyUpdates(autoUpdates)
+                return Result.success()
+            }
+            autoUpdates.forEach { downloadHelper.enqueueUpdate(it, automatic = true) }
 
             return Result.success()
         } catch (exception: PlayException.RequiresAccount) {

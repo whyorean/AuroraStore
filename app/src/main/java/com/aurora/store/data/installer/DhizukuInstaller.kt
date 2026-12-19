@@ -392,7 +392,7 @@ class DhizukuInstaller @Inject constructor(
         }
         val displayName = if (sharedLibPkgName.isBlank()) download.displayName else ""
 
-        val files = getFiles(download.packageName, download.versionCode, sharedLibPkgName)
+        val files = getFiles(download, sharedLibPkgName)
         if (files.isEmpty()) {
             throw IOException(context.getString(R.string.installer_status_failure_session))
         }
