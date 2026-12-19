@@ -33,7 +33,7 @@
         <item>"0x6977446933EC8b5964D921f7377950992337B1C6"</item>
         <item>"upi://pay?pa=whyorean@dbs&amp;pn=whyorean&amp;tn=AuroraOSS"</item>
         <item>"https://paypal.me/AuroraDev"</item>
-        <item>"https://liberapay.com/on/gitlab/whyorean/ "</item>
+        <item>"https://liberapay.com/on/gitlab/whyorean/"</item>
     </string-array>
 
     <string-array name="link_titles">

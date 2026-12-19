@@ -68,7 +68,7 @@ fun NetworkPreferenceScreen(
     viewModel: ProxyURLViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
-    val hasMicroG = PackageUtil.hasSupportedMicroGVariant(context)
+    val hasMicroG = remember { PackageUtil.hasSupportedMicroGVariant(context) }
 
     ScreenContent(
         onNavigateTo = onNavigateTo,
@@ -107,6 +107,11 @@ private fun ScreenContent(
         mutableStateOf(Preferences.getBoolean(context, PREFERENCE_MICROG_AUTH, true))
     }
     var showProxyDialog by remember { mutableStateOf(false) }
+    var proxyLabel by remember {
+        mutableStateOf(
+            CommonUtil.proxyDisplayUrl(Preferences.getString(context, PREFERENCE_PROXY_URL))
+        )
+    }
     var showVendingDialog by remember { mutableStateOf(false) }
     var showForceRestartDialog by remember { mutableStateOf(false) }
 
@@ -123,6 +128,7 @@ private fun ScreenContent(
             onSave = { url ->
                 onSaveProxyUrl(url).also { saved ->
                     if (saved) {
+                        proxyLabel = CommonUtil.proxyDisplayUrl(url)
                         showProxyDialog = false
                         showForceRestartDialog = true
                     }
@@ -131,6 +137,7 @@ private fun ScreenContent(
             onDelete = {
                 showProxyDialog = false
                 onDeleteProxyUrl()
+                proxyLabel = null
                 showForceRestartDialog = true
             },
             onDismiss = { showProxyDialog = false }
@@ -177,7 +184,9 @@ private fun ScreenContent(
                 ListItem(
                     modifier = Modifier.clickable { showProxyDialog = true },
                     headlineContent = { Text(stringResource(R.string.pref_network_proxy_url)) },
-                    supportingContent = { Text(stringResource(R.string.pref_network_proxy_desc)) }
+                    supportingContent = {
+                        Text(proxyLabel ?: stringResource(R.string.pref_network_proxy_desc))
+                    }
                 )
             }
             item { HorizontalDivider() }

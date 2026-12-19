@@ -21,6 +21,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -236,6 +237,11 @@ private fun ScreenContent(
                 .fillMaxSize()
                 .padding(vertical = dimensionResource(R.dimen.spacing_medium))
         ) {
+            // Set from an effect: written while composing the branch below, it is read a frame late
+            LaunchedEffect(downloads.loadState.refresh) {
+                if (downloads.loadState.refresh !is LoadState.Loading) initialLoad = false
+            }
+
             when {
                 downloads.loadState.refresh is LoadState.Loading && initialLoad -> {
                     ContainedLoadingIndicator()
@@ -243,7 +249,6 @@ private fun ScreenContent(
 
                 downloads.loadState.refresh is LoadState.Error -> {
                     Placeholder(
-                        modifier = Modifier.padding(paddingValues),
                         painter = painterResource(R.drawable.ic_refresh),
                         message = stringResource(R.string.error),
                         actionLabel = stringResource(R.string.action_retry),
@@ -252,11 +257,8 @@ private fun ScreenContent(
                 }
 
                 else -> {
-                    initialLoad = false
-
                     if (downloads.itemCount == 0) {
                         Placeholder(
-                            modifier = Modifier.padding(paddingValues),
                             painter = painterResource(R.drawable.ic_download_manager),
                             message = stringResource(R.string.download_none)
                         )

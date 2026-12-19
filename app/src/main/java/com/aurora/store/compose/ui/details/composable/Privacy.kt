@@ -8,6 +8,7 @@ package com.aurora.store.compose.ui.details.composable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -27,12 +28,15 @@ import com.aurora.store.data.model.Report
  * Composable to display app's privacy report from ExodusPrivacy, supposed to be used as a part
  * of the Column with proper vertical arrangement spacing in the AppDetailsScreen.
  * @param report Report from Exodus Privacy for the app
+ * @param reportMissing Whether Exodus Privacy has no report for the app; a null [report] is
+ * otherwise a failed lookup
  * @param isEnabled Whether reports are looked up at all (Settings > Security > Privacy reports)
  * @param onNavigateToDetailsExodus Callback when the user navigates
  */
 @Composable
 fun Privacy(
     report: Report?,
+    reportMissing: Boolean = false,
     isEnabled: Boolean = true,
     onNavigateToDetailsExodus: (() -> Unit)? = null
 ) {
@@ -52,6 +56,8 @@ fun Privacy(
     }
 
     val reportStatus = when {
+        report == null && reportMissing -> stringResource(R.string.exodus_no_report)
+
         report == null -> stringResource(R.string.failed_to_fetch_report)
 
         report.id == -1 -> stringResource(R.string.exodus_progress)
@@ -71,7 +77,9 @@ fun Privacy(
     Info(
         painter = painterResource(R.drawable.ic_visibility),
         titleColor = when {
-            report != null && report.trackers.isEmpty() -> successColor
+            report == null -> if (reportMissing) Color.Unspecified else warningColor
+            report.id == -1 -> Color.Unspecified
+            report.trackers.isEmpty() -> successColor
             else -> warningColor
         },
         title = AnnotatedString(text = reportStatus),

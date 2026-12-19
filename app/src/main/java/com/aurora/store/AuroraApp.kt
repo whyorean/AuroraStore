@@ -30,6 +30,7 @@ import com.aurora.store.util.NotificationUtil
 import com.aurora.store.util.PackageUtil
 import com.aurora.store.util.Preferences
 import com.google.android.material.color.DynamicColors
+import com.jakewharton.processphoenix.ProcessPhoenix
 import dagger.hilt.android.HiltAndroidApp
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
@@ -55,6 +56,9 @@ class AuroraApp : Application(), Configuration.Provider, SingletonImageLoader.Fa
         get() = Configuration.Builder()
             .setMinimumLoggingLevel(if (BuildConfig.DEBUG) DEBUG else INFO)
             .setWorkerFactory(workerFactory)
+            // Only the main process reschedules unfinished work at start, not the short-lived
+            // restart process (ProcessPhoenix)
+            .setDefaultProcessName(packageName)
             .build()
 
     companion object {
@@ -72,6 +76,10 @@ class AuroraApp : Application(), Configuration.Provider, SingletonImageLoader.Fa
     override fun onCreate() {
         ComposeMaterial3Flags.isCheckboxStylingFixEnabled = true
         super.onCreate()
+        // The short-lived restart process must not run the init below next to the process it is
+        // killing: download and update watchers, WorkManager, abandoning install sessions
+        if (ProcessPhoenix.isPhoenixProcess(this)) return
+
         // Set the app theme
         val themeStyle = Preferences.getInteger(this, Preferences.PREFERENCE_THEME_STYLE)
         setAppTheme(themeStyle)

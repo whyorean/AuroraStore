@@ -27,7 +27,12 @@ private const val TAG = "InstallerStatusReceiver"
 @AndroidEntryPoint
 class InstallerStatusReceiver : BaseInstallerStatusReceiver() {
 
-    private lateinit var apiClient: ApiClient
+    private companion object {
+        // Process-wide: every broadcast gets a new receiver, and the one that ends the install
+        // must reach (and close) the client the prompting one connected
+        @Volatile
+        var apiClient: ApiClient? = null
+    }
 
     override fun onReceive(context: Context?, intent: Intent?) {
         super.onReceive(context, intent)
@@ -48,20 +53,19 @@ class InstallerStatusReceiver : BaseInstallerStatusReceiver() {
     override fun postStatus(status: Int, packageName: String, extra: String?, context: Context) {
         super.postStatus(status, packageName, extra, context)
 
-        if (::apiClient.isInitialized && apiClient.isConnected) {
-            apiClient.disconnect()
-        }
+        apiClient?.takeIf { it.isConnected }?.disconnect()
+        apiClient = null
     }
 
     private fun connectApiClient(context: Context, intent: Intent, sessionId: Int) {
         // Check if the ApiClient is already initialized and connected
-        if (::apiClient.isInitialized && apiClient.isConnected) {
+        if (apiClient?.isConnected == true) {
             Log.i(TAG, "ApiClient already connected, requesting silent install")
             requestSilentInstall(context, intent, sessionId)
             return
         }
 
-        apiClient = ApiClient.Builder(context.applicationContext)
+        val client = ApiClient.Builder(context.applicationContext)
             .setHomeCountry("CN")
             .addConnectionCallbacks(object : ApiClient.ConnectionCallback {
                 override fun onConnected() {
@@ -80,7 +84,8 @@ class InstallerStatusReceiver : BaseInstallerStatusReceiver() {
             })
             .build()
 
-        apiClient.connect()
+        apiClient = client
+        client.connect()
     }
 
     private fun requestSilentInstall(context: Context, intent: Intent, sessionId: Int) {
@@ -88,13 +93,10 @@ class InstallerStatusReceiver : BaseInstallerStatusReceiver() {
             setSessionId(sessionId)
         }
 
-        val pendingResult = PendingCall<BaseIPCRequest, BaseIPCResponse>(
-            apiClient,
-            request
-        )
-
-        if (::apiClient.isInitialized && apiClient.isConnected) {
-            pendingResult.setCallback { handleIPCResponse(context, intent, it) }
+        val client = apiClient
+        if (client != null && client.isConnected) {
+            PendingCall<BaseIPCRequest, BaseIPCResponse>(client, request)
+                .setCallback { handleIPCResponse(context, intent, it) }
         } else {
             Log.e(TAG, "ApiClient null or not connected")
             promptUser(context, intent)

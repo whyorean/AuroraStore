@@ -36,7 +36,6 @@ import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.aurora.extensions.copyToClipBoard
-import com.aurora.extensions.toast
 import com.aurora.gplayapi.model.App
 import com.aurora.store.R
 
@@ -96,8 +95,11 @@ fun InstallErrorSheet(
             ) {
                 TextButton(
                     onClick = {
-                        context.copyToClipBoard(listOfNotNull(error, extra).joinToString("\n\n"))
-                        context.toast(R.string.toast_clipboard_copied)
+                        // Error text can hold a signed download URL; the copy gives its own feedback
+                        context.copyToClipBoard(
+                            listOfNotNull(error, extra).joinToString("\n\n"),
+                            sensitive = true
+                        )
                     }
                 ) {
                     Text(text = stringResource(R.string.action_copy))

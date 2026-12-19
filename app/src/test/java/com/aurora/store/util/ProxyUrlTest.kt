@@ -67,4 +67,18 @@ class ProxyUrlTest {
         assertThat(OkHttpClientModule.usableProxyInfo(stored.copy(protocol = "HTTP", port = 0)))
             .isNull()
     }
+
+    @Test
+    fun theSettingsRowShowsTheProxyWithoutItsCredentials() {
+        assertThat(CommonUtil.proxyDisplayUrl("socks5://user:p@ss:word@10.0.0.1:1080"))
+            .isEqualTo("socks5://10.0.0.1:1080")
+        assertThat(CommonUtil.proxyDisplayUrl("http://127.0.0.1:8080"))
+            .isEqualTo("http://127.0.0.1:8080")
+    }
+
+    @Test
+    fun theSettingsRowShowsNothingWithoutAUsableProxy() {
+        assertThat(CommonUtil.proxyDisplayUrl("")).isNull()
+        assertThat(CommonUtil.proxyDisplayUrl("not a proxy")).isNull()
+    }
 }

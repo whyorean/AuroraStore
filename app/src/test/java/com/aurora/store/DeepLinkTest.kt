@@ -50,4 +50,21 @@ class DeepLinkTest {
         assertThat(NavigationToken.matches(token, "")).isFalse()
         assertThat(NavigationToken.matches(token, token.uppercase())).isFalse()
     }
+
+    @Test
+    fun aSearchLinkOpensSearchWithItsQuery() {
+        assertThat(searchFor(" signal ")).isEqualTo(Screen.Search("signal"))
+    }
+
+    @Test
+    fun aSearchLinkWithoutAQueryOpensNoSearch() {
+        assertThat(searchFor("")).isNull()
+        assertThat(searchFor("   ")).isNull()
+        assertThat(searchFor(null)).isNull()
+    }
+
+    @Test
+    fun aLongQueryIsCut() {
+        assertThat((searchFor("a".repeat(1000)) as Screen.Search).query).hasLength(100)
+    }
 }

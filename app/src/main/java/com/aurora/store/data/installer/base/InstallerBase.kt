@@ -111,8 +111,7 @@ abstract class InstallerBase(private val context: Context) : IInstaller {
         pendingDownloads.remove(packageName)?.let {
             notifyInstallation(context, it.displayName, it.packageName)
             if (Preferences.getBoolean(context, PREFERENCE_AUTO_DELETE, true)) {
-                PathUtil.getAppDownloadDir(context, it.packageName, it.versionCode)
-                    .deleteRecursively()
+                PathUtil.deleteAppDownload(context, it.packageName, it.versionCode)
             }
         }
     }

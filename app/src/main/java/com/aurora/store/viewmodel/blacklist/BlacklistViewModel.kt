@@ -56,6 +56,8 @@ class BlacklistViewModel @Inject constructor(
     @ApplicationContext private val context: Context
 ) : ViewModel() {
 
+    private val exportJson = Json(json) { prettyPrint = true }
+
     private val isAuroraOnlyFilterEnabled =
         Preferences.getBoolean(context, Preferences.PREFERENCE_FILTER_AURORA_ONLY, false)
     private val isFDroidFilterEnabled =
@@ -239,7 +241,7 @@ class BlacklistViewModel @Inject constructor(
                     val stored = requireNotNull(blacklistProvider.readBlacklist()) {
                         "The stored blacklist cannot be read"
                     }
-                    it.write(json.encodeToString(stored).encodeToByteArray())
+                    it.write(exportJson.encodeToString(stored).encodeToByteArray())
                 }
                 context.toast(R.string.toast_black_export_success)
             } catch (exception: Exception) {

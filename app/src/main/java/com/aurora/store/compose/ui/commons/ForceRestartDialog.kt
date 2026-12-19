@@ -31,6 +31,11 @@ fun ForceRestartDialog(onConfirm: () -> Unit = {}, onDismiss: () -> Unit = {}) {
             TextButton(onClick = onConfirm) {
                 Text(text = stringResource(R.string.action_restart))
             }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(text = stringResource(R.string.action_later))
+            }
         }
     )
 }

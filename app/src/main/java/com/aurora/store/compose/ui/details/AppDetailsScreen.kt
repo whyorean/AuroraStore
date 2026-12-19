@@ -153,6 +153,7 @@ fun AppDetailsScreen(
     var reviewsPosted by rememberSaveable { mutableIntStateOf(0) }
     val favorite by viewModel.favourite.collectAsStateWithLifecycle()
     val exodusReport by viewModel.exodusReport.collectAsStateWithLifecycle()
+    val exodusReportMissing by viewModel.exodusReportMissing.collectAsStateWithLifecycle()
     val dataSafetyReport by viewModel.dataSafetyReport.collectAsStateWithLifecycle()
     val categoryIconUrl by viewModel.categoryIconUrl.collectAsStateWithLifecycle()
     val plexusScores by viewModel.plexusScores.collectAsStateWithLifecycle()
@@ -236,6 +237,7 @@ fun AppDetailsScreen(
                     dataSafetyReport = dataSafetyReport,
                     categoryIconUrl = categoryIconUrl,
                     exodusReport = exodusReport,
+                    exodusReportMissing = exodusReportMissing,
                     privacyReportsEnabled = viewModel.privacyReportsEnabled,
                     onNavigateTo = onNavigateTo,
                     onLoadMoreCluster = { cluster -> viewModel.loadMoreCluster(cluster) },
@@ -352,6 +354,7 @@ private fun ScreenContentApp(
     dataSafetyReport: DataSafetyReport? = null,
     categoryIconUrl: String? = null,
     exodusReport: Report? = null,
+    exodusReportMissing: Boolean = false,
     privacyReportsEnabled: Boolean = true,
     onNavigateTo: (Destination) -> Unit = {},
     onLoadMoreCluster: (cluster: StreamCluster) -> Unit = {},
@@ -895,10 +898,13 @@ private fun ScreenContentApp(
                     item {
                         Privacy(
                             report = exodusReport,
+                            reportMissing = exodusReportMissing,
                             isEnabled = privacyReportsEnabled,
                             onNavigateToDetailsExodus = if (privacyReportsEnabled &&
-                                exodusReport != null &&
-                                exodusReport.id != -1
+                                (
+                                    exodusReportMissing ||
+                                        (exodusReport != null && exodusReport.id != -1)
+                                    )
                             ) {
                                 { showExtraPane(ExtraScreen.Exodus) }
                             } else {

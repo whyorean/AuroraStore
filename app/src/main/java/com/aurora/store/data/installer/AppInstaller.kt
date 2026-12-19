@@ -249,6 +249,19 @@ class AppInstaller @Inject constructor(
             return owner?.let { "$installKey/$it" }
         }
 
+        @Synchronized
+        fun forgetUninstalledAttributions(context: Context) {
+            listOf(PREFERENCE_PLAY_ATTRIBUTED_INSTALLS, PREFERENCE_DHIZUKU_ATTRIBUTED_INSTALLS)
+                .forEach { key ->
+                    val stored = Preferences.getStringSet(context, key)
+                    val kept = keepInstalled(stored) { PackageUtil.isInstalled(context, it) }
+                    if (kept.size != stored.size) Preferences.putStringSet(context, key, kept)
+                }
+        }
+
+        internal fun keepInstalled(keys: Set<String>, isInstalled: (String) -> Boolean) =
+            keys.filterTo(mutableSetOf()) { isInstalled(it.substringBefore('/')) }
+
         private fun playAttributedKey(context: Context, packageName: String): String? = try {
             "$packageName/${PackageUtil.getPackageInfo(context, packageName).firstInstallTime}"
         } catch (_: Exception) {

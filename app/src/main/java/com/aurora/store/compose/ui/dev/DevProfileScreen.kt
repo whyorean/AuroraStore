@@ -167,7 +167,13 @@ private fun ScreenContent(
                 )
             }
 
-            else -> {
+            else -> if (apps.itemCount == 0 && apps.loadState.append.endOfPaginationReached) {
+                Placeholder(
+                    modifier = Modifier.padding(paddingValues),
+                    painter = painterResource(R.drawable.ic_disclaimer),
+                    message = stringResource(R.string.no_apps_available)
+                )
+            } else {
                 LazyColumn(
                     modifier = Modifier
                         .padding(paddingValues)

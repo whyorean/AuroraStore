@@ -64,8 +64,10 @@ fun Tags(app: App) {
     val tags = mapOf(
         averageRating to R.drawable.ic_star,
         installsLabel to R.drawable.ic_download_manager,
-        Formatter.formatShortFileSize(context, app.size) to R.drawable.ic_apk_install,
-        app.updatedOn to R.drawable.ic_updates,
+        // Play sends 0 for an unknown size and a blank date
+        app.size.takeIf { it > 0 }?.let { Formatter.formatShortFileSize(context, it) } to
+            R.drawable.ic_apk_install,
+        app.updatedOn.ifBlank { null } to R.drawable.ic_updates,
         paidLabel to R.drawable.ic_paid,
         adsLabel to R.drawable.ic_campaign
     ).filterKeys { it != null }

@@ -16,6 +16,9 @@ import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
@@ -64,8 +67,14 @@ private fun ScreenContent(
     val displayMetrics = LocalResources.current.displayMetrics
     val pagerState = rememberPagerState(initialPage = index) { screenshots.size }
 
+    // Scroll only when another screenshot is picked: the effect runs again after a rotation,
+    // and jumping back to the tapped one would undo the user's swiping
+    var appliedIndex by rememberSaveable { mutableIntStateOf(index) }
     LaunchedEffect(key1 = index) {
-        if (pagerState.currentPage != index) pagerState.scrollToPage(index)
+        if (index != appliedIndex) {
+            pagerState.scrollToPage(index)
+            appliedIndex = index
+        }
     }
 
     Scaffold(

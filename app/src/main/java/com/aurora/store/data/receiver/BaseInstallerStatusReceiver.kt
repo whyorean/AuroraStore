@@ -88,8 +88,7 @@ abstract class BaseInstallerStatusReceiver : BroadcastReceiver() {
                 InstallerBase.notifyInstallation(context, displayName, packageName)
 
                 if (Preferences.getBoolean(context, PREFERENCE_AUTO_DELETE, true)) {
-                    PathUtil.getAppDownloadDir(context, packageName, versionCode)
-                        .deleteRecursively()
+                    PathUtil.deleteAppDownload(context, packageName, versionCode)
                 }
 
                 return postStatus(status, packageName, extra, context)

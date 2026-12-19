@@ -9,6 +9,7 @@ import com.aurora.store.compose.navigation.Screen
 
 private val packageName = Regex("^[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+$")
 private const val MAX_PACKAGE_NAME_LENGTH = 255
+private const val MAX_SEARCH_QUERY_LENGTH = 100
 
 internal fun isPackageName(value: String): Boolean =
     value.length <= MAX_PACKAGE_NAME_LENGTH && packageName.matches(value)
@@ -25,3 +26,8 @@ internal fun listingFor(keyword: String?, id: String?): Screen? {
         else -> if (isPackageName(value)) Screen.AppDetails(value) else null
     }
 }
+
+internal fun searchFor(query: String?): Screen? = query?.trim()
+    ?.take(MAX_SEARCH_QUERY_LENGTH)
+    ?.takeIf { it.isNotEmpty() }
+    ?.let { Screen.Search(it) }

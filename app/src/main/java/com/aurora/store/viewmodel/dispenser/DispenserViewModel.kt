@@ -10,6 +10,7 @@ import androidx.core.content.edit
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.aurora.extensions.observeAsStateFlow
+import com.aurora.store.util.FlavouredUtil
 import com.aurora.store.util.Preferences
 import com.aurora.store.util.Preferences.PREFERENCE_DISPENSER_URLS
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -38,6 +39,12 @@ class DispenserViewModel @Inject constructor(
         _dispensers = _dispensers.toMutableSet().apply {
             add(url)
         }
+    }
+
+    val canRestoreDefaults = FlavouredUtil.defaultDispensers.isNotEmpty()
+
+    fun restoreDefaults() {
+        _dispensers = _dispensers + FlavouredUtil.defaultDispensers
     }
 
     fun removeDispenser(url: String) {

@@ -19,7 +19,14 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
+import com.aurora.gplayapi.model.App
 import com.aurora.store.R
+
+/**
+ * Play can list an app twice across pages, so the package name alone isn't unique;
+ * a random key would rebuild every visible row on each recomposition.
+ */
+fun LazyPagingItems<App>.appKey(index: Int): Any = "$index:${peek(index)?.packageName}"
 
 internal enum class PagingFooterState { LOADING, ERROR }
 

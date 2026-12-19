@@ -45,6 +45,7 @@ import com.aurora.store.data.model.Scores
 import com.aurora.store.data.model.StorageRequirement
 import com.aurora.store.data.model.VersionEntry
 import com.aurora.store.data.model.appStateFor
+import com.aurora.store.data.model.hasNoReport
 import com.aurora.store.data.providers.AuthProvider
 import com.aurora.store.data.room.download.Download
 import com.aurora.store.data.room.favourite.Favourite
@@ -146,6 +147,9 @@ class AppDetailsViewModel @Inject constructor(
 
     private val _exodusReport = MutableStateFlow<Report?>(Report())
     val exodusReport = _exodusReport.asStateFlow()
+
+    private val _exodusReportMissing = MutableStateFlow(false)
+    val exodusReportMissing = _exodusReportMissing.asStateFlow()
 
     private val _exodusReports = MutableStateFlow<List<Report>>(emptyList())
     val exodusReports = _exodusReports.asStateFlow()
@@ -296,6 +300,12 @@ class AppDetailsViewModel @Inject constructor(
                 AuroraApp.events.send(AuthEvent.SessionExpired(packageName))
             } catch (exception: CancellationException) {
                 throw exception
+            } catch (exception: PlayException.NotFound) {
+                Log.w(TAG, "Google Play has no details for $packageName")
+                if (!alreadyLoaded) {
+                    _app.value = null
+                    _state.value = AppState.Error(context.getString(R.string.details_not_on_play))
+                }
             } catch (exception: Exception) {
                 Log.e(TAG, "Failed to fetch app details", exception)
                 if (!alreadyLoaded) {
@@ -613,11 +623,13 @@ class AppDetailsViewModel @Inject constructor(
 
     private fun fetchExodusPrivacyReport(packageName: String) {
         viewModelScope.launch {
-            // NotFound and Failed both leave a null report: the "failed to fetch report" state
-            val result = exodusRepository.fetchReports(packageName) as? ReportsResult.Reports
-            _exodusReport.value = result?.reports?.firstOrNull()
-            _exodusReports.value = result?.reports.orEmpty()
-            _exodusTrackers.value = result?.trackers.orEmpty()
+            // NotFound and Failed both leave a null report; only Failed is an error to show
+            val result = exodusRepository.fetchReports(packageName)
+            val reports = result as? ReportsResult.Reports
+            _exodusReportMissing.value = result.hasNoReport
+            _exodusReport.value = reports?.reports?.firstOrNull()
+            _exodusReports.value = reports?.reports.orEmpty()
+            _exodusTrackers.value = reports?.trackers.orEmpty()
         }
     }
 

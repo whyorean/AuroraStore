@@ -29,13 +29,13 @@ import com.aurora.store.compose.composable.ContainedLoadingIndicator
 import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.app.LargeAppListItem
+import com.aurora.store.compose.composable.appKey
 import com.aurora.store.compose.composable.pagingFooter
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.viewmodel.browse.StreamBrowseViewModel
 import kotlin.random.Random
-import kotlin.uuid.Uuid
 import kotlinx.coroutines.flow.MutableStateFlow
 
 @Composable
@@ -96,7 +96,7 @@ private fun ScreenContent(
                     ) {
                         items(
                             count = apps.itemCount,
-                            key = { Uuid.random().toString() }
+                            key = { index -> apps.appKey(index) }
                         ) { index ->
                             apps[index]?.let { app ->
                                 LargeAppListItem(

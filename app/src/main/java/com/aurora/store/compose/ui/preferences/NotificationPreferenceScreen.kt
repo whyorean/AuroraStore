@@ -5,8 +5,11 @@
 
 package com.aurora.store.compose.ui.preferences
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.provider.Settings
+import android.util.Log
+import android.widget.Toast
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -156,14 +159,24 @@ internal fun openAppNotificationSettings(context: android.content.Context) {
         Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
             .setData("package:${context.packageName}".toUri())
     }
-    context.startActivity(intent)
+    context.startSettings(intent)
 }
 
 private fun openChannelSettings(context: android.content.Context, channelId: String) {
     val intent = Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
         .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
         .putExtra(Settings.EXTRA_CHANNEL_ID, channelId)
-    context.startActivity(intent)
+    context.startSettings(intent)
+}
+
+/** Some ROMs ship without these settings pages */
+private fun android.content.Context.startSettings(intent: Intent) {
+    try {
+        startActivity(intent)
+    } catch (exception: ActivityNotFoundException) {
+        Log.w("NotificationPreferences", "No settings page for ${intent.action}", exception)
+        Toast.makeText(this, R.string.toast_no_settings_page, Toast.LENGTH_SHORT).show()
+    }
 }
 
 @PreviewWrapper(ThemePreviewProvider::class)

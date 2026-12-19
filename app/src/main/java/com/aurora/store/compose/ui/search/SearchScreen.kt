@@ -74,6 +74,7 @@ import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.ScrollHint
 import com.aurora.store.compose.composable.SearchSuggestionListItem
 import com.aurora.store.compose.composable.app.LargeAppListItem
+import com.aurora.store.compose.composable.appKey
 import com.aurora.store.compose.composable.pagingFooter
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.preview.AppPreviewProvider
@@ -82,13 +83,13 @@ import com.aurora.store.compose.ui.details.AppDetailsScreen
 import com.aurora.store.data.model.SearchFilter
 import com.aurora.store.viewmodel.search.SearchViewModel
 import kotlin.random.Random
-import kotlin.uuid.Uuid
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 @Composable
 fun SearchScreen(
+    initialQuery: String = "",
     viewModel: SearchViewModel = hiltViewModel(),
     onNavigateTo: (Destination) -> Unit = {}
 ) {
@@ -102,6 +103,7 @@ fun SearchScreen(
         remember<(String) -> Unit> { { query -> viewModel.fetchSuggestions(query) } }
 
     ScreenContent(
+        initialQuery = initialQuery,
         suggestions = suggestions,
         results = results,
         onSearch = onSearchCallback,
@@ -116,6 +118,7 @@ fun SearchScreen(
 
 @Composable
 private fun ScreenContent(
+    initialQuery: String = "",
     suggestions: List<SearchSuggestion> = emptyList(),
     results: LazyPagingItems<App> = emptyPagingItems(),
     onFetchSuggestions: (String) -> Unit = {},
@@ -128,7 +131,15 @@ private fun ScreenContent(
 ) {
     val activity = LocalActivity.current as? ComponentActivity
     val textFieldState = rememberTextFieldState()
-    val searchBarState = rememberSearchBarState(initialValue = SearchBarValue.Expanded)
+    // Collapsed from the start for a search link: collapsing it from the first effect, before
+    // the bar is laid out, left its suggestions covering the results
+    val searchBarState = rememberSearchBarState(
+        initialValue = if (initialQuery.isBlank()) {
+            SearchBarValue.Expanded
+        } else {
+            SearchBarValue.Collapsed
+        }
+    )
 
     val scaffoldNavigator = rememberListDetailPaneScaffoldNavigator<String>()
     val coroutineScope = rememberCoroutineScope()
@@ -152,6 +163,10 @@ private fun ScreenContent(
         }
         onSearch(trimmed)
         coroutineScope.launch { searchBarState.animateToCollapsed() }
+    }
+
+    LaunchedEffect(Unit) {
+        if (initialQuery.isNotBlank() && !isSearching) onRequestSearch(initialQuery)
     }
 
     @Composable
@@ -237,7 +252,6 @@ private fun ScreenContent(
 
                     is LoadState.Error -> {
                         Placeholder(
-                            modifier = Modifier.padding(paddingValues),
                             painter = painterResource(R.drawable.ic_refresh),
                             message = stringResource(R.string.error),
                             actionLabel = stringResource(R.string.action_retry),
@@ -248,7 +262,6 @@ private fun ScreenContent(
                     else -> {
                         if (isSearching && results.itemCount == 0) {
                             Placeholder(
-                                modifier = Modifier.padding(paddingValues),
                                 painter = painterResource(R.drawable.ic_disclaimer),
                                 message = stringResource(R.string.no_apps_available)
                             )
@@ -261,7 +274,7 @@ private fun ScreenContent(
                                 ) {
                                     items(
                                         count = results.itemCount,
-                                        key = { Uuid.random().toString() }
+                                        key = { index -> results.appKey(index) }
                                     ) { index ->
                                         results[index]?.let { app ->
                                             LargeAppListItem(

@@ -216,7 +216,7 @@ fun NavDisplay(startDestination: NavKey) {
                 backstack.pushIfNew(Screen.GoogleLogin(destination.addAccount))
             }
 
-            Destination.Search -> backstack.pushIfNew(Screen.Search)
+            Destination.Search -> backstack.pushIfNew(Screen.Search())
             Destination.Downloads -> backstack.pushIfNew(Screen.Downloads)
             Destination.Notifications -> backstack.pushIfNew(Screen.Notifications)
             Destination.Accounts -> backstack.pushIfNew(Screen.Accounts)
@@ -356,7 +356,7 @@ fun NavDisplay(startDestination: NavKey) {
                             slideOutVertically(navSlideSpec) { it }
                     }
                 }
-            ) { SearchScreen(onNavigateTo = ::navigate) }
+            ) { screen -> SearchScreen(initialQuery = screen.query, onNavigateTo = ::navigate) }
 
             entry<Screen.Splash> { screen ->
                 SplashScreen(

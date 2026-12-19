@@ -18,6 +18,7 @@ import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
 import android.os.Environment
+import android.os.PersistableBundle
 import android.os.PowerManager
 import android.provider.Settings
 import android.util.Log
@@ -132,10 +133,16 @@ fun Context.getEmptyActivityBundle(): Bundle? = ActivityOptionsCompat.makeCustom
     android.R.anim.fade_out
 ).toBundle()
 
-fun Context.copyToClipBoard(data: String?) {
+fun Context.copyToClipBoard(data: String?, sensitive: Boolean = false) {
     val clipboard = getSystemService<ClipboardManager>()
-    val clip = ClipData.newPlainText("Download Url", data)
+    val clip = ClipData.newPlainText(getString(R.string.app_name), data)
+    if (sensitive) {
+        clip.description.extras = PersistableBundle().apply {
+            putBoolean("android.content.extra.IS_SENSITIVE", true)
+        }
+    }
     clipboard?.setPrimaryClip(clip)
+    if (!isTAndAbove) toast(R.string.toast_clipboard_copied)
 }
 
 fun Context.getStyledAttributeColor(id: Int): Int {

@@ -196,6 +196,7 @@
     <string name="exodus_tracker_desc">This version of the app may still contain more trackers not present yet in the Exodus Privacy\'s database.</string>
     <string name="exodus_powered">"Powered by Exodus Privacy"</string>
     <string name="exodus_progress">"Checking for trackers…"</string>
+    <string name="exodus_no_report">Exodus Privacy has no report for this app yet</string>
     <string name="exodus_substring">known tracker(s) found in</string>
     <plurals name="exodus_report_trackers">
         <item quantity="one"><xliff:g id="number_of_trackers">%1$d</xliff:g> known tracker found in <xliff:g id="app_version_name">%2$s</xliff:g></item>
@@ -257,6 +258,7 @@
     <string name="confirm_deeplink_sheet_title">Continue to Aurora Store?</string>
     <string name="confirm_deeplink_sheet_message">An external app wants to open Aurora Store</string>
     <string name="confirm_deeplink_sheet_source">Opened from %1$s</string>
+    <string name="confirm_deeplink_search">Search for “%1$s”</string>
     <string name="installer_service_available">"Aurora Services is available and ready to install."</string>
     <string name="installer_service_unavailable">Install Aurora Services 1.0.9 or above, or change the installer.</string>
     <string name="installer_service_misconfigured">Set up Aurora Services and grant all permissions first.</string>
@@ -366,6 +368,7 @@
     <string name="asset_pack_warning_title">Some files may be missing</string>
     <string name="asset_pack_warning_desc">%1$s comes with asset packs, extra files that the Play Store can deliver after the app is installed. Aurora Store can\'t download those later deliveries, so the app may ask for Google Play or not work fully.</string>
     <string name="no_version_offered">Google Play offers no version of this app for this device. If every app says this, Google Play may not accept this device\'s details: try another device in the Spoof manager.</string>
+    <string name="details_not_on_play">Google Play has no page for this app. It may have been removed, or not be offered in this account\'s country.</string>
     <string name="permission_warning_title">New permissions requested</string>
     <string name="permission_warning_desc">This update requests permissions the installed version doesn\'t have:</string>
     <plurals name="updates_skipped_new_permissions">
@@ -428,6 +431,8 @@
     <string name="toast_apk_whitelisted">"Whitelisted"</string>
     <string name="toast_app_unavailable">"App not available for your device"</string>
     <string name="toast_clipboard_copied">"Copied to clipboard"</string>
+    <string name="toast_no_settings_page">This device has no settings page for this</string>
+    <string name="dispenser_restore_default">Restore default dispenser</string>
     <string name="toast_developer_setting_failed">Turn on developer settings from the device settings to open them.</string>
     <string name="toast_permission_granted">"Permission granted"</string>
     <string name="toast_spoof_applied">Device spoof applied.</string>
@@ -571,7 +576,7 @@
     <string name="onboarding_title_gsf_desc">"Missing dependencies"</string>
     <string name="onboarding_title_permissions">"Permissions"</string>
     <string name="onboarding_title_welcome">"Welcome"</string>
-    <string name="onboarding_welcome_select">"How you doing?"</string>
+    <string name="onboarding_welcome_select">"A few things to know before you start"</string>
     <string name="onboarding_permission_esa">"External storage access"</string>
     <string name="onboarding_permission_esa_desc">To save APK expansion files (OBBs) for large apps &amp; games.</string>
     <string name="onboarding_permission_installer">"Installer permission"</string>

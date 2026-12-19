@@ -3,13 +3,8 @@
   ~ SPDX-License-Identifier: GPL-3.0-or-later
   -->
 <paths>
-    <files-path
-        name="files"
-        path="." />
+    <!-- Only downloaded apps and their libraries, which the installers and microG read -->
     <cache-path
-        name="cache"
-        path="." />
-    <external-path
-        name="external_files"
-        path="." />
+        name="downloads"
+        path="Downloads/" />
 </paths>

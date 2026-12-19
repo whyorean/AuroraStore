@@ -91,8 +91,10 @@ fun AccountsScreen(
     var isAddingAccount by remember { mutableStateOf(false) }
     var isRefreshing by remember { mutableStateOf(false) }
 
-    val canMicroGLogin = PackageUtil.hasSupportedMicroGVariant(context) &&
-        Preferences.getBoolean(context, Preferences.PREFERENCE_MICROG_AUTH, true)
+    val canMicroGLogin = remember {
+        PackageUtil.hasSupportedMicroGVariant(context) &&
+            Preferences.getBoolean(context, Preferences.PREFERENCE_MICROG_AUTH, true)
+    }
 
     val accountChooserLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult()

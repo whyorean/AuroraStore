@@ -17,6 +17,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -197,6 +198,11 @@ private fun ScreenContent(
                 .padding(paddingValues)
                 .fillMaxSize()
         ) {
+            // Set from an effect: written while composing the branch below, it is read a frame late
+            LaunchedEffect(apps.loadState.refresh) {
+                if (apps.loadState.refresh !is LoadState.Loading) initialLoad = false
+            }
+
             when {
                 apps.loadState.refresh is LoadState.Loading && initialLoad -> {
                     ContainedLoadingIndicator()
@@ -204,7 +210,6 @@ private fun ScreenContent(
 
                 apps.loadState.refresh is LoadState.Error -> {
                     Placeholder(
-                        modifier = Modifier.padding(paddingValues),
                         painter = painterResource(R.drawable.ic_refresh),
                         message = stringResource(R.string.error),
                         actionLabel = stringResource(R.string.action_retry),
@@ -213,11 +218,8 @@ private fun ScreenContent(
                 }
 
                 else -> {
-                    initialLoad = false
-
                     if (apps.itemCount == 0) {
                         Placeholder(
-                            modifier = Modifier.padding(paddingValues),
                             painter = painterResource(R.drawable.ic_apps_outage),
                             message = stringResource(R.string.no_apps_available)
                         )

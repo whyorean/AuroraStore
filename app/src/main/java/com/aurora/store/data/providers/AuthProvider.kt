@@ -480,6 +480,10 @@ class AuthProvider @Inject constructor(
      * DB is now the source of truth. Uses `runBlocking` (see [authData]); call sparingly.
      */
     fun logout() = runBlocking {
+        // Prefs before and after: with the accounts gone and ACCOUNT_SIGNED_IN still set, the
+        // legacy import could bring the account back, and a mirror of the default account
+        // (syncDefaultToPrefs) meanwhile could set the prefs again
+        AccountProvider.logout(context)
         accountRepository.getAll().forEach { accountRepository.removeAccount(it.id) }
         AccountProvider.logout(context)
     }

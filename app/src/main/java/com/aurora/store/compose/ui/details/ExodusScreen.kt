@@ -77,6 +77,7 @@ fun ExodusScreen(
 
     val app by appDetailsViewModel.app.collectAsStateWithLifecycle()
     val report by appDetailsViewModel.exodusReport.collectAsStateWithLifecycle()
+    val reportMissing by appDetailsViewModel.exodusReportMissing.collectAsStateWithLifecycle()
     val reports by appDetailsViewModel.exodusReports.collectAsStateWithLifecycle()
     val trackers by appDetailsViewModel.exodusTrackers.collectAsStateWithLifecycle()
 
@@ -89,6 +90,10 @@ fun ExodusScreen(
         null -> {
             ScreenContentError(
                 topAppBarTitle = topAppBarTitle,
+                message = when {
+                    reportMissing -> stringResource(R.string.exodus_no_report)
+                    else -> stringResource(R.string.failed_to_fetch_report)
+                },
                 onRequestAnalysis = { context.browse("${EXODUS_SUBMIT_PAGE}${app!!.packageName}") }
             )
         }
@@ -261,6 +266,7 @@ private fun ExodusReportDialog(
 @Composable
 private fun ScreenContentError(
     topAppBarTitle: String? = null,
+    message: String = stringResource(R.string.failed_to_fetch_report),
     onRequestAnalysis: () -> Unit = {},
     windowAdaptiveInfo: WindowAdaptiveInfo = currentWindowAdaptiveInfoV2()
 ) {
@@ -275,7 +281,7 @@ private fun ScreenContentError(
         Placeholder(
             modifier = Modifier.padding(paddingValues),
             painter = painterResource(R.drawable.ic_disclaimer),
-            message = stringResource(R.string.failed_to_fetch_report),
+            message = message,
             actionLabel = stringResource(R.string.action_request_analysis),
             onAction = onRequestAnalysis
         )

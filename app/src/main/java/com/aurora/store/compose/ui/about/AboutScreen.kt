@@ -5,7 +5,6 @@
 
 package com.aurora.store.compose.ui.about
 
-import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -123,11 +122,6 @@ private fun ScreenContent(onAboutAurora: () -> Unit = {}) {
                             link.url.startsWith("upi") && context.viewExternal(link.url) -> Unit
                             else -> {
                                 context.copyToClipBoard(link.url)
-                                Toast.makeText(
-                                    context,
-                                    R.string.toast_clipboard_copied,
-                                    Toast.LENGTH_SHORT
-                                ).show()
                             }
                         }
                     }

@@ -87,7 +87,8 @@ class InstalledViewModel @Inject constructor(
                     info = info,
                     label = appInfo.loadLabel(pm).toString(),
                     installer = PackageUtil.getInstallerPackageName(context, info.packageName),
-                    sizeBytes = runCatching { File(appInfo.sourceDir).length() }.getOrDefault(0L),
+                    sizeBytes = (listOf(appInfo.sourceDir) + appInfo.splitSourceDirs.orEmpty())
+                        .sumOf { runCatching { File(it).length() }.getOrDefault(0L) },
                     isSystem = appInfo.flags and ApplicationInfo.FLAG_SYSTEM != 0
                 )
             }

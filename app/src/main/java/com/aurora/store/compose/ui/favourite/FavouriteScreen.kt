@@ -197,6 +197,11 @@ private fun ScreenContent(
                 .fillMaxSize()
                 .padding(vertical = dimensionResource(R.dimen.spacing_medium))
         ) {
+            // Set from an effect: written while composing the branch below, it is read a frame late
+            LaunchedEffect(favourites.loadState.refresh) {
+                if (favourites.loadState.refresh !is LoadState.Loading) initialLoad = false
+            }
+
             when {
                 favourites.loadState.refresh is LoadState.Loading && initialLoad -> {
                     ContainedLoadingIndicator()
@@ -204,7 +209,6 @@ private fun ScreenContent(
 
                 favourites.loadState.refresh is LoadState.Error -> {
                     Placeholder(
-                        modifier = Modifier.padding(paddingValues),
                         painter = painterResource(R.drawable.ic_refresh),
                         message = stringResource(R.string.error),
                         actionLabel = stringResource(R.string.action_retry),
@@ -213,11 +217,8 @@ private fun ScreenContent(
                 }
 
                 else -> {
-                    initialLoad = false
-
                     if (favourites.itemCount == 0) {
                         Placeholder(
-                            modifier = Modifier.padding(paddingValues),
                             painter = painterResource(R.drawable.ic_favorite_unchecked),
                             message = stringResource(R.string.details_no_favourites)
                         )

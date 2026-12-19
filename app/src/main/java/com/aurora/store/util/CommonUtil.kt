@@ -43,7 +43,8 @@ object CommonUtil {
         if (value < 1L) return null
         var tempValue = value
         var order = 0
-        while (tempValue >= 1000.0) {
+        // "B" is the largest suffix: a trillion stays "1000B" rather than "1null"
+        while (tempValue >= 1000 && order < 9) {
             tempValue /= 1000.0.toLong()
             order += 3
         }
@@ -126,5 +127,9 @@ object CommonUtil {
 
             else -> null
         }
+    }
+
+    fun proxyDisplayUrl(proxyUrl: String): String? = parseProxyUrl(proxyUrl)?.let {
+        "${it.protocol.lowercase()}://${it.host}:${it.port}"
     }
 }

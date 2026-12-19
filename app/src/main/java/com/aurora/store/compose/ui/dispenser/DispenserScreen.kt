@@ -64,7 +64,8 @@ fun DispenserScreen(viewModel: DispenserViewModel = hiltViewModel()) {
     ScreenContent(
         dispensers = dispensers,
         onAddDispenser = { shouldShowInputDialog = true },
-        onRemoveDispenser = { url -> shouldRemoveDispenser = url }
+        onRemoveDispenser = { url -> shouldRemoveDispenser = url },
+        onRestoreDefaults = if (viewModel.canRestoreDefaults) viewModel::restoreDefaults else null
     )
 }
 
@@ -72,7 +73,8 @@ fun DispenserScreen(viewModel: DispenserViewModel = hiltViewModel()) {
 private fun ScreenContent(
     dispensers: Set<String> = emptySet(),
     onAddDispenser: () -> Unit = {},
-    onRemoveDispenser: (url: String) -> Unit = {}
+    onRemoveDispenser: (url: String) -> Unit = {},
+    onRestoreDefaults: (() -> Unit)? = null
 ) {
     val context = LocalContext.current
 
@@ -83,7 +85,7 @@ private fun ScreenContent(
             )
         },
         floatingActionButton = {
-            if (dispensers.isNotEmpty()) {
+            if (dispensers.isNotEmpty() || onRestoreDefaults != null) {
                 FloatingActionButton(onClick = onAddDispenser) {
                     Icon(
                         painter = painterResource(R.drawable.ic_add),
@@ -98,8 +100,14 @@ private fun ScreenContent(
                 modifier = Modifier.padding(paddingValues),
                 painter = painterResource(R.drawable.ic_server),
                 message = stringResource(R.string.no_dispensers_available),
-                actionLabel = stringResource(R.string.add_dispenser_title),
-                onAction = onAddDispenser
+                actionLabel = stringResource(
+                    if (onRestoreDefaults != null) {
+                        R.string.dispenser_restore_default
+                    } else {
+                        R.string.add_dispenser_title
+                    }
+                ),
+                onAction = onRestoreDefaults ?: onAddDispenser
             )
         } else {
             LazyColumn(

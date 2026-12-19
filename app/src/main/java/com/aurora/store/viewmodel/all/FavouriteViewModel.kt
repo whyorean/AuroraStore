@@ -61,6 +61,8 @@ class FavouriteViewModel @Inject constructor(
     @ApplicationContext private val context: Context
 ) : ViewModel() {
 
+    private val exportJson = Json(json) { prettyPrint = true }
+
     private val _favourites = MutableStateFlow<PagingData<Favourite>>(PagingData.empty())
     val favourites = _favourites.asStateFlow()
 
@@ -121,7 +123,7 @@ class FavouriteViewModel @Inject constructor(
             try {
                 requireNotNull(context.contentResolver.openOutputStream(uri)).use {
                     it.write(
-                        json.encodeToString(ImportExport(favouriteDao.favourites().first()))
+                        exportJson.encodeToString(ImportExport(favouriteDao.favourites().first()))
                             .encodeToByteArray()
                     )
                 }

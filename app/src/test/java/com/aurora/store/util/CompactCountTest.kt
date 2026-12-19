@@ -26,6 +26,12 @@ class CompactCountTest {
     }
 
     @Test
+    fun billionsIsTheLargestSuffix() {
+        assertThat(CommonUtil.addDiPrefix(1_000_000_000_000L)).isEqualTo("1000B")
+        assertThat(CommonUtil.addDiPrefix(25_000_000_000_000L)).isEqualTo("25000B")
+    }
+
+    @Test
     fun anUnknownCountIsNotShown() {
         assertThat(CommonUtil.addDiPrefix(0L)).isNull()
         assertThat(CommonUtil.addDiPrefix(-1L)).isNull()

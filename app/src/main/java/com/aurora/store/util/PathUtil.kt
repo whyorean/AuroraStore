@@ -34,6 +34,14 @@ object PathUtil {
     fun getAppDownloadDir(context: Context, packageName: String, versionCode: Long): File =
         File(getPackageDirectory(context, packageName), versionCode.toString())
 
+    fun deleteAppDownload(context: Context, packageName: String, versionCode: Long) =
+        deleteVersionDir(getAppDownloadDir(context, packageName, versionCode))
+
+    internal fun deleteVersionDir(versionDir: File) {
+        versionDir.deleteRecursively()
+        versionDir.parentFile?.takeIf { it.list().isNullOrEmpty() }?.delete()
+    }
+
     fun getLibDownloadDir(
         context: Context,
         packageName: String,

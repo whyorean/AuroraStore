@@ -71,8 +71,10 @@ fun SplashScreen(
     val authState by viewModel.authState.collectAsStateWithLifecycle()
     val isOnline = LocalNetworkStatus.current == NetworkStatus.AVAILABLE
 
-    val canMicroGLogin = PackageUtil.hasSupportedMicroGVariant(context) &&
-        Preferences.getBoolean(context, Preferences.PREFERENCE_MICROG_AUTH, true)
+    val canMicroGLogin = remember {
+        PackageUtil.hasSupportedMicroGVariant(context) &&
+            Preferences.getBoolean(context, Preferences.PREFERENCE_MICROG_AUTH, true)
+    }
 
     // Only while the account picker is open. Once a sign-in starts, authState says so
     // (Fetching): a failure identical to the last one is no change to a StateFlow, so a

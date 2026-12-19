@@ -61,7 +61,10 @@ class DeepLinkConfirmActivity : FragmentActivity() {
     private fun resolveDeepLink(): Screen? = runCatching {
         when (intent.action) {
             Intent.ACTION_VIEW -> intent.data?.let { data ->
-                listingFor(data.lastPathSegment ?: data.host, data.getQueryParameter("id"))
+                when (val keyword = data.lastPathSegment ?: data.host) {
+                    "search" -> searchFor(data.getQueryParameter("q"))
+                    else -> listingFor(keyword, data.getQueryParameter("id"))
+                }
             }
 
             Intent.ACTION_SEND, Intent.ACTION_SHOW_APP_INFO ->
@@ -110,6 +113,7 @@ class DeepLinkConfirmActivity : FragmentActivity() {
         is Screen.AppDetails -> packageName
         is Screen.DevProfile -> developerId
         is Screen.PublisherProfile -> publisherId
+        is Screen.Search -> getString(R.string.confirm_deeplink_search, query)
         else -> ""
     }
 }
