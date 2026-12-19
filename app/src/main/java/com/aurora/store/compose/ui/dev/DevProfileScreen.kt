@@ -35,8 +35,9 @@ import com.aurora.gplayapi.model.DeveloperStream
 import com.aurora.gplayapi.model.StreamBundle
 import com.aurora.gplayapi.model.StreamCluster
 import com.aurora.store.R
-import com.aurora.store.compose.composable.ContainedLoadingIndicator
+import com.aurora.store.compose.composable.ErrorPlaceholder
 import com.aurora.store.compose.composable.Placeholder
+import com.aurora.store.compose.composable.ShimmerAppList
 import com.aurora.store.compose.composable.StreamCarousel
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.app.LargeAppListItem
@@ -98,12 +99,9 @@ private fun DevStreamContent(
         }
     ) { paddingValues ->
         if (isError) {
-            Placeholder(
+            ErrorPlaceholder(
                 modifier = Modifier.padding(paddingValues),
-                painter = painterResource(R.drawable.ic_refresh),
-                message = stringResource(R.string.error),
-                actionLabel = stringResource(R.string.action_retry),
-                onAction = onRetry
+                onRetry = onRetry
             )
         } else {
             // A null bundle renders the loading shimmer until the stream resolves
@@ -158,15 +156,13 @@ private fun ScreenContent(
         }
     ) { paddingValues ->
         when (apps.loadState.refresh) {
-            is LoadState.Loading -> ContainedLoadingIndicator()
+            is LoadState.Loading -> ShimmerAppList(modifier = Modifier.padding(paddingValues))
 
             is LoadState.Error -> {
-                Placeholder(
+                ErrorPlaceholder(
                     modifier = Modifier.padding(paddingValues),
-                    painter = painterResource(R.drawable.ic_refresh),
-                    message = stringResource(R.string.error),
-                    actionLabel = stringResource(R.string.action_retry),
-                    onAction = { apps.retry() }
+                    error = (apps.loadState.refresh as? LoadState.Error)?.error,
+                    onRetry = { apps.retry() }
                 )
             }
 

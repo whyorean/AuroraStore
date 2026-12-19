@@ -82,9 +82,11 @@ import com.aurora.gplayapi.model.App
 import com.aurora.store.R
 import com.aurora.store.compose.composable.AuroraListItem
 import com.aurora.store.compose.composable.ContainedLoadingIndicator
+import com.aurora.store.compose.composable.ErrorPlaceholder
 import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.ScrollHint
 import com.aurora.store.compose.composable.SearchSuggestionListItem
+import com.aurora.store.compose.composable.ShimmerAppList
 import com.aurora.store.compose.composable.TooltipIconButton
 import com.aurora.store.compose.composable.app.LargeAppListItem
 import com.aurora.store.compose.composable.appKey
@@ -293,14 +295,12 @@ private fun ScreenContent(
                 if (isSearching) FilterHeader(filter = filter, onFilter = onFilter)
 
                 when (results.loadState.refresh) {
-                    is LoadState.Loading -> ContainedLoadingIndicator()
+                    is LoadState.Loading -> ShimmerAppList()
 
                     is LoadState.Error -> {
-                        Placeholder(
-                            painter = painterResource(R.drawable.ic_refresh),
-                            message = stringResource(R.string.error),
-                            actionLabel = stringResource(R.string.action_retry),
-                            onAction = { results.retry() }
+                        ErrorPlaceholder(
+                            error = (results.loadState.refresh as? LoadState.Error)?.error,
+                            onRetry = { results.retry() }
                         )
                     }
 
@@ -328,7 +328,8 @@ private fun ScreenContent(
                         } else if (isSearching && results.itemCount == 0) {
                             Placeholder(
                                 painter = painterResource(R.drawable.ic_disclaimer),
-                                message = stringResource(R.string.no_apps_available)
+                                message = stringResource(R.string.no_apps_available),
+                                description = stringResource(R.string.search_no_results_desc)
                             )
                         } else {
                             val listState = rememberLazyListState()

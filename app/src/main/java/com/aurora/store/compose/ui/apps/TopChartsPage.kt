@@ -37,6 +37,7 @@ import com.aurora.store.R
 import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.RetryWhenBackOnline
 import com.aurora.store.compose.composable.ShimmerAppRow
+import com.aurora.store.compose.composable.ShimmerGroup
 import com.aurora.store.compose.composable.app.LargeAppListItem
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
@@ -165,13 +166,19 @@ private fun TopChartsBody(
                 }
             }
 
-            else -> LazyColumn(
+            else -> ShimmerGroup(
                 modifier = Modifier
                     .weight(1f)
-                    .fillMaxWidth(),
-                contentPadding = PaddingValues(vertical = dimensionResource(R.dimen.spacing_small))
+                    .fillMaxWidth()
             ) {
-                items(8) { ShimmerAppRow() }
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(
+                        vertical = dimensionResource(R.dimen.spacing_small)
+                    )
+                ) {
+                    items(8) { ShimmerAppRow() }
+                }
             }
         }
     }

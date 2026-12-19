@@ -23,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import com.aurora.Constants.PACKAGE_NAME_GMS
+import com.aurora.extensions.toast
 import com.aurora.store.R
 import com.aurora.store.compose.preview.ThemePreviewProvider
 
@@ -62,6 +63,7 @@ fun MicroGInstallerPrerequisiteDialog(onConfirm: () -> Unit = {}, onDismiss: () 
                             )
                         } catch (_: ActivityNotFoundException) {
                             Log.i(TAG, "Unable to launch microG settings")
+                            context.toast(R.string.microg_settings_unavailable)
                         }
                     }
                 ) {

@@ -5,15 +5,11 @@
 
 package com.aurora.store.compose.ui.dispenser
 
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.aurora.store.R
+import com.aurora.store.compose.composable.ConfirmDialog
 
 /**
  * Dialog for removing a token dispenser
@@ -28,36 +24,16 @@ fun RemoveDispenserDialog(
     onRemove: () -> Unit = {},
     onDismiss: () -> Unit = {}
 ) {
-    AlertDialog(
-        title = { Text(text = stringResource(R.string.remove_dispenser_title)) },
-        text = {
-            Text(
-                text = stringResource(
-                    if (isLast) {
-                        R.string.remove_dispenser_last
-                    } else {
-                        R.string.remove_dispenser_summary
-                    },
-                    url
-                )
-            )
-        },
-        onDismissRequest = onDismiss,
-        confirmButton = {
-            TextButton(
-                onClick = onRemove,
-                colors = ButtonDefaults.textButtonColors(
-                    contentColor = MaterialTheme.colorScheme.error
-                )
-            ) {
-                Text(text = stringResource(R.string.remove))
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(text = stringResource(android.R.string.cancel))
-            }
-        }
+    ConfirmDialog(
+        title = stringResource(R.string.remove_dispenser_title),
+        text = stringResource(
+            if (isLast) R.string.remove_dispenser_last else R.string.remove_dispenser_summary,
+            url
+        ),
+        confirmLabel = stringResource(R.string.remove),
+        onConfirm = onRemove,
+        onDismiss = onDismiss,
+        destructive = true
     )
 }
 

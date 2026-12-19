@@ -43,6 +43,7 @@ import com.aurora.extensions.emptyPagingItems
 import com.aurora.gplayapi.model.App
 import com.aurora.store.R
 import com.aurora.store.compose.composable.ContainedLoadingIndicator
+import com.aurora.store.compose.composable.ErrorPlaceholder
 import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.ScrollHint
 import com.aurora.store.compose.composable.TooltipIconButton
@@ -206,11 +207,9 @@ private fun ScreenContent(
                 }
 
                 apps.loadState.refresh is LoadState.Error -> {
-                    Placeholder(
-                        painter = painterResource(R.drawable.ic_refresh),
-                        message = stringResource(R.string.error),
-                        actionLabel = stringResource(R.string.action_retry),
-                        onAction = { apps.retry() }
+                    ErrorPlaceholder(
+                        error = (apps.loadState.refresh as? LoadState.Error)?.error,
+                        onRetry = { apps.retry() }
                     )
                 }
 

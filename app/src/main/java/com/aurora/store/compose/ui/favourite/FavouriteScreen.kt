@@ -52,6 +52,7 @@ import com.aurora.Constants.JSON_MIME_TYPE
 import com.aurora.extensions.emptyPagingItems
 import com.aurora.store.R
 import com.aurora.store.compose.composable.ContainedLoadingIndicator
+import com.aurora.store.compose.composable.ErrorPlaceholder
 import com.aurora.store.compose.composable.FavouriteListItem
 import com.aurora.store.compose.composable.InsufficientStorageDialog
 import com.aurora.store.compose.composable.Placeholder
@@ -255,11 +256,9 @@ private fun ScreenContent(
                 }
 
                 favourites.loadState.refresh is LoadState.Error -> {
-                    Placeholder(
-                        painter = painterResource(R.drawable.ic_refresh),
-                        message = stringResource(R.string.error),
-                        actionLabel = stringResource(R.string.action_retry),
-                        onAction = { favourites.retry() }
+                    ErrorPlaceholder(
+                        error = (favourites.loadState.refresh as? LoadState.Error)?.error,
+                        onRetry = { favourites.retry() }
                     )
                 }
 

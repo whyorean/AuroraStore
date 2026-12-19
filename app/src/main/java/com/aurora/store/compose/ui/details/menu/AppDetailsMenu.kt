@@ -18,7 +18,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
@@ -61,11 +63,17 @@ fun AppDetailsMenu(
         if (isFavorite) R.string.favorite_state_on else R.string.favorite_state_off
     )
     val favoriteLabel = stringResource(R.string.action_favourite)
+    val haptics = LocalHapticFeedback.current
     WithTooltip(label = favoriteLabel) {
         IconToggleButton(
             modifier = Modifier.semantics { stateDescription = favoriteState },
             checked = isFavorite,
-            onCheckedChange = { onClick(MenuItem.FAVORITE) }
+            onCheckedChange = { checked ->
+                haptics.performHapticFeedback(
+                    if (checked) HapticFeedbackType.ToggleOn else HapticFeedbackType.ToggleOff
+                )
+                onClick(MenuItem.FAVORITE)
+            }
         ) {
             Icon(
                 painter = if (isFavorite) {

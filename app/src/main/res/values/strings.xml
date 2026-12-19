@@ -209,6 +209,7 @@
     </plurals>
     <string name="download_force_clear_all_confirm">Downloads in progress stop, and every downloaded file is deleted. Installed apps aren\'t affected.</string>
     <string name="download_none">"No downloads"</string>
+    <string name="download_none_desc">Apps you download appear here.</string>
     <string name="download_progress">"Downloading • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g>"</string>
     <string name="download_queued">"Queued"</string>
     <string name="exodus_no_tracker">"Contains no known trackers"</string>
@@ -551,6 +552,9 @@
     <string name="ignored_version_snackbar">Version <xliff:g id="version_name">%2$s</xliff:g> of <xliff:g id="app_name">%1$s</xliff:g> skipped</string>
     <string name="ignored_all_snackbar">Updates for <xliff:g id="app_name">%1$s</xliff:g> ignored</string>
     <string name="error">Something went wrong</string>
+    <string name="error_offline">You\'re offline</string>
+    <string name="error_connection">Couldn\'t connect</string>
+    <string name="error_connection_desc">Check your internet connection and try again.</string>
     <string name="paging_load_more_failed">Couldn\'t load more</string>
     <string name="menu">Menu</string>
     <string name="spoof_property" translatable="false"><xliff:g id="manufacturer">%1$s</xliff:g> • API <xliff:g id="api">%2$s</xliff:g></string>
@@ -628,6 +632,7 @@
     <string name="app_links_title">App links</string>
     <string name="app_links_desc">Opens Google Play links in Aurora Store</string>
     <string name="no_apps_available">No apps available</string>
+    <string name="search_no_results_desc">Check the spelling, or try fewer or different words.</string>
     <string name="app_info_downloads">"Downloads"</string>
 
     <!-- OnBoarding Fragment -->
@@ -670,6 +675,7 @@
     <string name="microg_installer_prerequisite_title">Allow microG to install apps</string>
     <string name="microg_installer_prerequisite_desc">Before choosing microG, allow it to install apps:\n\nPlay Store services → ⋮ → App Installer Settings → Allow App Installation</string>
     <string name="microg_installer_open_settings">Open microG settings</string>
+    <string name="microg_settings_unavailable">Couldn\'t open microG settings. Open microG from your app list instead.</string>
     <string name="microg_installer_use">Use microG</string>
     <string name="am_installer_subtitle">Installs through App Manager, an open-source package manager</string>
     <string name="am_installer_desc">Needs App Manager. With MIUI optimizations on, App Manager needs ADB or root mode.</string>

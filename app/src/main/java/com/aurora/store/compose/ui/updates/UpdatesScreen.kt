@@ -26,6 +26,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.store.R
 import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.SectionHeader
+import com.aurora.store.compose.composable.ShimmerGroup
 import com.aurora.store.compose.composable.ShimmerUpdateItem
 import com.aurora.store.compose.composable.app.AppUpdateItem
 import com.aurora.store.compose.navigation.Destination
@@ -114,10 +115,10 @@ fun UpdatesScreen(
     ) {
         when {
             groups == null -> {
-                LazyColumn(
-                    modifier = Modifier.fillMaxSize()
-                ) {
-                    items(10) { ShimmerUpdateItem() }
+                ShimmerGroup(modifier = Modifier.fillMaxSize()) {
+                    LazyColumn(modifier = Modifier.fillMaxSize()) {
+                        items(10) { ShimmerUpdateItem() }
+                    }
                 }
             }
 

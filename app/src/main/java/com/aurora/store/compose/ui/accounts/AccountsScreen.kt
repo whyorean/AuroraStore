@@ -62,6 +62,7 @@ import com.aurora.extensions.browse
 import com.aurora.store.BuildConfig
 import com.aurora.store.R
 import com.aurora.store.compose.composable.AccountListItem
+import com.aurora.store.compose.composable.ConfirmDialog
 import com.aurora.store.compose.composable.SectionHeader
 import com.aurora.store.compose.composable.TooltipIconButton
 import com.aurora.store.compose.composable.TopAppBar
@@ -239,38 +240,22 @@ fun AccountsScreen(
             account.displayName ?: account.email
         }
         val restarts = account.isDefault && !isLast
-        AlertDialog(
-            onDismissRequest = { accountToRemove = null },
-            title = { Text(text = stringResource(R.string.account_remove_title)) },
-            text = {
-                Text(
-                    text = when {
-                        isLast -> stringResource(R.string.account_remove_last_message)
-                        restarts -> stringResource(R.string.account_remove_default_message, name)
-                        else -> stringResource(R.string.account_remove_message, name)
-                    }
-                )
+        ConfirmDialog(
+            title = stringResource(R.string.account_remove_title),
+            text = when {
+                isLast -> stringResource(R.string.account_remove_last_message)
+                restarts -> stringResource(R.string.account_remove_default_message, name)
+                else -> stringResource(R.string.account_remove_message, name)
             },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        accountToRemove = null
-                        viewModel.remove(account)
-                    }
-                ) {
-                    val label = if (restarts) {
-                        R.string.account_remove_restart
-                    } else {
-                        R.string.account_remove
-                    }
-                    Text(text = stringResource(label))
-                }
+            confirmLabel = stringResource(
+                if (restarts) R.string.account_remove_restart else R.string.account_remove
+            ),
+            onConfirm = {
+                accountToRemove = null
+                viewModel.remove(account)
             },
-            dismissButton = {
-                TextButton(onClick = { accountToRemove = null }) {
-                    Text(text = stringResource(R.string.action_cancel))
-                }
-            }
+            onDismiss = { accountToRemove = null },
+            destructive = true
         )
     }
 

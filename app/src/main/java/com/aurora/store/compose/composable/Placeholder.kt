@@ -34,7 +34,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.unit.dp
 import com.aurora.store.R
+import com.aurora.store.compose.composition.LocalNetworkStatus
 import com.aurora.store.compose.preview.ThemePreviewProvider
+import com.aurora.store.data.model.NetworkStatus
+import java.io.IOException
 
 /**
  * Full-screen empty/error placeholder: centered icon + message and an optional action button.
@@ -103,6 +106,34 @@ fun Placeholder(
         }
     }
 }
+
+@Composable
+fun ErrorPlaceholder(modifier: Modifier = Modifier, error: Throwable? = null, onRetry: () -> Unit) {
+    val offline = LocalNetworkStatus.current == NetworkStatus.UNAVAILABLE
+    val networkError = offline || error.isNetworkError()
+    Placeholder(
+        modifier = modifier,
+        painter = painterResource(
+            if (networkError) R.drawable.ic_network else R.drawable.ic_refresh
+        ),
+        message = stringResource(
+            when {
+                offline -> R.string.error_offline
+                networkError -> R.string.error_connection
+                else -> R.string.error
+            }
+        ),
+        description = if (networkError) stringResource(R.string.error_connection_desc) else null,
+        actionLabel = stringResource(R.string.action_retry),
+        onAction = onRetry
+    )
+}
+
+internal fun Throwable?.isNetworkError(): Boolean =
+    generateSequence(this) { it.cause }.take(MAX_CAUSES).any { it is IOException }
+
+/** Enough to see through the wrapping of a paging or API error, and stop on a cycle */
+private const val MAX_CAUSES = 8
 
 private val MAX_TEXT_WIDTH = 480.dp
 

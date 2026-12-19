@@ -51,6 +51,7 @@ import com.aurora.gplayapi.model.App
 import com.aurora.store.R
 import com.aurora.store.compose.composable.ContainedLoadingIndicator
 import com.aurora.store.compose.composable.DownloadListItem
+import com.aurora.store.compose.composable.ErrorPlaceholder
 import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.ScrollHint
 import com.aurora.store.compose.composable.SectionHeader
@@ -295,11 +296,9 @@ private fun ScreenContent(
                 }
 
                 downloads.loadState.refresh is LoadState.Error -> {
-                    Placeholder(
-                        painter = painterResource(R.drawable.ic_refresh),
-                        message = stringResource(R.string.error),
-                        actionLabel = stringResource(R.string.action_retry),
-                        onAction = { downloads.retry() }
+                    ErrorPlaceholder(
+                        error = (downloads.loadState.refresh as? LoadState.Error)?.error,
+                        onRetry = { downloads.retry() }
                     )
                 }
 
@@ -307,7 +306,8 @@ private fun ScreenContent(
                     if (downloads.itemCount == 0) {
                         Placeholder(
                             painter = painterResource(R.drawable.ic_download_manager),
-                            message = stringResource(R.string.download_none)
+                            message = stringResource(R.string.download_none),
+                            description = stringResource(R.string.download_none_desc)
                         )
                     } else {
                         val listState = rememberLazyListState()

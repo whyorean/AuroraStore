@@ -64,12 +64,16 @@ fun StreamCarousel(
     }
 
     if (streamBundle == null) {
-        LazyColumn(
-            modifier = modifier.fillMaxSize(),
-            state = lazyListState,
-            verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium))
-        ) {
-            items(5) { ShimmerCarouselSection() }
+        ShimmerGroup(modifier = modifier.fillMaxSize()) {
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                state = lazyListState,
+                verticalArrangement = Arrangement.spacedBy(
+                    dimensionResource(R.dimen.spacing_medium)
+                )
+            ) {
+                items(5) { ShimmerCarouselSection() }
+            }
         }
         return
     }

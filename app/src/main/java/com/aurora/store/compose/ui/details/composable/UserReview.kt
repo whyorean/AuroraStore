@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -47,6 +46,7 @@ import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.aurora.gplayapi.model.Review
 import com.aurora.store.R
+import com.aurora.store.compose.composable.ConfirmDialog
 import com.aurora.store.compose.composable.SectionHeader
 import com.aurora.store.compose.composable.StarRating
 import com.aurora.store.compose.preview.ThemePreviewProvider
@@ -97,25 +97,16 @@ private fun ReviewSummary(review: Review, busy: Boolean, onEdit: () -> Unit, onD
     var showDeleteDialog by rememberSaveable { mutableStateOf(false) }
 
     if (showDeleteDialog) {
-        AlertDialog(
-            title = { Text(text = stringResource(R.string.details_review_delete_title)) },
-            text = { Text(text = stringResource(R.string.details_review_delete_message)) },
-            onDismissRequest = { showDeleteDialog = false },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        showDeleteDialog = false
-                        onDelete()
-                    }
-                ) {
-                    Text(text = stringResource(R.string.details_review_delete))
-                }
+        ConfirmDialog(
+            title = stringResource(R.string.details_review_delete_title),
+            text = stringResource(R.string.details_review_delete_message),
+            confirmLabel = stringResource(R.string.details_review_delete),
+            onConfirm = {
+                showDeleteDialog = false
+                onDelete()
             },
-            dismissButton = {
-                TextButton(onClick = { showDeleteDialog = false }) {
-                    Text(text = stringResource(android.R.string.cancel))
-                }
-            }
+            onDismiss = { showDeleteDialog = false },
+            destructive = true
         )
     }
 

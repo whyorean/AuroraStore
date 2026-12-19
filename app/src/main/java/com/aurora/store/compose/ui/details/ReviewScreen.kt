@@ -46,6 +46,7 @@ import com.aurora.extensions.isWindowCompact
 import com.aurora.gplayapi.model.Review
 import com.aurora.store.R
 import com.aurora.store.compose.composable.ContainedLoadingIndicator
+import com.aurora.store.compose.composable.ErrorPlaceholder
 import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.ScrollHint
 import com.aurora.store.compose.composable.TopAppBar
@@ -116,11 +117,9 @@ private fun ScreenContent(
                 is LoadState.Loading -> ContainedLoadingIndicator()
 
                 is LoadState.Error -> {
-                    Placeholder(
-                        painter = painterResource(R.drawable.ic_refresh),
-                        message = stringResource(R.string.error),
-                        actionLabel = stringResource(R.string.action_retry),
-                        onAction = { reviews.retry() }
+                    ErrorPlaceholder(
+                        error = (reviews.loadState.refresh as? LoadState.Error)?.error,
+                        onRetry = { reviews.retry() }
                     )
                 }
 

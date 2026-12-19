@@ -22,8 +22,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -57,6 +59,7 @@ fun FavouriteListItem(
     onClear: () -> Unit = {}
 ) {
     val context = LocalContext.current
+    val haptics = LocalHapticFeedback.current
 
     // Seed from a one-shot check, then keep it live so the installed tick reflects the app
     // being installed or removed without leaving the screen.
@@ -140,7 +143,12 @@ fun FavouriteListItem(
                             tint = colorGreen
                         )
                     }
-                    IconButton(onClick = triggerRemove) {
+                    IconButton(
+                        onClick = {
+                            haptics.performHapticFeedback(HapticFeedbackType.ToggleOff)
+                            triggerRemove()
+                        }
+                    ) {
                         Icon(
                             painter = painterResource(R.drawable.ic_favorite_checked),
                             contentDescription = stringResource(R.string.action_unfavourite),

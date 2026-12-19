@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -40,6 +39,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.gplayapi.model.App
 import com.aurora.store.R
 import com.aurora.store.compose.composable.AuroraListItem
+import com.aurora.store.compose.composable.ConfirmDialog
 import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.app.AnimatedAppIcon
@@ -209,22 +209,13 @@ private fun DiscardDownloadDialog(
     onConfirm: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    AlertDialog(
-        title = { Text(text = stringResource(R.string.notification_discard_title)) },
-        text = {
-            Text(text = stringResource(R.string.notification_discard_message, displayName))
-        },
-        onDismissRequest = onDismiss,
-        confirmButton = {
-            TextButton(onClick = onConfirm) {
-                Text(text = stringResource(R.string.action_discard))
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(text = stringResource(R.string.action_cancel))
-            }
-        }
+    ConfirmDialog(
+        title = stringResource(R.string.notification_discard_title),
+        text = stringResource(R.string.notification_discard_message, displayName),
+        confirmLabel = stringResource(R.string.action_discard),
+        onConfirm = onConfirm,
+        onDismiss = onDismiss,
+        destructive = true
     )
 }
 

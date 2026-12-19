@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -25,51 +26,91 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.State
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.unit.dp
 import com.aurora.store.R
 import com.aurora.store.compose.preview.ThemePreviewProvider
 
+private val LocalShimmerProgress = compositionLocalOf<State<Float>?> { null }
+
 @Composable
-fun shimmerBrush(): Brush {
-    val base = MaterialTheme.colorScheme.onSurface
-    val colors = listOf(
-        base.copy(alpha = 0.08f),
-        base.copy(alpha = 0.20f),
-        base.copy(alpha = 0.08f)
-    )
-    val transition = rememberInfiniteTransition(label = "shimmer")
-    val offset by transition.animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(1000, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart
-        ),
-        label = "shimmer_offset"
-    )
-    val x = offset * 1200f
-    return Brush.linearGradient(
-        colors = colors,
-        start = Offset(x - 400f, 0f),
-        end = Offset(x, 400f)
+internal fun rememberShimmerProgress(): State<Float> = rememberInfiniteTransition(
+    label = "shimmer"
+).animateFloat(
+    initialValue = 0f,
+    targetValue = 1f,
+    animationSpec = infiniteRepeatable(
+        animation = tween(SHIMMER_MILLIS, easing = LinearEasing),
+        repeatMode = RepeatMode.Restart
+    ),
+    label = "shimmer_offset"
+)
+
+internal fun Modifier.shimmer(progress: State<Float>, base: Color): Modifier = drawBehind {
+    val x = progress.value * SHIMMER_SWEEP
+    drawRect(
+        brush = Brush.linearGradient(
+            colors = listOf(
+                base.copy(alpha = SHIMMER_LOW),
+                base.copy(alpha = SHIMMER_HIGH),
+                base.copy(alpha = SHIMMER_LOW)
+            ),
+            start = Offset(x - SHIMMER_BAND, 0f),
+            end = Offset(x, SHIMMER_BAND)
+        )
     )
 }
 
 @Composable
+fun ShimmerGroup(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    val loading = stringResource(R.string.loading)
+    Box(modifier = modifier.semantics { contentDescription = loading }) {
+        ProvideShimmer(content)
+    }
+}
+
+@Composable
+private fun ProvideShimmer(content: @Composable () -> Unit) {
+    if (LocalShimmerProgress.current != null) {
+        content()
+    } else {
+        CompositionLocalProvider(
+            LocalShimmerProgress provides rememberShimmerProgress(),
+            content = content
+        )
+    }
+}
+
+@Composable
 private fun ShimmerBlock(modifier: Modifier, radiusRes: Int = R.dimen.radius_small) {
+    val progress = LocalShimmerProgress.current
+    val base = MaterialTheme.colorScheme.onSurface
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(dimensionResource(radiusRes)))
-            .background(shimmerBrush())
+            .then(
+                if (progress != null) {
+                    Modifier.shimmer(progress, base)
+                } else {
+                    Modifier.background(base.copy(alpha = SHIMMER_LOW))
+                }
+            )
     )
 }
 
@@ -121,16 +162,16 @@ private fun ShimmerListRow(showTrailing: Boolean) {
 
 @Composable
 internal fun ShimmerAppRow() {
-    ShimmerListRow(showTrailing = false)
+    ProvideShimmer { ShimmerListRow(showTrailing = false) }
 }
 
 @Composable
 internal fun ShimmerUpdateItem() {
-    ShimmerListRow(showTrailing = true)
+    ProvideShimmer { ShimmerListRow(showTrailing = true) }
 }
 
 @Composable
-internal fun ShimmerCategoryRow() {
+internal fun ShimmerCategoryRow() = ProvideShimmer {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -153,7 +194,7 @@ internal fun ShimmerCategoryRow() {
 }
 
 @Composable
-internal fun ShimmerCarouselSection() {
+internal fun ShimmerCarouselSection() = ProvideShimmer {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -196,7 +237,7 @@ internal fun ShimmerCarouselSection() {
 }
 
 @Composable
-internal fun ShimmerAppListItem() {
+internal fun ShimmerAppListItem() = ProvideShimmer {
     ShimmerBlock(
         modifier = Modifier
             .padding(dimensionResource(R.dimen.spacing_xsmall))
@@ -204,6 +245,23 @@ internal fun ShimmerAppListItem() {
         radiusRes = R.dimen.radius_medium
     )
 }
+
+@Composable
+fun ShimmerAppList(modifier: Modifier = Modifier) {
+    ShimmerGroup(modifier = modifier.fillMaxSize().clipToBounds()) {
+        Column(modifier = Modifier.padding(vertical = dimensionResource(R.dimen.spacing_small))) {
+            repeat(SKELETON_ROWS) { ShimmerAppRow() }
+        }
+    }
+}
+
+private const val SKELETON_ROWS = 8
+
+private const val SHIMMER_MILLIS = 1000
+private const val SHIMMER_SWEEP = 1200f
+private const val SHIMMER_BAND = 400f
+private const val SHIMMER_LOW = 0.08f
+private const val SHIMMER_HIGH = 0.20f
 
 @PreviewWrapper(ThemePreviewProvider::class)
 @Preview(showBackground = true)

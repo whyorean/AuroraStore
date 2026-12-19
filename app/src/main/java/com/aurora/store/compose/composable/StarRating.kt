@@ -18,6 +18,8 @@ import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -50,6 +52,7 @@ fun StarRating(
             repeat(MAX_STARS) { index -> Star(filled = index < rating, size = starSize) }
         }
     } else {
+        val haptics = LocalHapticFeedback.current
         Row(modifier = modifier.selectableGroup()) {
             for (stars in 1..MAX_STARS) {
                 val label = pluralStringResource(R.plurals.details_stars, stars, stars)
@@ -59,7 +62,10 @@ fun StarRating(
                         .selectable(
                             selected = rating == stars,
                             role = Role.RadioButton,
-                            onClick = { onRatingChange(stars) }
+                            onClick = {
+                                haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                                onRatingChange(stars)
+                            }
                         )
                         .semantics { contentDescription = label },
                     contentAlignment = Alignment.Center

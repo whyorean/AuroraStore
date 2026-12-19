@@ -13,13 +13,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import com.aurora.gplayapi.model.App
 import com.aurora.gplayapi.model.StreamCluster
 import com.aurora.store.HomeStash
 import com.aurora.store.R
-import com.aurora.store.compose.composable.Placeholder
+import com.aurora.store.compose.composable.ErrorPlaceholder
 import com.aurora.store.compose.composable.RetryWhenBackOnline
 import com.aurora.store.compose.composable.StreamCarousel
 import com.aurora.store.data.model.ViewState
@@ -43,12 +41,9 @@ internal fun ForYouContent(
     RetryWhenBackOnline(failed = state is ViewState.Error) { viewModel.getStreamBundle(category) }
 
     if (state is ViewState.Error) {
-        Placeholder(
+        ErrorPlaceholder(
             modifier = Modifier.fillMaxSize(),
-            painter = painterResource(R.drawable.ic_refresh),
-            message = stringResource(R.string.error),
-            actionLabel = stringResource(R.string.action_retry),
-            onAction = { viewModel.getStreamBundle(category) }
+            onRetry = { viewModel.getStreamBundle(category) }
         )
         return
     }
