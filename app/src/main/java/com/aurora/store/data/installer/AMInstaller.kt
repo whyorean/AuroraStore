@@ -67,17 +67,17 @@ class AMInstaller @Inject constructor(
             val zipFile = PathUtil.getZipFile(context, download.packageName, download.versionCode)
             fileList.add(zip(getFiles(download.packageName, download.versionCode), zipFile))
 
-            install(fileList)
+            install(download, fileList)
         }
     }
 
-    private fun install(files: List<File>) {
+    private fun install(download: Download, files: List<File>) {
         val intent = Intent(Intent.ACTION_SEND_MULTIPLE).apply {
             type = "application/x-apks"
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION
             putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(files.map { getUri(it) }))
         }
-        context.startActivity(intent)
+        startInstallActivity(download.packageName, download.displayName, intent)
     }
 
     fun zip(files: List<File>, zipFile: File): File {

@@ -59,7 +59,11 @@ class MicroGInstaller @Inject constructor(
                 Log.i(TAG, "Received microG install request for ${download.packageName}")
 
                 val files = getFiles(download.packageName, download.versionCode)
-                MicroGInstallerActivity.launch(context, download.packageName, files)
+                startInstallActivity(
+                    download.packageName,
+                    download.displayName,
+                    MicroGInstallerActivity.intent(context, download, files)
+                )
 
                 Log.i(TAG, "Sent install request to microG installer for ${download.packageName}")
             }

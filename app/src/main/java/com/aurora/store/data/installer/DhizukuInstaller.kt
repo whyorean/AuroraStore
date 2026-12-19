@@ -455,29 +455,36 @@ class DhizukuInstaller @Inject constructor(
     }
 
     private fun startNext(task: InstallTask) {
-        synchronized(task.operationLock) {
+        val sessionInfo = synchronized(task.operationLock) {
             val registered = synchronized(queueLock) { tasks[task.packageName] === task }
             if (!registered || task.phase != Phase.READY || task.activeSessionId != null) return
 
-            val sessionInfo = task.sessions.firstOrNull() ?: return
-            task.activeSessionId = sessionInfo.sessionId
+            val next = task.sessions.firstOrNull() ?: return
+            task.activeSessionId = next.sessionId
             task.phase = Phase.INSTALLING
+            next
+        }
 
-            try {
-                Log.i(TAG, "Starting install session for ${sessionInfo.packageName}")
-                val services = services()
-                if (services.packageInstaller.getSessionInfo(sessionInfo.sessionId) == null) {
-                    Log.e(TAG, "Session ${sessionInfo.sessionId} is no longer valid.")
-                    terminate(task)
-                    removeFromInstallQueue(task.packageName)
-                    return
-                }
-                openDhizukuSession(services, sessionInfo.sessionId).use { session ->
-                    session.commit(getCallbackIntent(task, sessionInfo))
-                }
-            } catch (exception: Exception) {
-                Log.e(TAG, "Error committing session: ${exception.message}")
+        // Binder calls through Dhizuku, made without the lock: the session callback takes it on
+        // the main thread, which would wait on them
+        try {
+            Log.i(TAG, "Starting install session for ${sessionInfo.packageName}")
+            val services = services()
+            if (services.packageInstaller.getSessionInfo(sessionInfo.sessionId) == null) {
+                Log.e(TAG, "Session ${sessionInfo.sessionId} is no longer valid.")
                 terminate(task)
+                removeFromInstallQueue(task.packageName)
+                return
+            }
+            openDhizukuSession(services, sessionInfo.sessionId).use { session ->
+                session.commit(getCallbackIntent(task, sessionInfo))
+            }
+        } catch (exception: Exception) {
+            // A cancel meanwhile abandoned the session, and it can no longer be committed
+            val wasStopped = synchronized(task.operationLock) { task.phase == Phase.STOPPED }
+            Log.e(TAG, "Error committing session: ${exception.message}")
+            terminate(task)
+            if (!wasStopped) {
                 fail(
                     task.packageName,
                     exception.localizedMessage,

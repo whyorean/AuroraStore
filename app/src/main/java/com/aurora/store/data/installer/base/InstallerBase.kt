@@ -5,11 +5,14 @@
 
 package com.aurora.store.data.installer.base
 
+import android.content.ActivityNotFoundException
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageInstaller
 import android.net.Uri
 import android.util.Log
 import androidx.core.content.FileProvider
+import com.aurora.extensions.runOnUiThread
 import com.aurora.store.AuroraApp
 import com.aurora.store.BuildConfig
 import com.aurora.store.R
@@ -110,6 +113,32 @@ abstract class InstallerBase(private val context: Context) : IInstaller {
                 extra = extra
             )
         )
+    }
+
+    /**
+     * Opens [intent], an install screen for [packageName]. With Aurora in the background, where
+     * Android blocks starting activities, posts a notification that opens it instead.
+     */
+    protected fun startInstallActivity(packageName: String, displayName: String, intent: Intent) {
+        runOnUiThread {
+            if (!AuroraApp.isForeground) {
+                Log.i(TAG, "Aurora is backgrounded, notifying instead of prompting")
+                NotificationUtil.notifyInstallPrompt(context, packageName, displayName, intent)
+                return@runOnUiThread
+            }
+
+            try {
+                context.startActivity(intent)
+            } catch (exception: ActivityNotFoundException) {
+                Log.e(TAG, "No install screen for $packageName", exception)
+                AuroraApp.enqueuedInstalls.remove(packageName)
+                postError(
+                    packageName,
+                    context.getString(R.string.installer_status_failure),
+                    exception.message
+                )
+            }
+        }
     }
 
     fun getFiles(

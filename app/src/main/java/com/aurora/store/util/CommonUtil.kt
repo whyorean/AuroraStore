@@ -7,11 +7,23 @@ package com.aurora.store.util
 
 import android.content.Context
 import android.util.Log
+import com.aurora.extensions.isQAndAbove
 import com.aurora.store.R
 import com.aurora.store.data.model.ProxyInfo
 import java.util.Locale
 import kotlin.math.ln
 import kotlin.math.pow
+
+/** One of the app's install sessions; [isCommitted] is null where Android can't tell (before 10). */
+internal data class SessionState(val sessionId: Int, val isCommitted: Boolean?)
+
+/**
+ * Sessions a cold start may abandon: staged but never committed. A committed one awaits
+ * the user's confirmation or is installing, and abandoning it fails that install. Where
+ * Android can't tell, it's kept: the system drops sessions left uncommitted for days.
+ */
+internal fun staleSessionIds(sessions: List<SessionState>): List<Int> =
+    sessions.filter { it.isCommitted == false }.map { it.sessionId }
 
 object CommonUtil {
 
@@ -76,13 +88,20 @@ object CommonUtil {
 
     fun cleanupInstallationSessions(context: Context) {
         val packageInstaller = context.packageManager.packageInstaller
-        for (sessionInfo in packageInstaller.mySessions) {
+        val sessions = try {
+            packageInstaller.mySessions.map {
+                SessionState(it.sessionId, if (isQAndAbove) it.isCommitted else null)
+            }
+        } catch (exception: Exception) {
+            Log.e(TAG, "Failed to list installation sessions", exception)
+            return
+        }
+        for (sessionId in staleSessionIds(sessions)) {
             try {
-                val sessionId = sessionInfo.sessionId
-                packageInstaller.abandonSession(sessionInfo.sessionId)
+                packageInstaller.abandonSession(sessionId)
                 Log.i(TAG, "Abandoned session id -> $sessionId")
             } catch (exception: Exception) {
-                Log.e(TAG, "Failed to cleanup installation sessions")
+                Log.e(TAG, "Failed to abandon session $sessionId", exception)
             }
         }
     }

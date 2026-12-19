@@ -49,7 +49,9 @@ abstract class BaseInstallerStatusReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context?, intent: Intent?) {
         if (context != null && intent?.action == ACTION_INSTALL_STATUS) {
             val packageName = intent.getStringExtra(EXTRA_PACKAGE_NAME) ?: return
-            val displayName = intent.getStringExtra(EXTRA_DISPLAY_NAME) ?: packageName
+            // A shared library has no display name of its own: blank, not missing
+            val displayName =
+                intent.getStringExtra(EXTRA_DISPLAY_NAME)?.ifBlank { null } ?: packageName
 
             val versionCode = intent.getLongExtra(EXTRA_VERSION_CODE, -1)
             val sessionId = intent.getIntExtra(EXTRA_SESSION_ID, -1)
