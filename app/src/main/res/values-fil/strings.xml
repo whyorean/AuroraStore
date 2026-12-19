@@ -51,7 +51,6 @@
     <string name="action_export">I-export</string>
     <string name="action_import">I-import</string>
     <string name="action_favourite">I-favorite</string>
-    <string name="action_filter_all">Lahat</string>
     <string name="action_filter_rating">Ratings</string>
     <string name="action_finish">Tapusin</string>
     <string name="action_grant">I-grant</string>

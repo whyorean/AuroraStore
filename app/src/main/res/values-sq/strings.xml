@@ -32,7 +32,6 @@
     <string name="action_clear">Spastroje</string>
     <string name="action_close">Mbylle</string>
     <string name="action_export">Eksportoje</string>
-    <string name="action_filter_all">Krejt</string>
     <string name="action_filter_rating">Vlerësime</string>
     <string name="action_finish">Përfundoje</string>
     <string name="action_grant">Akordoja</string>
@@ -368,7 +367,6 @@
     <string name="preparing_to_install">Po bëhet gati për instalim</string>
     <string name="select_app_for_details">Për më tepër hollësi, përzgjidhni një aplikacion</string>
     <string name="action_filter_no_ads">Pa reklama</string>
-    <string name="action_filter_no_gms">Pa shërbime luajtjesh</string>
     <string name="loading">Ngarkim në kryerje e sipër</string>
     <string name="page">Faqja <xliff:g id="number">%1$d</xliff:g></string>
     <string name="status_unavailable">Nuk është gati</string>

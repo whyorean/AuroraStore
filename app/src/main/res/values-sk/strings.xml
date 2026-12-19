@@ -55,7 +55,6 @@
     <string name="pref_clear_device_owner_desc">Týmto sa zruší povolenie inštalátora relácie na tichú inštaláciu aplikácie. Pokračovať v odstraňovaní?</string>
     <string name="pref_clear_device_owner_summary">Odstráni Aurora ako aplikáciu vlastníka zariadenia</string>
     <string name="action_favourite">Obľúbené</string>
-    <string name="action_filter_all">Všetko</string>
     <string name="action_ok">OK</string>
     <string name="action_filter_rating">Hodnotenia</string>
     <string name="action_finish">Dokončiť</string>
@@ -363,7 +362,6 @@
     <string name="details_more_content_rating">Hodnotenie obsahu</string>
     <string name="select_app_for_details">Vyberte aplikáciu pre viac informácií</string>
     <string name="action_filter_no_ads">Žiadne reklamy</string>
-    <string name="action_filter_no_gms">Žiadne Play služby</string>
     <string name="onboarding_title_gsf">Kompatibilita aplikácie</string>
     <string name="onboarding_title_gsf_desc">Chýbajúce závislosti</string>
     <string name="onboarding_gms_agreement">Prečítal som si a súhlasím s podmienkami používania služby microG a so zásadami ochrany osobných údajov</string>

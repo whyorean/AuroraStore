@@ -127,7 +127,6 @@
     <string name="action_ignore">Ignorar</string>
     <string name="action_finish">Finalizar</string>
     <string name="action_filter_rating">Valoraciones</string>
-    <string name="action_filter_all">Todo</string>
     <string name="action_export">Exportar</string>
     <string name="action_close">Cerrar</string>
     <string name="action_clear">Limpiar</string>
@@ -359,7 +358,6 @@
     <string name="details_more_content_rating">Clasificación de contenido</string>
     <string name="select_app_for_details">Selecciona una aplicación para más detalles</string>
     <string name="action_filter_no_ads">Sin publicidad</string>
-    <string name="action_filter_no_gms">Sin play services</string>
     <plurals name="permissions_requested">
         <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> permisos</item>
         <item quantity="many"><xliff:g id="number_of_permissions">%1$d</xliff:g> permisos</item>

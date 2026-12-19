@@ -28,7 +28,6 @@
     <string name="action_cancel">Отказ</string>
     <string name="action_clear">Изчистване</string>
     <string name="action_close">Затваряне</string>
-    <string name="action_filter_all">Всички</string>
     <string name="action_grant">Разрешаване</string>
     <string name="action_granted">Разрешено</string>
     <string name="action_ignore">Игнориране</string>

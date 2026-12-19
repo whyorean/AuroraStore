@@ -65,7 +65,6 @@
     <string name="action_clear">Netejar</string>
     <string name="action_close">Tancar</string>
     <string name="action_export">Exportar</string>
-    <string name="action_filter_all">Tot</string>
     <string name="action_filter_rating">Valoracions</string>
     <string name="action_finish">Finalitzar</string>
     <string name="action_grant">Acordar</string>
@@ -350,7 +349,6 @@
     <string name="verification_failed">Error al verificar fitxers baixats</string>
     <string name="select_app_for_details">Selecciona una aplicació per a veure més detalls</string>
     <string name="action_filter_no_ads">Cap anunci</string>
-    <string name="action_filter_no_gms">Cap servei de Google Play</string>
     <string name="loading">Carregant</string>
     <string name="page">Pàgina <xliff:g id="number">%1$d</xliff:g></string>
     <string name="action_install_microG">Instal·la el paquet microG</string>

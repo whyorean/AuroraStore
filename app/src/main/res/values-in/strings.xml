@@ -26,7 +26,6 @@
     <string name="action_granted">Diizinkan</string>
     <string name="action_finish">Selesai</string>
     <string name="action_filter_rating">Penilaian</string>
-    <string name="action_filter_all">Semua</string>
     <string name="account_anonymous">Anonim</string>
     <string name="about_xda_summary">Lihat utas Aurora Store XDA untuk diskusi atau saran.</string>
     <string name="about_xda">Forum XDA</string>
@@ -361,7 +360,6 @@
     <string name="details_more_content_rating">Peringkat konten</string>
     <string name="select_app_for_details">Pilih aplikasi untuk detail lebih lanjut</string>
     <string name="action_filter_no_ads">Tidak ada iklan</string>
-    <string name="action_filter_no_gms">Tidak ada layanan google play</string>
     <string name="manual_download_version_error">Kode versi hanya dapat berisi angka</string>
     <string name="preparing_to_install">Mempersiapkan pemasangan</string>
     <string name="permission_required">Izin yang diperlukan</string>

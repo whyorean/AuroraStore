@@ -5,7 +5,6 @@
     <string name="action_join">Qoşul</string>
     <string name="action_filter_rating">Reytinqlər</string>
     <string name="action_finish">Bitirin</string>
-    <string name="action_filter_all">Hamısı</string>
     <string name="action_grant">İcazə verin</string>
     <string name="action_ignore">Məhəl qoyma</string>
     <string name="action_granted">İcazə verildi</string>
@@ -365,7 +364,6 @@
     <string name="verification_failed">Endirilmiş faylları təsdiqləmək alınmadı</string>
     <string name="select_app_for_details">Ətraflı məlumat üçün tətbiq seç</string>
     <string name="action_filter_no_ads">Reklam yoxdur</string>
-    <string name="action_filter_no_gms">play xidmətləri yoxdur</string>
     <string name="account_set_default">Varsayılan olaraq təyin edin</string>
     <string name="account_default">standart</string>
     <string name="account_remove">çıxarın</string>

@@ -127,7 +127,6 @@
     <string name="action_grant">Одобри</string>
     <string name="action_finish">Заврши</string>
     <string name="action_filter_rating">Оцене</string>
-    <string name="action_filter_all">Све</string>
     <string name="action_export">Извези</string>
     <string name="action_close">Затвори</string>
     <string name="action_cancel">Откажи</string>
@@ -404,7 +403,6 @@
     <string name="details_more_content_rating">Оцена садржаја</string>
     <string name="select_app_for_details">Изаберите апликацију за више детаља</string>
     <string name="action_filter_no_ads">Без реклама</string>
-    <string name="action_filter_no_gms">Нема Play услуга</string>
     <string name="installer_microg_misconfigured">MicroG програм за инсталацију није успео да инсталира апликацију, највероватније због неисправне конфигурације.</string>
     <string name="pref_install_mode_microg">MicroG Програм за инсталацију</string>
     <string name="action_skip">Прескочи</string>

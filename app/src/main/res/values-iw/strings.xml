@@ -24,7 +24,6 @@
     <string name="filter_review_five">חמישה</string>
     <string name="filter_review_all">הכול</string>
     <string name="action_filter_rating">דירוג</string>
-    <string name="action_filter_all">הכול</string>
     <string name="account_anonymous">בעילום שם</string>
     <string name="action_search">חיפוש</string>
     <string name="installer_status_success">ההתקנה צלחה</string>
@@ -379,7 +378,6 @@
     <string name="permissions_required">נדרשות הרשאות גישה</string>
     <string name="select_app_for_details">יש לבחור יישום כדי להציג פרטים נוספים</string>
     <string name="action_filter_no_ads">ללא פרסומות</string>
-    <string name="action_filter_no_gms">ללא שירותי Google Play</string>
     <string name="loading">הטעינה מתבצעת</string>
     <string name="page">עמוד <xliff:g id="number">%1$d</xliff:g></string>
     <string name="action_retry">נסה שנית</string>

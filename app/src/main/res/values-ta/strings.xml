@@ -20,7 +20,6 @@
     <string name="action_blacklist_add">தடுப்புப்பட்டியலில் சேர்</string>
     <string name="about_fdroid">எஃப்-டிரயோடு</string>
     <string name="about_bhim_summary">யுபிஐ வழியாக கொடையளி</string>
-    <string name="action_filter_all">அனைத்தும்</string>
     <string name="action_export">ஏற்றுமதி</string>
     <string name="action_back">பின்செல்க</string>
     <string name="about_xda_summary">விவாதங்கள் அல்லது பரிந்துரைகளுக்கு அரோரா ஸ்டோர் எக்ஸ்.டி.ஏ நூலைப் பார்க்கவும்.</string>
@@ -518,7 +517,6 @@
     <string name="pref_updates_app_source">பயன்பாட்டு சான்று</string>
     <string name="select_app_for_details">மேலும் விவரங்களுக்கு பயன்பாட்டைத் தேர்ந்தெடுக்கவும்</string>
     <string name="action_filter_no_ads">விளம்பரங்கள் இல்லை</string>
-    <string name="action_filter_no_gms">விளையாட்டு சேவைகள் இல்லை</string>
     <string name="loading">ஏற்றப்படுகிறது</string>
     <string name="page">பக்கம் <xliff:g id="number">%1$d</xliff:g></string>
 </resources>

@@ -20,7 +20,6 @@
     <string name="action_grant">授權</string>
     <string name="action_finish">完成</string>
     <string name="action_filter_rating">評分</string>
-    <string name="action_filter_all">全部</string>
     <string name="action_export">匯出</string>
     <string name="action_close">關閉</string>
     <string name="action_clear">清除</string>
@@ -372,7 +371,6 @@
     <string name="preparing_to_install">正在準備安裝</string>
     <string name="select_app_for_details">選擇一個應用程式以查看更多詳細資訊</string>
     <string name="action_filter_no_ads">無廣告</string>
-    <string name="action_filter_no_gms">無 Play 服務</string>
     <string name="permission_required">需要權限</string>
     <string name="permissions_required">需要權限</string>
     <string name="installer_microg_misconfigured">MicroG 安裝器安裝應用失敗，可能由於錯誤配置。</string>

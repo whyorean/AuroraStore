@@ -35,7 +35,6 @@
     <string name="action_grant">Cấp</string>
     <string name="action_finish">Hoàn thành</string>
     <string name="action_filter_rating">Đánh giá</string>
-    <string name="action_filter_all">Tất cả</string>
     <string name="action_export">Xuất</string>
     <string name="action_close">Đóng</string>
     <string name="action_clear">Xoá</string>

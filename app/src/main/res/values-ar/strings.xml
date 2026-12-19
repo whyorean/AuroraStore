@@ -98,7 +98,6 @@
     <string name="action_installing">جارِ التثبيت</string>
     <string name="action_install">ثبِّت</string>
     <string name="action_ignore">تجاهل</string>
-    <string name="action_filter_all">الكل</string>
     <string name="action_granted">ممنوح</string>
     <string name="action_grant">امنح</string>
     <string name="action_finish">أنهِ</string>
@@ -381,7 +380,6 @@
     <string name="details_more_content_rating">تقييم المحتوى</string>
     <string name="select_app_for_details">اختر تطبيقًا لمزيد من التفاصيل</string>
     <string name="action_filter_no_ads">لا إعلانات</string>
-    <string name="action_filter_no_gms">لا توجد خدمات play</string>
     <string name="manual_download_version_error">يجب أن يحتوي رمز الإصدار على أرقام فقط</string>
     <string name="preparing_to_install">يجهز للتثبيت</string>
     <string name="permission_required">إذن مطلوب</string>

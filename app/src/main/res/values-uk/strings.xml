@@ -62,7 +62,6 @@
     <string name="action_granted">Надано</string>
     <string name="action_finish">Завершити</string>
     <string name="action_filter_rating">Оцінки</string>
-    <string name="action_filter_all">Усі</string>
     <string name="action_export">Експорт</string>
     <string name="action_close">Закрити</string>
     <string name="action_clear">Очистити</string>
@@ -373,7 +372,6 @@
     <string name="details_more_content_rating">Рейтинг матеріалів</string>
     <string name="select_app_for_details">Виберіть застосунок для отримання додаткової інформації</string>
     <string name="action_filter_no_ads">Без реклами</string>
-    <string name="action_filter_no_gms">Немає ігрових сервісів</string>
     <string name="manual_download_version_error">Код версії може містити лише цифри</string>
     <string name="preparing_to_install">Підготовка до встановлення</string>
     <string name="permission_required">Потрібен дозвіл</string>

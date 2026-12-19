@@ -38,7 +38,6 @@
     <string name="action_grant">अनुमति दें</string>
     <string name="action_finish">समाप्त</string>
     <string name="action_filter_rating">रेटिंग</string>
-    <string name="action_filter_all">सभी</string>
     <string name="action_export">निर्यात</string>
     <string name="action_search">खोजें</string>
     <string name="details_paid">सशुल्क</string>
@@ -367,5 +366,4 @@
     <string name="pref_updates_app_source">ऐप स्रोत</string>
     <string name="select_app_for_details">अधिक जानकारी के लिए कोई ऐप चुनें</string>
     <string name="action_filter_no_ads">कोई विज्ञापन नहीं</string>
-    <string name="action_filter_no_gms">बिना Play Services के</string>
 </resources>

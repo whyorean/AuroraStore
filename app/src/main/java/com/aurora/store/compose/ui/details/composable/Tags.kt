@@ -21,6 +21,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -30,6 +31,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewWrapper
+import com.aurora.extensions.averageRating
 import com.aurora.gplayapi.model.App
 import com.aurora.gplayapi.model.Rating
 import com.aurora.store.R
@@ -51,11 +53,8 @@ fun Tags(app: App) {
     val installsLabel = remember(app.installs, configuration) {
         compactCount(app.installs, configuration)
     }?.let { stringResource(R.string.details_downloads, it) }
-    val averageRating = if (app.labeledRating == "0.0" || app.labeledRating.isBlank()) {
-        null
-    } else {
-        app.labeledRating
-    }
+    val locale = LocalLocale.current.platformLocale
+    val averageRating = remember(app, locale) { app.averageRating(locale) }
     val reviews = reviewsLabel(app.rating)
     val ratingLabel = averageRating?.let { average ->
         reviews?.let { stringResource(R.string.details_rating_chip, average, it) } ?: average

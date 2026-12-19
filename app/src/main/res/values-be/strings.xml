@@ -151,7 +151,6 @@
     <string name="about_gitlab_summary">Атрымаць зыходны код Aurora Store з Aurora OSS на GitLab.</string>
     <string name="account_anonymous">Ананімна</string>
     <string name="action_export">Экспартаваць</string>
-    <string name="action_filter_all">Усе</string>
     <string name="details_beta">Бэта-тэсціраванне</string>
     <string name="action_install">Усталяваць</string>
     <string name="action_installing">Усталяванне</string>
@@ -381,7 +380,6 @@
     <string name="permissions_required">Патрэбныя дазволы</string>
     <string name="select_app_for_details">Выберыце праграму для атрымання дадатковых звестак</string>
     <string name="action_filter_no_ads">Без рэкламы</string>
-    <string name="action_filter_no_gms">Без сэрвісаў Google Play</string>
     <string name="loading">Адбываецца загрузка</string>
     <string name="page">Старонка <xliff:g id="number">%1$d</xliff:g></string>
     <string name="action_skip">Прапусціць</string>

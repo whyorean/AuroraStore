@@ -108,7 +108,6 @@
     <string name="action_grant">Permitir</string>
     <string name="action_finish">Terminado</string>
     <string name="action_filter_rating">Avaliacións</string>
-    <string name="action_filter_all">Todos</string>
     <string name="action_export">Exportar</string>
     <string name="action_cancel">Cancelar</string>
     <string name="action_blacklist_add">Engadir á lista negra</string>
@@ -549,7 +548,6 @@
     <string name="installed_updated_at">Actualizado o <xliff:g id="when">%1$s</xliff:g></string>
     <string name="select_app_for_details">Selecciona unha aplicación para obter máis detalles</string>
     <string name="action_filter_no_ads">Sen anuncios</string>
-    <string name="action_filter_no_gms">Sen servizos de Play</string>
     <string name="loading">Carga en curso</string>
     <string name="page">Páxina <xliff:g id="number">%1$d</xliff:g></string>
     <string name="download_version_unavailable">A versión %1$d non está dispoñible para este dispositivo</string>

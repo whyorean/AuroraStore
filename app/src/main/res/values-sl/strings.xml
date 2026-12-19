@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="about_bhim_summary">UPI donacija</string>
-    <string name="action_filter_all">Vse</string>
     <string name="action_share">Deli</string>
     <string name="about_bitcoin_bch_summary">Bitcoin Cash (BCH) donacija</string>
     <string name="about_bitcoin_btc">Bitcoin</string>

@@ -116,7 +116,6 @@
     <string name="action_grant">Permitir</string>
     <string name="action_finish">Concluir</string>
     <string name="action_filter_rating">Avaliações</string>
-    <string name="action_filter_all">Qualquer</string>
     <string name="action_close">Fechar</string>
     <string name="action_clear">Limpar</string>
     <string name="action_cancel">Cancelar</string>
@@ -369,7 +368,6 @@
     <string name="details_more_content_rating">Classificação do conteúdo</string>
     <string name="select_app_for_details">Selecione um aplicativo para mais informações</string>
     <string name="action_filter_no_ads">Sem anúncios</string>
-    <string name="action_filter_no_gms">Sem play services</string>
     <string name="manual_download_version_error">O código de versão pode conter apenas dígitos</string>
     <string name="preparing_to_install">Preparando para instalar</string>
     <string name="permission_required">Permissão necessária</string>

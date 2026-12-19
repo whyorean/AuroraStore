@@ -30,7 +30,6 @@
     <string name="action_export">ສົ່ງອອກ</string>
     <string name="action_import">ນຳເຂົ້າ</string>
     <string name="action_favourite">ລາຍການທີ່ມັກ</string>
-    <string name="action_filter_all">ທັງໝົດ</string>
     <string name="action_filter_rating">ຄະແນນ</string>
     <string name="action_finish">ສຳເລັດ</string>
     <string name="action_grant">ອະນຸຍາດ</string>
@@ -371,7 +370,6 @@
     <string name="verification_failed">ກວດສອບໄຟລ໌ທີ່ດາວໂຫລດບໍ່ສຳເລັດ</string>
     <string name="select_app_for_details">ເລືອກແອັບເພື່ອເບິ່ງລາຍລະອຽດເພີ່ມເຕີມ</string>
     <string name="action_filter_no_ads">ບໍ່ມີໂຄສະນາ</string>
-    <string name="action_filter_no_gms">ບໍ່ໃຊ້ Play Services</string>
     <string name="loading">ກຳລັງໂຫລດ…</string>
     <string name="page">ໜ້າ <xliff:g id="number">%1$d</xliff:g></string>
     <string name="account_set_default">ຕັ້ງເປັນຄ່າເລີ່ມຕົ້ນ</string>

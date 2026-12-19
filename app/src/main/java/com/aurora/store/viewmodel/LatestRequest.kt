@@ -29,4 +29,9 @@ internal class LatestRequest(private val scope: CoroutineScope) {
             deliver(result)
         }
     }
+
+    fun cancel() {
+        job?.cancel()
+        job = null
+    }
 }

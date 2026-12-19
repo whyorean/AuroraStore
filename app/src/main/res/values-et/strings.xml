@@ -60,7 +60,6 @@
     <string name="download_completed">Allalaadimine lõpetatud</string>
     <string name="download_eta_calculating">Arvutamine</string>
     <string name="download_eta_hrs">%1$dh %2$dm %3$ds jäänud</string>
-    <string name="action_filter_all">Kõik</string>
     <string name="about_libera_summary">Hakka Liberapay patrooniks</string>
     <string name="action_export">Ekspordi</string>
     <string name="action_open">Ava</string>
@@ -365,7 +364,6 @@
     <string name="details_more_content_rating">Hinnang sisule</string>
     <string name="select_app_for_details">Üksikasjade nägemiseks vali rakendus</string>
     <string name="action_filter_no_ads">Pole reklaame</string>
-    <string name="action_filter_no_gms">Ei vaja Google Play teenuseid</string>
     <string name="manual_download_version_error">Versiooni koodis võib olla vaid numbreid</string>
     <string name="preparing_to_install">Paigaldamine on ettevalmistamisel</string>
     <string name="permission_required">Õigus on vajalik</string>

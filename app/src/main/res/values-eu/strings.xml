@@ -126,7 +126,6 @@
     <string name="action_grant">Onartu</string>
     <string name="action_finish">Bukatu</string>
     <string name="action_filter_rating">Iritziak</string>
-    <string name="action_filter_all">Dena</string>
     <string name="action_export">Esportatu</string>
     <string name="action_close">Itxi</string>
     <string name="action_clear">Garbitu</string>
@@ -365,7 +364,6 @@
     <string name="details_more_content_rating">Edukiaren balorazioa</string>
     <string name="select_app_for_details">PantailaBilatu</string>
     <string name="action_filter_no_ads">Iragarkirik ez</string>
-    <string name="action_filter_no_gms">Play zerbitzurik ez</string>
     <string name="manual_download_version_error">Bertsio-kodeak digituak bakarrik izan ditzake</string>
     <string name="preparing_to_install">Instalatzeko prestatzen</string>
     <string name="permission_required">Baimena beharrezkoa da</string>

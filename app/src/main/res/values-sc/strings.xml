@@ -51,7 +51,6 @@
     <string name="action_export">Esporta</string>
     <string name="action_import">Importa</string>
     <string name="action_favourite">Preferida</string>
-    <string name="action_filter_all">Totu</string>
     <string name="action_filter_rating">Valutatziones</string>
     <string name="action_finish">Acabba</string>
     <string name="action_grant">Fruni</string>
@@ -549,7 +548,6 @@
     <string name="verification_failed">Verìfica de sos archìvios iscarrigados fallida</string>
     <string name="select_app_for_details">Seletziona un\'aplicatzione pro àteros detàllios</string>
     <string name="action_filter_no_ads">Peruna publitzidade</string>
-    <string name="action_filter_no_gms">Chene servìtzios de Play</string>
     <string name="loading">Carrighende</string>
     <string name="page">Pàgina <xliff:g id="number">%1$d</xliff:g></string>
 </resources>

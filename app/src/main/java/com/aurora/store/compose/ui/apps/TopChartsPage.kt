@@ -158,6 +158,7 @@ private fun TopChartsBody(
                     items(count = apps.size, key = { apps[it].id }) { index ->
                         LargeAppListItem(
                             app = apps[index],
+                            rank = index + 1,
                             onClick = { onAppClick(apps[index]) }
                         )
                     }

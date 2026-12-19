@@ -41,7 +41,6 @@
     <string name="action_ignore">Ignoruj</string>
     <string name="action_finish">Zakończ</string>
     <string name="action_filter_rating">Oceny</string>
-    <string name="action_filter_all">Wszystkie</string>
     <string name="action_export">Eksportuj</string>
     <string name="action_close">Zamknij</string>
     <string name="action_clear">Wyczyść</string>
@@ -373,7 +372,6 @@
     <string name="details_data_safety_share_none">Deweloper twierdzi, że ta aplikacja nie udostępnia danych użytkownika innym firmom lub organizacjom.</string>
     <string name="exodus_tracker_desc">Ta wersja aplikacji może zawierać więcej modułów śledzących, których nie ma jeszcze w bazie danych Exodus Privacy.</string>
     <string name="action_filter_no_ads">Bez reklam</string>
-    <string name="action_filter_no_gms">Bez usług Google Play</string>
     <string name="manual_download_version_error">Kod wersji może zawierać tylko cyfry</string>
     <string name="preparing_to_install">Przygotowywanie do instalacji</string>
     <string name="permission_required">Wymagane uprawnienie</string>

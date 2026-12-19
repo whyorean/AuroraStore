@@ -14,7 +14,6 @@ import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
 import androidx.paging.filter
-import com.aurora.extensions.requiresGMS
 import com.aurora.gplayapi.PlayClient
 import com.aurora.gplayapi.PlayException
 import com.aurora.gplayapi.api.SearchSuggestion
@@ -27,7 +26,7 @@ import com.aurora.store.data.PageResult
 import com.aurora.store.data.event.AuthEvent
 import com.aurora.store.data.model.SearchFilter
 import com.aurora.store.data.paging.GenericPagingSource.Companion.manualPager
-import com.aurora.store.data.providers.AuthProvider
+import com.aurora.store.data.providers.RecentSearchesProvider
 import com.aurora.store.viewmodel.LatestRequest
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -51,15 +50,17 @@ private const val KEY_FILTER = "filter"
 
 @HiltViewModel
 class SearchViewModel @Inject constructor(
-    val authProvider: AuthProvider,
     private val webPlayClient: WebPlayClient,
     private val playClient: PlayClient,
+    private val recentSearchesProvider: RecentSearchesProvider,
     private val savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
     private val _suggestions = MutableStateFlow<List<SearchSuggestion>>(emptyList())
     val suggestions = _suggestions.asStateFlow()
     private val suggestionRequest = LatestRequest(viewModelScope)
+
+    val recentSearches = recentSearchesProvider.queries
 
     val query: StateFlow<String?> = savedStateHandle.getStateFlow(KEY_QUERY, null)
     val filter: StateFlow<SearchFilter> = savedStateHandle.getStateFlow(KEY_FILTER, SearchFilter())
@@ -71,12 +72,13 @@ class SearchViewModel @Inject constructor(
         .flatMapLatest { resultsFor(it) }
         .cachedIn(viewModelScope)
 
+    val unfilteredApps: Flow<PagingData<App>> = results
+
     val apps = combine(filter, results) { filter, pagingData ->
         pagingData.filter { app ->
             when {
                 filter.noAds && app.containsAds -> false
                 filter.isFree && !app.isFree -> false
-                filter.noGMS && app.requiresGMS() -> false
                 app.rating.average < filter.minRating -> false
                 app.installs < filter.minInstalls -> false
                 else -> true
@@ -90,8 +92,13 @@ class SearchViewModel @Inject constructor(
 
     fun search(query: String) {
         if (query.isBlank()) return
+        recentSearchesProvider.add(query)
         savedStateHandle[KEY_QUERY] = query
     }
+
+    fun removeRecentSearch(query: String) = recentSearchesProvider.remove(query)
+
+    fun clearRecentSearches() = recentSearchesProvider.clear()
 
     private fun resultsFor(query: String): Flow<PagingData<App>> {
         var cursor: BundleCursor? = null
@@ -145,6 +152,11 @@ class SearchViewModel @Inject constructor(
     }
 
     fun fetchSuggestions(query: String) {
+        if (query.isBlank()) {
+            suggestionRequest.cancel()
+            _suggestions.value = emptyList()
+            return
+        }
         suggestionRequest.launch(
             fetch = { withContext(Dispatchers.IO) { webPlayClient.search.suggestions(query) } }
         ) { result ->

@@ -29,6 +29,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.extensions.isTAndAbove
 import com.aurora.store.R
 import com.aurora.store.compose.composable.ConsentHost
+import com.aurora.store.compose.composition.LocalAppMarkers
 import com.aurora.store.compose.composition.LocalMessenger
 import com.aurora.store.compose.composition.LocalNetworkStatus
 import com.aurora.store.compose.composition.LocalUI
@@ -40,7 +41,9 @@ import com.aurora.store.compose.navigation.Screen
 import com.aurora.store.compose.theme.AuroraTheme
 import com.aurora.store.compose.ui.lock.AppLockScreen
 import com.aurora.store.data.AppLockManager
+import com.aurora.store.data.model.AppMarkers
 import com.aurora.store.data.model.NetworkStatus
+import com.aurora.store.data.providers.AppMarkersProvider
 import com.aurora.store.data.providers.GoogleAccountTokenProvider
 import com.aurora.store.data.providers.NetworkProvider
 import com.aurora.store.data.providers.withOfflineGrace
@@ -58,6 +61,8 @@ import javax.inject.Inject
 class ComposeActivity : FragmentActivity() {
 
     @Inject lateinit var networkProvider: NetworkProvider
+
+    @Inject lateinit var appMarkersProvider: AppMarkersProvider
 
     @Inject lateinit var appLockManager: AppLockManager
 
@@ -92,6 +97,9 @@ class ComposeActivity : FragmentActivity() {
             val statusFlow = remember { networkProvider.status.withOfflineGrace() }
             val networkStatus by statusFlow.collectAsStateWithLifecycle(
                 initialValue = NetworkStatus.AVAILABLE
+            )
+            val appMarkers by appMarkersProvider.markers.collectAsStateWithLifecycle(
+                initialValue = AppMarkers()
             )
             AuroraTheme {
                 var lockState by remember {
@@ -161,6 +169,7 @@ class ComposeActivity : FragmentActivity() {
                     LockState.UNLOCKED -> CompositionLocalProvider(
                         LocalUI provides localUI,
                         LocalNetworkStatus provides networkStatus,
+                        LocalAppMarkers provides appMarkers,
                         LocalMessenger provides messenger
                     ) {
                         contentState.SaveableStateProvider(CONTENT_STATE_KEY) {

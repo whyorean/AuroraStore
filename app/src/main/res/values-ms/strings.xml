@@ -30,7 +30,6 @@
     <string name="action_export">Eksport</string>
     <string name="action_import">Import</string>
     <string name="action_favourite">Kegemaran</string>
-    <string name="action_filter_all">Semua</string>
     <string name="action_filter_rating">Penilaian</string>
     <string name="action_finish">Selesai</string>
     <string name="action_grant">Benarkan</string>
@@ -458,7 +457,6 @@
     <string name="verification_failed">Gagal mengesahkan fail yang dimuat turun</string>
     <string name="select_app_for_details">Pilih apl untuk butiran lebih lanjut</string>
     <string name="action_filter_no_ads">Tiada pengiklanan</string>
-    <string name="action_filter_no_gms">Tiada Perkhidmatan Play</string>
     <string name="loading">Sedang memuatkan</string>
     <string name="page">Halaman <xliff:g id="number">%1$d</xliff:g></string>
     <string name="action_buy">Beli @ %1$s</string>

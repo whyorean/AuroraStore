@@ -157,7 +157,6 @@
     <string name="action_grant">İzin ver</string>
     <string name="action_finish">Bitir</string>
     <string name="action_filter_rating">Değerlendirmeler</string>
-    <string name="action_filter_all">Tümü</string>
     <string name="action_export">Dışa aktar</string>
     <string name="action_close">Kapat</string>
     <string name="toast_aas_token_failed">AAS Belirteci oluşturulamadı</string>
@@ -366,7 +365,6 @@
     <string name="details_more_content_rating">İçerik derecelendirme</string>
     <string name="manual_download_version_error">Sürüm kodu yalnızca rakam içerebilir</string>
     <string name="action_filter_no_ads">Reklam yok</string>
-    <string name="action_filter_no_gms">Play hizmetleri yok</string>
     <string name="preparing_to_install">Kuruluma hazırlanıyor</string>
     <string name="permission_required">İzin gerekli</string>
     <string name="permissions_required">İzinler gerekli</string>

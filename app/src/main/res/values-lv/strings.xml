@@ -19,7 +19,6 @@
     <string name="action_granted">Piešķirta</string>
     <string name="action_grant">Piešķirt</string>
     <string name="action_filter_rating">Vērtējumi</string>
-    <string name="action_filter_all">Visi</string>
     <string name="action_export">Izgūt</string>
     <string name="action_close">Aizvērt</string>
     <string name="action_clear">Notīrīt</string>
@@ -370,7 +369,6 @@
     <string name="details_more_content_rating">Satura novērtējums</string>
     <string name="select_app_for_details">Jāatlasa lietotne, lai iegūtu vairāk informācijas</string>
     <string name="action_filter_no_ads">Nav reklāmu</string>
-    <string name="action_filter_no_gms">Nav Play pakalpojumu</string>
     <string name="preparing_to_install">Gatavojas uzstādīt</string>
     <string name="permission_required">Nepieciešama atļauja</string>
     <string name="permissions_required">Nepieciešamas atļaujas</string>

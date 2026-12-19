@@ -35,7 +35,6 @@
     <string name="action_grant">Megadás</string>
     <string name="action_finish">Kész</string>
     <string name="action_filter_rating">Értékelések</string>
-    <string name="action_filter_all">Összes</string>
     <string name="action_export">Exportálás</string>
     <string name="action_close">Bezárás</string>
     <string name="action_cancel">Mégse</string>
@@ -365,7 +364,6 @@
     <string name="details_more_content_rating">Tartalom besorolása</string>
     <string name="select_app_for_details">Válasszon egy alkalmazást a további részletekért</string>
     <string name="action_filter_no_ads">Nincsenek hirdetések</string>
-    <string name="action_filter_no_gms">Nincsenek Google Play-szolgáltatások</string>
     <string name="manual_download_version_error">A verziókód csak számokat tartalmazhat</string>
     <string name="preparing_to_install">Telepítés előkészítése</string>
     <string name="permission_required">Engedély szükséges</string>

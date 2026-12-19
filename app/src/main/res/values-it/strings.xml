@@ -81,7 +81,6 @@
     <string name="action_grant">Concedi</string>
     <string name="action_finish">Termina</string>
     <string name="action_filter_rating">Valutazioni</string>
-    <string name="action_filter_all">Tutto</string>
     <string name="action_export">Esporta</string>
     <string name="action_close">Chiudi</string>
     <string name="action_clear">Cancella</string>
@@ -379,7 +378,6 @@
     <string name="permissions_required">Autorizzazioni richieste</string>
     <string name="select_app_for_details">Seleziona un\'app per maggiori dettagli</string>
     <string name="action_filter_no_ads">Nessuna pubblicità</string>
-    <string name="action_filter_no_gms">Senza Play Services</string>
     <string name="loading">Caricamento in corso</string>
     <string name="page">Pagina <xliff:g id="number">%1$d</xliff:g></string>
     <string name="account_set_default">Imposta come predefinito</string>

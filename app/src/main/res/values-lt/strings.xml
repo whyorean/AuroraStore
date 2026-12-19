@@ -142,7 +142,6 @@
     <string name="tab_top_paid">Top mokamos</string>
     <string name="title_about">Apie</string>
     <string name="about_gitlab_summary">Gauti Aurora Store pirminį kodą iš Aurora OSS ties GitLab.</string>
-    <string name="action_filter_all">Visi</string>
     <string name="filter_review_five">Penkios</string>
     <string name="filter_review_positive">Teigiami</string>
     <string name="account_anonymous">Anonimas</string>

@@ -17,7 +17,10 @@ import kotlinx.serialization.Serializable
 data class SearchFilter(
     val noAds: Boolean = false,
     val isFree: Boolean = false,
-    val noGMS: Boolean = false,
     val minRating: Float = 0F,
     val minInstalls: Long = 0
-) : Parcelable
+) : Parcelable {
+
+    val isActive: Boolean
+        get() = this != SearchFilter()
+}

@@ -34,7 +34,6 @@
     <string name="action_grant">Odobri</string>
     <string name="action_finish">Završi</string>
     <string name="action_filter_rating">Ocjene</string>
-    <string name="action_filter_all">Sve</string>
     <string name="action_export">Izvezi</string>
     <string name="action_close">Zatvori</string>
     <string name="action_clear">Izbriši</string>
@@ -363,7 +362,6 @@
     <string name="verification_failed">Neuspjela provjera preuzetih datoteka</string>
     <string name="select_app_for_details">Odaberite aplikaciju za više detalja</string>
     <string name="action_filter_no_ads">Bez oglasa</string>
-    <string name="action_filter_no_gms">Bez usluga reprodukcije</string>
     <string name="action_install_microG">Instaliraj microG paket</string>
     <plurals name="exodus_report_trackers">
         <item quantity="one"><xliff:g id="number_of_trackers">%1$d</xliff:g> pronađena programa za praćenje u <xliff:g id="app_version_name">%2$s</xliff:g></item>

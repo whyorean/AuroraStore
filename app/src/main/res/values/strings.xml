@@ -68,7 +68,6 @@
     <string name="favorite_state_off">Not in favorites</string>
     <string name="action_unfavourite">Remove from favourites</string>
     <string name="action_edit_suggestion">Edit search as \"%1$s\"</string>
-    <string name="action_filter_all">"All"</string>
     <string name="action_filter_rating">"Ratings"</string>
     <string name="action_finish">"Finish"</string>
     <string name="action_grant">"Grant"</string>
@@ -377,6 +376,8 @@
     <string name="title_games">"Games"</string>
     <string name="title_installation">"Installation"</string>
     <string name="title_installed">"Installed"</string>
+    <!-- On a list row, beside an installed app that has an update waiting -->
+    <string name="app_marker_update">"Update available"</string>
     <string name="insufficient_storage_title">Not enough space</string>
     <string name="insufficient_storage_desc">%1$s needs %2$s, but only %3$s is available.</string>
     <string name="insufficient_storage_hint">Free up %1$s and try again.</string>
@@ -493,6 +494,20 @@
     <string name="permission_blocked_title">Allow it in settings</string>
     <string name="permission_blocked_desc">Android won\'t ask for this permission again. You can still allow it in Aurora Store\'s settings.</string>
     <string name="search_hint">Search for apps &amp; games</string>
+    <string name="search_empty_hint">Search by app name, developer or package name</string>
+    <string name="search_recent_title">Recent searches</string>
+    <string name="search_recent_clear">Clear all</string>
+    <!-- Removes one past search from the list; %1$s is what was searched -->
+    <string name="search_recent_remove">Remove <xliff:g id="query">%1$s</xliff:g></string>
+    <!-- A rating filter step and a chip set to it; %1$s is the lowest rating, e.g. 4.5 -->
+    <string name="search_filter_min_rating"><xliff:g id="rating">%1$s</xliff:g>+ ★</string>
+    <!-- Clears one filter; %1$s is the filter's name, e.g. Ratings -->
+    <string name="search_filter_clear">Clear <xliff:g id="filter">%1$s</xliff:g> filter</string>
+    <string name="search_clear_filters">Clear filters</string>
+    <plurals name="search_filtered_empty">
+        <item quantity="one">No results with these filters. <xliff:g id="count">%1$d</xliff:g> result is hidden.</item>
+        <item quantity="other">No results with these filters. <xliff:g id="count">%1$d</xliff:g> results are hidden.</item>
+    </plurals>
     <string name="requesting_new_session">Requesting new session</string>
     <string name="server_maintenance">The server is down for maintenance. Try again later.</string>
     <string name="notification_channel_updates">Update notifications</string>
@@ -887,7 +902,6 @@
     <!-- SearchScreen -->
     <string name="select_app_for_details">Select an app for more details</string>
     <string name="action_filter_no_ads">No advertisements</string>
-    <string name="action_filter_no_gms">No play services</string>
 
     <!-- Misc -->
     <string name="loading">Loading in progress</string>

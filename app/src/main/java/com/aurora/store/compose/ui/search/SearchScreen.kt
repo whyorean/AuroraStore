@@ -8,13 +8,16 @@ package com.aurora.store.compose.ui.search
 
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivity
-import androidx.annotation.StringRes
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -27,11 +30,14 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExpandedDockedSearchBar
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.SearchBarValue
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.adaptive.layout.AnimatedPane
 import androidx.compose.material3.adaptive.layout.ListDetailPaneScaffoldRole
 import androidx.compose.material3.adaptive.navigation.NavigableListDetailPaneScaffold
@@ -50,10 +56,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
@@ -68,6 +80,7 @@ import com.aurora.extensions.emptyPagingItems
 import com.aurora.gplayapi.api.SearchSuggestion
 import com.aurora.gplayapi.model.App
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraListItem
 import com.aurora.store.compose.composable.ContainedLoadingIndicator
 import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.ScrollHint
@@ -80,9 +93,12 @@ import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.compose.ui.details.AppDetailsScreen
+import com.aurora.store.compose.ui.details.composable.compactCount
 import com.aurora.store.data.model.SearchFilter
 import com.aurora.store.viewmodel.search.SearchViewModel
+import java.text.NumberFormat
 import kotlin.random.Random
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -94,7 +110,9 @@ fun SearchScreen(
     onNavigateTo: (Destination) -> Unit = {}
 ) {
     val suggestions by viewModel.suggestions.collectAsStateWithLifecycle()
+    val recentSearches by viewModel.recentSearches.collectAsStateWithLifecycle()
     val results = viewModel.apps.collectAsLazyPagingItems()
+    val unfilteredResults = viewModel.unfilteredApps.collectAsLazyPagingItems()
     val query by viewModel.query.collectAsStateWithLifecycle()
     val filter by viewModel.filter.collectAsStateWithLifecycle()
 
@@ -105,13 +123,16 @@ fun SearchScreen(
     ScreenContent(
         initialQuery = initialQuery,
         suggestions = suggestions,
+        recentSearches = recentSearches,
+        onRemoveRecentSearch = { recent -> viewModel.removeRecentSearch(recent) },
+        onClearRecentSearches = { viewModel.clearRecentSearches() },
         results = results,
+        unfilteredResults = unfilteredResults,
         onSearch = onSearchCallback,
         onFetchSuggestions = onFetchSuggestionsCallback,
         isSearching = query != null,
         filter = filter,
         onFilter = { newFilter -> viewModel.filterResults(newFilter) },
-        isAnonymous = viewModel.authProvider.isAnonymous,
         onNavigateTo = onNavigateTo
     )
 }
@@ -120,13 +141,16 @@ fun SearchScreen(
 private fun ScreenContent(
     initialQuery: String = "",
     suggestions: List<SearchSuggestion> = emptyList(),
+    recentSearches: List<String> = emptyList(),
+    onRemoveRecentSearch: (String) -> Unit = {},
+    onClearRecentSearches: () -> Unit = {},
     results: LazyPagingItems<App> = emptyPagingItems(),
+    unfilteredResults: LazyPagingItems<App> = results,
     onFetchSuggestions: (String) -> Unit = {},
     onSearch: (String) -> Unit = {},
     isSearching: Boolean = false,
     filter: SearchFilter = SearchFilter(),
     onFilter: (filter: SearchFilter) -> Unit = {},
-    isAnonymous: Boolean = true,
     onNavigateTo: (Destination) -> Unit = {}
 ) {
     val activity = LocalActivity.current as? ComponentActivity
@@ -146,7 +170,10 @@ private fun ScreenContent(
 
     LaunchedEffect(key1 = textFieldState) {
         snapshotFlow { textFieldState.text.toString() }
-            .collectLatest { query -> onFetchSuggestions(query) }
+            .collectLatest { query ->
+                if (query.isNotBlank()) delay(SUGGESTIONS_DEBOUNCE_MS)
+                onFetchSuggestions(query)
+            }
     }
 
     fun showDetailPane(packageName: String) {
@@ -163,6 +190,22 @@ private fun ScreenContent(
         }
         onSearch(trimmed)
         coroutineScope.launch { searchBarState.animateToCollapsed() }
+    }
+
+    // Filters apply to the pages loaded so far. While one result shows, reading it makes Paging
+    // load on; when they hide all, nothing is read, so ask for further pages here (up to a limit)
+    // rather than end on an empty list while Play has more
+    val unfilteredAppend = unfilteredResults.loadState.append
+    LaunchedEffect(filter, results.itemCount, unfilteredResults.itemCount, unfilteredAppend) {
+        if (filter.isActive &&
+            results.itemCount == 0 &&
+            unfilteredResults.itemCount in 1 until FILTERED_PREFETCH_LIMIT &&
+            unfilteredAppend is LoadState.NotLoading &&
+            !unfilteredAppend.endOfPaginationReached
+        ) {
+            // Reading the last item asks the pager for the page after it
+            unfilteredResults[unfilteredResults.itemCount - 1]
+        }
     }
 
     LaunchedEffect(Unit) {
@@ -217,6 +260,15 @@ private fun ScreenContent(
             )
         )
         ExpandedDockedSearchBar(state = searchBarState, inputField = inputField) {
+            if (textFieldState.text.isBlank()) {
+                RecentSearches(
+                    queries = recentSearches,
+                    onSearch = { query -> onRequestSearch(query) },
+                    onRemove = onRemoveRecentSearch,
+                    onClear = onClearRecentSearches
+                )
+                return@ExpandedDockedSearchBar
+            }
             suggestions.forEach { suggestion ->
                 SearchSuggestionListItem(
                     searchSuggestion = suggestion,
@@ -238,12 +290,7 @@ private fun ScreenContent(
                     .fillMaxSize()
                     .padding(vertical = dimensionResource(R.dimen.spacing_medium))
             ) {
-                FilterHeader(
-                    filter = filter,
-                    isEnabled = isSearching && results.loadState.refresh is LoadState.NotLoading,
-                    isAnonymous = isAnonymous,
-                    onFilter = onFilter
-                )
+                if (isSearching) FilterHeader(filter = filter, onFilter = onFilter)
 
                 when (results.loadState.refresh) {
                     is LoadState.Loading -> ContainedLoadingIndicator()
@@ -258,7 +305,27 @@ private fun ScreenContent(
                     }
 
                     else -> {
-                        if (isSearching && results.itemCount == 0) {
+                        val hidden = unfilteredResults.itemCount - results.itemCount
+                        val filteredOut = isSearching &&
+                            results.itemCount == 0 &&
+                            filter.isActive &&
+                            hidden > 0
+                        if (filteredOut) {
+                            if (unfilteredAppend is LoadState.Loading) {
+                                ContainedLoadingIndicator()
+                            } else {
+                                Placeholder(
+                                    painter = painterResource(R.drawable.ic_disclaimer),
+                                    message = pluralStringResource(
+                                        R.plurals.search_filtered_empty,
+                                        hidden,
+                                        hidden
+                                    ),
+                                    actionLabel = stringResource(R.string.search_clear_filters),
+                                    onAction = { onFilter(SearchFilter()) }
+                                )
+                            }
+                        } else if (isSearching && results.itemCount == 0) {
                             Placeholder(
                                 painter = painterResource(R.drawable.ic_disclaimer),
                                 message = stringResource(R.string.no_apps_available)
@@ -333,140 +400,200 @@ private fun ScreenContent(
 }
 
 @Composable
-private fun FilterHeader(
-    filter: SearchFilter,
-    isAnonymous: Boolean = true,
-    isEnabled: Boolean = true,
-    onFilter: (filter: SearchFilter) -> Unit
+private fun RecentSearches(
+    queries: List<String>,
+    onSearch: (String) -> Unit,
+    onRemove: (String) -> Unit,
+    onClear: () -> Unit
 ) {
-    val activeFilter = filter
+    if (queries.isEmpty()) {
+        Text(
+            modifier = Modifier.padding(dimensionResource(R.dimen.spacing_medium)),
+            text = stringResource(R.string.search_empty_hint),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        return
+    }
 
-    val filters = listOfNotNull(
-        R.string.action_filter_rating,
-        R.string.app_info_downloads,
-        R.string.details_free,
-        R.string.action_filter_no_ads,
-        if (!isAnonymous) R.string.action_filter_no_gms else null
-    )
-
-    @Composable
-    fun NonExpandableFilterChip(@StringRes filter: Int, isSelected: Boolean) {
-        FilterChip(
-            enabled = isEnabled,
-            onClick = {
-                onFilter(
-                    when (filter) {
-                        R.string.details_free -> activeFilter.copy(isFree = !activeFilter.isFree)
-                        R.string.action_filter_no_ads -> activeFilter.copy(
-                            noAds = !activeFilter.noAds
-                        )
-                        else -> activeFilter.copy(noGMS = !activeFilter.noGMS)
-                    }
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = dimensionResource(R.dimen.spacing_medium)),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            modifier = Modifier
+                .weight(1f)
+                .semantics { heading() },
+            text = stringResource(R.string.search_recent_title),
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        TextButton(onClick = onClear) {
+            Text(text = stringResource(R.string.search_recent_clear))
+        }
+    }
+    queries.forEach { query ->
+        AuroraListItem(
+            headline = query,
+            headlineMaxLines = 1,
+            onClick = { onSearch(query) },
+            leading = {
+                Icon(
+                    painter = painterResource(R.drawable.ic_history),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             },
-            label = { Text(text = stringResource(filter)) },
-            selected = isSelected,
+            trailing = {
+                TooltipIconButton(
+                    painter = painterResource(R.drawable.ic_cancel),
+                    label = stringResource(R.string.search_recent_remove, query),
+                    onClick = { onRemove(query) }
+                )
+            }
+        )
+    }
+}
+
+private val RATING_STEPS = listOf(1f, 2f, 3f, 4f, 4.5f)
+private val DOWNLOAD_STEPS = listOf(100_000L, 1_000_000L, 10_000_000L, 50_000_000L, 100_000_000L)
+
+@Composable
+private fun FilterHeader(filter: SearchFilter, onFilter: (filter: SearchFilter) -> Unit) {
+    val configuration = LocalConfiguration.current
+    val numberFormat = NumberFormat.getNumberInstance(LocalLocale.current.platformLocale)
+    fun ratingLabel(rating: Float) = numberFormat.format(rating)
+    fun downloadsLabel(installs: Long) =
+        compactCount(installs, configuration) ?: installs.toString()
+
+    LazyRow(
+        modifier = Modifier.fillMaxWidth(),
+        contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.spacing_medium)),
+        horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
+    ) {
+        item(key = "rating") {
+            MenuFilterChip(
+                name = stringResource(R.string.action_filter_rating),
+                value = filter.minRating.takeIf { it > 0f }?.let {
+                    stringResource(R.string.search_filter_min_rating, ratingLabel(it))
+                },
+                options = RATING_STEPS.map { step ->
+                    stringResource(R.string.search_filter_min_rating, ratingLabel(step)) to {
+                        onFilter(filter.copy(minRating = step))
+                    }
+                },
+                onClear = { onFilter(filter.copy(minRating = 0f)) }
+            )
+        }
+        item(key = "downloads") {
+            MenuFilterChip(
+                name = stringResource(R.string.app_info_downloads),
+                value = filter.minInstalls.takeIf { it > 0 }?.let {
+                    stringResource(R.string.details_downloads, downloadsLabel(it))
+                },
+                options = DOWNLOAD_STEPS.map { step ->
+                    stringResource(R.string.details_downloads, downloadsLabel(step)) to {
+                        onFilter(filter.copy(minInstalls = step))
+                    }
+                },
+                onClear = { onFilter(filter.copy(minInstalls = 0)) }
+            )
+        }
+        item(key = "free") {
+            ToggleFilterChip(
+                label = stringResource(R.string.details_free),
+                selected = filter.isFree,
+                onClick = { onFilter(filter.copy(isFree = !filter.isFree)) }
+            )
+        }
+        item(key = "noAds") {
+            ToggleFilterChip(
+                label = stringResource(R.string.action_filter_no_ads),
+                selected = filter.noAds,
+                onClick = { onFilter(filter.copy(noAds = !filter.noAds)) }
+            )
+        }
+    }
+}
+
+@Composable
+private fun ToggleFilterChip(label: String, selected: Boolean, onClick: () -> Unit) {
+    FilterChip(
+        selected = selected,
+        onClick = onClick,
+        label = { Text(text = label) },
+        leadingIcon = {
+            if (selected) {
+                Icon(painter = painterResource(R.drawable.ic_check), contentDescription = null)
+            }
+        }
+    )
+}
+
+@Composable
+private fun MenuFilterChip(
+    name: String,
+    value: String?,
+    options: List<Pair<String, () -> Unit>>,
+    onClear: () -> Unit
+) {
+    var isExpanded by rememberSaveable { mutableStateOf(false) }
+    val selected = value != null
+
+    Box {
+        FilterChip(
+            modifier = Modifier.semantics {
+                if (selected) stateDescription = value
+            },
+            selected = selected,
+            onClick = { isExpanded = !isExpanded },
+            label = { Text(text = value ?: name) },
             leadingIcon = {
-                if (isSelected) {
+                if (selected) {
+                    Icon(painter = painterResource(R.drawable.ic_check), contentDescription = null)
+                }
+            },
+            trailingIcon = {
+                if (selected) {
                     Icon(
-                        painter = painterResource(R.drawable.ic_check),
-                        contentDescription = stringResource(filter)
+                        modifier = Modifier
+                            .size(FilterChipDefaults.IconSize)
+                            .clickable(
+                                onClickLabel = stringResource(R.string.search_filter_clear, name),
+                                role = Role.Button,
+                                onClick = onClear
+                            ),
+                        painter = painterResource(R.drawable.ic_cancel),
+                        contentDescription = stringResource(R.string.search_filter_clear, name)
+                    )
+                } else {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_arrow_drop_down),
+                        contentDescription = null
                     )
                 }
             }
         )
-    }
 
-    @Composable
-    fun ExpandableFilterChip(@StringRes filter: Int, isSelected: Boolean) {
-        var isExpanded by rememberSaveable { mutableStateOf(false) }
-
-        Box {
-            FilterChip(
-                enabled = isEnabled,
-                onClick = { isExpanded = !isExpanded },
-                label = { Text(text = stringResource(filter)) },
-                selected = isSelected,
-                leadingIcon = {
-                    if (isSelected) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_check),
-                            contentDescription = stringResource(filter)
-                        )
+        DropdownMenu(expanded = isExpanded, onDismissRequest = { isExpanded = false }) {
+            options.forEach { (label, choose) ->
+                DropdownMenuItem(
+                    text = { Text(text = label) },
+                    onClick = {
+                        choose()
+                        isExpanded = false
                     }
-                },
-                trailingIcon = {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_arrow_drop_down),
-                        contentDescription = stringResource(filter)
-                    )
-                }
-            )
-
-            DropdownMenu(expanded = isExpanded, onDismissRequest = { isExpanded = false }) {
-                val downloadLabels = stringArrayResource(R.array.filterDownloadsLabels)
-                val downloadValues = stringArrayResource(R.array.filterDownloadsValues)
-                val ratingLabels = stringArrayResource(R.array.filterRatingLabels)
-                val ratingValues = stringArrayResource(R.array.filterRatingValues)
-
-                val options = when (filter) {
-                    R.string.action_filter_rating -> ratingLabels.zip(ratingValues).toMap()
-                    R.string.app_info_downloads -> downloadLabels.zip(downloadValues).toMap()
-                    else -> emptyMap()
-                }
-
-                options.forEach { (key, value) ->
-                    DropdownMenuItem(
-                        text = { Text(text = key) },
-                        onClick = {
-                            onFilter(
-                                when (filter) {
-                                    R.string.action_filter_rating -> {
-                                        activeFilter.copy(minRating = value.toFloat())
-                                    }
-
-                                    else -> activeFilter.copy(minInstalls = value.toLong())
-                                }
-                            )
-                            isExpanded = false
-                        }
-                    )
-                }
-            }
-        }
-    }
-
-    LazyRow(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = dimensionResource(R.dimen.spacing_medium)),
-        horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium))
-    ) {
-        items(items = filters, key = { item -> item }) { filter ->
-            val isSelected = when (filter) {
-                R.string.action_filter_rating -> activeFilter.minRating > 0.0
-                R.string.app_info_downloads -> activeFilter.minInstalls > 0
-                R.string.details_free -> activeFilter.isFree
-                R.string.action_filter_no_ads -> activeFilter.noAds
-                R.string.action_filter_no_gms -> activeFilter.noGMS
-                else -> false
-            }
-
-            when (filter) {
-                R.string.details_free,
-                R.string.action_filter_no_ads,
-                R.string.action_filter_no_gms -> {
-                    NonExpandableFilterChip(filter = filter, isSelected = isSelected)
-                }
-
-                R.string.action_filter_rating,
-                R.string.app_info_downloads -> {
-                    ExpandableFilterChip(filter = filter, isSelected = isSelected)
-                }
+                )
             }
         }
     }
 }
+
+private const val SUGGESTIONS_DEBOUNCE_MS = 250L
+
+private const val FILTERED_PREFETCH_LIMIT = 100
 
 @PreviewWrapper(ThemePreviewProvider::class)
 @PreviewScreenSizes

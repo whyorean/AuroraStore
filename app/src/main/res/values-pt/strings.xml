@@ -156,7 +156,6 @@
     <string name="action_granted">Permitido</string>
     <string name="action_grant">Permitir</string>
     <string name="action_finish">Terminar</string>
-    <string name="action_filter_all">Tudo</string>
     <string name="action_export">Exportar</string>
     <string name="action_close">Fechar</string>
     <string name="action_clear">Limpar</string>
@@ -381,7 +380,6 @@
     <string name="permissions_required">Permissões requeridas</string>
     <string name="select_app_for_details">Selecione um aplicativo para obter mais detalhes</string>
     <string name="action_filter_no_ads">Sem anúncios</string>
-    <string name="action_filter_no_gms">Sem serviços de reprodução</string>
     <string name="action_retry">Tentar novamente</string>
     <string name="action_view_on_play">Ver na Play Store</string>
     <string name="microg_removed_auth_warning">micro G já não está instalado. Execute a configuração novamente para manter as coisas a funcionar sem problemas.</string>

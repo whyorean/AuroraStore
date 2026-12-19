@@ -34,7 +34,6 @@
     <string name="action_clear">지우기</string>
     <string name="action_close">닫기</string>
     <string name="action_export">내보내기</string>
-    <string name="action_filter_all">모두</string>
     <string name="action_filter_rating">평점</string>
     <string name="action_finish">마침</string>
     <string name="action_grant">승인</string>
@@ -367,7 +366,6 @@
     <string name="verification_failed">파일 검증 실패</string>
     <string name="select_app_for_details">앱을 선택하여 상세 정보 확인</string>
     <string name="action_filter_no_ads">광고 없음</string>
-    <string name="action_filter_no_gms">플레이 서비스 없음</string>
     <string name="loading">불러오는 중</string>
     <string name="page"><xliff:g id="number">%1$d</xliff:g>페이지</string>
     <string name="onboarding_gms_agreement">본인은 microG의 서비스 약관과 개인정보 보호정책을 확인하였으며 이에 동의함</string>

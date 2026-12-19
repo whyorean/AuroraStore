@@ -134,7 +134,6 @@
     <string name="action_grant">Povolit</string>
     <string name="action_finish">Dokončit</string>
     <string name="action_filter_rating">Hodnocení</string>
-    <string name="action_filter_all">Vše</string>
     <string name="action_export">Exportovat</string>
     <string name="action_close">Zavřít</string>
     <string name="action_clear">Vymazat</string>
@@ -373,7 +372,6 @@
     <string name="details_more_content_rating">Hodnocení obsahu</string>
     <string name="select_app_for_details">Vyberte aplikaci pro více podrobností</string>
     <string name="action_filter_no_ads">Bez reklam</string>
-    <string name="action_filter_no_gms">Bez Služeb Play</string>
     <string name="manual_download_version_error">Kód verze může obsahovat pouze čísla</string>
     <string name="preparing_to_install">Příprava na instalaci</string>
     <string name="permission_required">Vyžadováno oprávnění</string>

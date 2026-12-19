@@ -57,7 +57,6 @@
     <string name="details_no_permission">Fără permisiuni</string>
     <string name="action_clear">Elimină</string>
     <string name="action_close">Închide</string>
-    <string name="action_filter_all">Toate</string>
     <string name="action_installing">Se instalează</string>
     <string name="action_later">Mai târziu</string>
     <string name="action_join">Alătură-te</string>
@@ -369,7 +368,6 @@
     <string name="details_more_content_rating">Evaluare conținut</string>
     <string name="select_app_for_details">Selectează o aplicație pentru mai multe detalii</string>
     <string name="action_filter_no_ads">Fără publicitate</string>
-    <string name="action_filter_no_gms">Fără serviciile Play</string>
     <string name="manual_download_version_error">Codul versiunii poate conține doar cifre</string>
     <string name="preparing_to_install">Se pregătește instalarea</string>
     <string name="permission_required">Permisiune necesară</string>

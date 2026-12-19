@@ -114,7 +114,6 @@
     <string name="action_grant">Godkänn</string>
     <string name="action_finish">Avsluta</string>
     <string name="action_filter_rating">Betyg</string>
-    <string name="action_filter_all">Alla</string>
     <string name="action_export">Exportera</string>
     <string name="action_close">Stäng</string>
     <string name="action_clear">Rensa</string>
@@ -375,7 +374,6 @@
     <string name="verification_failed">Misslyckades med att verifiera nedladdade filer</string>
     <string name="select_app_for_details">Välj en app för mer detaljer</string>
     <string name="action_filter_no_ads">Ingen reklam</string>
-    <string name="action_filter_no_gms">Inga speltjänster</string>
     <string name="loading">Nedladdning pågår</string>
     <string name="page">Sida <xliff:g id="number">%1$d</xliff:g></string>
     <string name="action_retry">Försök igen</string>
