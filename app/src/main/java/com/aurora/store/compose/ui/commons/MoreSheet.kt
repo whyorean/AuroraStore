@@ -46,6 +46,7 @@ import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.aurora.store.R
+import com.aurora.store.compose.composable.WithTooltip
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.data.providers.AuthProvider
 import com.aurora.store.viewmodel.commons.MoreViewModel
@@ -206,11 +207,13 @@ private fun AccountHeader(viewModel: MoreViewModel, onNavigateToAccounts: () -> 
                 overflow = TextOverflow.Ellipsis
             )
         }
-        IconButton(onClick = onNavigateToAccounts) {
-            Icon(
-                painter = painterResource(R.drawable.ic_account_manager),
-                contentDescription = stringResource(R.string.manage_account)
-            )
+        WithTooltip(label = stringResource(R.string.manage_account)) {
+            IconButton(onClick = onNavigateToAccounts) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_account_manager),
+                    contentDescription = stringResource(R.string.manage_account)
+                )
+            }
         }
     }
 }

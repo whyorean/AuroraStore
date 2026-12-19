@@ -1077,7 +1077,8 @@ private fun ScreenContentApp(
             requiredPermissions = screen.requiredPermissions,
             onPermissionCallback = {
                 if (screen.requiredPermissions.all { isGranted(context, it) }) proceedInstall()
-            }
+            },
+            resumesWhenGranted = true
         )
 
         else -> {}

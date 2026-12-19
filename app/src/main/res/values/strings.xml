@@ -957,6 +957,11 @@
     <string name="verifying_downloads">Verifying downloads</string>
     <string name="permission_required">Permission required</string>
     <string name="permissions_required">Permissions required</string>
+    <plurals name="permission_gate_desc">
+        <item quantity="one">To go on, Aurora Store needs the permission below. Grant opens Android\'s settings: allow it there, then come back.</item>
+        <item quantity="other">To go on, Aurora Store needs the permissions below. Each Grant opens Android\'s settings: allow it there, then come back.</item>
+    </plurals>
+    <string name="permission_gate_resumes">Your download starts by itself once everything is allowed.</string>
     <plurals name="insufficient_storage_desc_multiple">
         <item quantity="one">%1$d app needs %2$s, but only %3$s is available.</item>
         <item quantity="other">%1$d apps need %2$s, but only %3$s is available.</item>

@@ -39,6 +39,7 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import com.aurora.store.R
 import com.aurora.store.compose.composable.ROW_ACTION_MIN_WIDTH
 import com.aurora.store.compose.composable.VersionChangeText
+import com.aurora.store.compose.composable.WithTooltip
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.data.model.DownloadStatus
 import com.aurora.store.data.room.download.Download
@@ -184,11 +185,13 @@ fun AppUpdateItem(
             }
         }
         if (onClick != null) {
-            IconButton(onClick = onClick) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_more_vert),
-                    contentDescription = optionsLabel
-                )
+            WithTooltip(label = stringResource(R.string.action_more_options)) {
+                IconButton(onClick = onClick) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_more_vert),
+                        contentDescription = optionsLabel
+                    )
+                }
             }
         }
     }

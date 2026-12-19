@@ -32,8 +32,6 @@ import com.aurora.store.compose.composable.ConsentHost
 import com.aurora.store.compose.composition.LocalAppMarkers
 import com.aurora.store.compose.composition.LocalMessenger
 import com.aurora.store.compose.composition.LocalNetworkStatus
-import com.aurora.store.compose.composition.LocalUI
-import com.aurora.store.compose.composition.UI
 import com.aurora.store.compose.composition.rememberMessenger
 import com.aurora.store.compose.navigation.NavDisplay
 import com.aurora.store.compose.navigation.NavigationToken.trustedScreen
@@ -50,7 +48,6 @@ import com.aurora.store.data.providers.withOfflineGrace
 import com.aurora.store.data.receiver.MigrationReceiver
 import com.aurora.store.data.windowPrivacy
 import com.aurora.store.util.AppLockAuthenticator
-import com.aurora.store.util.PackageUtil
 import com.aurora.store.util.Preferences
 import com.aurora.store.util.Preferences.PREFERENCE_APP_LOCK_ENABLED
 import com.aurora.store.util.save
@@ -84,11 +81,6 @@ class ComposeActivity : FragmentActivity() {
         intent.setExtrasClassLoader(Screen::class.java.classLoader)
 
         val startDestination = resolveStartDestination()
-
-        val localUI = when {
-            PackageUtil.isTv(this) -> UI.TV
-            else -> UI.DEFAULT
-        }
 
         Preferences.getPrefs(this)
             .registerOnSharedPreferenceChangeListener(appLockPreferenceListener)
@@ -167,7 +159,6 @@ class ComposeActivity : FragmentActivity() {
 
                 when (lockState) {
                     LockState.UNLOCKED -> CompositionLocalProvider(
-                        LocalUI provides localUI,
                         LocalNetworkStatus provides networkStatus,
                         LocalAppMarkers provides appMarkers,
                         LocalMessenger provides messenger

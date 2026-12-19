@@ -40,11 +40,13 @@ fun DispenserListItem(
         },
         trailing = {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = onCopy) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_file_copy),
-                        contentDescription = stringResource(R.string.dispenser_copy_address)
-                    )
+                WithTooltip(label = stringResource(R.string.dispenser_copy_address)) {
+                    IconButton(onClick = onCopy) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_file_copy),
+                            contentDescription = stringResource(R.string.dispenser_copy_address)
+                        )
+                    }
                 }
                 val host = remember(url) { url.toHttpUrlOrNull()?.host ?: url }
                 val label = stringResource(R.string.remove_named, host)

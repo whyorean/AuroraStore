@@ -36,6 +36,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import com.aurora.extensions.isQAndAbove
 import com.aurora.store.R
+import com.aurora.store.compose.composable.WithTooltip
 import com.aurora.store.compose.preview.ThemePreviewProvider
 
 private const val TAG = "OfflineBanner"
@@ -78,11 +79,13 @@ fun OfflineBanner(modifier: Modifier = Modifier, onDismiss: () -> Unit = {}) {
             TextButton(onClick = { context.openConnectivitySettings() }) {
                 Text(stringResource(R.string.action_network_settings))
             }
-            IconButton(onClick = onDismiss) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_cancel),
-                    contentDescription = stringResource(R.string.action_dismiss)
-                )
+            WithTooltip(label = stringResource(R.string.action_dismiss)) {
+                IconButton(onClick = onDismiss) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_cancel),
+                        contentDescription = stringResource(R.string.action_dismiss)
+                    )
+                }
             }
         }
     }

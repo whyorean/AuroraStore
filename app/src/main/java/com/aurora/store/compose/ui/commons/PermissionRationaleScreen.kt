@@ -6,13 +6,19 @@
 
 package com.aurora.store.compose.ui.commons
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.WindowAdaptiveInfo
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
@@ -37,6 +43,7 @@ import kotlin.random.Random
 fun PermissionRationaleScreen(
     requiredPermissions: Set<PermissionType> = emptySet(),
     onPermissionCallback: (type: PermissionType) -> Unit = {},
+    resumesWhenGranted: Boolean = false,
     viewModel: PermissionRationaleViewModel = hiltViewModel()
 ) {
     val permissions by viewModel.permissions.collectAsStateWithLifecycle()
@@ -46,6 +53,7 @@ fun PermissionRationaleScreen(
 
     ScreenContent(
         isReview = isReview,
+        resumesWhenGranted = resumesWhenGranted,
         permissions = permissions
             .filter { it.type in requiredPermissions }
             .map { permission -> if (isReview) permission else permission.copy(optional = false) },
@@ -59,6 +67,7 @@ fun PermissionRationaleScreen(
 @Composable
 private fun ScreenContent(
     isReview: Boolean = false,
+    resumesWhenGranted: Boolean = false,
     permissions: List<Permission> = emptyList(),
     onPermissionCallback: (type: PermissionType) -> Unit = {},
     windowAdaptiveInfo: WindowAdaptiveInfo = currentWindowAdaptiveInfoV2()
@@ -81,8 +90,33 @@ private fun ScreenContent(
         PermissionList(
             modifier = Modifier.padding(paddingValues),
             permissions = permissions,
-            onPermissionCallback = onPermissionCallback
+            onPermissionCallback = onPermissionCallback,
+            header = if (isReview) {
+                null
+            } else {
+                { GateExplanation(count = permissions.size, resumes = resumesWhenGranted) }
+            }
         )
+    }
+}
+
+@Composable
+private fun GateExplanation(count: Int, resumes: Boolean) {
+    Column(
+        modifier = Modifier.padding(dimensionResource(R.dimen.spacing_medium)),
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
+    ) {
+        Text(
+            text = pluralStringResource(R.plurals.permission_gate_desc, count),
+            style = MaterialTheme.typography.bodyLarge
+        )
+        if (resumes) {
+            Text(
+                text = stringResource(R.string.permission_gate_resumes),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
     }
 }
 

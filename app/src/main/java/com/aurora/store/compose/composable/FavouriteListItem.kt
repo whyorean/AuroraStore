@@ -142,17 +142,19 @@ fun FavouriteListItem(
                             tint = colorGreen
                         )
                     }
-                    IconButton(
-                        onClick = {
-                            haptics.performHapticFeedback(HapticFeedbackType.ToggleOff)
-                            triggerRemove()
+                    WithTooltip(label = stringResource(R.string.action_unfavourite)) {
+                        IconButton(
+                            onClick = {
+                                haptics.performHapticFeedback(HapticFeedbackType.ToggleOff)
+                                triggerRemove()
+                            }
+                        ) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_favorite_checked),
+                                contentDescription = stringResource(R.string.action_unfavourite),
+                                tint = colorRed
+                            )
                         }
-                    ) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_favorite_checked),
-                            contentDescription = stringResource(R.string.action_unfavourite),
-                            tint = colorRed
-                        )
                     }
                 }
             }

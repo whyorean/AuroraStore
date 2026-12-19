@@ -54,9 +54,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
@@ -91,6 +91,7 @@ import com.aurora.store.compose.composable.TooltipIconButton
 import com.aurora.store.compose.composable.app.LargeAppListItem
 import com.aurora.store.compose.composable.appKey
 import com.aurora.store.compose.composable.pagingFooter
+import com.aurora.store.compose.composable.searchFieldFocus
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
@@ -216,15 +217,11 @@ private fun ScreenContent(
 
     @Composable
     fun SearchBar() {
+        val inputModeManager = LocalInputModeManager.current
         val inputField = @Composable {
             SearchBarDefaults.InputField(
-                // Only allow focus while expanded. Otherwise the collapsed field
-                // grabs focus whenever it is restored (returning from details,
-                // dismissing the popup on Android 8, ...) and the search bar
-                // reopens on its own. Tapping still expands via click detection.
-                modifier = Modifier.focusProperties {
-                    canFocus = searchBarState.targetValue == SearchBarValue.Expanded
-                },
+                // Restored focus mustn't reopen it; Tab and D-pad must still get in
+                modifier = Modifier.searchFieldFocus(searchBarState, inputModeManager),
                 searchBarState = searchBarState,
                 textFieldState = textFieldState,
                 onSearch = { query -> onRequestSearch(query) },

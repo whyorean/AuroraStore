@@ -9,6 +9,8 @@ import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.focusGroup
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -34,6 +36,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
@@ -390,64 +393,76 @@ fun MainScreen(
                     .weight(1f)
                     .fillMaxWidth()
             ) { page ->
-                when (MainTab.entries[page]) {
-                    MainTab.APPS -> AppsGamesScreen(
-                        pageType = 0,
-                        onNavigateTo = onNavigateTo
-                    )
-                    MainTab.GAMES -> AppsGamesScreen(
-                        pageType = 1,
-                        onNavigateTo = ::handleNavigation
-                    )
-                    MainTab.UPDATES -> {
-                        UpdatesScreen(
-                            viewModel = updatesViewModel,
-                            onNavigateTo = ::handleNavigation,
-                            onRequestUpdate = { update -> requestUpdate(UpdateRequest(update)) },
-                            onRequestUpdateAll = { requested ->
-                                val refusals = updatesViewModel.refusals.value
-                                val (refused, selectedUpdates) = requested.partition {
-                                    it.refusalIn(refusals) != null
-                                }
-                                val skipped = mutableListOf<String>()
-                                if (refused.isNotEmpty()) {
-                                    skipped += resources.getQuantityString(
-                                        R.plurals.updates_skipped_refused,
-                                        refused.size,
-                                        refused.size
-                                    )
-                                }
-                                val needsObb = selectedUpdates.any {
-                                    it.fileList.requiresObbDir()
-                                }
-                                if (needsObb && !context.canWriteObbs()) {
-                                    onNavigateTo(
-                                        Destination.PermissionRationale(obbPermissions)
-                                    )
-                                } else {
-                                    val (heldBack, toUpdate) = selectedUpdates.partition {
-                                        warnPermissions && it.newPermissions.isNotEmpty()
+                // The other tabs stay composed so each keeps its place, but out of reach: Tab, arrow
+                // keys and TalkBack would otherwise go into tabs that aren't showing
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .then(
+                            if (page == pagerState.currentPage) Modifier else Modifier.hiddenTab()
+                        )
+                ) {
+                    when (MainTab.entries[page]) {
+                        MainTab.APPS -> AppsGamesScreen(
+                            pageType = 0,
+                            onNavigateTo = onNavigateTo
+                        )
+                        MainTab.GAMES -> AppsGamesScreen(
+                            pageType = 1,
+                            onNavigateTo = ::handleNavigation
+                        )
+                        MainTab.UPDATES -> {
+                            UpdatesScreen(
+                                viewModel = updatesViewModel,
+                                onNavigateTo = ::handleNavigation,
+                                onRequestUpdate = { update ->
+                                    requestUpdate(UpdateRequest(update))
+                                },
+                                onRequestUpdateAll = { requested ->
+                                    val refusals = updatesViewModel.refusals.value
+                                    val (refused, selectedUpdates) = requested.partition {
+                                        it.refusalIn(refusals) != null
                                     }
-                                    if (heldBack.isNotEmpty()) {
+                                    val skipped = mutableListOf<String>()
+                                    if (refused.isNotEmpty()) {
                                         skipped += resources.getQuantityString(
-                                            R.plurals.updates_skipped_new_permissions,
-                                            heldBack.size,
-                                            heldBack.size
+                                            R.plurals.updates_skipped_refused,
+                                            refused.size,
+                                            refused.size
                                         )
                                     }
-                                    updatesViewModel.downloadAll(toUpdate)
-                                }
-                                if (skipped.isNotEmpty()) {
-                                    messenger.show(skipped.joinToString("\n"))
-                                }
-                            },
-                            onCancelUpdate = ::cancelUpdate,
-                            onCancelAll = { packageNames ->
-                                packageNames.forEach { checkingJobs.remove(it)?.cancel() }
-                                updatesViewModel.cancelDownloads(packageNames)
-                            },
-                            checkingPackages = checkingJobs.keys
-                        )
+                                    val needsObb = selectedUpdates.any {
+                                        it.fileList.requiresObbDir()
+                                    }
+                                    if (needsObb && !context.canWriteObbs()) {
+                                        onNavigateTo(
+                                            Destination.PermissionRationale(obbPermissions)
+                                        )
+                                    } else {
+                                        val (heldBack, toUpdate) = selectedUpdates.partition {
+                                            warnPermissions && it.newPermissions.isNotEmpty()
+                                        }
+                                        if (heldBack.isNotEmpty()) {
+                                            skipped += resources.getQuantityString(
+                                                R.plurals.updates_skipped_new_permissions,
+                                                heldBack.size,
+                                                heldBack.size
+                                            )
+                                        }
+                                        updatesViewModel.downloadAll(toUpdate)
+                                    }
+                                    if (skipped.isNotEmpty()) {
+                                        messenger.show(skipped.joinToString("\n"))
+                                    }
+                                },
+                                onCancelUpdate = ::cancelUpdate,
+                                onCancelAll = { packageNames ->
+                                    packageNames.forEach { checkingJobs.remove(it)?.cancel() }
+                                    updatesViewModel.cancelDownloads(packageNames)
+                                },
+                                checkingPackages = checkingJobs.keys
+                            )
+                        }
                     }
                 }
             }
@@ -492,3 +507,8 @@ fun MainScreen(
 }
 
 private data class UpdateRequest(val update: Update, val accountId: String? = null)
+
+private fun Modifier.hiddenTab(): Modifier = this
+    .clearAndSetSemantics {}
+    .focusProperties { onEnter = { cancelFocusChange() } }
+    .focusGroup()

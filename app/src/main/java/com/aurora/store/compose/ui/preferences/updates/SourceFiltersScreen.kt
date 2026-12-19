@@ -41,6 +41,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.aurora.store.R
 import com.aurora.store.compose.composable.SwitchListItem
 import com.aurora.store.compose.composable.TopAppBar
+import com.aurora.store.compose.composable.WithTooltip
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.util.Preferences
 import com.aurora.store.util.Preferences.PREFERENCE_FILTER_AURORA_ONLY
@@ -150,20 +151,22 @@ private fun ScreenContent(onCheckUpdatesNow: () -> Unit = {}) {
                             )
                         },
                         trailingContent = {
-                            IconButton(
-                                enabled = !auroraOnly,
-                                onClick = {
-                                    installers = installers - name
-                                    context.save(PREFERENCE_FILTER_INSTALLERS, installers)
-                                    changed = true
-                                }
-                            ) {
-                                Icon(
-                                    painter = painterResource(R.drawable.ic_delete_forever),
-                                    contentDescription = stringResource(
-                                        R.string.source_filters_remove
+                            WithTooltip(label = stringResource(R.string.source_filters_remove)) {
+                                IconButton(
+                                    enabled = !auroraOnly,
+                                    onClick = {
+                                        installers = installers - name
+                                        context.save(PREFERENCE_FILTER_INSTALLERS, installers)
+                                        changed = true
+                                    }
+                                ) {
+                                    Icon(
+                                        painter = painterResource(R.drawable.ic_delete_forever),
+                                        contentDescription = stringResource(
+                                            R.string.source_filters_remove
+                                        )
                                     )
-                                )
+                                }
                             }
                         }
                     )

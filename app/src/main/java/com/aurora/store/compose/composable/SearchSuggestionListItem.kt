@@ -54,14 +54,18 @@ fun SearchSuggestionListItem(
             )
         },
         trailing = {
-            IconButton(onClick = { onAction(searchSuggestion.title) }) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_search_append),
-                    contentDescription = stringResource(
-                        R.string.action_edit_suggestion,
-                        searchSuggestion.title
+            WithTooltip(
+                label = stringResource(R.string.action_edit_suggestion, searchSuggestion.title)
+            ) {
+                IconButton(onClick = { onAction(searchSuggestion.title) }) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_search_append),
+                        contentDescription = stringResource(
+                            R.string.action_edit_suggestion,
+                            searchSuggestion.title
+                        )
                     )
-                )
+                }
             }
         }
     )

@@ -56,6 +56,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.store.R
 import com.aurora.store.compose.composable.SectionHeader
 import com.aurora.store.compose.composable.TopAppBar
+import com.aurora.store.compose.composable.WithTooltip
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.viewmodel.preferences.LanguageViewModel
 import java.util.Locale
@@ -135,11 +136,13 @@ fun LanguagePreferenceScreen(
                     },
                     trailingIcon = {
                         if (query.isNotEmpty()) {
-                            IconButton(onClick = { viewModel.search("") }) {
-                                Icon(
-                                    painter = painterResource(R.drawable.ic_cancel),
-                                    contentDescription = stringResource(R.string.action_clear)
-                                )
+                            WithTooltip(label = stringResource(R.string.action_clear)) {
+                                IconButton(onClick = { viewModel.search("") }) {
+                                    Icon(
+                                        painter = painterResource(R.drawable.ic_cancel),
+                                        contentDescription = stringResource(R.string.action_clear)
+                                    )
+                                }
                             }
                         }
                     },
@@ -237,13 +240,15 @@ fun LanguagePreferenceScreen(
                         },
                         trailingContent = if (languages.size > 1) {
                             {
-                                IconButton(onClick = { viewModel.remove(locale) }) {
-                                    Icon(
-                                        painter = painterResource(R.drawable.ic_cancel),
-                                        contentDescription = stringResource(
-                                            R.string.language_remove
+                                WithTooltip(label = stringResource(R.string.language_remove)) {
+                                    IconButton(onClick = { viewModel.remove(locale) }) {
+                                        Icon(
+                                            painter = painterResource(R.drawable.ic_cancel),
+                                            contentDescription = stringResource(
+                                                R.string.language_remove
+                                            )
                                         )
-                                    )
+                                    }
                                 }
                             }
                         } else {
