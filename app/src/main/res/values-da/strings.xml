@@ -222,7 +222,6 @@
     <string name="check_updates">Søg efter opdateringer</string>
     <string name="access_denied_using_vpn">Adgang nægtet! Bruger du VPN eller Tor?</string>
     <string name="bad_request">Intern fejl! Prøv venligst igen senere</string>
-    <string name="title_more">Mere</string>
     <string name="manage_account">Administrer din konto</string>
     <string name="toast_fav_import_failed">Kunne ikke importere favoritter!</string>
     <string name="toast_fav_export_failed">Kunne ikke eksportere favoritter!</string>

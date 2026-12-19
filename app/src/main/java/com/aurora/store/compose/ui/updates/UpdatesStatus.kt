@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -35,6 +34,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import com.aurora.store.R
+import com.aurora.store.compose.composable.TooltipIconButton
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.data.model.UpdatesNotice
 import kotlinx.coroutines.delay
@@ -82,12 +82,12 @@ fun UpdatesStatusRow(
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
-        IconButton(onClick = onCheckNow, enabled = !checking) {
-            Icon(
-                painter = painterResource(R.drawable.ic_refresh),
-                contentDescription = stringResource(R.string.check_updates)
-            )
-        }
+        TooltipIconButton(
+            painter = painterResource(R.drawable.ic_refresh),
+            label = stringResource(R.string.check_updates),
+            onClick = onCheckNow,
+            enabled = !checking
+        )
     }
 }
 

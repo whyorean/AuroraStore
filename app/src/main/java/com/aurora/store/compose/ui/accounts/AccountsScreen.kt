@@ -26,7 +26,6 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
@@ -61,6 +60,7 @@ import com.aurora.store.BuildConfig
 import com.aurora.store.R
 import com.aurora.store.compose.composable.AccountListItem
 import com.aurora.store.compose.composable.SectionHeader
+import com.aurora.store.compose.composable.TooltipIconButton
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composition.LocalMessenger
 import com.aurora.store.compose.composition.MessengerHost
@@ -435,12 +435,11 @@ private fun OverflowMenu(onRefreshAll: () -> Unit) {
     )
 
     Box {
-        IconButton(onClick = { expanded = true }) {
-            Icon(
-                painter = painterResource(R.drawable.ic_more_vert),
-                contentDescription = stringResource(R.string.menu)
-            )
-        }
+        TooltipIconButton(
+            painter = painterResource(R.drawable.ic_more_vert),
+            label = stringResource(R.string.menu),
+            onClick = { expanded = true }
+        )
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             DropdownMenuItem(
                 text = { Text(text = stringResource(R.string.account_refresh_all)) },

@@ -36,6 +36,7 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import coil3.compose.AsyncImage
@@ -43,6 +44,7 @@ import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.aurora.store.R
 import com.aurora.store.compose.navigation.Destination
+import com.aurora.store.data.providers.AuthProvider
 import com.aurora.store.viewmodel.commons.MoreViewModel
 
 private data class MoreItem(
@@ -59,7 +61,7 @@ fun MoreSheet(
     viewModel: MoreViewModel = hiltViewModel()
 ) {
     val mainItems = listOf(
-        MoreItem(R.string.title_apps_games, R.drawable.ic_apps) {
+        MoreItem(R.string.title_apps_games, R.drawable.ic_installed_apps) {
             onNavigateTo(Destination.Installed)
         },
         MoreItem(R.string.title_blacklist_manager, R.drawable.ic_blacklist) {
@@ -151,7 +153,6 @@ fun MoreSheet(
 
 @Composable
 private fun AccountHeader(viewModel: MoreViewModel, onNavigateToAccounts: () -> Unit) {
-    val context = LocalContext.current
     val isAnonymous = viewModel.authProvider.isAnonymous
 
     Row(
@@ -160,18 +161,7 @@ private fun AccountHeader(viewModel: MoreViewModel, onNavigateToAccounts: () -> 
             .padding(dimensionResource(R.dimen.spacing_large)),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        AsyncImage(
-            model = ImageRequest.Builder(context)
-                .data(viewModel.authProvider.authData?.userProfile?.artwork?.url)
-                .crossfade(true)
-                .build(),
-            contentDescription = null,
-            placeholder = painterResource(R.drawable.ic_account),
-            contentScale = ContentScale.Crop,
-            modifier = Modifier
-                .requiredSize(40.dp)
-                .clip(CircleShape)
-        )
+        AccountAvatar(authProvider = viewModel.authProvider, size = 40.dp)
         Column(
             modifier = Modifier
                 .weight(1f)
@@ -207,4 +197,37 @@ private fun AccountHeader(viewModel: MoreViewModel, onNavigateToAccounts: () -> 
             )
         }
     }
+}
+
+@Composable
+fun AccountAvatar(
+    authProvider: AuthProvider,
+    modifier: Modifier = Modifier,
+    size: Dp = 24.dp,
+    contentDescription: String? = null
+) {
+    val pictureUrl = authProvider.authData?.userProfile?.artwork?.url
+        ?.takeUnless { authProvider.isAnonymous || it.isBlank() }
+    val person = painterResource(R.drawable.ic_account)
+    if (pictureUrl == null) {
+        Icon(
+            painter = person,
+            contentDescription = contentDescription,
+            modifier = modifier.requiredSize(size)
+        )
+        return
+    }
+    AsyncImage(
+        model = ImageRequest.Builder(LocalContext.current)
+            .data(pictureUrl)
+            .crossfade(true)
+            .build(),
+        contentDescription = contentDescription,
+        placeholder = person,
+        error = person,
+        contentScale = ContentScale.Crop,
+        modifier = modifier
+            .requiredSize(size)
+            .clip(CircleShape)
+    )
 }

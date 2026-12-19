@@ -250,7 +250,6 @@
     <string name="services_installer_subtitle">Programme d’installation pour les installations en arrière-plan</string>
     <string name="am_installer_subtitle">Gestionnaire de paquet complet à code ouvert</string>
     <string name="am_installer_desc">« App Manager » est requis, le mode adb/superutilisateur est nécessaire pour l’installation si l’optimisation miui est activée</string>
-    <string name="title_more">Plus</string>
     <string name="manage_account">Gérer mon compte</string>
     <string name="about_wiki_title">Wiki</string>
     <string name="about_wiki_summary">Trouvez des réponses dans la foire aux questions, des pistes de résolution de problèmes et plus encore</string>

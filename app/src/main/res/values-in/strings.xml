@@ -222,7 +222,6 @@
     <string name="pref_updates_auto_off">Jangan perbarui otomatis aplikasi</string>
     <string name="pref_updates_auto_notify">Periksa &amp; beri tahu apabila tersedia pembaruan</string>
     <string name="pref_updates_auto_install">Periksa &amp; pasang pembaruan yang tersedia secara otomatis</string>
-    <string name="title_more">Selengkapnya</string>
     <string name="about_wiki_summary">Temukan jawaban atas pertanyaan yang sering diajukan (F.A.Q.), langkah-langkah pemecahan masalah dan lainnya</string>
     <string name="about_wiki_title">Wiki</string>
     <string name="download_clear_finished">Hapus yang sudah selesai</string>

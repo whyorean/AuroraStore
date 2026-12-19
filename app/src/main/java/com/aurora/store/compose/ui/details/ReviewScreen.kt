@@ -40,6 +40,7 @@ import androidx.paging.PagingData
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
 import com.aurora.extensions.adaptiveNavigationIcon
+import com.aurora.extensions.adaptiveNavigationLabel
 import com.aurora.extensions.emptyPagingItems
 import com.aurora.extensions.isWindowCompact
 import com.aurora.gplayapi.model.Review
@@ -99,7 +100,8 @@ private fun ScreenContent(
             Column {
                 TopAppBar(
                     title = topAppBarTitle,
-                    navigationIcon = windowAdaptiveInfo.adaptiveNavigationIcon
+                    navigationIcon = windowAdaptiveInfo.adaptiveNavigationIcon,
+                    navigationLabel = windowAdaptiveInfo.adaptiveNavigationLabel
                 )
                 FilterHeader(selected = filter, onClick = onFilter)
             }

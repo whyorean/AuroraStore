@@ -248,7 +248,6 @@
     <string name="disclaimer_subtitle">जवाबदेही और जिम्मेदारी</string>
     <string name="source_code_subtitle">जानिए अंदर क्या है</string>
     <string name="privacy_policy_title">गोपनीयता नीति</string>
-    <string name="title_more">अधिक</string>
     <string name="manage_account">अपना खाता प्रबंधित करें</string>
     <string name="pref_clear_device_owner_title">डिवाइस स्वामी हटाएं</string>
     <string name="pref_clear_device_owner_summary">ऑरोरा स्टोर को डिवाइस स्वामी ऐप के रूप में हटाता है</string>

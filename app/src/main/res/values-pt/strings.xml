@@ -248,7 +248,6 @@
     <string name="root_installer_subtitle">Instalador baseado em shell usando permissões de root</string>
     <string name="root_installer_desc">Requer privilégios de root / superutilizador, suporta todas as versões do Android.</string>
     <string name="native_installer_subtitle">Instalador baseado em intenções, disponível em todos os dispositivos</string>
-    <string name="title_more">Mais</string>
     <string name="manage_account">Gerir a sua conta</string>
     <string name="pref_clear_device_owner_title">Limpar o proprietário do dispositivo</string>
     <string name="pref_clear_device_owner_summary">Remove a Aurora Store como a aplicação do proprietário do dispositivo</string>

@@ -246,7 +246,6 @@
     <string name="shizuku_installer_desc">Απαιτεί Shizuku ή Sui, πρέπει να ρυθμιστεί και να χορηγηθεί άδεια</string>
     <string name="root_installer_subtitle">Εγκαταστάτης με βάση το Shell που χρησιμοποιεί δικαιώματα root</string>
     <string name="manage_account">Διαχείριση λογαριασμού</string>
-    <string name="title_more">Περισσότερα</string>
     <string name="source_code_title">Πηγαίος κώδικας</string>
     <string name="source_code_subtitle">Μάθετε τι υπάρχει μέσα</string>
     <string name="am_installer_desc">Απαιτεί App Manager, χρειάζεται λειτουργία adb/root για την εγκατάσταση όταν η βελτιστοποίηση miui είναι ενεργοποιημένη</string>

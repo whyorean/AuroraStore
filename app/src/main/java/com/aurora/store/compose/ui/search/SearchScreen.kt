@@ -28,7 +28,6 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExpandedDockedSearchBar
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.SearchBarValue
@@ -73,6 +72,7 @@ import com.aurora.store.compose.composable.ContainedLoadingIndicator
 import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.ScrollHint
 import com.aurora.store.compose.composable.SearchSuggestionListItem
+import com.aurora.store.compose.composable.TooltipIconButton
 import com.aurora.store.compose.composable.app.LargeAppListItem
 import com.aurora.store.compose.composable.appKey
 import com.aurora.store.compose.composable.pagingFooter
@@ -191,21 +191,19 @@ private fun ScreenContent(
                     )
                 },
                 leadingIcon = {
-                    IconButton(onClick = { activity?.onBackPressedDispatcher?.onBackPressed() }) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_arrow_back),
-                            contentDescription = stringResource(R.string.action_back)
-                        )
-                    }
+                    TooltipIconButton(
+                        painter = painterResource(R.drawable.ic_arrow_back),
+                        label = stringResource(R.string.action_back),
+                        onClick = { activity?.onBackPressedDispatcher?.onBackPressed() }
+                    )
                 },
                 trailingIcon = {
                     if (textFieldState.text.isNotBlank()) {
-                        IconButton(onClick = { textFieldState.clearText() }) {
-                            Icon(
-                                painter = painterResource(R.drawable.ic_cancel),
-                                contentDescription = stringResource(R.string.action_clear)
-                            )
-                        }
+                        TooltipIconButton(
+                            painter = painterResource(R.drawable.ic_cancel),
+                            label = stringResource(R.string.action_clear),
+                            onClick = { textFieldState.clearText() }
+                        )
                     }
                 }
             )

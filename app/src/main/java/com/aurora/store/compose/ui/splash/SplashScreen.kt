@@ -24,8 +24,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -58,6 +56,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.store.BuildConfig
 import com.aurora.store.R
+import com.aurora.store.compose.composable.TooltipIconButton
 import com.aurora.store.compose.composition.LocalNetworkStatus
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.data.model.AuthState
@@ -168,18 +167,16 @@ fun SplashScreen(
             TopAppBar(
                 title = {},
                 actions = {
-                    IconButton(onClick = { onNavigateTo(Destination.Settings) }) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_menu_settings),
-                            contentDescription = stringResource(R.string.title_settings)
-                        )
-                    }
-                    IconButton(onClick = { onNavigateTo(Destination.About) }) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_menu_about),
-                            contentDescription = stringResource(R.string.title_about)
-                        )
-                    }
+                    TooltipIconButton(
+                        painter = painterResource(R.drawable.ic_menu_settings),
+                        label = stringResource(R.string.title_settings),
+                        onClick = { onNavigateTo(Destination.Settings) }
+                    )
+                    TooltipIconButton(
+                        painter = painterResource(R.drawable.ic_menu_about),
+                        label = stringResource(R.string.title_about),
+                        onClick = { onNavigateTo(Destination.About) }
+                    )
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = Color.Transparent,

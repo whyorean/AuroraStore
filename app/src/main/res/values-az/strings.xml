@@ -281,7 +281,6 @@
     <string name="root_installer_subtitle">Root icazələrin işlədən Shell əsaslı quraşdırıcı</string>
     <string name="services_installer_desc">Aurora Xidmətlərini icazəli sistem tətbiqi kimi quraşdırmağı tələb edir</string>
     <string name="toast_fav_import_failed">Sevimliləri idxal etmək alınmadı!</string>
-    <string name="title_more">Daha çox</string>
     <string name="native_installer_desc">Android 4.4-dən aşağı işləyən cihazlar üçün daha uyğundur</string>
     <string name="manual_download_hint">Yükləmək istədiyiniz versiya kodunu qoyun</string>
     <string name="privacy_policy_title">Məxfilik siyasəti</string>

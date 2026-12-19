@@ -5,6 +5,7 @@
 
 package com.aurora.store.compose.ui.main
 
+import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
@@ -19,7 +20,6 @@ import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
@@ -37,7 +37,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.extensions.canWriteObbs
@@ -45,6 +47,7 @@ import com.aurora.extensions.requiresObbDir
 import com.aurora.store.R
 import com.aurora.store.compose.composable.InsufficientStorageDialog
 import com.aurora.store.compose.composable.PermissionUpdateWarningDialog
+import com.aurora.store.compose.composable.TooltipIconButton
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.TrackerUpdateWarningDialog
 import com.aurora.store.compose.composition.LocalMessenger
@@ -52,6 +55,7 @@ import com.aurora.store.compose.composition.LocalNetworkStatus
 import com.aurora.store.compose.composition.MessengerHost
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.ui.apps.AppsGamesScreen
+import com.aurora.store.compose.ui.commons.AccountAvatar
 import com.aurora.store.compose.ui.commons.MoreSheet
 import com.aurora.store.compose.ui.commons.OfflineBanner
 import com.aurora.store.compose.ui.sheets.AppUpdateSheet
@@ -68,6 +72,7 @@ import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_WARN_PERMISSIONS
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_WARN_TRACKERS
 import com.aurora.store.util.StorageUtil
 import com.aurora.store.viewmodel.all.UpdatesViewModel
+import com.aurora.store.viewmodel.commons.MoreViewModel
 import com.aurora.store.viewmodel.notifications.NotificationsViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -92,6 +97,7 @@ fun MainScreen(
     initialTab: Int = 0,
     updatesViewModel: UpdatesViewModel = hiltViewModel(),
     notificationsViewModel: NotificationsViewModel = hiltViewModel(),
+    moreViewModel: MoreViewModel = hiltViewModel(),
     onNavigateTo: (Destination) -> Unit = {}
 ) {
     val context = LocalContext.current
@@ -102,6 +108,7 @@ fun MainScreen(
     val updateCount = updateGroups?.installableCount ?: 0
     val notificationCount by notificationsViewModel.unreadCount.collectAsStateWithLifecycle()
     val downloads by updatesViewModel.downloadsList.collectAsStateWithLifecycle()
+    val activeDownloads = downloads.count { !it.isFinished }
 
     val coroutineScope = rememberCoroutineScope()
     val pagerState = rememberPagerState(
@@ -114,6 +121,10 @@ fun MainScreen(
     }
 
     var showMoreSheet by remember { mutableStateOf(false) }
+
+    BackHandler(enabled = pagerState.currentPage != 0) {
+        coroutineScope.launch { pagerState.animateScrollToPage(0) }
+    }
 
     var offlineBannerDismissed by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(networkStatus) {
@@ -194,6 +205,7 @@ fun MainScreen(
 
     if (showMoreSheet) {
         MoreSheet(
+            viewModel = moreViewModel,
             onDismiss = { showMoreSheet = false },
             onNavigateTo = { destination ->
                 showMoreSheet = false
@@ -217,31 +229,70 @@ fun MainScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = stringResource(MainTab.entries[pagerState.currentPage].labelRes),
+                title = stringResource(R.string.app_name),
                 showNavigationIcon = false,
                 actions = {
-                    IconButton(onClick = { onNavigateTo(Destination.Notifications) }) {
+                    TooltipIconButton(
+                        label = stringResource(R.string.title_notifications),
+                        onClick = { onNavigateTo(Destination.Notifications) }
+                    ) {
                         BadgedBox(
                             badge = {
-                                if (notificationCount > 0) Badge { Text("$notificationCount") }
+                                if (notificationCount > 0) {
+                                    Badge(modifier = Modifier.clearAndSetSemantics {}) {
+                                        Text("$notificationCount")
+                                    }
+                                }
                             }
                         ) {
                             Icon(
                                 painter = painterResource(R.drawable.ic_notifications),
-                                contentDescription = stringResource(R.string.title_notifications)
+                                contentDescription = if (notificationCount > 0) {
+                                    pluralStringResource(
+                                        R.plurals.notifications_unread,
+                                        notificationCount,
+                                        notificationCount
+                                    )
+                                } else {
+                                    stringResource(R.string.title_notifications)
+                                }
                             )
                         }
                     }
-                    IconButton(onClick = { onNavigateTo(Destination.Downloads) }) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_download_manager),
-                            contentDescription = stringResource(R.string.title_download_manager)
-                        )
+                    TooltipIconButton(
+                        label = stringResource(R.string.title_download_manager),
+                        onClick = { onNavigateTo(Destination.Downloads) }
+                    ) {
+                        BadgedBox(
+                            badge = {
+                                if (activeDownloads > 0) {
+                                    Badge(modifier = Modifier.clearAndSetSemantics {}) {
+                                        Text("$activeDownloads")
+                                    }
+                                }
+                            }
+                        ) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_download_manager),
+                                contentDescription = if (activeDownloads > 0) {
+                                    pluralStringResource(
+                                        R.plurals.downloads_in_progress,
+                                        activeDownloads,
+                                        activeDownloads
+                                    )
+                                } else {
+                                    stringResource(R.string.title_download_manager)
+                                }
+                            )
+                        }
                     }
-                    IconButton(onClick = { showMoreSheet = true }) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_settings_account),
-                            contentDescription = stringResource(R.string.title_more)
+                    TooltipIconButton(
+                        label = stringResource(R.string.title_account_and_more),
+                        onClick = { showMoreSheet = true }
+                    ) {
+                        AccountAvatar(
+                            authProvider = moreViewModel.authProvider,
+                            contentDescription = stringResource(R.string.title_account_and_more)
                         )
                     }
                 }

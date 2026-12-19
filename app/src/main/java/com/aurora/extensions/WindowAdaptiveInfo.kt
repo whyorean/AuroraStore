@@ -9,6 +9,7 @@ import androidx.compose.material3.adaptive.WindowAdaptiveInfo
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.window.core.layout.WindowSizeClass
 import com.aurora.store.R
 
@@ -27,4 +28,11 @@ val WindowAdaptiveInfo.adaptiveNavigationIcon: Painter
     get() = when {
         isWindowCompact -> painterResource(R.drawable.ic_arrow_back)
         else -> painterResource(R.drawable.ic_cancel)
+    }
+
+val WindowAdaptiveInfo.adaptiveNavigationLabel: String
+    @Composable
+    get() = when {
+        isWindowCompact -> stringResource(R.string.action_back)
+        else -> stringResource(R.string.action_close)
     }

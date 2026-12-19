@@ -9,8 +9,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -30,6 +28,7 @@ import com.aurora.store.compose.preview.ThemePreviewProvider
  * @param modifier The modifier to be applied to the composable
  * @param title Title of the screen
  * @param navigationIcon Icon for the navigation button
+ * @param navigationLabel What the navigation button does, for its tooltip and TalkBack
  * @param showNavigationIcon Whether to show the navigation (back) icon button
  * @param actions Actions to display on the top app bar (for e.g. menu)
  */
@@ -38,6 +37,7 @@ fun TopAppBar(
     modifier: Modifier = Modifier,
     title: String? = null,
     navigationIcon: Painter = painterResource(R.drawable.ic_arrow_back),
+    navigationLabel: String = stringResource(R.string.action_back),
     showNavigationIcon: Boolean = true,
     windowInsets: WindowInsets = TopAppBarDefaults.windowInsets,
     actions: @Composable (RowScope.() -> Unit) = {}
@@ -50,12 +50,11 @@ fun TopAppBar(
         },
         navigationIcon = {
             if (showNavigationIcon) {
-                IconButton(onClick = { activity?.onBackPressedDispatcher?.onBackPressed() }) {
-                    Icon(
-                        painter = navigationIcon,
-                        contentDescription = stringResource(R.string.action_back)
-                    )
-                }
+                TooltipIconButton(
+                    painter = navigationIcon,
+                    label = navigationLabel,
+                    onClick = { activity?.onBackPressedDispatcher?.onBackPressed() }
+                )
             }
         },
         windowInsets = windowInsets,

@@ -246,7 +246,6 @@
     <string name="root_installer_subtitle">Trình cài đặt dựa trên Shell sử dụng quyền root</string>
     <string name="native_installer_subtitle">Trình cài đặt dựa trên ý định, có sẵn trên tất cả các thiết bị</string>
     <string name="native_installer_desc">Phù hợp nhất cho các thiết bị chạy dưới Android 4.4</string>
-    <string name="title_more">Nhiều hơn</string>
     <string name="manage_account">Quản lý tài khoản của bạn</string>
     <string name="pref_clear_device_owner_title">Xóa chủ sở hữu thiết bị</string>
     <string name="pref_clear_device_owner_summary">Xóa Aurora Store làm ứng dụng của chủ sở hữu thiết bị</string>

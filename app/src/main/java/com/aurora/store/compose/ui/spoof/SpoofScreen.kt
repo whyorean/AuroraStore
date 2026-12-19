@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SecondaryTabRow
 import androidx.compose.material3.SnackbarDuration
@@ -137,6 +138,8 @@ private fun ScreenContent(
                     pages.fastForEachIndexed { index, _ ->
                         Tab(
                             selected = pagerState.currentPage == index,
+                            selectedContentColor = MaterialTheme.colorScheme.primary,
+                            unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                             onClick = {
                                 coroutineScope.launch {
                                     pagerState.animateScrollToPage(index)

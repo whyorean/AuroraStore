@@ -50,6 +50,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.Constants.EXODUS_REPORT_URL
 import com.aurora.Constants.EXODUS_SUBMIT_PAGE
 import com.aurora.extensions.adaptiveNavigationIcon
+import com.aurora.extensions.adaptiveNavigationLabel
 import com.aurora.extensions.browse
 import com.aurora.extensions.isWindowCompact
 import com.aurora.gplayapi.model.App
@@ -134,7 +135,8 @@ private fun ScreenContentReport(
         topBar = {
             TopAppBar(
                 title = topAppBarTitle,
-                navigationIcon = windowAdaptiveInfo.adaptiveNavigationIcon
+                navigationIcon = windowAdaptiveInfo.adaptiveNavigationIcon,
+                navigationLabel = windowAdaptiveInfo.adaptiveNavigationLabel
             )
         },
         floatingActionButton = {
@@ -274,7 +276,8 @@ private fun ScreenContentError(
         topBar = {
             TopAppBar(
                 title = topAppBarTitle,
-                navigationIcon = windowAdaptiveInfo.adaptiveNavigationIcon
+                navigationIcon = windowAdaptiveInfo.adaptiveNavigationIcon,
+                navigationLabel = windowAdaptiveInfo.adaptiveNavigationLabel
             )
         }
     ) { paddingValues ->

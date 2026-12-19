@@ -250,7 +250,6 @@
     <string name="am_installer_desc">Richiede App Manager, necessita della modalità adb/root per l\'installazione quando l\'ottimizzazione miui è attiva</string>
     <string name="shizuku_installer_subtitle">Uso API di sistema direttamente con i privilegi di adb/root</string>
     <string name="shizuku_installer_desc">Richiede Shizuku o Sui, deve essere configurato e autorizzato</string>
-    <string name="title_more">Altro</string>
     <string name="manage_account">Gestisci il tuo account</string>
     <string name="pref_dispenser_title">Gestisci distributori</string>
     <string name="add_dispenser_title">Aggiungi distributore</string>

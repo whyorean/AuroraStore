@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.extensions.adaptiveNavigationIcon
+import com.aurora.extensions.adaptiveNavigationLabel
 import com.aurora.extensions.isWindowCompact
 import com.aurora.extensions.toast
 import com.aurora.gplayapi.model.App
@@ -94,7 +95,8 @@ private fun ScreenContent(
         topBar = {
             TopAppBar(
                 title = topAppBarTitle,
-                navigationIcon = windowAdaptiveInfo.adaptiveNavigationIcon
+                navigationIcon = windowAdaptiveInfo.adaptiveNavigationIcon,
+                navigationLabel = windowAdaptiveInfo.adaptiveNavigationLabel
             )
         },
         bottomBar = {

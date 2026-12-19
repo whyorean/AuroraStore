@@ -16,8 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -56,6 +54,7 @@ import com.aurora.store.compose.composable.DownloadListItem
 import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.ScrollHint
 import com.aurora.store.compose.composable.SectionHeader
+import com.aurora.store.compose.composable.TooltipIconButton
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.pagingFooter
 import com.aurora.store.compose.composition.LocalMessenger
@@ -263,12 +262,11 @@ private fun ScreenContent(
                 title = stringResource(R.string.title_download_manager),
                 actions = {
                     if (downloads.itemCount != 0) {
-                        IconButton(onClick = { sortSheetVisible = true }) {
-                            Icon(
-                                painter = painterResource(R.drawable.ic_tune),
-                                contentDescription = stringResource(R.string.installed_sort_by)
-                            )
-                        }
+                        TooltipIconButton(
+                            painter = painterResource(R.drawable.ic_tune),
+                            label = stringResource(R.string.installed_sort_by),
+                            onClick = { sortSheetVisible = true }
+                        )
                         SetupMenu()
                     }
                 }

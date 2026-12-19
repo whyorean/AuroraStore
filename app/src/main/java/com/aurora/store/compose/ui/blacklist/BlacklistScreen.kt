@@ -29,7 +29,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AppBarWithSearch
 import androidx.compose.material3.ExpandedFullScreenSearchBar
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SearchBarDefaults
@@ -70,6 +69,7 @@ import com.aurora.store.compose.composable.BlackListItem
 import com.aurora.store.compose.composable.ContainedLoadingIndicator
 import com.aurora.store.compose.composable.ScrollHint
 import com.aurora.store.compose.composable.SectionHeader
+import com.aurora.store.compose.composable.TooltipIconButton
 import com.aurora.store.compose.composition.LocalMessenger
 import com.aurora.store.compose.composition.MessengerHost
 import com.aurora.store.compose.navigation.Destination
@@ -213,12 +213,11 @@ private fun ScreenContent(
                 },
                 trailingIcon = {
                     if (textFieldState.text.isNotBlank()) {
-                        IconButton(onClick = { textFieldState.clearText() }) {
-                            Icon(
-                                painter = painterResource(R.drawable.ic_cancel),
-                                contentDescription = stringResource(R.string.action_clear)
-                            )
-                        }
+                        TooltipIconButton(
+                            painter = painterResource(R.drawable.ic_cancel),
+                            label = stringResource(R.string.action_clear),
+                            onClick = { textFieldState.clearText() }
+                        )
                     }
                 }
             )
@@ -228,20 +227,18 @@ private fun ScreenContent(
             state = searchBarState,
             inputField = inputField,
             navigationIcon = {
-                IconButton(onClick = { activity?.onBackPressedDispatcher?.onBackPressed() }) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_arrow_back),
-                        contentDescription = stringResource(R.string.action_back)
-                    )
-                }
+                TooltipIconButton(
+                    painter = painterResource(R.drawable.ic_arrow_back),
+                    label = stringResource(R.string.action_back),
+                    onClick = { activity?.onBackPressedDispatcher?.onBackPressed() }
+                )
             },
             actions = {
-                IconButton(onClick = { sheetVisible = true }) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_tune),
-                        contentDescription = stringResource(R.string.installed_sort_filter)
-                    )
-                }
+                TooltipIconButton(
+                    painter = painterResource(R.drawable.ic_tune),
+                    label = stringResource(R.string.installed_sort_filter),
+                    onClick = { sheetVisible = true }
+                )
                 SetupMenu()
             },
             colors = SearchBarDefaults.appBarWithSearchColors(

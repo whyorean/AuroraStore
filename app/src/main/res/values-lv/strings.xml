@@ -250,7 +250,6 @@
     <string name="native_installer_desc">Vispiemērotākais ierīcēm, kurās darbojas par Android 4.4 vecāka versija</string>
     <string name="am_installer_desc">Nepieciešams Lietotņu pārvaldnieks, jāizmanto adb/saknes stāvoklis, lai uzstādītu, kad ir ieslēgta miui optimizācija</string>
     <string name="privacy_policy_title">Privātuma pamatnostādnes</string>
-    <string name="title_more">Vairāk</string>
     <string name="manage_account">Pārvaldīt savu kontu</string>
     <string name="about_wiki_title">Viki vietne</string>
     <string name="about_wiki_summary">Atrast atbildes uz biežāk uzdotajiem jautājumiem (BUJ), sarežģījumu novēršanas soļiem un vēl</string>

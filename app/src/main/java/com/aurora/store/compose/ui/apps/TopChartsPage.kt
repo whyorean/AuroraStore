@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SecondaryScrollableTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
@@ -113,11 +114,14 @@ private fun TopChartsBody(
     ) {
         SecondaryScrollableTabRow(
             selectedTabIndex = selectedIndex,
-            edgePadding = dimensionResource(R.dimen.spacing_small)
+            edgePadding = dimensionResource(R.dimen.spacing_small),
+            divider = {}
         ) {
             chartTitles.forEachIndexed { index, titleRes ->
                 Tab(
                     selected = selectedIndex == index,
+                    selectedContentColor = MaterialTheme.colorScheme.primary,
+                    unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                     onClick = { onTabSelected(index) },
                     text = { Text(stringResource(titleRes)) }
                 )

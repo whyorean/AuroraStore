@@ -373,6 +373,7 @@
     <string name="title_favourites_manager">"Favourite apps"</string>
     <string name="title_device">"Device"</string>
     <string name="title_download_manager">"Downloads"</string>
+    <string name="title_account_and_more">Account and more</string>
     <string name="title_games">"Games"</string>
     <string name="title_installation">"Installation"</string>
     <string name="title_installed">"Installed"</string>
@@ -622,7 +623,6 @@
     <string name="about_aurora_store_summary">Aurora Store enables you to search and download apps from the official Google Play Store. You can check app descriptions, screenshots, updates, other users\' comments, and download the APK directly from Google Play to your device. When you first open Aurora Store, sign in with your Google account or use an anonymous one.\n\nUnlike a traditional app store, Aurora Store does not own, license or distribute any apps. All apps, app descriptions, screenshots and other content in Aurora Store are directly accessed, downloaded and/or displayed from Google Play. Aurora Store works exactly like a door or a browser, allowing you to log in to your Google Play account and find the apps from Google Play.\n\nPlease note that Aurora Store does not have any approval, sponsorship or authorization from Google, Google Play, any apps downloaded through Aurora Store or any app developers; neither does Aurora Store have any affiliation, cooperation or connection with them.</string>
 
     <!-- MoreDialogFragment -->
-    <string name="title_more">More</string>
     <string name="manage_account">Manage your account</string>
 
     <!-- InstallationPreference -->
@@ -762,6 +762,16 @@
 
     <!-- AppDetailsFragment -->
     <string name="no_description">No description available</string>
+    <!-- TalkBack for the Notifications button when its badge shows a count -->
+    <plurals name="notifications_unread">
+        <item quantity="one">Notifications, <xliff:g id="count">%1$d</xliff:g> unread</item>
+        <item quantity="other">Notifications, <xliff:g id="count">%1$d</xliff:g> unread</item>
+    </plurals>
+    <!-- TalkBack for the Downloads button when its badge shows a count -->
+    <plurals name="downloads_in_progress">
+        <item quantity="one">Downloads, <xliff:g id="count">%1$d</xliff:g> in progress</item>
+        <item quantity="other">Downloads, <xliff:g id="count">%1$d</xliff:g> in progress</item>
+    </plurals>
     <plurals name="details_reviews_count">
         <item quantity="one"><xliff:g id="count">%1$s</xliff:g> review</item>
         <item quantity="other"><xliff:g id="count">%1$s</xliff:g> reviews</item>

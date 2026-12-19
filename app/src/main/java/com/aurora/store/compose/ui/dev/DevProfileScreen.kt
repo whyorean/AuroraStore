@@ -29,6 +29,7 @@ import androidx.paging.PagingData
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
 import com.aurora.extensions.adaptiveNavigationIcon
+import com.aurora.extensions.adaptiveNavigationLabel
 import com.aurora.gplayapi.model.App
 import com.aurora.gplayapi.model.DeveloperStream
 import com.aurora.gplayapi.model.StreamBundle
@@ -91,7 +92,8 @@ private fun DevStreamContent(
         topBar = {
             TopAppBar(
                 title = title,
-                navigationIcon = windowAdaptiveInfo.adaptiveNavigationIcon
+                navigationIcon = windowAdaptiveInfo.adaptiveNavigationIcon,
+                navigationLabel = windowAdaptiveInfo.adaptiveNavigationLabel
             )
         }
     ) { paddingValues ->
@@ -150,7 +152,8 @@ private fun ScreenContent(
         topBar = {
             TopAppBar(
                 title = topAppBarTitle,
-                navigationIcon = windowAdaptiveInfo.adaptiveNavigationIcon
+                navigationIcon = windowAdaptiveInfo.adaptiveNavigationIcon,
+                navigationLabel = windowAdaptiveInfo.adaptiveNavigationLabel
             )
         }
     ) { paddingValues ->

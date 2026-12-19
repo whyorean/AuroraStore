@@ -249,7 +249,6 @@
     <string name="pref_vending_version_device">Zadano (iz konfiguracije uređaja)</string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> i <xliff:g id="app_three_name">%3$s</xliff:g></string>
     <string name="session_installer_subtitle">Program za instalaciju temeljen na sesiji za pakete/podijeljene APK datoteke</string>
-    <string name="title_more">Više</string>
     <string name="pref_clear_device_owner_title">Izbriši vlasnika uređaja</string>
     <string name="disclaimer_subtitle">Odgovornost</string>
     <plurals name="notification_updates_available">

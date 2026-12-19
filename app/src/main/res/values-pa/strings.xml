@@ -234,7 +234,6 @@
     <string name="root_installer_desc">ਰੂਟ/ਸੁਪਰ ਯੂਜ਼ਰ ਵਿਸ਼ੇਸ਼ ਅਧਿਕਾਰਾਂ ਦੀ ਲੋੜ ਹੈ, ਸਾਰੇ ਐਂਡਰਾਇਡ ਸੰਸਕਰਣਾਂ ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ।</string>
     <string name="privacy_policy_title">ਗੋਪਨੀਯਤਾ ਨੀਤੀ</string>
     <string name="privacy_policy_subtitle">ਜਾਣੋ ਕਿ ਔਰੋਰਾ ਸਟੋਰ ਤੁਹਾਡੇ ਡੇਟਾ ਦੀ ਵਰਤੋਂ ਕਿਵੇਂ ਕਰਦਾ ਹੈ</string>
-    <string name="title_more">ਹੋਰ</string>
     <string name="manage_account">ਆਪਣੇ ਖਾਤੇ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ</string>
     <string name="services_installer_desc">ਔਰੋਰਾ ਸੇਵਾਵਾਂ ਨੂੰ ਇੱਕ ਵਿਸ਼ੇਸ਼ ਅਧਿਕਾਰ-ਸਿਸਟਮ ਐਪ ਵਜੋਂ ਸਥਾਪਤ ਕਰਨ ਦੀ ਲੋੜ ਹੈ</string>
     <string name="am_installer_desc">ਐਪ ਮੈਨੇਜਰ ਲੋੜੀਂਦਾ ਹੈ, ਜਦੋਂ miui ਓਪਟੀਮਾਈਜੇਸ਼ਨ ਚਾਲੂ ਹੋਵੇ ਤਾਂ ਇੰਸਟਾਲ ਕਰਨ ਲਈ adb/root ਮੋਡ ਦੀ ਲੋੜ ਹੈ</string>

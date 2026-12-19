@@ -43,6 +43,7 @@ fun StreamCarousel(
     streamBundle: StreamBundle?,
     filterSingleAppClusters: Boolean = true,
     lazyListState: LazyListState = rememberLazyListState(),
+    contentPadding: PaddingValues = PaddingValues(),
     onHeaderClick: (StreamCluster) -> Unit = {},
     onAppClick: (App) -> Unit = {},
     onClusterScrolled: (StreamCluster) -> Unit = {},
@@ -91,9 +92,14 @@ fun StreamCarousel(
         return
     }
 
+    // Play titles some clusters alike ("Top charts" three times on Games) and puts what tells
+    // them apart ("Top free") in the subtitle: then the subtitle is the heading
+    val repeatedTitles = clusters.groupingBy { it.title }.eachCount().filterValues { it > 1 }.keys
+
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         state = lazyListState,
+        contentPadding = contentPadding,
         verticalArrangement = Arrangement.spacedBy(
             if (clusters.size == 1) 0.dp else dimensionResource(R.dimen.spacing_xsmall)
         )
@@ -109,9 +115,11 @@ fun StreamCarousel(
         } else {
             clusters.forEach { cluster ->
                 item(key = "header_${cluster.id}") {
+                    val subtitleNamesIt =
+                        cluster.title in repeatedTitles && cluster.subtitle.isNotBlank()
                     SectionHeader(
-                        title = cluster.title,
-                        subtitle = cluster.subtitle,
+                        title = if (subtitleNamesIt) cluster.subtitle else cluster.title,
+                        subtitle = if (subtitleNamesIt) null else cluster.subtitle,
                         onClick = if (cluster.browseUrl.isNotBlank()) {
                             { onHeaderClick(cluster) }
                         } else {

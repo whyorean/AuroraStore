@@ -252,7 +252,6 @@
     <string name="source_code_title">Початковий код</string>
     <string name="privacy_policy_title">Політика приватності</string>
     <string name="privacy_policy_subtitle">Дізнатися, як Aurora Store використовує ваші дані</string>
-    <string name="title_more">Докладніше</string>
     <string name="manage_account">Керувати обліковим записом</string>
     <string name="pref_clear_device_owner_title">Видалити власника пристрою</string>
     <string name="pref_clear_device_owner_summary">Вилучає Aurora Store зі списку власників пристроїв</string>

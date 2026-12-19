@@ -13,8 +13,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -48,6 +46,7 @@ import com.aurora.store.R
 import com.aurora.store.compose.composable.ContainedLoadingIndicator
 import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.ScrollHint
+import com.aurora.store.compose.composable.TooltipIconButton
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.app.InstalledAppListItem
 import com.aurora.store.compose.composable.pagingFooter
@@ -133,12 +132,11 @@ private fun ScreenContent(
                 TopAppBar(
                     title = stringResource(R.string.title_apps_games),
                     actions = {
-                        IconButton(onClick = { sheetVisible = true }) {
-                            Icon(
-                                painter = painterResource(R.drawable.ic_tune),
-                                contentDescription = stringResource(R.string.installed_sort_filter)
-                            )
-                        }
+                        TooltipIconButton(
+                            painter = painterResource(R.drawable.ic_tune),
+                            label = stringResource(R.string.installed_sort_filter),
+                            onClick = { sheetVisible = true }
+                        )
                     }
                 )
             } else {
@@ -149,8 +147,11 @@ private fun ScreenContent(
                         selected.size
                     ),
                     navigationIcon = painterResource(R.drawable.ic_cancel),
+                    navigationLabel = stringResource(R.string.action_cancel),
                     actions = {
-                        IconButton(
+                        TooltipIconButton(
+                            painter = painterResource(R.drawable.ic_favorite_checked),
+                            label = stringResource(R.string.action_favourite),
                             onClick = {
                                 onFavourite(
                                     apps.itemSnapshotList.items
@@ -158,36 +159,25 @@ private fun ScreenContent(
                                 )
                                 selected.clear()
                             }
-                        ) {
-                            Icon(
-                                painter = painterResource(R.drawable.ic_favorite_checked),
-                                contentDescription = stringResource(R.string.action_favourite)
-                            )
-                        }
-                        IconButton(
+                        )
+                        TooltipIconButton(
+                            painter = painterResource(R.drawable.ic_favorite_unchecked),
+                            label = stringResource(R.string.action_unfavourite),
                             onClick = {
                                 onUnfavourite(selected.toList())
                                 selected.clear()
                             }
-                        ) {
-                            Icon(
-                                painter = painterResource(R.drawable.ic_favorite_unchecked),
-                                contentDescription = stringResource(R.string.action_unfavourite)
-                            )
-                        }
-                        IconButton(
+                        )
+                        TooltipIconButton(
+                            painter = painterResource(R.drawable.ic_delete),
+                            label = stringResource(R.string.action_uninstall),
                             onClick = {
                                 selected
                                     .filter { PackageUtil.canUninstall(context, it) }
                                     .forEach { AppInstaller.uninstall(context, it) }
                                 selected.clear()
                             }
-                        ) {
-                            Icon(
-                                painter = painterResource(R.drawable.ic_delete),
-                                contentDescription = stringResource(R.string.action_uninstall)
-                            )
-                        }
+                        )
                     }
                 )
             }

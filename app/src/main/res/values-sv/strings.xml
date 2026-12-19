@@ -262,7 +262,6 @@
     <string name="pref_clear_device_owner_summary">Tar bort Aurora Store som enhetens ägare i appen</string>
     <string name="toast_fav_export_failed">Exporteringen av favoriterna misslyckades!</string>
     <string name="root_installer_subtitle">Skal-baserat installationsprogram med root-behörigheter</string>
-    <string name="title_more">Mer</string>
     <string name="notification_channel_downloads">Avisering för hämtningar</string>
     <string name="notification_channel_export">Avisering vid exportering av app</string>
     <string name="notification_channel_install">Avisering vid installation</string>
