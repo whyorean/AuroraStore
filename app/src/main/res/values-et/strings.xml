@@ -8,7 +8,6 @@
     <string name="action_blacklist_add">Lisa keeluloendisse</string>
     <string name="action_ignore">Eira</string>
     <string name="action_install">Paigalda</string>
-    <string name="action_remove_all">Eemalda kõik</string>
     <string name="action_home_screen">Lisa avakuvale</string>
     <string name="about_wiki_title">Viki</string>
     <string name="about_wiki_summary">Leia vastuseid korduma kippuvatele küsimustele (KKK), võimalusi vigade otsinguks ja palju muud</string>
@@ -85,7 +84,6 @@
     <string name="action_post">Avalda</string>
     <string name="details_beta_delay">Registreerimine võib veidi aega võtta, võid olekut hiljem kontrollida.</string>
     <string name="action_share">Jaga</string>
-    <string name="action_select_all">Vali kõik</string>
     <string name="details_contains_ads">Sisaldab reklaame</string>
     <string name="details_dev_address">Aadress</string>
     <string name="details_gsf_dependent">Nõuab GSF-i</string>
@@ -170,7 +168,6 @@
     <string name="purchase_no_file">Faile ei saanud hankida</string>
     <string name="session_verifying">Seansi kinnitamine</string>
     <string name="title_device">Seade</string>
-    <string name="toast_apk_whitelisted">Lisatud valgesse nimekirja</string>
     <string name="pref_updates_incompatible_desc">Näita ühildumatute või keelatud rakenduste uuendusi, mille paigaldamine võib ebaõnnestuda.</string>
     <string name="tab_trending">Trendid</string>
     <string name="title_no_network">Võrk puudub</string>
@@ -179,7 +176,6 @@
     <string name="toast_import_failed">Seadme konfiguratsiooni ei saanud importida</string>
     <string name="toast_export_success">Seadme konfiguratsioon eksporditud</string>
     <string name="toast_export_failed">Seadme konfiguratsiooni ei saanud eksportida</string>
-    <string name="toast_apk_blacklisted">Lisatud keeluloendisse</string>
     <string name="tab_top_grossing">Kõige tulusamad</string>
     <plurals name="notification_updates_available">
         <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> uuendus on saadaval</item>
@@ -246,7 +242,6 @@
     <string name="toast_fav_import_success">Lemmikud imporditud!</string>
     <string name="toast_black_import_failed">Keeluloendi importimine ei õnnestunud!</string>
     <string name="toast_black_export_failed">Keeluloendi eksportmine ei õnnestunud!</string>
-    <string name="toast_black_import_success">Keeluloend on imporditud!</string>
     <string name="toast_black_export_success">Keeluloend on eksporditud!</string>
     <string name="export_app_summary">Oota, faili eksporditakse</string>
     <string name="check_updates">Otsi uuendusi</string>

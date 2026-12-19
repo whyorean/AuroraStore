@@ -25,7 +25,7 @@ import com.aurora.store.R
 import com.aurora.store.compose.preview.ThemePreviewProvider
 
 /**
- * Menu for the blacklist screen
+ * Menu for the Hidden apps screen
  * @param modifier The modifier to be applied to the composable
  * @param onMenuItemClicked Callback when a menu item has been clicked
  * @see MenuItem
@@ -51,11 +51,11 @@ fun BlacklistMenu(
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             DropdownMenuItem(
-                text = { Text(text = stringResource(R.string.action_select_all)) },
+                text = { Text(text = stringResource(R.string.hidden_hide_all)) },
                 onClick = { onClick(MenuItem.SELECT_ALL) }
             )
             DropdownMenuItem(
-                text = { Text(text = stringResource(R.string.action_remove_all)) },
+                text = { Text(text = stringResource(R.string.hidden_show_all)) },
                 onClick = { onClick(MenuItem.REMOVE_ALL) }
             )
             DropdownMenuItem(

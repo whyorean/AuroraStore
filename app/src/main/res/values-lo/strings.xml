@@ -48,11 +48,9 @@
     <string name="action_open">ເປີດ</string>
     <string name="action_pending">ກຳລັງລໍຖ້າ</string>
     <string name="action_post">ໂພສ</string>
-    <string name="action_remove_all">ລຶບທັງໝົດ</string>
     <string name="action_request_analysis">ຮ້ອງຂໍການວິເຄາະໃໝ່</string>
     <string name="action_restart">ເລີ່ມໃໝ່</string>
     <string name="action_search">ຄົ້ນຫາ</string>
-    <string name="action_select_all">ເລືອກທັງໝົດ</string>
     <string name="action_share">ແບ່ງປັນ</string>
     <string name="action_uninstall">ຖອນການຕິດຕັ້ງ</string>
     <string name="action_home_screen">ເພີ່ມໃສ່ໜ້າຈໍຫຼັກ</string>
@@ -198,8 +196,6 @@
     <string name="title_spoof_manager">ຈັດການການປອມແປງຂໍ້ມູນ</string>
     <string name="title_updates">ອັບເດດ</string>
     <string name="title_manual_download">ດາວໂຫລດດ້ວຍຕົນເອງ</string>
-    <string name="toast_apk_blacklisted">ຖືກເພີ່ມເຂົ້າໃນບັນຊີດຳແລ້ວ</string>
-    <string name="toast_apk_whitelisted">ຖືກເພີ່ມເຂົ້າໃນບັນຊີຂາວແລ້ວ</string>
     <string name="toast_app_unavailable">ແອັບບໍ່ຮອງຮັບກັບອຸປະກອນຂອງທ່ານ</string>
     <string name="toast_clipboard_copied">ສຳເນົາໃສ່ຄລິບບອດແລ້ວ</string>
     <string name="toast_rated_success">ໃຫ້ຄະແນນແລ້ວ, ອາດຈະໃຊ້ເວລາຄາວໜຶ່ງກ່ອນຈະສະແດງຜົນ</string>
@@ -319,7 +315,6 @@
     <string name="toast_fav_export_success">ສົ່ງອອກລາຍການທີ່ມັກສຳເລັດແລ້ວ!</string>
     <string name="toast_black_import_failed">ນຳເຂົ້າບັນຊີດຳບໍ່ສຳເລັດ!</string>
     <string name="toast_black_export_failed">ສົ່ງອອກບັນຊີດຳບໍ່ສຳເລັດ!</string>
-    <string name="toast_black_import_success">ນຳເຂົ້າບັນຊີດຳສຳເລັດແລ້ວ!</string>
     <string name="toast_black_export_success">ສົ່ງອອກບັນຊີດຳສຳເລັດແລ້ວ!</string>
     <string name="export_app_title">ຕົວສົ່ງອອກໄຟລ໌</string>
     <string name="export_app_summary">ກະລຸນາລໍຖ້າ, ກຳລັງສົ່ງອອກໄຟລ໌ຂອງທ່ານ</string>

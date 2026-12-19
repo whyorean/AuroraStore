@@ -159,7 +159,6 @@
     <string name="title_download_manager">Descàrregues</string>
     <string name="title_updates">Actualitzacions</string>
     <string name="title_manual_download">Descàrrega manual</string>
-    <string name="toast_apk_whitelisted">Posat a la llista blanca</string>
     <string name="toast_clipboard_copied">Copiat al porta-retalls</string>
     <string name="toast_rated_failed">No s\'ha pogut enviar la qualificació</string>
     <string name="toast_aas_token_failed">No s\'ha pogut generar el testimoni AAS</string>
@@ -170,7 +169,6 @@
     <string name="app_updater_service_notif_title">Descàrrega d\'aplicacions en segon pla</string>
     <string name="title_device">Dispositiu</string>
     <string name="title_installed">Instal·lat</string>
-    <string name="toast_apk_blacklisted">Posat a la llista negra</string>
     <string name="title_spoof_manager">Gestor de falsificacions</string>
     <string name="title_about">Quant a</string>
     <string name="action_import">Importa</string>
@@ -182,8 +180,6 @@
     <string name="pref_install_mode_shizuku">Instal·lador de Shizuku</string>
     <string name="about_wiki_title">Wiki</string>
     <string name="about_wiki_summary">Troba respostes a les preguntes freqüents (F.A.Q.), passos de resolució de problemes i més</string>
-    <string name="action_remove_all">Elimina-ho tot</string>
-    <string name="action_select_all">Selecciona-ho tot</string>
     <string name="details_no_favourites">No s\'ha trobat cap aplicació preferida</string>
     <string name="download_clear_finished">Neteja finalitzada</string>
     <string name="filter_latest">Últim</string>
@@ -299,7 +295,6 @@
     <string name="toast_fav_export_success">Preferits exportats!</string>
     <string name="toast_black_import_failed">Error al importar llista negra!</string>
     <string name="toast_black_export_failed">Error al exportar llista negra!</string>
-    <string name="toast_black_import_success">Llista negra importada!</string>
     <string name="toast_black_export_success">Llista negra exportada!</string>
     <string name="export_app_title">Explorador de fitxers</string>
     <string name="export_app_summary">Espera, s\'està exportant el vostre fitxer</string>

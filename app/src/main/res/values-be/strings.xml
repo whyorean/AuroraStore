@@ -101,7 +101,6 @@
     <string name="title_apps_games">Мае праграмы і гульні</string>
     <string name="title_blacklist_manager">Кіраванне чорным спісам</string>
     <string name="title_favourites_manager">Абраныя праграмы</string>
-    <string name="toast_apk_blacklisted">У чорным спісе</string>
     <string name="toast_rated_failed">Немагчыма адправіць ацэнку</string>
     <string name="toast_aas_token_failed">Немагчыма стварыць токен AAS</string>
     <string name="toast_export_success">Канфігурацыі прылады экспартавана</string>
@@ -230,7 +229,6 @@
     <string name="title_settings">Налады</string>
     <string name="title_spoof_manager">Менеджар падмены</string>
     <string name="title_manual_download">Спампаваць уручную</string>
-    <string name="toast_apk_whitelisted">У белым спісе</string>
     <string name="toast_app_unavailable">Праграма недаступна на гэтай прыладзе</string>
     <string name="toast_rated_success">Ацэнка адпраўлена. Можа спатрэбіцца пэўны час перад тым, як яна будзе паказана</string>
     <string name="pref_ui_title">Персаналізацыя</string>
@@ -302,13 +300,10 @@
     <string name="failed_to_generate_session">Немагчыма стварыць сеанс</string>
     <string name="verifying_new_session">Спраўджанне новага сеанса</string>
     <string name="about_aurora_store_summary">Aurora Store дазваляе шукаць і спампоўваць праграмы з афіцыйнай крамы Google Play. Вы можаце праглядаць апісанні праграм, здымкі экрана, абнаўленні, каментарыі іншых карыстальнікаў і спампоўваць APK непасрэдна з Google Play на сваю прыладу. Вам неабходна мець уліковы запіс Google Play. З яго дапамогай неабходна аўтарызавацца пры першым адкрыцці і канфігурацыі Aurora Store для далейшага выкарыстання праграмы.\n\nAurora Store не валодае, не ліцэнзуе і не распаўсюджвае ніякія праграмы ў адрозненне ад традыцыйнай крамы з праграмамі. Усе праграмы, апісанні праграм, здымкі экрана і іншае змесціва ў Aurora Store непасрэдна даступна, спампоўваецца і/або адлюстроўваецца з Google Play. Aurora Store працуе аналагічна дзвярам або вэб-браўзеру, што дазваляе вам ўвайсці ў свой уліковы запіс Google Play і знайсці праграмы з Google Play.\n\nЗвярніце ўвагу, што Aurora Store не мае ніякага ўхвалення, спонсарства або аўтарызацыі ад Google, Google Play, ніякіх праграм спампаваных праз Aurora Store або ніякіх распрацоўшчыкаў праграм; Aurora Store таксама не мае з імі ніякіх стасункаў, супрацоўніцтва або сувязі.</string>
-    <string name="action_select_all">Выбраць усе</string>
-    <string name="action_remove_all">Выдаліць усе</string>
     <string name="filter_latest">Апошнія</string>
     <string name="no_apps_available">Няма даступных праграм</string>
     <string name="made_with_love">Зроблена з <xliff:g id="heart_emoji">%1$s</xliff:g> у Індыі</string>
     <string name="toast_black_export_failed">Не ўдалося экспартаваць чорны спіс!</string>
-    <string name="toast_black_import_success">Чорны спіс імпартаваны!</string>
     <string name="status_failed">Збой</string>
     <string name="status_cancelled">Скасавана</string>
     <string name="status_completed">Завершана</string>

@@ -37,7 +37,6 @@
     <string name="title_apps">ایپس</string>
     <string name="title_installer">ایپ انسٹالر</string>
     <string name="title_manual_download">دستی ڈاؤن لوڈ</string>
-    <string name="toast_apk_blacklisted">بلیک لسٹ</string>
     <string name="search_hint">ایپس اور کھیلوں کی تلاش کریں</string>
     <string name="requesting_new_session">نئے سیشن کی درخواست کرنا</string>
     <string name="failed_to_fetch_report">رازداری کی رپورٹ لانے میں ناکام</string>
@@ -90,10 +89,8 @@
     <string name="action_open">کھلا</string>
     <string name="action_pending">زیر التوا</string>
     <string name="action_post">پوسٹ</string>
-    <string name="action_remove_all">سب کو ہٹا دیں</string>
     <string name="action_restart">دوبارہ شروع کریں</string>
     <string name="action_search">تلاش</string>
-    <string name="action_select_all">سب کو منتخب کریں</string>
     <string name="action_share">شیئر کریں</string>
     <string name="action_uninstall">ان انسٹال</string>
     <string name="action_home_screen">ہوم اسکرین میں شامل کریں</string>
@@ -220,7 +217,6 @@
     <string name="title_no_network">کوئی نیٹ ورک نہیں</string>
     <string name="title_settings">ترتیبات</string>
     <string name="title_spoof_manager">سپوف منیجر</string>
-    <string name="toast_apk_whitelisted">وائٹ لسٹڈ</string>
     <string name="title_updates">تازہ کارییں</string>
     <string name="toast_app_unavailable">ایپ آپ کے آلے کے لئے دستیاب نہیں ہے</string>
     <string name="toast_clipboard_copied">کلپ بورڈ میں کاپی</string>
@@ -305,7 +301,6 @@
     <string name="toast_fav_export_failed">پسندیدہ برآمد کرنے میں ناکام!</string>
     <string name="toast_fav_import_success">پسندیدہ درآمد!</string>
     <string name="toast_black_export_failed">بلیک لسٹ برآمد کرنے میں ناکام!</string>
-    <string name="toast_black_import_success">بلیک لسٹ درآمد!</string>
     <string name="toast_black_export_success">بلیک لسٹ برآمد!</string>
     <string name="export_app_title">فائل برآمد کنندہ</string>
     <string name="export_app_summary">اپنی فائل برآمد کریں ، پکڑو</string>

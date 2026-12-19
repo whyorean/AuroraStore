@@ -41,10 +41,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.fromHtml
 import androidx.compose.ui.text.style.TextOverflow
@@ -56,12 +60,10 @@ import coil3.request.crossfade
 import com.aurora.Constants
 import com.aurora.extensions.openInfo
 import com.aurora.extensions.openPlayStore
-import com.aurora.extensions.toast
-import com.aurora.store.AuroraApp
 import com.aurora.store.R
 import com.aurora.store.compose.composable.VersionChangeText
+import com.aurora.store.compose.composition.LocalMessenger
 import com.aurora.store.compose.navigation.Destination
-import com.aurora.store.data.event.BusEvent
 import com.aurora.store.data.installer.AppInstaller
 import com.aurora.store.data.room.account.Account
 import com.aurora.store.data.room.update.Update
@@ -78,6 +80,9 @@ fun AppUpdateSheet(
     viewModel: AppUpdateViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
+    val messenger = LocalMessenger.current
+    val undo = stringResource(R.string.action_undo)
     val isBlacklisted = viewModel.blacklistProvider.isBlacklisted(update.packageName)
     val accounts by viewModel.accounts.collectAsStateWithLifecycle()
     var showAccounts by remember { mutableStateOf(false) }
@@ -106,39 +111,95 @@ fun AppUpdateSheet(
                 ChangelogSection(html = update.changelog)
             }
 
-            HorizontalDivider(
-                modifier = Modifier.padding(
-                    vertical = dimensionResource(R.dimen.spacing_small)
-                )
+            SheetDivider()
+
+            Text(
+                text = stringResource(R.string.update_sheet_stop_header),
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier
+                    .padding(
+                        horizontal = dimensionResource(R.dimen.spacing_large),
+                        vertical = dimensionResource(R.dimen.spacing_xsmall)
+                    )
+                    .semantics { heading() }
+            )
+
+            Item(
+                label = stringResource(R.string.action_ignore_version, update.versionName),
+                description = stringResource(R.string.action_ignore_version_desc),
+                onClick = {
+                    viewModel.ignoreVersion(update.packageName, update.versionCode)
+                    messenger.show(
+                        message = resources.getString(
+                            R.string.ignored_version_snackbar,
+                            update.displayName,
+                            update.versionName
+                        ),
+                        actionLabel = undo
+                    ) { viewModel.unignore(update.packageName) }
+                    onDismiss()
+                }
             )
 
             Item(
                 label = stringResource(R.string.action_ignore_all),
+                description = stringResource(R.string.action_ignore_all_desc),
                 onClick = {
                     viewModel.ignoreAllUpdates(update.packageName)
+                    messenger.show(
+                        message = resources.getString(
+                            R.string.ignored_all_snackbar,
+                            update.displayName
+                        ),
+                        actionLabel = undo
+                    ) { viewModel.unignore(update.packageName) }
                     onDismiss()
                 }
             )
 
-            Item(
-                label = stringResource(
-                    R.string.action_ignore_version,
-                    update.versionName
-                ),
-                onClick = {
-                    viewModel.ignoreVersion(update.packageName, update.versionCode)
-                    onDismiss()
-                }
-            )
+            if (isBlacklisted) {
+                Item(
+                    label = stringResource(R.string.action_whitelist),
+                    onClick = {
+                        messenger.show(
+                            if (viewModel.unhide(update)) {
+                                resources.getString(
+                                    R.string.shown_again_snackbar,
+                                    update.displayName
+                                )
+                            } else {
+                                resources.getString(R.string.toast_blacklist_unreadable)
+                            }
+                        )
+                        onDismiss()
+                    }
+                )
+            } else {
+                Item(
+                    label = stringResource(R.string.action_blacklist_add),
+                    description = stringResource(R.string.action_hide_desc),
+                    onClick = {
+                        if (viewModel.hide(update.packageName)) {
+                            messenger.show(
+                                message = resources.getString(
+                                    R.string.hidden_snackbar,
+                                    update.displayName
+                                ),
+                                actionLabel = undo
+                            ) { viewModel.unhide(update, restore = true) }
+                        } else {
+                            messenger.show(resources.getString(R.string.toast_blacklist_unreadable))
+                        }
+                        onDismiss()
+                    }
+                )
+            }
 
             // Per-app update override: only meaningful with more than one account. The primary
             // update button keeps using the default (or the app's existing binding).
             if (accounts.size > 1) {
-                HorizontalDivider(
-                    modifier = Modifier.padding(
-                        vertical = dimensionResource(R.dimen.spacing_small)
-                    )
-                )
+                SheetDivider()
 
                 AccountAccordion(
                     expanded = showAccounts,
@@ -151,42 +212,7 @@ fun AppUpdateSheet(
                 )
             }
 
-            HorizontalDivider(
-                modifier = Modifier.padding(
-                    vertical = dimensionResource(R.dimen.spacing_small)
-                )
-            )
-
-            Item(
-                label = stringResource(
-                    if (isBlacklisted) {
-                        R.string.action_whitelist
-                    } else {
-                        R.string.action_blacklist_add
-                    }
-                ),
-                onClick = {
-                    if (isBlacklisted) {
-                        viewModel.blacklistProvider.whitelist(update.packageName)
-                        context.toast(R.string.toast_apk_whitelisted)
-                    } else {
-                        viewModel.blacklistProvider.blacklist(update.packageName)
-                        context.toast(R.string.toast_apk_blacklisted)
-                    }
-                    AuroraApp.events.send(BusEvent.Blacklisted(update.packageName))
-                    onDismiss()
-                }
-            )
-
-            if (PackageUtil.canUninstall(context, update.packageName)) {
-                Item(
-                    label = stringResource(R.string.action_uninstall),
-                    onClick = {
-                        AppInstaller.uninstall(context, update.packageName)
-                        onDismiss()
-                    }
-                )
-            }
+            SheetDivider()
 
             Item(
                 label = stringResource(R.string.action_info),
@@ -201,6 +227,19 @@ fun AppUpdateSheet(
                     label = stringResource(R.string.action_view_on_play),
                     onClick = {
                         context.openPlayStore(update.packageName)
+                        onDismiss()
+                    }
+                )
+            }
+
+            if (PackageUtil.canUninstall(context, update.packageName)) {
+                SheetDivider()
+
+                Item(
+                    label = stringResource(R.string.action_uninstall),
+                    color = MaterialTheme.colorScheme.error,
+                    onClick = {
+                        AppInstaller.uninstall(context, update.packageName)
                         onDismiss()
                     }
                 )
@@ -263,10 +302,20 @@ private fun AppHeader(update: Update, onShowDetails: () -> Unit) {
 }
 
 @Composable
-private fun Item(label: String, onClick: () -> Unit) {
-    Text(
-        text = label,
-        style = MaterialTheme.typography.bodyLarge,
+private fun SheetDivider() {
+    HorizontalDivider(
+        modifier = Modifier.padding(vertical = dimensionResource(R.dimen.spacing_small))
+    )
+}
+
+@Composable
+private fun Item(
+    label: String,
+    onClick: () -> Unit,
+    description: String? = null,
+    color: Color = Color.Unspecified
+) {
+    Column(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = dimensionResource(R.dimen.spacing_xsmall))
@@ -277,7 +326,16 @@ private fun Item(label: String, onClick: () -> Unit) {
                 horizontal = dimensionResource(R.dimen.spacing_medium),
                 vertical = dimensionResource(R.dimen.spacing_small)
             )
-    )
+    ) {
+        Text(text = label, style = MaterialTheme.typography.bodyLarge, color = color)
+        if (description != null) {
+            Text(
+                text = description,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
 }
 
 /**

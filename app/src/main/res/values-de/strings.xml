@@ -40,7 +40,6 @@
     <string name="details_no_ads">Keine Werbung</string>
     <string name="details_free">Kostenlos</string>
     <string name="toast_clipboard_copied">In die Zwischenablage kopiert</string>
-    <string name="toast_apk_whitelisted">Auf der Erlaubnisliste</string>
     <string name="title_installer">Installationsmethode</string>
     <string name="title_apps_games">Meine Apps &amp; Spiele</string>
     <string name="title_apps">Apps</string>
@@ -50,7 +49,6 @@
     <string name="installer_status_failure_incompatible">Inkompatible App</string>
     <string name="details_more_about_app">Mehr über die App</string>
     <string name="action_info">Infos zur App</string>
-    <string name="toast_apk_blacklisted">Auf der Sperrliste</string>
     <string name="title_updates">Updates</string>
     <string name="title_spoof_manager">Vortäuschungen</string>
     <string name="title_settings">Einstellungen</string>
@@ -310,10 +308,7 @@
     <string name="made_with_love">Hergestellt mit <xliff:g id="heart_emoji">%1$s</xliff:g> in Indien</string>
     <string name="default_spoof">Standard</string>
     <string name="available_spoof">Verfügbar</string>
-    <string name="action_remove_all">Alles entfernen</string>
-    <string name="action_select_all">Alles auswählen</string>
     <string name="toast_black_export_failed">Exportieren der Sperrliste fehlgeschlagen!</string>
-    <string name="toast_black_import_success">Sperrliste importiert!</string>
     <string name="toast_black_export_success">Sperrliste exportiert!</string>
     <string name="toast_black_import_failed">Importieren der Sperrliste fehlgeschlagen!</string>
     <string name="filter_latest">Neueste</string>

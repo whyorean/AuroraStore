@@ -77,7 +77,6 @@
     <string name="title_installer">செயலி நிறுவி</string>
     <string name="title_blacklist_manager">கரும்பட்டியல் நிர்வாகி</string>
     <string name="toast_rated_failed">மதிப்பீட்டைச் சமர்ப்பிக்க முடியவில்லை</string>
-    <string name="toast_apk_blacklisted">கரும்பட்டியலிடப்பட்டது</string>
     <string name="toast_rated_success">மதிப்பிடப்பட்டது, காட்ட சிறிது நேரம் ஆகலாம்</string>
     <string name="app_updater_service_notif_title">பின்னணி பயன்பாடு பதிவிறக்கம்</string>
     <string name="action_search">தேடு</string>
@@ -162,7 +161,6 @@
     <string name="title_spoof_manager">ஏமாற்ற நிர்வாகி</string>
     <string name="title_updates">புதுப்பிப்புகள்</string>
     <string name="title_manual_download">கைமுறையாக பதிவிறக்கம்</string>
-    <string name="toast_apk_whitelisted">வெண்பட்டியலிடப்பட்டது</string>
     <string name="toast_clipboard_copied">நகலகத்திற்கு நகலெடுக்கப்பட்டது</string>
     <string name="toast_aas_token_failed">AAS கிள்ளாக்குகளைப் உருவாக்க முடியவில்லை</string>
     <string name="toast_export_success">சாதன கட்டமைப்பு ஏற்றுமதியானது</string>
@@ -312,10 +310,7 @@
     <string name="notification_channel_downloads">பதிவிறக்க அறிவிப்பு</string>
     <string name="pref_network_microg_login_title">கணக்குகளில் உள்நுழைய மைக்ரோசியைப் பயன்படுத்தவும்</string>
     <string name="pref_updates_restrictions_metered">அளவிடப்படாத நெட்வொர்க்குகளில் மட்டுமே</string>
-    <string name="action_remove_all">அனைத்தையும் அகற்று</string>
-    <string name="action_select_all">அனைத்தையும் தேர்ந்தெடு</string>
     <string name="toast_black_export_failed">தடுப்புப்பட்டியலை ஏற்றுமதி செய்வதில் தோல்வி!</string>
-    <string name="toast_black_import_success">பிளாக்லிச்ட் இறக்குமதி செய்யப்பட்டது!</string>
     <string name="verification_failed">பதிவிறக்கம் செய்யப்பட்ட கோப்புகளை சரிபார்க்கத் தவறிவிட்டது</string>
     <string name="no_apps_available">பயன்பாடுகள் எதுவும் கிடைக்கவில்லை</string>
     <string name="status_verifying">சரிபார்க்கும்</string>

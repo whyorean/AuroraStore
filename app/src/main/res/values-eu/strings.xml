@@ -3,8 +3,6 @@
     <string name="installer_service_available">Aurora zerbitzuak eskuragarri eta instalatzeko prest daude.</string>
     <string name="installer_root_unavailable">Ez dago root sarbiderik, aktibatu root sarbidea edo aldatu instatzailea.</string>
     <string name="toast_clipboard_copied">Arbelean kopiatu da</string>
-    <string name="toast_apk_whitelisted">Zerrenda zurian</string>
-    <string name="toast_apk_blacklisted">Zerrenda beltzan</string>
     <string name="title_updates">Eguneratzeak</string>
     <string name="title_spoof_manager">Simulazio gestorea</string>
     <string name="title_settings">Doikuntzak</string>
@@ -310,12 +308,9 @@
     <string name="manage_account">Zure kontua kudeatu</string>
     <string name="pref_clear_device_owner_title">Garbitu gailuaren jabea</string>
     <string name="add_dispenser_summary">Gehitu token-banatzailea Aurora dendan. Token banatzaileek kontu-kredentzialak ematen dizkiote Aurora dendari, modu anonimoan saioa hasteko.</string>
-    <string name="action_remove_all">Kendu denak</string>
-    <string name="action_select_all">Denak hautatu</string>
     <string name="filter_latest">Azkenak</string>
     <string name="toast_black_import_failed">Zerrenda beltzaren inportazioak huts egin du!</string>
     <string name="toast_black_export_failed">Zerrenda beltzaren esportazioak huts egin du!</string>
-    <string name="toast_black_import_success">Zerrenda beltza inportatu da!</string>
     <string name="toast_black_export_success">Zerrenda beltza esportatu da!</string>
     <string name="status_verifying">Berifikatzen</string>
     <string name="action_unarchive">Fitxategitik kendu</string>

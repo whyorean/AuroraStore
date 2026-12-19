@@ -174,7 +174,6 @@
     <string name="title_installation">설치</string>
     <string name="title_updates">업데이트</string>
     <string name="title_manual_download">수동 다운로드</string>
-    <string name="toast_apk_whitelisted">화이트리스트에 등재함</string>
     <string name="toast_clipboard_copied">클립보드에 복사</string>
     <string name="app_updater_service_notif_text">백그라운드 앱 다운로드 활성화</string>
     <string name="error">오류가 발생했습니다!</string>
@@ -198,7 +197,6 @@
     <string name="tab_trending">인기 급상승</string>
     <string name="title_settings">설정</string>
     <string name="title_installer">앱 설치 프로그램</string>
-    <string name="toast_apk_blacklisted">블랙리스트에 등재함</string>
     <string name="notification_channel_updates">업데이트 알림</string>
     <string name="server_maintenance">유지보수를 위해 서버 점검 중</string>
     <plurals name="notification_updates_available">
@@ -276,12 +274,9 @@
     <string name="pref_network_proxy_url_message">모든 데이터를 프록시를 거쳐 전달하려면 올바른 프록시 URL을 입력하세요.</string>
     <string name="title_favourites_manager">즐겨찾는 앱</string>
     <string name="status_downloading">다운로드 중</string>
-    <string name="toast_black_import_success">블랙리스트 가져오기 완료!</string>
     <string name="toast_fav_export_failed">즐겨찾기 내보내기 실패!</string>
     <string name="toast_black_export_success">블랙리스트 내보내기 완료!</string>
     <string name="details_data_safety_title">데이터 안전</string>
-    <string name="action_remove_all">모두 제거</string>
-    <string name="action_select_all">모두 선택</string>
     <string name="pref_dispenser_summary">익명 로그인을 위한 토큰 디스펜서 확인 및 관리</string>
     <string name="toast_black_import_failed">블랙리스트 가져오기 실패!</string>
     <string name="status_queued">대기 중</string>

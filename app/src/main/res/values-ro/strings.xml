@@ -154,7 +154,6 @@
     <string name="toast_rated_failed">Evaluarea nu a putut fi trimisă</string>
     <string name="toast_aas_token_failed">Nu s-a putut genera Token-ul AAS</string>
     <string name="app_updater_service_notif_title">Descărcare aplicațiilor în fundal</string>
-    <string name="toast_apk_whitelisted">În lista albă</string>
     <string name="toast_clipboard_copied">Copiat în clipboard</string>
     <string name="pref_install_mode_session">Instalator sesiune</string>
     <string name="pref_install_mode_title">Metoda de instalare</string>
@@ -172,7 +171,6 @@
     <string name="title_settings">Setări</string>
     <string name="title_installer">Instalator de aplicații</string>
     <string name="title_installed">Instalat</string>
-    <string name="toast_apk_blacklisted">În lista neagră</string>
     <string name="title_download_manager">Descărcări</string>
     <string name="title_games">Jocuri</string>
     <string name="title_installation">Instalare</string>
@@ -306,12 +304,10 @@
     <string name="notification_channel_install">Notificare de instalare</string>
     <string name="notification_channel_downloads">Notificare pentru descărcări</string>
     <string name="notification_channel_export">Notificare export aplicație</string>
-    <string name="action_remove_all">Elimină tot</string>
     <string name="filter_latest">Cele mai recente</string>
     <string name="made_with_love">Făcut cu <xliff:g id="heart_emoji">%1$s</xliff:g> în India</string>
     <string name="toast_black_import_failed">Nu s-a putut importa lista neagră!</string>
     <string name="toast_black_export_failed">Nu s-a putut exporta lista neagră!</string>
-    <string name="toast_black_import_success">Lista neagră importată!</string>
     <string name="toast_black_export_success">Lista neagră a fost exportată!</string>
     <string name="default_spoof">Implicit</string>
     <string name="status_verifying">Se verifică</string>
@@ -320,7 +316,6 @@
     <string name="checking_updates">Se verifică actualizările</string>
     <string name="authentication_required_title">Este necesară autentificarea</string>
     <string name="authentication_required_unarchive">Conectează-te la contul Google Play pentru a dezarhiva aplicația!</string>
-    <string name="action_select_all">Selectează tot</string>
     <string name="no_apps_available">Nu există aplicații disponibile</string>
     <string name="details_compatibility_title">Compatibilitate</string>
     <string name="details_compatibility_gms_required_title">Necesită Servicii Google Play</string>

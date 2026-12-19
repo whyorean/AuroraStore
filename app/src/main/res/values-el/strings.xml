@@ -160,11 +160,9 @@
     <string name="toast_clipboard_copied">Αντιγράφηκε στο πρόχειρο</string>
     <string name="filter_review_all">Όλα</string>
     <string name="filter_review_critical">Κρίσιμος</string>
-    <string name="toast_apk_whitelisted">Στην άσπρη λίστα</string>
     <string name="filter_review_two">Δύο</string>
     <string name="filter_review_three">Τρεις</string>
     <string name="filter_review_positive">Θετικός</string>
-    <string name="toast_apk_blacklisted">Μπήκε στη μαύρη λίστα</string>
     <string name="tab_top_grossing">Κορυφαίες Πωλήσεις</string>
     <string name="toast_export_success">Εξαγωγή διαμόρφωσης συσκευής</string>
     <string name="toast_export_failed">Δεν ήταν δυνατή η εξαγωγή διαμόρφωσης συσκευής</string>
@@ -313,8 +311,6 @@
     <string name="details_compatibility_gms_required_title">Απαιτεί Google Play Services</string>
     <string name="pref_updates_restrictions_metered">Μόνο σε απεριόριστα δίκτυα</string>
     <string name="pref_updates_restrictions_idle">Όταν η συσκευή είναι αδρανής</string>
-    <string name="action_remove_all">Αφαίρεση όλων</string>
-    <string name="action_select_all">Επιλογή όλων</string>
     <string name="filter_latest">Τελευταία</string>
     <string name="verification_failed">Αποτυχία επαλήθευσης αρχείων λήψης</string>
     <string name="toast_black_export_failed">Αποτυχία εξαγωγής μαύρης λίστας!</string>
@@ -334,7 +330,6 @@
     <string name="pref_updates_restrictions_battery">Όταν η μπαταρία δεν είναι χαμηλή</string>
     <string name="pref_network_proxy_desc">Εμφάνιση και διαχείριση της διαμόρφωσης του proxy</string>
     <string name="toast_black_export_success">Η μαύρη λίστα εξήχθη!</string>
-    <string name="toast_black_import_success">Η μαύρη λίστα εισήχθη!</string>
     <string name="plexus_powered">Με την υποστήριξη του Plexus</string>
     <string name="details_compatibility_microg">Με το Έργο microG</string>
     <string name="details_compatibility_no_gms">Χωρίς Υπηρεσίες Google Play</string>

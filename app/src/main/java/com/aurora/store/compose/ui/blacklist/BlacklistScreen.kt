@@ -12,11 +12,14 @@ import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.input.clearText
@@ -47,11 +50,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
@@ -62,27 +69,36 @@ import com.aurora.store.R
 import com.aurora.store.compose.composable.BlackListItem
 import com.aurora.store.compose.composable.ContainedLoadingIndicator
 import com.aurora.store.compose.composable.ScrollHint
-import com.aurora.store.compose.composable.TextDividerComposable
+import com.aurora.store.compose.composable.SectionHeader
+import com.aurora.store.compose.composition.LocalMessenger
+import com.aurora.store.compose.composition.MessengerHost
+import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.compose.ui.blacklist.menu.BlacklistMenu
 import com.aurora.store.compose.ui.blacklist.menu.MenuItem
 import com.aurora.store.compose.ui.commons.SortFilterSheet
 import com.aurora.store.compose.ui.commons.SortFilterState
 import com.aurora.store.data.model.BlacklistAppItem
+import com.aurora.store.data.model.UpdateSkipReason
 import com.aurora.store.viewmodel.blacklist.BlacklistViewModel
 import java.util.Calendar
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 @Composable
-fun BlacklistScreen(viewModel: BlacklistViewModel = hiltViewModel()) {
-    val context = LocalContext.current
+fun BlacklistScreen(
+    onNavigateTo: (Destination) -> Unit = {},
+    viewModel: BlacklistViewModel = hiltViewModel()
+) {
     val packages by viewModel.filteredPackages.collectAsStateWithLifecycle()
+    val allPackages by viewModel.allPackages.collectAsStateWithLifecycle()
     val state by viewModel.state.collectAsStateWithLifecycle()
     val installers by viewModel.installers.collectAsStateWithLifecycle()
 
     ScreenContent(
         packages = packages,
+        // Installed apps only: the stored list can name apps no longer on the device
+        hiddenCount = allPackages?.count { it.packageName in viewModel.blacklist },
         sortFilterState = state,
         installers = installers,
         isPackageBlacklisted = { pkgName -> pkgName in viewModel.blacklist },
@@ -93,27 +109,32 @@ fun BlacklistScreen(viewModel: BlacklistViewModel = hiltViewModel()) {
         onWhitelist = { packageName -> viewModel.whitelist(packageName) },
         onWhitelistAll = { viewModel.whitelistAll() },
         onSearch = { query -> viewModel.search(query) },
-        onSortFilterStateChange = viewModel::updateState
+        onSortFilterStateChange = viewModel::updateState,
+        onNavigateTo = onNavigateTo
     )
 }
 
 @Composable
 private fun ScreenContent(
     packages: List<BlacklistAppItem>? = null,
+    hiddenCount: Int? = null,
     sortFilterState: SortFilterState = SortFilterState(),
     installers: Map<String, String> = emptyMap(),
     isPackageBlacklisted: (packageName: String) -> Boolean = { false },
     onBlacklistImport: (uri: Uri) -> Unit = {},
     onBlacklistExport: (uri: Uri) -> Unit = {},
-    onBlacklist: (packageName: String) -> Unit = {},
+    onBlacklist: (packageName: String) -> Boolean = { true },
     onBlacklistAll: () -> Unit = {},
-    onWhitelist: (packageName: String) -> Unit = {},
+    onWhitelist: (packageName: String) -> Boolean = { true },
     onWhitelistAll: () -> Unit = {},
     onSearch: (query: String) -> Unit = {},
-    onSortFilterStateChange: (SortFilterState) -> Unit = {}
+    onSortFilterStateChange: (SortFilterState) -> Unit = {},
+    onNavigateTo: (Destination) -> Unit = {}
 ) {
     val activity = LocalActivity.current as? ComponentActivity
-    val context = LocalContext.current
+    val resources = LocalResources.current
+    val messenger = LocalMessenger.current
+    val undo = stringResource(R.string.action_undo)
     val textFieldState = rememberTextFieldState()
     val searchBarState = rememberSearchBarState()
     val coroutineScope = rememberCoroutineScope()
@@ -147,7 +168,7 @@ private fun ScreenContent(
 
                 MenuItem.EXPORT -> {
                     docExportLauncher.launch(
-                        "aurora_store_apps_${Calendar.getInstance().time.time}.json"
+                        "aurora_store_hidden_apps_${Calendar.getInstance().time.time}.json"
                     )
                 }
             }
@@ -179,7 +200,7 @@ private fun ScreenContent(
                 onSearch = { query -> onRequestSearch(query) },
                 placeholder = {
                     Text(
-                        text = stringResource(R.string.search_hint),
+                        text = stringResource(R.string.hidden_search_hint),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -257,9 +278,13 @@ private fun ScreenContent(
         if (count == 0) {
             pendingBulkAction = null
         } else {
+            val hiding = action == MenuItem.SELECT_ALL
             BulkActionDialog(
+                confirmLabel = stringResource(
+                    if (hiding) R.string.action_hide else R.string.action_show_again
+                ),
                 message = pluralStringResource(
-                    if (action == MenuItem.SELECT_ALL) {
+                    if (hiding) {
                         R.plurals.blacklist_confirm_select_all
                     } else {
                         R.plurals.blacklist_confirm_remove_all
@@ -269,15 +294,30 @@ private fun ScreenContent(
                 ),
                 onConfirm = {
                     pendingBulkAction = null
-                    if (action == MenuItem.SELECT_ALL) onBlacklistAll() else onWhitelistAll()
+                    if (hiding) onBlacklistAll() else onWhitelistAll()
                 },
                 onDismiss = { pendingBulkAction = null }
             )
         }
     }
 
+    fun toggle(pkg: BlacklistAppItem, hide: Boolean) {
+        val done = if (hide) onBlacklist(pkg.packageName) else onWhitelist(pkg.packageName)
+        if (!done) return
+        messenger.show(
+            message = resources.getString(
+                if (hide) R.string.hidden_snackbar else R.string.shown_again_snackbar,
+                pkg.displayName
+            ),
+            actionLabel = undo
+        ) {
+            if (hide) onWhitelist(pkg.packageName) else onBlacklist(pkg.packageName)
+        }
+    }
+
     Scaffold(
-        topBar = { SearchBar() }
+        topBar = { SearchBar() },
+        snackbarHost = { MessengerHost() }
     ) { paddingValues ->
         val listState = rememberLazyListState()
         Box(
@@ -288,12 +328,13 @@ private fun ScreenContent(
             if (packages == null) {
                 ContainedLoadingIndicator()
             } else {
-                val (selectedPackages, otherPackages) = packages.partition { pkg ->
-                    isPackageBlacklisted(pkg.packageName) || pkg.isFiltered
-                }
+                val hidden = packages.filter { isPackageBlacklisted(it.packageName) }
+                val (skipped, others) = packages
+                    .filterNot { isPackageBlacklisted(it.packageName) }
+                    .partition { it.skipReason != null }
 
                 @Composable
-                fun BlacklistRow(pkg: BlacklistAppItem) {
+                fun BlacklistRow(pkg: BlacklistAppItem, showReason: Boolean) {
                     val isBlacklisted = isPackageBlacklisted(pkg.packageName)
                     BlackListItem(
                         icon = pkg.icon,
@@ -301,51 +342,71 @@ private fun ScreenContent(
                         packageName = pkg.packageName,
                         versionName = pkg.versionName,
                         versionCode = pkg.versionCode,
-                        isChecked = isBlacklisted || pkg.isFiltered,
-                        isEnabled = !pkg.isFiltered,
-                        onClick = {
-                            if (isBlacklisted) {
-                                onWhitelist(pkg.packageName)
-                            } else {
-                                onBlacklist(pkg.packageName)
-                            }
-                        }
+                        isChecked = isBlacklisted,
+                        note = pkg.skipReason?.takeIf { showReason }?.let { reason ->
+                            skipReasonText(reason, installers[pkg.installer] ?: pkg.installer)
+                        },
+                        onClick = { toggle(pkg, hide = !isBlacklisted) }
                     )
+                }
+
+                fun LazyListScope.section(
+                    key: String,
+                    title: @Composable () -> Unit,
+                    apps: List<BlacklistAppItem>,
+                    showReason: Boolean = false
+                ) {
+                    if (apps.isEmpty()) return
+                    stickyHeader(key = key) {
+                        Surface(modifier = Modifier.fillMaxWidth()) { title() }
+                    }
+                    items(items = apps, key = { it.packageName }) { pkg ->
+                        Box(modifier = Modifier.animateItem()) { BlacklistRow(pkg, showReason) }
+                    }
                 }
 
                 LazyColumn(
                     modifier = Modifier.fillMaxWidth(),
                     state = listState
                 ) {
-                    if (selectedPackages.isNotEmpty()) {
-                        stickyHeader(key = "header_selected") {
-                            Surface(modifier = Modifier.fillMaxWidth()) {
-                                TextDividerComposable(
-                                    title = stringResource(
-                                        R.string.header_blacklist_selected
-                                    )
-                                )
-                            }
-                        }
-                        items(items = selectedPackages, key = { p ->
-                            p.packageName.hashCode()
-                        }) { pkg -> BlacklistRow(pkg) }
-                    }
+                    item(key = "intro") { Intro(hiddenCount) }
 
-                    if (otherPackages.isNotEmpty()) {
-                        stickyHeader(key = "header_others") {
-                            Surface(modifier = Modifier.fillMaxWidth()) {
-                                TextDividerComposable(
-                                    title = stringResource(
-                                        R.string.header_blacklist_others
-                                    )
-                                )
-                            }
-                        }
-                        items(items = otherPackages, key = { p ->
-                            p.packageName.hashCode()
-                        }) { pkg -> BlacklistRow(pkg) }
-                    }
+                    section(
+                        key = "header_selected",
+                        title = {
+                            SectionHeader(
+                                title = stringResource(R.string.header_blacklist_selected)
+                            )
+                        },
+                        apps = hidden
+                    )
+                    section(
+                        key = "header_skipped",
+                        title = {
+                            SectionHeader(
+                                title = stringResource(R.string.header_hidden_skipped),
+                                subtitle = stringResource(R.string.header_hidden_skipped_desc),
+                                trailing = {
+                                    TextButton(
+                                        onClick = { onNavigateTo(Destination.UpdatesPreference) }
+                                    ) {
+                                        Text(text = stringResource(R.string.action_change))
+                                    }
+                                }
+                            )
+                        },
+                        apps = skipped,
+                        showReason = true
+                    )
+                    section(
+                        key = "header_others",
+                        title = {
+                            SectionHeader(
+                                title = stringResource(R.string.header_blacklist_others)
+                            )
+                        },
+                        apps = others
+                    )
                 }
                 ScrollHint(
                     listState = listState,
@@ -366,13 +427,62 @@ private fun ScreenContent(
 }
 
 @Composable
-private fun BulkActionDialog(message: String, onConfirm: () -> Unit, onDismiss: () -> Unit) {
+private fun Intro(hiddenCount: Int?) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(
+                horizontal = dimensionResource(R.dimen.spacing_medium),
+                vertical = dimensionResource(R.dimen.spacing_small)
+            ),
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_xsmall))
+    ) {
+        Text(
+            text = stringResource(R.string.title_blacklist_manager),
+            style = MaterialTheme.typography.headlineSmall,
+            modifier = Modifier.semantics { heading() }
+        )
+        Text(
+            text = stringResource(R.string.hidden_apps_desc),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        if (hiddenCount != null) {
+            Text(
+                text = if (hiddenCount == 0) {
+                    stringResource(R.string.hidden_apps_none)
+                } else {
+                    pluralStringResource(R.plurals.hidden_apps_count, hiddenCount, hiddenCount)
+                },
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+            )
+        }
+    }
+}
+
+@Composable
+private fun skipReasonText(reason: UpdateSkipReason, installer: String?): String = when (reason) {
+    UpdateSkipReason.DISABLED -> stringResource(R.string.hidden_reason_disabled)
+    UpdateSkipReason.NOT_FROM_AURORA -> stringResource(R.string.hidden_reason_not_aurora)
+    UpdateSkipReason.FDROID -> stringResource(R.string.hidden_reason_fdroid)
+    UpdateSkipReason.INSTALLER -> stringResource(R.string.hidden_reason_installer, installer ?: "")
+}
+
+@Composable
+private fun BulkActionDialog(
+    message: String,
+    confirmLabel: String,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit
+) {
     AlertDialog(
         text = { Text(text = message) },
         onDismissRequest = onDismiss,
         confirmButton = {
             TextButton(onClick = onConfirm) {
-                Text(text = stringResource(R.string.action_ok))
+                Text(text = confirmLabel)
             }
         },
         dismissButton = {

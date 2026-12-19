@@ -29,9 +29,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.extensions.isTAndAbove
 import com.aurora.store.R
 import com.aurora.store.compose.composable.ConsentHost
+import com.aurora.store.compose.composition.LocalMessenger
 import com.aurora.store.compose.composition.LocalNetworkStatus
 import com.aurora.store.compose.composition.LocalUI
 import com.aurora.store.compose.composition.UI
+import com.aurora.store.compose.composition.rememberMessenger
 import com.aurora.store.compose.navigation.NavDisplay
 import com.aurora.store.compose.navigation.NavigationToken.trustedScreen
 import com.aurora.store.compose.navigation.Screen
@@ -151,11 +153,13 @@ class ComposeActivity : FragmentActivity() {
                 // behind the lock; this keeps its saved state, the back stack included, for when
                 // it comes back
                 val contentState = rememberSaveableStateHolder()
+                val messenger = rememberMessenger()
 
                 when (lockState) {
                     LockState.UNLOCKED -> CompositionLocalProvider(
                         LocalUI provides localUI,
-                        LocalNetworkStatus provides networkStatus
+                        LocalNetworkStatus provides networkStatus,
+                        LocalMessenger provides messenger
                     ) {
                         contentState.SaveableStateProvider(CONTENT_STATE_KEY) {
                             NavDisplay(startDestination = startDestination)

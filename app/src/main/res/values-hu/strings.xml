@@ -117,8 +117,6 @@
     <string name="details_dev_website">Weboldal</string>
     <string name="pref_install_mode_session">Session-telepítő</string>
     <string name="toast_clipboard_copied">Vágólapra másolva</string>
-    <string name="toast_apk_whitelisted">Engedélyezési listás</string>
-    <string name="toast_apk_blacklisted">Tiltólistás</string>
     <string name="title_updates">Frissítések</string>
     <string name="title_spoof_manager">Álcakezelő</string>
     <string name="title_settings">Beállítások</string>
@@ -310,9 +308,6 @@
     <string name="made_with_love">Szeretettel &lt;xliff:g id=„heart_emoji”&gt;%1$s&lt;/xliff:g&gt; készült Indiában</string>
     <string name="default_spoof">Alapértelmezett</string>
     <string name="available_spoof">Elérhető</string>
-    <string name="toast_black_import_success">Tiltólista importálva!</string>
-    <string name="action_remove_all">Összes eltávolítása</string>
-    <string name="action_select_all">Összes kijelölése</string>
     <string name="status_verifying">Ellenőrzés</string>
     <string name="unable_to_open">Az alkalmazás nem nyitható meg</string>
     <string name="details_compatibility_gms_required_subtitle">Lehet, hogy telepítenie kell a Google zárt programkönyvtárát, vagy egy nyílt forráskódú újabb implementációt, például a microG-t.</string>

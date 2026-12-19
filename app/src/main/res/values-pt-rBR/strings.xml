@@ -24,8 +24,6 @@
     <string name="about_xda">Fóruns XDA</string>
     <string name="about_libera">Liberapay</string>
     <string name="toast_clipboard_copied">Copiado para a área de transferência</string>
-    <string name="toast_apk_whitelisted">As atualizações foram desbloqueadas</string>
-    <string name="toast_apk_blacklisted">As atualizações estão bloqueadas</string>
     <string name="title_updates">Atualizações</string>
     <string name="title_settings">Configurações</string>
     <string name="title_no_network">Sem rede</string>
@@ -312,12 +310,9 @@
     <string name="made_with_love">Feito com <xliff:g id="heart_emoji">%1$s</xliff:g> na Índia</string>
     <string name="default_spoof">Padrão</string>
     <string name="available_spoof">Disponíveis</string>
-    <string name="action_remove_all">Remover tudo</string>
-    <string name="action_select_all">Selecionar tudo</string>
     <string name="filter_latest">Mais recentes</string>
     <string name="toast_black_import_failed">Falha ao importar a lista de aplicativos com atualizações bloqueadas!</string>
     <string name="toast_black_export_failed">Falha ao exportar a lista de apps com atualizações bloqueadas!</string>
-    <string name="toast_black_import_success">A lista de apps com atualizações bloqueadas foi importada!</string>
     <string name="toast_black_export_success">A lista de aplicativos com atualizações bloqueadas foi exportada!</string>
     <string name="action_unarchive">Desarquivar</string>
     <string name="status_verifying">Verificando</string>

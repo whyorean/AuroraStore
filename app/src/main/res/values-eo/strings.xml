@@ -103,7 +103,6 @@
     <string name="title_no_network">Sen reto</string>
     <string name="title_updates">Ĝisdatigoj</string>
     <string name="title_manual_download">Mana elŝuto</string>
-    <string name="toast_apk_whitelisted">Blanklistigita</string>
     <string name="details_changelog_unavailable">Ŝanĝprotokolo ne provizita</string>
     <string name="installer_status_failure">Intalilo fiaskis</string>
     <string name="installer_status_success">Sukcese instalita</string>
@@ -112,7 +111,6 @@
     <string name="title_account_manager">Kontoj</string>
     <string name="title_installed">Instalitaj</string>
     <string name="title_settings">Agordoj</string>
-    <string name="toast_apk_blacklisted">Nigrlistigita</string>
     <string name="title_apps">Apoj</string>
     <string name="title_download_manager">Elŝutoj</string>
     <string name="about_libera_summary">Fariĝi donacanto ĉe Liberpay</string>

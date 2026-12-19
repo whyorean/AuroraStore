@@ -52,7 +52,7 @@
     <string name="account_add_failed">Couldn\'t add that account. Please try again.</string>
     <string name="account_exists">Account already added</string>
     <string name="action_back">"Back"</string>
-    <string name="action_blacklist_add">"Add to blacklist"</string>
+    <string name="action_blacklist_add">"Hide this app"</string>
     <string name="action_buy">"Buy @ %1$s"</string>
     <string name="action_cancel">"Cancel"</string>
     <string name="action_clear">"Clear"</string>
@@ -85,13 +85,11 @@
     <string name="action_open">"Open"</string>
     <string name="action_pending">"Pending"</string>
     <string name="action_post">"Post"</string>
-    <string name="action_remove_all">"Remove all"</string>
     <string name="action_request_analysis">Request new analysis</string>
     <string name="action_restart">"Restart"</string>
     <string name="action_retry">"Retry"</string>
     <string name="action_scroll_down">Scroll down</string>
     <string name="action_search">"Search"</string>
-    <string name="action_select_all">"Select all"</string>
     <string name="action_share">"Share"</string>
     <string name="action_uninstall">"Uninstall"</string>
     <string name="action_free_up_space">Free up space</string>
@@ -102,7 +100,7 @@
     <string name="action_update_anyway">Update anyway</string>
     <string name="action_install_anyway">Install anyway</string>
     <string name="action_view_on_play">"View on Play Store"</string>
-    <string name="action_whitelist">"Whitelist"</string>
+    <string name="action_whitelist">"Show this app again"</string>
     <string name="details_beta">"Beta program"</string>
     <string name="details_beta_subscribed">"You're a beta tester"</string>
     <string name="details_beta_available">"Join beta program?"</string>
@@ -343,7 +341,7 @@
     <string name="title_account_manager">"Accounts"</string>
     <string name="title_apps">"Apps"</string>
     <string name="title_apps_games">"My apps &amp; games"</string>
-    <string name="title_blacklist_manager">"Blacklist manager"</string>
+    <string name="title_blacklist_manager">"Hidden apps"</string>
     <string name="title_favourites_manager">"Favourite apps"</string>
     <string name="title_device">"Device"</string>
     <string name="title_download_manager">"Downloads"</string>
@@ -372,8 +370,6 @@
     <string name="title_spoof_manager">"Spoof manager"</string>
     <string name="title_updates">"Updates"</string>
     <string name="title_manual_download">"Manual download"</string>
-    <string name="toast_apk_blacklisted">"Blacklisted"</string>
-    <string name="toast_apk_whitelisted">"Whitelisted"</string>
     <string name="toast_app_unavailable">"App not available for your device"</string>
     <string name="toast_clipboard_copied">"Copied to clipboard"</string>
     <string name="toast_no_settings_page">This device has no settings page for this</string>
@@ -428,7 +424,7 @@
     <string name="updates_approval_desc">These apps were not installed by Aurora. Updating them prompts to transfer app update ownership.</string>
     <string name="updates_app_details">Details</string>
     <string name="updates_ignored_header">Ignored</string>
-    <string name="updates_ignored_desc">These updates are hidden until you unignore them</string>
+    <string name="updates_ignored_desc">Aurora Store won\'t offer these updates until you stop ignoring them</string>
     <string name="updates_checking">Checking for updates…</string>
     <string name="updates_last_checked">Last checked <xliff:g id="time" example="3 hours ago">%1$s</xliff:g></string>
     <string name="updates_checked_just_now">Last checked just now</string>
@@ -446,9 +442,15 @@
     <string name="splash_continue_anonymous">Continue anonymously</string>
     <string name="splash_google_desc">Your own Google account: apps you bought, reviews and beta programs. Aurora Store keeps a sign-in token, never your password.</string>
     <string name="splash_anonymous_desc">No account needed. A shared account gets you free apps; you can\'t buy apps, write reviews or join beta programs.</string>
-    <string name="action_ignore_all">Ignore all updates</string>
-    <string name="action_ignore_version">Skip version <xliff:g id="version_name">%1$s</xliff:g></string>
-    <string name="action_unignore">Unignore</string>
+    <string name="action_ignore_all">Ignore updates for this app</string>
+    <string name="action_ignore_version">Skip version <xliff:g id="version_name">%1$s</xliff:g> only</string>
+    <string name="action_unignore">Stop ignoring</string>
+    <string name="update_sheet_stop_header">Don\'t want this update?</string>
+    <string name="action_ignore_version_desc">You\'ll be offered the next version when it comes out</string>
+    <string name="action_ignore_all_desc">It stays in Updates, under Ignored, without update prompts</string>
+    <string name="action_hide_desc">Leaves it out of Updates and My apps &amp; games. Find it again in More → Hidden apps.</string>
+    <string name="ignored_version_snackbar">Version <xliff:g id="version_name">%2$s</xliff:g> of <xliff:g id="app_name">%1$s</xliff:g> skipped</string>
+    <string name="ignored_all_snackbar">Updates for <xliff:g id="app_name">%1$s</xliff:g> ignored</string>
     <string name="error">An error occurred!</string>
     <string name="paging_load_more_failed">Couldn\'t load more</string>
     <string name="menu">Menu</string>
@@ -621,21 +623,46 @@
     <string name="toast_fav_install_failed">"Failed to fetch app details"</string>
 
     <!-- BlacklistFragment-->
-    <string name="toast_black_import_failed">Failed to import blacklist!</string>
-    <string name="toast_black_export_failed">Failed to export blacklist!</string>
+    <string name="toast_black_import_failed">Couldn\'t import that file. Use a hidden apps list exported from Aurora Store.</string>
+    <string name="toast_black_export_failed">Couldn\'t save your hidden apps list</string>
     <string name="notification_discard_title">Discard download?</string>
     <string name="notification_discard_message">The downloaded files for %1$s will be deleted. To install it later, Aurora Store will download it again.</string>
-    <string name="toast_blacklist_unreadable">The saved blacklist could not be read, so it was not changed</string>
+    <string name="toast_blacklist_unreadable">Your hidden apps list couldn\'t be read, so nothing was changed</string>
     <plurals name="blacklist_confirm_select_all">
-        <item quantity="one">Blacklist the %d app shown? Aurora Store will stop offering updates for it.</item>
-        <item quantity="other">Blacklist the %d apps shown? Aurora Store will stop offering updates for them.</item>
+        <item quantity="one">Hide the %d app listed? It will be left out of Updates and My apps &amp; games.</item>
+        <item quantity="other">Hide the %d apps listed? They will be left out of Updates and My apps &amp; games.</item>
     </plurals>
     <plurals name="blacklist_confirm_remove_all">
-        <item quantity="one">Remove the %d app shown from the blacklist?</item>
-        <item quantity="other">Remove the %d apps shown from the blacklist?</item>
+        <item quantity="one">Show the %d hidden app listed again?</item>
+        <item quantity="other">Show the %d hidden apps listed again?</item>
     </plurals>
-    <string name="toast_black_import_success">Blacklist imported!</string>
-    <string name="toast_black_export_success">Blacklist exported!</string>
+    <plurals name="hidden_import_added">
+        <item quantity="one">Added %d app to your hidden apps</item>
+        <item quantity="other">Added %d apps to your hidden apps</item>
+    </plurals>
+    <string name="hidden_import_none">All the apps in that file were already hidden</string>
+    <string name="toast_black_export_success">Hidden apps list saved</string>
+    <string name="hidden_apps_desc">Apps you hide are left out of Updates and My apps &amp; games.</string>
+    <plurals name="hidden_apps_count">
+        <item quantity="one">%d app hidden</item>
+        <item quantity="other">%d apps hidden</item>
+    </plurals>
+    <string name="hidden_apps_none">No apps hidden</string>
+    <string name="hidden_search_hint">Search apps</string>
+    <string name="hidden_hide_all">Hide all listed apps</string>
+    <string name="hidden_show_all">Show all listed apps again</string>
+    <string name="action_hide">Hide</string>
+    <string name="action_show_again">Show again</string>
+    <string name="action_undo">Undo</string>
+    <string name="hidden_snackbar"><xliff:g id="app_name">%1$s</xliff:g> hidden</string>
+    <string name="shown_again_snackbar"><xliff:g id="app_name">%1$s</xliff:g> shown again</string>
+    <string name="header_hidden_skipped">Skipped by your update settings</string>
+    <string name="action_change">Change</string>
+    <string name="header_hidden_skipped_desc">Aurora Store doesn\'t check these apps for updates</string>
+    <string name="hidden_reason_disabled">Turned off on this device</string>
+    <string name="hidden_reason_not_aurora">Not installed by Aurora Store</string>
+    <string name="hidden_reason_fdroid">Installed from F-Droid</string>
+    <string name="hidden_reason_installer">Installed by <xliff:g id="installer">%1$s</xliff:g></string>
 
     <!-- ExportWorker -->
     <string name="export_app_title">File exporter</string>
@@ -682,8 +709,8 @@
     <string name="available_spoof">Available</string>
 
     <!-- BlacklistFragment -->
-    <string name="header_blacklist_selected">Blacklisted</string>
-    <string name="header_blacklist_others">Others</string>
+    <string name="header_blacklist_selected">Hidden</string>
+    <string name="header_blacklist_others">Other apps</string>
 
     <!-- AppDetailsFragment -->
     <string name="no_description">No description available</string>

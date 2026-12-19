@@ -68,7 +68,6 @@
     <string name="details_changelog_unavailable">වෙනස්කම් සටහනක් ලබාදී නැත</string>
     <string name="details_changelog">වෙනස්කම් සටහන</string>
     <string name="details_beta_available">බීටා වැඩසටහනට එක්වෙනවාද?</string>
-    <string name="toast_apk_whitelisted">සුදු ලේඛනගතයි</string>
     <string name="pref_ui_no_for_you">ඔබගේ පිටු සඳහා</string>
     <string name="pref_filter_fdroid_title">එෆ්-ඩ්‍රොයිඩ් යෙදුම් පෙරන්න</string>
     <string name="onboarding_permission_esa">බාහිර ගබඩා ප්‍රවේශය</string>
@@ -85,7 +84,6 @@
     <string name="title_account_manager">ගිණුම්</string>
     <string name="title_about">පිළිබඳව</string>
     <string name="action_blacklist_add">කළු ලේඛනයට දමන්න</string>
-    <string name="toast_apk_blacklisted">කළු ලේඛනගතයි</string>
     <string name="title_blacklist_manager">කළු ලේඛන කළමනාකරු</string>
     <string name="title_games">ක්‍රීඩා</string>
     <string name="title_apps_games">මාගේ යෙදුම් සහ ක්‍රීඩා</string>

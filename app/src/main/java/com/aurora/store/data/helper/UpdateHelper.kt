@@ -26,6 +26,7 @@ import com.aurora.store.data.model.BuildType
 import com.aurora.store.data.model.UpdateMode
 import com.aurora.store.data.room.update.IgnoredUpdate
 import com.aurora.store.data.room.update.IgnoredUpdateDao
+import com.aurora.store.data.room.update.Update
 import com.aurora.store.data.room.update.UpdateDao
 import com.aurora.store.data.room.update.isIgnoredBy
 import com.aurora.store.data.work.UpdateWorker
@@ -202,6 +203,10 @@ class UpdateHelper @Inject constructor(
      */
     private suspend fun deleteUpdate(packageName: String) {
         updateDao.delete(packageName)
+    }
+
+    suspend fun restoreUpdate(update: Update) {
+        updateDao.insertAll(listOf(update))
     }
 
     /**

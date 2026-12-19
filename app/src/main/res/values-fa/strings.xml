@@ -137,7 +137,6 @@
     <string name="installer_status_failure_conflict">بسته متناقض وجود دارد</string>
     <string name="installer_service_unavailable">خدمات آرورا 1.0.9 یا بالاتر را نصب کنید، یا نصب کننده را تغییر دهید.</string>
     <string name="pref_common_extra">موارد اضافی</string>
-    <string name="toast_apk_whitelisted">در لیست سفید قرار گرفت</string>
     <string name="toast_export_failed">پیکربندی دستگاه صادر نشد</string>
     <string name="pref_network_title">شبکه سازی</string>
     <string name="pref_install_mode_session">نصب کننده جلسه</string>
@@ -170,7 +169,6 @@
     <string name="pref_install_delete_title">حذف APK پس از نصب</string>
     <string name="pref_install_mode_am">نصب کننده AM.</string>
     <string name="title_no_network">بدون شبکه</string>
-    <string name="toast_apk_blacklisted">در لیست سیاه بودن</string>
     <string name="toast_export_success">پیکربندی دستگاه صادر شد</string>
     <string name="app_updater_service_notif_text">امکان دانلود برنامه پس زمینه را فراهم می کند</string>
     <string name="session_good">وای! همه چی خوبه.</string>
@@ -218,13 +216,11 @@
     <string name="app_links_title">لینک های برنامه</string>
     <string name="about_wiki_title">ویکی</string>
     <string name="about_wiki_summary">جواب به سوالات مکرر (FAQ) مراحل حل مشکلات تخنیکی و بیشتر را در اینجا دریابید.</string>
-    <string name="action_select_all">همه ای (متن) را انتخاب نمایید</string>
     <string name="details_data_safety_title">حفظ امنیت معلومات</string>
     <string name="action_favourite">پسندیده</string>
     <string name="action_request_analysis">درخواست تحلیل دوباره</string>
     <string name="action_home_screen">به صفحه اصلی بافزاید</string>
     <string name="details_no_favourites">هیچ برنامه (اپلیکیشن) مورد نظر پیدا نشد</string>
-    <string name="action_remove_all">همه اش را پاک کن</string>
     <string name="account_set_default">تنظیم به‌عنوان پیش‌فرض</string>
     <string name="account_default">پیش‌فرض</string>
     <string name="account_remove">حذف</string>

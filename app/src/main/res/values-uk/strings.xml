@@ -91,8 +91,6 @@
     <string name="about_bhim_summary">Допомогти через UPI</string>
     <string name="about_bhim">BHIM - UPI</string>
     <string name="toast_clipboard_copied">Скопійовано до буфера обміну</string>
-    <string name="toast_apk_whitelisted">У білому списку</string>
-    <string name="toast_apk_blacklisted">У чорному списку</string>
     <string name="title_manual_download">Ручне завантаження</string>
     <string name="title_updates">Оновлення</string>
     <string name="title_spoof_manager">Менеджер підміни</string>
@@ -314,13 +312,10 @@
     <string name="made_with_love">Зроблено з <xliff:g id="heart_emoji">%1$s</xliff:g> в Індії</string>
     <string name="default_spoof">Типово</string>
     <string name="available_spoof">Доступно</string>
-    <string name="action_remove_all">Вилучити все</string>
     <string name="filter_latest">Останні</string>
     <string name="toast_black_import_failed">Не вдалось імпортувати чорний список!</string>
     <string name="toast_black_export_failed">Не вдалось експортувати чорний список!</string>
     <string name="toast_black_export_success">Чорний список експортовано!</string>
-    <string name="action_select_all">Вибрати все</string>
-    <string name="toast_black_import_success">Чорний список імпортовано!</string>
     <string name="status_verifying">Перевірка</string>
     <string name="action_unarchive">Розархівувати</string>
     <string name="unable_to_open">Не вдалося відкрити застосунок</string>

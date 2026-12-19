@@ -27,8 +27,6 @@
     <string name="about_bitcoin_bch_summary">Bitcoin Cash (BCH) ile bağış yapın</string>
     <string name="about_bhim_summary">UPI aracılığıyla bağış yapın</string>
     <string name="toast_clipboard_copied">Panoya kopyalandı</string>
-    <string name="toast_apk_whitelisted">Beyaz listeye alındı</string>
-    <string name="toast_apk_blacklisted">Kara listeye alındı</string>
     <string name="title_manual_download">Elle indir</string>
     <string name="title_updates">Güncellemeler</string>
     <string name="title_spoof_manager">Kandırma yöneticisi</string>
@@ -309,15 +307,12 @@
     <string name="authentication_required_unarchive">Uygulamayı arşivden kaldırmak için lütfen Google Play hesabınızla giriş yapın!</string>
     <string name="checking_updates">Güncelleştirmeler için kontrol ediliyor</string>
     <string name="filter_latest">En Son</string>
-    <string name="action_select_all">Tümünü seç</string>
     <string name="available_spoof">Uygun</string>
     <string name="status_verifying">Doğrulanıyor</string>
-    <string name="action_remove_all">Tümünü kaldır</string>
     <string name="toast_black_import_failed">Kara liste içe aktarılamadı!</string>
     <string name="toast_black_export_success">Kara liste dışa aktarıldı!</string>
     <string name="toast_black_export_failed">Kara liste dışa aktarılamadı!</string>
     <string name="default_spoof">Öntanımlı</string>
-    <string name="toast_black_import_success">Kara liste içe aktarıldı!</string>
     <string name="action_unarchive">Arşivden kaldır</string>
     <string name="unable_to_open">Uygulama açılamıyor</string>
     <string name="plexus_powered">Plexus ile desteklenir</string>

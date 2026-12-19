@@ -53,8 +53,6 @@
     <string name="toast_rated_failed">無法提交評分</string>
     <string name="toast_rated_success">已評分，但可能一段時間後才會顯示</string>
     <string name="toast_clipboard_copied">已複製到剪貼簿</string>
-    <string name="toast_apk_whitelisted">已列入白名單</string>
-    <string name="toast_apk_blacklisted">已列入黑名單</string>
     <string name="title_manual_download">手動下載</string>
     <string name="title_updates">更新</string>
     <string name="title_spoof_manager">偽裝管理</string>
@@ -298,8 +296,6 @@
     <string name="default_spoof">預設</string>
     <string name="item_required">必要</string>
     <string name="item_optional">選用</string>
-    <string name="action_select_all">選擇全部</string>
-    <string name="action_remove_all">移除全部</string>
     <string name="filter_latest">最新</string>
     <string name="toast_black_export_failed">匯出黑名單失敗！</string>
     <string name="notification_channel_downloads">下載通知</string>
@@ -318,7 +314,6 @@
     <string name="source_code_subtitle">找出裡面有什麼</string>
     <string name="unable_to_open">無法打開應用程式</string>
     <string name="toast_black_import_failed">匯入黑名單失敗！</string>
-    <string name="toast_black_import_success">已匯入黑名單！</string>
     <string name="notification_channel_export">應用程式匯出通知</string>
     <string name="action_install_microG">安裝 microG Bundle</string>
     <string name="app_info_downloads">下載</string>

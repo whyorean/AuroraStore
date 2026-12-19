@@ -78,9 +78,7 @@
     <string name="onboarding_title_permissions">הרשאות</string>
     <string name="action_join">הצטרפות</string>
     <string name="details_changelog">יומן שינויים</string>
-    <string name="toast_apk_blacklisted">ברשימת החסימה</string>
     <string name="title_settings">הגדרות</string>
-    <string name="toast_apk_whitelisted">ברשימת ההתרה</string>
     <string name="action_clear">ניקוי</string>
     <string name="action_next">קדימה</string>
     <string name="action_open">פתיחה</string>
@@ -311,10 +309,8 @@
     <string name="notification_channel_install">התראת התקנה</string>
     <string name="notification_channel_downloads">התראת הורדה</string>
     <string name="app_info_downloads">הורדות</string>
-    <string name="action_select_all">לבחור הכול</string>
     <string name="filter_latest">אחרון</string>
     <string name="no_apps_available">אין אפליקציות זמינות</string>
-    <string name="action_remove_all">להסיר הכול</string>
     <string name="action_install_microG">התקנת חבילת microG</string>
     <string name="onboarding_title_gsf">תאימות יישום</string>
     <string name="onboarding_title_gsf_desc">תלויות חסרות</string>
@@ -326,7 +322,6 @@
     <string name="made_with_love">נוצר עם <xliff:g id="heart_emoji">%1$s</xliff:g> בהודו</string>
     <string name="toast_black_import_failed">הייבוא של רשימת החסימה נכשל!</string>
     <string name="toast_black_export_failed">הייצוא של רשימת החסימה נכשל!</string>
-    <string name="toast_black_import_success">רשימת החסימה יובאה!</string>
     <string name="toast_black_export_success">רשימת החסימה יוצאה!</string>
     <string name="checking_updates">מחפש עדכונים</string>
     <string name="status_verifying">מאמת</string>

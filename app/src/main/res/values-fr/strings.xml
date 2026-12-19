@@ -37,8 +37,6 @@
     <string name="title_updates">Mises à jour</string>
     <string name="title_spoof_manager">Gestionnaire d’usurpations</string>
     <string name="toast_clipboard_copied">Copié dans le presse-papier</string>
-    <string name="toast_apk_whitelisted">Incluses</string>
-    <string name="toast_apk_blacklisted">Exclues</string>
     <string name="about_xda_summary">Consultez le fil de discussion d’Aurora Store sur XDA où vous trouverez discussions et suggestions.</string>
     <string name="about_bitcoin_eth_summary">Faites un don avec Ethereum (ETH)</string>
     <string name="about_bitcoin_eth">Ethereum</string>
@@ -315,10 +313,7 @@
     <string name="filter_latest">Récents</string>
     <string name="toast_black_export_failed">Échec d’exportation de la liste d’exclusion !</string>
     <string name="toast_black_export_success">La liste d’exclusion a été exportée</string>
-    <string name="action_select_all">Tout sélectionner</string>
-    <string name="action_remove_all">Tout dessélectionner</string>
     <string name="toast_black_import_failed">Échec d’importation de la liste d’exclusion !</string>
-    <string name="toast_black_import_success">La liste d’exclusion a été importée</string>
     <string name="action_unarchive">Désarchiver</string>
     <string name="status_verifying">Vérification</string>
     <string name="unable_to_open">Impossible d’ouvrir l’appli</string>

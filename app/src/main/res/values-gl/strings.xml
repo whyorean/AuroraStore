@@ -147,8 +147,6 @@
     <string name="action_copy">Copiar</string>
     <string name="action_close">Fechar</string>
     <string name="action_clear">Limpar</string>
-    <string name="toast_apk_whitelisted">Engadida á lista branca</string>
-    <string name="toast_apk_blacklisted">Engadido á lista negra</string>
     <string name="title_manual_download">Descarga manual</string>
     <string name="title_updates">Actualizacións</string>
     <string name="title_settings">Configuración</string>
@@ -214,9 +212,7 @@
     <string name="about_wiki_title">Wiki</string>
     <string name="about_wiki_summary">Atopar respostas a preguntas frequentes (F.A.Q.), pasos para a solución de problemas e máis</string>
     <string name="action_favourite">Favorito</string>
-    <string name="action_remove_all">Eliminar todo</string>
     <string name="action_request_analysis">Solicitar unha nova análise</string>
-    <string name="action_select_all">Seleccionar todo</string>
     <string name="action_home_screen">Engadir á pantalla de inicio</string>
     <string name="details_no_favourites">Non se atoparon aplicación favoritas</string>
     <string name="details_data_safety_title">Seguridade dos datos</string>
@@ -299,7 +295,6 @@
     <string name="toast_fav_export_success">Favoritos exportados!</string>
     <string name="toast_black_import_failed">Erro ao importar a lista negra!</string>
     <string name="toast_black_export_failed">Erro ao exportar a lista negra!</string>
-    <string name="toast_black_import_success">Lista negra importada!</string>
     <string name="toast_black_export_success">Lista negra exportada!</string>
     <string name="export_app_title">Exportador de arquivos</string>
     <string name="export_app_summary">Agarde, exportando o teu arquivo</string>

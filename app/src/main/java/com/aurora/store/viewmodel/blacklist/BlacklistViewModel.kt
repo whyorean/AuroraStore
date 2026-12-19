@@ -28,6 +28,7 @@ import com.aurora.store.compose.ui.commons.save
 import com.aurora.store.data.event.BusEvent
 import com.aurora.store.data.helper.UpdateHelper
 import com.aurora.store.data.model.BlacklistAppItem
+import com.aurora.store.data.model.UpdateSkipReason
 import com.aurora.store.data.providers.BlacklistProvider
 import com.aurora.store.util.CertUtil
 import com.aurora.store.util.PackageUtil
@@ -68,8 +69,12 @@ class BlacklistViewModel @Inject constructor(
         )
     private val isExtendedUpdateEnabled =
         Preferences.getBoolean(context, Preferences.PREFERENCE_UPDATES_EXTENDED)
+    private val installerFilters =
+        Preferences.getStringSet(context, Preferences.PREFERENCE_FILTER_INSTALLERS)
 
     private val packages = MutableStateFlow<List<BlacklistAppItem>?>(null)
+
+    val allPackages = packages.asStateFlow()
     private val searchQuery = MutableStateFlow("")
 
     private val _state = MutableStateFlow(loadSortFilterState(context, PREF_KEYS))
@@ -125,18 +130,19 @@ class BlacklistViewModel @Inject constructor(
     ): BlacklistAppItem? {
         val icon = PackageUtil.getIconForPackage(context, packageName) ?: return null
         val appInfo = applicationInfo!!
+        val installer = PackageUtil.getInstallerPackageName(context, packageName)
         return BlacklistAppItem(
             packageName = packageName,
             displayName = appInfo.loadLabel(context.packageManager).toString(),
             versionName = versionName ?: "",
             versionCode = PackageInfoCompat.getLongVersionCode(this),
             icon = icon,
-            isFiltered = isFiltered(this, isAuroraStoreApp),
+            skipReason = skipReason(this, isAuroraStoreApp, installer),
             firstInstallTime = firstInstallTime,
             lastUpdateTime = lastUpdateTime,
             sizeBytes = runCatching { File(appInfo.sourceDir).length() }.getOrDefault(0L),
             isSystem = appInfo.flags and ApplicationInfo.FLAG_SYSTEM != 0,
-            installer = PackageUtil.getInstallerPackageName(context, packageName)
+            installer = installer
         )
     }
 
@@ -157,17 +163,29 @@ class BlacklistViewModel @Inject constructor(
         packageName
     }
 
-    private fun isFiltered(
+    /** Why update checks skip the app, in the order UpdateWorker applies its filters. */
+    private fun skipReason(
         packageInfo: PackageInfo,
-        isAuroraStoreApp: ((String) -> Boolean)?
-    ): Boolean = when {
-        !isExtendedUpdateEnabled && !packageInfo.applicationInfo!!.enabled -> true
+        isAuroraStoreApp: ((String) -> Boolean)?,
+        installer: String?
+    ): UpdateSkipReason? = when {
+        !isExtendedUpdateEnabled && !packageInfo.applicationInfo!!.enabled -> {
+            UpdateSkipReason.DISABLED
+        }
 
-        isAuroraStoreApp != null -> !isAuroraStoreApp(packageInfo.packageName)
+        isAuroraStoreApp != null -> {
+            UpdateSkipReason.NOT_FROM_AURORA.takeUnless {
+                isAuroraStoreApp(packageInfo.packageName)
+            }
+        }
 
-        isFDroidFilterEnabled -> CertUtil.isFDroidApp(context, packageInfo.packageName)
+        isFDroidFilterEnabled && CertUtil.isFDroidApp(context, packageInfo.packageName) -> {
+            UpdateSkipReason.FDROID
+        }
 
-        else -> false
+        installer != null && installer in installerFilters -> UpdateSkipReason.INSTALLER
+
+        else -> null
     }
 
     private fun show(stored: Set<String>?): Boolean {
@@ -185,10 +203,10 @@ class BlacklistViewModel @Inject constructor(
     private fun visiblePackages(): List<String> =
         filteredPackages.value.orEmpty().map { it.packageName }
 
-    fun blacklist(packageName: String) {
-        if (show(blacklistProvider.blacklist(packageName))) {
-            AuroraApp.events.send(BusEvent.Blacklisted(packageName))
-        }
+    fun blacklist(packageName: String): Boolean {
+        if (!show(blacklistProvider.blacklist(packageName))) return false
+        AuroraApp.events.send(BusEvent.Blacklisted(packageName))
+        return true
     }
 
     fun blacklistAll() {
@@ -199,9 +217,7 @@ class BlacklistViewModel @Inject constructor(
         }
     }
 
-    fun whitelist(packageName: String) {
-        show(blacklistProvider.whitelist(packageName))
-    }
+    fun whitelist(packageName: String): Boolean = show(blacklistProvider.whitelist(packageName))
 
     fun whitelistAll() {
         val visible = visiblePackages()
@@ -214,6 +230,9 @@ class BlacklistViewModel @Inject constructor(
             try {
                 requireNotNull(context.contentResolver.openInputStream(uri)).use {
                     val importedSet = json.decodeFromString<Set<String>>(it.readTextCapped())
+                    val before = requireNotNull(blacklistProvider.readBlacklist()) {
+                        "The stored blacklist cannot be read"
+                    }.size
 
                     val stored = requireNotNull(blacklistProvider.blacklistAll(importedSet)) {
                         "The stored blacklist cannot be read"
@@ -225,8 +244,19 @@ class BlacklistViewModel @Inject constructor(
                         }
                     }
                     updateHelper.deleteUpdates(importedSet)
+                    val added = stored.size - before
+                    context.toast(
+                        if (added > 0) {
+                            context.resources.getQuantityString(
+                                R.plurals.hidden_import_added,
+                                added,
+                                added
+                            )
+                        } else {
+                            context.getString(R.string.hidden_import_none)
+                        }
+                    )
                 }
-                context.toast(R.string.toast_black_import_success)
             } catch (exception: Exception) {
                 Log.e(TAG, "Failed to import blacklist", exception)
                 context.toast(R.string.toast_black_import_failed)

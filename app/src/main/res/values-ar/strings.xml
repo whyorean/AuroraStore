@@ -11,7 +11,6 @@
     <string name="filter_review_five">خمس</string>
     <string name="title_spoof_manager">مدير المحاكاة الوهمية</string>
     <string name="toast_clipboard_copied">نُسخ الى الحافظة</string>
-    <string name="toast_apk_whitelisted">مدرج في القائمة البيضاء</string>
     <string name="title_installer">مثبت التطبيق</string>
     <string name="title_installed">المثبتة</string>
     <string name="title_installation">التثبيتات</string>
@@ -153,7 +152,6 @@
     <string name="about_bitcoin_bch_summary">التبرع عبر بيتكوين كاش (BCH)</string>
     <string name="about_bitcoin_bch">بيتكوين كاش</string>
     <string name="about_bhim_summary">التبرع عبر UPI</string>
-    <string name="toast_apk_blacklisted">مدرج في القائمة السوداء</string>
     <string name="title_updates">التحديثات</string>
     <string name="title_settings">الإعدادات</string>
     <string name="title_no_network">لا توجد شبكة</string>
@@ -319,9 +317,6 @@
     <string name="default_spoof">الافتراضي</string>
     <string name="available_spoof">متوفر</string>
     <string name="toast_black_export_failed">فشل تصدير القائمة السوداء!</string>
-    <string name="toast_black_import_success">استوردت القائمة السوداء!</string>
-    <string name="action_remove_all">أزِل الكل</string>
-    <string name="action_select_all">حدّد الكل</string>
     <string name="toast_black_import_failed">فشل استيراد القائمة السوداء!</string>
     <string name="toast_black_export_success">صُدّرت القائمة السوداء!</string>
     <string name="filter_latest">الأحدث</string>

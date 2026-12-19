@@ -47,8 +47,6 @@
     <string name="title_download_manager">Sťahovanie</string>
     <string name="title_updates">Aktualizácie</string>
     <string name="toast_clipboard_copied">Skopírované do schránky</string>
-    <string name="toast_apk_blacklisted">Na čiernej listine</string>
-    <string name="toast_apk_whitelisted">Na bielej listine</string>
     <string name="notification_channel_updates">Oznámenia o aktualizáciách</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="aplikácia_jedna_názov">%1$s</xliff:g> and <xliff:g id="aplikácia_dva_názov">%2$s</xliff:g></string>
     <string name="failed_to_fetch_report">Nepodarilo sa načítať správu o ochrane osobných údajov</string>
@@ -318,11 +316,8 @@
     <string name="toast_black_import_failed">Nepodarilo sa importovať čiernu listinu!</string>
     <string name="status_verifying">Overujem</string>
     <string name="action_unarchive">Zrušiť archiváciu</string>
-    <string name="action_remove_all">Odstrániť všetko</string>
     <string name="toast_black_export_success">Čierna listina bola exportovaná!</string>
-    <string name="action_select_all">Vybrať všetko</string>
     <string name="toast_black_export_failed">Nepodarilo sa exportovať čiernu listinu!</string>
-    <string name="toast_black_import_success">Čierna listina bola importovaná!</string>
     <string name="unable_to_open">Nemožno otvoriť aplikáciu</string>
     <string name="details_compatibility_title">Kompatibilita</string>
     <string name="details_compatibility_gms_required_subtitle">Možno budete musieť nainštalovať proprietárnu knižnicu Google alebo reimplementáciu FOSS, ako je microG.</string>

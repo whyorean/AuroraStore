@@ -70,12 +70,10 @@
     <string name="action_open">Buksan</string>
     <string name="action_pending">Pending</string>
     <string name="action_post">I-post</string>
-    <string name="action_remove_all">I-remove lahat</string>
     <string name="action_request_analysis">Mag request ng bagong analysis</string>
     <string name="action_restart">I-restart</string>
     <string name="action_retry">Ulitin</string>
     <string name="action_search">I-search</string>
-    <string name="action_select_all">Piliin lahat</string>
     <string name="action_share">I-share</string>
     <string name="action_uninstall">I-uninstall</string>
     <string name="action_home_screen">Ilagay sa home screen</string>
@@ -286,8 +284,6 @@
     <string name="title_spoof_manager">Manager ng spoof</string>
     <string name="title_updates">Mga update</string>
     <string name="title_manual_download">Mano-mano na pag-download</string>
-    <string name="toast_apk_blacklisted">Mga naka blacklist</string>
-    <string name="toast_apk_whitelisted">Mga naka whitelist</string>
     <string name="toast_app_unavailable">Ang app ay hindi pwede sa iyong device</string>
     <string name="toast_clipboard_copied">Kinopya sa clipboard</string>
     <string name="toast_rated_success">Ito ay maaring matagal magpakita</string>
@@ -445,7 +441,6 @@
     <string name="toast_fav_install_failed">Hindi nakuha ang mga detalye ng app</string>
     <string name="toast_black_import_failed">Hindi na-import ang blacklist!</string>
     <string name="toast_black_export_failed">Hindi na-export ang blacklist!</string>
-    <string name="toast_black_import_success">Ang blacklist ay na import!</string>
     <string name="toast_black_export_success">Ang blacklist ay na export!</string>
     <string name="export_app_title">Explorer ng mga file</string>
     <string name="export_app_summary">Maghintay, nag-export ang iyong file</string>

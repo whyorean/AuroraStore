@@ -9,6 +9,7 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -18,6 +19,7 @@ import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.core.graphics.drawable.toBitmap
@@ -35,17 +37,19 @@ fun BlackListItem(
     versionName: String,
     versionCode: Long,
     isChecked: Boolean = false,
-    isEnabled: Boolean = true,
+    note: String? = null,
     onClick: () -> Unit = {}
 ) {
     AuroraListItem(
-        modifier = modifier,
+        modifier = modifier.toggleable(
+            value = isChecked,
+            role = Role.Checkbox,
+            onValueChange = { onClick() }
+        ),
         headline = displayName,
         supporting = packageName,
-        tertiary = stringResource(R.string.version, versionName, versionCode),
+        tertiary = note ?: stringResource(R.string.version, versionName, versionCode),
         headlineStyle = MaterialTheme.typography.bodyMedium,
-        onClick = onClick,
-        enabled = isEnabled,
         verticalPadding = dimensionResource(R.dimen.spacing_small),
         leading = {
             Image(
@@ -55,9 +59,7 @@ fun BlackListItem(
                 colorFilter = if (isChecked) DESATURATE else null
             )
         },
-        trailing = {
-            Checkbox(checked = isChecked, enabled = isEnabled, onCheckedChange = { onClick() })
-        }
+        trailing = { Checkbox(checked = isChecked, onCheckedChange = null) }
     )
 }
 
@@ -73,7 +75,6 @@ private fun BlackListItemPreview() {
         packageName = BuildConfig.APPLICATION_ID,
         versionName = BuildConfig.VERSION_NAME,
         versionCode = BuildConfig.VERSION_CODE.toLong(),
-        isChecked = true,
-        isEnabled = false
+        isChecked = true
     )
 }

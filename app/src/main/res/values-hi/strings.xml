@@ -55,7 +55,6 @@
     <string name="toast_rated_failed">रेटिंग जमा नहीं की जा सकी</string>
     <string name="action_share">साझा करें</string>
     <string name="title_manual_download">मैनुअल डाउनलोड</string>
-    <string name="toast_apk_blacklisted">कालीसूचीबद्ध</string>
     <string name="download_force_clear_all">सभी को बलपूर्वक साफ करें</string>
     <string name="tab_for_you">आपके लिए</string>
     <string name="details_contains_ads">विज्ञापन शामिल हैं</string>
@@ -167,7 +166,6 @@
     <string name="pref_install_delete_title">इंस्टॉल के बाद APK मिटाएं</string>
     <string name="pref_install_mode_root">रूट इंस्टॉलर</string>
     <string name="pref_install_mode_services">ऑरोरा सेवाएं (अस्वीकृत)</string>
-    <string name="toast_apk_whitelisted">श्वेतसूचीबद्ध</string>
     <string name="title_installed">इंस्टॉल किए</string>
     <string name="title_device">डिवाइस</string>
     <string name="toast_rated_success">रेट किया गया, इसे प्रदर्शित होने में कुछ समय लग सकता है</string>
@@ -312,12 +310,9 @@
     <string name="notification_channel_downloads">डाउनलोड सूचना</string>
     <string name="status_queued">पंक्तिबद्ध</string>
     <string name="status_downloading">डाउनलोड जारी</string>
-    <string name="action_select_all">सभी चुनें</string>
     <string name="filter_latest">नवीनतम</string>
-    <string name="toast_black_import_success">काली सूची आयात की गयी!</string>
     <string name="no_apps_available">कोई ऐप उपलब्ध नहीं है</string>
     <string name="details_compatibility_gms_required_subtitle">आपको गूगल का सांपत्तिक कोड-संग्रह या माइक्रो-जी जैसा एक फॉस पुनर्कार्यान्वयन संस्थापित करना पड़ सकता है।</string>
-    <string name="action_remove_all">सभी हटायें</string>
     <string name="toast_black_export_failed">काली सूची निर्यात करने में असफल!</string>
     <string name="toast_black_export_success">काली सूची निर्यात की गयी!</string>
     <string name="pref_network_proxy_desc">प्रॉक्सी कॉन्फ़िगरेशन देखें और प्रबंधित करें</string>

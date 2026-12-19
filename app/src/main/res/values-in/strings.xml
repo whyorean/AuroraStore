@@ -55,8 +55,6 @@
     <string name="action_next">Berikutnya</string>
     <string name="action_grant">Izinkan</string>
     <string name="toast_clipboard_copied">Disalin ke papan klip</string>
-    <string name="toast_apk_whitelisted">Masuk daftar putih</string>
-    <string name="toast_apk_blacklisted">Masuk daftar hitam</string>
     <string name="title_blacklist_manager">Pengelola daftar hitam</string>
     <string name="title_apps_games">Aplikasi &amp; permainan saya</string>
     <string name="title_apps">Aplikasi</string>
@@ -308,11 +306,8 @@
     <string name="made_with_love">Dibuat dengan <xliff:g id="heart_emoji">%1$s</xliff:g> di India</string>
     <string name="default_spoof">Bawaan</string>
     <string name="available_spoof">Tersedia</string>
-    <string name="action_remove_all">Hapus semua</string>
-    <string name="action_select_all">Pilih semua</string>
     <string name="filter_latest">Terbaru</string>
     <string name="toast_black_export_failed">Gagal mengekspor daftar hitam!</string>
-    <string name="toast_black_import_success">Daftar hitam diimpor!</string>
     <string name="toast_black_export_success">Daftar hitam diekspor!</string>
     <string name="toast_black_import_failed">Gagal mengimpor daftar hitam!</string>
     <string name="status_verifying">Memverifikasi</string>

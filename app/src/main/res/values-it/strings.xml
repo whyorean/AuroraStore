@@ -10,8 +10,6 @@
     <string name="details_dev_address">Indirizzo</string>
     <string name="details_dev_email">E-mail</string>
     <string name="toast_clipboard_copied">Copiato negli appunti</string>
-    <string name="toast_apk_whitelisted">Rimossa da lista nera</string>
-    <string name="toast_apk_blacklisted">Messo in lista nera</string>
     <string name="title_updates">Aggiornamenti</string>
     <string name="title_settings">Impostazioni</string>
     <string name="title_no_network">Nessuna connessione</string>
@@ -312,15 +310,12 @@
     <string name="checking_updates">Controllo degli aggiornamenti in corso</string>
     <string name="available_spoof">Disponibile</string>
     <string name="default_spoof">Predefinito/a</string>
-    <string name="action_select_all">Seleziona tutto</string>
-    <string name="action_remove_all">Rimuovi tutto</string>
     <string name="filter_latest">Più recenti</string>
     <string name="toast_black_export_failed">Esportazione della lista nera non riuscita!</string>
     <string name="toast_black_export_success">Lista nera esportata!</string>
     <string name="status_verifying">Verifica in corso</string>
     <string name="action_unarchive">Annulla archiviazione</string>
     <string name="toast_black_import_failed">Importazione della lista nera non riuscita!</string>
-    <string name="toast_black_import_success">Lista nera importata!</string>
     <string name="pref_updates_restrictions_idle">Quando il dispositivo è inattivo</string>
     <string name="pref_updates_restrictions_battery">Quando il livello di carica della batteria non è basso</string>
     <string name="no_apps_available">Nessuna applicazione disponibile</string>

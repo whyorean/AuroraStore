@@ -129,8 +129,6 @@
     <string name="toast_export_success">Laitteen määritys viety</string>
     <string name="toast_aas_token_failed">AAS-tokenin luonti epäonnistui</string>
     <string name="toast_rated_failed">Arvion lähettäminen epäonnistui</string>
-    <string name="toast_apk_whitelisted">Lisätty valkolistalle</string>
-    <string name="toast_apk_blacklisted">Lisätty mustalle listalle</string>
     <string name="title_manual_download">Manuaalinen lataus</string>
     <string name="title_updates">Päivitykset</string>
     <string name="title_spoof_manager">Huijausten hallinta</string>
@@ -247,8 +245,6 @@
     <string name="about_wiki_summary">Löydä vastauksia usein kysyttyihin kysymyksiin (UKK), vianetsinnän vaiheisiin ja muihin asioihin</string>
     <string name="source_code_title">Lähdekoodi</string>
     <string name="failed_apk_export">APK-vienti epäonnistui</string>
-    <string name="action_remove_all">Poista kaikki</string>
-    <string name="action_select_all">Valitse kaikki</string>
     <string name="filter_latest">Viimeisimmät</string>
     <string name="faqs_subtitle">Kysymyksiä? Löydä vastaukset</string>
     <string name="export_app_summary_fail">Sovellusnipun vienti epäonnistui</string>
@@ -279,7 +275,6 @@
     <string name="no_dispensers_available">Ei jakelijoita saatavilla</string>
     <string name="add_dispenser_hint">Jakelijan URL</string>
     <string name="toast_black_export_failed">Estolistan vienti epäonnistui!</string>
-    <string name="toast_black_import_success">Estolista tuotu!</string>
     <string name="export_app_title">Tiedostoviejä</string>
     <string name="export_app_summary">Hetki pieni, tiedostoasi viedään</string>
     <string name="export_app_summary_success">Sovellusnippu viety onnistuneesti</string>

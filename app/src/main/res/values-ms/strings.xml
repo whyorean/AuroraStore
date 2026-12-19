@@ -48,12 +48,10 @@
     <string name="action_open">Buka</string>
     <string name="action_pending">Menunggu</string>
     <string name="action_post">Hantar</string>
-    <string name="action_remove_all">Alih keluar semua</string>
     <string name="action_request_analysis">Mohon analisis baru</string>
     <string name="action_restart">Mula semula</string>
     <string name="action_retry">Cuba semula</string>
     <string name="action_search">Cari</string>
-    <string name="action_select_all">Pilih semua</string>
     <string name="action_share">Kongsi</string>
     <string name="action_uninstall">Nyahpasang</string>
     <string name="action_home_screen">Tambah ke skrin utama</string>
@@ -234,8 +232,6 @@
     <string name="title_spoof_manager">Pengurus penyamaran</string>
     <string name="title_updates">Kemas kini</string>
     <string name="title_manual_download">Muat turun manual</string>
-    <string name="toast_apk_blacklisted">Disenaraihitamkan</string>
-    <string name="toast_apk_whitelisted">Dibenarkan</string>
     <string name="toast_app_unavailable">Apl tidak tersedia untuk peranti anda</string>
     <string name="toast_clipboard_copied">Disalin ke papan klip</string>
     <string name="toast_rated_success">Penarafan dinilai, ia mungkin mengambil masa untuk ditunjukkan</string>
@@ -379,7 +375,6 @@
     <string name="toast_fav_export_success">Kegemaran dieksport!</string>
     <string name="toast_black_import_failed">Gagal mengimport senarai hitam!</string>
     <string name="toast_black_export_failed">Gagal mengeksport senarai hitam!</string>
-    <string name="toast_black_import_success">Senari hitam diimport!</string>
     <string name="toast_black_export_success">Senarai hitam dieksport!</string>
     <string name="export_app_title">Pengeksport fail</string>
     <string name="export_app_summary">Tunggu sebentar, mengeksport fail anda</string>

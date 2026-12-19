@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="toast_clipboard_copied">Copiado al portapapeles</string>
-    <string name="toast_apk_whitelisted">En la lista blanca</string>
-    <string name="toast_apk_blacklisted">En la lista negra</string>
     <string name="title_updates">Actualizaciones</string>
     <string name="title_spoof_manager">Gestor de suplantación de dispositivo</string>
     <string name="title_settings">Ajustes</string>
@@ -312,11 +310,8 @@
     <string name="made_with_love">Hecho con <xliff:g id="heart_emoji">%1$s</xliff:g> en India</string>
     <string name="available_spoof">Disponible</string>
     <string name="default_spoof">Por defecto</string>
-    <string name="action_select_all">Seleccionar todo</string>
     <string name="toast_black_export_failed">¡Error al exportar la lista negra!</string>
-    <string name="toast_black_import_success">¡Lista negra importada!</string>
     <string name="toast_black_export_success">¡Lista negra exportada!</string>
-    <string name="action_remove_all">Eliminar todo</string>
     <string name="filter_latest">Más reciente</string>
     <string name="toast_black_import_failed">¡Error al importar la lista negra!</string>
     <string name="status_verifying">Verificando</string>

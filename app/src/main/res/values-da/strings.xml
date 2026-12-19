@@ -82,7 +82,6 @@
     <string name="pref_install_mode_am">AM-installationsprogram</string>
     <string name="pref_ui_layout">Layout</string>
     <string name="title_manual_download">Manuel download</string>
-    <string name="toast_apk_whitelisted">Hvidlistet</string>
     <string name="toast_clipboard_copied">Kopieret til udklipsholder</string>
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
     <string name="details_changelog_unavailable">Ændringer ikke inkluderet</string>
@@ -95,7 +94,6 @@
     <string name="details_no_dependencies">Ingen afhængigheder</string>
     <string name="details_no_permission">Ingen tilladelser</string>
     <string name="pref_common_extra">Ekstra</string>
-    <string name="toast_apk_blacklisted">Sortlistet</string>
     <string name="installer_am_unavailable">Installer App Manager eller skift installationsprogrammet.</string>
     <string name="installer_root_unavailable">Ingen root-adgang. Giv adgang eller skift installationsprogrammet.</string>
     <string name="installer_service_available">Aurora Services er tilgængelig og klar til installation.</string>
@@ -233,8 +231,6 @@
     <string name="toast_fav_export_failed">Kunne ikke eksportere favoritter!</string>
     <string name="toast_fav_import_success">Favoritter importeret!</string>
     <string name="toast_fav_export_success">Favoritter eksporteret!</string>
-    <string name="action_remove_all">Fjern alle</string>
-    <string name="action_select_all">Vælg alle</string>
     <string name="download_progress">Henter • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
     <string name="pref_vending_version_device">Standard (fra enhedskonfiguration)</string>
     <string name="notification_updates_available_desc_1">En ny version af <xliff:g id="app_one_name">%1$s</xliff:g> er tilgængelig</string>
@@ -303,7 +299,6 @@
     <string name="export_app_summary_fail">Kunne ikke eksportere app-pakke</string>
     <string name="toast_black_export_success">Sortliste eksporteret!</string>
     <string name="toast_black_import_failed">Kunne ikke importere sortliste!</string>
-    <string name="toast_black_import_success">Sortliste importeret!</string>
     <string name="notification_channel_export">Meddelelse om app-eksport</string>
     <string name="notification_channel_install">Installationsmeddelelse</string>
     <string name="add_dispenser_hint">Dispenser-URL</string>

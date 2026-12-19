@@ -2,8 +2,6 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="action_clear">Очисти</string>
     <string name="toast_clipboard_copied">Копирано у привремену меморију</string>
-    <string name="toast_apk_whitelisted">На белој листи</string>
-    <string name="toast_apk_blacklisted">На црној листи</string>
     <string name="title_updates">Ажурирања</string>
     <string name="title_spoof_manager">Менаџер лажне верзије</string>
     <string name="title_settings">Подешавања</string>
@@ -346,14 +344,11 @@
     <string name="made_with_love">Направљено од <xliff:g id="heart_emoji">%1$s</xliff:g> у Индији</string>
     <string name="default_spoof">Подразумевана</string>
     <string name="available_spoof">Доступна</string>
-    <string name="toast_black_import_success">Црна листа је увезена!</string>
     <string name="status_verifying">Верификовање</string>
     <string name="action_unarchive">Деархивирај</string>
     <string name="toast_black_export_failed">Извоз црне листе није успео!</string>
     <string name="toast_black_export_success">Црна листа је извезена!</string>
-    <string name="action_remove_all">Уклони све</string>
     <string name="filter_latest">Најновије</string>
-    <string name="action_select_all">Изабери све</string>
     <string name="toast_black_import_failed">Увоз црне листе није успео!</string>
     <string name="unable_to_open">Није могуће отворити апликацију</string>
     <string name="plexus_progress">Проверавање компатибилности…</string>

@@ -42,7 +42,6 @@
     <string name="tab_top_free">De baldre</string>
     <string name="filter_review_all">Too</string>
     <string name="action_filter_rating">Valoraciones</string>
-    <string name="toast_apk_whitelisted">Amestóse a la llista blanca</string>
     <string name="pref_ui_no_for_you">Páxines «Pa ti»</string>
     <string name="filter_review_one">Una estrella</string>
     <string name="pref_install_delete_title">Desaniciar los APKs dempués d\'instalales</string>
@@ -63,7 +62,6 @@
     <string name="action_close">Zarrar</string>
     <string name="action_granted">Concedióse</string>
     <string name="installer_status_failure">L\'instalador falló</string>
-    <string name="toast_apk_blacklisted">Amestóse a la llista prieta</string>
     <string name="action_join">Xunise</string>
     <string name="download_none">Nun hai nenguna descarga</string>
     <string name="about_fdroid_summary">Consigui Aurora Store per F-Droid.</string>

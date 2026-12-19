@@ -101,8 +101,6 @@
     <string name="action_pending">等待中</string>
     <string name="onboarding_welcome_select">你好吗？</string>
     <string name="toast_clipboard_copied">已复制到剪贴板</string>
-    <string name="toast_apk_whitelisted">已加入白名单</string>
-    <string name="toast_apk_blacklisted">已拉黑</string>
     <string name="title_updates">更新</string>
     <string name="title_spoof_manager">伪装</string>
     <string name="title_settings">设置</string>
@@ -313,11 +311,8 @@
     <string name="made_with_love">印度制作 <xliff:g id="heart_emoji">%1$s</xliff:g></string>
     <string name="default_spoof">默认</string>
     <string name="available_spoof">可用</string>
-    <string name="action_remove_all">全部删除</string>
-    <string name="action_select_all">全选</string>
     <string name="filter_latest">最新</string>
     <string name="toast_black_export_failed">导出黑名单失败！</string>
-    <string name="toast_black_import_success">已导入黑名单！</string>
     <string name="toast_black_export_success">已导出黑名单！</string>
     <string name="toast_black_import_failed">导入黑名单失败！</string>
     <string name="status_verifying">验证中</string>

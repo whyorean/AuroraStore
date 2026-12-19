@@ -4,7 +4,6 @@
     <string name="title_apps">Apps</string>
     <string name="title_account_manager">Accounts</string>
     <string name="action_blacklist_add">Toevoegen aan zwarte lijst</string>
-    <string name="toast_apk_blacklisted">Op zwarte lijst</string>
     <string name="details_free">Gratis</string>
     <string name="details_dev_website">Website</string>
     <string name="details_dev_details">Contact met ontwikkelaar</string>
@@ -26,7 +25,6 @@
     <string name="toast_aas_token_failed">Kon geen AAS Token genereren</string>
     <string name="toast_rated_failed">Kon beoordeling niet versturen</string>
     <string name="toast_clipboard_copied">Gekopieerd naar klembord</string>
-    <string name="toast_apk_whitelisted">Op witte lijst</string>
     <string name="title_spoof_manager">Toestel-identiteit beheren</string>
     <string name="title_settings">Instellingen</string>
     <string name="title_no_network">Geen netwerk</string>
@@ -225,8 +223,6 @@
     <string name="about_wiki_title">Wiki</string>
     <string name="shizuku_installer_subtitle">Gebruikt systeem API\'s direct met adb/root-privileges</string>
     <string name="pref_updates_incompatible_desc">Toon updates voor incompatibele of uitgezette apps die mogelijk niet kunnen worden geïnstalleerd.</string>
-    <string name="action_select_all">Alles selecteren</string>
-    <string name="action_remove_all">Alles verwijderen</string>
     <string name="filter_latest">Laatste</string>
     <string name="export_app_summary">Wacht even, bestand exporteren</string>
     <string name="authentication_required_unarchive">Meld je aan bij je Google Play-account om de app uit het archief te halen!</string>
@@ -307,7 +303,6 @@
     <string name="toast_fav_export_success">Favorieten geëxporteerd!</string>
     <string name="toast_black_import_failed">Zwarte lijst importeren mislukt!</string>
     <string name="toast_black_export_failed">Zwarte lijst exporteren mislukt!</string>
-    <string name="toast_black_import_success">Zwarte lijst geïmporteerd!</string>
     <string name="check_updates">Controleren op updates</string>
     <string name="status_cancelled">Geannuleerd</string>
     <string name="status_completed">Voltooid</string>

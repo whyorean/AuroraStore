@@ -70,12 +70,10 @@
     <string name="action_open">Aberi</string>
     <string name="action_pending">In suspesu</string>
     <string name="action_post">Pùblica</string>
-    <string name="action_remove_all">Boga totu</string>
     <string name="action_request_analysis">Pedi un\'anàlisi noa</string>
     <string name="action_restart">Torra a allùghere</string>
     <string name="action_retry">Torra a proare</string>
     <string name="action_search">Chirca</string>
-    <string name="action_select_all">Seletziona totu</string>
     <string name="action_share">Cumpartzi</string>
     <string name="action_uninstall">Disinstalla</string>
     <string name="action_free_up_space">Lìbera ispàtziu</string>
@@ -291,8 +289,6 @@
     <string name="title_spoof_manager">Gestore de simulatzione</string>
     <string name="title_updates">Agiornamentos</string>
     <string name="title_manual_download">Iscarrigamentu manuale</string>
-    <string name="toast_apk_blacklisted">In sa lista niedda</string>
-    <string name="toast_apk_whitelisted">In sa lista bianca</string>
     <string name="toast_app_unavailable">Aplicatzione no a disponimentu pro su dispositivu tuo</string>
     <string name="toast_clipboard_copied">Copiadu in punta de billete</string>
     <string name="toast_rated_success">Votadu, podet bisongiare unu pagu de tempus pro chi si bidat</string>
@@ -450,7 +446,6 @@
     <string name="toast_fav_install_failed">No est istadu possìbile otènnere sos detàllios de s\'aplicatzione</string>
     <string name="toast_black_import_failed">Importatzione de sa lista niedda fallida!</string>
     <string name="toast_black_export_failed">Esportatzione de sa lista niedda fallida!</string>
-    <string name="toast_black_import_success">Lista niedda importada!</string>
     <string name="toast_black_export_success">Lista niedda esportada!</string>
     <string name="export_app_title">Esportadore de archìvios</string>
     <string name="export_app_summary">Iseta, so esportende s\'archìviu tuo</string>

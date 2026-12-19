@@ -121,8 +121,6 @@
     <string name="title_device">デバイス</string>
     <string name="onboarding_permission_esa_desc">大容量アプリやゲームの APK 拡張ファイル (OBB) を保存します。</string>
     <string name="toast_clipboard_copied">クリップボードにコピーしました</string>
-    <string name="toast_apk_whitelisted">ホワイトリスト</string>
-    <string name="toast_apk_blacklisted">ブラックリスト</string>
     <string name="title_updates">更新</string>
     <string name="title_spoof_manager">偽装マネージャー</string>
     <string name="title_settings">設定</string>
@@ -308,8 +306,6 @@
     <string name="notification_channel_install">インストール通知</string>
     <string name="notification_channel_downloads">ダウンロード通知</string>
     <string name="action_install_microG">microG バンドルのインストール</string>
-    <string name="action_remove_all">すべて削除</string>
-    <string name="action_select_all">すべて選択</string>
     <string name="details_data_safety_collect">このアプリが収集する可能性のあるデータ</string>
     <string name="details_data_safety_collect_none">開発者は、このアプリがユーザーデータを収集しないと表明しています。</string>
     <string name="details_data_safety_shared">このアプリが共有する可能性のあるデータ</string>
@@ -323,7 +319,6 @@
     <string name="pref_updates_restrictions_title">自動更新の制限</string>
     <string name="available_spoof">利用可能</string>
     <string name="toast_black_export_success">ブラックリストをエクスポートしました！</string>
-    <string name="toast_black_import_success">ブラックリストをインポートしました！</string>
     <string name="plexus_progress">互換性をチェックしています…</string>
     <string name="checking_updates">更新の確認</string>
     <string name="loading">読み込み中</string>

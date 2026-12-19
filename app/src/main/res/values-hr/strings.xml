@@ -66,8 +66,6 @@
     <string name="details_dev_website">Web-stranica</string>
     <string name="details_dev_email">E-pošta</string>
     <string name="toast_clipboard_copied">Kopirano u međuspremnik</string>
-    <string name="toast_apk_whitelisted">U popisu neblokiranih</string>
-    <string name="toast_apk_blacklisted">U popisu blokiranih</string>
     <string name="title_updates">Aktualiziranja</string>
     <string name="title_spoof_manager">Upravljač lažnog predstavljanja</string>
     <string name="title_settings">Postavke</string>
@@ -197,7 +195,6 @@
     <string name="about_wiki_title">Wiki</string>
     <string name="session_login">Prijavi se na tvoj Google Play račun</string>
     <string name="pref_dispenser_title">Upravljaj dozatorima</string>
-    <string name="action_remove_all">Ukloni sve</string>
     <string name="filter_latest">Najnovije</string>
     <string name="pref_clear_device_owner_summary">Uklanja Aurora Store kao aplikaciju vlasnika uređaja</string>
     <string name="export_app_title">Izvoznik datoteka</string>
@@ -222,7 +219,6 @@
     <string name="remove_dispenser_title">Ukloniti dozatora?</string>
     <string name="toast_fav_import_failed">Uvoz omiljenih nije uspio!</string>
     <string name="toast_fav_import_success">Omiljeni su uvezni!</string>
-    <string name="toast_black_import_success">Popis blokiranih je uvezen!</string>
     <string name="toast_black_export_success">Popis blokiranih je izvezen!</string>
     <string name="export_app_summary">Pričekaj, tvoja se datoteka izvozi</string>
     <string name="export_app_summary_success">Paket aplikacije je uspješno izvezen</string>
@@ -251,7 +247,6 @@
     <string name="export_app_summary_fail">Izvoz paketa aplikacije nije uspio</string>
     <string name="add_dispenser_hint">URL dozatora</string>
     <string name="toast_app_unavailable">Aplikacija nije dostupna za tvoj uređaj</string>
-    <string name="action_select_all">Odaberi sve</string>
     <string name="details_data_safety_subtitle">Prakse privatnosti i sigurnosti podataka koje je proglasio programer</string>
     <string name="about_wiki_summary">Pronađi odgovore na često postavljena pitanja (ČPP), korake za rješavanje problema i više</string>
     <string name="pref_clear_device_owner_desc">Ovo će opozvati dozvolu instalera sesije za instaliranje aplikacije u pozadini. Želiš li nastaviti s brisanjem vlasništva nad uređajem?</string>

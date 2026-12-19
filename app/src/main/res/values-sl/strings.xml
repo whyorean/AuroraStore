@@ -158,7 +158,6 @@
     <string name="title_manual_download">Ročni prenos</string>
     <string name="title_spoof_manager">Upravitelj prevare</string>
     <string name="title_updates">Posodobitve</string>
-    <string name="toast_apk_blacklisted">Na črnem seznamu</string>
     <string name="toast_rated_success">Ocenjeno, lahko traja nekaj časa, da se prikaže</string>
     <string name="toast_rated_failed">Ocene ni bilo mogoče poslati</string>
     <string name="toast_aas_token_failed">Žetona AAS ni bilo mogoče ustvariti</string>
@@ -184,7 +183,6 @@
     <string name="title_installer">Namestitveni program aplikacije</string>
     <string name="title_no_network">Brez omrežja</string>
     <string name="title_settings">Nastavitve</string>
-    <string name="toast_apk_whitelisted">Na belem seznamu</string>
     <string name="toast_clipboard_copied">Kopirano v odložišče</string>
     <string name="toast_export_success">Konfiguracija naprave je izvožena</string>
     <string name="error">Pojavila se je napaka!</string>
@@ -314,12 +312,9 @@
     <string name="no_dispensers_available">Na voljo ni dozirnikov</string>
     <string name="available_spoof">Na voljo</string>
     <string name="default_spoof">Privzeto</string>
-    <string name="action_remove_all">Odstrani vse</string>
-    <string name="action_select_all">Izberi vse</string>
     <string name="filter_latest">Zadnje</string>
     <string name="toast_black_import_failed">Uvoz črne liste ni uspel!</string>
     <string name="toast_black_export_failed">Izvoz črne liste ni uspel!</string>
-    <string name="toast_black_import_success">Črna lista uvožena!</string>
     <string name="toast_black_export_success">Črna lista izvožena!</string>
     <string name="action_unarchive">Razširi</string>
     <string name="status_verifying">Preverjanje</string>

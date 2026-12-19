@@ -48,6 +48,7 @@ import com.aurora.store.compose.composable.PermissionUpdateWarningDialog
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.TrackerUpdateWarningDialog
 import com.aurora.store.compose.composition.LocalNetworkStatus
+import com.aurora.store.compose.composition.MessengerHost
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.ui.apps.AppsGamesScreen
 import com.aurora.store.compose.ui.commons.MoreSheet
@@ -239,6 +240,7 @@ fun MainScreen(
                 }
             )
         },
+        snackbarHost = { MessengerHost() },
         floatingActionButton = {
             FloatingActionButton(onClick = { onNavigateTo(Destination.Search) }) {
                 Icon(

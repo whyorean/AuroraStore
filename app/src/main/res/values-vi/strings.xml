@@ -67,8 +67,6 @@
     <string name="filter_review_critical">Quan trọng</string>
     <string name="action_later">Để sau</string>
     <string name="toast_clipboard_copied">Đã chép vào bộ nhớ tạm</string>
-    <string name="toast_apk_whitelisted">Đã vào danh sách trắng</string>
-    <string name="toast_apk_blacklisted">Đã vào danh dách đen</string>
     <string name="title_updates">Cập nhật</string>
     <string name="title_spoof_manager">Trình quản lý giả mạo</string>
     <string name="title_settings">Thiết đặt</string>
@@ -306,11 +304,8 @@
     <string name="notification_channel_export">Thông báo xuất ứng dụng</string>
     <string name="notification_channel_downloads">Thông báo tải xuống</string>
     <string name="notification_channel_install">Thông báo cài đặt</string>
-    <string name="action_select_all">Chọn tất cả</string>
-    <string name="action_remove_all">Xóa tất cả</string>
     <string name="filter_latest">Mới nhất</string>
     <string name="toast_black_export_failed">Lỗi khi xuất Danh sách đen!</string>
-    <string name="toast_black_import_success">Danh sách đen đã được nhập!</string>
     <string name="toast_black_import_failed">Lỗi khi nhập Danh sách đen!</string>
     <string name="toast_black_export_success">Danh sách đen đã được xuất!</string>
     <string name="default_spoof">Mặc định</string>

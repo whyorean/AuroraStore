@@ -47,11 +47,9 @@
     <string name="action_open">Ygeri</string>
     <string name="action_pending">Ow Gortos</string>
     <string name="action_post">Postya</string>
-    <string name="action_remove_all">Remova oll</string>
     <string name="action_request_analysis">Peji dielvennans nowydh</string>
     <string name="action_restart">Dastalleth</string>
     <string name="action_search">Hwilas</string>
-    <string name="action_select_all">Dewis oll</string>
     <string name="action_share">Kevrenna</string>
     <string name="action_uninstall">Dislea</string>
     <string name="action_home_screen">Addya dhe skrin tre</string>

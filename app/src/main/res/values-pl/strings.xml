@@ -73,8 +73,6 @@
     <string name="action_grant">Zezwól</string>
     <string name="device_miui_description">Wyłącz optymalizację MIUI, aby zezwolić na instalacje, w przeciwnym razie wybierz instalator root lub usługi Aurora.</string>
     <string name="toast_clipboard_copied">Skopiowano do schowka</string>
-    <string name="toast_apk_whitelisted">Dodano do białej listy</string>
-    <string name="toast_apk_blacklisted">Dodano do czarnej listy</string>
     <string name="title_updates">Aktualizacje</string>
     <string name="title_spoof_manager">Menedżer emulacji</string>
     <string name="title_settings">Ustawienia</string>
@@ -314,11 +312,8 @@
     <string name="made_with_love">Stworzono z <xliff:g id="heart_emoji">%1$s</xliff:g> w Indiach</string>
     <string name="default_spoof">Domyślny</string>
     <string name="available_spoof">Dostępny</string>
-    <string name="action_remove_all">Usuń wszystkie</string>
-    <string name="action_select_all">Wybierz wszystkie</string>
     <string name="toast_black_import_failed">Nie udało się zaimportować czarnej listy!</string>
     <string name="toast_black_export_failed">Nie udało się wyeksportować czarnej listy!</string>
-    <string name="toast_black_import_success">Zaimportowano czarną listę!</string>
     <string name="toast_black_export_success">Wyeksportowano czarną listę!</string>
     <string name="filter_latest">Najnowsze</string>
     <string name="status_verifying">Weryfikacja</string>

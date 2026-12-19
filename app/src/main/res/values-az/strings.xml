@@ -56,7 +56,6 @@
     <string name="tab_top_paid">Ən yüksək ödənişli</string>
     <string name="title_games">Oyunlar</string>
     <string name="title_no_network">Şəbəkə yoxdur</string>
-    <string name="toast_apk_whitelisted">Ağ siyahıya salındı</string>
     <string name="toast_export_success">Cihaz tənzimləmələri ixrac edildi</string>
     <string name="title_settings">Tənzimləmələr</string>
     <string name="toast_clipboard_copied">Buferə köçürüldü</string>
@@ -160,7 +159,6 @@
     <string name="title_spoof_manager">Saxtalaşdırma meneceri</string>
     <string name="title_updates">Yenilənmələr</string>
     <string name="title_manual_download">Əl ilə yükləmə</string>
-    <string name="toast_apk_blacklisted">Qara siyahıya salındı</string>
     <string name="toast_rated_success">Qiymətləndirildi, göstərilməsi bir az çəkə bilər</string>
     <string name="toast_rated_failed">Qiymətləndirmək mümkün olmadı</string>
     <string name="toast_aas_token_failed">AAS Tokeni yaratmaq mümkün olmadı</string>
@@ -249,8 +247,6 @@
     <string name="title_favourites_manager">Sevimli tətbiqlər</string>
     <string name="toast_app_unavailable">Tətbiq cihazınız üçün qüvvədə deyil</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> and <xliff:g id="app_two_name">%2$s</xliff:g></string>
-    <string name="action_remove_all">Hamısın təmizlə</string>
-    <string name="action_select_all">Hamısın seç</string>
     <string name="filter_latest">Ən son</string>
     <string name="session_installer_subtitle">Paketli/bölük APK-lar üçün hesab əsaslı quraşdırıcı</string>
     <string name="failed_apk_export">APK-ları ixrac etmək olmadı</string>
@@ -306,7 +302,6 @@
     <string name="remove">Sil</string>
     <string name="toast_fav_export_success">Sevimlilər ixrac edildi!</string>
     <string name="toast_black_export_failed">Qara siyahını ixrac etmək alınmadı!</string>
-    <string name="toast_black_import_success">Qara siyahı idxal edildi!</string>
     <string name="toast_black_export_success">Qara siyahı ixrac edildi!</string>
     <string name="export_app_title">Fayl ixrac aləti</string>
     <string name="check_updates">Yeniləmələri yoxlayın</string>
