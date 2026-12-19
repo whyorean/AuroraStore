@@ -5,6 +5,8 @@
 
 package com.aurora.store.util
 
+import com.aurora.store.data.model.ProxyInfo
+import com.aurora.store.data.network.OkHttpClientModule
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 
@@ -44,5 +46,25 @@ class ProxyUrlTest {
 
         assertThat(info.proxyUser).isEqualTo("me@x")
         assertThat(info.proxyPassword).isEqualTo("p:s")
+    }
+
+    @Test
+    fun httpsProxiesAreRejected() {
+        assertThat(CommonUtil.parseProxyUrl("https://me:secret@host:443")).isNull()
+        assertThat(CommonUtil.parseProxyUrl("http://me:secret@host:3128")).isNotNull()
+        assertThat(CommonUtil.parseProxyUrl("socks://host:1080")).isNotNull()
+    }
+
+    @Test
+    fun aStoredHttpsProxyIsNotUsedAsPlainHttp() {
+        val stored = ProxyInfo("HTTPS", "host", 443, "me", "secret")
+
+        assertThat(OkHttpClientModule.usableProxyInfo(stored)).isNull()
+        assertThat(OkHttpClientModule.usableProxyInfo(stored.copy(protocol = "HTTP")))
+            .isNotNull()
+        assertThat(OkHttpClientModule.usableProxyInfo(stored.copy(protocol = "SOCKS5")))
+            .isNotNull()
+        assertThat(OkHttpClientModule.usableProxyInfo(stored.copy(protocol = "HTTP", port = 0)))
+            .isNull()
     }
 }

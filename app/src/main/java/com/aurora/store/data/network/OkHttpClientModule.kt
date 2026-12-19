@@ -43,6 +43,7 @@ object OkHttpClientModule {
 
     private const val TAG = "HttpClient"
     private const val INVALID_HOST = "invalid-proxy.invalid"
+    private val SUPPORTED_PROXY_PROTOCOLS = setOf("HTTP", "SOCKS", "SOCKS5")
 
     internal const val UNMATCHABLE_PIN = "sha256/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
 
@@ -55,6 +56,15 @@ object OkHttpClientModule {
         "sha256/diGVwiVYbubAI3RW4hB9xU8e/CH2GnkuvVFZE8zmgzI=", // ISRG Root X2
         "sha256/sCkq5UWXjg+7mKu9lMhhYF5bGLsy7VI/UNW3tccdR7w=", // ISRG Root YE
         "sha256/fk6IOKit1ild5647BH06ujSIq5XbCgqlbYl6ANhhi88=" // ISRG Root YR
+    )
+
+    // Google Trust Services, which auroraoss.com's CDN certificate comes from: its chain ends at
+    // R4 today, and the CDN may move to another root of the set, or to Let's Encrypt
+    private val GTS_ROOTS = arrayOf(
+        "sha256/hxqRlPTu1bMS/0DITB1SSu0vd4u/8l8TjPgfaAp63Gc=", // GTS Root R1
+        "sha256/Vfd95BwDeSQo+NUYxVEEIlvkOlWY2SalKK1lPhzOx78=", // GTS Root R2
+        "sha256/QXnt2YHvdHR3tJYmQIr0Paosp6t/nggsEGD4QJZ3Q0g=", // GTS Root R3
+        "sha256/mEflZT5enoR1FuXLgYYGqnVEoZvmf9c2bVBpiOjYQ0c=" // GTS Root R4
     )
     private val SECTIGO_ROOTS = arrayOf(
         "sha256/x4QzPSC810K5/cMjb05Qm4k3Bw5zBn4lTdO/nEW/Td4=", // USERTrust RSA
@@ -118,14 +128,21 @@ object OkHttpClientModule {
 
     @Provides
     @Singleton
-    fun providesCertificatePinnerInstance(@ApplicationContext context: Context): CertificatePinner {
+    fun providesCertificatePinnerInstance(@ApplicationContext context: Context): CertificatePinner =
+        certificatePinner(getGoogleRootCertHashes(context))
+
+    /**
+     * Pins each host Aurora talks to on the roots its chain may end at, never on one key alone:
+     * a CA or root change on the server side would otherwise cut the app off from it.
+     */
+    internal fun certificatePinner(googleRootHashes: List<String>): CertificatePinner {
         // Google needs special handling, see: https://pki.goog/faq/#faq-27
-        val googleRootCerts = googlePins(getGoogleRootCertHashes(context))
+        val googleRootCerts = googlePins(googleRootHashes)
 
         return CertificatePinner.Builder()
             .add("**.googleapis.com", *googleRootCerts)
             .add("**.google.com", *googleRootCerts)
-            .add("**.auroraoss.com", "sha256/mEflZT5enoR1FuXLgYYGqnVEoZvmf9c2bVBpiOjYQ0c=")
+            .add("**.auroraoss.com", *GTS_ROOTS, *LETS_ENCRYPT_ROOTS)
             .add("gitlab.com", *SECTIGO_ROOTS)
             .add("plexus.techlore.tech", *LETS_ENCRYPT_ROOTS)
             .build()
@@ -159,8 +176,16 @@ object OkHttpClientModule {
 
             if (!proxyUser.isNullOrBlank() && !proxyPassword.isNullOrBlank()) {
                 Authenticator.setDefault(object : Authenticator() {
-                    override fun getPasswordAuthentication(): PasswordAuthentication =
-                        PasswordAuthentication(proxyUser, proxyPassword.toCharArray())
+                    // Process-wide: answer the proxy only, never a server's own challenge.
+                    // libcore's SOCKS client asks as a server, with protocol "SOCKS5".
+                    override fun getPasswordAuthentication(): PasswordAuthentication? =
+                        if (requestorType == RequestorType.PROXY ||
+                            requestingProtocol.equals("SOCKS5", ignoreCase = true)
+                        ) {
+                            PasswordAuthentication(proxyUser, proxyPassword.toCharArray())
+                        } else {
+                            null
+                        }
                 })
             }
             return proxy
@@ -177,9 +202,17 @@ object OkHttpClientModule {
     private fun storedProxyInfo(context: Context, json: Json): ProxyInfo? {
         val proxyInfoString = Preferences.getString(context, PREFERENCE_PROXY_INFO)
         if (proxyInfoString.isBlank() || proxyInfoString == "{}") return null
-        return runCatching { json.decodeFromString<ProxyInfo>(proxyInfoString) }
-            .getOrNull()
-            ?.takeIf { it.port in 1..65535 && it.host.isNotBlank() }
+        return usableProxyInfo(
+            runCatching { json.decodeFromString<ProxyInfo>(proxyInfoString) }.getOrNull()
+        )
+    }
+
+    /**
+     * [info] when usable. An HTTPS proxy, which older versions stored, is not: OkHttp can't
+     * speak TLS to a proxy, so it would go plain HTTP with the password in cleartext.
+     */
+    internal fun usableProxyInfo(info: ProxyInfo?): ProxyInfo? = info?.takeIf {
+        it.port in 1..65535 && it.host.isNotBlank() && it.protocol in SUPPORTED_PROXY_PROTOCOLS
     }
 
     @Provides

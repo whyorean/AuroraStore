@@ -110,7 +110,10 @@ object CommonUtil {
         runCatching { java.net.URLDecoder.decode(replace("+", "%2B"), "UTF-8") }.getOrDefault(this)
 
     fun parseProxyUrl(proxyUrl: String): ProxyInfo? {
-        val pattern = """^(https?|socks5?)://(?:([^\s:@]+):(\S+)@)?([^\s:@]+):(\d+)$"""
+        // The password runs to the last '@', so it may hold ':' and '@'; either part may also be
+        // percent-encoded. No https://: OkHttp can't speak TLS to a proxy, so it would run as
+        // plain HTTP with the password in cleartext.
+        val pattern = """^(http|socks5?)://(?:([^\s:@]+):(\S+)@)?([^\s:@]+):(\d+)$"""
         val match = pattern.toRegex().find(proxyUrl)
 
         return when {

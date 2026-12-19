@@ -26,4 +26,35 @@ class PinningTest {
         assertThat(OkHttpClientModule.googlePins(listOf("abc="))).asList()
             .containsExactly("sha256/abc=")
     }
+
+    @Test
+    fun everyPinnedHostHasABackupPin() {
+        val pinner = OkHttpClientModule.certificatePinner(
+            googleRootHashes = listOf(
+                "hxqRlPTu1bMS/0DITB1SSu0vd4u/8l8TjPgfaAp63Gc=",
+                "Vfd95BwDeSQo+NUYxVEEIlvkOlWY2SalKK1lPhzOx78="
+            )
+        )
+
+        listOf(
+            "android.clients.google.com",
+            "play-fe.googleapis.com",
+            "auroraoss.com",
+            "api.auroraoss.com",
+            "gitlab.com",
+            "plexus.techlore.tech"
+        ).forEach { host ->
+            assertThat(pinner.findMatchingPins(host).size).isAtLeast(2)
+        }
+    }
+
+    @Test
+    fun auroraOssKeepsItsPinsWhenGoogleRootsCannotBeRead() {
+        val pinner = OkHttpClientModule.certificatePinner(googleRootHashes = emptyList())
+        val pins = pinner.findMatchingPins("api.auroraoss.com").map { it.toString() }
+
+        assertThat(pins).contains("sha256/mEflZT5enoR1FuXLgYYGqnVEoZvmf9c2bVBpiOjYQ0c=")
+        assertThat(pins).contains("sha256/C5+lpZ7tcVwmwQIMcRtPbsQtWLABXhQzejna0wHFr8M=")
+        assertThat(pins).doesNotContain(OkHttpClientModule.UNMATCHABLE_PIN)
+    }
 }

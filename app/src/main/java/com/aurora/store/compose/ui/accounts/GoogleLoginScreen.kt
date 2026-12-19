@@ -17,20 +17,26 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -174,6 +180,41 @@ fun GoogleLoginScreen(
             Toast.makeText(context, R.string.webview_unavailable, Toast.LENGTH_LONG).show()
             onNavigateTo(if (addAccount) Destination.Accounts else Destination.Splash())
         }
+        return
+    }
+
+    // The WebView can't use the app's proxy (that takes androidx.webkit's ProxyController), so
+    // Google would see the user's own IP address: say so before the page loads
+    val usesProxy = remember {
+        Preferences.getString(context, Preferences.PREFERENCE_PROXY_INFO)
+            .let { it.isNotBlank() && it != "{}" }
+    }
+    var proxyWarningAccepted by rememberSaveable { mutableStateOf(false) }
+    // Taken outside the dialog, which has a dispatcher of its own
+    val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
+    if (usesProxy && !proxyWarningAccepted) {
+        // Back, not a push of the previous screen: a push would leave this screen, and its saved
+        // state, under it for the next sign-in to pick up
+        val leave = {
+            if (backDispatcher != null) {
+                backDispatcher.onBackPressed()
+            } else {
+                onNavigateTo(if (addAccount) Destination.Accounts else Destination.Splash())
+            }
+        }
+        AlertDialog(
+            onDismissRequest = leave,
+            title = { Text(stringResource(R.string.login_proxy_warning_title)) },
+            text = { Text(stringResource(R.string.login_proxy_warning)) },
+            confirmButton = {
+                TextButton(onClick = { proxyWarningAccepted = true }) {
+                    Text(stringResource(R.string.action_continue))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = leave) { Text(stringResource(R.string.action_cancel)) }
+            }
+        )
         return
     }
 
