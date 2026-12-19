@@ -5,10 +5,12 @@
 
 package com.aurora.store.compose.composable
 
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.RadioButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import com.aurora.store.R
@@ -26,15 +28,18 @@ fun InstallerListItem(
     val description = stringResource(installerInfo.description)
 
     AuroraListItem(
-        modifier = modifier,
+        modifier = modifier.selectable(
+            selected = isSelected,
+            role = Role.RadioButton,
+            onClick = onClick
+        ),
         headline = stringResource(installerInfo.title),
         supporting = stringResource(installerInfo.subtitle),
         // Name the app providing this installer, where several can serve the same one
         tertiary = installerInfo.provider
             ?.let { stringResource(R.string.installer_provider, description, it) }
             ?: description,
-        onClick = onClick,
-        trailing = { RadioButton(selected = isSelected, onClick = onClick) }
+        trailing = { RadioButton(selected = isSelected, onClick = null) }
     )
 }
 

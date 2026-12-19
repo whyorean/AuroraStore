@@ -55,6 +55,8 @@ fun InstalledAppListItem(
         supporting = app.packageName,
         tertiary = buildInstalledExtras(sizeBytes, lastUpdateTime, installerLabel),
         headlineStyle = MaterialTheme.typography.bodyMedium,
+        supportingMaxLines = 1,
+        tertiaryMaxLines = 2,
         onClick = onClick,
         onLongClick = onLongClick,
         selected = selected,

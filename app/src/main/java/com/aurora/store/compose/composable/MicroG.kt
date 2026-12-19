@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
@@ -32,6 +33,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
@@ -125,23 +127,25 @@ fun MicroG(
 
             if (!uiState.isInProgress && !uiState.isInstalled && !uiState.hasFailed) {
                 Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .toggleable(
+                            value = isChecked,
+                            role = Role.Checkbox,
+                            onValueChange = {
+                                isChecked = it
+                                onTOSChecked(it)
+                            }
+                        ),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(
                         dimensionResource(R.dimen.spacing_small)
                     )
                 ) {
-                    Checkbox(
-                        checked = isChecked,
-                        onCheckedChange = {
-                            isChecked = it
-                            onTOSChecked(it)
-                        }
-                    )
+                    Checkbox(checked = isChecked, onCheckedChange = null)
                     Text(
                         text = stringResource(R.string.onboarding_gms_agreement),
-                        style = MaterialTheme.typography.bodyMedium,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
+                        style = MaterialTheme.typography.bodyMedium
                     )
                 }
             }

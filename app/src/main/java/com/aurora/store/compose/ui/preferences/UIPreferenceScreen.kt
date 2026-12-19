@@ -12,7 +12,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -29,6 +28,7 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import com.aurora.extensions.isSAndAbove
 import com.aurora.extensions.setAppTheme
 import com.aurora.store.R
+import com.aurora.store.compose.composable.SwitchListItem
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.compose.ui.preferences.network.SingleChoiceDialog
@@ -126,23 +126,13 @@ private fun ScreenContent() {
             }
             if (isSAndAbove) {
                 item {
-                    ListItem(
-                        modifier = Modifier.clickable {
-                            dynamicColors = !dynamicColors
-                            context.save(PREFERENCE_DYNAMIC_COLORS, dynamicColors)
-                        },
-                        headlineContent = { Text(stringResource(R.string.pref_ui_dynamic_color)) },
-                        supportingContent = {
-                            Text(stringResource(R.string.pref_ui_dynamic_color_desc))
-                        },
-                        trailingContent = {
-                            Switch(
-                                checked = dynamicColors,
-                                onCheckedChange = { checked ->
-                                    dynamicColors = checked
-                                    context.save(PREFERENCE_DYNAMIC_COLORS, checked)
-                                }
-                            )
+                    SwitchListItem(
+                        title = stringResource(R.string.pref_ui_dynamic_color),
+                        summary = stringResource(R.string.pref_ui_dynamic_color_desc),
+                        checked = dynamicColors,
+                        onCheckedChange = { checked ->
+                            dynamicColors = checked
+                            context.save(PREFERENCE_DYNAMIC_COLORS, checked)
                         }
                     )
                 }
@@ -163,21 +153,13 @@ private fun ScreenContent() {
                 ListItem(headlineContent = { Text(stringResource(R.string.pref_common_extra)) })
             }
             item {
-                ListItem(
-                    modifier = Modifier.clickable {
-                        forYou = !forYou
-                        context.save(PREFERENCE_FOR_YOU, forYou)
-                    },
-                    headlineContent = { Text(stringResource(R.string.pref_ui_no_for_you)) },
-                    supportingContent = { Text(stringResource(R.string.pref_ui_no_for_you_desc)) },
-                    trailingContent = {
-                        Switch(
-                            checked = forYou,
-                            onCheckedChange = { checked ->
-                                forYou = checked
-                                context.save(PREFERENCE_FOR_YOU, checked)
-                            }
-                        )
+                SwitchListItem(
+                    title = stringResource(R.string.pref_ui_no_for_you),
+                    summary = stringResource(R.string.pref_ui_no_for_you_desc),
+                    checked = forYou,
+                    onCheckedChange = { checked ->
+                        forYou = checked
+                        context.save(PREFERENCE_FOR_YOU, checked)
                     }
                 )
             }

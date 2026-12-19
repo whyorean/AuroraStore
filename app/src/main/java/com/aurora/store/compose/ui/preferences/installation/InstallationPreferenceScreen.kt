@@ -16,7 +16,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -32,6 +31,7 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.core.content.getSystemService
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.aurora.store.R
+import com.aurora.store.compose.composable.SwitchListItem
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.preview.ThemePreviewProvider
@@ -133,23 +133,13 @@ private fun ScreenContent(
                 )
             }
             item {
-                ListItem(
-                    modifier = Modifier.clickable {
-                        autoDelete = !autoDelete
-                        context.save(PREFERENCE_AUTO_DELETE, autoDelete)
-                    },
-                    headlineContent = { Text(stringResource(R.string.pref_install_delete_title)) },
-                    supportingContent = {
-                        Text(stringResource(R.string.pref_install_delete_summary))
-                    },
-                    trailingContent = {
-                        Switch(
-                            checked = autoDelete,
-                            onCheckedChange = { checked ->
-                                autoDelete = checked
-                                context.save(PREFERENCE_AUTO_DELETE, checked)
-                            }
-                        )
+                SwitchListItem(
+                    title = stringResource(R.string.pref_install_delete_title),
+                    summary = stringResource(R.string.pref_install_delete_summary),
+                    checked = autoDelete,
+                    onCheckedChange = { checked ->
+                        autoDelete = checked
+                        context.save(PREFERENCE_AUTO_DELETE, checked)
                     }
                 )
             }

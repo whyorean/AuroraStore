@@ -14,15 +14,12 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
@@ -31,7 +28,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -42,7 +38,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
@@ -60,6 +55,8 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.aurora.extensions.isIgnoringBatteryOptimizations
 import com.aurora.extensions.isTAndAbove
 import com.aurora.store.R
+import com.aurora.store.compose.composable.CheckboxRow
+import com.aurora.store.compose.composable.SwitchListItem
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.preview.ThemePreviewProvider
@@ -385,103 +382,55 @@ private fun ScreenContent(
                 ListItem(headlineContent = { Text(stringResource(R.string.pref_common_advanced)) })
             }
             item {
-                ListItem(
-                    modifier = Modifier.clickable(enabled = !filterAuroraOnly) {
-                        filterFDroid = !filterFDroid
-                        context.save(PREFERENCE_FILTER_FDROID, filterFDroid)
+                SwitchListItem(
+                    title = stringResource(R.string.pref_filter_fdroid_title),
+                    summary = stringResource(
+                        if (filterAuroraOnly) {
+                            R.string.pref_filter_fdroid_overridden
+                        } else {
+                            R.string.pref_filter_fdroid_summary
+                        }
+                    ),
+                    checked = filterFDroid,
+                    enabled = !filterAuroraOnly,
+                    onCheckedChange = { checked ->
+                        filterFDroid = checked
+                        context.save(PREFERENCE_FILTER_FDROID, checked)
                         onCheckUpdatesNow()
-                    },
-                    headlineContent = { Text(stringResource(R.string.pref_filter_fdroid_title)) },
-                    supportingContent = {
-                        Text(
-                            stringResource(
-                                if (filterAuroraOnly) {
-                                    R.string.pref_filter_fdroid_overridden
-                                } else {
-                                    R.string.pref_filter_fdroid_summary
-                                }
-                            )
-                        )
-                    },
-                    trailingContent = {
-                        Switch(
-                            checked = filterFDroid,
-                            enabled = !filterAuroraOnly,
-                            onCheckedChange = { checked ->
-                                filterFDroid = checked
-                                context.save(PREFERENCE_FILTER_FDROID, checked)
-                                onCheckUpdatesNow()
-                            }
-                        )
                     }
                 )
             }
             item {
-                ListItem(
-                    modifier = Modifier.clickable {
-                        updatesExtended = !updatesExtended
-                        context.save(PREFERENCE_UPDATES_EXTENDED, updatesExtended)
+                SwitchListItem(
+                    title = stringResource(R.string.pref_updates_incompatible),
+                    summary = stringResource(R.string.pref_updates_incompatible_desc),
+                    checked = updatesExtended,
+                    onCheckedChange = { checked ->
+                        updatesExtended = checked
+                        context.save(PREFERENCE_UPDATES_EXTENDED, checked)
                         onCheckUpdatesNow()
-                    },
-                    headlineContent = { Text(stringResource(R.string.pref_updates_incompatible)) },
-                    supportingContent = {
-                        Text(stringResource(R.string.pref_updates_incompatible_desc))
-                    },
-                    trailingContent = {
-                        Switch(
-                            checked = updatesExtended,
-                            onCheckedChange = { checked ->
-                                updatesExtended = checked
-                                context.save(PREFERENCE_UPDATES_EXTENDED, checked)
-                                onCheckUpdatesNow()
-                            }
-                        )
                     }
                 )
             }
             item {
-                ListItem(
-                    modifier = Modifier.clickable {
-                        warnTrackers = !warnTrackers
-                        context.save(PREFERENCE_UPDATES_WARN_TRACKERS, warnTrackers)
-                    },
-                    headlineContent = {
-                        Text(stringResource(R.string.pref_updates_warn_trackers))
-                    },
-                    supportingContent = {
-                        Text(stringResource(R.string.pref_updates_warn_trackers_desc))
-                    },
-                    trailingContent = {
-                        Switch(
-                            checked = warnTrackers,
-                            onCheckedChange = { checked ->
-                                warnTrackers = checked
-                                context.save(PREFERENCE_UPDATES_WARN_TRACKERS, checked)
-                            }
-                        )
+                SwitchListItem(
+                    title = stringResource(R.string.pref_updates_warn_trackers),
+                    summary = stringResource(R.string.pref_updates_warn_trackers_desc),
+                    checked = warnTrackers,
+                    onCheckedChange = { checked ->
+                        warnTrackers = checked
+                        context.save(PREFERENCE_UPDATES_WARN_TRACKERS, checked)
                     }
                 )
             }
             item {
-                ListItem(
-                    modifier = Modifier.clickable {
-                        warnPermissions = !warnPermissions
-                        context.save(PREFERENCE_UPDATES_WARN_PERMISSIONS, warnPermissions)
-                    },
-                    headlineContent = {
-                        Text(stringResource(R.string.pref_updates_warn_permissions))
-                    },
-                    supportingContent = {
-                        Text(stringResource(R.string.pref_updates_warn_permissions_desc))
-                    },
-                    trailingContent = {
-                        Switch(
-                            checked = warnPermissions,
-                            onCheckedChange = { checked ->
-                                warnPermissions = checked
-                                context.save(PREFERENCE_UPDATES_WARN_PERMISSIONS, checked)
-                            }
-                        )
+                SwitchListItem(
+                    title = stringResource(R.string.pref_updates_warn_permissions),
+                    summary = stringResource(R.string.pref_updates_warn_permissions_desc),
+                    checked = warnPermissions,
+                    onCheckedChange = { checked ->
+                        warnPermissions = checked
+                        context.save(PREFERENCE_UPDATES_WARN_PERMISSIONS, checked)
                     }
                 )
             }
@@ -492,20 +441,11 @@ private fun ScreenContent(
                         context.save(PREFERENCE_SELF_UPDATE_ENABLED, enabled)
                         if (enabled) onCheckUpdatesNow() else onDeleteSelfUpdate()
                     }
-                    ListItem(
-                        modifier = Modifier.clickable {
-                            onSelfUpdateChanged(!selfUpdateEnabled)
-                        },
-                        headlineContent = { Text(stringResource(R.string.pref_self_update)) },
-                        supportingContent = {
-                            Text(stringResource(R.string.pref_self_update_desc))
-                        },
-                        trailingContent = {
-                            Switch(
-                                checked = selfUpdateEnabled,
-                                onCheckedChange = ::onSelfUpdateChanged
-                            )
-                        }
+                    SwitchListItem(
+                        title = stringResource(R.string.pref_self_update),
+                        summary = stringResource(R.string.pref_self_update_desc),
+                        checked = selfUpdateEnabled,
+                        onCheckedChange = ::onSelfUpdateChanged
                     )
                 }
             }
@@ -544,60 +484,30 @@ private fun UpdatesRestrictionsDialog(onUpdateAutomatedCheck: () -> Unit, onDism
             Column {
                 Text(stringResource(R.string.pref_updates_restrictions_desc))
                 Spacer(Modifier.height(dimensionResource(R.dimen.spacing_small)))
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable {
-                            metered = !metered
-                            save(PREFERENCES_UPDATES_RESTRICTIONS_METERED, metered)
-                        },
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Checkbox(
-                        checked = metered,
-                        onCheckedChange = { checked ->
-                            metered = checked
-                            save(PREFERENCES_UPDATES_RESTRICTIONS_METERED, checked)
-                        }
-                    )
-                    Text(stringResource(R.string.pref_updates_restrictions_metered))
-                }
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable {
-                            idle = !idle
-                            save(PREFERENCES_UPDATES_RESTRICTIONS_IDLE, idle)
-                        },
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Checkbox(
-                        checked = idle,
-                        onCheckedChange = { checked ->
-                            idle = checked
-                            save(PREFERENCES_UPDATES_RESTRICTIONS_IDLE, checked)
-                        }
-                    )
-                    Text(stringResource(R.string.pref_updates_restrictions_idle))
-                }
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable {
-                            battery = !battery
-                            save(PREFERENCES_UPDATES_RESTRICTIONS_BATTERY, battery)
-                        },
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Checkbox(
-                        checked = battery,
-                        onCheckedChange = { checked ->
-                            battery = checked
-                            save(PREFERENCES_UPDATES_RESTRICTIONS_BATTERY, checked)
-                        }
-                    )
-                    Text(stringResource(R.string.pref_updates_restrictions_battery))
-                }
+                CheckboxRow(
+                    label = stringResource(R.string.pref_updates_restrictions_metered),
+                    checked = metered,
+                    onCheckedChange = { checked ->
+                        metered = checked
+                        save(PREFERENCES_UPDATES_RESTRICTIONS_METERED, checked)
+                    }
+                )
+                CheckboxRow(
+                    label = stringResource(R.string.pref_updates_restrictions_idle),
+                    checked = idle,
+                    onCheckedChange = { checked ->
+                        idle = checked
+                        save(PREFERENCES_UPDATES_RESTRICTIONS_IDLE, checked)
+                    }
+                )
+                CheckboxRow(
+                    label = stringResource(R.string.pref_updates_restrictions_battery),
+                    checked = battery,
+                    onCheckedChange = { checked ->
+                        battery = checked
+                        save(PREFERENCES_UPDATES_RESTRICTIONS_BATTERY, checked)
+                    }
+                )
             }
         },
         confirmButton = {

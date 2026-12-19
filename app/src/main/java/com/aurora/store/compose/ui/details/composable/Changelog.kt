@@ -38,6 +38,13 @@ import com.aurora.store.compose.preview.ThemePreviewProvider
  */
 @Composable
 fun Changelog(changelog: String) {
+    if (changelog.isBlank()) {
+        SectionHeader(
+            title = stringResource(R.string.details_changelog),
+            subtitle = stringResource(R.string.details_changelog_unavailable)
+        )
+        return
+    }
     SectionHeader(title = stringResource(R.string.details_changelog))
     Box(
         modifier = Modifier
@@ -55,11 +62,7 @@ fun Changelog(changelog: String) {
                 )
         ) {
             Text(
-                text = if (changelog.isBlank()) {
-                    AnnotatedString(text = stringResource(R.string.details_changelog_unavailable))
-                } else {
-                    AnnotatedString.fromHtml(htmlString = changelog)
-                },
+                text = AnnotatedString.fromHtml(htmlString = changelog),
                 style = MaterialTheme.typography.bodyMedium
             )
         }

@@ -50,6 +50,8 @@ fun BlackListItem(
         supporting = packageName,
         tertiary = note ?: stringResource(R.string.version, versionName, versionCode),
         headlineStyle = MaterialTheme.typography.bodyMedium,
+        supportingMaxLines = 1,
+        tertiaryMaxLines = 2,
         verticalPadding = dimensionResource(R.dimen.spacing_small),
         leading = {
             Image(

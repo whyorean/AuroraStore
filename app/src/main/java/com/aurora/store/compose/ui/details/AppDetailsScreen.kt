@@ -96,6 +96,7 @@ import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.compose.ui.commons.ForceRestartDialog
 import com.aurora.store.compose.ui.commons.PermissionRationaleScreen
 import com.aurora.store.compose.ui.details.composable.Actions
+import com.aurora.store.compose.ui.details.composable.ActionsSpec
 import com.aurora.store.compose.ui.details.composable.Changelog
 import com.aurora.store.compose.ui.details.composable.Compatibility
 import com.aurora.store.compose.ui.details.composable.DataSafety
@@ -691,14 +692,66 @@ private fun ScreenContentApp(
     }
 
     @Composable
+    fun actionsFor(currentState: AppState): ActionsSpec {
+        val cancel = stringResource(R.string.action_cancel)
+        if (isChecking) {
+            return ActionsSpec(
+                primary = stringResource(R.string.preparing_to_download),
+                secondary = cancel,
+                isPrimaryEnabled = false,
+                onSecondary = ::onCancelCheck
+            )
+        }
+        progressActionLabel(currentState)?.let { label ->
+            return ActionsSpec(
+                primary = stringResource(label),
+                secondary = cancel,
+                isPrimaryEnabled = false,
+                onSecondary = onCancelDownload
+            )
+        }
+        return when (currentState) {
+            is AppState.Updatable -> ActionsSpec(
+                primary = stringResource(R.string.action_update),
+                secondary = stringResource(R.string.action_uninstall),
+                onPrimary = ::onUpdateClicked,
+                onSecondary = onUninstall,
+                isSecondaryEnabled = canUninstall(currentState)
+            )
+
+            is AppState.Installed -> {
+                val canOpen = remember(app.packageName) {
+                    PackageUtil.getLaunchIntent(context, app.packageName) != null
+                }
+                ActionsSpec(
+                    primary = stringResource(R.string.action_open),
+                    secondary = stringResource(R.string.action_uninstall),
+                    onPrimary = onOpen,
+                    onSecondary = onUninstall,
+                    isPrimaryEnabled = canOpen,
+                    isSecondaryEnabled = canUninstall(currentState)
+                )
+            }
+
+            else -> ActionsSpec(
+                primary = when {
+                    currentState is AppState.Archived -> stringResource(R.string.action_unarchive)
+                    app.isFree -> stringResource(R.string.action_install)
+                    else -> app.price
+                },
+                secondary = stringResource(R.string.title_manual_download),
+                isPrimaryEnabled = canAcquire,
+                isSecondaryEnabled = canAcquire,
+                onPrimary = ::onInstall,
+                onSecondary = { showExtraPane(ExtraScreen.ManualDownload) }
+            )
+        }
+    }
+
+    @Composable
     fun SetupActions() {
         if (isChecking) {
-            Actions(
-                primaryActionDisplayName = stringResource(R.string.preparing_to_download),
-                secondaryActionDisplayName = stringResource(R.string.action_cancel),
-                isPrimaryActionEnabled = false,
-                onSecondaryAction = ::onCancelCheck
-            )
+            Actions(actionsFor(state))
             return
         }
         AnimatedContent(
@@ -707,60 +760,7 @@ private fun ScreenContentApp(
             transitionSpec = { fadeIn() togetherWith fadeOut() },
             label = "Actions"
         ) { currentState ->
-            val progressLabel = progressActionLabel(currentState)
-            if (progressLabel != null) {
-                Actions(
-                    primaryActionDisplayName = stringResource(progressLabel),
-                    secondaryActionDisplayName = stringResource(R.string.action_cancel),
-                    isPrimaryActionEnabled = false,
-                    onSecondaryAction = onCancelDownload
-                )
-                return@AnimatedContent
-            }
-            when (currentState) {
-                is AppState.Updatable -> {
-                    Actions(
-                        primaryActionDisplayName = stringResource(R.string.action_update),
-                        secondaryActionDisplayName = stringResource(R.string.action_uninstall),
-                        onPrimaryAction = ::onUpdateClicked,
-                        onSecondaryAction = onUninstall,
-                        isSecondaryActionEnabled = canUninstall(currentState)
-                    )
-                }
-
-                is AppState.Installed -> {
-                    val canOpen = remember(app.packageName) {
-                        PackageUtil.getLaunchIntent(context, app.packageName) != null
-                    }
-                    Actions(
-                        primaryActionDisplayName = stringResource(R.string.action_open),
-                        secondaryActionDisplayName = stringResource(R.string.action_uninstall),
-                        onPrimaryAction = onOpen,
-                        onSecondaryAction = onUninstall,
-                        isPrimaryActionEnabled = canOpen,
-                        isSecondaryActionEnabled = canUninstall(currentState)
-                    )
-                }
-
-                else -> {
-                    val primaryActionName = if (currentState is AppState.Archived) {
-                        stringResource(R.string.action_unarchive)
-                    } else {
-                        if (app.isFree) stringResource(R.string.action_install) else app.price
-                    }
-
-                    Actions(
-                        primaryActionDisplayName = primaryActionName,
-                        secondaryActionDisplayName = stringResource(
-                            R.string.title_manual_download
-                        ),
-                        isPrimaryActionEnabled = canAcquire,
-                        isSecondaryActionEnabled = canAcquire,
-                        onPrimaryAction = ::onInstall,
-                        onSecondaryAction = { showExtraPane(ExtraScreen.ManualDownload) }
-                    )
-                }
-            }
+            Actions(actionsFor(currentState))
         }
     }
 

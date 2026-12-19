@@ -26,7 +26,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -47,6 +46,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.aurora.store.R
+import com.aurora.store.compose.composable.SwitchListItem
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.preview.ThemePreviewProvider
@@ -196,25 +196,13 @@ private fun ScreenContent(
             }
             if (hasMicroG) {
                 item {
-                    ListItem(
-                        modifier = Modifier.clickable {
-                            microGAuth = !microGAuth
-                            context.save(PREFERENCE_MICROG_AUTH, microGAuth)
-                        },
-                        headlineContent = {
-                            Text(stringResource(R.string.pref_network_microg_login_title))
-                        },
-                        supportingContent = {
-                            Text(stringResource(R.string.pref_network_microg_login_desc))
-                        },
-                        trailingContent = {
-                            Switch(
-                                checked = microGAuth,
-                                onCheckedChange = { checked ->
-                                    microGAuth = checked
-                                    context.save(PREFERENCE_MICROG_AUTH, checked)
-                                }
-                            )
+                    SwitchListItem(
+                        title = stringResource(R.string.pref_network_microg_login_title),
+                        summary = stringResource(R.string.pref_network_microg_login_desc),
+                        checked = microGAuth,
+                        onCheckedChange = { checked ->
+                            microGAuth = checked
+                            context.save(PREFERENCE_MICROG_AUTH, checked)
                         }
                     )
                 }

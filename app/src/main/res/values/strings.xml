@@ -121,6 +121,10 @@
     <string name="details_dev_website">"Website"</string>
     <string name="details_free">"Free"</string>
     <string name="details_downloads"><xliff:g id="count">%1$s</xliff:g>+ downloads</string>
+    <!-- Rating chip on the details page: average rating, then details_reviews_count -->
+    <string name="details_rating_chip"><xliff:g id="rating">%1$s</xliff:g> · <xliff:g id="reviews">%2$s</xliff:g></string>
+    <string name="details_rating_description">Rated <xliff:g id="rating">%1$s</xliff:g> out of 5</string>
+    <string name="details_updated_on">Updated <xliff:g id="date">%1$s</xliff:g></string>
     <string name="details_gsf_dependent">"Requires GSF"</string>
     <string name="details_more_about_app">"More about app"</string>
     <string name="details_no_ads">"No ads"</string>
@@ -758,6 +762,10 @@
 
     <!-- AppDetailsFragment -->
     <string name="no_description">No description available</string>
+    <plurals name="details_reviews_count">
+        <item quantity="one"><xliff:g id="count">%1$s</xliff:g> review</item>
+        <item quantity="other"><xliff:g id="count">%1$s</xliff:g> reviews</item>
+    </plurals>
     <plurals name="permissions_requested">
         <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> permission</item>
         <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> permissions</item>

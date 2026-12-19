@@ -20,7 +20,6 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -40,6 +39,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.aurora.store.R
+import com.aurora.store.compose.composable.SwitchListItem
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.util.Preferences
@@ -100,25 +100,14 @@ private fun ScreenContent(onCheckUpdatesNow: () -> Unit = {}) {
                 .fillMaxSize()
         ) {
             item {
-                ListItem(
-                    modifier = Modifier.clickable {
-                        auroraOnly = !auroraOnly
-                        context.save(PREFERENCE_FILTER_AURORA_ONLY, auroraOnly)
+                SwitchListItem(
+                    title = stringResource(R.string.source_filters_all),
+                    summary = stringResource(R.string.pref_source_filters_desc_all),
+                    checked = auroraOnly,
+                    onCheckedChange = { checked ->
+                        auroraOnly = checked
+                        context.save(PREFERENCE_FILTER_AURORA_ONLY, checked)
                         changed = true
-                    },
-                    headlineContent = { Text(stringResource(R.string.source_filters_all)) },
-                    supportingContent = {
-                        Text(stringResource(R.string.pref_source_filters_desc_all))
-                    },
-                    trailingContent = {
-                        Switch(
-                            checked = auroraOnly,
-                            onCheckedChange = { checked ->
-                                auroraOnly = checked
-                                context.save(PREFERENCE_FILTER_AURORA_ONLY, checked)
-                                changed = true
-                            }
-                        )
                     }
                 )
             }

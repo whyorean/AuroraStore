@@ -20,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.unit.Dp
@@ -47,7 +48,10 @@ fun AuroraListItem(
     enabled: Boolean = true,
     leading: (@Composable () -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
-    headlineStyle: TextStyle = MaterialTheme.typography.bodyLarge
+    headlineStyle: TextStyle = MaterialTheme.typography.bodyLarge,
+    headlineMaxLines: Int = 2,
+    supportingMaxLines: Int = Int.MAX_VALUE,
+    tertiaryMaxLines: Int = Int.MAX_VALUE
 ) {
     Row(
         modifier = modifier
@@ -80,19 +84,28 @@ fun AuroraListItem(
     ) {
         if (leading != null) leading()
         Column(modifier = Modifier.weight(1f)) {
-            Text(text = headline, style = headlineStyle)
+            Text(
+                text = headline,
+                style = headlineStyle,
+                maxLines = headlineMaxLines,
+                overflow = TextOverflow.Ellipsis
+            )
             if (!supporting.isNullOrBlank()) {
                 Text(
                     text = supporting,
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = supportingMaxLines,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
             if (!tertiary.isNullOrBlank()) {
                 Text(
                     text = tertiary,
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = tertiaryMaxLines,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
         }

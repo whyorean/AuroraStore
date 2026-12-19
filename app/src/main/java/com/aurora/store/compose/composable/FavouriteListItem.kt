@@ -99,6 +99,8 @@ fun FavouriteListItem(
             supporting = favourite.packageName,
             tertiary = statusText,
             headlineStyle = MaterialTheme.typography.bodyMedium,
+            supportingMaxLines = 1,
+            tertiaryMaxLines = 2,
             onClick = onClick,
             verticalPadding = dimensionResource(R.dimen.spacing_small),
             leading = {

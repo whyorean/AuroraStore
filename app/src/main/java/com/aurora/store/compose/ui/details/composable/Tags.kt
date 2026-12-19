@@ -10,6 +10,7 @@ import android.content.res.Configuration
 import android.icu.text.CompactDecimalFormat
 import android.os.Build
 import android.text.format.Formatter
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -17,15 +18,20 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import com.aurora.gplayapi.model.App
+import com.aurora.gplayapi.model.Rating
 import com.aurora.store.R
 import com.aurora.store.compose.composable.app.TagListItem
 import com.aurora.store.compose.preview.AppPreviewProvider
@@ -43,12 +49,20 @@ fun Tags(app: App) {
 
     val configuration = LocalConfiguration.current
     val installsLabel = remember(app.installs, configuration) {
-        compactInstalls(app.installs, configuration)
+        compactCount(app.installs, configuration)
     }?.let { stringResource(R.string.details_downloads, it) }
     val averageRating = if (app.labeledRating == "0.0" || app.labeledRating.isBlank()) {
         null
     } else {
         app.labeledRating
+    }
+    val reviews = reviewsLabel(app.rating)
+    val ratingLabel = averageRating?.let { average ->
+        reviews?.let { stringResource(R.string.details_rating_chip, average, it) } ?: average
+    }
+    val ratingDescription = averageRating?.let { average ->
+        listOfNotNull(stringResource(R.string.details_rating_description, average), reviews)
+            .joinToString(", ")
     }
     val paidLabel = if (app.isFree) {
         stringResource(R.string.details_free)
@@ -61,36 +75,66 @@ fun Tags(app: App) {
         stringResource(R.string.details_no_ads)
     }
 
-    val tags = mapOf(
-        averageRating to R.drawable.ic_star,
-        installsLabel to R.drawable.ic_download_manager,
-        // Play sends 0 for an unknown size and a blank date
-        app.size.takeIf { it > 0 }?.let { Formatter.formatShortFileSize(context, it) } to
-            R.drawable.ic_apk_install,
-        app.updatedOn.ifBlank { null } to R.drawable.ic_updates,
-        paidLabel to R.drawable.ic_paid,
-        adsLabel to R.drawable.ic_campaign
-    ).filterKeys { it != null }
+    // Play sends 0 for an unknown size and a blank date
+    val sizeLabel = app.size.takeIf { it > 0 }?.let { Formatter.formatShortFileSize(context, it) }
+    val updatedLabel = app.updatedOn.ifBlank { null }
+        ?.let { stringResource(R.string.details_updated_on, it) }
+
+    val tags = listOfNotNull(
+        ratingLabel?.let { Tag(it, R.drawable.ic_star, ratingDescription) },
+        installsLabel?.let { Tag(it, R.drawable.ic_download_manager) },
+        sizeLabel?.let { Tag(it, R.drawable.ic_apk_install) },
+        updatedLabel?.let { Tag(it, R.drawable.ic_updates) },
+        Tag(paidLabel, R.drawable.ic_paid),
+        Tag(adsLabel, R.drawable.ic_campaign)
+    )
 
     LazyRow(
         contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.spacing_medium)),
         horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium))
     ) {
-        items(items = tags.keys.toList()) { label ->
-            TagListItem(label = label!!, painter = painterResource(tags.getValue(label)))
+        items(items = tags, key = { it.icon }) { tag ->
+            TagListItem(
+                modifier = tag.description?.let { description ->
+                    Modifier.clearAndSetSemantics { contentDescription = description }
+                } ?: Modifier,
+                label = tag.label,
+                painter = painterResource(tag.icon)
+            )
         }
     }
 }
 
-private fun compactInstalls(installs: Long, configuration: Configuration): String? = when {
-    installs < 1 -> null
+private data class Tag(
+    val label: String,
+    @DrawableRes val icon: Int,
+    val description: String? = null
+)
+
+/** Play's own abbreviated count lacks the word "reviews", so it is formatted here. */
+@Composable
+internal fun reviewsLabel(rating: Rating): String? {
+    val configuration = LocalConfiguration.current
+    val total = rating.count.takeIf { it > 0 }
+        ?: (rating.oneStar + rating.twoStar + rating.threeStar + rating.fourStar + rating.fiveStar)
+    val compact = remember(total, configuration) { compactCount(total, configuration) }
+        ?: return null
+    return pluralStringResource(
+        R.plurals.details_reviews_count,
+        total.coerceAtMost(Int.MAX_VALUE.toLong()).toInt(),
+        compact
+    )
+}
+
+internal fun compactCount(count: Long, configuration: Configuration): String? = when {
+    count < 1 -> null
 
     Build.VERSION.SDK_INT >= Build.VERSION_CODES.N ->
         CompactDecimalFormat
             .getInstance(configuration.locales[0], CompactDecimalFormat.CompactStyle.SHORT)
-            .format(installs)
+            .format(count)
 
-    else -> CommonUtil.addDiPrefix(installs)
+    else -> CommonUtil.addDiPrefix(count)
 }
 
 @PreviewWrapper(ThemePreviewProvider::class)

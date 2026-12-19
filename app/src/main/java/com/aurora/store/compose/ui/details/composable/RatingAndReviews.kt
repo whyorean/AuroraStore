@@ -112,7 +112,7 @@ fun RatingAndReviews(
                 overflow = TextOverflow.Ellipsis
             )
             Text(
-                text = rating.abbreviatedLabel,
+                text = reviewsLabel(rating) ?: rating.abbreviatedLabel,
                 maxLines = 1,
                 style = MaterialTheme.typography.bodySmall,
                 overflow = TextOverflow.Ellipsis

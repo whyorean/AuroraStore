@@ -17,7 +17,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -35,6 +34,7 @@ import com.aurora.Constants
 import com.aurora.extensions.areNotificationsEnabled
 import com.aurora.extensions.isOAndAbove
 import com.aurora.store.R
+import com.aurora.store.compose.composable.SwitchListItem
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.util.Preferences
@@ -99,25 +99,13 @@ private fun ScreenContent() {
             }
 
             item {
-                ListItem(
-                    modifier = Modifier.clickable {
-                        showProgress = !showProgress
-                        context.save(PREFERENCE_NOTIFICATION_PROGRESS, showProgress)
-                    },
-                    headlineContent = {
-                        Text(stringResource(R.string.pref_notification_progress))
-                    },
-                    supportingContent = {
-                        Text(stringResource(R.string.pref_notification_progress_desc))
-                    },
-                    trailingContent = {
-                        Switch(
-                            checked = showProgress,
-                            onCheckedChange = { checked ->
-                                showProgress = checked
-                                context.save(PREFERENCE_NOTIFICATION_PROGRESS, checked)
-                            }
-                        )
+                SwitchListItem(
+                    title = stringResource(R.string.pref_notification_progress),
+                    summary = stringResource(R.string.pref_notification_progress_desc),
+                    checked = showProgress,
+                    onCheckedChange = { checked ->
+                        showProgress = checked
+                        context.save(PREFERENCE_NOTIFICATION_PROGRESS, checked)
                     }
                 )
             }
