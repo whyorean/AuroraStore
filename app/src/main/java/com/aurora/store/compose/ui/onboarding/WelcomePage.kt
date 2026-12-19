@@ -30,6 +30,8 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import com.aurora.extensions.browse
 import com.aurora.store.R
 import com.aurora.store.compose.composable.LinkListItem
+import com.aurora.store.compose.composable.pinnableHeader
+import com.aurora.store.compose.composable.roomForPinnedHeaders
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.compose.ui.about.AboutDialog
 import com.aurora.store.data.model.Link
@@ -94,12 +96,13 @@ private fun PageContent(onAboutAurora: () -> Unit = {}) {
         )
     )
 
+    val pinned = roomForPinnedHeaders()
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.spacing_medium)),
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_xsmall))
     ) {
-        stickyHeader {
+        pinnableHeader(pinned) {
             Column(
                 modifier = Modifier.padding(dimensionResource(R.dimen.spacing_medium))
             ) {

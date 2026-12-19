@@ -37,6 +37,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -85,7 +86,7 @@ fun AppUpdateSheet(
     val undo = stringResource(R.string.action_undo)
     val isBlacklisted = viewModel.blacklistProvider.isBlacklisted(update.packageName)
     val accounts by viewModel.accounts.collectAsStateWithLifecycle()
-    var showAccounts by remember { mutableStateOf(false) }
+    var showAccounts by rememberSaveable { mutableStateOf(false) }
     val isPlayStoreInstalled = remember {
         PackageUtil.isInstalled(context, Constants.PACKAGE_NAME_PLAY_STORE)
     }

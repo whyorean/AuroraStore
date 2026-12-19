@@ -33,6 +33,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -107,14 +108,14 @@ private fun ScreenContent(
     var microGAuth by remember {
         mutableStateOf(Preferences.getBoolean(context, PREFERENCE_MICROG_AUTH, true))
     }
-    var showProxyDialog by remember { mutableStateOf(false) }
+    var showProxyDialog by rememberSaveable { mutableStateOf(false) }
     var proxyLabel by remember {
         mutableStateOf(
             CommonUtil.proxyDisplayUrl(Preferences.getString(context, PREFERENCE_PROXY_URL))
         )
     }
-    var showVendingDialog by remember { mutableStateOf(false) }
-    var showForceRestartDialog by remember { mutableStateOf(false) }
+    var showVendingDialog by rememberSaveable { mutableStateOf(false) }
+    var showForceRestartDialog by rememberSaveable { mutableStateOf(false) }
 
     if (showForceRestartDialog) {
         ForceRestartDialog(

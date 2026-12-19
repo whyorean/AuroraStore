@@ -56,7 +56,9 @@ import com.aurora.store.compose.composable.ScrollHint
 import com.aurora.store.compose.composable.SectionHeader
 import com.aurora.store.compose.composable.TooltipIconButton
 import com.aurora.store.compose.composable.TopAppBar
+import com.aurora.store.compose.composable.collapsingBar
 import com.aurora.store.compose.composable.pagingFooter
+import com.aurora.store.compose.composable.rememberShortWindowBarBehavior
 import com.aurora.store.compose.composition.LocalMessenger
 import com.aurora.store.compose.composition.MessengerHost
 import com.aurora.store.compose.navigation.Destination
@@ -151,7 +153,7 @@ private fun ScreenContent(
      */
     var initialLoad by rememberSaveable { mutableStateOf(true) }
     var actionsTarget by rememberSaveable { mutableStateOf<String?>(null) }
-    var sortSheetVisible by remember { mutableStateOf(false) }
+    var sortSheetVisible by rememberSaveable { mutableStateOf(false) }
     var pendingMenuAction by remember { mutableStateOf<MenuItem?>(null) }
 
     if (sortSheetVisible) {
@@ -255,10 +257,13 @@ private fun ScreenContent(
         }
     }
 
+    val barBehavior = rememberShortWindowBarBehavior()
     Scaffold(
+        modifier = Modifier.collapsingBar(barBehavior),
         snackbarHost = { MessengerHost() },
         topBar = {
             TopAppBar(
+                scrollBehavior = barBehavior,
                 title = stringResource(R.string.title_download_manager),
                 actions = {
                     if (downloads.itemCount != 0) {

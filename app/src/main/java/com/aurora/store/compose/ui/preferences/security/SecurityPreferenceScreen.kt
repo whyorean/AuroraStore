@@ -17,6 +17,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -51,7 +52,7 @@ private fun ScreenContent() {
         mutableStateOf(Preferences.getBoolean(context, PREFERENCE_APP_LOCK_ENABLED, false))
     }
     var lockTimeout by remember { mutableIntStateOf(AppLockManager.timeoutSeconds(context)) }
-    var timeoutDialogVisible by remember { mutableStateOf(false) }
+    var timeoutDialogVisible by rememberSaveable { mutableStateOf(false) }
     var confirmDeepLink by remember {
         mutableStateOf(
             Preferences.getBoolean(context, PREFERENCE_CONFIRM_EXTERNAL_DEEPLINK, true)

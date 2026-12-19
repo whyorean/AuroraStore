@@ -65,7 +65,7 @@ private fun ScreenContent(onCheckUpdatesNow: () -> Unit = {}) {
     var installers by remember {
         mutableStateOf(Preferences.getStringSet(context, PREFERENCE_FILTER_INSTALLERS))
     }
-    var showAddDialog by remember { mutableStateOf(false) }
+    var showAddDialog by rememberSaveable { mutableStateOf(false) }
 
     // Trigger a fresh check on the way out so removed/added installers take effect
     // without waiting for the next periodic run: only when something changed, and not when the

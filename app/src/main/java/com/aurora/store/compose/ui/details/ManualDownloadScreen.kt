@@ -9,16 +9,20 @@ package com.aurora.store.compose.ui.details
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ContainedLoadingIndicator
@@ -36,6 +40,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
@@ -120,7 +125,7 @@ private fun ScreenContent(
         mutableStateOf(TextFieldValue(text = initText, selection = TextRange(initText.length)))
     }
 
-    var showVersionPicker by remember { mutableStateOf(false) }
+    var showVersionPicker by rememberSaveable { mutableStateOf(false) }
 
     if (showVersionPicker) {
         VersionPickerSheet(
@@ -146,106 +151,119 @@ private fun ScreenContent(
         },
         snackbarHost = { SnackbarHost(hostState = snackBarHostState) }
     ) { paddingValues ->
-        Column(
+        BoxWithConstraints(
             modifier = Modifier
                 .padding(paddingValues)
                 .fillMaxSize()
-                .padding(dimensionResource(R.dimen.spacing_medium)),
-            verticalArrangement = Arrangement.SpaceBetween
         ) {
             Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(
-                    dimensionResource(R.dimen.spacing_medium)
-                )
+                modifier = Modifier
+                    .verticalScroll(rememberScrollState())
+                    .heightIn(min = maxHeight)
+                    .fillMaxWidth()
+                    .padding(dimensionResource(R.dimen.spacing_medium)),
+                verticalArrangement = Arrangement.SpaceBetween
             ) {
-                Info(
-                    painter = painterResource(R.drawable.ic_download_manager),
-                    title = AnnotatedString(text = stringResource(R.string.manual_download_hint))
-                )
-                OutlinedTextField(
+                Column(
                     modifier = Modifier.fillMaxWidth(),
-                    enabled = !state.inProgress(),
-                    value = versionCode,
-                    onValueChange = {
-                        val code = it.text.filterNot(Char::isWhitespace)
-                        if (code.isDigitsOnly() && code.length <= MAX_VERSION_CODE_DIGITS) {
-                            versionCode = if (code == it.text) {
-                                it
+                    verticalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.spacing_medium)
+                    )
+                ) {
+                    Info(
+                        painter = painterResource(R.drawable.ic_download_manager),
+                        title = AnnotatedString(
+                            text = stringResource(R.string.manual_download_hint)
+                        ),
+                        titleMaxLines = Int.MAX_VALUE
+                    )
+                    OutlinedTextField(
+                        modifier = Modifier.fillMaxWidth(),
+                        enabled = !state.inProgress(),
+                        value = versionCode,
+                        onValueChange = {
+                            val code = it.text.filterNot(Char::isWhitespace)
+                            if (code.isDigitsOnly() && code.length <= MAX_VERSION_CODE_DIGITS) {
+                                versionCode = if (code == it.text) {
+                                    it
+                                } else {
+                                    TextFieldValue(text = code, selection = TextRange(code.length))
+                                }
                             } else {
-                                TextFieldValue(text = code, selection = TextRange(code.length))
+                                coroutineScope.launch {
+                                    snackBarHostState.showSnackbar(errorMessage)
+                                }
                             }
-                        } else {
-                            coroutineScope.launch { snackBarHostState.showSnackbar(errorMessage) }
+                        },
+                        shape = RoundedCornerShape(10.dp),
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() }),
+                        trailingIcon = {
+                            if (state.inProgress()) {
+                                ContainedLoadingIndicator(
+                                    modifier = Modifier
+                                        .requiredSize(dimensionResource(R.dimen.icon_size_default))
+                                )
+                            }
                         }
-                    },
-                    shape = RoundedCornerShape(10.dp),
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() }),
-                    trailingIcon = {
-                        if (state.inProgress()) {
-                            ContainedLoadingIndicator(
-                                modifier = Modifier
-                                    .requiredSize(dimensionResource(R.dimen.icon_size_default))
-                            )
-                        }
-                    }
-                )
+                    )
 
-                Button(
+                    Button(
+                        modifier = Modifier.fillMaxWidth(),
+                        enabled = !state.inProgress(),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                            contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                        ),
+                        onClick = {
+                            // Dismiss the keyboard so the sheet opens over a settled layout, then
+                            // load versions (a no-op fetch when they are already cached).
+                            focusManager.clearFocus()
+                            showVersionPicker = true
+                            onLookup()
+                        }
+                    ) {
+                        Text(
+                            text = stringResource(R.string.manual_download_lookup),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+
+                Row(
                     modifier = Modifier.fillMaxWidth(),
-                    enabled = !state.inProgress(),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-                    ),
-                    onClick = {
-                        // Dismiss the keyboard so the sheet opens over a settled layout, then
-                        // load versions (a no-op fetch when they are already cached).
-                        focusManager.clearFocus()
-                        showVersionPicker = true
-                        onLookup()
+                    horizontalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.spacing_medium)
+                    )
+                ) {
+                    FilledTonalButton(
+                        modifier = Modifier.weight(1F),
+                        onClick = { activity?.onBackPressedDispatcher?.onBackPressed() }
+                    ) {
+                        Text(
+                            text = stringResource(R.string.action_close),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
                     }
-                ) {
-                    Text(
-                        text = stringResource(R.string.manual_download_lookup),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-            }
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(
-                    dimensionResource(R.dimen.spacing_medium)
-                )
-            ) {
-                FilledTonalButton(
-                    modifier = Modifier.weight(1F),
-                    onClick = { activity?.onBackPressedDispatcher?.onBackPressed() }
-                ) {
-                    Text(
-                        text = stringResource(R.string.action_close),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-
-                Button(
-                    modifier = Modifier.weight(1F),
-                    enabled = !state.inProgress() && versionCode.text.toVersionCodeOrNull() != null,
-                    onClick = {
-                        versionCode.text.toVersionCodeOrNull()?.let(onRequestInstall)
-                        focusManager.clearFocus()
+                    Button(
+                        modifier = Modifier.weight(1F),
+                        enabled = !state.inProgress() &&
+                            versionCode.text.toVersionCodeOrNull() != null,
+                        onClick = {
+                            versionCode.text.toVersionCodeOrNull()?.let(onRequestInstall)
+                            focusManager.clearFocus()
+                        }
+                    ) {
+                        Text(
+                            text = stringResource(R.string.action_install),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
                     }
-                ) {
-                    Text(
-                        text = stringResource(R.string.action_install),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
                 }
             }
         }

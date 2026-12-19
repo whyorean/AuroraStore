@@ -18,6 +18,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -70,8 +71,8 @@ private fun ScreenContent() {
             )
         )
     }
-    var showThemeDialog by remember { mutableStateOf(false) }
-    var showTabDialog by remember { mutableStateOf(false) }
+    var showThemeDialog by rememberSaveable { mutableStateOf(false) }
+    var showTabDialog by rememberSaveable { mutableStateOf(false) }
 
     if (showThemeDialog) {
         SingleChoiceDialog(

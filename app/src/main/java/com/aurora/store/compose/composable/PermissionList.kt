@@ -243,16 +243,17 @@ fun PermissionList(
         )
     }
 
+    val pinned = roomForPinnedHeaders()
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_xsmall))
     ) {
-        if (header != null) stickyHeader(content = header)
+        if (header != null) pinnableHeader(pinned, content = header)
 
         permissions.sortedBy { it.optional }
             .groupBy { permission -> permission.optional }
             .forEach { (key, value) ->
-                stickyHeader {
+                pinnableHeader(pinned) {
                     TextDividerComposable(
                         title = if (!key) {
                             stringResource(R.string.item_required)

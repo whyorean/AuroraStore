@@ -19,7 +19,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -49,7 +48,9 @@ import com.aurora.store.compose.composable.ScrollHint
 import com.aurora.store.compose.composable.TooltipIconButton
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.app.InstalledAppListItem
+import com.aurora.store.compose.composable.collapsingBar
 import com.aurora.store.compose.composable.pagingFooter
+import com.aurora.store.compose.composable.rememberShortWindowBarBehavior
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
@@ -114,7 +115,7 @@ private fun ScreenContent(
      * Save the initial loading state to make sure we don't replay the loading animation again.
      */
     var initialLoad by rememberSaveable { mutableStateOf(true) }
-    var sheetVisible by remember { mutableStateOf(false) }
+    var sheetVisible by rememberSaveable { mutableStateOf(false) }
 
     // Rows are positioned by index, not keyed by package name: with keys, a new sort or
     // filter keeps the previous first app in view and hides everything now above it.
@@ -126,10 +127,13 @@ private fun ScreenContent(
         coroutineScope.launch { listState.scrollToItem(0) }
     }
 
+    val barBehavior = rememberShortWindowBarBehavior()
     Scaffold(
+        modifier = Modifier.collapsingBar(barBehavior),
         topBar = {
             if (selected.isEmpty()) {
                 TopAppBar(
+                    scrollBehavior = barBehavior,
                     title = stringResource(R.string.title_apps_games),
                     actions = {
                         TooltipIconButton(
@@ -141,6 +145,7 @@ private fun ScreenContent(
                 )
             } else {
                 TopAppBar(
+                    scrollBehavior = barBehavior,
                     title = pluralStringResource(
                         R.plurals.installed_selected,
                         selected.size,

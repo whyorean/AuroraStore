@@ -38,6 +38,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -85,7 +86,7 @@ fun AccountsScreen(
     val resources = LocalResources.current
     val messenger = LocalMessenger.current
     val accounts by viewModel.accounts.collectAsStateWithLifecycle()
-    var showAddSheet by remember { mutableStateOf(false) }
+    var showAddSheet by rememberSaveable { mutableStateOf(false) }
     var selectedAccount by remember { mutableStateOf<Account?>(null) }
     var accountToRemove by remember { mutableStateOf<Account?>(null) }
     var accountToSetDefault by remember { mutableStateOf<Account?>(null) }

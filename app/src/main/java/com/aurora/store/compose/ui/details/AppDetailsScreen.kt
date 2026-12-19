@@ -85,7 +85,9 @@ import com.aurora.store.compose.composable.ShimmerCarouselSection
 import com.aurora.store.compose.composable.StreamCarousel
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.TrackerUpdateWarningDialog
+import com.aurora.store.compose.composable.collapsingBar
 import com.aurora.store.compose.composable.offersNoVersion
+import com.aurora.store.compose.composable.rememberShortWindowBarBehavior
 import com.aurora.store.compose.composable.shouldWarnAboutAssetPacks
 import com.aurora.store.compose.composition.LocalMessenger
 import com.aurora.store.compose.composition.MessengerHost
@@ -448,8 +450,8 @@ private fun ScreenContentApp(
     }
     val shouldShowMenuOnMainPane = scaffoldNavigator
         .scaffoldValue[SupportingPaneScaffoldRole.Supporting] == PaneAdaptedValue.Hidden
-    var showRestartDialog by remember { mutableStateOf(false) }
-    var showAccountPicker by remember { mutableStateOf(false) }
+    var showRestartDialog by rememberSaveable { mutableStateOf(false) }
+    var showAccountPicker by rememberSaveable { mutableStateOf(false) }
     val warnTrackers = remember {
         Preferences.getBoolean(context, PREFERENCE_UPDATES_WARN_TRACKERS, false)
     }
@@ -458,7 +460,7 @@ private fun ScreenContentApp(
         Preferences.getBoolean(context, PREFERENCE_UPDATES_WARN_PERMISSIONS, false)
     }
     var permissionWarning by remember { mutableStateOf<List<String>?>(null) }
-    var showAssetPackWarning by remember { mutableStateOf(false) }
+    var showAssetPackWarning by rememberSaveable { mutableStateOf(false) }
     var isChecking by remember { mutableStateOf(false) }
     var checkJob by remember { mutableStateOf<Job?>(null) }
 
@@ -770,10 +772,13 @@ private fun ScreenContentApp(
     fun MainPane() {
         val listState = rememberLazyListState()
         val headerGone by remember { derivedStateOf { listState.firstVisibleItemIndex > 1 } }
+        val barBehavior = rememberShortWindowBarBehavior()
         Scaffold(
+            modifier = Modifier.collapsingBar(barBehavior),
             snackbarHost = { MessengerHost() },
             topBar = {
                 TopAppBar(
+                    scrollBehavior = barBehavior,
                     title = app.displayName.takeIf { headerGone },
                     actions = {
                         if (headerGone) CompactPrimaryAction(actionsFor(state))

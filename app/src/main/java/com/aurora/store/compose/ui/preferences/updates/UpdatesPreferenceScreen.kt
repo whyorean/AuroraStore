@@ -37,6 +37,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -161,9 +162,9 @@ private fun ScreenContent(
     val installerCount = remember(refreshKey) {
         Preferences.getStringSet(context, PREFERENCE_FILTER_INSTALLERS).size
     }
-    var showAutoDialog by remember { mutableStateOf(false) }
-    var showFrequencyDialog by remember { mutableStateOf(false) }
-    var showRestrictionsDialog by remember { mutableStateOf(false) }
+    var showAutoDialog by rememberSaveable { mutableStateOf(false) }
+    var showFrequencyDialog by rememberSaveable { mutableStateOf(false) }
+    var showRestrictionsDialog by rememberSaveable { mutableStateOf(false) }
 
     val installLimit = remember(autoMode, refreshKey) {
         autoInstallLimit(

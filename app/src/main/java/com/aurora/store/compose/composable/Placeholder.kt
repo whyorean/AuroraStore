@@ -7,10 +7,15 @@
 package com.aurora.store.compose.composable
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -41,34 +46,45 @@ fun Placeholder(
     actionLabel: String? = null,
     onAction: (() -> Unit)? = null
 ) {
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(dimensionResource(R.dimen.spacing_medium)),
-        verticalArrangement = Arrangement.spacedBy(
-            dimensionResource(R.dimen.spacing_small),
-            Alignment.CenterVertically
-        ),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Icon(
-            painter = painter,
-            contentDescription = null,
-            modifier = Modifier.size(dimensionResource(R.dimen.icon_size_medium)),
-            tint = MaterialTheme.colorScheme.primary
-        )
-        Text(
-            text = message,
-            style = MaterialTheme.typography.bodyLarge,
-            textAlign = TextAlign.Center
-        )
-        if (actionLabel != null && onAction != null) {
-            FilledTonalButton(onClick = onAction) {
-                Text(
-                    text = actionLabel,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
+    // Scrolls when it doesn't fit (landscape, a large font), still centred when it does. Inside
+    // a scrolling parent the height is unbounded and the parent scrolls instead.
+    BoxWithConstraints(modifier = modifier.fillMaxSize()) {
+        val scrolling = if (constraints.hasBoundedHeight) {
+            Modifier
+                .verticalScroll(rememberScrollState())
+                .heightIn(min = maxHeight)
+        } else {
+            Modifier
+        }
+        Column(
+            modifier = scrolling
+                .fillMaxWidth()
+                .padding(dimensionResource(R.dimen.spacing_medium)),
+            verticalArrangement = Arrangement.spacedBy(
+                dimensionResource(R.dimen.spacing_small),
+                Alignment.CenterVertically
+            ),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Icon(
+                painter = painter,
+                contentDescription = null,
+                modifier = Modifier.size(dimensionResource(R.dimen.icon_size_medium)),
+                tint = MaterialTheme.colorScheme.primary
+            )
+            Text(
+                text = message,
+                style = MaterialTheme.typography.bodyLarge,
+                textAlign = TextAlign.Center
+            )
+            if (actionLabel != null && onAction != null) {
+                FilledTonalButton(onClick = onAction) {
+                    Text(
+                        text = actionLabel,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
             }
         }
     }

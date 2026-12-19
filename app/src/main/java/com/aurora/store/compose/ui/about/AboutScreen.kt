@@ -31,6 +31,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
@@ -44,6 +45,8 @@ import com.aurora.store.BuildConfig.VERSION_NAME
 import com.aurora.store.R
 import com.aurora.store.compose.composable.LinkListItem
 import com.aurora.store.compose.composable.TopAppBar
+import com.aurora.store.compose.composable.collapsingBar
+import com.aurora.store.compose.composable.rememberShortWindowBarBehavior
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.data.model.Link
 
@@ -92,9 +95,12 @@ private fun ScreenContent(onAboutAurora: () -> Unit = {}) {
         )
     }
 
+    val barBehavior = rememberShortWindowBarBehavior()
     Scaffold(
+        modifier = Modifier.collapsingBar(barBehavior),
         topBar = {
             TopAppBar(
+                scrollBehavior = barBehavior,
                 title = stringResource(R.string.title_about)
             )
         }
@@ -159,14 +165,12 @@ private fun BrandHeader() {
         Text(
             text = stringResource(R.string.version, VERSION_NAME, VERSION_CODE),
             style = MaterialTheme.typography.bodyMedium,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            textAlign = TextAlign.Center
         )
         Text(
             text = stringResource(R.string.made_with_love, String(Character.toChars(0x2764))),
             style = MaterialTheme.typography.bodyMedium,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+            textAlign = TextAlign.Center
         )
     }
 }

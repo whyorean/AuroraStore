@@ -58,7 +58,9 @@ import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.ScrollHint
 import com.aurora.store.compose.composable.SectionHeader
 import com.aurora.store.compose.composable.TopAppBar
+import com.aurora.store.compose.composable.collapsingBar
 import com.aurora.store.compose.composable.pagingFooter
+import com.aurora.store.compose.composable.rememberShortWindowBarBehavior
 import com.aurora.store.compose.composition.LocalMessenger
 import com.aurora.store.compose.composition.MessengerHost
 import com.aurora.store.compose.navigation.Destination
@@ -224,10 +226,13 @@ private fun ScreenContent(
         }
     }
 
+    val barBehavior = rememberShortWindowBarBehavior()
     Scaffold(
+        modifier = Modifier.collapsingBar(barBehavior),
         snackbarHost = { MessengerHost() },
         topBar = {
             TopAppBar(
+                scrollBehavior = barBehavior,
                 title = stringResource(R.string.title_favourites_manager),
                 actions = { SetupMenu() }
             )

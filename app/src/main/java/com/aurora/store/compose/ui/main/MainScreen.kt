@@ -50,6 +50,8 @@ import com.aurora.store.compose.composable.PermissionUpdateWarningDialog
 import com.aurora.store.compose.composable.TooltipIconButton
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.TrackerUpdateWarningDialog
+import com.aurora.store.compose.composable.collapsingBar
+import com.aurora.store.compose.composable.rememberShortWindowBarBehavior
 import com.aurora.store.compose.composition.LocalMessenger
 import com.aurora.store.compose.composition.LocalNetworkStatus
 import com.aurora.store.compose.composition.MessengerHost
@@ -120,7 +122,7 @@ fun MainScreen(
         MainTab.entries.size
     }
 
-    var showMoreSheet by remember { mutableStateOf(false) }
+    var showMoreSheet by rememberSaveable { mutableStateOf(false) }
 
     BackHandler(enabled = pagerState.currentPage != 0) {
         coroutineScope.launch { pagerState.animateScrollToPage(0) }
@@ -226,9 +228,12 @@ fun MainScreen(
         )
     }
 
+    val barBehavior = rememberShortWindowBarBehavior()
     Scaffold(
+        modifier = Modifier.collapsingBar(barBehavior),
         topBar = {
             TopAppBar(
+                scrollBehavior = barBehavior,
                 title = stringResource(R.string.app_name),
                 showNavigationIcon = false,
                 actions = {

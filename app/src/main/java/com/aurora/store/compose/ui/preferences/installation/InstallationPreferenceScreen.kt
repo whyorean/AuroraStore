@@ -22,6 +22,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -84,7 +85,7 @@ private fun ScreenContent(
     var autoDelete by remember {
         mutableStateOf(Preferences.getBoolean(context, PREFERENCE_AUTO_DELETE, true))
     }
-    var showClearOwnerDialog by remember { mutableStateOf(false) }
+    var showClearOwnerDialog by rememberSaveable { mutableStateOf(false) }
 
     if (showClearOwnerDialog) {
         AlertDialog(

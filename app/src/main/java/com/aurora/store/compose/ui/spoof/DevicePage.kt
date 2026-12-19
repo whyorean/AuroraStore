@@ -23,6 +23,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.store.R
 import com.aurora.store.compose.composable.DeviceListItem
 import com.aurora.store.compose.composable.TextDividerComposable
+import com.aurora.store.compose.composable.pinnableHeader
+import com.aurora.store.compose.composable.roomForPinnedHeaders
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.viewmodel.spoof.SpoofViewModel
 import java.util.Properties
@@ -51,11 +53,12 @@ private fun PageContent(
     isDeviceSelected: (properties: Properties) -> Boolean = { false },
     onDeviceSelected: (properties: Properties) -> Unit = {}
 ) {
+    val pinned = roomForPinnedHeaders()
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_xsmall))
     ) {
-        stickyHeader {
+        pinnableHeader(pinned) {
             Surface(modifier = Modifier.fillMaxWidth()) {
                 TextDividerComposable(
                     title = stringResource(R.string.default_spoof)
@@ -74,7 +77,7 @@ private fun PageContent(
             )
         }
 
-        stickyHeader {
+        pinnableHeader(pinned) {
             Surface(modifier = Modifier.fillMaxWidth()) {
                 TextDividerComposable(
                     title = stringResource(R.string.available_spoof)

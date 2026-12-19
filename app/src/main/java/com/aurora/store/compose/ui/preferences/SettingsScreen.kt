@@ -21,6 +21,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import com.aurora.store.R
 import com.aurora.store.compose.composable.TopAppBar
+import com.aurora.store.compose.composable.collapsingBar
+import com.aurora.store.compose.composable.rememberShortWindowBarBehavior
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.data.model.PermissionType
@@ -32,9 +34,12 @@ fun SettingsScreen(onNavigateTo: (Destination) -> Unit) {
 
 @Composable
 private fun ScreenContent(onNavigateTo: (Destination) -> Unit = {}) {
+    val barBehavior = rememberShortWindowBarBehavior()
     Scaffold(
+        modifier = Modifier.collapsingBar(barBehavior),
         topBar = {
             TopAppBar(
+                scrollBehavior = barBehavior,
                 title = stringResource(R.string.title_settings)
             )
         }
