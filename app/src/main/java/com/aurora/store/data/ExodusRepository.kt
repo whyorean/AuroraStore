@@ -79,7 +79,8 @@ class ExodusRepository @Inject constructor(
         }
     }
 
-    suspend fun fetchVersions(packageName: String): List<VersionEntry> =
+    /** Versions Exodus Privacy knows of; empty when it knows none, null when the lookup failed */
+    suspend fun fetchVersions(packageName: String): List<VersionEntry>? =
         withContext(Dispatchers.IO) {
             try {
                 get(appUrl(packageName, "versions"))
@@ -89,7 +90,7 @@ class ExodusRepository @Inject constructor(
                 throw exception
             } catch (exception: Exception) {
                 Log.e(TAG, "Failed to fetch exodus versions", exception)
-                emptyList()
+                null
             }
         }
 

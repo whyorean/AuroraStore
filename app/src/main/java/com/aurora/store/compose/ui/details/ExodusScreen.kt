@@ -10,16 +10,19 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.ContainedLoadingIndicator
+import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
@@ -33,6 +36,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -41,6 +45,7 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewWrapper
@@ -55,6 +60,8 @@ import com.aurora.extensions.browse
 import com.aurora.extensions.isWindowCompact
 import com.aurora.gplayapi.model.App
 import com.aurora.store.R
+import com.aurora.store.compose.composable.ExternalLinkIcon
+import com.aurora.store.compose.composable.Info
 import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.ScrollHint
 import com.aurora.store.compose.composable.SectionHeader
@@ -62,6 +69,7 @@ import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.details.ExodusListItem
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
+import com.aurora.store.compose.theme.successColor
 import com.aurora.store.data.model.ExodusTracker
 import com.aurora.store.data.model.Report
 import com.aurora.store.data.model.formatExodusDate
@@ -87,27 +95,32 @@ fun ExodusScreen(
         else -> stringResource(R.string.details_privacy)
     }
 
-    when (report) {
-        null -> {
-            ScreenContentError(
-                topAppBarTitle = topAppBarTitle,
-                message = when {
-                    reportMissing -> stringResource(R.string.exodus_no_report)
-                    else -> stringResource(R.string.failed_to_fetch_report)
-                },
-                onRequestAnalysis = { context.browse("${EXODUS_SUBMIT_PAGE}${app!!.packageName}") }
-            )
-        }
+    val onRequestAnalysis = { context.browse("${EXODUS_SUBMIT_PAGE}${app!!.packageName}") }
 
-        else -> {
-            ScreenContentReport(
-                topAppBarTitle = topAppBarTitle,
-                reports = reports,
-                trackers = trackers,
-                onViewReport = { selected -> context.browse(EXODUS_REPORT_URL + selected.id) },
-                onRequestAnalysis = { context.browse("${EXODUS_SUBMIT_PAGE}${app!!.packageName}") }
-            )
-        }
+    when {
+        report == null && reportMissing -> ScreenContentError(
+            topAppBarTitle = topAppBarTitle,
+            message = stringResource(R.string.exodus_no_report),
+            actionLabel = stringResource(R.string.action_request_analysis),
+            onAction = onRequestAnalysis
+        )
+
+        report == null -> ScreenContentError(
+            topAppBarTitle = topAppBarTitle,
+            message = stringResource(R.string.failed_to_fetch_report),
+            actionLabel = stringResource(R.string.action_retry),
+            onAction = appDetailsViewModel::retryExodusReport
+        )
+
+        report!!.id == -1 -> ScreenContentLoading(topAppBarTitle = topAppBarTitle)
+
+        else -> ScreenContentReport(
+            topAppBarTitle = topAppBarTitle,
+            reports = reports,
+            trackers = trackers,
+            onViewReport = { selected -> context.browse(EXODUS_REPORT_URL + selected.id) },
+            onRequestAnalysis = onRequestAnalysis
+        )
     }
 }
 
@@ -121,6 +134,9 @@ private fun ScreenContentReport(
     windowAdaptiveInfo: WindowAdaptiveInfo = currentWindowAdaptiveInfoV2()
 ) {
     var selectedReport by remember { mutableStateOf<Report?>(null) }
+    var showSignatures by rememberSaveable { mutableStateOf(false) }
+    val latest = reports.firstOrNull()
+    val latestTrackers = latest?.resolveTrackers(trackers).orEmpty()
 
     selectedReport?.let { selected ->
         ExodusReportDialog(
@@ -140,12 +156,13 @@ private fun ScreenContentReport(
             )
         },
         floatingActionButton = {
-            FloatingActionButton(onClick = onRequestAnalysis) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_scan),
-                    contentDescription = stringResource(R.string.action_request_analysis)
-                )
-            }
+            ExtendedFloatingActionButton(
+                onClick = onRequestAnalysis,
+                icon = {
+                    Icon(painter = painterResource(R.drawable.ic_scan), contentDescription = null)
+                },
+                text = { Text(text = stringResource(R.string.action_request_analysis)) }
+            )
         }
     ) { paddingValues ->
         val listState = rememberLazyListState()
@@ -158,8 +175,18 @@ private fun ScreenContentReport(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(horizontal = dimensionResource(R.dimen.spacing_medium)),
-                state = listState
+                state = listState,
+                contentPadding = PaddingValues(bottom = dimensionResource(R.dimen.fab_clearance))
             ) {
+                latest?.let { latestReport ->
+                    latestTrackers(
+                        report = latestReport,
+                        trackers = latestTrackers,
+                        showSignatures = showSignatures,
+                        onToggleSignatures = { showSignatures = !showSignatures },
+                        onViewReport = { onViewReport(latestReport) }
+                    )
+                }
                 item(key = "history_header") {
                     SectionHeader(title = stringResource(R.string.exodus_report_history))
                 }
@@ -176,8 +203,89 @@ private fun ScreenContentReport(
             }
             ScrollHint(
                 listState = listState,
-                modifier = Modifier.align(Alignment.BottomCenter)
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = dimensionResource(R.dimen.fab_clearance))
             )
+        }
+    }
+}
+
+private fun LazyListScope.latestTrackers(
+    report: Report,
+    trackers: List<ExodusTracker>,
+    showSignatures: Boolean,
+    onToggleSignatures: () -> Unit,
+    onViewReport: () -> Unit
+) {
+    item(key = "latest_header") {
+        SectionHeader(
+            title = stringResource(R.string.exodus_latest_trackers, report.version),
+            subtitle = formatExodusDate(report.date),
+            trailing = if (trackers.isNotEmpty()) {
+                {
+                    TextButton(onClick = onToggleSignatures) {
+                        Text(
+                            text = stringResource(
+                                if (showSignatures) {
+                                    R.string.exodus_hide_details
+                                } else {
+                                    R.string.exodus_show_details
+                                }
+                            )
+                        )
+                    }
+                }
+            } else {
+                null
+            }
+        )
+    }
+    if (trackers.isEmpty()) {
+        item(key = "latest_none") {
+            Info(
+                painter = painterResource(R.drawable.ic_visibility),
+                titleColor = successColor,
+                title = AnnotatedString(text = stringResource(R.string.exodus_no_tracker)),
+                description = AnnotatedString(text = stringResource(R.string.exodus_tracker_desc))
+            )
+        }
+    } else {
+        itemsIndexed(
+            items = trackers,
+            key = { index, tracker -> "tracker-$index-${tracker.name}" }
+        ) { _, tracker ->
+            ExodusListItem(tracker = tracker, showSignature = showSignatures)
+        }
+    }
+    item(key = "latest_view_report") {
+        TextButton(onClick = onViewReport) {
+            Text(text = stringResource(R.string.exodus_view_report))
+            ExternalLinkIcon(
+                modifier = Modifier.padding(start = dimensionResource(R.dimen.spacing_xsmall))
+            )
+        }
+    }
+}
+
+@Composable
+private fun ScreenContentLoading(topAppBarTitle: String? = null) {
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = topAppBarTitle,
+                navigationIcon = currentWindowAdaptiveInfoV2().adaptiveNavigationIcon,
+                navigationLabel = currentWindowAdaptiveInfoV2().adaptiveNavigationLabel
+            )
+        }
+    ) { paddingValues ->
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(paddingValues),
+            contentAlignment = Alignment.Center
+        ) {
+            ContainedLoadingIndicator()
         }
     }
 }
@@ -269,7 +377,8 @@ private fun ExodusReportDialog(
 private fun ScreenContentError(
     topAppBarTitle: String? = null,
     message: String = stringResource(R.string.failed_to_fetch_report),
-    onRequestAnalysis: () -> Unit = {},
+    actionLabel: String = stringResource(R.string.action_retry),
+    onAction: () -> Unit = {},
     windowAdaptiveInfo: WindowAdaptiveInfo = currentWindowAdaptiveInfoV2()
 ) {
     Scaffold(
@@ -285,8 +394,8 @@ private fun ScreenContentError(
             modifier = Modifier.padding(paddingValues),
             painter = painterResource(R.drawable.ic_disclaimer),
             message = message,
-            actionLabel = stringResource(R.string.action_request_analysis),
-            onAction = onRequestAnalysis
+            actionLabel = actionLabel,
+            onAction = onAction
         )
     }
 }

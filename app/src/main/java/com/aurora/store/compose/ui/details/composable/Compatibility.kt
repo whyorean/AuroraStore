@@ -20,17 +20,24 @@ import com.aurora.store.compose.composable.SectionHeader
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.compose.theme.successColor
 import com.aurora.store.compose.theme.warningColor
+import com.aurora.store.data.model.PlexusState
 import com.aurora.store.data.model.Scores
 
 /**
  * Composable to display app compatibility rating from Plexus, supposed to be used as a part
  * of the Column with proper vertical arrangement spacing in the AppDetailsScreen.
  * @param needsGms Whether this app needs Google Play Services to work properly
- * @param plexusScores Scores from the Plexus
+ * @param plexusScores Scores from the Plexus, null when the app has no report
+ * @param plexusState Whether the Plexus lookup is still running, done or failed
  * @param showScores Whether Plexus is looked up at all (Settings > Security > Privacy reports)
  */
 @Composable
-fun Compatibility(needsGms: Boolean, plexusScores: Scores? = null, showScores: Boolean = true) {
+fun Compatibility(
+    needsGms: Boolean,
+    plexusScores: Scores? = null,
+    plexusState: PlexusState = PlexusState.LOADED,
+    showScores: Boolean = true
+) {
     SectionHeader(
         title = stringResource(R.string.details_compatibility_title),
         subtitle = if (showScores) stringResource(R.string.plexus_powered) else null
@@ -52,30 +59,50 @@ fun Compatibility(needsGms: Boolean, plexusScores: Scores? = null, showScores: B
         return
     }
 
+    val reported = showScores && plexusState == PlexusState.LOADED
+    val aosp = plexusScores?.aosp?.status.takeIf { reported }
+    val microG = plexusScores?.microG?.status.takeIf { reported }
+    val (title, subtitle) = when {
+        aosp == R.string.details_compatibility_status_compatible ->
+            R.string.details_compatibility_gms_used_title to
+                R.string.details_compatibility_gms_used_subtitle
+
+        microG == R.string.details_compatibility_status_compatible ||
+            microG == R.string.details_compatibility_status_limited ->
+            R.string.details_compatibility_microg_title to
+                R.string.details_compatibility_microg_subtitle
+
+        else ->
+            R.string.details_compatibility_gms_required_title to
+                R.string.details_compatibility_gms_required_subtitle
+    }
     Info(
         painter = painterResource(R.drawable.ic_menu_about),
-        titleColor = warningColor,
-        title = AnnotatedString(
-            text = stringResource(R.string.details_compatibility_gms_required_title)
-        ),
-        description = AnnotatedString(
-            text = stringResource(R.string.details_compatibility_gms_required_subtitle)
-        )
+        titleColor = if (title == R.string.details_compatibility_gms_used_title) {
+            successColor
+        } else {
+            warningColor
+        },
+        title = AnnotatedString(text = stringResource(title)),
+        description = AnnotatedString(text = stringResource(subtitle))
     )
 
     if (!showScores) return
 
     val scoresStatus = mapOf(
-        R.string.details_compatibility_no_gms to plexusScores?.aosp?.status,
-        R.string.details_compatibility_microg to plexusScores?.microG?.status
+        R.string.details_compatibility_no_gms to plexusScores?.aosp,
+        R.string.details_compatibility_microg to plexusScores?.microG
     )
-    scoresStatus.forEach { (title, description) ->
+    scoresStatus.forEach { (rowTitle, rating) ->
+        val status = when (plexusState) {
+            PlexusState.LOADING -> R.string.plexus_progress
+            PlexusState.FAILED -> R.string.details_compatibility_reports_failed
+            PlexusState.LOADED -> rating?.status ?: R.string.details_compatibility_status_no_reports
+        }
         Info(
             painter = painterResource(R.drawable.ic_android),
-            title = AnnotatedString(text = stringResource(title)),
-            description = AnnotatedString(
-                text = stringResource(description ?: R.string.details_compatibility_status_unknown)
-            )
+            title = AnnotatedString(text = stringResource(rowTitle)),
+            description = AnnotatedString(text = stringResource(status))
         )
     }
 }

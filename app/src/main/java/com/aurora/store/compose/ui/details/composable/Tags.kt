@@ -63,10 +63,12 @@ fun Tags(app: App) {
         listOfNotNull(stringResource(R.string.details_rating_description, average), reviews)
             .joinToString(", ")
     }
-    val paidLabel = if (app.isFree) {
-        stringResource(R.string.details_free)
-    } else {
-        stringResource(R.string.details_paid)
+    // "Paid" needs a price to back it: a listing fetched anonymously can say "not free" with
+    // none, and then the tag would be a guess
+    val paidLabel = when {
+        app.isFree -> stringResource(R.string.details_free)
+        app.price.isNotBlank() -> stringResource(R.string.details_paid)
+        else -> null
     }
     val adsLabel = if (app.containsAds) {
         stringResource(R.string.details_contains_ads)
@@ -84,7 +86,7 @@ fun Tags(app: App) {
         installsLabel?.let { Tag(it, R.drawable.ic_download_manager) },
         sizeLabel?.let { Tag(it, R.drawable.ic_apk_install) },
         updatedLabel?.let { Tag(it, R.drawable.ic_updates) },
-        Tag(paidLabel, R.drawable.ic_paid),
+        paidLabel?.let { Tag(it, R.drawable.ic_paid) },
         Tag(adsLabel, R.drawable.ic_campaign)
     )
 

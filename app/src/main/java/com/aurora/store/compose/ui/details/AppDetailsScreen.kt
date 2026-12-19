@@ -123,8 +123,10 @@ import com.aurora.store.compose.ui.sheets.AccountPickerSheet
 import com.aurora.store.compose.ui.sheets.InstallErrorSheet
 import com.aurora.store.data.installer.AppInstaller
 import com.aurora.store.data.model.AppState
+import com.aurora.store.data.model.DownloadStatus
 import com.aurora.store.data.model.ExodusTracker
 import com.aurora.store.data.model.PermissionType
+import com.aurora.store.data.model.PlexusState
 import com.aurora.store.data.model.Report
 import com.aurora.store.data.model.Scores
 import com.aurora.store.data.model.StorageRequirement
@@ -167,6 +169,8 @@ fun AppDetailsScreen(
     val dataSafetyReport by viewModel.dataSafetyReport.collectAsStateWithLifecycle()
     val categoryIconUrl by viewModel.categoryIconUrl.collectAsStateWithLifecycle()
     val plexusScores by viewModel.plexusScores.collectAsStateWithLifecycle()
+    val plexusState by viewModel.plexusState.collectAsStateWithLifecycle()
+    val downloadStatus by viewModel.downloadStatus.collectAsStateWithLifecycle()
     val installError by viewModel.installError.collectAsStateWithLifecycle()
     val suggestionsBundle by viewModel.suggestionsBundle.collectAsStateWithLifecycle()
     val canDownload by viewModel.canDownload.collectAsStateWithLifecycle()
@@ -251,6 +255,8 @@ fun AppDetailsScreen(
                     testingProgramSubscribed = testingProgramSubscribed,
                     state = currentState,
                     plexusScores = plexusScores,
+                    plexusState = plexusState,
+                    downloadStatus = downloadStatus,
                     dataSafetyReport = dataSafetyReport,
                     categoryIconUrl = categoryIconUrl,
                     exodusReport = exodusReport,
@@ -375,6 +381,8 @@ private fun ScreenContentApp(
     testingProgramSubscribed: Boolean? = null,
     state: AppState = AppState.Unavailable,
     plexusScores: Scores? = null,
+    plexusState: PlexusState = PlexusState.LOADED,
+    downloadStatus: DownloadStatus? = null,
     dataSafetyReport: DataSafetyReport? = null,
     categoryIconUrl: String? = null,
     exodusReport: Report? = null,
@@ -744,7 +752,9 @@ private fun ScreenContentApp(
             else -> ActionsSpec(
                 primary = when {
                     currentState is AppState.Archived -> stringResource(R.string.action_unarchive)
-                    app.isFree -> stringResource(R.string.action_install)
+                    // An anonymously fetched listing can say "not free" with no price: the
+                    // button would be blank, so it says Install, and acquiring tells the truth
+                    app.isFree || app.price.isBlank() -> stringResource(R.string.action_install)
                     else -> app.price
                 },
                 secondary = stringResource(R.string.title_manual_download),
@@ -810,6 +820,7 @@ private fun ScreenContentApp(
                         Details(
                             app = app,
                             state = state,
+                            downloadStatus = downloadStatus,
                             onNavigateToDetailsDevProfile = { showExtraPane(Screen.DevProfile(it)) }
                         )
                     }
@@ -899,6 +910,7 @@ private fun ScreenContentApp(
                         Compatibility(
                             needsGms = app.requiresGMS(),
                             plexusScores = plexusScores,
+                            plexusState = plexusState,
                             showScores = privacyReportsEnabled
                         )
                     }

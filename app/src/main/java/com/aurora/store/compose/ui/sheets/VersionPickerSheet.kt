@@ -27,6 +27,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -42,9 +43,12 @@ import com.aurora.store.data.model.VersionEntry
 import com.aurora.store.data.model.formatExodusDate
 
 /**
- * Bottom sheet that lists the versions known to Exodus for an app. Selecting one hands its version
- * code back to the manual download screen; the list scrolls internally so long histories stay
- * manageable.
+ * Bottom sheet that lists the versions known to Exodus for an app. Selecting one hands it back
+ * to the Choose version screen; the list scrolls internally so long histories stay manageable.
+ * @param failed Whether the lookup failed, as opposed to finding no versions
+ * @param installedVersionCode Version code installed on this device, 0 when not installed
+ * @param latestVersionCode Version code Google Play offers this device now; Exodus can know a
+ *  newer one (another track), so it is marked "On Google Play", not "Latest"
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -52,7 +56,11 @@ fun VersionPickerSheet(
     versions: List<VersionEntry>,
     loading: Boolean,
     onSelect: (VersionEntry) -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    failed: Boolean = false,
+    onRetry: () -> Unit = {},
+    installedVersionCode: Long = 0L,
+    latestVersionCode: Long = 0L
 ) {
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(modifier = Modifier.fillMaxWidth()) {
@@ -85,6 +93,26 @@ fun VersionPickerSheet(
                     ContainedLoadingIndicator()
                 }
 
+                failed -> Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(
+                            horizontal = dimensionResource(R.dimen.spacing_medium),
+                            vertical = dimensionResource(R.dimen.spacing_small)
+                        ),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        modifier = Modifier.weight(1F),
+                        text = stringResource(R.string.manual_download_versions_failed),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    TextButton(onClick = onRetry) {
+                        Text(text = stringResource(R.string.action_retry))
+                    }
+                }
+
                 versions.isEmpty() -> Text(
                     text = stringResource(R.string.manual_download_no_versions),
                     style = MaterialTheme.typography.bodyMedium,
@@ -106,7 +134,13 @@ fun VersionPickerSheet(
                     // Positional keys: Exodus can hold more than one report per version code
                     itemsIndexed(items = versions) { index, entry ->
                         if (index > 0) HorizontalDivider()
-                        VersionRow(entry = entry, onClick = { onSelect(entry) })
+                        VersionRow(
+                            entry = entry,
+                            installed = installedVersionCode > 0 &&
+                                entry.versionCode == installedVersionCode,
+                            latest = entry.versionCode == latestVersionCode,
+                            onClick = { onSelect(entry) }
+                        )
                     }
                 }
             }
@@ -143,12 +177,13 @@ private fun AvailabilityWarning(modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun VersionRow(entry: VersionEntry, onClick: () -> Unit) {
-    val title = if (entry.version.isBlank()) {
-        entry.versionCode.toString()
-    } else {
-        "${entry.version} (${entry.versionCode})"
-    }
+private fun VersionRow(
+    entry: VersionEntry,
+    installed: Boolean,
+    latest: Boolean,
+    onClick: () -> Unit
+) {
+    val title = entry.title()
 
     Column(
         modifier = Modifier
@@ -161,12 +196,20 @@ private fun VersionRow(entry: VersionEntry, onClick: () -> Unit) {
             ),
         verticalArrangement = Arrangement.spacedBy(2.dp)
     ) {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.bodyLarge,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
+        ) {
+            Text(
+                modifier = Modifier.weight(1F, fill = false),
+                text = title,
+                style = MaterialTheme.typography.bodyLarge,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            if (installed) VersionBadge(stringResource(R.string.manual_download_installed))
+            if (latest) VersionBadge(stringResource(R.string.manual_download_on_play))
+        }
         if (entry.date.isNotBlank()) {
             Text(
                 text = formatExodusDate(entry.date),
@@ -175,4 +218,28 @@ private fun VersionRow(entry: VersionEntry, onClick: () -> Unit) {
             )
         }
     }
+}
+
+@Composable
+private fun VersionBadge(label: String) {
+    Surface(
+        color = MaterialTheme.colorScheme.primaryContainer,
+        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        shape = MaterialTheme.shapes.small
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelSmall,
+            modifier = Modifier.padding(
+                horizontal = dimensionResource(R.dimen.spacing_small),
+                vertical = 2.dp
+            )
+        )
+    }
+}
+
+fun VersionEntry.title(): String = if (version.isBlank()) {
+    versionCode.toString()
+} else {
+    "$version ($versionCode)"
 }

@@ -10,6 +10,8 @@ import com.aurora.store.R
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
+enum class PlexusState { LOADING, LOADED, FAILED }
+
 @Serializable
 data class PlexusReport(
     @SerialName("data")
@@ -45,7 +47,7 @@ data class Rating(
     @get:StringRes
     val status: Int
         get() = when {
-            fraction == -1F -> R.string.plexus_progress
+            fraction == -1F -> R.string.details_compatibility_status_no_reports
             fraction == 0F -> R.string.details_compatibility_status_unknown
             fraction >= 0.90 -> R.string.details_compatibility_status_compatible
             fraction >= 0.50 -> R.string.details_compatibility_status_limited

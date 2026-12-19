@@ -10,15 +10,20 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -26,6 +31,7 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.unit.dp
 import com.aurora.extensions.browse
 import com.aurora.store.R
+import com.aurora.store.compose.composable.ExternalLinkIcon
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.data.model.ExodusTracker
 
@@ -33,20 +39,47 @@ import com.aurora.store.data.model.ExodusTracker
  * Composable to display details about a tracker reported by Exodus Privacy
  * @param modifier The modifier to be applied to the composable
  * @param tracker Tracker to display details about
+ * @param showSignature Whether to show the code signatures the tracker is detected by
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun ExodusListItem(modifier: Modifier = Modifier, tracker: ExodusTracker) {
+fun ExodusListItem(
+    modifier: Modifier = Modifier,
+    tracker: ExodusTracker,
+    showSignature: Boolean = false
+) {
     val context = LocalContext.current
-    Column(
+    val hasLink = tracker.url.isNotBlank()
+    Row(
         modifier = modifier
             .fillMaxWidth()
-            .clickable(
-                onClick = { context.browse(tracker.url) },
-                enabled = tracker.url.isNotBlank()
+            .then(
+                if (hasLink) {
+                    Modifier.clickable(
+                        onClickLabel = stringResource(R.string.action_open_in_browser),
+                        role = Role.Button,
+                        onClick = { context.browse(tracker.url) }
+                    )
+                } else {
+                    Modifier.semantics(mergeDescendants = true) {}
+                }
             )
-            .padding(dimensionResource(R.dimen.spacing_small))
+            .padding(dimensionResource(R.dimen.spacing_small)),
+        verticalAlignment = Alignment.CenterVertically
     ) {
+        TrackerDetails(
+            modifier = Modifier.weight(1F),
+            tracker = tracker,
+            showSignature = showSignature
+        )
+        if (hasLink) ExternalLinkIcon()
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun TrackerDetails(modifier: Modifier, tracker: ExodusTracker, showSignature: Boolean) {
+    Column(modifier = modifier) {
         Text(
             text = tracker.name,
             style = MaterialTheme.typography.bodyLarge,
@@ -64,13 +97,13 @@ fun ExodusListItem(modifier: Modifier = Modifier, tracker: ExodusTracker) {
                 tracker.categories.forEach { category -> CategoryChip(category) }
             }
         }
-        Text(
-            text = tracker.signature,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis
-        )
+        if (showSignature && tracker.signature.isNotBlank()) {
+            Text(
+                text = tracker.signature,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
     }
 }
 

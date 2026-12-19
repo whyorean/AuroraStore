@@ -77,8 +77,7 @@ fun Privacy(
     Info(
         painter = painterResource(R.drawable.ic_visibility),
         titleColor = when {
-            report == null -> if (reportMissing) Color.Unspecified else warningColor
-            report.id == -1 -> Color.Unspecified
+            report == null || report.id == -1 -> Color.Unspecified
             report.trackers.isEmpty() -> successColor
             else -> warningColor
         },

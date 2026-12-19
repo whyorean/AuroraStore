@@ -163,6 +163,8 @@
     <string name="details_privacy">"Privacy"</string>
     <string name="details_ratings">"Rating and reviews"</string>
     <string name="details_reviews_empty">No reviews to show</string>
+    <string name="details_reviews_empty_filter">None of the reviews match this filter. Try another one.</string>
+    <string name="details_reviews_read_all">Read all reviews</string>
     <string name="details_ratings_title_hint">"Review title"</string>
     <string name="details_review_comment_hint">"Describe your experience (optional)"</string>
     <string name="details_review_edit">"Edit your review"</string>
@@ -198,6 +200,7 @@
     <string name="download_eta_min">%1$dm %2$ds left</string>
     <string name="download_eta_sec">%1$ds left</string>
     <string name="download_failed">"Download failed"</string>
+    <string name="details_download_canceled">Download canceled</string>
     <string name="download_version_unavailable">Version %1$d isn\'t available for this device</string>
     <string name="download_failed_storage">Not enough storage space to download this app</string>
     <string name="download_signing_key_rotated">Sign in with a Google account to update this app: its signing key has changed, and anonymous downloads can\'t handle that</string>
@@ -228,6 +231,10 @@
         <item quantity="other">%1$s • %2$d trackers</item>
     </plurals>
     <string name="exodus_latest">Latest</string>
+    <string name="exodus_latest_trackers">Trackers in %1$s</string>
+    <string name="exodus_show_details">Show details</string>
+    <string name="exodus_hide_details">Hide details</string>
+    <string name="details_privacy_policy">Privacy policy</string>
     <string name="filter_review_all">"All"</string>
     <string name="filter_latest">"Latest"</string>
     <string name="filter_review_critical">"Critical"</string>
@@ -470,7 +477,7 @@
     <string name="pref_notification_disabled_desc">Turn them on in Android settings</string>
     <string name="title_spoof_manager">"Device profile"</string>
     <string name="title_updates">"Updates"</string>
-    <string name="title_manual_download">"Manual download"</string>
+    <string name="title_manual_download">Choose version</string>
     <string name="toast_app_unavailable">"App not available for your device"</string>
     <string name="toast_clipboard_copied">"Copied to clipboard"</string>
     <string name="toast_no_settings_page">This device has no settings page for this</string>
@@ -502,6 +509,14 @@
     <string name="permission_group_google" translatable="false">Google</string>
     <string name="permission_group_other">Other</string>
     <string name="permission_group_unknown">Not defined on this device</string>
+    <string name="permission_group_sensitive">Needs your approval</string>
+    <string name="permission_sensitive_title">Sensitive: %1$s</string>
+    <plurals name="permission_sensitive_count">
+        <item quantity="one">%1$d of %2$d permissions needs your approval before the app can use it.</item>
+        <item quantity="other">%1$d of %2$d permissions need your approval before the app can use them.</item>
+    </plurals>
+    <string name="permission_sensitive_none">No sensitive permissions</string>
+    <string name="permission_sensitive_none_desc">Android won\'t ask you about any of these while the app runs.</string>
     <string name="permission_unknown_desc">Nothing installed on this device defines this permission, so Android has no description for it. Apps often define their own.</string>
     <string name="toast_beta_failed">Could not update beta enrollment</string>
     <string name="toast_beta_left">You left the beta program</string>
@@ -613,7 +628,7 @@
     <string name="pref_updates_check_frequency_3d">Every 3 days</string>
     <string name="pref_updates_check_frequency_7d">Every 7 days</string>
     <string name="pref_updates_check_frequency_15d">Every 15 days</string>
-    <string name="failed_to_fetch_report">Failed to fetch privacy report</string>
+    <string name="failed_to_fetch_report">Couldn\'t load the privacy report</string>
     <string name="access_denied_using_vpn">The server refused the request. If you use a VPN or Tor, turn it off or try another dispenser, then try again.</string>
     <string name="bad_request">Something went wrong. Try again in a few minutes.</string>
     <string name="login_rate_limited">Too many attempts. Wait a few minutes, then try again.</string>
@@ -693,12 +708,19 @@
     <string name="dhizuku_installer_desc">Needs Dhizuku set up as device owner, and permission for Aurora Store. Android records the apps as installed by Dhizuku.</string>
 
     <!-- ManualDownloadSheet -->
-    <string name="manual_download_hint">Enter version code you wish to download</string>
+    <string name="manual_download_hint">Pick a version Exodus Privacy has seen, or enter a version code</string>
     <string name="manual_download_version_label">Version code</string>
     <string name="manual_download_version_error">Version code can only contain digits</string>
-    <string name="manual_download_lookup">Look up versions</string>
+    <string name="manual_download_lookup">Show known versions</string>
     <string name="manual_download_select_version">Select a version</string>
-    <string name="manual_download_no_versions">No known versions found</string>
+    <string name="manual_download_no_versions">Exodus Privacy knows no versions of this app</string>
+    <string name="manual_download_versions_failed">Couldn\'t load versions</string>
+    <string name="manual_download_installed">Installed</string>
+    <string name="manual_download_on_play">On Google Play</string>
+    <string name="manual_download_confirm_title">Install this version?</string>
+    <string name="manual_download_confirm_text">%1$s\n\nDownloads it from Google Play and installs it.</string>
+    <string name="manual_download_confirm_downgrade">%1$s\n\nThis is older than the version installed (%2$s). Android may refuse to install an older version unless you uninstall the app first.</string>
+    <string name="manual_download_older">Older than the version installed (%1$s)</string>
     <string name="manual_download_availability_warning">Some versions may be unavailable to download or incompatible with your device.</string>
 
     <!-- WelcomeFragment -->
@@ -900,7 +922,7 @@
     <string name="details_more_released_on">Released on</string>
     <string name="action_unarchive">Unarchive</string>
     <string name="unable_to_open">Unable to open app</string>
-    <string name="plexus_powered">Powered by Plexus</string>
+    <string name="plexus_powered">Community reports from Plexus</string>
     <string name="plexus_progress">Checking compatibility…</string>
     <string name="details_compatibility_title">Compatibility</string>
     <string name="details_compatibility_gms_required_title">Needs Google Play services</string>
@@ -913,6 +935,12 @@
     <string name="details_compatibility_status_limited">Limited: Works with limited features</string>
     <string name="details_compatibility_status_unsupported">Unsupported: Not functional</string>
     <string name="details_compatibility_status_unknown">Unknown: Not checked yet</string>
+    <string name="details_compatibility_status_no_reports">No reports yet</string>
+    <string name="details_compatibility_reports_failed">Couldn\'t load community reports</string>
+    <string name="details_compatibility_gms_used_title">Uses Google Play services</string>
+    <string name="details_compatibility_gms_used_subtitle">People report that it works without them.</string>
+    <string name="details_compatibility_microg_title">Needs Google Play services or microG</string>
+    <string name="details_compatibility_microg_subtitle">People report that it works with microG, a free replacement for Google Play services.</string>
     <string name="preparing_to_install">Preparing to install</string>
     <string name="preparing_to_download">Preparing to download</string>
     <string name="verifying_downloads">Verifying downloads</string>

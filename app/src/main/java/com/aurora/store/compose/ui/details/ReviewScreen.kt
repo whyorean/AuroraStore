@@ -126,7 +126,12 @@ private fun ScreenContent(
                 else -> if (reviews.itemCount == 0) {
                     Placeholder(
                         painter = painterResource(R.drawable.ic_star),
-                        message = stringResource(R.string.details_reviews_empty)
+                        message = stringResource(R.string.details_reviews_empty),
+                        description = if (filter != Review.Filter.ALL) {
+                            stringResource(R.string.details_reviews_empty_filter)
+                        } else {
+                            null
+                        }
                     )
                 } else {
                     val listState = rememberLazyListState()

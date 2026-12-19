@@ -40,6 +40,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
@@ -61,14 +62,17 @@ import com.aurora.extensions.adaptiveNavigationLabel
 import com.aurora.extensions.isWindowCompact
 import com.aurora.gplayapi.model.App
 import com.aurora.store.R
+import com.aurora.store.compose.composable.ConfirmDialog
 import com.aurora.store.compose.composable.Info
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.compose.ui.sheets.VersionPickerSheet
+import com.aurora.store.compose.ui.sheets.title
 import com.aurora.store.data.model.AppState
 import com.aurora.store.data.model.VersionEntry
 import com.aurora.store.util.MAX_VERSION_CODE_DIGITS
+import com.aurora.store.util.PackageUtil
 import com.aurora.store.util.toVersionCodeOrNull
 import com.aurora.store.viewmodel.details.AppDetailsViewModel
 
@@ -83,6 +87,12 @@ fun ManualDownloadScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val versions by viewModel.exodusVersions.collectAsStateWithLifecycle()
     val lookupInProgress by viewModel.versionLookupInProgress.collectAsStateWithLifecycle()
+    val lookupFailed by viewModel.versionLookupFailed.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    // Read again once a download settles, so an install made from here is marked
+    val installedVersionCode = remember(packageName, state.inProgress()) {
+        PackageUtil.getInstalledVersionCode(context, packageName)
+    }
     val topAppBarTitle = when {
         windowAdaptiveInfo.isWindowCompact -> app!!.displayName
         else -> stringResource(R.string.title_manual_download)
@@ -93,7 +103,9 @@ fun ManualDownloadScreen(
         topAppBarTitle = topAppBarTitle,
         currentVersionCode = app!!.versionCode,
         versions = versions,
+        installedVersionCode = installedVersionCode,
         lookupInProgress = lookupInProgress,
+        lookupFailed = lookupFailed,
         onLookup = viewModel::lookupVersions,
         onRequestInstall = { versionCode -> onRequestInstall(app!!.atVersion(versionCode)) }
     )
@@ -105,7 +117,9 @@ private fun ScreenContent(
     topAppBarTitle: String? = null,
     currentVersionCode: Long = 0L,
     versions: List<VersionEntry> = emptyList(),
+    installedVersionCode: Long = 0L,
     lookupInProgress: Boolean = false,
+    lookupFailed: Boolean = false,
     onLookup: () -> Unit = {},
     onRequestInstall: (versionCode: Long) -> Unit = {},
     windowAdaptiveInfo: WindowAdaptiveInfo = currentWindowAdaptiveInfoV2()
@@ -120,19 +134,50 @@ private fun ScreenContent(
     }
 
     var showVersionPicker by rememberSaveable { mutableStateOf(false) }
+    var pickedVersion by remember { mutableStateOf<VersionEntry?>(null) }
 
     if (showVersionPicker) {
         VersionPickerSheet(
             versions = versions,
             loading = lookupInProgress,
+            failed = lookupFailed,
+            onRetry = onLookup,
+            installedVersionCode = installedVersionCode,
+            latestVersionCode = currentVersionCode,
             onSelect = { entry ->
                 val code = entry.versionCode.toString()
                 versionCode = TextFieldValue(text = code, selection = TextRange(code.length))
                 showVersionPicker = false
+                pickedVersion = entry
             },
             onDismiss = { showVersionPicker = false }
         )
     }
+
+    pickedVersion?.let { entry ->
+        val downgrade = installedVersionCode > 0 && entry.versionCode < installedVersionCode
+        ConfirmDialog(
+            title = stringResource(R.string.manual_download_confirm_title),
+            text = if (downgrade) {
+                stringResource(
+                    R.string.manual_download_confirm_downgrade,
+                    entry.title(),
+                    installedVersionCode.toString()
+                )
+            } else {
+                stringResource(R.string.manual_download_confirm_text, entry.title())
+            },
+            confirmLabel = stringResource(R.string.action_install),
+            onConfirm = {
+                pickedVersion = null
+                onRequestInstall(entry.versionCode)
+            },
+            onDismiss = { pickedVersion = null }
+        )
+    }
+
+    val typedCode = versionCode.text.toVersionCodeOrNull()
+    val typedOlder = typedCode != null && typedCode < installedVersionCode
 
     Scaffold(
         modifier = Modifier.imePadding(),
@@ -189,10 +234,23 @@ private fun ScreenContent(
                         },
                         label = { Text(stringResource(R.string.manual_download_version_label)) },
                         isError = rejectedInput,
-                        supportingText = if (rejectedInput) {
-                            { Text(stringResource(R.string.manual_download_version_error)) }
-                        } else {
-                            null
+                        supportingText = when {
+                            rejectedInput -> {
+                                { Text(stringResource(R.string.manual_download_version_error)) }
+                            }
+
+                            typedOlder -> {
+                                {
+                                    Text(
+                                        stringResource(
+                                            R.string.manual_download_older,
+                                            installedVersionCode.toString()
+                                        )
+                                    )
+                                }
+                            }
+
+                            else -> null
                         },
                         shape = RoundedCornerShape(10.dp),
                         singleLine = true,

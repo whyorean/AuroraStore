@@ -21,6 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -54,6 +55,7 @@ fun Info(
     description: AnnotatedString? = null,
     painter: Painter? = null,
     titleColor: Color = Color.Unspecified,
+    descriptionColor: Color = Color.Unspecified,
     titleMaxLines: Int = 2,
     trailing: (@Composable () -> Unit)? = null,
     onClickLabel: String? = null,
@@ -97,7 +99,9 @@ fun Info(
                 Text(
                     text = description,
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = descriptionColor.takeOrElse {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    }
                 )
             }
         }

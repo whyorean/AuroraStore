@@ -7,6 +7,7 @@
 package com.aurora.store.compose.ui.details.composable
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,6 +34,7 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
@@ -181,11 +183,17 @@ fun RatingAndReviews(
             contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.spacing_medium)),
             pageSpacing = dimensionResource(R.dimen.spacing_medium)
         ) { page ->
+            val readAllLabel = stringResource(R.string.details_reviews_read_all)
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(dimensionResource(R.dimen.radius_small)))
                     .background(color = MaterialTheme.colorScheme.surfaceContainer)
+                    .clickable(
+                        onClickLabel = readAllLabel,
+                        role = Role.Button,
+                        onClick = onNavigateToDetailsReview
+                    )
                     .requiredHeight(fontScaled(dimensionResource(R.dimen.review_height)))
             ) {
                 ReviewListItem(

@@ -48,6 +48,7 @@ import com.aurora.store.compose.composable.app.AnimatedAppIcon
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.data.model.AppState
+import com.aurora.store.data.model.DownloadStatus
 import com.aurora.store.util.CommonUtil
 import java.text.NumberFormat
 
@@ -56,12 +57,14 @@ import java.text.NumberFormat
  * of the Column with proper vertical arrangement spacing in the AppDetailsScreen.
  * @param app App to show details about
  * @param state State of the app
+ * @param downloadStatus Status of the app's download, to tell a failed one from a finished one
  * @param onNavigateToDetailsDevProfile Callback when the developer name is tapped
  */
 @Composable
 fun Details(
     app: App,
     state: AppState = AppState.Unavailable,
+    downloadStatus: DownloadStatus? = null,
     onNavigateToDetailsDevProfile: (developerName: String) -> Unit = {}
 ) {
     val context = LocalContext.current
@@ -70,7 +73,7 @@ fun Details(
     val speed = if (state is AppState.Downloading) state.speed else 0
     val timeRemaining = if (state is AppState.Downloading) state.timeRemaining else 0
 
-    val milestone = progressMilestone(state)
+    val milestone = progressMilestone(state, downloadStatus)
 
     Row(
         modifier = Modifier
@@ -152,7 +155,7 @@ fun Details(
 }
 
 @Composable
-private fun progressMilestone(state: AppState): String? {
+private fun progressMilestone(state: AppState, downloadStatus: DownloadStatus?): String? {
     var sawProgress by remember { mutableStateOf(false) }
     LaunchedEffect(state) { if (state.inProgress()) sawProgress = true }
     val locale = LocalLocale.current.platformLocale
@@ -175,7 +178,13 @@ private fun progressMilestone(state: AppState): String? {
             null
         }
 
-        else -> null
+        else -> when {
+            !sawProgress -> null
+            downloadStatus == DownloadStatus.FAILED -> stringResource(R.string.download_failed)
+            downloadStatus == DownloadStatus.CANCELLED ->
+                stringResource(R.string.details_download_canceled)
+            else -> null
+        }
     }
 }
 

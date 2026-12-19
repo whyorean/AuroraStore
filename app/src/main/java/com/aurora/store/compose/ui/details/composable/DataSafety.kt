@@ -8,6 +8,7 @@ package com.aurora.store.compose.ui.details.composable
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
@@ -23,6 +24,7 @@ import com.aurora.gplayapi.model.DataSafetyEntry
 import com.aurora.gplayapi.model.DataSafetyEntryType
 import com.aurora.gplayapi.model.DataSafetyReport
 import com.aurora.store.R
+import com.aurora.store.compose.composable.ExternalLinkIcon
 import com.aurora.store.compose.composable.Info
 import com.aurora.store.compose.composable.SectionHeader
 import com.aurora.store.compose.preview.AppPreviewProvider
@@ -43,12 +45,7 @@ fun DataSafety(report: DataSafetyReport, privacyPolicyUrl: String) {
 
     SectionHeader(
         title = stringResource(R.string.details_data_safety_title),
-        subtitle = stringResource(R.string.details_data_safety_subtitle),
-        onClick = if (policyUrl.isNotBlank()) {
-            { context.browse(policyUrl) }
-        } else {
-            null
-        }
+        subtitle = stringResource(R.string.details_data_safety_subtitle)
     )
 
     if (shared == DataSafetySection.NotProvided && collected == DataSafetySection.NotProvided) {
@@ -59,9 +56,25 @@ fun DataSafety(report: DataSafetyReport, privacyPolicyUrl: String) {
                 stringResource(R.string.details_data_safety_unavailable_desc)
             )
         )
-        return
+    } else {
+        DeclaredSections(shared = shared, collected = collected)
     }
 
+    if (policyUrl.isNotBlank()) {
+        Info(
+            painter = painterResource(R.drawable.ic_disclaimer),
+            title = AnnotatedString(stringResource(R.string.details_privacy_policy)),
+            description = AnnotatedString(text = policyUrl),
+            descriptionColor = MaterialTheme.colorScheme.primary,
+            trailing = { ExternalLinkIcon() },
+            onClickLabel = stringResource(R.string.action_open_in_browser),
+            onClick = { context.browse(policyUrl) }
+        )
+    }
+}
+
+@Composable
+private fun DeclaredSections(shared: DataSafetySection, collected: DataSafetySection) {
     Info(
         painter = painterResource(R.drawable.ic_share),
         title = AnnotatedString(stringResource(R.string.details_data_safety_shared)),

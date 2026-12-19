@@ -39,6 +39,7 @@ import com.aurora.store.data.model.AppState
 import com.aurora.store.data.model.DownloadStatus
 import com.aurora.store.data.model.ExodusTracker
 import com.aurora.store.data.model.PlexusReport
+import com.aurora.store.data.model.PlexusState
 import com.aurora.store.data.model.Report
 import com.aurora.store.data.model.ReportsResult
 import com.aurora.store.data.model.Scores
@@ -166,7 +167,12 @@ class AppDetailsViewModel @Inject constructor(
     private val _versionLookupInProgress = MutableStateFlow(false)
     val versionLookupInProgress = _versionLookupInProgress.asStateFlow()
 
-    private val _plexusScores = MutableStateFlow<Scores?>(Scores())
+    private val _versionLookupFailed = MutableStateFlow(false)
+    val versionLookupFailed = _versionLookupFailed.asStateFlow()
+
+    private val _plexusScores = MutableStateFlow<Scores?>(null)
+    private val _plexusState = MutableStateFlow(PlexusState.LOADING)
+    val plexusState = _plexusState.asStateFlow()
 
     val privacyReportsEnabled: Boolean =
         Preferences.getBoolean(context, Preferences.PREFERENCE_PRIVACY_REPORTS, true)
@@ -205,6 +211,9 @@ class AppDetailsViewModel @Inject constructor(
         if (a?.packageName.isNullOrBlank()) return@combine null
         list.find { d -> d.packageName == a.packageName }
     }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    val downloadStatus = download.map { it?.status }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     // E-mail of the signed-in account; blank for anonymous sessions. Used to scope cached reviews.
     private val accountEmail: String
@@ -649,14 +658,24 @@ class AppDetailsViewModel @Inject constructor(
         }
     }
 
+    fun retryExodusReport() {
+        val packageName = app.value?.packageName ?: return
+        _exodusReport.value = Report()
+        _exodusReportMissing.value = false
+        fetchExodusPrivacyReport(packageName)
+    }
+
     fun lookupVersions() {
         val packageName = app.value?.packageName ?: return
         if (_exodusVersions.value.isNotEmpty() || _versionLookupInProgress.value) return
 
         viewModelScope.launch {
             _versionLookupInProgress.value = true
+            _versionLookupFailed.value = false
             try {
-                _exodusVersions.value = exodusRepository.fetchVersions(packageName)
+                val versions = exodusRepository.fetchVersions(packageName)
+                _versionLookupFailed.value = versions == null
+                _exodusVersions.value = versions.orEmpty()
             } finally {
                 _versionLookupInProgress.value = false
             }
@@ -668,11 +687,14 @@ class AppDetailsViewModel @Inject constructor(
 
     private fun fetchPlexusReport(packageName: String) {
         viewModelScope.launch(Dispatchers.IO) {
+            _plexusState.value = PlexusState.LOADING
             try {
                 _plexusScores.value = getPlexusReport(packageName)?.report?.scores
+                _plexusState.value = PlexusState.LOADED
             } catch (exception: Exception) {
                 Log.e(TAG, "Failed to fetch compatibility report", exception)
                 _plexusScores.value = null
+                _plexusState.value = PlexusState.FAILED
             }
         }
     }
@@ -680,12 +702,14 @@ class AppDetailsViewModel @Inject constructor(
     private fun getPlexusReport(packageName: String): PlexusReport? {
         val url = "${Constants.PLEXUS_API_URL}/$packageName/?scores=true".toHttpUrl()
         val body = okHttpClient.newCall(Request(url = url)).execute().use { response ->
+            if (response.code == HTTP_NOT_FOUND) return null
             response.body.string()
         }
         return json.decodeFromString<PlexusReport>(body)
     }
 
     private companion object {
+        const val HTTP_NOT_FOUND = 404
         val categoryCache = ConcurrentHashMap<ContentType, List<Category>>()
     }
 }
