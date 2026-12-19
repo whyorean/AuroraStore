@@ -662,7 +662,7 @@
     <string name="permission_group_other">Outros</string>
     <string name="toast_beta_failed">Não foi possível atualizar a inscrição da beta</string>
     <string name="toast_beta_left">Você saiu do programa de beta</string>
-    <string name="google_login_timeout">O Google não respondeu a tempo. Conecte-se novamente.</string>
+    <string name="google_login_timeout">O Google não respondeu a tempo. Por favor, conecte-se novamente.</string>
     <string name="toast_spoof_import_invalid">Configuração do dispositivo inválida, campos faltando ou malformados</string>
     <string name="toast_spoof_device_invalid">A simulação ativa do dispositivo é inválida, revertendo à padrão</string>
     <string name="session_rejected">O Google Play está rejeitando esta sessão. Se estiver usando uma VPN, tente outro servidor, e então conecte-se novamente.</string>
@@ -672,13 +672,13 @@
     <string name="action_unfavourite">Remover dos curtidos</string>
     <plurals name="installed_selected">
         <item quantity="one">%1$d selecionado</item>
-        <item quantity="many">%1$d de selecionados</item>
+        <item quantity="many">%1$d selecionados</item>
         <item quantity="other">%1$d selecionados</item>
     </plurals>
     <string name="title_languages">Idiomas</string>
     <string name="language_selected">Seus idiomas</string>
     <string name="language_primary">Principal · idioma de apps e do Google Play</string>
-    <string name="language_secondary">Arquivos de idioma extras</string>
+    <string name="language_secondary">Arquivos de idioma extra</string>
     <string name="language_add">Adicionar idioma</string>
     <string name="language_remove">Remover idioma</string>
     <string name="language_search_hint">Buscar idioma ou região</string>
@@ -687,7 +687,7 @@
     <string name="installer_dhizuku_outdated">Dhizuku muito antigo. Atualize o Dhizuku para a versão 2.9 ou superior.</string>
     <string name="pref_install_mode_dhizuku">Instalador Dhizuku</string>
     <string name="dhizuku_installer_subtitle">Instalações silenciosas pelo proprietário do dispositivo Dhizuku</string>
-    <string name="dhizuku_installer_desc">Requer Dhizuku configurado como proprietário do dispositivo e permissão concedida; instalações são gravadas como instaladas pelo Dhizuku</string>
+    <string name="dhizuku_installer_desc">Requer Dhizuku configurado como proprietário do dispositivo e permissão concedida; instalações são registradas como instaladas pelo Dhizuku</string>
     <string name="details_more_in_app_purchases">Compras dentro do app</string>
     <string name="details_more_released_on">Lançado em</string>
 </resources>
