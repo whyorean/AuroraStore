@@ -250,6 +250,9 @@
     </plurals>
     <string name="confirm_deeplink_title">Confirm external links</string>
     <string name="confirm_deeplink_summary">Ask before opening an app listing from a link, preventing ads from launching Aurora Store without your consent.</string>
+    <string name="privacy_reports_title">Privacy reports</string>
+    <string name="privacy_reports_summary">Show each app\'s trackers from Exodus Privacy, and for apps that need Google Play Services, how they work without them from Plexus. Opening an app\'s page then sends its package name to Aurora\'s server and to Plexus.</string>
+    <string name="privacy_reports_off">Privacy reports are off in Settings</string>
     <string name="confirm_deeplink_sheet_title">Continue to Aurora Store?</string>
     <string name="confirm_deeplink_sheet_message">An external app wants to open Aurora Store</string>
     <string name="confirm_deeplink_sheet_source">Opened from %1$s</string>
@@ -480,6 +483,8 @@
     <string name="item_required">Required</string>
     <string name="item_optional">Optional</string>
     <string name="permissions_denied">Required permissions were denied. Please grant them in order to continue the action</string>
+    <string name="permission_blocked_title">Allow it in settings</string>
+    <string name="permission_blocked_desc">Android won\'t ask for this permission again. You can still allow it in Aurora Store\'s settings.</string>
     <string name="search_hint">Search for apps &amp; games</string>
     <string name="requesting_new_session">Requesting new session</string>
     <string name="server_maintenance">Server down for maintenance</string>

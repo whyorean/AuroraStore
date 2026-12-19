@@ -108,6 +108,8 @@ object Preferences {
 
     const val PREFERENCE_CONFIRM_EXTERNAL_DEEPLINK = "PREFERENCE_CONFIRM_EXTERNAL_DEEPLINK"
 
+    const val PREFERENCE_PRIVACY_REPORTS = "PREFERENCE_PRIVACY_REPORTS"
+
     private var prefs: SharedPreferences? = null
 
     fun getPrefs(context: Context): SharedPreferences = when (BuildConfig.FLAVOR) {

@@ -71,7 +71,7 @@ private fun ScreenContent(
                     Text(
                         text = stringResource(R.string.onboarding_title_gsf),
                         style = MaterialTheme.typography.headlineLargeEmphasized,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(

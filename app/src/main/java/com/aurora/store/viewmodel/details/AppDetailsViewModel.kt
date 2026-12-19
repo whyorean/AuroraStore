@@ -160,6 +160,9 @@ class AppDetailsViewModel @Inject constructor(
     val versionLookupInProgress = _versionLookupInProgress.asStateFlow()
 
     private val _plexusScores = MutableStateFlow<Scores?>(Scores())
+
+    val privacyReportsEnabled: Boolean =
+        Preferences.getBoolean(context, Preferences.PREFERENCE_PRIVACY_REPORTS, true)
     val plexusScores = _plexusScores.asStateFlow()
 
     private val _testingProgramUpdating = MutableStateFlow(false)
@@ -313,8 +316,11 @@ class AppDetailsViewModel @Inject constructor(
             fetchDataSafetyReport(packageName)
             fetchCategoryIcon(loaded.categoryStreamUrl.orEmpty())
             fetchSuggestions()
-            fetchExodusPrivacyReport(packageName)
-            if (loaded.requiresGMS()) fetchPlexusReport(packageName)
+            // Each sends the package name to a server other than Google's, so the user can opt out
+            if (privacyReportsEnabled) {
+                fetchExodusPrivacyReport(packageName)
+                if (loaded.requiresGMS()) fetchPlexusReport(packageName)
+            }
         }
     }
 

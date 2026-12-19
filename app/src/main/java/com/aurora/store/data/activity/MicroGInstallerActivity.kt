@@ -65,6 +65,9 @@ class MicroGInstallerActivity : Activity() {
             return finish()
         }
 
+        // Recreated (a rotation) while the install screen is up: it is still up, and still ours
+        if (savedInstanceState != null) return
+
         startActivityForResult(
             buildMicroGInstallIntent(files),
             REQUEST_CODE

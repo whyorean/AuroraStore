@@ -27,15 +27,29 @@ import com.aurora.store.data.model.Report
  * Composable to display app's privacy report from ExodusPrivacy, supposed to be used as a part
  * of the Column with proper vertical arrangement spacing in the AppDetailsScreen.
  * @param report Report from Exodus Privacy for the app
+ * @param isEnabled Whether reports are looked up at all (Settings > Security > Privacy reports)
  * @param onNavigateToDetailsExodus Callback when the user navigates
  */
 @Composable
-fun Privacy(report: Report?, onNavigateToDetailsExodus: (() -> Unit)? = null) {
+fun Privacy(
+    report: Report?,
+    isEnabled: Boolean = true,
+    onNavigateToDetailsExodus: (() -> Unit)? = null
+) {
     SectionHeader(
         title = stringResource(R.string.details_privacy),
-        subtitle = stringResource(R.string.exodus_powered),
+        subtitle = if (isEnabled) stringResource(R.string.exodus_powered) else null,
         onClick = onNavigateToDetailsExodus
     )
+
+    if (!isEnabled) {
+        Info(
+            painter = painterResource(R.drawable.ic_visibility),
+            title = AnnotatedString(text = stringResource(R.string.privacy_reports_off)),
+            description = AnnotatedString(text = stringResource(R.string.exodus_tracker_desc))
+        )
+        return
+    }
 
     val reportStatus = when {
         report == null -> stringResource(R.string.failed_to_fetch_report)

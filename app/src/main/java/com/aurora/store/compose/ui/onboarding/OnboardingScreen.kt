@@ -6,6 +6,7 @@
 
 package com.aurora.store.compose.ui.onboarding
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -78,6 +79,10 @@ private fun ScreenContent(
     val coroutineScope = rememberCoroutineScope()
 
     fun isFinalPage(): Boolean = pagerState.currentPage == (pagerState.pageCount - 1)
+
+    BackHandler(enabled = pagerState.currentPage > 0) {
+        coroutineScope.launch { pagerState.animateScrollToPage(pagerState.currentPage - 1) }
+    }
 
     Scaffold(
         topBar = {

@@ -11,6 +11,7 @@ import android.content.Intent
 import android.provider.Settings
 import android.provider.Settings.ACTION_APP_OPEN_BY_DEFAULT_SETTINGS
 import android.util.Log
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -33,6 +34,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.tooling.preview.datasource.LoremIpsum
+import androidx.core.app.ActivityCompat
 import androidx.core.net.toUri
 import com.aurora.extensions.isTAndAbove
 import com.aurora.extensions.toast
@@ -46,6 +48,24 @@ import com.aurora.store.util.PackageUtil
 import kotlin.random.Random
 
 private const val TAG = "PermissionsScreen"
+
+@SuppressLint("InlinedApi")
+private fun runtimePermission(type: PermissionType): String? = when (type) {
+    PermissionType.POST_NOTIFICATIONS -> Manifest.permission.POST_NOTIFICATIONS
+    PermissionType.EXTERNAL_STORAGE -> Manifest.permission.WRITE_EXTERNAL_STORAGE
+    else -> null
+}
+
+@SuppressLint("InlinedApi")
+private fun permissionSettingsIntent(type: PermissionType): Intent = when (type) {
+    PermissionType.POST_NOTIFICATIONS -> Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+        .putExtra(Settings.EXTRA_APP_PACKAGE, BuildConfig.APPLICATION_ID)
+
+    else -> Intent(
+        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+        "package:${BuildConfig.APPLICATION_ID}".toUri()
+    )
+}
 
 /**
  * Composable to request known set of permissions
@@ -61,7 +81,9 @@ fun PermissionList(
     onPermissionCallback: (type: PermissionType) -> Unit = {}
 ) {
     val context = LocalContext.current
+    val activity = LocalActivity.current
     var permissionRequested by rememberSaveable { mutableStateOf<PermissionType?>(null) }
+    var blockedPermission by rememberSaveable { mutableStateOf<PermissionType?>(null) }
     var linkOwner by rememberSaveable { mutableStateOf<String?>(null) }
 
     @SuppressLint("InlinedApi", "BatteryLife")
@@ -95,9 +117,21 @@ fun PermissionList(
         onResult = { onResult() }
     )
     val permissionLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.RequestPermission(),
-        onResult = { onResult() }
-    )
+        contract = ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        val permission = permissionRequested?.let(::runtimePermission)
+        // Once a permission is denied for good Android shows no dialog and the request fails at
+        // once: the app's settings are the only place left to allow it
+        if (!granted &&
+            permission != null &&
+            activity != null &&
+            !ActivityCompat.shouldShowRequestPermissionRationale(activity, permission)
+        ) {
+            blockedPermission = permissionRequested
+        } else {
+            onResult()
+        }
+    }
 
     fun requestPermission(type: PermissionType) {
         try {
@@ -127,6 +161,42 @@ fun PermissionList(
             Log.e(TAG, "Error requesting permission", exception)
             permissionRequested = null
         }
+    }
+
+    blockedPermission?.let { type ->
+        AlertDialog(
+            onDismissRequest = {
+                blockedPermission = null
+                onResult()
+            },
+            title = { Text(stringResource(R.string.permission_blocked_title)) },
+            text = { Text(stringResource(R.string.permission_blocked_desc)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        blockedPermission = null
+                        try {
+                            intentLauncher.launch(permissionSettingsIntent(type))
+                        } catch (exception: Exception) {
+                            Log.e(TAG, "Couldn't open the app's settings", exception)
+                            onResult()
+                        }
+                    }
+                ) {
+                    Text(stringResource(R.string.app_links_owned_open))
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = {
+                        blockedPermission = null
+                        onResult()
+                    }
+                ) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            }
+        )
     }
 
     linkOwner?.let { owner ->

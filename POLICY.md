@@ -1,6 +1,6 @@
 # Aurora Store Privacy Policy
 
-Last Updated: **16.10.2023**
+Last Updated: **19.12.2026**
 
 ## User Data sent to Google
 
@@ -81,9 +81,21 @@ Above fields are sent to Google as encoded-protobuf, you can find a sample devic
 
 ## User data sent to our server by default
 
-The only data being sent to our server are **IP addresses**. This is to ensure the functionality and stability of our server, which detects the amount of GET requests from an IP address and if deemed them as spamming, will be banned from our server, otherwise rate-limited.
+Every request to our server carries your **IP address**. This is to ensure the functionality and stability of our server, which detects the amount of GET requests from an IP address and if deemed them as spamming, will be banned from our server, otherwise rate-limited.
 
 Rate-limiting lasts for an hour. If you keep going over the 20 request per hour limit, an additional hour to the rate-limiting will be added for every addtional 20 requests.
+
+Besides the IP address, these requests carry:
+
+- **Anonymous sign-in**: the device data listed under "Device Data sent to Google" above (of the device being spoofed, if you set one), sent to the token dispenser, which uses it to set up a session with Google for you. A dispenser you add yourself receives the same.
+- **Privacy reports**: the package name of each app whose page you open, to show its trackers from [Exodus Privacy](https://exodus-privacy.eu.org/). You can turn this off in *Settings > Security > Privacy reports*.
+- **Tracker warnings** (off by default, *Settings > Updates*): the package name and installed version code of each app you update, to warn about trackers the update adds.
+- **Manual download**: the package name of the app, when you look up its older versions.
+
+## User data sent to other services
+
+- **[Plexus](https://plexus.techlore.tech/)**: the package name of each app that needs Google Play Services whose page you open, to show how well it works without them. Off together with *Privacy reports*.
+- **Exodus Privacy's website** is only opened in your browser, when you choose to view a full report or to request an analysis.
 
 ## Changes To This Privacy Policy
 

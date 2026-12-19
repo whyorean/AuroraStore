@@ -106,13 +106,13 @@ private fun PageContent(onAboutAurora: () -> Unit = {}) {
                 Text(
                     text = stringResource(R.string.onboarding_title_welcome),
                     style = MaterialTheme.typography.headlineLargeEmphasized,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     text = stringResource(R.string.onboarding_welcome_select),
                     style = MaterialTheme.typography.titleMedium,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
             }

@@ -27,12 +27,13 @@ import com.aurora.store.data.model.Scores
  * of the Column with proper vertical arrangement spacing in the AppDetailsScreen.
  * @param needsGms Whether this app needs Google Play Services to work properly
  * @param plexusScores Scores from the Plexus
+ * @param showScores Whether Plexus is looked up at all (Settings > Security > Privacy reports)
  */
 @Composable
-fun Compatibility(needsGms: Boolean, plexusScores: Scores? = null) {
+fun Compatibility(needsGms: Boolean, plexusScores: Scores? = null, showScores: Boolean = true) {
     SectionHeader(
         title = stringResource(R.string.details_compatibility_title),
-        subtitle = stringResource(R.string.plexus_powered)
+        subtitle = if (showScores) stringResource(R.string.plexus_powered) else null
     )
 
     if (!needsGms) {
@@ -61,6 +62,8 @@ fun Compatibility(needsGms: Boolean, plexusScores: Scores? = null) {
             text = stringResource(R.string.details_compatibility_gms_required_subtitle)
         )
     )
+
+    if (!showScores) return
 
     val scoresStatus = mapOf(
         R.string.details_compatibility_no_gms to plexusScores?.aosp?.status,

@@ -232,6 +232,7 @@ fun AppDetailsScreen(
                     dataSafetyReport = dataSafetyReport,
                     categoryIconUrl = categoryIconUrl,
                     exodusReport = exodusReport,
+                    privacyReportsEnabled = viewModel.privacyReportsEnabled,
                     onNavigateTo = onNavigateTo,
                     onLoadMoreCluster = { cluster -> viewModel.loadMoreCluster(cluster) },
                     accounts = accounts,
@@ -341,6 +342,7 @@ private fun ScreenContentApp(
     dataSafetyReport: DataSafetyReport? = null,
     categoryIconUrl: String? = null,
     exodusReport: Report? = null,
+    privacyReportsEnabled: Boolean = true,
     onNavigateTo: (Destination) -> Unit = {},
     onLoadMoreCluster: (cluster: StreamCluster) -> Unit = {},
     accounts: List<Account> = emptyList(),
@@ -817,7 +819,11 @@ private fun ScreenContentApp(
                     }
 
                     item {
-                        Compatibility(needsGms = app.requiresGMS(), plexusScores = plexusScores)
+                        Compatibility(
+                            needsGms = app.requiresGMS(),
+                            plexusScores = plexusScores,
+                            showScores = privacyReportsEnabled
+                        )
                     }
 
                     item {
@@ -852,7 +858,9 @@ private fun ScreenContentApp(
                     item {
                         Privacy(
                             report = exodusReport,
-                            onNavigateToDetailsExodus = if (exodusReport != null &&
+                            isEnabled = privacyReportsEnabled,
+                            onNavigateToDetailsExodus = if (privacyReportsEnabled &&
+                                exodusReport != null &&
                                 exodusReport.id != -1
                             ) {
                                 { showExtraPane(ExtraScreen.Exodus) }

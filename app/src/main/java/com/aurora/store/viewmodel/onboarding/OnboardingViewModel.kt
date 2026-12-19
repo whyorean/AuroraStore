@@ -11,6 +11,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.aurora.Constants.FLAVOUR_HUAWEI
 import com.aurora.Constants.PACKAGE_NAME_GMS
 import com.aurora.Constants.PACKAGE_NAME_PLAY_STORE
@@ -74,7 +75,7 @@ class OnboardingViewModel @Inject constructor(
                 is InstallerEvent.Installed -> confirmBundleInstall()
                 else -> {}
             }
-        }.launchIn(AuroraApp.scope)
+        }.launchIn(viewModelScope)
     }
 
     fun onMicrogTOSChecked(value: Boolean) {

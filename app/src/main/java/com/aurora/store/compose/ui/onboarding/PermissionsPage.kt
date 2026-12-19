@@ -55,7 +55,7 @@ private fun PageContent(
                 Text(
                     text = stringResource(R.string.onboarding_title_permissions),
                     style = MaterialTheme.typography.headlineLargeEmphasized,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(

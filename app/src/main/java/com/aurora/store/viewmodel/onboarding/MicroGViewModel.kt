@@ -119,7 +119,7 @@ class MicroGViewModel @Inject constructor(
                 is InstallerEvent.Uninstalled -> handleUninstall(event.packageName)
                 else -> {}
             }
-        }.launchIn(AuroraApp.scope)
+        }.launchIn(viewModelScope)
 
         viewModelScope.launch {
             bundle.forEach { apk ->

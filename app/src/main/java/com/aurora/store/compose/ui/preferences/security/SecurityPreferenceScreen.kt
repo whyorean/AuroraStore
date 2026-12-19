@@ -36,6 +36,7 @@ import com.aurora.store.util.Preferences
 import com.aurora.store.util.Preferences.PREFERENCE_APP_LOCK_ENABLED
 import com.aurora.store.util.Preferences.PREFERENCE_APP_LOCK_TIMEOUT
 import com.aurora.store.util.Preferences.PREFERENCE_CONFIRM_EXTERNAL_DEEPLINK
+import com.aurora.store.util.Preferences.PREFERENCE_PRIVACY_REPORTS
 import com.aurora.store.util.save
 
 @Composable
@@ -91,6 +92,15 @@ private fun ScreenContent() {
         context.save(PREFERENCE_CONFIRM_EXTERNAL_DEEPLINK, enabled)
     }
 
+    var privacyReports by remember {
+        mutableStateOf(Preferences.getBoolean(context, PREFERENCE_PRIVACY_REPORTS, true))
+    }
+
+    fun setPrivacyReports(enabled: Boolean) {
+        privacyReports = enabled
+        context.save(PREFERENCE_PRIVACY_REPORTS, enabled)
+    }
+
     Scaffold(
         topBar = { TopAppBar(title = stringResource(R.string.title_security)) }
     ) { paddingValues ->
@@ -132,6 +142,20 @@ private fun ScreenContent() {
                         Switch(
                             checked = confirmDeepLink,
                             onCheckedChange = { setConfirmDeepLink(it) }
+                        )
+                    }
+                )
+            }
+
+            item {
+                ListItem(
+                    modifier = Modifier.clickable { setPrivacyReports(!privacyReports) },
+                    headlineContent = { Text(stringResource(R.string.privacy_reports_title)) },
+                    supportingContent = { Text(stringResource(R.string.privacy_reports_summary)) },
+                    trailingContent = {
+                        Switch(
+                            checked = privacyReports,
+                            onCheckedChange = { setPrivacyReports(it) }
                         )
                     }
                 )
