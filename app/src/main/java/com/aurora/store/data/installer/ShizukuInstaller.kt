@@ -22,8 +22,10 @@ import com.aurora.store.util.PackageUtil.isSharedLibraryInstalled
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.File
 import java.io.IOException
+import java.util.concurrent.atomic.AtomicBoolean
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlin.concurrent.thread
 import moe.shizuku.server.IShizukuService
 import rikka.shizuku.Shizuku
 import rikka.shizuku.ShizukuProvider
@@ -47,6 +49,8 @@ class ShizukuInstaller @Inject constructor(
         const val PLAY_PACKAGE_NAME = "com.android.vending"
 
         private const val STREAM_TIMEOUT_MS = 5_000L
+
+        private const val COMMAND_TIMEOUT_MS = 10 * 60_000L
 
         val installerInfo: InstallerInfo
             get() = InstallerInfo(
@@ -179,32 +183,54 @@ class ShizukuInstaller @Inject constructor(
             ?: throw IOException(context.getString(R.string.installer_shizuku_unavailable))
         val process = service.newProcess(command.toTypedArray(), null, null)
 
-        // Written before stdout is drained: `pm` reads the package to its end before it answers,
-        // so waiting on its output first deadlocks against it waiting on the input.
-        if (input != null) {
-            ParcelFileDescriptor.AutoCloseOutputStream(process.outputStream).use { output ->
-                input.inputStream().use { it.copyTo(output) }
+        // A pm that hangs would hold the install, and the package's claim, for good: destroying
+        // it ends its streams, and with them every wait below
+        val timedOut = AtomicBoolean(false)
+        val watchdog = thread(isDaemon = true, name = "ShizukuWatchdog") {
+            try {
+                Thread.sleep(COMMAND_TIMEOUT_MS)
+                timedOut.set(true)
+                runCatching { process.destroy() }
+            } catch (_: InterruptedException) {
             }
         }
 
-        // On its own thread: whichever stream is read second can fill its pipe buffer first, and
-        // a subprocess blocked writing it never closes the one being read.
-        val errText = StringBuilder()
-        val reader = Thread {
-            runCatching {
-                ParcelFileDescriptor.AutoCloseInputStream(process.errorStream)
-                    .bufferedReader().use { errText.append(it.readText()) }
+        try {
+            // Written before stdout is drained: `pm` reads the package to its end before it
+            // answers, so waiting on its output first deadlocks against it waiting on the input.
+            if (input != null) {
+                ParcelFileDescriptor.AutoCloseOutputStream(process.outputStream).use { output ->
+                    input.inputStream().use { it.copyTo(output) }
+                }
             }
+
+            // On its own thread: whichever stream is read second can fill its pipe buffer first,
+            // and a subprocess blocked writing it never closes the one being read.
+            val errText = StringBuilder()
+            val reader = Thread {
+                runCatching {
+                    ParcelFileDescriptor.AutoCloseInputStream(process.errorStream)
+                        .bufferedReader().use { errText.append(it.readText()) }
+                }
+            }
+            reader.start()
+
+            val out = ParcelFileDescriptor.AutoCloseInputStream(process.inputStream)
+                .bufferedReader().use { it.readText() }.trim()
+            val exitCode = process.waitFor()
+            reader.join(STREAM_TIMEOUT_MS)
+            val err = errText.toString().trim()
+
+            if (timedOut.get()) {
+                throw IOException("pm gave no answer in ${COMMAND_TIMEOUT_MS / 60_000} min")
+            }
+            if (exitCode != 0) {
+                throw IOException(err.ifBlank { out.ifBlank { "pm exited $exitCode" } })
+            }
+            out.ifBlank { err }
+        } finally {
+            watchdog.interrupt()
+            runCatching { if (process.alive()) process.destroy() }
         }
-        reader.start()
-
-        val out = ParcelFileDescriptor.AutoCloseInputStream(process.inputStream)
-            .bufferedReader().use { it.readText() }.trim()
-        val exitCode = process.waitFor()
-        reader.join(STREAM_TIMEOUT_MS)
-        val err = errText.toString().trim()
-
-        if (exitCode != 0) throw IOException(err.ifBlank { out.ifBlank { "pm exited $exitCode" } })
-        out.ifBlank { err }
     }
 }

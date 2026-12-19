@@ -80,6 +80,19 @@ import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Response
 
+internal fun fullDownloadUrl(file: AppFile, unpatched: List<AppFile>): String? = unpatched
+    .firstOrNull { it.name == file.name && it.type == file.type }
+    ?.url
+    ?.takeIf { it.isNotBlank() }
+
+/**
+ * Whether a file Play sent no hash for is complete, by size alone. That counts only for a
+ * file this run fetched from its first byte, never a copy already on disk (OBBs are in
+ * shared storage).
+ */
+internal fun hashlessFileComplete(fetchedNow: Boolean, expectedSize: Long, actualSize: Long) =
+    fetchedNow && expectedSize > 0 && actualSize == expectedSize
+
 /**
  * An expedited long-running worker to download and trigger installation for given apps.
  *
@@ -140,9 +153,13 @@ class DownloadWorker @AssistedInject constructor(
     // verification gate doesn't hash large APKs a second time.
     private val verifiedFiles = mutableSetOf<String>()
 
+    private val freshHashlessFiles = mutableSetOf<String>()
+
     // The installed copy this run asked Play for patches against, whose base APK hashes
     // planPatches reuses instead of hashing that file a second time.
     private var patchBase: InstalledPatchBase? = null
+
+    private var unpatchedFiles: List<AppFile>? = null
 
     inner class NoNetworkException : Exception(context.getString(R.string.title_no_network))
     inner class NothingToDownloadException : Exception(context.getString(R.string.purchase_no_file))
@@ -187,6 +204,18 @@ class DownloadWorker @AssistedInject constructor(
             return Result.success()
         }
 
+        // Set work/service to foreground on < Android 12.0. From the background (out of
+        // expedited quota) Android 12+ refuses a foreground service: the download goes on
+        // without one. Before the icon fetch, whose timeouts held the notification back. Any
+        // failure is caught: one escaping here left the download QUEUED with no worker
+        try {
+            setForeground(getForegroundInfo())
+        } catch (exception: CancellationException) {
+            throw exception
+        } catch (exception: Exception) {
+            Log.w(TAG, "Downloading without a foreground service", exception)
+        }
+
         // The icon only decorates the progress notification. Fetching it is best-effort: a
         // failure (unreachable/pinned host, non-HTTP url, undecodable image) must never abort
         // the download itself.
@@ -197,17 +226,10 @@ class DownloadWorker @AssistedInject constructor(
                 )
             }
             icon = bitmap?.scale(96, 96)
+        } catch (exception: CancellationException) {
+            throw exception
         } catch (exception: Exception) {
             Log.w(TAG, "Failed to fetch icon for ${download.packageName}", exception)
-        }
-
-        // Set work/service to foreground on < Android 12.0. Run as regular work from the
-        // background (out of expedited quota), Android 12+ refuses a foreground service: the
-        // download goes on without, and a system stop resumes it later
-        try {
-            setForeground(getForegroundInfo())
-        } catch (exception: IllegalStateException) {
-            Log.w(TAG, "Downloading without a foreground service", exception)
         }
 
         // Resolve download URLs if the file list is empty. Surface any gplayapi error
@@ -570,7 +592,8 @@ class DownloadWorker @AssistedInject constructor(
     private suspend fun resolveFiles(
         packageName: String,
         versionCode: Long,
-        offerType: Int
+        offerType: Int,
+        withPatch: Boolean = true
     ): List<AppFile> {
         val updatingInstalled =
             isPAndAbove && PackageUtil.isInstalled(context, download.packageName)
@@ -580,7 +603,7 @@ class DownloadWorker @AssistedInject constructor(
             null
         }
 
-        val base = if (packageName == download.packageName) readPatchBase() else null
+        val base = if (withPatch && packageName == download.packageName) readPatchBase() else null
         if (base != null) {
             patchBase = base
             Log.i(
@@ -774,9 +797,31 @@ class DownloadWorker @AssistedInject constructor(
                 return@withContext true
             }
 
-            transfer(gFile.url, file, gFile.size)
+            val hashless = gFile.sha256.isBlank() && gFile.sha1.isBlank()
+            // Nothing to check an earlier partial against, so it is not resumed
+            if (hashless) File(file.absolutePath + ".tmp").delete()
+            transfer(fullUrlOf(packageName, gFile), file, gFile.size)
+            if (hashless) freshHashlessFiles.add(file.absolutePath)
             return@withContext true
         }
+    }
+
+    /**
+     * [gFile]'s URL for a full download. Play leaves it blank for a file it serves only as a
+     * patch, so when the patch can't be used the files are asked for again without one.
+     */
+    private suspend fun fullUrlOf(packageName: String, gFile: AppFile): String {
+        if (gFile.url.isNotBlank()) return gFile.url
+        if (packageName != download.packageName) throw NothingToDownloadException()
+
+        Log.i(TAG, "No full download URL for ${gFile.name}, asking Play without a patch")
+        val unpatched = unpatchedFiles ?: resolveFiles(
+            download.packageName,
+            download.versionCode,
+            download.offerType,
+            withPatch = false
+        ).also { unpatchedFiles = it }
+        return fullDownloadUrl(gFile, unpatched) ?: throw NothingToDownloadException()
     }
 
     /**
@@ -1116,7 +1161,19 @@ class DownloadWorker @AssistedInject constructor(
             Log.w(TAG, "No SHA-256 for ${gFile.name}, falling back to SHA-1")
         }
 
-        if (expectedSha.isBlank()) return false
+        if (expectedSha.isBlank()) {
+            // Play sends no hash for some expansion files, and the self-update feed may lack
+            // one: the size still catches a cut-off file
+            val complete = withContext(Dispatchers.IO) {
+                hashlessFileComplete(
+                    fetchedNow = file.absolutePath in freshHashlessFiles,
+                    expectedSize = gFile.size,
+                    actualSize = file.length()
+                )
+            }
+            Log.w(TAG, "No hash for ${gFile.name}, checked by size: $complete")
+            return complete
+        }
 
         return withContext(Dispatchers.IO) {
             try {

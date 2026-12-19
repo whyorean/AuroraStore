@@ -81,6 +81,9 @@ object PathUtil {
         }
     }
 
+    internal fun <K> allPresent(expected: Map<K, File>): Map<K, File>? =
+        expected.takeIf { it.isNotEmpty() && it.values.all(File::exists) }
+
     /**
      * Resolves every on-disk file belonging to a finished [Download] (base/split APKs,
      * shared-library APKs and OBB/patch files), mapped to the relative path it should
@@ -102,11 +105,12 @@ object PathUtil {
             it.type == AppFile.Type.OBB || it.type == AppFile.Type.PATCH
         }
 
-        val apkFiles = apkPlayFiles.associate { playFile ->
+        val cachedApks = apkPlayFiles.associate { playFile ->
             val file = getLocalFile(context, playFile, download)
             file.relativeTo(appDir).invariantSeparatorsPath to file
-        }.filterValues { it.exists() }
-            .ifEmpty { getInstalledApkFiles(context, download.packageName, download.versionCode) }
+        }
+        val apkFiles = allPresent(cachedApks)
+            ?: getInstalledApkFiles(context, download.packageName, download.versionCode)
 
         val obbFiles = obbPlayFiles.associate { playFile ->
             val file = getLocalFile(context, playFile, download)

@@ -43,34 +43,54 @@ class RootInstaller @Inject constructor(
             )
     }
 
+    private val cancels = InstallCancels()
+
     override fun install(download: Download) {
         val ran = AuroraApp.enqueuedInstalls.runClaimed(download.packageName) {
-            super.install(download)
-            if (Shell.getShell().isRoot) {
-                download.sharedLibs.forEach {
-                    // Shared library packages cannot be updated
-                    if (!isSharedLibraryInstalled(context, it.packageName, it.versionCode)) {
-                        xInstall(download, it.packageName)
-                    }
-                }
-                xInstall(download)
-            } else {
-                postError(
-                    download.packageName,
-                    context.getString(R.string.installer_status_failure),
-                    context.getString(R.string.installer_root_unavailable)
-                )
-                Log.e(
-                    TAG,
-                    " >>>>>>>>>>>>>>>>>>>>>>>>>> NO ROOT ACCESS <<<<<<<<<<<<<<<<<<<<<<<<<<<<<"
-                )
+            cancels.begin(download.packageName)
+            try {
+                installClaimed(download)
+            } finally {
+                cancels.finish(download.packageName)
             }
         }
         if (!ran) Log.i(TAG, "${download.packageName} already queued")
     }
 
+    override fun cancelInstall(packageName: String) {
+        Log.i(TAG, "Cancelling the install of $packageName")
+        cancels.cancel(packageName)
+    }
+
+    private fun installClaimed(download: Download) {
+        super.install(download)
+        if (Shell.getShell().isRoot) {
+            download.sharedLibs.forEach {
+                // Shared library packages cannot be updated
+                if (!isSharedLibraryInstalled(context, it.packageName, it.versionCode)) {
+                    xInstall(download, it.packageName)
+                }
+            }
+            xInstall(download)
+        } else {
+            postError(
+                download.packageName,
+                context.getString(R.string.installer_status_failure),
+                context.getString(R.string.installer_root_unavailable)
+            )
+            Log.e(
+                TAG,
+                " >>>>>>>>>>>>>>>>>>>>>>>>>> NO ROOT ACCESS <<<<<<<<<<<<<<<<<<<<<<<<<<<<<"
+            )
+        }
+    }
+
     private fun xInstall(download: Download, sharedLibPkgName: String = "") {
         val packageName = download.packageName
+        if (cancels.isCancelled(packageName)) {
+            removeFromInstallQueue(packageName)
+            return
+        }
         val files = getFiles(download, sharedLibPkgName)
         if (files.isEmpty()) {
             // A missing file: an incomplete set must not be installed
@@ -96,8 +116,17 @@ class RootInstaller @Inject constructor(
         val sessionId = parseSessionId(result.out)
 
         if (sessionId != null) {
+            fun abandonIfCancelled(): Boolean {
+                if (!cancels.isCancelled(packageName)) return false
+                Log.i(TAG, "Install of $packageName cancelled, abandoning session $sessionId")
+                Shell.cmd("pm install-abandon $sessionId").exec()
+                removeFromInstallQueue(packageName)
+                return true
+            }
+
             if (Shell.getShell().isRoot) {
                 for (file in files) {
+                    if (abandonIfCancelled()) return
                     Shell.cmd(
                         "cat ${shellQuote(file.absolutePath)} | " +
                             "pm install-write -S ${file.length()} $sessionId ${shellQuote(
@@ -107,6 +136,7 @@ class RootInstaller @Inject constructor(
                         .exec()
                 }
 
+                if (abandonIfCancelled()) return
                 val shellResult = Shell.cmd("pm install-commit $sessionId").exec()
 
                 if (shellResult.isSuccess) {
@@ -116,6 +146,9 @@ class RootInstaller @Inject constructor(
                         AppInstaller.recordPlayAttributedInstall(context, packageName)
                         onInstallationSuccess(packageName)
                     }
+                } else if (cancels.isCancelled(packageName)) {
+                    // Cancelled while the commit ran: not an error to report
+                    removeFromInstallQueue(packageName)
                 } else {
                     removeFromInstallQueue(packageName)
                     AuroraApp.events.send(

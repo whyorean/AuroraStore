@@ -49,7 +49,10 @@ fun StreamCarousel(
     onScrolledToEnd: () -> Unit = {}
 ) {
     val bundleLoaded = streamBundle != null
-    LaunchedEffect(lazyListState, bundleLoaded) {
+    // Restarted by each page's cursor too: a page that leaves the list at its end (few
+    // clusters, or all filtered out) never changes "reached the end", so without it the
+    // next page would never be asked for
+    LaunchedEffect(lazyListState, bundleLoaded, streamBundle?.next) {
         snapshotFlow {
             val last = lazyListState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: -1
             val total = lazyListState.layoutInfo.totalItemsCount
@@ -147,7 +150,8 @@ internal fun ClusterRow(
         }
     }
 
-    LaunchedEffect(reachedEnd) {
+    // Keyed on the cursor too, for the same reason as the list's own paging
+    LaunchedEffect(reachedEnd, cluster.next) {
         if (reachedEnd && cluster.hasNext()) onClusterScrolled(cluster)
     }
 
