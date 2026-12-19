@@ -48,7 +48,7 @@ fun PageIndicator(modifier: Modifier = Modifier, totalPages: Int, currentPage: I
         )
     ) {
         val selectedColor = MaterialTheme.colorScheme.primary
-        val unselectedColor = MaterialTheme.colorScheme.outlineVariant
+        val unselectedColor = MaterialTheme.colorScheme.outline
         repeat(totalPages) { iteration ->
             val page = stringResource(R.string.page, iteration)
             val isSelected = currentPage == iteration

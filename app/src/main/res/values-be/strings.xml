@@ -298,8 +298,6 @@
     <string name="unable_to_open">Немагчыма адкрыць праграму</string>
     <string name="plexus_powered">На платформе Plexus</string>
     <string name="pref_network_microg_login_title">Выкарыстоўваць microG для ўваходу ва ўліковыя запісы</string>
-    <string name="set">Задаць</string>
-    <string name="disable">Адключыць</string>
     <string name="pref_updates_restrictions_desc">Сканфігурыраваць абмежаванні прылады для аўтаматычных абнаўленняў</string>
     <string name="pref_updates_restrictions_battery">Калі акумулятар зараджаны</string>
     <string name="pref_network_microg_login_desc">Прайдзіце аўтэнтыфікацыю з дапамогай microG пры ўваходзе ва ўліковыя запісы Google, каб спрасціць працэс уваходу</string>

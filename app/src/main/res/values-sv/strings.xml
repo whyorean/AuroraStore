@@ -266,12 +266,10 @@
     <string name="toast_app_unavailable">Appen är inte tillgänglig för din enhet</string>
     <string name="item_required">Krävs</string>
     <string name="item_optional">Valfritt</string>
-    <string name="set">Ställ in</string>
     <string name="filter_latest">Senaste</string>
     <string name="details_compatibility_title">Kompatibilitet</string>
     <string name="default_spoof">Standard</string>
     <string name="available_spoof">Tillgänglig</string>
-    <string name="disable">Inaktivera</string>
     <string name="status_verifying">Bekräftar</string>
     <string name="action_install_microG">Installera microG-paket</string>
     <string name="details_data_safety_collect">Data som denna app kan samla</string>

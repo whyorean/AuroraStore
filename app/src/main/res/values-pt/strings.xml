@@ -303,7 +303,6 @@
     <string name="status_verifying">A verificar</string>
     <string name="no_apps_available">Nenhum app disponível</string>
     <string name="pref_network_microg_login_title">Usar microG para iniciar a sessão nas contas</string>
-    <string name="set">Definir</string>
     <string name="pref_updates_restrictions_battery">Quando a pilha não está baixa</string>
     <string name="filter_latest">Mais recentes</string>
     <string name="details_compatibility_gms_required_subtitle">Pode precisar instalar a biblioteca proprietária do Google, ou uma reimplementação FOSS como o microG.</string>
@@ -312,7 +311,6 @@
     <string name="details_compatibility_status_compatible">Compatível: Funciona sem problemas</string>
     <string name="details_compatibility_status_unknown">Desconhecido: Ainda não foi verificado</string>
     <string name="pref_network_microg_login_desc">Autenticar usando o microG quando iniciar a sessão nas contas Google para um fluxo de autenticação mais simples</string>
-    <string name="disable">Desativar</string>
     <string name="pref_network_proxy_desc">Veja e gira a configuração de proxy</string>
     <string name="pref_updates_restrictions_title">Restrições das atualizações automáticas</string>
     <string name="pref_updates_restrictions_desc">Configure as restrições do dispositivo para atualizações automáticas</string>

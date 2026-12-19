@@ -316,10 +316,8 @@
     <string name="add">Toevoegen</string>
     <string name="add_dispenser_summary">Voeg een distributeur toe aan Aurora Store. Distributeurs bieden accountgegevens aan om anoniem aan te melden.</string>
     <string name="pref_updates_restrictions_title">Beperkingen automatische updates</string>
-    <string name="set">Instellen</string>
     <string name="pref_updates_restrictions_desc">Configureer apparaatbeperkingen voor automatische updates</string>
     <string name="pref_updates_restrictions_metered">Alleen op ongelimiteerde netwerken</string>
-    <string name="disable">Uitschakelen</string>
     <string name="pref_network_proxy_desc">Bekijk en beheer proxyconfiguratie</string>
     <string name="pref_updates_restrictions_idle">Als het apparaat inactief is</string>
     <string name="pref_updates_restrictions_battery">Als de batterij niet laag is</string>

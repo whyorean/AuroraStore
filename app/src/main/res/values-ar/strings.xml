@@ -324,8 +324,6 @@
     <string name="no_apps_available">لا توجد تطبيقات متاحة</string>
     <string name="pref_network_microg_login_title">استخدم microG لتسجيل الدخول إلى الحسابات</string>
     <string name="pref_network_microg_login_desc">استوثق باستخدام microG عند تسجيل الدخول إلى حسابات Google لتسهيل عملية تسجيل الدخول</string>
-    <string name="set">عيّن</string>
-    <string name="disable">عطّل</string>
     <string name="pref_network_proxy_desc">اعرض وأدر تضبيط وكيل</string>
     <string name="pref_updates_restrictions_desc">اضبط قيود الجهاز للتحديثات التلقائية</string>
     <string name="pref_updates_restrictions_metered">فقط على الشبكات غير المقيدة</string>

@@ -40,11 +40,15 @@ fun PermissionRationaleScreen(
     viewModel: PermissionRationaleViewModel = hiltViewModel()
 ) {
     val permissions by viewModel.permissions.collectAsStateWithLifecycle()
+    // Settings opens this with every type, to review them all: there the optional ones stay
+    // optional. Anywhere else it is opened for an action that needs exactly these.
+    val isReview = requiredPermissions.containsAll(PermissionType.entries)
 
     ScreenContent(
+        isReview = isReview,
         permissions = permissions
             .filter { it.type in requiredPermissions }
-            .map { permission -> permission.copy(optional = false) },
+            .map { permission -> if (isReview) permission else permission.copy(optional = false) },
         onPermissionCallback = { type ->
             viewModel.refreshPermissionsList()
             onPermissionCallback(type)
@@ -54,6 +58,7 @@ fun PermissionRationaleScreen(
 
 @Composable
 private fun ScreenContent(
+    isReview: Boolean = false,
     permissions: List<Permission> = emptyList(),
     onPermissionCallback: (type: PermissionType) -> Unit = {},
     windowAdaptiveInfo: WindowAdaptiveInfo = currentWindowAdaptiveInfoV2()
@@ -62,10 +67,10 @@ private fun ScreenContent(
         topBar = {
             TopAppBar(
                 title = stringResource(
-                    if (permissions.size == 1) {
-                        R.string.permission_required
-                    } else {
-                        R.string.permissions_required
+                    when {
+                        isReview -> R.string.onboarding_title_permissions
+                        permissions.size == 1 -> R.string.permission_required
+                        else -> R.string.permissions_required
                     }
                 ),
                 navigationIcon = windowAdaptiveInfo.adaptiveNavigationIcon,
@@ -94,5 +99,5 @@ private fun PermissionsScreenPreview() {
             isGranted = Random.nextBoolean()
         )
     }
-    ScreenContent(permissions = permissions)
+    ScreenContent(isReview = true, permissions = permissions)
 }

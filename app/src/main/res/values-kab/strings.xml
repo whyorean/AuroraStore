@@ -80,7 +80,6 @@
     <string name="title_manual_download">Asader s ufus</string>
     <string name="title_download_manager">Isadaren</string>
     <string name="app_info_downloads">Isadaren</string>
-    <string name="disable">Kkes armad</string>
     <string name="action_retry">Ɛreḍ tikkelt nniḍen</string>
     <string name="download_eta_sec">%1$ds d-yeggran</string>
     <string name="download_eta_min">%1$dsd %2$dsn d-yeggran</string>

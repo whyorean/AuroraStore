@@ -82,7 +82,7 @@ fun MicroG(
         ),
         Link(
             id = 5,
-            title = stringResource(R.string.menu_disclaimer),
+            title = stringResource(R.string.menu_license),
             subtitle = stringResource(R.string.microg_license_agreement),
             icon = R.drawable.ic_disclaimer,
             url = "https://raw.githubusercontent.com/microg/GmsCore/refs/heads/master/LICENSE"

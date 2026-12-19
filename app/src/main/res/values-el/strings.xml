@@ -305,7 +305,6 @@
     <string name="details_compatibility_gms_not_required_title">Λειτουργεί χωρίς Υπηρεσίες Google Play</string>
     <string name="details_compatibility_gms_required_subtitle">Μπορεί να χρειαστεί να εγκαταστήσετε την ιδιόκτητη βιβλιοθήκη της Google ή μια FOSS επανέκδοση, όπως microG.</string>
     <string name="details_compatibility_gms_not_required_subtitle">Αυτή η εφαρμογή λειτουργεί χωρίς την ιδιόκτητη βιβλιοθήκη της Google. Ωστόσο, μπορεί να απαιτεί άλλες βιβλιοθήκες τρίτων να λειτουργούν σωστά.</string>
-    <string name="disable">Απενεργοποίηση</string>
     <string name="toast_black_import_failed">Αποτυχία εισαγωγής σε μαύρη λίστα!</string>
     <string name="no_apps_available">Δεν υπάρχουν διαθέσιμες εφαρμογές</string>
     <string name="details_compatibility_title">Συμβατότητα</string>
@@ -322,7 +321,6 @@
     <string name="details_compatibility_status_unknown">Άγνωστο: Δεν ελέγχθηκε ακόμα</string>
     <string name="pref_network_microg_login_title">Χρήση microG για σύνδεση σε λογαριασμούς</string>
     <string name="pref_network_microg_login_desc">Ταυτοποίηση με microG κατά τη σύνδεση σε λογαριασμούς Google για μια απλούστερη ροή σύνδεσης</string>
-    <string name="set">Ορισμός</string>
     <string name="pref_updates_restrictions_title">Περιορισμοί αυτόματων ενημερώσεων</string>
     <string name="pref_updates_restrictions_desc">Ρύθμιση περιορισμών συσκευής για αυτοματοποιημένες ενημερώσεις</string>
     <string name="action_install_microG">Εγκατάσταση Πακέτου microG</string>

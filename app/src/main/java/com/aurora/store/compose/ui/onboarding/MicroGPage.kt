@@ -15,6 +15,10 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -56,6 +60,7 @@ private fun ScreenContent(
 ) {
     val context = LocalContext.current
     val listState = rememberLazyListState()
+    var isTicked by rememberSaveable { mutableStateOf(false) }
 
     Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
@@ -92,13 +97,27 @@ private fun ScreenContent(
                                 onInstall()
                             }
 
-                            else -> context.toast(R.string.permissions_denied)
+                            else -> context.toast(R.string.install_permission_needed)
                         }
                     },
                     onRetry = onRetry,
                     uiState = uiState,
-                    onTOSChecked = onMicrogTOSChecked
+                    onTOSChecked = {
+                        isTicked = it
+                        onMicrogTOSChecked(it)
+                    }
                 )
+            }
+
+            if (isTicked && !uiState.isInstalled) {
+                item {
+                    Text(
+                        modifier = Modifier.padding(dimensionResource(R.dimen.spacing_medium)),
+                        text = stringResource(R.string.microg_finish_hint),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
         }
 

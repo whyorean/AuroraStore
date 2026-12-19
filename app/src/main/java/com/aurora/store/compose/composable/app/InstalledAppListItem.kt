@@ -9,6 +9,7 @@ import android.text.format.DateUtils
 import android.text.format.Formatter
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -17,7 +18,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewWrapper
@@ -50,7 +54,7 @@ fun InstalledAppListItem(
     onLongClick: (() -> Unit)? = null
 ) {
     AuroraListItem(
-        modifier = modifier,
+        modifier = if (selected) modifier.semantics { this.selected = true } else modifier,
         headline = app.displayName,
         supporting = app.packageName,
         tertiary = buildInstalledExtras(sizeBytes, lastUpdateTime, installerLabel),
@@ -61,6 +65,17 @@ fun InstalledAppListItem(
         onLongClick = onLongClick,
         selected = selected,
         verticalPadding = dimensionResource(R.dimen.spacing_small),
+        trailing = if (selected) {
+            {
+                Icon(
+                    painter = painterResource(R.drawable.ic_check),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary
+                )
+            }
+        } else {
+            null
+        },
         leading = {
             val context = LocalContext.current
             val icon = remember(app.packageName, app.iconArtwork.url) {

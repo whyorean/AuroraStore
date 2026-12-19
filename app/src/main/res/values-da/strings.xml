@@ -312,8 +312,6 @@
     <string name="unable_to_open">Kan ikke åbne app</string>
     <string name="pref_clear_device_owner_summary">Fjerner Aurora Store som enhedsadministrator</string>
     <string name="pref_dispenser_summary">Se og administrer token-dispensere til anonyme logins</string>
-    <string name="set">Indstil</string>
-    <string name="disable">Deaktivér</string>
     <string name="pref_network_microg_login_title">Brug microG til at logge ind på konti</string>
     <string name="pref_network_microg_login_desc">Godkend med microG, når du logger ind på Google-konti for en enklere login-proces</string>
     <string name="pref_network_proxy_desc">Se og administrer proxy-konfiguration</string>

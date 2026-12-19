@@ -314,9 +314,7 @@
     <string name="filter_latest">Legújabb</string>
     <string name="action_unarchive">Archiválás visszavonása</string>
     <string name="details_compatibility_title">Kompatibilitás</string>
-    <string name="set">Beállítás</string>
     <string name="pref_network_microg_login_title">Használja a microG-t a fiókba való bejelentkezéshez</string>
-    <string name="disable">Letiltás</string>
     <string name="verification_failed">A letöltött fájlok ellenőrzése sikertelen</string>
     <string name="pref_network_proxy_desc">Proxy konfiguráció megtekintése és kezelése</string>
     <string name="pref_updates_restrictions_title">Automatikus frissítések korlátozásai</string>

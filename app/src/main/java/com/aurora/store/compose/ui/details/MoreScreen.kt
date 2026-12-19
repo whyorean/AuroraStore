@@ -268,7 +268,7 @@ private fun AppInfoMore(app: App) {
             val title = if (certHashes.size == 1) {
                 stringResource(R.string.details_more_certificate_hash)
             } else {
-                "${stringResource(R.string.details_more_certificate_hash)} ${index + 1}"
+                stringResource(R.string.details_more_certificate_hash_numbered, index + 1)
             }
             Info(
                 title = AnnotatedString(text = title),

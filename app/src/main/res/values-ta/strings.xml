@@ -318,8 +318,6 @@
     <string name="details_compatibility_gms_not_required_subtitle">இந்த பயன்பாடு கூகிளின் தனியுரிம நூலகம் இல்லாமல் செயல்படுகிறது. இருப்பினும், மற்ற மூன்றாம் தரப்பு நூலகங்கள் சரியாக வேலை செய்ய வேண்டும்.</string>
     <string name="details_compatibility_status_unknown">தெரியவில்லை: இன்னும் சரிபார்க்கப்படவில்லை</string>
     <string name="pref_network_microg_login_desc">எளிமையான உள்நுழைவு ஓட்டத்திற்காக Google கணக்குகளில் உள்நுழையும்போது microGஐப் பயன்படுத்தி அங்கீகரிக்கவும்</string>
-    <string name="set">கணம்</string>
-    <string name="disable">முடக்கு</string>
     <string name="pref_network_proxy_desc">பதிலாள் உள்ளமைவைக் காணவும் நிர்வகிக்கவும்</string>
     <string name="pref_updates_restrictions_title">தானியங்கி புதுப்பிப்புகள் கட்டுப்பாடுகள்</string>
     <string name="pref_updates_restrictions_desc">தானியங்கு புதுப்பிப்புகளுக்கான சாதனக் கட்டுப்பாடுகளை உள்ளமைக்கவும்</string>

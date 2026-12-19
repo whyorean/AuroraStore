@@ -285,8 +285,6 @@
     <string name="available_spoof">उपलब्ध</string>
     <string name="action_unarchive">असंग्रहित करें</string>
     <string name="details_compatibility_gms_required_title">गूगल प्ले सेवायें आवश्यक</string>
-    <string name="disable">अक्षम करें</string>
-    <string name="set">सेट</string>
     <string name="pref_updates_restrictions_title">स्वचालित अद्यतन प्रतिबंध</string>
     <string name="pref_updates_restrictions_desc">स्वचालित अद्यतन से जुड़े मशीन-प्रतिबंधों को विन्यासित करें।</string>
     <string name="pref_updates_restrictions_metered">केवल अमापित संजाल पर</string>

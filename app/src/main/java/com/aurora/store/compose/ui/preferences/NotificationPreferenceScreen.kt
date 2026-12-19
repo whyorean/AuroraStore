@@ -10,11 +10,13 @@ import android.content.Intent
 import android.provider.Settings
 import android.util.Log
 import android.widget.Toast
+import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -25,6 +27,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
@@ -64,17 +67,37 @@ private fun ScreenContent() {
     // The channels users most likely want to fine-tune (sound, importance, on/off), paired
     // with their display-name strings, deep-linked into the system per-channel settings.
     val channels = listOf(
-        Constants.NOTIFICATION_CHANNEL_DOWNLOADS to R.string.notification_channel_downloads,
-        Constants.NOTIFICATION_CHANNEL_INSTALL to R.string.notification_channel_install,
-        Constants.NOTIFICATION_CHANNEL_UPDATES to R.string.notification_channel_updates,
-        Constants.NOTIFICATION_CHANNEL_ALERTS to R.string.notification_channel_alerts,
-        Constants.NOTIFICATION_CHANNEL_EXPORT to R.string.notification_channel_export
+        ChannelRow(
+            Constants.NOTIFICATION_CHANNEL_DOWNLOADS,
+            R.string.notification_channel_downloads,
+            R.string.notification_channel_downloads_desc
+        ),
+        ChannelRow(
+            Constants.NOTIFICATION_CHANNEL_INSTALL,
+            R.string.notification_channel_install,
+            R.string.notification_channel_install_desc
+        ),
+        ChannelRow(
+            Constants.NOTIFICATION_CHANNEL_UPDATES,
+            R.string.notification_channel_updates,
+            R.string.notification_channel_updates_desc
+        ),
+        ChannelRow(
+            Constants.NOTIFICATION_CHANNEL_ALERTS,
+            R.string.notification_channel_alerts,
+            R.string.notification_channel_alerts_desc
+        ),
+        ChannelRow(
+            Constants.NOTIFICATION_CHANNEL_EXPORT,
+            R.string.notification_channel_export,
+            R.string.notification_channel_export_desc
+        )
     )
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = stringResource(R.string.title_notifications)
+                title = stringResource(R.string.title_notification_settings)
             )
         }
     ) { paddingValues ->
@@ -124,13 +147,20 @@ private fun ScreenContent() {
                         }
                     )
                 }
-                channels.forEach { (channelId, nameRes) ->
+                channels.forEach { channel ->
                     item {
                         ListItem(
                             modifier = Modifier.clickable {
-                                openChannelSettings(context, channelId)
+                                openChannelSettings(context, channel.id)
                             },
-                            headlineContent = { Text(stringResource(nameRes)) }
+                            headlineContent = { Text(stringResource(channel.name)) },
+                            supportingContent = { Text(stringResource(channel.description)) },
+                            trailingContent = {
+                                Icon(
+                                    painter = painterResource(R.drawable.ic_open_in_new),
+                                    contentDescription = null
+                                )
+                            }
                         )
                     }
                 }
@@ -138,6 +168,12 @@ private fun ScreenContent() {
         }
     }
 }
+
+private data class ChannelRow(
+    val id: String,
+    @StringRes val name: Int,
+    @StringRes val description: Int
+)
 
 internal fun openAppNotificationSettings(context: android.content.Context) {
     val intent = if (isOAndAbove) {

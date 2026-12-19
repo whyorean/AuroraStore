@@ -164,7 +164,7 @@ private fun ScreenContent(
                                     onInstall()
                                 }
 
-                                else -> context.toast(R.string.permissions_denied)
+                                else -> context.toast(R.string.install_permission_needed)
                             }
                         },
                         onRetry = onRetry,

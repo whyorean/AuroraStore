@@ -29,7 +29,7 @@ fun AboutDialog(onDismiss: () -> Unit = {}) {
         onDismissRequest = onDismiss,
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text(text = stringResource(android.R.string.ok))
+                Text(text = stringResource(R.string.action_close))
             }
         }
     )

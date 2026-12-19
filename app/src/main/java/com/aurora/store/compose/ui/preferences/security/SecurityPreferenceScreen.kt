@@ -288,19 +288,19 @@ private fun ProxyURLDialog(
                 enabled = url.isNotBlank(),
                 onClick = { isInvalid = !onSave(url.trim()) }
             ) {
-                Text(stringResource(R.string.set))
+                Text(stringResource(R.string.action_save))
             }
         },
         dismissButton = {
             Row {
                 if (currentUrl.isNotBlank()) {
                     TextButton(onClick = onDelete) {
-                        Text(stringResource(R.string.disable))
+                        Text(stringResource(R.string.action_turn_off))
                     }
                 }
                 Spacer(Modifier.width(dimensionResource(R.dimen.spacing_small)))
                 TextButton(onClick = onDismiss) {
-                    Text(stringResource(android.R.string.cancel))
+                    Text(stringResource(R.string.action_cancel))
                 }
             }
         }

@@ -225,7 +225,7 @@ private fun AddInstallerDialog(
         },
         confirmButton = {
             TextButton(onClick = { onAdd(trimmed) }, enabled = canAdd) {
-                Text(stringResource(android.R.string.ok))
+                Text(stringResource(R.string.add))
             }
         },
         dismissButton = {

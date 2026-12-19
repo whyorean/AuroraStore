@@ -96,6 +96,7 @@ object NotificationUtil {
                     context.getString(R.string.notification_channel_downloads),
                     NotificationManager.IMPORTANCE_MIN
                 ).apply {
+                    description = context.getString(R.string.notification_channel_downloads_desc)
                     group = GROUP_CHANNELS_ACTIVITY
                     setSound(null, null)
                     setShowBadge(false)
@@ -110,6 +111,7 @@ object NotificationUtil {
                     context.getString(R.string.notification_channel_install),
                     NotificationManager.IMPORTANCE_LOW
                 ).apply {
+                    description = context.getString(R.string.notification_channel_install_desc)
                     group = GROUP_CHANNELS_ACTIVITY
                     setSound(null, null)
                 }
@@ -122,6 +124,7 @@ object NotificationUtil {
                     context.getString(R.string.notification_channel_updates),
                     NotificationManager.IMPORTANCE_DEFAULT
                 ).apply {
+                    description = context.getString(R.string.notification_channel_updates_desc)
                     group = GROUP_CHANNELS_ACTIVITY
                     setSound(null, null)
                 }
@@ -134,6 +137,7 @@ object NotificationUtil {
                     context.getString(R.string.notification_channel_export),
                     NotificationManager.IMPORTANCE_LOW
                 ).apply {
+                    description = context.getString(R.string.notification_channel_export_desc)
                     group = GROUP_CHANNELS_ACTIVITY
                     setSound(null, null)
                 }
@@ -147,6 +151,7 @@ object NotificationUtil {
                     context.getString(R.string.notification_channel_alerts),
                     NotificationManager.IMPORTANCE_HIGH
                 ).apply {
+                    description = context.getString(R.string.notification_channel_alerts_desc)
                     group = GROUP_CHANNELS_ALERTS
                 }
             )
