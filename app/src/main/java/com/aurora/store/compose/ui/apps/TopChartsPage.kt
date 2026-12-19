@@ -36,6 +36,7 @@ import com.aurora.gplayapi.model.StreamCluster
 import com.aurora.store.R
 import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.RetryWhenBackOnline
+import com.aurora.store.compose.composable.ScrollToTopEffect
 import com.aurora.store.compose.composable.ShimmerAppRow
 import com.aurora.store.compose.composable.ShimmerGroup
 import com.aurora.store.compose.composable.app.LargeAppListItem
@@ -146,6 +147,7 @@ private fun TopChartsBody(
 
             cluster != null -> {
                 val apps = cluster.apps.distinctBy { it.id }
+                ScrollToTopEffect(listState)
                 LazyColumn(
                     modifier = Modifier
                         .weight(1f)

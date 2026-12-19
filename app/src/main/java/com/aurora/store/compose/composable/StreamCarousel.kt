@@ -63,6 +63,8 @@ fun StreamCarousel(
         }
     }
 
+    ScrollToTopEffect(lazyListState)
+
     if (streamBundle == null) {
         ShimmerGroup(modifier = modifier.fillMaxSize()) {
             LazyColumn(

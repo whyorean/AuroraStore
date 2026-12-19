@@ -6,9 +6,7 @@
 package com.aurora.store.compose.composable
 
 import android.content.pm.PackageManager
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.rememberScrollState
@@ -53,16 +51,7 @@ fun PermissionUpdateWarningDialog(
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 Text(stringResource(R.string.permission_warning_desc))
                 Spacer(Modifier.height(dimensionResource(R.dimen.spacing_small)))
-                labels.forEach { label ->
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(
-                            dimensionResource(R.dimen.spacing_small)
-                        )
-                    ) {
-                        Text("•")
-                        Text(modifier = Modifier.weight(1f), text = label)
-                    }
-                }
+                BulletList(items = labels)
             }
         },
         confirmButton = {

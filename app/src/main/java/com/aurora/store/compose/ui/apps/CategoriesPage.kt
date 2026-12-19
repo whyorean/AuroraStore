@@ -8,6 +8,7 @@ package com.aurora.store.compose.ui.apps
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -22,6 +23,7 @@ import com.aurora.store.CategoryStash
 import com.aurora.store.R
 import com.aurora.store.compose.composable.CategoryItem
 import com.aurora.store.compose.composable.ErrorPlaceholder
+import com.aurora.store.compose.composable.ScrollToTopEffect
 import com.aurora.store.compose.composable.ShimmerCategoryRow
 import com.aurora.store.compose.composable.ShimmerGroup
 import com.aurora.store.compose.preview.ThemePreviewProvider
@@ -65,8 +67,11 @@ private fun CategoriesBody(list: List<Category>?, onCategoryClick: (Category) ->
             }
         }
     } else {
+        val listState = rememberLazyListState()
+        ScrollToTopEffect(listState)
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
+            state = listState,
             contentPadding = PaddingValues(bottom = dimensionResource(R.dimen.fab_clearance))
         ) {
             items(count = list.size, key = { list[it].title }) { index ->

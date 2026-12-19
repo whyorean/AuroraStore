@@ -36,9 +36,7 @@ fun TrackerUpdateWarningDialog(
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 Text(stringResource(R.string.tracker_warning_desc))
                 Spacer(Modifier.height(dimensionResource(R.dimen.spacing_small)))
-                trackers.forEach { tracker ->
-                    Text("• ${tracker.name}")
-                }
+                BulletList(items = trackers.map { it.name })
             }
         },
         confirmButton = {

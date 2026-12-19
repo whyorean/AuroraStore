@@ -84,7 +84,13 @@ fun Tags(app: App) {
     val tags = listOfNotNull(
         ratingLabel?.let { Tag(it, R.drawable.ic_star, ratingDescription) },
         installsLabel?.let { Tag(it, R.drawable.ic_download_manager) },
-        sizeLabel?.let { Tag(it, R.drawable.ic_apk_install) },
+        sizeLabel?.let {
+            Tag(
+                label = it,
+                icon = R.drawable.ic_apk_install,
+                description = stringResource(R.string.details_size_description, it)
+            )
+        },
         updatedLabel?.let { Tag(it, R.drawable.ic_updates) },
         paidLabel?.let { Tag(it, R.drawable.ic_paid) },
         Tag(adsLabel, R.drawable.ic_campaign)

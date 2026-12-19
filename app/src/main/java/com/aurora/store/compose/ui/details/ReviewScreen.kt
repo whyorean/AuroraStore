@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
@@ -30,6 +31,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewWrapper
@@ -178,13 +185,25 @@ private fun FilterHeader(selected: Review.Filter, onClick: (filter: Review.Filte
     )
 
     LazyRow(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .selectableGroup(),
         contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.spacing_medium)),
         horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium))
     ) {
         items(items = filters.keys.toList(), key = { item -> item }) { filter ->
             val isSelected = selected == filter
+            val label = stringResource(filters.getValue(filter))
             FilterChip(
+                modifier = Modifier.clearAndSetSemantics {
+                    contentDescription = label
+                    role = Role.RadioButton
+                    this.selected = isSelected
+                    onClick {
+                        onClick(filter)
+                        true
+                    }
+                },
                 onClick = { onClick(filter) },
                 label = { Text(text = stringResource(filters.getValue(filter))) },
                 selected = isSelected,
@@ -192,7 +211,7 @@ private fun FilterHeader(selected: Review.Filter, onClick: (filter: Review.Filte
                     if (isSelected) {
                         Icon(
                             painter = painterResource(R.drawable.ic_check),
-                            contentDescription = stringResource(filters.getValue(filter))
+                            contentDescription = null
                         )
                     }
                 }

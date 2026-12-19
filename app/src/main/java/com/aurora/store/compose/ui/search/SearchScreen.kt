@@ -62,8 +62,16 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.collapse
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
@@ -539,11 +547,37 @@ private fun MenuFilterChip(
 ) {
     var isExpanded by rememberSaveable { mutableStateOf(false) }
     val selected = value != null
+    val clearLabel = stringResource(R.string.search_filter_clear, name)
 
     Box {
         FilterChip(
-            modifier = Modifier.semantics {
+            modifier = Modifier.clearAndSetSemantics {
+                contentDescription = name
+                role = Role.DropdownList
                 if (selected) stateDescription = value
+                onClick {
+                    isExpanded = !isExpanded
+                    true
+                }
+                if (isExpanded) {
+                    collapse {
+                        isExpanded = false
+                        true
+                    }
+                } else {
+                    expand {
+                        isExpanded = true
+                        true
+                    }
+                }
+                if (selected) {
+                    customActions = listOf(
+                        CustomAccessibilityAction(clearLabel) {
+                            onClear()
+                            true
+                        }
+                    )
+                }
             },
             selected = selected,
             onClick = { isExpanded = !isExpanded },
@@ -559,12 +593,12 @@ private fun MenuFilterChip(
                         modifier = Modifier
                             .size(FilterChipDefaults.IconSize)
                             .clickable(
-                                onClickLabel = stringResource(R.string.search_filter_clear, name),
+                                onClickLabel = clearLabel,
                                 role = Role.Button,
                                 onClick = onClear
                             ),
                         painter = painterResource(R.drawable.ic_cancel),
-                        contentDescription = stringResource(R.string.search_filter_clear, name)
+                        contentDescription = clearLabel
                     )
                 } else {
                     Icon(

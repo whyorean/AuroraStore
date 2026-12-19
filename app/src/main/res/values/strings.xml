@@ -146,6 +146,7 @@
     <!-- Rating chip on the details page: average rating, then details_reviews_count -->
     <string name="details_rating_chip"><xliff:g id="rating">%1$s</xliff:g> · <xliff:g id="reviews">%2$s</xliff:g></string>
     <string name="details_rating_description">Rated <xliff:g id="rating">%1$s</xliff:g> out of 5</string>
+    <string name="details_size_description">Download size: %1$s</string>
     <string name="details_updated_on">Updated <xliff:g id="date">%1$s</xliff:g></string>
     <string name="details_gsf_dependent">Needs Google Play services</string>
     <string name="details_more_about_app">"More about app"</string>
@@ -1034,6 +1035,7 @@
     <string name="pref_network_microg_login_desc">Sign in to Google accounts with microG instead of Google\'s sign-in page</string>
     <string name="action_view">View</string>
     <string name="details_screenshot_of">Screenshot %1$d of %2$d</string>
+    <string name="details_screenshot_position">%1$d / %2$d</string>
     <string name="language_move_up">Move up</string>
     <string name="language_move_down">Move down</string>
     <string name="language_reorder_hint">Touch and hold to drag a language. The first one is used for the app and Google Play.</string>

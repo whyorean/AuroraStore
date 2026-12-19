@@ -27,6 +27,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
@@ -50,6 +51,7 @@ import com.aurora.extensions.canWriteObbs
 import com.aurora.extensions.requiresObbDir
 import com.aurora.store.R
 import com.aurora.store.compose.composable.InsufficientStorageDialog
+import com.aurora.store.compose.composable.LocalScrollToTop
 import com.aurora.store.compose.composable.PermissionUpdateWarningDialog
 import com.aurora.store.compose.composable.TooltipIconButton
 import com.aurora.store.compose.composable.TopAppBar
@@ -82,6 +84,7 @@ import com.aurora.store.viewmodel.all.UpdatesViewModel
 import com.aurora.store.viewmodel.commons.MoreViewModel
 import com.aurora.store.viewmodel.notifications.NotificationsViewModel
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.launch
 
 // The permission screen leaves out those the running Android version doesn't have
@@ -125,6 +128,9 @@ fun MainScreen(
         )
     ) {
         MainTab.entries.size
+    }
+    val scrollToTop = remember {
+        MainTab.entries.associateWith { MutableSharedFlow<Unit>(extraBufferCapacity = 1) }
     }
 
     var showMoreSheet by rememberSaveable { mutableStateOf(false) }
@@ -336,7 +342,11 @@ fun MainScreen(
                     NavigationBarItem(
                         selected = pagerState.currentPage == index,
                         onClick = {
-                            coroutineScope.launch { pagerState.animateScrollToPage(index) }
+                            if (pagerState.currentPage == index) {
+                                scrollToTop.getValue(tab).tryEmit(Unit)
+                            } else {
+                                coroutineScope.launch { pagerState.animateScrollToPage(index) }
+                            }
                         },
                         icon = {
                             if (tab == MainTab.UPDATES && updateCount > 0) {
@@ -402,66 +412,70 @@ fun MainScreen(
                             if (page == pagerState.currentPage) Modifier else Modifier.hiddenTab()
                         )
                 ) {
-                    when (MainTab.entries[page]) {
-                        MainTab.APPS -> AppsGamesScreen(
-                            pageType = 0,
-                            onNavigateTo = onNavigateTo
-                        )
-                        MainTab.GAMES -> AppsGamesScreen(
-                            pageType = 1,
-                            onNavigateTo = ::handleNavigation
-                        )
-                        MainTab.UPDATES -> {
-                            UpdatesScreen(
-                                viewModel = updatesViewModel,
-                                onNavigateTo = ::handleNavigation,
-                                onRequestUpdate = { update ->
-                                    requestUpdate(UpdateRequest(update))
-                                },
-                                onRequestUpdateAll = { requested ->
-                                    val refusals = updatesViewModel.refusals.value
-                                    val (refused, selectedUpdates) = requested.partition {
-                                        it.refusalIn(refusals) != null
-                                    }
-                                    val skipped = mutableListOf<String>()
-                                    if (refused.isNotEmpty()) {
-                                        skipped += resources.getQuantityString(
-                                            R.plurals.updates_skipped_refused,
-                                            refused.size,
-                                            refused.size
-                                        )
-                                    }
-                                    val needsObb = selectedUpdates.any {
-                                        it.fileList.requiresObbDir()
-                                    }
-                                    if (needsObb && !context.canWriteObbs()) {
-                                        onNavigateTo(
-                                            Destination.PermissionRationale(obbPermissions)
-                                        )
-                                    } else {
-                                        val (heldBack, toUpdate) = selectedUpdates.partition {
-                                            warnPermissions && it.newPermissions.isNotEmpty()
+                    CompositionLocalProvider(
+                        LocalScrollToTop provides scrollToTop.getValue(MainTab.entries[page])
+                    ) {
+                        when (MainTab.entries[page]) {
+                            MainTab.APPS -> AppsGamesScreen(
+                                pageType = 0,
+                                onNavigateTo = onNavigateTo
+                            )
+                            MainTab.GAMES -> AppsGamesScreen(
+                                pageType = 1,
+                                onNavigateTo = ::handleNavigation
+                            )
+                            MainTab.UPDATES -> {
+                                UpdatesScreen(
+                                    viewModel = updatesViewModel,
+                                    onNavigateTo = ::handleNavigation,
+                                    onRequestUpdate = { update ->
+                                        requestUpdate(UpdateRequest(update))
+                                    },
+                                    onRequestUpdateAll = { requested ->
+                                        val refusals = updatesViewModel.refusals.value
+                                        val (refused, selectedUpdates) = requested.partition {
+                                            it.refusalIn(refusals) != null
                                         }
-                                        if (heldBack.isNotEmpty()) {
+                                        val skipped = mutableListOf<String>()
+                                        if (refused.isNotEmpty()) {
                                             skipped += resources.getQuantityString(
-                                                R.plurals.updates_skipped_new_permissions,
-                                                heldBack.size,
-                                                heldBack.size
+                                                R.plurals.updates_skipped_refused,
+                                                refused.size,
+                                                refused.size
                                             )
                                         }
-                                        updatesViewModel.downloadAll(toUpdate)
-                                    }
-                                    if (skipped.isNotEmpty()) {
-                                        messenger.show(skipped.joinToString("\n"))
-                                    }
-                                },
-                                onCancelUpdate = ::cancelUpdate,
-                                onCancelAll = { packageNames ->
-                                    packageNames.forEach { checkingJobs.remove(it)?.cancel() }
-                                    updatesViewModel.cancelDownloads(packageNames)
-                                },
-                                checkingPackages = checkingJobs.keys
-                            )
+                                        val needsObb = selectedUpdates.any {
+                                            it.fileList.requiresObbDir()
+                                        }
+                                        if (needsObb && !context.canWriteObbs()) {
+                                            onNavigateTo(
+                                                Destination.PermissionRationale(obbPermissions)
+                                            )
+                                        } else {
+                                            val (heldBack, toUpdate) = selectedUpdates.partition {
+                                                warnPermissions && it.newPermissions.isNotEmpty()
+                                            }
+                                            if (heldBack.isNotEmpty()) {
+                                                skipped += resources.getQuantityString(
+                                                    R.plurals.updates_skipped_new_permissions,
+                                                    heldBack.size,
+                                                    heldBack.size
+                                                )
+                                            }
+                                            updatesViewModel.downloadAll(toUpdate)
+                                        }
+                                        if (skipped.isNotEmpty()) {
+                                            messenger.show(skipped.joinToString("\n"))
+                                        }
+                                    },
+                                    onCancelUpdate = ::cancelUpdate,
+                                    onCancelAll = { packageNames ->
+                                        packageNames.forEach { checkingJobs.remove(it)?.cancel() }
+                                        updatesViewModel.cancelDownloads(packageNames)
+                                    },
+                                    checkingPackages = checkingJobs.keys
+                                )
+                            }
                         }
                     }
                 }
