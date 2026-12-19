@@ -70,7 +70,7 @@ class AppInstaller @Inject constructor(
             "com.aurora.store.data.installer.AppInstaller.EXTRA_MAIN_PACKAGE_NAME"
 
         fun getCurrentInstaller(context: Context): Installer =
-            Installer.entries[Preferences.getInteger(context, PREFERENCE_INSTALLER_ID)]
+            Installer.fromId(Preferences.getInteger(context, PREFERENCE_INSTALLER_ID))
 
         fun getInstallerInfo(installer: Installer): InstallerInfo = when (installer) {
             Installer.SESSION -> SessionInstaller.installerInfo

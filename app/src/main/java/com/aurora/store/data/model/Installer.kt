@@ -16,5 +16,9 @@ enum class Installer {
     AM,
     SHIZUKU,
     MICROG,
-    DHIZUKU
+    DHIZUKU;
+
+    companion object {
+        fun fromId(id: Int): Installer = entries.getOrElse(id) { SESSION }
+    }
 }

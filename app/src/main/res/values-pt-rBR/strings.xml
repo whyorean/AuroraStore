@@ -235,7 +235,7 @@
     <string name="session_good">Tudo certo.</string>
     <string name="session_login_failed_google">Não foi possível se conectar pelo Google</string>
     <string name="session_verifying">Verificando a sessão</string>
-    <string name="session_scrapped">A ultima sessão foi descartada</string>
+    <string name="session_scrapped">A última sessão foi descartada</string>
     <string name="permissions_denied">Permissões necessárias foram negadas. As permita para continuar a ação</string>
     <plurals name="notification_updates_available">
         <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> atualização disponível</item>

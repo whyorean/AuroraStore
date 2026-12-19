@@ -14,14 +14,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.Placeholder
 import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.unit.LayoutDirection
 import com.aurora.store.R
 import com.aurora.store.util.PackageUtil
 
@@ -41,18 +39,16 @@ fun VersionChangeText(
         PackageUtil.getInstalledVersionName(context, packageName),
         PackageUtil.getInstalledVersionCode(context, packageName)
     )
-    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-
     Text(
         modifier = modifier,
         style = style,
         color = color,
         text = buildAnnotatedString {
-            append(if (isRtl) updateVersion else localVersion)
+            append(localVersion)
             append(" ")
             appendInlineContent("iconId", "[arrow]")
             append(" ")
-            append(if (isRtl) localVersion else updateVersion)
+            append(updateVersion)
         },
         inlineContent = mapOf(
             "iconId" to InlineTextContent(

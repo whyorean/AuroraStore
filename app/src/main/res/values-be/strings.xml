@@ -179,7 +179,7 @@
     <string name="add_dispenser_error">Памылковы URL-адрас</string>
     <string name="toast_fav_import_success">Абранае імпартавана!</string>
     <string name="toast_fav_export_success">Абранае экспартавана!</string>
-    <string name="export_app_summary">Пачакайце... Адбываецца экспартаванне файла</string>
+    <string name="export_app_summary">Пачакайце… Адбываецца экспартаванне файла</string>
     <string name="action_logout_confirmation_message">Вы сапраўды хочаце выйсці?</string>
     <string name="export_app_title">Праграма экспарту файлаў</string>
     <string name="action_update_all">Абнавіць усе</string>

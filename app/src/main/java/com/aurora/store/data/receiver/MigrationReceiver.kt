@@ -94,13 +94,13 @@ class MigrationReceiver : BroadcastReceiver() {
 
             // 68 -> 69
             if (currentVersion == 3) {
-                val updateMode = UpdateMode.entries[
+                val updateMode = UpdateMode.fromOrdinal(
                     Preferences.getInteger(
                         context,
                         PREFERENCE_UPDATES_AUTO,
                         UpdateMode.DISABLED.ordinal
                     )
-                ]
+                )
 
                 if (updateMode != UpdateMode.DISABLED) {
                     runCatching {

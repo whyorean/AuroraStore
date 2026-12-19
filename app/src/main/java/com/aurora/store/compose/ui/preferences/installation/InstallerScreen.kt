@@ -56,7 +56,7 @@ fun InstallerScreen(viewModel: InstallerViewModel = hiltViewModel()) {
 
     ScreenContent(
         snackBarHostState = snackBarHostState,
-        currentInstaller = Installer.entries[currentInstallerId],
+        currentInstaller = Installer.fromId(currentInstallerId),
         availableInstallers = availableInstallers,
         onInstallerSelected = { installer -> viewModel.save(installer) }
     )

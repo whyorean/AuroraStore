@@ -126,7 +126,7 @@ class UpdateWorker @AssistedInject constructor(
         val authResult = super.doWork()
 
         Log.i(TAG, "Checking for app updates")
-        val updateMode = UpdateMode.entries[
+        val updateMode = UpdateMode.fromOrdinal(
             inputData.getInt(
                 UpdateHelper.UPDATE_MODE,
                 Preferences.getInteger(
@@ -135,7 +135,7 @@ class UpdateWorker @AssistedInject constructor(
                     UpdateMode.CHECK_AND_INSTALL.ordinal
                 )
             )
-        ]
+        )
 
         if (updateMode == UpdateMode.DISABLED || !AccountProvider.isLoggedIn(context)) {
             Log.i(TAG, "Updates are disabled, bailing out!")

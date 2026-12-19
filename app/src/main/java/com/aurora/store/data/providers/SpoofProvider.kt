@@ -71,7 +71,7 @@ class SpoofProvider @Inject constructor(
     val deviceProperties: Properties
         get() {
             val currentProperties = if (isDeviceSpoofEnabled) {
-                spoofDeviceProperties
+                spoofDeviceProperties ?: nativeDeviceProperties
             } else {
                 nativeDeviceProperties
             }
@@ -203,6 +203,11 @@ class SpoofProvider @Inject constructor(
      * failing.
      */
     private fun readApplied(): Applied {
+        if (isDeviceSpoofEnabled && spoofDeviceProperties == null) {
+            Log.e(TAG, "Active device spoof can't be read, disabling it")
+            removeSpoofDeviceProperties()
+            context.toast(R.string.toast_spoof_device_invalid)
+        }
         var properties = deviceProperties
         val profile = parseProfile(properties) ?: run {
             if (isDeviceSpoofEnabled) {
@@ -232,10 +237,15 @@ class SpoofProvider @Inject constructor(
             .setRegion(Preferences.getString(context, LOCALE_SPOOF_COUNTRY))
             .build()
 
-    private val spoofDeviceProperties: Properties
-        get() = json.decodeFromString<Properties>(
-            Preferences.getString(context, DEVICE_SPOOF_PROPERTIES)
-        )
+    private val spoofDeviceProperties: Properties?
+        get() = try {
+            json.decodeFromString<Properties>(
+                Preferences.getString(context, DEVICE_SPOOF_PROPERTIES)
+            )
+        } catch (exception: IllegalArgumentException) {
+            Log.e(TAG, "Stored device spoof can't be decoded", exception)
+            null
+        }
 
     fun setSpoofDeviceProperties(properties: Properties) {
         Preferences.putBoolean(context, DEVICE_SPOOF_ENABLED, true)
@@ -251,14 +261,13 @@ class SpoofProvider @Inject constructor(
         val vendingVersionIndex = Preferences.getInteger(context, PREFERENCE_VENDING_VERSION)
         if (vendingVersionIndex > 0) {
             val resources = context.resources
-            val versionCodes = resources.getStringArray(R.array.pref_vending_version_codes)
-            val versionStrings = resources.getStringArray(R.array.pref_vending_version)
+            val versionCode = resources.getStringArray(R.array.pref_vending_version_codes)
+                .getOrNull(vendingVersionIndex) ?: return
+            val versionString = resources.getStringArray(R.array.pref_vending_version)
+                .getOrNull(vendingVersionIndex) ?: return
 
-            currentProperties.setProperty("Vending.version", versionCodes[vendingVersionIndex])
-            currentProperties.setProperty(
-                "Vending.versionString",
-                versionStrings[vendingVersionIndex]
-            )
+            currentProperties.setProperty("Vending.version", versionCode)
+            currentProperties.setProperty("Vending.versionString", versionString)
         }
     }
 
