@@ -71,6 +71,9 @@ abstract class BaseInstallerStatusReceiver : BroadcastReceiver() {
             } else {
                 reportedStatus
             }
+            if (status != PackageInstaller.STATUS_PENDING_USER_ACTION) {
+                InstallerBase.confirmationDone(sessionId)
+            }
 
             // If package was successfully installed, exit after notifying user and doing cleanup
             if (status == PackageInstaller.STATUS_SUCCESS) {
@@ -145,7 +148,7 @@ abstract class BaseInstallerStatusReceiver : BroadcastReceiver() {
         )
     }
 
-    internal fun promptUser(context: Context, intent: Intent) {
+    internal fun promptUser(context: Context, intent: Intent, sessionId: Int = -1) {
         runOnUiThread {
             val launchIntent = IntentCompat.getParcelableExtra(
                 intent,
@@ -161,6 +164,8 @@ abstract class BaseInstallerStatusReceiver : BroadcastReceiver() {
             launchIntent.putExtra(Intent.EXTRA_NOT_UNKNOWN_SOURCE, true)
             launchIntent.putExtra(Intent.EXTRA_INSTALLER_PACKAGE_NAME, context.packageName)
             launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            // Kept for a repeat request, which shows it again instead of committing again
+            if (sessionId != -1) InstallerBase.awaitConfirmation(sessionId, launchIntent)
 
             if (!AuroraApp.isForeground) {
                 Log.i(TAG, "Aurora is backgrounded, notifying instead of prompting")
@@ -183,7 +188,7 @@ abstract class BaseInstallerStatusReceiver : BroadcastReceiver() {
     }
 
     open fun doAppropriatePrompt(context: Context, intent: Intent, sessionId: Int) {
-        promptUser(context, intent)
+        promptUser(context, intent, sessionId)
     }
 
     open fun postStatus(status: Int, packageName: String, extra: String?, context: Context) {

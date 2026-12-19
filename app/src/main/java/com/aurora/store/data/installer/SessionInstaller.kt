@@ -94,6 +94,7 @@ class SessionInstaller @Inject constructor(
 
         override fun onFinished(sessionId: Int, success: Boolean) {
             committedSessions.remove(sessionId)
+            InstallerBase.confirmationDone(sessionId)
 
             val abandoned = synchronized(queueLock) {
                 val sessionSet =
@@ -145,11 +146,25 @@ class SessionInstaller @Inject constructor(
     override fun install(download: Download) {
         super.install(download)
 
-        val alreadyQueued = synchronized(queueLock) {
-            findQueued(download.packageName)?.also { commitInstall(it.first()) }
+        val repeat = synchronized(queueLock) {
+            findQueued(download.packageName)?.first()?.let { head ->
+                val action = repeatInstallAction(
+                    headCommitted = head.sessionId in committedSessions,
+                    awaitsConfirmation = InstallerBase.confirmationFor(head.sessionId) != null
+                )
+                if (action == RepeatInstallAction.COMMIT) commitInstall(head)
+                head to action
+            }
         }
-        if (alreadyQueued != null) {
-            Log.i(TAG, "${download.packageName} already queued")
+        if (repeat != null) {
+            val (head, action) = repeat
+            Log.i(TAG, "${download.packageName} already queued ($action)")
+            if (action != RepeatInstallAction.COMMIT) removeFromInstallQueue(head.packageName)
+            if (action == RepeatInstallAction.SHOW_CONFIRMATION) {
+                InstallerBase.confirmationFor(head.sessionId)?.let { confirm ->
+                    startInstallActivity(head.packageName, download.displayName, confirm)
+                }
+            }
             return
         }
 
@@ -218,6 +233,7 @@ class SessionInstaller @Inject constructor(
                 markSessionCancelled(it.sessionId)
                 runCatching { packageInstaller.abandonSession(it.sessionId) }
                 committedSessions.remove(it.sessionId)
+                InstallerBase.confirmationDone(it.sessionId)
             }
             enqueuedSessions.remove(sessionSet)
         }
@@ -388,4 +404,19 @@ class SessionInstaller @Inject constructor(
             fun fromCode(code: Int): ServiceResultCode? = entries.find { it.code == code }
         }
     }
+}
+
+internal enum class RepeatInstallAction { COMMIT, SHOW_CONFIRMATION, NOTHING }
+
+/**
+ * Committing a queued session again makes the system dispatch it twice (a second
+ * confirmation, or "Can't install app" for the loser): reshow or leave it instead.
+ */
+internal fun repeatInstallAction(
+    headCommitted: Boolean,
+    awaitsConfirmation: Boolean
+): RepeatInstallAction = when {
+    !headCommitted -> RepeatInstallAction.COMMIT
+    awaitsConfirmation -> RepeatInstallAction.SHOW_CONFIRMATION
+    else -> RepeatInstallAction.NOTHING
 }

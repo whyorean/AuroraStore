@@ -28,7 +28,7 @@ private fun isAppInDarkTheme(): Boolean = MaterialTheme.colorScheme.surface.lumi
  */
 val warningColor: Color
     @Composable @ReadOnlyComposable
-    get() = if (isAppInDarkTheme()) Color(0xFFFFB74D) else Color(0xFFFF7600)
+    get() = if (isAppInDarkTheme()) Color(0xFFFFB74D) else Color(0xFFB85000)
 
 /**
  * Green used to flag positive/success states. Lightened in dark theme for adequate contrast.

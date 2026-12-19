@@ -24,6 +24,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -176,6 +177,7 @@ private fun Item(label: String, enabled: Boolean = true, onClick: () -> Unit) {
             .fillMaxWidth()
             .padding(horizontal = dimensionResource(R.dimen.spacing_xsmall))
             .clip(RoundedCornerShape(dimensionResource(R.dimen.radius_medium)))
+            .minimumInteractiveComponentSize()
             .clickable(enabled = enabled, onClick = onClick)
             .padding(
                 horizontal = dimensionResource(R.dimen.spacing_medium),

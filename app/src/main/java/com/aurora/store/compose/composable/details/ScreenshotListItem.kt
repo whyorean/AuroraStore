@@ -30,9 +30,14 @@ import com.aurora.store.compose.preview.ThemePreviewProvider
  * Composable to display a screenshot of an app
  * @param modifier The modifier to be applied to the composable
  * @param url URL of the screenshot
+ * @param contentDescription what TalkBack reads for it
  */
 @Composable
-fun ScreenshotListItem(modifier: Modifier = Modifier, url: String) {
+fun ScreenshotListItem(
+    modifier: Modifier = Modifier,
+    url: String,
+    contentDescription: String? = null
+) {
     // See https://coil-kt.github.io/coil/compose/#rememberasyncimagepainter
     val sizeResolver = rememberConstraintsSizeResolver()
     val painter = rememberAsyncImagePainter(
@@ -50,7 +55,7 @@ fun ScreenshotListItem(modifier: Modifier = Modifier, url: String) {
 
     Image(
         painter = painter,
-        contentDescription = null,
+        contentDescription = contentDescription,
         contentScale = ContentScale.Fit,
         modifier = modifier
             .shimmer(state is AsyncImagePainter.State.Loading)

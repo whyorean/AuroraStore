@@ -27,6 +27,7 @@ import com.aurora.gplayapi.model.Category
 import com.aurora.gplayapi.model.TopChart
 import com.aurora.store.R
 import com.aurora.store.compose.composable.SectionHeader
+import com.aurora.store.compose.composable.StaticChip
 
 @Composable
 fun PlayListing(
@@ -108,9 +109,9 @@ private fun ListingChip(
     leadingIcon: (@Composable () -> Unit)? = null,
     onClick: (() -> Unit)?
 ) {
+    if (onClick == null) return StaticChip(label = label, leadingIcon = leadingIcon)
     AssistChip(
-        onClick = { onClick?.invoke() },
-        enabled = true,
+        onClick = onClick,
         label = { Text(text = label, style = MaterialTheme.typography.bodySmall) },
         leadingIcon = leadingIcon
     )

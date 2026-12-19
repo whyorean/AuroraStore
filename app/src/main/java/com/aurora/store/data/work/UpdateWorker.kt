@@ -261,7 +261,8 @@ class UpdateWorker @AssistedInject constructor(
                 Preferences.PREFERENCE_FILTER_INSTALLERS
             )
             val filteredPackages = if (isAuroraOnlyFilterEnabled) {
-                packages.filter { CertUtil.isAuroraStoreApp(context, it.packageName) }
+                val isAuroraStoreApp = CertUtil.auroraStoreAppFilter(context)
+                packages.filter { isAuroraStoreApp(it.packageName) }
             } else {
                 packages.filterNot { pkg ->
                     if (isFDroidFilterEnabled && CertUtil.isFDroidApp(context, pkg.packageName)) {

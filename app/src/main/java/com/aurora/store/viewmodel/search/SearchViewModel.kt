@@ -31,6 +31,7 @@ import com.aurora.store.data.providers.AuthProvider
 import com.aurora.store.viewmodel.LatestRequest
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -94,6 +95,7 @@ class SearchViewModel @Inject constructor(
 
     private fun resultsFor(query: String): Flow<PagingData<App>> {
         var cursor: BundleCursor? = null
+        var lane = SearchLane.WEB
 
         fun StreamBundle.flatApps(): List<App> =
             clusters.flatMap { it.apps }.distinctBy { app -> app.packageName }
@@ -101,8 +103,17 @@ class SearchViewModel @Inject constructor(
         return manualPager { page ->
             val items = try {
                 val bundle = when (page) {
-                    1 -> webPlayClient.search.results(query)
-                    else -> cursor?.let { webPlayClient.search.next(query, it) }
+                    1 -> firstSearchPage(
+                        web = { webPlayClient.search.results(query) },
+                        account = { playClient.search.results(query) }
+                    ).also { lane = it.lane }.bundle
+
+                    else -> cursor?.let {
+                        when (lane) {
+                            SearchLane.WEB -> webPlayClient.search.next(query, it)
+                            SearchLane.ACCOUNT -> playClient.search.next(query, it)
+                        }
+                    }
                 }
                 cursor = bundle?.next
                 val apps = bundle?.flatApps() ?: emptyList()
@@ -145,5 +156,45 @@ class SearchViewModel @Inject constructor(
 
     companion object {
         private val PACKAGE_NAME = Regex("^[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+$")
+    }
+}
+
+internal enum class SearchLane { WEB, ACCOUNT }
+
+internal data class FirstSearchPage(val bundle: StreamBundle, val lane: SearchLane)
+
+/**
+ * The web search answers first. When it finds nothing the account search is asked once:
+ * a web reply that no longer parses also comes back empty. If the account search fails,
+ * the web's empty page stands, as a fallback must not sign anyone out.
+ */
+internal suspend fun firstSearchPage(
+    web: suspend () -> StreamBundle,
+    account: suspend () -> StreamBundle
+): FirstSearchPage {
+    val fromWeb = web()
+    if (fromWeb.clusters.any {
+            it.apps.isNotEmpty()
+        }
+    ) {
+        return FirstSearchPage(fromWeb, SearchLane.WEB)
+    }
+
+    val fromAccount = try {
+        account()
+    } catch (exception: CancellationException) {
+        throw exception
+    } catch (exception: Exception) {
+        Log.i(TAG, "Web search found nothing; the account search failed too", exception)
+        return FirstSearchPage(fromWeb, SearchLane.WEB)
+    }
+
+    val found = fromAccount.clusters.sumOf { it.apps.size }
+    return if (found > 0) {
+        Log.w(TAG, "Web search found nothing; the account search found $found apps")
+        FirstSearchPage(fromAccount, SearchLane.ACCOUNT)
+    } else {
+        Log.i(TAG, "No results from either search")
+        FirstSearchPage(fromWeb, SearchLane.WEB)
     }
 }

@@ -6,6 +6,7 @@
 package com.aurora.store.util
 
 import android.content.Context
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.util.Base64
@@ -47,18 +48,71 @@ object CertUtil {
         context.packageManager.getUpdateOwnerPackageNameCompat(packageName) ==
             PACKAGE_NAME_APP_GALLERY
 
-    fun isAuroraStoreApp(context: Context, packageName: String): Boolean {
-        val owner = context.packageManager.getUpdateOwnerPackageNameCompat(packageName)
-            ?: return false
-        // Root and Shizuku installs claim Play as installer, so Play alone proves nothing
-        if (owner == PACKAGE_NAME_PLAY_STORE) {
-            return AppInstaller.isPlayAttributedInstall(context, packageName)
+    fun auroraStoreAppFilter(context: Context): (String) -> Boolean {
+        val auroraInstallers = AppInstaller.getAvailableInstallersInfo(context, rootAccess = false)
+            .flatMap { it.installerPackageNames }
+            .toSet()
+        val googlePlayPresent = hasGooglePlayStore(context)
+        return { packageName ->
+            try {
+                isAuroraOwned(
+                    owner = context.packageManager.getUpdateOwnerPackageNameCompat(packageName),
+                    isSystemApp = context.packageManager.getApplicationInfo(packageName, 0)
+                        .flags and ApplicationInfo.FLAG_SYSTEM != 0,
+                    auroraInstallers = auroraInstallers,
+                    googlePlayPresent = googlePlayPresent,
+                    playAttributed = AppInstaller.isPlayAttributedInstall(context, packageName),
+                    dhizukuAttributed = AppInstaller.isDhizukuAttributedInstall(
+                        context,
+                        packageName
+                    )
+                )
+            } catch (_: PackageManager.NameNotFoundException) {
+                false
+            }
         }
+    }
+
+    /**
+     * Whether the Play package here is Google's Play Store and can install. microG's companion
+     * takes the same package name (and may fake Google's signature), so it is told apart by its
+     * install activity and its request to fake a signature.
+     */
+    private fun hasGooglePlayStore(context: Context): Boolean = try {
+        val packageInfo = getPackageInfo(
+            context,
+            PACKAGE_NAME_PLAY_STORE,
+            PackageManager.GET_PERMISSIONS
+        )
+        val fakesSignature = packageInfo.requestedPermissions
+            ?.contains("android.permission.FAKE_PACKAGE_SIGNATURE") == true
+        packageInfo.applicationInfo?.enabled == true &&
+            !fakesSignature &&
+            !PackageUtil.hasMicroGCompanion(context)
+    } catch (_: Exception) {
+        false
+    }
+
+    internal fun isAuroraOwned(
+        owner: String?,
+        isSystemApp: Boolean,
+        auroraInstallers: Set<String>,
+        googlePlayPresent: Boolean,
+        playAttributed: Boolean,
+        dhizukuAttributed: Boolean
+    ): Boolean = when {
+        // No installer: an adb install, or its installer was uninstalled, as with every app
+        // Aurora installed once Aurora is reinstalled. Not filtered, unless it came with the OS.
+        owner == null -> !isSystemApp
+        // Root and Shizuku installs claim Play as installer, so Play alone proves nothing while
+        // Google Play is here. Without it, Play as owner is Aurora's microG installer (microG's
+        // companion takes Play's name), or a Root/Shizuku install from before Aurora kept a
+        // record.
+        owner == PACKAGE_NAME_PLAY_STORE -> playAttributed || !googlePlayPresent
         // Dhizuku is the installer for all of its clients, so only Aurora's own record counts
-        if (AppInstaller.isDhizukuAttributedInstall(context, packageName)) return true
-        if (owner == DhizukuInstaller.DHIZUKU_PACKAGE_NAME) return false
-        return AppInstaller.getAvailableInstallersInfo(context, rootAccess = false)
-            .any { owner in it.installerPackageNames }
+        dhizukuAttributed -> true
+        owner == DhizukuInstaller.DHIZUKU_PACKAGE_NAME -> false
+        else -> owner in auroraInstallers
     }
 
     fun getEncodedCertificateHashes(context: Context, packageName: String): List<String> = try {

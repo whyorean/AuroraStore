@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewWrapper
@@ -45,12 +46,20 @@ fun Screenshots(screenshots: List<Artwork>, onNavigateToScreenshot: (index: Int)
         horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
     ) {
         items(items = distinctScreenshots, key = { artwork -> artwork.url }) { artwork ->
+            val index = distinctScreenshots.indexOf(artwork)
             ScreenshotListItem(
                 modifier = Modifier
                     .height(dimensionResource(R.dimen.screenshot_height))
                     .clip(RoundedCornerShape(dimensionResource(R.dimen.radius_small)))
-                    .clickable { onNavigateToScreenshot(distinctScreenshots.indexOf(artwork)) },
-                url = "${artwork.url}=rw-w480-v1-e15"
+                    .clickable(onClickLabel = stringResource(R.string.action_view)) {
+                        onNavigateToScreenshot(index)
+                    },
+                url = "${artwork.url}=rw-w480-v1-e15",
+                contentDescription = stringResource(
+                    R.string.details_screenshot_of,
+                    index + 1,
+                    distinctScreenshots.size
+                )
             )
         }
     }

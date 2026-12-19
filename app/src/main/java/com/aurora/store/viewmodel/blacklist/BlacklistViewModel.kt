@@ -99,8 +99,13 @@ class BlacklistViewModel @Inject constructor(
     private fun fetchApps() {
         viewModelScope.launch(Dispatchers.IO) {
             try {
+                val isAuroraStoreApp = if (isAuroraOnlyFilterEnabled) {
+                    CertUtil.auroraStoreAppFilter(context)
+                } else {
+                    null
+                }
                 val items = PackageUtil.getAllValidPackages(context)
-                    .mapNotNull { it.toBlacklistAppItem() }
+                    .mapNotNull { it.toBlacklistAppItem(isAuroraStoreApp) }
                 packages.value = items
                 _installers.value = items.mapNotNull { it.installer }
                     .toSet()
@@ -113,7 +118,9 @@ class BlacklistViewModel @Inject constructor(
         }
     }
 
-    private fun PackageInfo.toBlacklistAppItem(): BlacklistAppItem? {
+    private fun PackageInfo.toBlacklistAppItem(
+        isAuroraStoreApp: ((String) -> Boolean)?
+    ): BlacklistAppItem? {
         val icon = PackageUtil.getIconForPackage(context, packageName) ?: return null
         val appInfo = applicationInfo!!
         return BlacklistAppItem(
@@ -122,7 +129,7 @@ class BlacklistViewModel @Inject constructor(
             versionName = versionName ?: "",
             versionCode = PackageInfoCompat.getLongVersionCode(this),
             icon = icon,
-            isFiltered = isFiltered(this),
+            isFiltered = isFiltered(this, isAuroraStoreApp),
             firstInstallTime = firstInstallTime,
             lastUpdateTime = lastUpdateTime,
             sizeBytes = runCatching { File(appInfo.sourceDir).length() }.getOrDefault(0L),
@@ -148,13 +155,13 @@ class BlacklistViewModel @Inject constructor(
         packageName
     }
 
-    private fun isFiltered(packageInfo: PackageInfo): Boolean = when {
+    private fun isFiltered(
+        packageInfo: PackageInfo,
+        isAuroraStoreApp: ((String) -> Boolean)?
+    ): Boolean = when {
         !isExtendedUpdateEnabled && !packageInfo.applicationInfo!!.enabled -> true
 
-        isAuroraOnlyFilterEnabled -> !CertUtil.isAuroraStoreApp(
-            context,
-            packageInfo.packageName
-        )
+        isAuroraStoreApp != null -> !isAuroraStoreApp(packageInfo.packageName)
 
         isFDroidFilterEnabled -> CertUtil.isFDroidApp(context, packageInfo.packageName)
 

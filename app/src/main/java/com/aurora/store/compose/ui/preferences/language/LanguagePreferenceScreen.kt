@@ -46,6 +46,9 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.zIndex
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -160,8 +163,30 @@ fun LanguagePreferenceScreen(
                 }) { index, locale ->
                     val key = keyOf(locale)
                     val isDragged = draggedKey == key
+                    val moveUp = stringResource(R.string.language_move_up)
+                    val moveDown = stringResource(R.string.language_move_down)
                     ListItem(
                         modifier = Modifier
+                            .semantics {
+                                customActions = buildList {
+                                    if (index > 0) {
+                                        add(
+                                            CustomAccessibilityAction(moveUp) {
+                                                viewModel.move(index, index - 1)
+                                                true
+                                            }
+                                        )
+                                    }
+                                    if (index < languages.lastIndex) {
+                                        add(
+                                            CustomAccessibilityAction(moveDown) {
+                                                viewModel.move(index, index + 1)
+                                                true
+                                            }
+                                        )
+                                    }
+                                }
+                            }
                             .zIndex(if (isDragged) 1f else 0f)
                             .graphicsLayer { translationY = if (isDragged) dragOffset else 0f }
                             .pointerInput(key) {

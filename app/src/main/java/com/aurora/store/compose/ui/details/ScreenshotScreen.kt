@@ -86,7 +86,12 @@ private fun ScreenContent(
             val artwork = screenshots[page]
             ScreenshotListItem(
                 modifier = Modifier.fillMaxSize(),
-                url = "${artwork.url}=rw-w${displayMetrics.widthPixels}-v1-e15"
+                url = "${artwork.url}=rw-w${displayMetrics.widthPixels}-v1-e15",
+                contentDescription = stringResource(
+                    R.string.details_screenshot_of,
+                    page + 1,
+                    screenshots.size
+                )
             )
         }
     }

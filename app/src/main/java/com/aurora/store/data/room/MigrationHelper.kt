@@ -11,6 +11,9 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 
 /**
  * A helper class for doing migrations for the [AuroraDatabase].
+ *
+ * A migration that fails logs and rethrows: swallowed, Room would only fail later on its schema
+ * check, with an error that hides the cause.
  * @see [RoomModule]
  */
 object MigrationHelper {
@@ -79,6 +82,25 @@ object MigrationHelper {
         override fun migrate(db: SupportSQLiteDatabase) = migrateFrom16To17(db)
     }
 
+    val ALL_MIGRATIONS: Array<Migration> = arrayOf(
+        MIGRATION_1_2,
+        MIGRATION_2_3,
+        MIGRATION_3_4,
+        MIGRATION_4_5,
+        MIGRATION_5_6,
+        MIGRATION_6_7,
+        MIGRATION_7_8,
+        MIGRATION_8_9,
+        MIGRATION_9_10,
+        MIGRATION_10_11,
+        MIGRATION_11_12,
+        MIGRATION_12_13,
+        MIGRATION_13_14,
+        MIGRATION_14_15,
+        MIGRATION_15_16,
+        MIGRATION_16_17
+    )
+
     private const val TAG = "MigrationHelper"
 
     private fun migrateFrom1To2(database: SupportSQLiteDatabase) {
@@ -90,6 +112,7 @@ object MigrationHelper {
             database.setTransactionSuccessful()
         } catch (exception: Exception) {
             Log.e(TAG, "Failed while migrating from database version 1 to 2", exception)
+            throw exception
         } finally {
             database.endTransaction()
         }
@@ -104,6 +127,7 @@ object MigrationHelper {
             database.setTransactionSuccessful()
         } catch (exception: Exception) {
             Log.e(TAG, "Failed while migrating from database version 2 to 3", exception)
+            throw exception
         } finally {
             database.endTransaction()
         }
@@ -123,6 +147,7 @@ object MigrationHelper {
             database.setTransactionSuccessful()
         } catch (exception: Exception) {
             Log.e(TAG, "Failed while migrating from database version 3 to 4", exception)
+            throw exception
         } finally {
             database.endTransaction()
         }
@@ -140,6 +165,7 @@ object MigrationHelper {
             database.setTransactionSuccessful()
         } catch (exception: Exception) {
             Log.e(TAG, "Failed while migrating from database version 4 to 5", exception)
+            throw exception
         } finally {
             database.endTransaction()
         }
@@ -157,6 +183,7 @@ object MigrationHelper {
             database.setTransactionSuccessful()
         } catch (exception: Exception) {
             Log.e(TAG, "Failed while migrating from database version 5 to 6", exception)
+            throw exception
         } finally {
             database.endTransaction()
         }
@@ -175,6 +202,7 @@ object MigrationHelper {
             database.setTransactionSuccessful()
         } catch (exception: Exception) {
             Log.e(TAG, "Failed while migrating from database version 6 to 7", exception)
+            throw exception
         } finally {
             database.endTransaction()
         }
@@ -196,6 +224,7 @@ object MigrationHelper {
             database.setTransactionSuccessful()
         } catch (exception: Exception) {
             Log.e(TAG, "Failed while migrating from database version 7 to 8", exception)
+            throw exception
         } finally {
             database.endTransaction()
         }
@@ -226,6 +255,7 @@ object MigrationHelper {
             database.setTransactionSuccessful()
         } catch (exception: Exception) {
             Log.e(TAG, "Failed while migrating from database version 8 to 9", exception)
+            throw exception
         } finally {
             database.endTransaction()
         }
@@ -270,6 +300,7 @@ object MigrationHelper {
             database.setTransactionSuccessful()
         } catch (exception: Exception) {
             Log.e(TAG, "Failed while migrating from database version 9 to 10", exception)
+            throw exception
         } finally {
             database.endTransaction()
         }
@@ -293,6 +324,7 @@ object MigrationHelper {
             database.setTransactionSuccessful()
         } catch (exception: Exception) {
             Log.e(TAG, "Failed while migrating from database version 10 to 11", exception)
+            throw exception
         } finally {
             database.endTransaction()
         }
@@ -318,6 +350,7 @@ object MigrationHelper {
             database.setTransactionSuccessful()
         } catch (exception: Exception) {
             Log.e(TAG, "Failed while migrating from database version 11 to 12", exception)
+            throw exception
         } finally {
             database.endTransaction()
         }
@@ -344,6 +377,7 @@ object MigrationHelper {
             database.setTransactionSuccessful()
         } catch (exception: Exception) {
             Log.e(TAG, "Failed while migrating from database version 12 to 13", exception)
+            throw exception
         } finally {
             database.endTransaction()
         }
@@ -362,6 +396,7 @@ object MigrationHelper {
             database.setTransactionSuccessful()
         } catch (exception: Exception) {
             Log.e(TAG, "Failed while migrating from database version 13 to 14", exception)
+            throw exception
         } finally {
             database.endTransaction()
         }
@@ -376,6 +411,7 @@ object MigrationHelper {
             database.setTransactionSuccessful()
         } catch (exception: Exception) {
             Log.e(TAG, "Failed while migrating from database version 14 to 15", exception)
+            throw exception
         } finally {
             database.endTransaction()
         }
@@ -388,6 +424,7 @@ object MigrationHelper {
             database.setTransactionSuccessful()
         } catch (exception: Exception) {
             Log.e(TAG, "Failed while migrating from database version 15 to 16", exception)
+            throw exception
         } finally {
             database.endTransaction()
         }
@@ -402,6 +439,7 @@ object MigrationHelper {
             database.setTransactionSuccessful()
         } catch (exception: Exception) {
             Log.e(TAG, "Failed while migrating from database version 16 to 17", exception)
+            throw exception
         } finally {
             database.endTransaction()
         }

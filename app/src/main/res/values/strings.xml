@@ -811,6 +811,10 @@
     <string name="set">Set</string>
     <string name="disable">Disable</string>
     <string name="toast_proxy_disabled">Proxy disabled successfully</string>
+    <string name="action_view">View</string>
+    <string name="details_screenshot_of">Screenshot %1$d of %2$d</string>
+    <string name="language_move_up">Move up</string>
+    <string name="language_move_down">Move down</string>
     <string name="login_proxy_warning_title">Sign-in skips your proxy</string>
     <string name="login_proxy_warning">Google\'s sign-in page can\'t use Aurora Store\'s proxy, so Google will see your IP address. Anonymous sign-in goes through the proxy.</string>
     <string name="pref_network_proxy_desc">View and manage proxy configuration</string>

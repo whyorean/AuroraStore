@@ -5,10 +5,9 @@
 
 package com.aurora.store.compose.composable.app
 
-import androidx.compose.material3.FilterChip
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
@@ -17,6 +16,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import com.aurora.store.R
+import com.aurora.store.compose.composable.StaticChip
 import com.aurora.store.compose.preview.ThemePreviewProvider
 
 /**
@@ -24,21 +24,20 @@ import com.aurora.store.compose.preview.ThemePreviewProvider
  * @param modifier The modifier to be applied to the composable
  * @param label Label of the tag
  * @param painter Painter to draw the icon
- * @param onClick Callback when this composable is clicked
  */
 @Composable
-fun TagListItem(
-    modifier: Modifier = Modifier,
-    label: String,
-    painter: Painter,
-    onClick: () -> Unit = {}
-) {
-    FilterChip(
+fun TagListItem(modifier: Modifier = Modifier, label: String, painter: Painter) {
+    StaticChip(
         modifier = modifier,
-        onClick = onClick,
-        label = { Text(text = label, style = MaterialTheme.typography.bodySmall) },
-        leadingIcon = { Icon(painter = painter, contentDescription = label) },
-        selected = true
+        label = label,
+        filled = true,
+        leadingIcon = {
+            Icon(
+                modifier = Modifier.size(FilterChipDefaults.IconSize),
+                painter = painter,
+                contentDescription = null
+            )
+        }
     )
 }
 

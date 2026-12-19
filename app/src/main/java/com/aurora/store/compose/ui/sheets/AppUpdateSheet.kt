@@ -31,6 +31,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -270,6 +271,7 @@ private fun Item(label: String, onClick: () -> Unit) {
             .fillMaxWidth()
             .padding(horizontal = dimensionResource(R.dimen.spacing_xsmall))
             .clip(RoundedCornerShape(dimensionResource(R.dimen.radius_medium)))
+            .minimumInteractiveComponentSize()
             .clickable(onClick = onClick)
             .padding(
                 horizontal = dimensionResource(R.dimen.spacing_medium),
@@ -294,6 +296,7 @@ private fun AccountAccordion(
             .fillMaxWidth()
             .padding(horizontal = dimensionResource(R.dimen.spacing_xsmall))
             .clip(RoundedCornerShape(dimensionResource(R.dimen.radius_medium)))
+            .minimumInteractiveComponentSize()
             .clickable(onClick = onToggle)
             .padding(
                 horizontal = dimensionResource(R.dimen.spacing_medium),
@@ -358,6 +361,7 @@ private fun AccountAccordion(
                     style = MaterialTheme.typography.bodyLarge,
                     modifier = Modifier
                         .fillMaxWidth()
+                        .minimumInteractiveComponentSize()
                         .clickable { onSelect(account) }
                         .padding(
                             horizontal = dimensionResource(R.dimen.spacing_large),

@@ -37,6 +37,18 @@ abstract class InstallerBase(private val context: Context) : IInstaller {
 
         fun isSessionCancelled(sessionId: Int): Boolean = sessionId in cancelledSessions
 
+        private val pendingConfirmations: MutableMap<Int, Intent> = ConcurrentHashMap()
+
+        fun awaitConfirmation(sessionId: Int, confirmIntent: Intent) {
+            pendingConfirmations[sessionId] = confirmIntent
+        }
+
+        fun confirmationFor(sessionId: Int): Intent? = pendingConfirmations[sessionId]
+
+        fun confirmationDone(sessionId: Int) {
+            pendingConfirmations.remove(sessionId)
+        }
+
         fun notifyInstallation(context: Context, displayName: String, packageName: String) {
             NotificationUtil.notifyInstalled(context, displayName, packageName)
         }
