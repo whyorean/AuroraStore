@@ -120,7 +120,6 @@
     <string name="action_join">Придружи се</string>
     <string name="action_installing">Инсталирање</string>
     <string name="action_install">Инсталирај</string>
-    <string name="action_ignore">Игнориши</string>
     <string name="action_granted">Одобрено</string>
     <string name="action_grant">Одобри</string>
     <string name="action_finish">Заврши</string>
@@ -352,7 +351,6 @@
     <string name="no_apps_available">Нема доступних апликација</string>
     <string name="pref_network_microg_login_title">Користи microG за пријављивање на налоге</string>
     <string name="pref_network_microg_login_desc">Аутентификација коришћењем microG при пријављивању на Google налоге за једноставнији ток пријављивања</string>
-    <string name="pref_network_proxy_desc">Прегледајте и управљајте конфигурацијом проксија</string>
     <string name="pref_updates_restrictions_desc">Конфигуришите ограничења уређаја за аутоматска ажурирања.</string>
     <string name="pref_updates_restrictions_metered">Само на мрежама са ограничењем</string>
     <string name="pref_updates_restrictions_idle">Када је уређај у стању мировања</string>

@@ -31,7 +31,6 @@
     <string name="action_finish">ສຳເລັດ</string>
     <string name="action_grant">ອະນຸຍາດ</string>
     <string name="action_granted">ອະນຸຍາດແລ້ວ</string>
-    <string name="action_ignore">ລະເລີຍ</string>
     <string name="action_install">ຕິດຕັ້ງ</string>
     <string name="action_install_microG">ຕິດຕັ້ງ microG Bundle</string>
     <string name="action_installing">ກຳລັງຕິດຕັ້ງ</string>
@@ -349,7 +348,6 @@
     <string name="permissions_required">ຕ້ອງມີການອະນຸຍາດ</string>
     <string name="pref_network_microg_login_title">ໃຊ້ microG ເພື່ອເຂົ້າສູ່ລະບົບບັນຊີ</string>
     <string name="pref_network_microg_login_desc">ໃຊ້ microG ໃນການຢືນຢັນຕົວຕົນເມື່ອເຂົ້າສູ່ລະບົບ Google ເພື່ອໃຫ້ຂັ້ນຕອນງ່າຍຂຶ້ນ</string>
-    <string name="pref_network_proxy_desc">ເບິ່ງ ແລະ ຈັດການການຕັ້ງຄ່າ Proxy</string>
     <string name="pref_updates_restrictions_title">ຂໍ້ຈຳກັດການອັບເດດອັດຕະໂນມັດ</string>
     <string name="pref_updates_restrictions_desc">ຕັ້ງຄ່າຂໍ້ຈຳກັດຂອງອຸປະກອນສຳລັບການອັບເດດອັດຕະໂນມັດ</string>
     <string name="pref_updates_restrictions_metered">ສະເພາະເຄືອຂ່າຍທີ່ບໍ່ຈຳກັດປະລິມານຂໍ້ມູນ (Wi-Fi)</string>

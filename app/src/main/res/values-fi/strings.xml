@@ -108,7 +108,6 @@
     <string name="action_join">Liity</string>
     <string name="action_installing">Asennetaan</string>
     <string name="action_install">Asenna</string>
-    <string name="action_ignore">Sivuuta</string>
     <string name="action_granted">Myönnetty</string>
     <string name="action_grant">Myönnä</string>
     <string name="action_finish">Suorita loppuun</string>
@@ -316,7 +315,6 @@
     <string name="no_apps_available">Sovelluksia ei saatavilla</string>
     <string name="pref_network_microg_login_title">Käytä microG:tä tileihin sisäänkirjautumiseen</string>
     <string name="pref_network_microg_login_desc">Todenna käyttäen microG:tä Googlen palveluihin sisäänkirjauduttaessa prosessin yksinkertaistamiseksi</string>
-    <string name="pref_network_proxy_desc">Katsele ja hallitse välityspalvelinasetuksia</string>
     <string name="pref_updates_restrictions_title">Automaattisten päivitysten rajoitukset</string>
     <string name="pref_updates_restrictions_desc">Muokkaa rajoituksia automaattisille päivityksille</string>
     <string name="pref_updates_restrictions_metered">Vain maksuttomissa verkoissa</string>

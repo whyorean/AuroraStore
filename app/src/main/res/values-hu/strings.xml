@@ -29,7 +29,6 @@
     <string name="action_join">Csatlakozás</string>
     <string name="action_installing">Telepítés alatt</string>
     <string name="action_install">Telepítés</string>
-    <string name="action_ignore">Elutasítás</string>
     <string name="action_granted">Megadva</string>
     <string name="action_grant">Megadás</string>
     <string name="action_finish">Kész</string>
@@ -316,7 +315,6 @@
     <string name="details_compatibility_title">Kompatibilitás</string>
     <string name="pref_network_microg_login_title">Használja a microG-t a fiókba való bejelentkezéshez</string>
     <string name="verification_failed">A letöltött fájlok ellenőrzése sikertelen</string>
-    <string name="pref_network_proxy_desc">Proxy konfiguráció megtekintése és kezelése</string>
     <string name="pref_updates_restrictions_title">Automatikus frissítések korlátozásai</string>
     <string name="pref_updates_restrictions_desc">Eszközkorlátozások beállítása az automatikus frissítésekhez</string>
     <string name="pref_updates_restrictions_metered">Csak nem mért hálózatokon</string>

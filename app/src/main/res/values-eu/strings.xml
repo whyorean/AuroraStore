@@ -119,7 +119,6 @@
     <string name="action_join">Bat egin</string>
     <string name="action_installing">Instalatzen</string>
     <string name="action_install">Instalatu</string>
-    <string name="action_ignore">Ez ikusiarena egin</string>
     <string name="action_granted">Onartuta</string>
     <string name="action_grant">Onartu</string>
     <string name="action_finish">Bukatu</string>
@@ -316,7 +315,6 @@
     <string name="no_apps_available">Aplikazio eskuragarririk ez</string>
     <string name="pref_network_microg_login_title">Erabili microG kontuetara sartzeko</string>
     <string name="pref_network_microg_login_desc">Autentifikatu microG erabiliz Google-ko kontuetan saioa hasteko, saioa hasteko fluxu errazagoa izateko</string>
-    <string name="pref_network_proxy_desc">Ikusi eta kudeatu proxy konfigurazioa</string>
     <string name="pref_updates_restrictions_title">Eguneratze automatikoen murrizketak</string>
     <string name="pref_updates_restrictions_desc">Konfiguratu gailuaren murrizketak eguneratze automatizatuetarako</string>
     <string name="pref_updates_restrictions_battery">Bateria gutxi dagoenean</string>

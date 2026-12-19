@@ -101,7 +101,6 @@
     <string name="action_join">参加する</string>
     <string name="action_installing">インストール中</string>
     <string name="action_install">インストール</string>
-    <string name="action_ignore">無視</string>
     <string name="action_granted">付与済み</string>
     <string name="action_grant">付与</string>
     <string name="action_finish">完了</string>
@@ -355,7 +354,6 @@
     <string name="permission_required">権限が必要です</string>
     <string name="permissions_required">権限が必要です</string>
     <string name="pref_network_microg_login_title">アカウントのログインにmicroGを使用する</string>
-    <string name="pref_network_proxy_desc">プロキシ構成の表示と管理</string>
     <string name="pref_updates_restrictions_desc">自動アップデートのためにデバイス制限を設定する</string>
     <string name="pref_updates_restrictions_metered">定額制ネットワークのみ</string>
     <string name="pref_updates_restrictions_idle">デバイスがアイドル時の場合のみ</string>

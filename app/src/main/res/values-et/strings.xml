@@ -6,7 +6,6 @@
     <string name="action_search">Otsi</string>
     <string name="details_paid">Tasuline</string>
     <string name="action_blacklist_add">Lisa keeluloendisse</string>
-    <string name="action_ignore">Eira</string>
     <string name="action_install">Paigalda</string>
     <string name="action_home_screen">Lisa avakuvale</string>
     <string name="about_wiki_title">Viki</string>
@@ -245,7 +244,6 @@
     <string name="details_compatibility_status_unsupported">Toetuseta: ei tööta</string>
     <string name="details_compatibility_status_unknown">Teadmata: pole veel kontrollitud</string>
     <string name="pref_network_microg_login_title">Kasuta kontodele sisselogimiseks microG-d</string>
-    <string name="pref_network_proxy_desc">Vaata ja halda puhverserveri seadistust</string>
     <string name="pref_updates_restrictions_title">Automaatsete uuenduste piirangud</string>
     <string name="pref_updates_restrictions_desc">Seadista automaatsete uuenduste jaoks seadme piirangud</string>
     <string name="pref_updates_restrictions_idle">Kui seade on jõudeolekus</string>

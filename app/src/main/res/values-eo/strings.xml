@@ -13,7 +13,6 @@
     <string name="details_description">Priskribo</string>
     <string name="details_dev_address">Adreso</string>
     <string name="details_dev_email">Retadreso</string>
-    <string name="action_ignore">Ignori</string>
     <string name="action_granted">Rajtigita</string>
     <string name="action_grant">Rajtigi</string>
     <string name="action_finish">Fini</string>

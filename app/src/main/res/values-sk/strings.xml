@@ -200,7 +200,6 @@
     <string name="session_good">Všetko je v poriadku.</string>
     <string name="pref_updates_auto">Automatické aktualizácie</string>
     <string name="manual_download_hint">Zadajte kód verzie, ktorú chcete stiahnuť</string>
-    <string name="action_ignore">Ignorovať</string>
     <string name="action_install">Inštalovať</string>
     <string name="action_grant">Udeliť</string>
     <string name="action_granted">Udelené</string>
@@ -320,7 +319,6 @@
     <string name="no_apps_available">Nie sú k dispozícii žiadne aplikácie</string>
     <string name="pref_network_microg_login_title">Na prihlásenie do účtov použite microG</string>
     <string name="pref_network_microg_login_desc">Pri prihlasovaní do účtov Google sa overte pomocou microG, čím si zjednodušíte prihlasovací proces</string>
-    <string name="pref_network_proxy_desc">Zobrazenie a správa konfigurácie servera proxy</string>
     <string name="pref_updates_restrictions_metered">Len v nemeraných sieťach</string>
     <string name="pref_updates_restrictions_idle">Keď je zariadenie nečinné</string>
     <string name="pref_updates_restrictions_desc">Nakonfigurovať obmedzenia zariadenia pre automatické aktualizácie</string>

@@ -26,7 +26,6 @@
     <string name="action_finish">Завяршыць</string>
     <string name="action_grant">Дазволіць</string>
     <string name="action_granted">Дазволена</string>
-    <string name="action_ignore">Ігнараваць</string>
     <string name="action_join">Далучыцца</string>
     <string name="action_later">Пазней</string>
     <string name="action_leave">Выйсці</string>
@@ -303,7 +302,6 @@
     <string name="pref_network_microg_login_desc">Прайдзіце аўтэнтыфікацыю з дапамогай microG пры ўваходзе ва ўліковыя запісы Google, каб спрасціць працэс уваходу</string>
     <string name="details_compatibility_gms_required_subtitle">Магчыма, што спатрэбіцца ўсталяваць прапрыетарную бібліятэку Google або свабодную рэалізацыю, такую як microG.</string>
     <string name="toast_black_export_success">Чорны спіс экспартаваны!</string>
-    <string name="pref_network_proxy_desc">Прагляд і кіраванне наладамі проксі</string>
     <string name="pref_updates_restrictions_metered">Толькі ў сетках з безлімітным трафікам</string>
     <string name="pref_updates_restrictions_title">Абмежаванні па аўтаматычным абнаўленням</string>
     <string name="details_compatibility_gms_required_title">Патрабуюцца Google Play Services</string>

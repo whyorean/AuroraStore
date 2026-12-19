@@ -93,7 +93,6 @@
     <string name="action_finish">Get started</string>
     <string name="action_grant">"Grant"</string>
     <string name="action_granted">"Granted"</string>
-    <string name="action_ignore">"Ignore"</string>
     <string name="action_install">"Install"</string>
     <string name="action_install_all">"Install all"</string>
     <string name="action_install_microG">"Install microG Bundle"</string>
@@ -289,7 +288,7 @@
     <string name="pref_about_summary">Version <xliff:g id="version">%1$s</xliff:g></string>
     <string name="pref_device_profile_summary">Google Play decides which apps to offer based on your device. Choose another device to see the apps it gets.</string>
     <string name="app_lock_title">App lock</string>
-    <string name="app_lock_summary">Require biometric or screen-lock authentication to open Aurora Store.</string>
+    <string name="app_lock_summary">Ask for your fingerprint, face or screen lock when you open Aurora Store.</string>
     <string name="app_lock_no_credential">Set up a screen lock (PIN, pattern, password or biometric) on your device first.</string>
     <string name="app_lock_locked_message">Authentication is required to access Aurora Store</string>
     <string name="app_lock_unlock">Unlock</string>
@@ -358,8 +357,12 @@
     <string name="pref_install_mode_microg">microG</string>
     <string name="pref_vending_version_title">Google Play version</string>
     <string name="pref_vending_version_device">Default (from device config)</string>
+    <string name="pref_vending_version_named">Google Play <xliff:g id="version">%1$s</xliff:g></string>
+    <string name="pref_vending_version_default_desc">The version your device profile reports. Leave it on Default unless you know an app needs another.</string>
     <string name="pref_network_proxy_url">"Proxy URL"</string>
-    <string name="pref_network_proxy_url_message">Enter an http:// or socks5:// proxy URL to send the app\'s traffic through it. Google\'s sign-in page does not use the proxy.</string>
+    <string name="pref_network_proxy_url_message">Enter an http:// or socks5:// proxy URL to send the app\'s traffic through it. Google\'s sign-in page does not use the proxy. Aurora Store restarts to apply a change.</string>
+    <string name="pref_network_proxy_address">Proxy address</string>
+    <string name="pref_network_proxy_off">Off</string>
     <string name="pref_ui_title">"Appearance"</string>
     <string name="pref_ui_no_for_you">Show For you</string>
     <string name="pref_ui_no_for_you_desc">Show the For you tab on Apps and Games</string>
@@ -369,7 +372,7 @@
     <string name="pref_updates_warn_trackers_desc">When you tap Update on an app, lists the trackers its new version adds. Tracker data from Exodus Privacy.</string>
     <string name="pref_updates_warn_permissions">Ask before installing updates that add permissions</string>
     <string name="pref_updates_warn_permissions_desc">Updates that add permissions are never installed automatically, and Update all skips them until you review them.</string>
-    <string name="pref_self_update">"Self-update"</string>
+    <string name="pref_self_update">Aurora Store updates</string>
     <string name="pref_self_update_desc">"Offer new Aurora Store builds in the Updates tab."</string>
     <string name="pref_source_filters_title">Apps from other sources</string>
     <string name="pref_source_filters_desc_all">"Skip every app not installed by Aurora Store"</string>
@@ -483,7 +486,7 @@
     <string name="title_languages">Language</string>
     <string name="language_selected">Your languages</string>
     <string name="language_primary">Primary · app and Google Play language</string>
-    <string name="language_secondary">Extra language files</string>
+    <string name="language_secondary">Also downloaded with apps</string>
     <string name="language_add">Add a language</string>
     <string name="language_remove">Remove language</string>
     <string name="language_search_hint">Search language or region</string>
@@ -507,16 +510,19 @@
     <string name="google_login_signing_in">Signing in…</string>
     <string name="google_login_load_failed">Couldn\'t load Google\'s sign-in page. Check your connection, then try again.</string>
     <string name="google_login_timeout">Google didn\'t respond in time. Sign in again.</string>
-    <string name="toast_export_success">Device config exported</string>
+    <string name="toast_export_success">Exported this device\'s config</string>
     <string name="toast_export_failed">Could not export device config</string>
     <string name="toast_import_success">Device config imported</string>
+    <string name="toast_spoof_imported">Imported <xliff:g id="device">%1$s</xliff:g></string>
+    <string name="spoof_menu_import">Import a device config</string>
+    <string name="spoof_menu_export">Export this device\'s config</string>
     <string name="toast_import_failed">"Could not import device config"</string>
     <string name="toast_spoof_import_invalid">"Invalid device config, missing or malformed fields"</string>
     <string name="toast_spoof_device_invalid">"Active device spoof is invalid, reverted to default"</string>
     <string name="toast_proxy_invalid">Use scheme://host:port, such as socks5://127.0.0.1:9050</string>
     <string name="app_updater_service_notif_title">Downloading apps</string>
     <string name="app_updater_service_notif_text">Aurora Store is working in the background.</string>
-    <string name="updates_self_header">Self-update</string>
+    <string name="updates_self_header">Aurora Store update</string>
     <string name="updates_self_desc">A newer build of Aurora Store is available</string>
     <string name="updates_incompatible_header">Incompatible updates</string>
     <string name="updates_incompatible_desc">These system app updates cannot be installed on this OS</string>
@@ -677,6 +683,8 @@
     <string name="microg_installer_open_settings">Open microG settings</string>
     <string name="microg_settings_unavailable">Couldn\'t open microG settings. Open microG from your app list instead.</string>
     <string name="microg_installer_use">Use microG</string>
+    <string name="microg_install_anyway">Install app anyway</string>
+    <string name="microg_install_anyway_warning">Without microG, this app may not work or may keep asking for Google Play services.</string>
     <string name="am_installer_subtitle">Installs through App Manager, an open-source package manager</string>
     <string name="am_installer_desc">Needs App Manager. With MIUI optimizations on, App Manager needs ADB or root mode.</string>
     <string name="shizuku_installer_subtitle">Installs silently with ADB or root access, through Shizuku</string>
@@ -845,8 +853,8 @@
     <string name="authentication_required_update_check">Sign in with Google to check for updates.</string>
 
     <!-- SpoofFragment -->
-    <string name="default_spoof">Default</string>
-    <string name="available_spoof">Available</string>
+    <string name="default_spoof">This device</string>
+    <string name="available_spoof">Other devices</string>
 
     <!-- BlacklistFragment -->
     <string name="header_blacklist_selected">Hidden</string>
@@ -962,9 +970,9 @@
     <string name="details_screenshot_of">Screenshot %1$d of %2$d</string>
     <string name="language_move_up">Move up</string>
     <string name="language_move_down">Move down</string>
+    <string name="language_reorder_hint">Touch and hold to drag a language. The first one is used for the app and Google Play.</string>
     <string name="login_proxy_warning_title">Sign-in skips your proxy</string>
     <string name="login_proxy_warning">Google\'s sign-in page can\'t use Aurora Store\'s proxy, so Google will see your IP address. Anonymous sign-in goes through the proxy.</string>
-    <string name="pref_network_proxy_desc">View and manage proxy configuration</string>
     <string name="pref_network_proxy_url_hint" translatable="false">protocol://user:password@host:port</string>
 
     <!-- UpdatesPreferences -->
@@ -973,6 +981,10 @@
     <string name="pref_updates_restrictions_metered">Only on unmetered networks</string>
     <string name="pref_updates_restrictions_idle">Only when the device is idle</string>
     <string name="pref_updates_restrictions_battery">Only when the battery is not low</string>
+    <string name="pref_updates_restrictions_metered_short">Unmetered network</string>
+    <string name="pref_updates_restrictions_idle_short">Device idle</string>
+    <string name="pref_updates_restrictions_battery_short">Battery not low</string>
+    <string name="pref_updates_restrictions_none">Any time</string>
     <string name="pref_updates_limit_battery">Battery optimization is on, so Aurora Store can only notify you about updates. Tap to let it run in the background.</string>
     <string name="pref_updates_limit_installer">The selected installer asks before every install, so Aurora Store notifies you about updates instead.</string>
     <string name="pref_updates_limit_owned">Apps installed or last updated by another store still ask before updating. Aurora Store notifies you about those.</string>

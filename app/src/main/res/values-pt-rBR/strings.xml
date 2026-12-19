@@ -110,7 +110,6 @@
     <string name="action_join">Juntar-se</string>
     <string name="action_installing">Instalando</string>
     <string name="action_install">Instalar</string>
-    <string name="action_ignore">Ignorar</string>
     <string name="action_granted">Permitido</string>
     <string name="action_grant">Permitir</string>
     <string name="action_finish">Concluir</string>
@@ -318,7 +317,6 @@
     <string name="no_apps_available">Não há apps disponíveis</string>
     <string name="pref_network_microg_login_title">Utilizar o microG para conectar-se às contas</string>
     <string name="pref_network_microg_login_desc">Autentique-se usando o microG ao se conectar às contas do Google para um fluxo de login mais simples</string>
-    <string name="pref_network_proxy_desc">Visualize e gerencie a configuração de proxy</string>
     <string name="pref_updates_restrictions_title">Restrições das atualizações automáticas</string>
     <string name="pref_updates_restrictions_desc">Configure as restrições do dispositivo para as atualizações automáticas</string>
     <string name="pref_updates_restrictions_metered">Somente em redes ilimitadas</string>

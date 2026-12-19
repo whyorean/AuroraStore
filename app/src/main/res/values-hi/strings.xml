@@ -30,7 +30,6 @@
     <string name="action_join">जुड़ें</string>
     <string name="action_installing">इंस्टॉल हो रहा</string>
     <string name="action_install">इंस्टॉल करें</string>
-    <string name="action_ignore">नजरअंदाज करें</string>
     <string name="action_granted">अनुमति दी गयी</string>
     <string name="action_grant">अनुमति दें</string>
     <string name="action_finish">समाप्त</string>
@@ -298,7 +297,6 @@
     <string name="details_compatibility_gms_required_subtitle">आपको गूगल का सांपत्तिक कोड-संग्रह या माइक्रो-जी जैसा एक फॉस पुनर्कार्यान्वयन संस्थापित करना पड़ सकता है।</string>
     <string name="toast_black_export_failed">काली सूची निर्यात करने में असफल!</string>
     <string name="toast_black_export_success">काली सूची निर्यात की गयी!</string>
-    <string name="pref_network_proxy_desc">प्रॉक्सी कॉन्फ़िगरेशन देखें और प्रबंधित करें</string>
     <string name="made_with_love">भारत में <xliff:g id="heart_emoji">%1$s</xliff:g> से निर्मित</string>
     <string name="status_unavailable">अनुपलब्ध</string>
     <string name="plexus_powered">प्लेक्षस द्वारा चालित</string>

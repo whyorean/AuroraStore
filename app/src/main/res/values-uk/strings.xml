@@ -56,7 +56,6 @@
     <string name="action_join">Приєднатися</string>
     <string name="action_installing">Установлення</string>
     <string name="action_install">Установити</string>
-    <string name="action_ignore">Знехтувати</string>
     <string name="action_grant">Надати</string>
     <string name="action_granted">Надано</string>
     <string name="action_finish">Завершити</string>
@@ -324,7 +323,6 @@
     <string name="pref_updates_restrictions_desc">Налаштування обмежень пристроїв для автоматичних оновлень</string>
     <string name="pref_updates_restrictions_metered">Лише в безлімітних мережах</string>
     <string name="pref_updates_restrictions_idle">Коли пристрій неактивний</string>
-    <string name="pref_network_proxy_desc">Перегляд та керування налаштуваннями проксі</string>
     <string name="pref_updates_restrictions_battery">Коли акумулятор не розряджений</string>
     <string name="verification_failed">Не вдалося перевірити завантажені файли</string>
     <string name="app_info_downloads">Завантаження</string>

@@ -28,7 +28,6 @@
     <string name="action_join">Pridruži se</string>
     <string name="action_installing">Instaliranje</string>
     <string name="action_install">Instaliraj</string>
-    <string name="action_ignore">Zanemari</string>
     <string name="action_granted">Odobreno</string>
     <string name="action_grant">Odobri</string>
     <string name="action_finish">Završi</string>
@@ -316,7 +315,6 @@
     <string name="details_compatibility_gms_not_required_subtitle">Ova aplikacija radi bez Googleove vlasničke biblioteke. Međutim, još uvijek može trebati druge biblioteke trećih strana da bi pravilno radila.</string>
     <string name="no_apps_available">Nema dostupnih aplikacija</string>
     <string name="pref_network_microg_login_desc">Za jednostavniju prijavu autentificiraj se pomoću microG-a prilikom prijave na Google račune</string>
-    <string name="pref_network_proxy_desc">Pogledaj i upravljaj konfiguracijom proxyja</string>
     <string name="pref_updates_restrictions_title">Ograničenja za automatska aktualiziranja</string>
     <string name="pref_updates_restrictions_desc">Konfiguriraj ograničenja uređaja za automatska aktualiziranja</string>
     <string name="pref_updates_restrictions_idle">Kad je urađaj neaktivan</string>

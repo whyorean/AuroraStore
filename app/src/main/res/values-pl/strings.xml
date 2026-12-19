@@ -37,7 +37,6 @@
     <string name="action_join">Dołącz</string>
     <string name="action_installing">Instalowanie</string>
     <string name="action_install">Zainstaluj</string>
-    <string name="action_ignore">Ignoruj</string>
     <string name="action_finish">Zakończ</string>
     <string name="action_filter_rating">Oceny</string>
     <string name="action_export">Eksportuj</string>
@@ -320,7 +319,6 @@
     <string name="no_apps_available">Brak dostępnych aplikacji</string>
     <string name="pref_network_microg_login_title">Użyj microG do logowania się na konto</string>
     <string name="pref_updates_restrictions_title">Ograniczenia automatycznych aktualizacji</string>
-    <string name="pref_network_proxy_desc">Wyświetl i zarządzaj konfiguracją serwera proxy</string>
     <string name="pref_updates_restrictions_desc">Skonfiguruj ograniczenia dla automatycznych aktualizacji</string>
     <string name="pref_updates_restrictions_metered">Tylko w sieciach bez limitu</string>
     <string name="pref_updates_restrictions_idle">Gdy urządzenie jest bezczynne</string>

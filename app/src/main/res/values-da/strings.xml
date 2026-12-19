@@ -20,7 +20,6 @@
     <string name="action_installing">Installerer</string>
     <string name="action_back">Tilbage</string>
     <string name="action_close">Luk</string>
-    <string name="action_ignore">Ignorer</string>
     <string name="action_filter_rating">Bedømmelser</string>
     <string name="action_granted">Tilladt</string>
     <string name="details_changelog">Ændringer</string>
@@ -314,7 +313,6 @@
     <string name="pref_dispenser_summary">Se og administrer token-dispensere til anonyme logins</string>
     <string name="pref_network_microg_login_title">Brug microG til at logge ind på konti</string>
     <string name="pref_network_microg_login_desc">Godkend med microG, når du logger ind på Google-konti for en enklere login-proces</string>
-    <string name="pref_network_proxy_desc">Se og administrer proxy-konfiguration</string>
     <string name="pref_updates_restrictions_metered">Kun på ubegrænsede netværk</string>
     <string name="pref_updates_restrictions_title">Restriktioner for automatiske opdateringer</string>
     <string name="pref_updates_restrictions_battery">Når batteriet ikke er lavt</string>

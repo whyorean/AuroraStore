@@ -22,7 +22,6 @@ import com.aurora.store.CategoryStash
 import com.aurora.store.R
 import com.aurora.store.compose.composable.CategoryItem
 import com.aurora.store.compose.composable.ErrorPlaceholder
-import com.aurora.store.compose.composable.RetryWhenBackOnline
 import com.aurora.store.compose.composable.ShimmerCategoryRow
 import com.aurora.store.compose.composable.ShimmerGroup
 import com.aurora.store.compose.preview.ThemePreviewProvider
@@ -39,9 +38,6 @@ internal fun CategoriesContent(
     val state by viewModel.liveData.observeAsState()
 
     LaunchedEffect(categoryType) {
-        viewModel.getCategoryList(categoryType)
-    }
-    RetryWhenBackOnline(failed = state is ViewState.Error) {
         viewModel.getCategoryList(categoryType)
     }
 

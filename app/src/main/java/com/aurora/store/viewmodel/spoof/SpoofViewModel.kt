@@ -73,7 +73,12 @@ class SpoofViewModel @Inject constructor(
                 DeviceRegistry.parse(file.name, properties)
 
                 _availableDevices.value = spoofProvider.availableSpoofDeviceProperties
-                context.toast(R.string.toast_import_success)
+                val name = properties.getProperty("UserReadableName")
+                if (name.isNullOrBlank()) {
+                    context.toast(R.string.toast_import_success)
+                } else {
+                    context.toast(context.getString(R.string.toast_spoof_imported, name))
+                }
             } catch (exception: IllegalArgumentException) {
                 Log.e(TAG, "Rejected invalid device config", exception)
                 file.delete()

@@ -19,7 +19,6 @@
     <string name="action_blacklist_add">Dodaj na črni seznam</string>
     <string name="action_grant">Dodeli</string>
     <string name="action_granted">Dodeljeno</string>
-    <string name="action_ignore">Ignoriraj</string>
     <string name="action_install">Namesti</string>
     <string name="action_join">Pridruži</string>
     <string name="action_later">Kasneje</string>
@@ -320,7 +319,6 @@
     <string name="details_compatibility_gms_required_subtitle">Morda boste morali namestiti Googlovo lastniško knjižnico ali FOSS izvedbo, kot je microG.</string>
     <string name="details_compatibility_gms_not_required_title">Deluje brez storitev Google Play</string>
     <string name="details_compatibility_microg">S projektom microG</string>
-    <string name="pref_network_proxy_desc">Preglej in upravljaj nastavitev posrednika</string>
     <string name="pref_updates_restrictions_title">Omejitve samodejnih posodobitev</string>
     <string name="pref_updates_restrictions_desc">Nastavi omejitve naprave za samodejne posodobitve.</string>
     <string name="pref_updates_restrictions_metered">Samo na nemerjenih omrežjih</string>

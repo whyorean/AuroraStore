@@ -144,7 +144,6 @@
     <string name="action_join">Katıl</string>
     <string name="action_installing">Kuruluyor</string>
     <string name="action_install">Yükle</string>
-    <string name="action_ignore">Yoksay</string>
     <string name="action_granted">İzin verildi</string>
     <string name="action_grant">İzin ver</string>
     <string name="action_finish">Bitir</string>
@@ -320,7 +319,6 @@
     <string name="pref_updates_restrictions_metered">Yalnızca ölçülmeyen ağlarda</string>
     <string name="pref_updates_restrictions_idle">Aygıt boştayken</string>
     <string name="pref_updates_restrictions_battery">Pil gücü düşük değilken</string>
-    <string name="pref_network_proxy_desc">Vekil yapılandırmasını göster ve yönet</string>
     <string name="pref_updates_restrictions_title">Kendiliğinden güncelleme kısıtları</string>
     <string name="pref_updates_restrictions_desc">Kendiliğinden güncellemeler için aygıt kısıtlarını yapılandır</string>
     <string name="app_info_downloads">İndirme</string>

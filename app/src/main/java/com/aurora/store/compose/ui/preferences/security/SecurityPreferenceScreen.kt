@@ -5,6 +5,8 @@
 
 package com.aurora.store.compose.ui.preferences.security
 
+import android.content.Intent
+import android.provider.Settings
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -30,6 +32,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -39,11 +42,12 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.aurora.Constants.URL_POLICY
 import com.aurora.extensions.browse
-import com.aurora.extensions.toast
 import com.aurora.store.R
 import com.aurora.store.compose.composable.PreferenceHeader
 import com.aurora.store.compose.composable.SwitchListItem
 import com.aurora.store.compose.composable.TopAppBar
+import com.aurora.store.compose.composition.LocalMessenger
+import com.aurora.store.compose.composition.MessengerHost
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.compose.ui.commons.ForceRestartDialog
 import com.aurora.store.compose.ui.preferences.SingleChoiceDialog
@@ -88,6 +92,8 @@ private fun ScreenContent(
     onDeleteProxyUrl: () -> Unit = {}
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
+    val messenger = LocalMessenger.current
     var appLockEnabled by remember {
         mutableStateOf(Preferences.getBoolean(context, PREFERENCE_APP_LOCK_ENABLED, false))
     }
@@ -102,7 +108,15 @@ private fun ScreenContent(
     fun setAppLock(enabled: Boolean) {
         // Refuse to enable the lock when the device has no biometric or screen-lock to fall back on
         if (enabled && !AppLockAuthenticator.canAuthenticate(context)) {
-            context.toast(R.string.app_lock_no_credential)
+            messenger.show(
+                message = resources.getString(R.string.app_lock_no_credential),
+                actionLabel = resources.getString(R.string.app_lock_set_screen_lock),
+                onAction = {
+                    runCatching {
+                        context.startActivity(Intent(Settings.ACTION_SECURITY_SETTINGS))
+                    }
+                }
+            )
             return
         }
         appLockEnabled = enabled
@@ -180,6 +194,7 @@ private fun ScreenContent(
     }
 
     Scaffold(
+        snackbarHost = { MessengerHost() },
         topBar = { TopAppBar(title = stringResource(R.string.title_privacy_security)) }
     ) { paddingValues ->
         LazyColumn(
@@ -221,7 +236,7 @@ private fun ScreenContent(
                     modifier = Modifier.clickable { showProxyDialog = true },
                     headlineContent = { Text(stringResource(R.string.pref_network_proxy_url)) },
                     supportingContent = {
-                        Text(proxyLabel ?: stringResource(R.string.pref_network_proxy_desc))
+                        Text(proxyLabel ?: stringResource(R.string.pref_network_proxy_off))
                     }
                 )
             }
@@ -270,7 +285,8 @@ private fun ProxyURLDialog(
                         url = it
                         isInvalid = false
                     },
-                    label = { Text(stringResource(R.string.pref_network_proxy_url_hint)) },
+                    label = { Text(stringResource(R.string.pref_network_proxy_address)) },
+                    placeholder = { Text(stringResource(R.string.pref_network_proxy_url_hint)) },
                     isError = isInvalid,
                     supportingText = if (isInvalid) {
                         { Text(stringResource(R.string.toast_proxy_invalid)) }

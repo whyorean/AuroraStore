@@ -11,7 +11,6 @@
     <string name="action_join">Войти</string>
     <string name="action_installing">Установка</string>
     <string name="action_install">Установить</string>
-    <string name="action_ignore">Игнорировать</string>
     <string name="action_grant">Выдать</string>
     <string name="action_granted">Выдано</string>
     <string name="action_finish">Готово</string>
@@ -320,7 +319,6 @@
     <string name="no_apps_available">Нет доступных приложений</string>
     <string name="pref_network_microg_login_title">Использовать microG для входа в профили</string>
     <string name="pref_network_microg_login_desc">Аутентифицировать через microG при входе в профиль Google для упрощенного процесса входа</string>
-    <string name="pref_network_proxy_desc">Просмотр и управление конфигурацией прокси</string>
     <string name="pref_updates_restrictions_title">Ограничения автоматического обновления</string>
     <string name="pref_updates_restrictions_metered">Только в сетях без ограничения трафика</string>
     <string name="pref_updates_restrictions_idle">Когда устройство не используется</string>

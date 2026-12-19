@@ -156,7 +156,14 @@ fun LanguagePreferenceScreen(
 
             if (query.isBlank()) {
                 item(key = "header-selected") {
-                    SectionHeader(title = stringResource(R.string.language_selected))
+                    SectionHeader(
+                        title = stringResource(R.string.language_selected),
+                        subtitle = if (languages.size > 1) {
+                            stringResource(R.string.language_reorder_hint)
+                        } else {
+                            null
+                        }
+                    )
                 }
                 itemsIndexed(items = languages, key = { _, locale ->
                     keyOf(locale)

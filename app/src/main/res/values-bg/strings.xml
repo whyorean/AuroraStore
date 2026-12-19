@@ -27,7 +27,6 @@
     <string name="action_close">Затваряне</string>
     <string name="action_grant">Разрешаване</string>
     <string name="action_granted">Разрешено</string>
-    <string name="action_ignore">Игнориране</string>
     <string name="action_finish">Завършване</string>
     <string name="action_filter_rating">Отзиви</string>
     <string name="action_install">Инсталиране</string>

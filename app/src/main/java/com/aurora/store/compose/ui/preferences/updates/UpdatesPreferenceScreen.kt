@@ -165,6 +165,7 @@ private fun ScreenContent(
     var showAutoDialog by rememberSaveable { mutableStateOf(false) }
     var showFrequencyDialog by rememberSaveable { mutableStateOf(false) }
     var showRestrictionsDialog by rememberSaveable { mutableStateOf(false) }
+    val restrictions = remember(showRestrictionsDialog) { restrictionsSummary(context) }
 
     val installLimit = remember(autoMode, refreshKey) {
         autoInstallLimit(
@@ -354,7 +355,12 @@ private fun ScreenContent(
                             Text(stringResource(R.string.pref_updates_restrictions_title))
                         },
                         supportingContent = {
-                            Text(stringResource(R.string.pref_updates_restrictions_desc))
+                            val none = stringResource(R.string.pref_updates_restrictions_none)
+                            Text(
+                                restrictions.map { stringResource(it) }
+                                    .ifEmpty { listOf(none) }
+                                    .joinToString(" · ")
+                            )
                         }
                     )
                 }
@@ -518,6 +524,18 @@ private fun UpdatesRestrictionsDialog(onUpdateAutomatedCheck: () -> Unit, onDism
         }
     )
 }
+
+private fun restrictionsSummary(context: Context): List<Int> = listOfNotNull(
+    R.string.pref_updates_restrictions_metered_short.takeIf {
+        Preferences.getBoolean(context, PREFERENCES_UPDATES_RESTRICTIONS_METERED, true)
+    },
+    R.string.pref_updates_restrictions_idle_short.takeIf {
+        Preferences.getBoolean(context, PREFERENCES_UPDATES_RESTRICTIONS_IDLE, true)
+    },
+    R.string.pref_updates_restrictions_battery_short.takeIf {
+        Preferences.getBoolean(context, PREFERENCES_UPDATES_RESTRICTIONS_BATTERY, true)
+    }
+)
 
 private fun batteryExemptionRequest(context: Context): Intent = Intent(
     Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,

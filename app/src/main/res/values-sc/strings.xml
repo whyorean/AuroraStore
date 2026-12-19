@@ -52,7 +52,6 @@
     <string name="action_finish">Acabba</string>
     <string name="action_grant">Fruni</string>
     <string name="action_granted">Frunidu</string>
-    <string name="action_ignore">Ignora</string>
     <string name="action_install">Installa</string>
     <string name="action_install_all">Installa totu</string>
     <string name="action_install_microG">Installa su pachete de microG</string>
@@ -525,7 +524,6 @@
     <string name="installed_updated_at">Agiornada <xliff:g id="when">%1$s</xliff:g></string>
     <string name="pref_network_microg_login_title">Imprea microG pro intrare in sos contos</string>
     <string name="pref_network_microg_login_desc">Autèntica·ti cun microG cando intras in sos contos de Google, pro un\'atzessu prus fàtzile</string>
-    <string name="pref_network_proxy_desc">Abbàida e gesti sa configuratzione de su serbidore intermediàriu (proxy)</string>
     <string name="pref_updates_restrictions_title">Restritziones de sos agiornamentos automàticos</string>
     <string name="pref_updates_restrictions_desc">Cunfigura sas restritziones de su dispositivu pro sos agiornamentos automàticos</string>
     <string name="pref_updates_restrictions_metered">Petzi in retzes chene lìmite de datos</string>

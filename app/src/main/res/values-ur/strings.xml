@@ -73,7 +73,6 @@
     <string name="action_finish">ختم</string>
     <string name="action_grant">گرانٹ</string>
     <string name="action_granted">عطا</string>
-    <string name="action_ignore">نظرانداز کریں</string>
     <string name="action_install">انسٹال کریں</string>
     <string name="action_leave">چھوڑ دو</string>
     <string name="action_next">اگلا</string>
@@ -316,7 +315,6 @@
     <string name="details_compatibility_status_limited">محدود: محدود خصوصیات کے ساتھ کام کرتا ہے</string>
     <string name="details_compatibility_status_unknown">نامعلوم: ابھی تک چیک نہیں کیا گیا</string>
     <string name="pref_network_microg_login_title">اکاؤنٹس میں سائن ان کرنے کے لئے مائکروگ کا استعمال کریں</string>
-    <string name="pref_network_proxy_desc">پراکسی کنفیگریشن دیکھیں اور ان کا نظم کریں</string>
     <string name="pref_updates_restrictions_desc">خودکار تازہ کاریوں کے لئے آلہ کی پابندیوں کو تشکیل دیں۔</string>
     <string name="pref_updates_restrictions_metered">صرف بے ہودہ نیٹ ورکس پر</string>
     <string name="pref_updates_restrictions_idle">جب آلہ بیکار ہے</string>

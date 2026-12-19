@@ -49,7 +49,6 @@
     <string name="details_no_dependencies">ללא תלויות</string>
     <string name="details_paid">בתשלום</string>
     <string name="tab_top_free">המובילים בחינם</string>
-    <string name="action_ignore">התעלמות</string>
     <string name="action_grant">הענקה</string>
     <string name="menu_terms">תנאי השימוש</string>
     <string name="download_eta_calculating">מתבצע חישוב</string>
@@ -335,7 +334,6 @@
     <string name="details_compatibility_status_unknown">לא ידוע: טרם נבדק</string>
     <string name="pref_network_microg_login_title">שימוש ב-microG כדי להיכנס לחשבונות</string>
     <string name="pref_network_microg_login_desc">אימות באמצעות microG בעת כניסה לחשבונות Google לקבלת תהליך כניסה פשוט יותר</string>
-    <string name="pref_network_proxy_desc">תצוגה וניהול תצורת Proxy</string>
     <string name="pref_updates_restrictions_title">הגבלות על עדכונים אוטומטיים</string>
     <string name="pref_updates_restrictions_desc">הגדרת מגבלות למכשיר בשביל עדכונים אוטומטיים</string>
     <string name="pref_updates_restrictions_metered">ברשתות לא מוגבלות בלבד</string>

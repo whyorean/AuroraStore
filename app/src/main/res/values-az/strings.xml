@@ -6,7 +6,6 @@
     <string name="action_filter_rating">Reytinqlər</string>
     <string name="action_finish">Bitirin</string>
     <string name="action_grant">İcazə verin</string>
-    <string name="action_ignore">Məhəl qoyma</string>
     <string name="action_granted">İcazə verildi</string>
     <string name="action_install">Quraşdır</string>
     <string name="action_later">Daha sonra</string>
@@ -343,7 +342,6 @@
     <string name="details_compatibility_status_unknown">Naməlum: Hələ yoxlanılmayıb</string>
     <string name="pref_network_microg_login_title">Hesablara daxil olmaq üçün microG istifadə et</string>
     <string name="pref_network_microg_login_desc">Daha sadə giriş axını üçün Google hesablarına daxil olarkən microG istifadə edərək təsdiqləmə et</string>
-    <string name="pref_network_proxy_desc">Proksi konfiqurasiyasına bax və idarə et</string>
     <string name="pref_updates_restrictions_title">Birbaşa yeniləmə məhdudiyyətləri</string>
     <string name="pref_updates_restrictions_desc">Avtomatlaşdırılan yeniləmələr üçün cihaz məhdudiyyətlərini tənzimlə</string>
     <string name="pref_updates_restrictions_metered">Yalnız ölçülməyən şəbəkələrdə</string>

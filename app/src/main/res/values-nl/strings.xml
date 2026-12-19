@@ -131,7 +131,6 @@
     <string name="action_join">Deelnemen</string>
     <string name="action_installing">Wordt geïnstalleerd</string>
     <string name="action_install">Installeren</string>
-    <string name="action_ignore">Negeren</string>
     <string name="action_granted">Verleend</string>
     <string name="action_finish">Afmaken</string>
     <string name="action_filter_rating">Waarderingen</string>
@@ -318,7 +317,6 @@
     <string name="pref_updates_restrictions_title">Beperkingen automatische updates</string>
     <string name="pref_updates_restrictions_desc">Configureer apparaatbeperkingen voor automatische updates</string>
     <string name="pref_updates_restrictions_metered">Alleen op ongelimiteerde netwerken</string>
-    <string name="pref_network_proxy_desc">Bekijk en beheer proxyconfiguratie</string>
     <string name="pref_updates_restrictions_idle">Als het apparaat inactief is</string>
     <string name="pref_updates_restrictions_battery">Als de batterij niet laag is</string>
     <string name="verification_failed">Gedownloade bestanden verifiëren mislukt</string>

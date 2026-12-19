@@ -52,7 +52,6 @@
     <string name="action_finish">Tapusin</string>
     <string name="action_grant">I-grant</string>
     <string name="action_granted">Granted</string>
-    <string name="action_ignore">I-ignore</string>
     <string name="action_install">I-install</string>
     <string name="action_install_all">I-install lahat</string>
     <string name="action_install_microG">I-install ang microG Bundle</string>

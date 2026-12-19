@@ -9,7 +9,6 @@
     <string name="action_later">Αργότερα</string>
     <string name="action_join">Γίνετε μέλος</string>
     <string name="action_install">Εγκατάσταση</string>
-    <string name="action_ignore">Αγνόηση</string>
     <string name="action_granted">Παραχωρήθηκε</string>
     <string name="action_grant">Παραχώρηση</string>
     <string name="action_finish">Τέλος</string>
@@ -312,7 +311,6 @@
     <string name="details_compatibility_status_unsupported">Δεν υποστηρίζεται: Μη λειτουργική</string>
     <string name="plexus_progress">Έλεγχος συμβατότητας…</string>
     <string name="pref_updates_restrictions_battery">Όταν η μπαταρία δεν είναι χαμηλή</string>
-    <string name="pref_network_proxy_desc">Εμφάνιση και διαχείριση της διαμόρφωσης του proxy</string>
     <string name="toast_black_export_success">Η μαύρη λίστα εξήχθη!</string>
     <string name="plexus_powered">Με την υποστήριξη του Plexus</string>
     <string name="details_compatibility_microg">Με το Έργο microG</string>

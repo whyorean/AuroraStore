@@ -45,7 +45,16 @@ fun CompatibilityPreferenceScreen(onNavigateTo: (Destination) -> Unit) {
 private fun ScreenContent(onNavigateTo: (Destination) -> Unit = {}) {
     val context = LocalContext.current
 
-    val vendingEntries = stringArrayResource(R.array.pref_vending_version)
+    // These build strings are what Aurora Store sends to Google Play (SpoofProvider): shown here
+    // by version number, with the full build under it, and never changed
+    val vendingBuilds = stringArrayResource(R.array.pref_vending_version)
+    val vendingNamed = stringResource(R.string.pref_vending_version_named)
+    val vendingEntries = vendingBuilds.mapIndexed { index, build ->
+        if (index == 0) build else vendingNamed.format(vendingVersionNumber(build))
+    }
+    val vendingDescriptions = vendingBuilds.mapIndexed { index, build ->
+        if (index == 0) stringResource(R.string.pref_vending_version_default_desc) else build
+    }
     var vendingVersion by remember {
         mutableIntStateOf(Preferences.getInteger(context, PREFERENCE_VENDING_VERSION))
     }
@@ -62,7 +71,8 @@ private fun ScreenContent(onNavigateTo: (Destination) -> Unit = {}) {
     if (showVendingDialog) {
         SingleChoiceDialog(
             title = stringResource(R.string.pref_vending_version_title),
-            options = vendingEntries.toList(),
+            options = vendingEntries,
+            descriptions = vendingDescriptions,
             selected = vendingVersion,
             onSelect = { index ->
                 // Play calls keep the version they were started with until a restart applies it
@@ -103,6 +113,9 @@ private fun ScreenContent(onNavigateTo: (Destination) -> Unit = {}) {
         }
     }
 }
+
+internal fun vendingVersionNumber(build: String): String =
+    Regex("""^\d+(\.\d+)+""").find(build)?.value ?: build
 
 @PreviewWrapper(ThemePreviewProvider::class)
 @Preview

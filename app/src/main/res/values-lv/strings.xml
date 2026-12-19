@@ -13,7 +13,6 @@
     <string name="action_join">Pievienoties</string>
     <string name="action_installing">Uzstāda</string>
     <string name="action_install">Uzstādīt</string>
-    <string name="action_ignore">Neņemt vērā</string>
     <string name="action_granted">Piešķirta</string>
     <string name="action_grant">Piešķirt</string>
     <string name="action_filter_rating">Vērtējumi</string>
@@ -318,7 +317,6 @@
     <string name="no_apps_available">Nav pieejama neviena lietotne</string>
     <string name="pref_network_microg_login_title">Izmantot microG, lai pieteiktos kontos</string>
     <string name="pref_network_microg_login_desc">Autentificēt ar microG, kad piesakās Google kontos, vienkāršākai pieteikšanās plūsmai</string>
-    <string name="pref_network_proxy_desc">Apskatīt un pārvaldīt starpniekservera konfigurāciju</string>
     <string name="pref_updates_restrictions_title">Automātisko atjauninājumu ierobežojumi</string>
     <string name="pref_updates_restrictions_desc">Konfigurēt ierīces ierobežojumus automatizētiem atjauninājumiem</string>
     <string name="pref_updates_restrictions_metered">Tikai neuzskaitāmos tīklos</string>

@@ -31,7 +31,6 @@
     <string name="action_finish">Selesai</string>
     <string name="action_grant">Benarkan</string>
     <string name="action_granted">Dibenarkan</string>
-    <string name="action_ignore">Abaikan</string>
     <string name="action_install">Pasang</string>
     <string name="action_install_microG">Pasang microG Bundle</string>
     <string name="action_installing">Memasang</string>
@@ -434,7 +433,6 @@
     <string name="installed_updated_at">Dikemas kini <xliff:g id="when">%1$s</xliff:g></string>
     <string name="pref_network_microg_login_title">Gunakan microG untuk log masuk ke akaun</string>
     <string name="pref_network_microg_login_desc">Sahkan identiti menggunakan microG apabila log masuk ke akaun Google bagi memudahkan proses log masuk</string>
-    <string name="pref_network_proxy_desc">Lihat dan urus tetapan proksi</string>
     <string name="pref_updates_restrictions_title">Sekatan kemas kini automatik</string>
     <string name="pref_updates_restrictions_desc">Tetapkan sekatan peranti untuk kemas kini automatik</string>
     <string name="pref_updates_restrictions_metered">Hanya melalui Wi-Fi</string>

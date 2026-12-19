@@ -105,7 +105,6 @@
     <string name="action_join">Gå med</string>
     <string name="action_installing">Installerar</string>
     <string name="action_install">Installera</string>
-    <string name="action_ignore">Ignorera</string>
     <string name="action_granted">Godkändes</string>
     <string name="action_grant">Godkänn</string>
     <string name="action_finish">Avsluta</string>
@@ -353,7 +352,6 @@
     <string name="permissions_required">Tillstånd krävs</string>
     <string name="pref_network_microg_login_title">Använd microG för att logga in på konton</string>
     <string name="pref_network_microg_login_desc">Autentisera med mikroG när du loggar in på Google konton för ett enklare inloggningsflöde</string>
-    <string name="pref_network_proxy_desc">Visa och hantera proxykonfiguration</string>
     <string name="pref_updates_restrictions_title">Automatiska uppdateringsbegränsningar</string>
     <string name="pref_updates_restrictions_desc">Konfigurera enhetsbegränsningar för automatiserade uppdateringar</string>
     <string name="pref_updates_restrictions_metered">Endast på obevakade nätverk</string>

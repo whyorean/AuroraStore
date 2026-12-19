@@ -22,6 +22,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
@@ -110,7 +115,11 @@ fun Placeholder(
 @Composable
 fun ErrorPlaceholder(modifier: Modifier = Modifier, error: Throwable? = null, onRetry: () -> Unit) {
     val offline = LocalNetworkStatus.current == NetworkStatus.UNAVAILABLE
-    val networkError = offline || error.isNetworkError()
+    var sawOffline by remember { mutableStateOf(offline) }
+    LaunchedEffect(offline) { if (offline) sawOffline = true }
+    RetryWhenBackOnline(failed = true, retry = onRetry)
+
+    val networkError = offline || sawOffline || error.isNetworkError()
     Placeholder(
         modifier = modifier,
         painter = painterResource(

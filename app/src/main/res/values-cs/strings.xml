@@ -124,7 +124,6 @@
     <string name="action_join">Připojit</string>
     <string name="action_installing">Instaluji</string>
     <string name="action_install">Instalovat</string>
-    <string name="action_ignore">Ignorovat</string>
     <string name="action_granted">Povoleno</string>
     <string name="action_grant">Povolit</string>
     <string name="action_finish">Dokončit</string>
@@ -323,7 +322,6 @@
     <string name="pref_updates_restrictions_idle">Když je zařízení nečinné</string>
     <string name="pref_updates_restrictions_battery">Když je baterie dostatečně nabitá</string>
     <string name="pref_updates_restrictions_title">Omezení automatických aktualizací</string>
-    <string name="pref_network_proxy_desc">Zobrazit a spravovat nastavení proxy</string>
     <string name="pref_updates_restrictions_desc">Nastavit omezení zařízení pro automatické aktualizace</string>
     <string name="pref_updates_restrictions_metered">Pouze na neměřených sítích</string>
     <string name="verification_failed">Nepodařilo se ověřit stažené soubory</string>

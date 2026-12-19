@@ -3,7 +3,6 @@
     <string name="action_leave">Verlassen</string>
     <string name="action_later">Später</string>
     <string name="action_install">Installieren</string>
-    <string name="action_ignore">Ignorieren</string>
     <string name="action_granted">Erlaubt</string>
     <string name="action_grant">Erlauben</string>
     <string name="action_finish">Fertig</string>
@@ -316,7 +315,6 @@
     <string name="no_apps_available">Keine Apps verfügbar</string>
     <string name="pref_network_microg_login_title">microG zur Anmeldung bei Konten verwenden</string>
     <string name="pref_network_microg_login_desc">Um den Anmeldevorgang bei Google-Konten zu vereinfachen, authentifiziere dich dort mit microG</string>
-    <string name="pref_network_proxy_desc">Proxy-Konfiguration anzeigen und verwalten</string>
     <string name="pref_updates_restrictions_title">Einschränkungen für automatische Updates</string>
     <string name="pref_updates_restrictions_idle">Wenn das Gerät inaktiv ist</string>
     <string name="pref_updates_restrictions_metered">Nur in nicht getakteten Netzen</string>

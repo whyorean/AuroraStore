@@ -34,7 +34,6 @@
     <string name="action_finish">마침</string>
     <string name="action_grant">승인</string>
     <string name="action_granted">승인함</string>
-    <string name="action_ignore">무시</string>
     <string name="action_install">설치</string>
     <string name="action_installing">설치 중</string>
     <string name="action_join">가입</string>
@@ -345,7 +344,6 @@
     <string name="permissions_required">필요한 권한</string>
     <string name="pref_network_microg_login_title">microG를 사용하여 계정에 로그인하기</string>
     <string name="pref_network_microg_login_desc">Google 계정에 로그인 시 microG를 사용하여 인증하면 로그인이 더 간편함</string>
-    <string name="pref_network_proxy_desc">프록시 구성 보기 및 관리</string>
     <string name="pref_updates_restrictions_title">자동 업데이트 제한 사항</string>
     <string name="pref_updates_restrictions_desc">자동 업데이트를 위한 장치 제한 설정</string>
     <string name="pref_updates_restrictions_metered">(Wi-Fi 등의)비종량제 네트워크에서만</string>

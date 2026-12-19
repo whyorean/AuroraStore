@@ -10,6 +10,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,6 +20,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -101,41 +104,64 @@ private fun ScreenContent(
         },
         bottomBar = {
             Surface(shadowElevation = 4.dp) {
-                Row(
+                Column(
                     modifier = Modifier
                         .fillMaxWidth()
                         .navigationBarsPadding()
                         .padding(horizontal = dimensionResource(R.dimen.spacing_medium))
                         .padding(vertical = dimensionResource(R.dimen.spacing_small)),
-                    horizontalArrangement = Arrangement.spacedBy(
-                        dimensionResource(R.dimen.spacing_medium)
+                    verticalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.spacing_small)
                     )
                 ) {
-                    FilledTonalButton(
-                        modifier = Modifier.weight(1F),
-                        onClick = { activity?.onBackPressedDispatcher?.onBackPressed() }
-                    ) {
+                    if (!uiState.isInstalled) {
                         Text(
-                            text = stringResource(R.string.action_cancel),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
+                            text = stringResource(R.string.microg_install_anyway_warning),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
-
-                    Button(
-                        modifier = Modifier.weight(1F),
-                        onClick = onProceed,
-                        enabled = !uiState.isInProgress
-                    ) {
-                        Text(
-                            text = if (uiState.isInstalled) {
-                                stringResource(R.string.action_install)
-                            } else {
-                                stringResource(R.string.action_ignore)
-                            },
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(
+                            dimensionResource(R.dimen.spacing_medium)
                         )
+                    ) {
+                        FilledTonalButton(
+                            modifier = Modifier.weight(1F),
+                            onClick = { activity?.onBackPressedDispatcher?.onBackPressed() }
+                        ) {
+                            Text(
+                                text = stringResource(R.string.action_cancel),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+
+                        if (uiState.isInstalled) {
+                            Button(
+                                modifier = Modifier.weight(1F),
+                                onClick = onProceed,
+                                enabled = !uiState.isInProgress
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.action_install),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                        } else {
+                            OutlinedButton(
+                                modifier = Modifier.weight(1F),
+                                onClick = onProceed,
+                                enabled = !uiState.isInProgress
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.microg_install_anyway),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                        }
                     }
                 }
             }

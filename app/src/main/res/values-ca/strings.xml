@@ -66,7 +66,6 @@
     <string name="action_finish">Finalitzar</string>
     <string name="action_grant">Acordar</string>
     <string name="action_granted">Concedit</string>
-    <string name="action_ignore">Ignorar</string>
     <string name="action_install">Instal·lar</string>
     <string name="action_installing">Instal·lant</string>
     <string name="action_join">Unir-se</string>
@@ -328,7 +327,6 @@
     <string name="preparing_to_install">Preparant per a instal·lar</string>
     <string name="pref_network_microg_login_title">Utilitza microG per a iniciar sessió als comptes</string>
     <string name="pref_network_microg_login_desc">Autentica\'t amb microG quan inicies sessió al compte de Google per a simplificar el procés</string>
-    <string name="pref_network_proxy_desc">Veu i gestiona la configuració del servidor intermediari</string>
     <string name="pref_updates_restrictions_title">Restriccions d\'actualitzacions automàtiques</string>
     <string name="pref_updates_restrictions_desc">Configura restriccions al dispositiu per a les actualitzacions automàtiques</string>
     <string name="pref_updates_restrictions_metered">Sols en xarxes no mesurades</string>
