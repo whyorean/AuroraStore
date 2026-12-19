@@ -5,13 +5,18 @@
 
 package com.aurora.store.compose.ui.accounts
 
+import android.content.Intent
 import android.os.Build
+import android.util.Log
 import android.webkit.CookieManager
 import android.webkit.WebChromeClient
+import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
+import android.webkit.WebStorage
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Toast
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -38,7 +43,10 @@ import com.aurora.store.data.model.AuthState
 import com.aurora.store.util.AC2DMUtil
 import com.aurora.store.util.Preferences
 import com.aurora.store.viewmodel.auth.AuthViewModel
+import java.net.URI
+import java.util.Locale
 
+private const val TAG = "GoogleLoginScreen"
 private const val EMBEDDED_SETUP_URL = "https://accounts.google.com/EmbeddedSetup"
 private const val AUTH_TOKEN = "oauth_token"
 
@@ -52,6 +60,49 @@ private const val JS_PROFILE_EMAIL = """
     })();
 """
 
+// google.com and its country domains (google.de, google.co.uk, google.com.br), and youtube.com,
+// which Google's sign-in redirects through to set its cookies there too
+private val GOOGLE_HOST = Regex(
+    """^(?:[a-z0-9-]+\.)*(?:google\.(?:com|[a-z]{2}|co\.[a-z]{2}|com\.[a-z]{2})|youtube\.com)$"""
+)
+
+internal fun isGoogleSignInUrl(url: String): Boolean {
+    val uri = runCatching { URI(url) }.getOrNull() ?: return false
+    if (!uri.scheme.equals("https", ignoreCase = true)) return false
+    val host = uri.host?.lowercase(Locale.ROOT) ?: return false
+    return GOOGLE_HOST.matches(host)
+}
+
+internal enum class LoginNavigation { STAY, BROWSER, BLOCK }
+
+/**
+ * The login WebView holds the Google session and runs JavaScript: off-Google pages open
+ * in the browser, other schemes nowhere. Redirects too, as Google has open redirectors.
+ */
+internal fun loginNavigation(url: String): LoginNavigation {
+    val scheme = runCatching { URI(url).scheme?.lowercase(Locale.ROOT) }.getOrNull()
+    return when {
+        isGoogleSignInUrl(url) -> LoginNavigation.STAY
+        scheme == "https" || scheme == "http" -> LoginNavigation.BROWSER
+        else -> LoginNavigation.BLOCK
+    }
+}
+
+/**
+ * The Google session's cookies, DOM storage and page cache would otherwise stay on disk,
+ * through a logout too; none of it is needed once the token is taken.
+ */
+private fun clearSignInData(webView: WebView) {
+    webView.clearCache(true)
+    webView.clearFormData()
+    webView.clearHistory()
+    CookieManager.getInstance().apply {
+        removeAllCookies(null)
+        flush()
+    }
+    WebStorage.getInstance().deleteAllData()
+}
+
 @Composable
 fun GoogleLoginScreen(
     onNavigateTo: (Destination) -> Unit,
@@ -64,6 +115,11 @@ fun GoogleLoginScreen(
     var progress by remember { mutableFloatStateOf(0f) }
     var isIndeterminate by remember { mutableStateOf(true) }
     var isLoading by remember { mutableStateOf(true) }
+    var webView by remember { mutableStateOf<WebView?>(null) }
+    var canGoBack by remember { mutableStateOf(false) }
+
+    // CookieManager throws without a WebView implementation (some TVs, Android Go builds)
+    val hasWebView = remember { runCatching { CookieManager.getInstance() }.isSuccess }
 
     LaunchedEffect(Unit) {
         AuroraApp.events.authEvent.collect { event ->
@@ -113,6 +169,16 @@ fun GoogleLoginScreen(
         }
     }
 
+    if (!hasWebView) {
+        LaunchedEffect(Unit) {
+            Toast.makeText(context, R.string.webview_unavailable, Toast.LENGTH_LONG).show()
+            onNavigateTo(if (addAccount) Destination.Accounts else Destination.Splash())
+        }
+        return
+    }
+
+    BackHandler(enabled = canGoBack) { webView?.goBack() }
+
     Column(modifier = Modifier.fillMaxSize()) {
         if (isLoading) {
             if (isIndeterminate) {
@@ -128,9 +194,11 @@ fun GoogleLoginScreen(
             modifier = Modifier.fillMaxSize(),
             factory = { ctx ->
                 val cookieManager = CookieManager.getInstance()
+                // onPageFinished runs again for every later page while the token cookie is set
+                var isTokenTaken = false
                 WebView(ctx).apply {
+                    webView = this
                     cookieManager.removeAllCookies(null)
-                    cookieManager.acceptThirdPartyCookies(this)
                     cookieManager.setAcceptThirdPartyCookies(this, true)
 
                     webChromeClient = object : WebChromeClient() {
@@ -148,10 +216,40 @@ fun GoogleLoginScreen(
                     }
 
                     webViewClient = object : WebViewClient() {
+                        override fun shouldOverrideUrlLoading(
+                            view: WebView,
+                            request: WebResourceRequest
+                        ): Boolean {
+                            if (!request.isForMainFrame) return false
+                            return when (loginNavigation(request.url.toString())) {
+                                LoginNavigation.STAY -> false
+                                LoginNavigation.BROWSER -> {
+                                    runCatching {
+                                        view.context.startActivity(
+                                            Intent(Intent.ACTION_VIEW, request.url)
+                                        )
+                                    }.onFailure { Log.w(TAG, "No browser for a link", it) }
+                                    true
+                                }
+                                LoginNavigation.BLOCK -> true
+                            }
+                        }
+
+                        override fun doUpdateVisitedHistory(
+                            view: WebView,
+                            url: String?,
+                            isReload: Boolean
+                        ) {
+                            canGoBack = view.canGoBack()
+                        }
+
                         override fun onPageFinished(view: WebView, url: String) {
+                            // Only Google's: any other site can set a cookie of that name
+                            if (isTokenTaken || !isGoogleSignInUrl(url)) return
                             val cookies = CookieManager.getInstance().getCookie(url) ?: return
                             val cookieMap = AC2DMUtil.parseCookieString(cookies)
                             val oauthToken = cookieMap[AUTH_TOKEN] ?: return
+                            isTokenTaken = true
                             view.evaluateJavascript(JS_PROFILE_EMAIL) { result ->
                                 val email = result.trim('"')
                                 viewModel.buildAuthData(view.context, email, oauthToken)
@@ -160,17 +258,24 @@ fun GoogleLoginScreen(
                     }
 
                     settings.apply {
-                        allowContentAccess = true
+                        allowContentAccess = false
+                        allowFileAccess = false
                         domStorageEnabled = true
                         javaScriptEnabled = true
                         cacheMode = WebSettings.LOAD_DEFAULT
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                            safeBrowsingEnabled = false
+                            safeBrowsingEnabled = true
                         }
                     }
 
                     loadUrl(EMBEDDED_SETUP_URL)
                 }
+            },
+            onRelease = { view ->
+                webView = null
+                view.stopLoading()
+                clearSignInData(view)
+                view.destroy()
             }
         )
     }
