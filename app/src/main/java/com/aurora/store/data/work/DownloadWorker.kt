@@ -105,9 +105,14 @@ class DownloadWorker @AssistedInject constructor(
 
         private const val NOTIFICATION_ID: Int = 200
 
-        // Upper bound on automatic WorkManager retries for transient (network) failures
-        // before the download is marked as failed and left for the user to retry.
+        // Failures in a row that fetched nothing before the download is marked as failed and
+        // left for the user to retry. System stops don't count.
         private const val MAX_DOWNLOAD_RETRIES = 5
+
+        // Backstop on WorkManager's own count, which also grows on every system stop
+        private const val MAX_RUN_ATTEMPTS = 50
+
+        private val retryBudget = RetryBudget(MAX_DOWNLOAD_RETRIES)
     }
 
     private lateinit var download: Download
@@ -125,6 +130,9 @@ class DownloadWorker @AssistedInject constructor(
     private var totalBytes by Delegates.notNull<Long>()
     private var totalProgress = 0
     private var downloadedBytes = 0L
+
+    // Bytes fetched from the network by this run, resumed partials not included
+    private var fetchedBytes = 0L
 
     // Absolute paths of files already verified during the download pass, so the final
     // verification gate doesn't hash large APKs a second time.
@@ -190,8 +198,14 @@ class DownloadWorker @AssistedInject constructor(
             Log.w(TAG, "Failed to fetch icon for ${download.packageName}", exception)
         }
 
-        // Set work/service to foreground on < Android 12.0
-        setForeground(getForegroundInfo())
+        // Set work/service to foreground on < Android 12.0. Run as regular work from the
+        // background (out of expedited quota), Android 12+ refuses a foreground service: the
+        // download goes on without, and a system stop resumes it later
+        try {
+            setForeground(getForegroundInfo())
+        } catch (exception: IllegalStateException) {
+            Log.w(TAG, "Downloading without a foreground service", exception)
+        }
 
         // Resolve download URLs if the file list is empty. Surface any gplayapi error
         // (e.g. AppNotPurchased, AppNotSupported, AppRemoved) as the failure cause so
@@ -358,6 +372,7 @@ class DownloadWorker @AssistedInject constructor(
     }
 
     private suspend fun onSuccess(): Result {
+        retryBudget.reset("${download.packageName}/${download.versionCode}")
         return withContext(NonCancellable) {
             return@withContext try {
                 // Update the ongoing foreground notification to reflect the install phase,
@@ -415,21 +430,38 @@ class DownloadWorker @AssistedInject constructor(
 
             val cancelledByUser = isCancelledByUser()
 
-            // Retry transient failures (lost connectivity, system-initiated stops) with
-            // backoff, keeping any partial download for resume. The network constraint on
-            // the work request means the retry only runs once connectivity is back.
-            val isSystemStop = exception is DownloadCancelledException && !cancelledByUser
+            // Stopped by the system (connectivity, quota, device state): WorkManager runs it
+            // again whatever this returns, so the row must not turn CANCELLED or FAILED, and
+            // the partial download is kept for the resume
+            if (isStopped && !cancelledByUser) {
+                Log.i(TAG, "${download.packageName} stopped by the system, resuming later")
+                // An automatic update may wait for Wi-Fi a long time: back in the queue, it no
+                // longer holds the download slot, and its work still resumes it
+                if (download.isAutomatic) {
+                    runCatching {
+                        downloadDao.updateStatus(download.packageName, DownloadStatus.QUEUED)
+                    }
+                }
+                return@withContext Result.retry()
+            }
+
+            // Retry transient failures with backoff, keeping any partial download for resume.
+            // The network constraint on the work request means the retry only runs once
+            // connectivity is back.
+            val budgetKey = "${download.packageName}/${download.versionCode}"
             if (!cancelledByUser &&
-                (isRetryable(exception) || isSystemStop) &&
-                runAttemptCount < MAX_DOWNLOAD_RETRIES
+                (isRetryable(exception) || exception is DownloadCancelledException) &&
+                retryBudget.onFailure(budgetKey, madeProgress = fetchedBytes > 0) &&
+                runAttemptCount < MAX_RUN_ATTEMPTS
             ) {
                 Log.w(
                     TAG,
                     "Transient failure for ${download.packageName}, " +
-                        "retrying (attempt $runAttemptCount)"
+                        "retrying (attempt $runAttemptCount, fetched $fetchedBytes bytes)"
                 )
                 return@withContext Result.retry()
             }
+            retryBudget.reset(budgetKey)
 
             if (cancelledByUser) {
                 notifyStatus(DownloadStatus.CANCELLED)
@@ -890,6 +922,7 @@ class DownloadWorker @AssistedInject constructor(
                             // between files (a single split can be hundreds of MB).
                             if (isStopped) throw CancellationException("Download stopped")
                             written += info.bytesCopied
+                            fetchedBytes += info.bytesCopied
                             if (maxSize > 0 && written > maxSize) {
                                 throw PatchTooLargeException()
                             }

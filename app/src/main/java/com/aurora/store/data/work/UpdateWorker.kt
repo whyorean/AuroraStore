@@ -207,7 +207,7 @@ class UpdateWorker @AssistedInject constructor(
             }
 
             // Trigger download for apps if they can be auto-updated
-            filteredUpdates.first.forEach { downloadHelper.enqueueUpdate(it) }
+            filteredUpdates.first.forEach { downloadHelper.enqueueUpdate(it, automatic = true) }
 
             return Result.success()
         } catch (exception: PlayException.RequiresAccount) {

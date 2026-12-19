@@ -185,7 +185,7 @@ class UpdateHelper @Inject constructor(
 
         val work = OneTimeWorkRequestBuilder<UpdateWorker>()
             .addTag(EXPEDITED_UPDATE_WORKER)
-            .setExpedited(OutOfQuotaPolicy.DROP_WORK_REQUEST)
+            .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
             .setInputData(inputData)
             .build()
 

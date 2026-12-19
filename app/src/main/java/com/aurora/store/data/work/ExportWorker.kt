@@ -73,7 +73,7 @@ class ExportWorker @AssistedInject constructor(
 
             val oneTimeWorkRequest = OneTimeWorkRequestBuilder<ExportWorker>()
                 .setInputData(inputData)
-                .setExpedited(OutOfQuotaPolicy.DROP_WORK_REQUEST)
+                .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
                 .build()
 
             Log.i(TAG, "Exporting download for ${download.packageName}/${download.versionCode}")
@@ -168,7 +168,12 @@ class ExportWorker @AssistedInject constructor(
      * Updates the ongoing foreground notification to reflect export [progress] (0-100).
      */
     private suspend fun notifyProgress(displayName: String, progress: Int) {
-        setForeground(exportForegroundInfo(displayName, progress))
+        // Run as regular work from the background, Android 12+ refuses a foreground service
+        try {
+            setForeground(exportForegroundInfo(displayName, progress))
+        } catch (exception: IllegalStateException) {
+            Log.w(TAG, "Exporting without a foreground notification", exception)
+        }
     }
 
     /**

@@ -33,6 +33,8 @@ import com.aurora.store.data.work.DownloadWorker
 import com.aurora.store.util.NotificationUtil
 import com.aurora.store.util.PackageUtil
 import com.aurora.store.util.PathUtil
+import com.aurora.store.util.Preferences
+import com.aurora.store.util.Preferences.PREFERENCES_UPDATES_RESTRICTIONS_METERED
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
@@ -46,6 +48,16 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 private const val TAG = "DownloadHelper"
+
+internal fun downloadNetworkType(isAutomatic: Boolean, unmeteredOnly: Boolean): NetworkType =
+    if (isAutomatic && unmeteredOnly) NetworkType.UNMETERED else NetworkType.CONNECTED
+
+/**
+ * The queued download to start next, in queue order but manual ones first: an automatic one
+ * may wait for Wi-Fi, and would hold up everything queued behind it.
+ */
+internal fun nextQueued(downloads: List<Download>): Download? =
+    downloads.filter { it.status == DownloadStatus.QUEUED }.minByOrNull { it.isAutomatic }
 
 /**
  * Helper class to work with the [DownloadWorker].
@@ -229,7 +241,7 @@ class DownloadHelper @Inject constructor(
                 // DOWNLOADING, so a worker in PURCHASING/VERIFYING didn't count and a second
                 // download could start concurrently and clobber the shared notification.
                 if (list.none { it.status in DownloadStatus.processing }) {
-                    list.find { it.status == DownloadStatus.QUEUED }
+                    nextQueued(list)
                         ?.let { queuedDownload ->
                             Log.i(TAG, "Enqueued download worker for ${queuedDownload.packageName}")
                             trigger(queuedDownload)
@@ -262,8 +274,8 @@ class DownloadHelper @Inject constructor(
      * Enqueues an update for download & install
      * @param update [Update] to download
      */
-    suspend fun enqueueUpdate(update: Update) {
-        enqueue(Download.fromUpdate(update))
+    suspend fun enqueueUpdate(update: Update, automatic: Boolean = false) {
+        enqueue(Download.fromUpdate(update).copy(isAutomatic = automatic))
     }
 
     /**
@@ -312,6 +324,17 @@ class DownloadHelper @Inject constructor(
                 return
             }
             if (existing.isActive) {
+                if (existing.isAutomatic &&
+                    !download.isAutomatic &&
+                    existing.status == DownloadStatus.QUEUED
+                ) {
+                    Log.i(TAG, "Taking over the automatic update of ${download.packageName}")
+                    WorkManager.getInstance(context)
+                        .cancelAllWorkByTag("$PACKAGE_NAME:${download.packageName}")
+                    downloadDao.insert(download)
+                    return
+                }
+
                 Log.i(
                     TAG,
                     "Skipping enqueue for ${download.packageName}; already ${existing.status}"
@@ -481,8 +504,10 @@ class DownloadHelper @Inject constructor(
         // Require connectivity so the worker doesn't spin up (or keep running) without a
         // network, and back off exponentially so transient failures resume cleanly once the
         // connection returns instead of hammering the server.
+        val unmeteredOnly =
+            Preferences.getBoolean(context, PREFERENCES_UPDATES_RESTRICTIONS_METERED, true)
         val constraints = Constraints.Builder()
-            .setRequiredNetworkType(NetworkType.CONNECTED)
+            .setRequiredNetworkType(downloadNetworkType(download.isAutomatic, unmeteredOnly))
             .build()
 
         val work = OneTimeWorkRequestBuilder<DownloadWorker>()
@@ -496,7 +521,9 @@ class DownloadHelper @Inject constructor(
                 WorkRequest.MIN_BACKOFF_MILLIS,
                 TimeUnit.MILLISECONDS
             )
-            .setExpedited(OutOfQuotaPolicy.DROP_WORK_REQUEST)
+            // Out of expedited quota (background auto-updates) it runs as regular work: dropped,
+            // the row would sit QUEUED with no work behind it
+            .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
             .setInputData(inputData)
             .build()
 
