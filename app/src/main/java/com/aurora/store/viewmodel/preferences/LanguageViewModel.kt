@@ -40,7 +40,8 @@ class LanguageViewModel @Inject constructor(
     private val _query = MutableStateFlow("")
     val query = _query.asStateFlow()
 
-    private val _primaryChanged = MutableStateFlow(false)
+    private val _primaryChanged =
+        MutableStateFlow(spoofProvider.languages.first() != initialPrimary)
     val primaryChanged = _primaryChanged.asStateFlow()
 
     // Opening the screen must not pin the app locale: only an edit may

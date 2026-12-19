@@ -5,7 +5,6 @@
 
 package com.aurora.store.viewmodel.accounts
 
-import android.app.Activity
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.aurora.gplayapi.session.TokenType
@@ -52,10 +51,10 @@ class AccountsViewModel @Inject constructor(
     val refreshResult = _refreshResult.asSharedFlow()
 
     /** Refreshes the session/token for every account; the default's prefs mirror is re-synced. */
-    fun refreshAll(activity: Activity?) {
+    fun refreshAll() {
         viewModelScope.launch(Dispatchers.IO) {
             val all = accountRepository.getAll()
-            val failures = all.count { authProvider.refresh(it.id, activity).isFailure }
+            val failures = all.count { authProvider.refresh(it.id, interactive = true).isFailure }
             authProvider.syncDefaultToPrefs()
             _refreshResult.emit(failures)
         }
@@ -108,10 +107,10 @@ class AccountsViewModel @Inject constructor(
     }
 
     /** Adds a device (microG) Google account by minting an AUTH token and building AuthData. */
-    fun addSystemAccount(email: String, activity: Activity?) {
+    fun addSystemAccount(email: String) {
         viewModelScope.launch(Dispatchers.IO) {
             val added = runCatching {
-                val token = tokenProvider.fetchAuthToken(email = email, activity = activity)
+                val token = tokenProvider.fetchAuthToken(email = email, interactive = true)
                 val authData = authProvider
                     .buildGoogleAuthData(email, token, TokenType.AUTH)
                     .getOrThrow()

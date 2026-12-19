@@ -519,6 +519,7 @@
     <string name="verifying_new_session">Verifying new session</string>
     <string name="failed_generating_session">Failed to generate session, error code: <xliff:g id="status_code">%1$d</xliff:g></string>
     <string name="check_connectivity">Check internet connectivity</string>
+    <string name="dispenser_bad_response">The token dispenser\'s answer can\'t be read. If this network has a sign-in page, sign in there first.</string>
     <string name="pref_ui_theme">Theme</string>
     <string name="pref_ui_appearance">Appearance</string>
     <string name="pref_theme_style_system">Follow system</string>

@@ -7,7 +7,6 @@ package com.aurora.store.compose.ui.accounts
 
 import android.accounts.AccountManager
 import android.widget.Toast
-import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
@@ -83,7 +82,6 @@ fun AccountsScreen(
 ) {
     val context = LocalContext.current
     val resources = LocalResources.current
-    val activity = LocalActivity.current
     val accounts by viewModel.accounts.collectAsStateWithLifecycle()
     var showAddSheet by remember { mutableStateOf(false) }
     var selectedAccount by remember { mutableStateOf<Account?>(null) }
@@ -110,7 +108,7 @@ fun AccountsScreen(
                     Toast.LENGTH_SHORT
                 ).show()
             }
-            else -> viewModel.addSystemAccount(accountName, activity)
+            else -> viewModel.addSystemAccount(accountName)
         }
     }
 
@@ -173,7 +171,7 @@ fun AccountsScreen(
         onAddAccount = { showAddSheet = true },
         onRefreshAll = {
             isRefreshing = true
-            viewModel.refreshAll(activity)
+            viewModel.refreshAll()
         }
     )
 
@@ -301,7 +299,7 @@ fun AccountsScreen(
                             onClick = {
                                 showAddSheet = false
                                 isAddingAccount = true
-                                viewModel.addSystemAccount(email, activity)
+                                viewModel.addSystemAccount(email)
                             }
                         )
                     }

@@ -5,7 +5,6 @@
 
 package com.aurora.store.viewmodel.auth
 
-import android.app.Activity
 import android.content.Context
 import android.util.Log
 import androidx.annotation.StringRes
@@ -22,16 +21,18 @@ import com.aurora.store.data.model.AuthState
 import com.aurora.store.data.providers.AccountProvider
 import com.aurora.store.data.providers.AuthProvider
 import com.aurora.store.data.providers.GoogleAccountTokenProvider
+import com.aurora.store.data.providers.SpoofProvider
+import com.aurora.store.data.providers.authFailureMessage
 import com.aurora.store.util.AC2DMTask
 import com.aurora.store.util.PackageUtil
 import com.aurora.store.util.Preferences
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
-import java.io.IOException
 import java.net.ConnectException
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 import javax.inject.Inject
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -39,6 +40,7 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 private const val TAG = "AuthViewModel"
 
@@ -47,7 +49,8 @@ class AuthViewModel @Inject constructor(
     val authProvider: AuthProvider,
     @ApplicationContext private val context: Context,
     private val aC2DMTask: AC2DMTask,
-    private val tokenProvider: GoogleAccountTokenProvider
+    private val tokenProvider: GoogleAccountTokenProvider,
+    private val spoofProvider: SpoofProvider
 ) : ViewModel() {
 
     private val _authState: MutableStateFlow<AuthState> = MutableStateFlow(AuthState.Init)
@@ -63,27 +66,33 @@ class AuthViewModel @Inject constructor(
     fun checkSession() {
         if (sessionChecked) return
         sessionChecked = true
-        updateAuthState()
+        viewModelScope.launch {
+            // A changed spoof, language or Play version takes effect here, before the session is
+            // checked against it (see SpoofProvider.applied). Off the main thread: the first
+            // read of the device's properties enumerates its EGL configs.
+            withContext(Dispatchers.IO) { spoofProvider.applyChanges() }
+            updateAuthState()
+        }
         viewModelScope.launch {
             authProvider.sessionRejections.drop(1).collect { updateAuthState() }
         }
     }
 
-    fun buildMicroGAuthData(
-        email: String,
-        oldToken: String?,
-        activity: Activity?,
-        onError: () -> Unit
-    ) {
+    fun buildMicroGAuthData(email: String, oldToken: String?) {
+        // Set here, not once the token arrives: Splash shows its progress from this alone, and a
+        // check started meanwhile (a reconnect, a session rejection) leaves a Fetching state alone
+        _authState.value = AuthState.Fetching
         viewModelScope.launch {
             try {
-                val token = tokenProvider.fetchAuthToken(email, oldToken, activity)
+                val token = tokenProvider.fetchAuthToken(email, oldToken, interactive = true)
                 buildGoogleAuthData(email, token, TokenType.AUTH)
+            } catch (exception: CancellationException) {
+                throw exception
             } catch (exception: Exception) {
                 Log.e(TAG, "Failed to get authToken for Google login", exception)
-                _authState.value =
-                    AuthState.Failed(context.getString(R.string.failed_to_generate_session))
-                onError()
+                _authState.value = AuthState.Failed(
+                    context.authFailureMessage(exception, R.string.failed_to_generate_session)
+                )
             }
         }
     }
@@ -91,16 +100,24 @@ class AuthViewModel @Inject constructor(
     fun buildGoogleAuthData(email: String, token: String, tokenType: TokenType) {
         _authState.value = AuthState.Fetching
         viewModelScope.launch(Dispatchers.IO) {
-            try {
-                verifyAndSaveAuth(
-                    authProvider.buildGoogleAuthData(email, token, tokenType).getOrThrow(),
-                    AccountType.GOOGLE
-                )
-            } catch (exception: Exception) {
-                _authState.value =
-                    AuthState.Failed(context.getString(R.string.failed_to_generate_session))
-                Log.e(TAG, "Failed to generate Session", exception)
-            }
+            authProvider.exclusiveRefresh { saveGoogleAuthData(email, token, tokenType) }
+        }
+    }
+
+    // Call under AuthProvider.exclusiveRefresh
+    private suspend fun saveGoogleAuthData(email: String, token: String, tokenType: TokenType) {
+        try {
+            verifyAndSaveAuth(
+                authProvider.buildGoogleAuthData(email, token, tokenType).getOrThrow(),
+                AccountType.GOOGLE
+            )
+        } catch (exception: CancellationException) {
+            throw exception
+        } catch (exception: Exception) {
+            _authState.value = AuthState.Failed(
+                context.authFailureMessage(exception, R.string.failed_to_generate_session)
+            )
+            Log.e(TAG, "Failed to generate Session", exception)
         }
     }
 
@@ -136,20 +153,24 @@ class AuthViewModel @Inject constructor(
     fun buildAnonymousAuthData() {
         _authState.value = AuthState.Fetching
         viewModelScope.launch(Dispatchers.IO) {
-            try {
-                verifyAndSaveAuth(
-                    authProvider.buildAnonymousAuthData().getOrThrow(),
-                    AccountType.ANONYMOUS
-                )
-            } catch (exception: Exception) {
-                Log.e(TAG, "Failed to generate Session", exception)
-                val message = when (exception) {
-                    is UnknownHostException -> context.getString(R.string.check_connectivity)
-                    else -> exception.message.toString()
-                }
+            authProvider.exclusiveRefresh { saveAnonymousAuthData() }
+        }
+    }
 
-                _authState.value = AuthState.Failed(message)
-            }
+    // Call under AuthProvider.exclusiveRefresh
+    private suspend fun saveAnonymousAuthData() {
+        try {
+            verifyAndSaveAuth(
+                authProvider.buildAnonymousAuthData().getOrThrow(),
+                AccountType.ANONYMOUS
+            )
+        } catch (exception: CancellationException) {
+            throw exception
+        } catch (exception: Exception) {
+            Log.e(TAG, "Failed to generate Session", exception)
+            _authState.value = AuthState.Failed(
+                context.authFailureMessage(exception, R.string.failed_to_generate_session)
+            )
         }
     }
 
@@ -174,6 +195,8 @@ class AuthViewModel @Inject constructor(
                 } else {
                     AuroraApp.events.send(AuthEvent.GoogleLogin(false, "", ""))
                 }
+            } catch (exception: CancellationException) {
+                throw exception
             } catch (exception: Exception) {
                 Log.e(TAG, "Failed to build AuthData", exception)
                 AuroraApp.events.send(
@@ -213,43 +236,51 @@ class AuthViewModel @Inject constructor(
         }
     }
 
+    // The check, any re-mint and its save under one lock, so a worker refreshing the same
+    // account meanwhile is waited for, and its fresh session found valid rather than minted again
     private fun buildSavedAuthData() = viewModelScope.launch(Dispatchers.IO) {
-        try {
-            if (authProvider.isSavedAuthDataValid()) {
-                _authState.value = AuthState.Valid
-            } else {
-                // Generate and validate new auth
-                when (AccountProvider.getAccountType(context)) {
-                    AccountType.ANONYMOUS -> buildAnonymousAuthData()
-
-                    AccountType.GOOGLE -> {
-                        val email = AccountProvider.getLoginEmail(context)
-                        val tokenPair = AccountProvider.getLoginToken(context)
-
-                        if (email == null || tokenPair == null) {
-                            throw Exception()
+        authProvider.exclusiveRefresh {
+            try {
+                if (authProvider.isSavedAuthDataValid()) {
+                    _authState.value = AuthState.Valid
+                } else {
+                    // Generate and validate new auth
+                    when (AccountProvider.getAccountType(context)) {
+                        AccountType.ANONYMOUS -> {
+                            _authState.value = AuthState.Fetching
+                            saveAnonymousAuthData()
                         }
 
-                        when (tokenPair.second) {
-                            TokenType.AAS -> {
-                                buildGoogleAuthData(email, tokenPair.first, TokenType.AAS)
+                        AccountType.GOOGLE -> {
+                            val email = AccountProvider.getLoginEmail(context)
+                            val tokenPair = AccountProvider.getLoginToken(context)
+
+                            if (email == null || tokenPair == null) {
+                                throw Exception()
                             }
 
-                            TokenType.AUTH -> {
-                                _authState.value =
-                                    AuthState.PendingAccountManager(email, tokenPair.first)
+                            when (tokenPair.second) {
+                                TokenType.AAS -> {
+                                    _authState.value = AuthState.Fetching
+                                    saveGoogleAuthData(email, tokenPair.first, TokenType.AAS)
+                                }
+
+                                TokenType.AUTH -> {
+                                    _authState.value =
+                                        AuthState.PendingAccountManager(email, tokenPair.first)
+                                }
                             }
                         }
                     }
                 }
+            } catch (exception: CancellationException) {
+                throw exception
+            } catch (exception: Exception) {
+                Log.e(TAG, "Failed to check the saved session", exception)
+                _authState.value = AuthState.Failed(
+                    context.authFailureMessage(exception, R.string.failed_to_generate_session)
+                )
             }
-        } catch (exception: Exception) {
-            val error = when (exception) {
-                is UnknownHostException -> context.getString(R.string.title_no_network)
-                is IOException -> context.getString(R.string.server_unreachable)
-                else -> context.getString(R.string.bad_request)
-            }
-            _authState.value = AuthState.Failed(error)
         }
     }
 

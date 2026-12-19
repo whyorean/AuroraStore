@@ -24,6 +24,7 @@ import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
@@ -46,6 +47,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun SpoofScreen(onNavigateTo: (Destination) -> Unit, viewModel: SpoofViewModel = hiltViewModel()) {
     ScreenContent(
+        hasPendingChanges = viewModel.hasPendingChanges,
         onNavigateTo = onNavigateTo,
         onDeviceSpoofImport = { uri -> viewModel.importDeviceSpoof(uri) },
         onDeviceSpoofExport = { uri -> viewModel.exportDeviceSpoof(uri) }
@@ -55,6 +57,7 @@ fun SpoofScreen(onNavigateTo: (Destination) -> Unit, viewModel: SpoofViewModel =
 @Composable
 private fun ScreenContent(
     pages: List<SpoofPage> = listOf(SpoofPage.DEVICE),
+    hasPendingChanges: Boolean = false,
     onNavigateTo: (Destination) -> Unit = {},
     onDeviceSpoofImport: (uri: Uri) -> Unit = {},
     onDeviceSpoofExport: (uri: Uri) -> Unit = {}
@@ -87,6 +90,10 @@ private fun ScreenContent(
                 else -> Unit
             }
         }
+    }
+
+    LaunchedEffect(Unit) {
+        if (hasPendingChanges) onRequestNavigateToSplash()
     }
 
     @Composable

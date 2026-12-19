@@ -28,6 +28,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.extensions.isTAndAbove
 import com.aurora.store.R
+import com.aurora.store.compose.composable.ConsentHost
 import com.aurora.store.compose.composition.LocalNetworkStatus
 import com.aurora.store.compose.composition.LocalUI
 import com.aurora.store.compose.composition.UI
@@ -38,6 +39,7 @@ import com.aurora.store.compose.theme.AuroraTheme
 import com.aurora.store.compose.ui.lock.AppLockScreen
 import com.aurora.store.data.AppLockManager
 import com.aurora.store.data.model.NetworkStatus
+import com.aurora.store.data.providers.GoogleAccountTokenProvider
 import com.aurora.store.data.providers.NetworkProvider
 import com.aurora.store.data.receiver.MigrationReceiver
 import com.aurora.store.data.windowPrivacy
@@ -55,6 +57,8 @@ class ComposeActivity : FragmentActivity() {
     @Inject lateinit var networkProvider: NetworkProvider
 
     @Inject lateinit var appLockManager: AppLockManager
+
+    @Inject lateinit var tokenProvider: GoogleAccountTokenProvider
 
     private var isLocked = false
 
@@ -138,6 +142,10 @@ class ComposeActivity : FragmentActivity() {
                     lifecycleOwner.lifecycle.addObserver(observer)
                     onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
                 }
+
+                // Outside the content below, which leaves composition while locked: a consent
+                // screen open meanwhile still has somewhere to send its result
+                ConsentHost(tokenProvider.consent, enabled = lockState == LockState.UNLOCKED)
 
                 // The content leaves composition while locked, so nothing renders or reads out
                 // behind the lock; this keeps its saved state, the back stack included, for when

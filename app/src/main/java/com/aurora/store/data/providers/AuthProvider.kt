@@ -5,10 +5,10 @@
 
 package com.aurora.store.data.providers
 
-import android.app.Activity
 import android.content.Context
 import android.util.Log
 import com.aurora.Constants
+import com.aurora.extensions.runCatchingCancellable
 import com.aurora.gplayapi.android.AndroidLogger
 import com.aurora.gplayapi.device.DeviceProfile
 import com.aurora.gplayapi.net.HttpEngine
@@ -33,6 +33,7 @@ import java.io.IOException
 import java.util.Locale
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -41,6 +42,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
@@ -159,10 +162,11 @@ class AuthProvider @Inject constructor(
             try {
                 json.decodeFromString<AuthenticatedSession>(it)
             } catch (exception: SerializationException) {
+                // Not the exception itself: its message quotes the JSON, tokens included
                 Log.e(
                     TAG,
-                    "Stored session for ${account.id} is not a valid v4 session; treating as signed out",
-                    exception
+                    "Stored session for ${account.id} is not a valid v4 session; treating as " +
+                        "signed out (${exception.javaClass.simpleName})"
                 )
                 null
             }
@@ -235,6 +239,8 @@ class AuthProvider @Inject constructor(
                         locale = spoofProvider.locale
                     )
                 )
+            } catch (exception: CancellationException) {
+                throw exception
             } catch (exception: Exception) {
                 Log.e(TAG, "Failed to generate Session", exception)
                 return@withContext Result.failure(exception)
@@ -249,11 +255,13 @@ class AuthProvider @Inject constructor(
     suspend fun buildAnonymousAuthData(): Result<AuthenticatedSession> {
         return withContext(Dispatchers.IO) {
             try {
+                val urls = Preferences.getStringSet(context, PREFERENCE_DISPENSER_URLS)
+                if (urls.isEmpty()) {
+                    throw DispenserException(context.getString(R.string.no_dispensers_available))
+                }
                 val properties =
-                    json.encodeToString(spoofProvider.deviceProperties).toByteArray()
-                val body = requestFromDispensers(
-                    Preferences.getStringSet(context, PREFERENCE_DISPENSER_URLS).shuffled()
-                ) { url ->
+                    json.encodeToString(spoofProvider.appliedDeviceProperties).toByteArray()
+                val body = requestFromDispensers(urls.shuffled()) { url ->
                     postToDispenser(url, properties).also {
                         if (!it.isSuccessful) Log.w(TAG, "Dispenser $url answered ${it.code}")
                     }
@@ -262,7 +270,13 @@ class AuthProvider @Inject constructor(
                     response.body.string()
                 }
 
-                val auth = json.decodeFromString<Auth>(body)
+                val auth = try {
+                    json.decodeFromString<Auth>(body)
+                } catch (exception: SerializationException) {
+                    // Not chained: its message quotes the body, which can hold a token, and a
+                    // captive portal's page is no use to the user either
+                    throw DispenserException(context.getString(R.string.dispenser_bad_response))
+                }
                 val session = sessionFactory.authenticate(
                     email = auth.email,
                     token = auth.auth,
@@ -271,6 +285,8 @@ class AuthProvider @Inject constructor(
                     locale = spoofProvider.locale
                 ).copy(isDispensed = true)
                 return@withContext Result.success(session)
+            } catch (exception: CancellationException) {
+                throw exception
             } catch (exception: Exception) {
                 Log.e(TAG, "Failed to generate AuthData", exception)
                 return@withContext Result.failure(exception)
@@ -315,12 +331,13 @@ class AuthProvider @Inject constructor(
      *
      * @throws IllegalStateException when the account cannot produce a usable session
      */
-    suspend fun sessionFor(accountId: String): AuthenticatedSession {
+    suspend fun sessionFor(accountId: String): AuthenticatedSession = exclusiveRefresh {
+        // Checked under the lock: a refresh that finished while this waited counts
         val stored = getAuthData(accountId)
             ?.takeIf { matchesActiveSpoof(it.device, it.locale) }
-        if (stored != null && sessionFactory.validate(stored)) return stored
+        if (stored != null && sessionFactory.validate(stored)) return@exclusiveRefresh stored
 
-        return refresh(accountId).getOrElse { error ->
+        refreshUnlocked(accountId, interactive = false).getOrElse { error ->
             throw IllegalStateException(
                 "Could not refresh session for account $accountId; re-authentication required",
                 error
@@ -328,18 +345,32 @@ class AuthProvider @Inject constructor(
         }
     }
 
+    private val refreshLock = Mutex()
+
     /**
-     * Rebuilds and persists [accountId]'s session. Pass an [activity] for user-initiated
-     * refreshes so a device (microG) account can show any consent UI it needs; background
-     * callers omit it and rely on a non-interactive token mint.
+     * Runs [block] with no other refresh in between, else concurrent callers each re-mint the
+     * same account and the last write wins. Check the session inside [block]. Not reentrant:
+     * [block] must not call [refresh], [setDefaultAccount] or [sessionFor].
+     */
+    suspend fun <T> exclusiveRefresh(block: suspend () -> T): T = refreshLock.withLock { block() }
+
+    /**
+     * Rebuilds and persists [accountId]'s session. An [interactive] refresh, one the user asked
+     * for, lets a device (microG) account show any consent screen it needs; a background one
+     * fails instead.
      */
     suspend fun refresh(
         accountId: String,
-        activity: Activity? = null
+        interactive: Boolean = false
+    ): Result<AuthenticatedSession> = exclusiveRefresh { refreshUnlocked(accountId, interactive) }
+
+    private suspend fun refreshUnlocked(
+        accountId: String,
+        interactive: Boolean
     ): Result<AuthenticatedSession> {
         val account = accountRepository.getById(accountId)
             ?: return Result.failure(IllegalStateException("No account $accountId"))
-        return runCatching {
+        return runCatchingCancellable {
             val authData = when (account.type) {
                 AccountType.ANONYMOUS -> buildAnonymousAuthData().getOrThrow()
                 AccountType.GOOGLE -> when (account.tokenType) {
@@ -355,18 +386,26 @@ class AuthProvider @Inject constructor(
                         val token = tokenProvider.fetchAuthToken(
                             account.email,
                             account.authToken,
-                            activity
+                            interactive
                         )
                         buildGoogleAuthData(account.email, token, TokenType.AUTH).getOrThrow()
                     }
                 }
             }
+            // Read again: the mint can take a while, and the row read before it would put back
+            // whatever changed meanwhile, such as which account is the default
+            val current = accountRepository.getById(accountId) ?: account
             accountRepository.upsertAccount(
-                account.copy(
+                current.copy(
                     email = authData.email,
                     authDataJson = json.encodeToString(authData),
-                    displayName = authData.userProfile?.name ?: account.displayName,
-                    profilePicUrl = authData.userProfile?.artwork?.url ?: account.profilePicUrl
+                    displayName = authData.userProfile?.name ?: current.displayName,
+                    profilePicUrl = authData.userProfile?.artwork?.url ?: current.profilePicUrl,
+                    // Stored as persistAccount does. The next refresh of a device (microG)
+                    // account hands this token to AccountManager to invalidate; the old one
+                    // would leave AccountManager serving its cached, expired token.
+                    aasToken = authData.aasToken?.ifBlank { null } ?: current.aasToken,
+                    authToken = authData.authToken.ifBlank { null } ?: current.authToken
                 )
             )
             authData
@@ -374,9 +413,11 @@ class AuthProvider @Inject constructor(
     }
 
     /** Refreshes the target account, then marks it default. Leaves the old default if it fails. */
-    suspend fun setDefaultAccount(accountId: String): Result<Unit> = refresh(accountId).map {
-        accountRepository.setDefault(accountId)
-        syncDefaultToPrefs()
+    suspend fun setDefaultAccount(accountId: String): Result<Unit> = exclusiveRefresh {
+        refreshUnlocked(accountId, interactive = true).map {
+            accountRepository.setDefault(accountId)
+            syncDefaultToPrefs()
+        }
     }
 
     /**
@@ -538,32 +579,19 @@ class AuthProvider @Inject constructor(
         )
     }
 
-    @Throws(Exception::class)
-    private fun throwError(response: Response, context: Context) {
-        when (response.code) {
-            400 -> throw Exception(context.getString(R.string.bad_request))
-
-            403 -> throw Exception(context.getString(R.string.access_denied_using_vpn))
-
-            404 -> throw Exception(context.getString(R.string.server_unreachable))
-
-            429 -> throw Exception(context.getString(R.string.login_rate_limited))
-
-            503 -> throw Exception(context.getString(R.string.server_maintenance))
-
-            else -> {
-                if (response.message.isNotBlank()) {
-                    throw Exception(response.message)
-                } else {
-                    throw Exception(
-                        context.getString(
-                            R.string.failed_generating_session,
-                            response.code
-                        )
-                    )
-                }
+    @Throws(DispenserException::class)
+    private fun throwError(response: Response, context: Context): Nothing {
+        // Not the status line's reason phrase: it's the server's English, or empty over HTTP/2
+        throw DispenserException(
+            when (response.code) {
+                400 -> context.getString(R.string.bad_request)
+                403 -> context.getString(R.string.access_denied_using_vpn)
+                404 -> context.getString(R.string.server_unreachable)
+                429 -> context.getString(R.string.login_rate_limited)
+                503 -> context.getString(R.string.server_maintenance)
+                else -> context.getString(R.string.failed_generating_session, response.code)
             }
-        }
+        )
     }
 
     companion object {

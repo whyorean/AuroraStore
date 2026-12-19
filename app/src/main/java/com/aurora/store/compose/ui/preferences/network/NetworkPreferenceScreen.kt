@@ -143,9 +143,12 @@ private fun ScreenContent(
             options = vendingEntries.toList(),
             selected = vendingVersion,
             onSelect = { index ->
+                // Play calls keep the version they were started with until a restart applies it
+                val changed = index != vendingVersion
                 vendingVersion = index
                 context.save(PREFERENCE_VENDING_VERSION, index)
                 showVendingDialog = false
+                if (changed) showForceRestartDialog = true
             },
             onDismiss = { showVendingDialog = false }
         )

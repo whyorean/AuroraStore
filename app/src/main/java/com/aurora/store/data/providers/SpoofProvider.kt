@@ -44,6 +44,7 @@ class SpoofProvider @Inject constructor(
 
         private const val DEVICE_SPOOF_ENABLED = "DEVICE_SPOOF_ENABLED"
         private const val DEVICE_SPOOF_PROPERTIES = "DEVICE_SPOOF_PROPERTIES"
+        private const val PINNED_CONFIGURATION = "PINNED_DEVICE_CONFIGURATION"
 
         /**
          * Gated decision 4: the live path always sends these, regardless of what GSF/Vending
@@ -100,16 +101,25 @@ class SpoofProvider @Inject constructor(
      * Deliberately never refreshed mid-process: gplayapi only uses the signed-in session while
      * its device fingerprint matches this profile, so a profile that moved under a running
      * process (a display-size change, a keyboard plugged in) would silently drop every call to
-     * an anonymous session until restart. Frozen, the session keeps matching; the next cold
-     * start sees the new profile and AuthProvider re-authenticates against it.
+     * an anonymous session until restart. Frozen, the session keeps matching. Across cold
+     * starts the configuration-derived values are pinned too ([pinConfiguration]), so only a
+     * real device change (an OS update) makes AuthProvider re-authenticate.
      */
     private val cachedNativeDeviceProperties: Properties by lazy {
         val properties = NativeDeviceProperties.read(context)
+        pinConfiguration(properties, storedConfigurationPin())?.let { pin ->
+            Preferences.putString(context, PINNED_CONFIGURATION, json.encodeToString(pin))
+        }
         properties.setProperty("GSF.version", PINNED_GSF_VERSION)
         properties.setProperty("Vending.version", PINNED_VENDING_VERSION)
         properties.setProperty("Vending.versionString", PINNED_VENDING_VERSION_STRING)
         if (isHuawei) stripHuaweiProperties(properties) else properties
     }
+
+    private fun storedConfigurationPin(): PinnedConfiguration? =
+        Preferences.getString(context, PINNED_CONFIGURATION).takeIf { it.isNotBlank() }?.let {
+            runCatching { json.decodeFromString<PinnedConfiguration>(it) }.getOrNull()
+        }
 
     /** Play request languages, primary first; the rest are fetched as extra language splits. */
     val languages: List<Locale>
@@ -152,36 +162,65 @@ class SpoofProvider @Inject constructor(
         return (listOf(primary) + system).distinctBy { it.language }
     }
 
-    val locale: Locale
-        get() = languages.first()
+    /**
+     * The device and primary language Play calls use, pinned until Splash calls
+     * [applyChanges]: gplayapi answers any call whose device or locale differs from its
+     * session's anonymously, so a change applied at once would quietly sign the user out.
+     */
+    private val applied = Pinned(::readApplied)
 
+    private class Applied(
+        val properties: Properties,
+        val profile: DeviceProfile,
+        val locale: Locale
+    )
+
+    fun applyChanges() = applied.refresh()
+
+    val hasPendingChanges: Boolean
+        get() {
+            val stored = parseProfile(deviceProperties) ?: DeviceRegistry.default
+            return stored.fingerprint != deviceProfile().fingerprint || languages.first() != locale
+        }
+
+    val locale: Locale
+        get() = applied.current.locale
+
+    /** Further languages for split APKs. Only a request header, so these apply at once. */
     val additionalLocales: List<Locale>
-        get() = languages.drop(1).filter {
-            it.language != locale.language
-        }.distinctBy { it.language }
+        get() = languages.filter { it.language != locale.language }.distinctBy { it.language }
+
+    val appliedDeviceProperties: Properties
+        get() = Properties().apply { putAll(applied.current.properties) }
+
+    fun deviceProfile(): DeviceProfile = applied.current.profile
 
     /**
-     * [deviceProperties] as a v4 [DeviceProfile] - what `PlayClientModule`'s `PlaySessions`
-     * and `AuthProvider` build sessions against.
-     *
      * A device config selected before gplayapi v4 validated (33 required keys, 11 numeric)
      * can fail that validation now. Rather than let an [IllegalArgumentException] break every
-     * Play call, an invalid *active* spoof is disabled here so this and future calls fall back
-     * to the real device, and the user is told once rather than left to wonder why Play
-     * requests started failing.
+     * Play call, an invalid *active* spoof is disabled here so Play calls fall back to the real
+     * device, and the user is told once rather than left to wonder why Play requests started
+     * failing.
      */
-    fun deviceProfile(): DeviceProfile {
-        val properties = deviceProperties
-        return try {
-            DeviceRegistry.parse(properties.getProperty("Build.PRODUCT", "spoofed"), properties)
-        } catch (exception: IllegalArgumentException) {
-            Log.e(TAG, "Active device spoof is invalid, disabling it", exception)
+    private fun readApplied(): Applied {
+        var properties = deviceProperties
+        val profile = parseProfile(properties) ?: run {
             if (isDeviceSpoofEnabled) {
+                Log.e(TAG, "Active device spoof is invalid, disabling it")
                 removeSpoofDeviceProperties()
                 context.toast(R.string.toast_spoof_device_invalid)
+                properties = deviceProperties
             }
-            DeviceRegistry.default
+            parseProfile(properties) ?: DeviceRegistry.default
         }
+        return Applied(properties, profile, languages.first())
+    }
+
+    private fun parseProfile(properties: Properties): DeviceProfile? = try {
+        DeviceRegistry.parse(properties.getProperty("Build.PRODUCT", "spoofed"), properties)
+    } catch (exception: IllegalArgumentException) {
+        Log.e(TAG, "Device properties are not a valid device profile", exception)
+        null
     }
 
     val isDeviceSpoofEnabled: Boolean

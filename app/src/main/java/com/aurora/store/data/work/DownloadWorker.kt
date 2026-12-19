@@ -153,7 +153,9 @@ class DownloadWorker @AssistedInject constructor(
         Exception(context.getString(R.string.download_failed_storage))
 
     override suspend fun doWork(): Result {
-        super.doWork()
+        // No up-front check of the default session: most downloads use no account
+        // (playClientFor), and checking it on each spends its Play quota. It is checked where
+        // it is used: in resolveFiles, and in AuthProvider.sessionFor.
 
         // Fetch required data for download
         val packageName = inputData.getString(DownloadHelper.PACKAGE_NAME).orEmpty()
@@ -579,6 +581,8 @@ class DownloadWorker @AssistedInject constructor(
             }
             if (!accountMayHelp) throw exception
             Log.i(TAG, "Account-less delivery refused $packageName ($exception), using the account")
+            // AuthWorker's check: re-mints the default session if Play no longer accepts it
+            super.doWork()
             deliveryClient = playClient
             resolveWith(playClient)
         }

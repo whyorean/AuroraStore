@@ -6,8 +6,6 @@
 package com.aurora.store.compose.ui.splash
 
 import android.accounts.AccountManager
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
@@ -69,7 +67,6 @@ fun SplashScreen(
     onNavigateTo: (Destination) -> Unit = {}
 ) {
     val context = LocalContext.current
-    val activity = LocalActivity.current as? ComponentActivity
 
     val authState by viewModel.authState.collectAsStateWithLifecycle()
     val isOnline = LocalNetworkStatus.current == NetworkStatus.AVAILABLE
@@ -77,22 +74,18 @@ fun SplashScreen(
     val canMicroGLogin = PackageUtil.hasSupportedMicroGVariant(context) &&
         Preferences.getBoolean(context, Preferences.PREFERENCE_MICROG_AUTH, true)
 
-    var anonymousLoading by remember { mutableStateOf(false) }
-    var googleLoading by remember { mutableStateOf(false) }
+    // Only while the account picker is open. Once a sign-in starts, authState says so
+    // (Fetching): a failure identical to the last one is no change to a StateFlow, so a
+    // flag reset on a state change would leave the buttons disabled
+    var isPickingAccount by remember { mutableStateOf(false) }
 
     val accountLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult()
     ) { result ->
+        isPickingAccount = false
         val accountName = result.data?.getStringExtra(AccountManager.KEY_ACCOUNT_NAME)
         if (!accountName.isNullOrBlank()) {
-            viewModel.buildMicroGAuthData(
-                email = accountName,
-                oldToken = null,
-                activity = activity,
-                onError = { googleLoading = false }
-            )
-        } else {
-            googleLoading = false
+            viewModel.buildMicroGAuthData(email = accountName, oldToken = null)
         }
     }
 
@@ -101,8 +94,6 @@ fun SplashScreen(
     LaunchedEffect(authState) {
         when (val state = authState) {
             AuthState.Valid, AuthState.SignedIn -> {
-                anonymousLoading = false
-                googleLoading = false
                 when {
                     !deepLinkDevId.isNullOrBlank() -> onNavigateTo(
                         Destination.DevProfile(deepLinkDevId)
@@ -122,14 +113,8 @@ fun SplashScreen(
             }
             is AuthState.PendingAccountManager -> viewModel.buildMicroGAuthData(
                 email = state.email,
-                oldToken = state.token,
-                activity = activity,
-                onError = { googleLoading = false }
+                oldToken = state.token
             )
-            is AuthState.Failed -> {
-                anonymousLoading = false
-                googleLoading = false
-            }
             else -> Unit
         }
     }
@@ -251,10 +236,10 @@ fun SplashScreen(
                     ) {
                         Button(
                             modifier = Modifier.width(dimensionResource(R.dimen.width_button)),
-                            enabled = !anonymousLoading && !googleLoading && isOnline,
+                            enabled = !isPickingAccount && isOnline,
                             onClick = {
                                 if (canMicroGLogin) {
-                                    googleLoading = true
+                                    isPickingAccount = true
                                     accountLauncher.launch(
                                         AccountManager.newChooseAccountIntent(
                                             null,
@@ -276,16 +261,13 @@ fun SplashScreen(
                         if (BuildConfig.SHOW_ANONYMOUS_LOGIN) {
                             OutlinedButton(
                                 modifier = Modifier.width(dimensionResource(R.dimen.width_button)),
-                                enabled = !googleLoading && !anonymousLoading && isOnline,
-                                onClick = {
-                                    anonymousLoading = true
-                                    viewModel.buildAnonymousAuthData()
-                                }
+                                enabled = !isPickingAccount && isOnline,
+                                onClick = { viewModel.buildAnonymousAuthData() }
                             ) {
                                 Text(stringResource(R.string.account_anonymous))
                             }
                         }
-                        if (googleLoading || anonymousLoading) {
+                        if (isPickingAccount) {
                             CircularProgressIndicator(
                                 modifier = Modifier.size(24.dp),
                                 strokeWidth = 2.dp

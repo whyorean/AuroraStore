@@ -41,6 +41,11 @@ open class AuthWorker @AssistedInject constructor(
             return Result.failure()
         }
 
+        // Checked under the lock, so a session another refresh just made is used, not re-minted
+        return authProvider.exclusiveRefresh { refreshDefaultSession() }
+    }
+
+    private suspend fun refreshDefaultSession(): Result {
         val isValid = try {
             authProvider.isSavedAuthDataValid()
         } catch (exception: CancellationException) {
@@ -108,6 +113,8 @@ open class AuthWorker @AssistedInject constructor(
             )
             Log.i(TAG, "Refreshed AuthData successfully")
             return Result.success()
+        } catch (exception: CancellationException) {
+            throw exception
         } catch (exception: Exception) {
             Log.e(TAG, "Failed to refresh authData!", exception)
             return Result.failure()

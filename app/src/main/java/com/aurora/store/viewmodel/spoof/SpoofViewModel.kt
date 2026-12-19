@@ -36,6 +36,8 @@ class SpoofViewModel @Inject constructor(
 
     val defaultProperties = spoofProvider.nativeDeviceProperties
 
+    val hasPendingChanges = spoofProvider.hasPendingChanges
+
     private val _currentDevice = MutableStateFlow(spoofProvider.deviceProperties)
     val currentDevice = _currentDevice.asStateFlow()
 
