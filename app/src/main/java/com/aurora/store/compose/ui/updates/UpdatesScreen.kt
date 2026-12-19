@@ -53,6 +53,28 @@ fun UpdatesScreen(
     val fetchingUpdates by viewModel.fetchingUpdates.collectAsStateWithLifecycle()
     val installing by viewModel.installing.collectAsStateWithLifecycle()
     val refusals by viewModel.refusals.collectAsStateWithLifecycle()
+    val checkStatus by viewModel.checkStatus.collectAsStateWithLifecycle()
+    val notice = checkStatus.notice(checking = fetchingUpdates)
+
+    fun LazyListScope.statusItems() {
+        item(key = "status") {
+            UpdatesStatusRow(
+                checking = fetchingUpdates,
+                lastChecked = checkStatus.lastChecked,
+                onCheckNow = { viewModel.fetchUpdates() }
+            )
+        }
+        notice?.let {
+            item(key = "notice") {
+                UpdatesNoticeCard(
+                    notice = it,
+                    onRetry = { viewModel.fetchUpdates() },
+                    onSignIn = { onNavigateTo(Destination.Accounts) },
+                    onTurnOn = { onNavigateTo(Destination.UpdatesPreference) }
+                )
+            }
+        }
+    }
 
     val downloadByPackage = remember(downloads, installing) {
         downloads.associate { download ->
@@ -102,14 +124,25 @@ fun UpdatesScreen(
             groups?.isEmpty == true && ignoredUpdates.isEmpty() -> {
                 // PullToRefreshBox only sees a pull through a scrollable child
                 LazyColumn(modifier = Modifier.fillMaxSize()) {
-                    item {
-                        Placeholder(
-                            modifier = Modifier.fillParentMaxSize(),
-                            painter = painterResource(R.drawable.ic_updates),
-                            message = stringResource(R.string.details_no_updates),
-                            actionLabel = stringResource(R.string.check_updates),
-                            onAction = { viewModel.fetchUpdates() }
-                        )
+                    statusItems()
+                    when {
+                        checkStatus.confirmsNoUpdates -> item(key = "empty") {
+                            Placeholder(
+                                modifier = Modifier.fillParentMaxHeight(EMPTY_STATE_HEIGHT),
+                                painter = painterResource(R.drawable.ic_updates),
+                                message = stringResource(R.string.details_no_updates)
+                            )
+                        }
+
+                        notice == null && !fetchingUpdates -> item(key = "empty") {
+                            Placeholder(
+                                modifier = Modifier.fillParentMaxHeight(EMPTY_STATE_HEIGHT),
+                                painter = painterResource(R.drawable.ic_updates),
+                                message = stringResource(R.string.updates_not_checked),
+                                actionLabel = stringResource(R.string.check_updates),
+                                onAction = { viewModel.fetchUpdates() }
+                            )
+                        }
                     }
                 }
             }
@@ -121,6 +154,8 @@ fun UpdatesScreen(
                         bottom = dimensionResource(R.dimen.fab_clearance)
                     )
                 ) {
+                    statusItems()
+
                     if (selfEntries.isNotEmpty()) {
                         item(key = "header_self") {
                             SectionHeader(
@@ -236,6 +271,8 @@ fun UpdatesScreen(
         }
     }
 }
+
+private const val EMPTY_STATE_HEIGHT = 0.7f
 
 @Composable
 private fun SectionActionButton(action: SectionAction, onClick: (SectionAction) -> Unit) {

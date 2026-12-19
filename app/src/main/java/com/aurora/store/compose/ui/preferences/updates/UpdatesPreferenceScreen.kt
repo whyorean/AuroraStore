@@ -112,6 +112,7 @@ private fun ScreenContent(
 ) {
     val context = LocalContext.current
     val autoEntries = stringArrayResource(R.array.pref_updates_auto)
+    val autoDescriptions = stringArrayResource(R.array.pref_updates_auto_desc)
 
     var autoMode by remember {
         mutableIntStateOf(Preferences.getInteger(context, PREFERENCE_UPDATES_AUTO, 2))
@@ -221,6 +222,7 @@ private fun ScreenContent(
         SingleChoiceDialog(
             title = stringResource(R.string.pref_updates_auto),
             options = autoEntries.toList(),
+            descriptions = autoDescriptions.toList(),
             selected = autoMode,
             onSelect = { index ->
                 showAutoDialog = false

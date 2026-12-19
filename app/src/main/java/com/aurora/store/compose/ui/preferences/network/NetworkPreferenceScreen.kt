@@ -22,6 +22,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
@@ -296,7 +297,8 @@ internal fun SingleChoiceDialog(
     options: List<String>,
     selected: Int,
     onSelect: (Int) -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    descriptions: List<String> = emptyList()
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -324,7 +326,16 @@ internal fun SingleChoiceDialog(
                             onClick = null
                         )
                         Spacer(Modifier.width(dimensionResource(R.dimen.spacing_small)))
-                        Text(option)
+                        Column {
+                            Text(option)
+                            descriptions.getOrNull(index)?.let {
+                                Text(
+                                    text = it,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
                     }
                 }
             }

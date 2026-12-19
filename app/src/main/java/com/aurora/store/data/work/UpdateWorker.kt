@@ -31,6 +31,7 @@ import com.aurora.store.data.helper.UpdateHelper
 import com.aurora.store.data.installer.AppInstaller
 import com.aurora.store.data.model.BuildType
 import com.aurora.store.data.model.SelfUpdate
+import com.aurora.store.data.model.UpdateCheckResult
 import com.aurora.store.data.model.UpdateMode
 import com.aurora.store.data.providers.AccountProvider
 import com.aurora.store.data.providers.AuthProvider
@@ -49,10 +50,12 @@ import com.aurora.store.util.Preferences
 import com.aurora.store.util.Preferences.PREFERENCE_SELF_UPDATE_ENABLED
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_AUTO
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_LAST_CHECKED
+import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_LAST_RESULT
 import com.aurora.store.util.StorageUtil
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import java.util.Locale
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
@@ -155,6 +158,7 @@ class UpdateWorker @AssistedInject constructor(
         val authOutcome = refreshAuth()
         authFailureResult(authOutcome, runAttemptCount)?.let {
             Log.i(TAG, "AuthData is not valid ($authOutcome), attempt $runAttemptCount")
+            recordResult(UpdateCheckResult.FAILED)
             return it
         }
 
@@ -174,6 +178,7 @@ class UpdateWorker @AssistedInject constructor(
                         PREFERENCE_UPDATES_LAST_CHECKED,
                         System.currentTimeMillis()
                     )
+                    recordResult(UpdateCheckResult.SUCCESS)
                 }
                 .filter { if (!isExtendedUpdateEnabled) it.hasValidCert else true }
                 .filterNot { it.isIgnoredBy(ignoreRules) }
@@ -248,14 +253,22 @@ class UpdateWorker @AssistedInject constructor(
             // session that failed its device/locale check) can't check for updates at all.
             // Told to the user rather than left to look like updates silently stopped.
             Log.i(TAG, "Update check needs a signed-in account; session is anonymous", exception)
+            recordResult(UpdateCheckResult.NEEDS_ACCOUNT)
             with(context.getSystemService<NotificationManager>()!!) {
                 notify(NOTIFICATION_ID, NotificationUtil.getUpdateCheckAuthNotification(context))
             }
             return Result.failure()
+        } catch (exception: CancellationException) {
+            throw exception
         } catch (exception: Exception) {
             Log.e(TAG, "Failed to fetch updates", exception)
+            recordResult(UpdateCheckResult.FAILED)
             return Result.failure()
         }
+    }
+
+    private fun recordResult(result: UpdateCheckResult) {
+        Preferences.putString(context, PREFERENCE_UPDATES_LAST_RESULT, result.name)
     }
 
     override suspend fun getForegroundInfo(): ForegroundInfo = ForegroundInfo(

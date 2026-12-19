@@ -8,6 +8,7 @@ package com.aurora.store.viewmodel.all
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.aurora.extensions.observeAsStateFlow
 import com.aurora.store.AuroraApp
 import com.aurora.store.data.ExodusRepository
 import com.aurora.store.data.event.InstallerEvent
@@ -15,10 +16,15 @@ import com.aurora.store.data.helper.DownloadHelper
 import com.aurora.store.data.helper.UpdateHelper
 import com.aurora.store.data.model.ExodusTracker
 import com.aurora.store.data.model.StorageRequirement
+import com.aurora.store.data.model.UpdateCheckResult
+import com.aurora.store.data.model.UpdateCheckStatus
+import com.aurora.store.data.model.UpdateMode
 import com.aurora.store.data.room.update.Update
 import com.aurora.store.data.room.update.UpdateRefusal
 import com.aurora.store.util.Preferences
+import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_AUTO
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_LAST_CHECKED
+import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_LAST_RESULT
 import com.aurora.store.util.StorageUtil
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -77,6 +83,28 @@ class UpdatesViewModel @Inject constructor(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
 
     val fetchingUpdates = updateHelper.isCheckingUpdates
+
+    val checkStatus: StateFlow<UpdateCheckStatus> = Preferences.getPrefs(context)
+        .observeAsStateFlow(
+            keys = setOf(
+                PREFERENCE_UPDATES_LAST_CHECKED,
+                PREFERENCE_UPDATES_LAST_RESULT,
+                PREFERENCE_UPDATES_AUTO
+            ),
+            scope = viewModelScope,
+            initial = readCheckStatus()
+        ) { readCheckStatus() }
+
+    private fun readCheckStatus() = UpdateCheckStatus(
+        lastChecked = Preferences.getLong(context, PREFERENCE_UPDATES_LAST_CHECKED),
+        lastResult = UpdateCheckResult.fromName(
+            Preferences.getString(context, PREFERENCE_UPDATES_LAST_RESULT)
+        ),
+        // Unset means onboarding never scheduled a check
+        autoMode = UpdateMode.fromOrdinal(
+            Preferences.getInteger(context, PREFERENCE_UPDATES_AUTO, UpdateMode.DISABLED.ordinal)
+        )
+    )
 
     private val _installing = MutableStateFlow<Set<String>>(emptySet())
     val installing = _installing.asStateFlow()

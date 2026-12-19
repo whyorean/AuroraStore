@@ -64,6 +64,12 @@ private fun PageContent(
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
+                Text(
+                    modifier = Modifier.padding(top = dimensionResource(R.dimen.spacing_xsmall)),
+                    text = stringResource(R.string.onboarding_permission_auto_updates),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
         }
     )
