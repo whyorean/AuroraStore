@@ -44,11 +44,15 @@
     <string name="account_remove">Remove</string>
     <string name="account_remove_title">Remove account?</string>
     <string name="account_remove_message">Remove %1$s from Aurora Store?</string>
+    <string name="account_remove_default_message">%1$s is your default account. Removing it restarts Aurora Store and switches to another account.</string>
+    <string name="account_remove_restart">Remove and restart</string>
     <string name="account_remove_last_message">This is your only account. Removing it will log you out, and you won\'t be able to use Aurora Store until you sign in again.</string>
     <string name="account_add">Add account</string>
     <string name="account_add_device">Device accounts</string>
     <string name="account_add_google">Sign in with Google</string>
     <string name="account_add_anonymous">Add anonymous account</string>
+    <string name="account_add_anonymous_exists">Already added. You can have one anonymous account.</string>
+    <string name="account_default_explainer">Aurora Store uses the default account to browse and check for updates. To install an app with another account, use the menu on the app\'s page.</string>
     <string name="account_set_default_title">Switch default account?</string>
     <string name="account_set_default_message">Aurora Store will restart to use the new default account.</string>
     <string name="account_switching">Switching account…</string>
@@ -499,6 +503,8 @@
     <string name="toast_beta_left">You left the beta program</string>
     <string name="toast_aas_token_failed">Couldn\'t finish signing in with Google. Try again.</string>
     <string name="webview_unavailable">Signing in with Google needs Android System WebView, which this device doesn\'t have</string>
+    <string name="google_login_signing_in">Signing in…</string>
+    <string name="google_login_load_failed">Couldn\'t load Google\'s sign-in page. Check your connection, then try again.</string>
     <string name="google_login_timeout">Google didn\'t respond in time. Sign in again.</string>
     <string name="toast_export_success">Device config exported</string>
     <string name="toast_export_failed">Could not export device config</string>
@@ -674,6 +680,7 @@
 
     <!-- ManualDownloadSheet -->
     <string name="manual_download_hint">Enter version code you wish to download</string>
+    <string name="manual_download_version_label">Version code</string>
     <string name="manual_download_version_error">Version code can only contain digits</string>
     <string name="manual_download_lookup">Look up versions</string>
     <string name="manual_download_select_version">Select a version</string>
@@ -822,6 +829,7 @@
     <!-- Notifications -->
     <string name="notification_install_prompt_pending">Tap to finish installing</string>
     <string name="notification_none">No notifications</string>
+    <string name="notification_none_desc">Downloaded apps waiting to be installed show up here.</string>
 
     <!-- UnarchivePackageReceiver -->
     <string name="authentication_required_title">Sign-in needed</string>

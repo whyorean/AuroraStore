@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.FilledTonalButton
@@ -31,18 +32,21 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
+import androidx.compose.ui.unit.dp
 import com.aurora.store.R
 import com.aurora.store.compose.preview.ThemePreviewProvider
 
 /**
  * Full-screen empty/error placeholder: centered icon + message and an optional action button.
  * Replaces the previous EmptyState and Error composables.
+ * @param description A line under [message]: what goes here, or what to do next
  */
 @Composable
 fun Placeholder(
     modifier: Modifier = Modifier,
     painter: Painter,
     message: String,
+    description: String? = null,
     actionLabel: String? = null,
     onAction: (() -> Unit)? = null
 ) {
@@ -73,10 +77,20 @@ fun Placeholder(
                 tint = MaterialTheme.colorScheme.primary
             )
             Text(
+                modifier = Modifier.widthIn(max = MAX_TEXT_WIDTH),
                 text = message,
                 style = MaterialTheme.typography.bodyLarge,
                 textAlign = TextAlign.Center
             )
+            description?.let {
+                Text(
+                    modifier = Modifier.widthIn(max = MAX_TEXT_WIDTH),
+                    text = it,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center
+                )
+            }
             if (actionLabel != null && onAction != null) {
                 FilledTonalButton(onClick = onAction) {
                     Text(
@@ -89,6 +103,8 @@ fun Placeholder(
         }
     }
 }
+
+private val MAX_TEXT_WIDTH = 480.dp
 
 @PreviewWrapper(ThemePreviewProvider::class)
 @Preview(showBackground = true)

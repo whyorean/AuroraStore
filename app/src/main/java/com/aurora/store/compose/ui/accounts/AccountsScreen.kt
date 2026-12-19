@@ -42,12 +42,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
@@ -210,11 +212,23 @@ fun AccountsScreen(
     }
 
     if (isAddingAccount) {
-        LoadingDialog(message = stringResource(R.string.account_adding))
+        LoadingDialog(
+            message = stringResource(R.string.account_adding),
+            onCancel = {
+                viewModel.cancelPending()
+                isAddingAccount = false
+            }
+        )
     }
 
     if (isRefreshing) {
-        LoadingDialog(message = stringResource(R.string.account_refreshing))
+        LoadingDialog(
+            message = stringResource(R.string.account_refreshing),
+            onCancel = {
+                viewModel.cancelPending()
+                isRefreshing = false
+            }
+        )
     }
 
     accountToRemove?.let { account ->
@@ -224,15 +238,16 @@ fun AccountsScreen(
         } else {
             account.displayName ?: account.email
         }
+        val restarts = account.isDefault && !isLast
         AlertDialog(
             onDismissRequest = { accountToRemove = null },
             title = { Text(text = stringResource(R.string.account_remove_title)) },
             text = {
                 Text(
-                    text = if (isLast) {
-                        stringResource(R.string.account_remove_last_message)
-                    } else {
-                        stringResource(R.string.account_remove_message, name)
+                    text = when {
+                        isLast -> stringResource(R.string.account_remove_last_message)
+                        restarts -> stringResource(R.string.account_remove_default_message, name)
+                        else -> stringResource(R.string.account_remove_message, name)
                     }
                 )
             },
@@ -243,7 +258,12 @@ fun AccountsScreen(
                         viewModel.remove(account)
                     }
                 ) {
-                    Text(text = stringResource(R.string.account_remove))
+                    val label = if (restarts) {
+                        R.string.account_remove_restart
+                    } else {
+                        R.string.account_remove
+                    }
+                    Text(text = stringResource(label))
                 }
             },
             dismissButton = {
@@ -325,10 +345,17 @@ fun AccountsScreen(
                     }
                 )
 
-                if (BuildConfig.SHOW_ANONYMOUS_LOGIN && accounts.none { it.isAnonymous }) {
+                if (BuildConfig.SHOW_ANONYMOUS_LOGIN) {
+                    val hasAnonymous = accounts.any { it.isAnonymous }
                     AddOptionRow(
                         iconRes = R.drawable.ic_anonymous,
                         label = stringResource(R.string.account_add_anonymous),
+                        supportingText = if (hasAnonymous) {
+                            stringResource(R.string.account_add_anonymous_exists)
+                        } else {
+                            null
+                        },
+                        enabled = !hasAnonymous,
                         onClick = {
                             showAddSheet = false
                             isAddingAccount = true
@@ -373,6 +400,16 @@ private fun ScreenContent(
                     }
                 }
             )
+            Text(
+                modifier = Modifier.padding(
+                    start = dimensionResource(R.dimen.spacing_medium),
+                    end = dimensionResource(R.dimen.spacing_medium),
+                    bottom = dimensionResource(R.dimen.spacing_small)
+                ),
+                text = stringResource(R.string.account_default_explainer),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
 
             LazyColumn(modifier = Modifier.fillMaxWidth()) {
                 items(items = accounts, key = { it.id }) { account ->
@@ -400,11 +437,18 @@ private fun SectionLabel(text: String) {
 }
 
 @Composable
-private fun AddOptionRow(iconRes: Int, label: String, onClick: () -> Unit) {
+private fun AddOptionRow(
+    iconRes: Int,
+    label: String,
+    onClick: () -> Unit,
+    supportingText: String? = null,
+    enabled: Boolean = true
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick)
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .alpha(if (enabled) 1f else DISABLED_ALPHA)
             .padding(
                 horizontal = dimensionResource(R.dimen.spacing_large),
                 vertical = dimensionResource(R.dimen.spacing_medium)
@@ -416,14 +460,25 @@ private fun AddOptionRow(iconRes: Int, label: String, onClick: () -> Unit) {
             painter = painterResource(iconRes),
             contentDescription = null
         )
-        Text(
-            text = label,
-            style = MaterialTheme.typography.bodyLarge,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
+        Column {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.bodyLarge,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            supportingText?.let {
+                Text(
+                    text = it,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
     }
 }
+
+private const val DISABLED_ALPHA = 0.38f
 
 @Composable
 private fun OverflowMenu(onRefreshAll: () -> Unit) {

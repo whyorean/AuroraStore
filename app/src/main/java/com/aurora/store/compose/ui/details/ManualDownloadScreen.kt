@@ -30,8 +30,6 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.WindowAdaptiveInfo
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
@@ -39,7 +37,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -74,7 +71,6 @@ import com.aurora.store.data.model.VersionEntry
 import com.aurora.store.util.MAX_VERSION_CODE_DIGITS
 import com.aurora.store.util.toVersionCodeOrNull
 import com.aurora.store.viewmodel.details.AppDetailsViewModel
-import kotlinx.coroutines.launch
 
 @Composable
 fun ManualDownloadScreen(
@@ -115,9 +111,7 @@ private fun ScreenContent(
     windowAdaptiveInfo: WindowAdaptiveInfo = currentWindowAdaptiveInfoV2()
 ) {
     val activity = LocalActivity.current as? ComponentActivity
-    val coroutineScope = rememberCoroutineScope()
-    val snackBarHostState = remember { SnackbarHostState() }
-    val errorMessage = stringResource(R.string.manual_download_version_error)
+    var rejectedInput by remember { mutableStateOf(false) }
 
     val focusManager = LocalFocusManager.current
     var versionCode by remember {
@@ -148,8 +142,7 @@ private fun ScreenContent(
                 navigationIcon = windowAdaptiveInfo.adaptiveNavigationIcon,
                 navigationLabel = windowAdaptiveInfo.adaptiveNavigationLabel
             )
-        },
-        snackbarHost = { SnackbarHost(hostState = snackBarHostState) }
+        }
     ) { paddingValues ->
         BoxWithConstraints(
             modifier = Modifier
@@ -184,16 +177,22 @@ private fun ScreenContent(
                         onValueChange = {
                             val code = it.text.filterNot(Char::isWhitespace)
                             if (code.isDigitsOnly() && code.length <= MAX_VERSION_CODE_DIGITS) {
+                                rejectedInput = false
                                 versionCode = if (code == it.text) {
                                     it
                                 } else {
                                     TextFieldValue(text = code, selection = TextRange(code.length))
                                 }
                             } else {
-                                coroutineScope.launch {
-                                    snackBarHostState.showSnackbar(errorMessage)
-                                }
+                                rejectedInput = true
                             }
+                        },
+                        label = { Text(stringResource(R.string.manual_download_version_label)) },
+                        isError = rejectedInput,
+                        supportingText = if (rejectedInput) {
+                            { Text(stringResource(R.string.manual_download_version_error)) }
+                        } else {
+                            null
                         },
                         shape = RoundedCornerShape(10.dp),
                         singleLine = true,

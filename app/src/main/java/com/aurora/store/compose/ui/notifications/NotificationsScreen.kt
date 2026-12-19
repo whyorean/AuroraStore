@@ -31,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewWrapper
@@ -103,7 +104,8 @@ private fun ScreenContent(
             Placeholder(
                 modifier = Modifier.padding(paddingValues),
                 painter = painterResource(R.drawable.ic_notifications),
-                message = stringResource(R.string.notification_none)
+                message = stringResource(R.string.notification_none),
+                description = stringResource(R.string.notification_none_desc)
             )
             return@Scaffold
         }
@@ -132,10 +134,15 @@ private fun ScreenContent(
                         headline = entry.notification.title,
                         supporting = entry.notification.body,
                         tertiary = relativeTime(entry.timestamp),
+                        headlineStyle = if (entry.notification.isRead) {
+                            MaterialTheme.typography.bodyLarge
+                        } else {
+                            MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold)
+                        },
                         onClick = { onClick(entry) },
                         trailing = {
                             TextButton(onClick = { onDismiss(entry) }) {
-                                Text(stringResource(R.string.action_clear))
+                                Text(stringResource(R.string.action_dismiss))
                             }
                         }
                     )
