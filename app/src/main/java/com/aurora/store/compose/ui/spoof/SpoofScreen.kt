@@ -33,6 +33,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.Constants
 import com.aurora.store.R
 import com.aurora.store.compose.composable.TopAppBar
+import com.aurora.store.compose.composable.bottomOnly
+import com.aurora.store.compose.composable.exceptBottom
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.ui.commons.RestartBanner
 import com.aurora.store.compose.ui.spoof.menu.MenuItem
@@ -100,7 +102,7 @@ private fun ScreenContent(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(paddingValues)
+                .padding(paddingValues.exceptBottom())
                 // So the device list's keyboard padding doesn't add the nav bar a second time
                 .consumeWindowInsets(paddingValues)
         ) {
@@ -138,7 +140,7 @@ private fun ScreenContent(
                 verticalAlignment = Alignment.Top
             ) { page ->
                 when (pages[page]) {
-                    SpoofPage.DEVICE -> DevicePage()
+                    SpoofPage.DEVICE -> DevicePage(contentPadding = paddingValues.bottomOnly())
                 }
             }
         }

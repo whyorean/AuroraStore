@@ -10,6 +10,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -59,8 +60,11 @@ import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.ScrollHint
 import com.aurora.store.compose.composable.SectionHeader
 import com.aurora.store.compose.composable.TopAppBar
+import com.aurora.store.compose.composable.bottomOnly
 import com.aurora.store.compose.composable.collapsingBar
+import com.aurora.store.compose.composable.exceptBottom
 import com.aurora.store.compose.composable.pagingFooter
+import com.aurora.store.compose.composable.plus
 import com.aurora.store.compose.composable.rememberShortWindowBarBehavior
 import com.aurora.store.compose.composition.LocalMessenger
 import com.aurora.store.compose.composition.MessengerHost
@@ -241,9 +245,9 @@ private fun ScreenContent(
     ) { paddingValues ->
         Column(
             modifier = Modifier
-                .padding(paddingValues)
+                .padding(paddingValues.exceptBottom())
                 .fillMaxSize()
-                .padding(vertical = dimensionResource(R.dimen.spacing_medium))
+                .padding(top = dimensionResource(R.dimen.spacing_medium))
         ) {
             // Set from an effect: written while composing the branch below, it is read a frame late
             LaunchedEffect(favourites.loadState.refresh) {
@@ -257,6 +261,7 @@ private fun ScreenContent(
 
                 favourites.loadState.refresh is LoadState.Error -> {
                     ErrorPlaceholder(
+                        modifier = Modifier.padding(paddingValues.bottomOnly()),
                         error = (favourites.loadState.refresh as? LoadState.Error)?.error,
                         onRetry = { favourites.retry() }
                     )
@@ -265,6 +270,7 @@ private fun ScreenContent(
                 else -> {
                     if (favourites.itemCount == 0) {
                         Placeholder(
+                            modifier = Modifier.padding(paddingValues.bottomOnly()),
                             painter = painterResource(R.drawable.ic_favorite_unchecked),
                             message = stringResource(R.string.details_no_favourites)
                         )
@@ -272,7 +278,11 @@ private fun ScreenContent(
                         val listState = rememberLazyListState()
                         Box(modifier = Modifier.fillMaxSize()) {
                             LazyColumn(
-                                state = listState
+                                state = listState,
+                                contentPadding = paddingValues.bottomOnly() +
+                                    PaddingValues(
+                                        bottom = dimensionResource(R.dimen.spacing_medium)
+                                    )
                             ) {
                                 item(key = "header") {
                                     SectionHeader(
@@ -332,7 +342,9 @@ private fun ScreenContent(
                             }
                             ScrollHint(
                                 listState = listState,
-                                modifier = Modifier.align(Alignment.BottomCenter)
+                                modifier = Modifier
+                                    .align(Alignment.BottomCenter)
+                                    .padding(paddingValues.bottomOnly())
                             )
                         }
                     }

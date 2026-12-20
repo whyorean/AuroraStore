@@ -6,6 +6,7 @@
 package com.aurora.store.compose.ui.spoof
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
@@ -50,7 +51,10 @@ import java.util.Properties
 import kotlin.random.Random
 
 @Composable
-fun DevicePage(viewModel: SpoofViewModel = hiltViewModel()) {
+fun DevicePage(
+    contentPadding: PaddingValues = PaddingValues(),
+    viewModel: SpoofViewModel = hiltViewModel()
+) {
     val availableDevices by viewModel.availableDevices.collectAsStateWithLifecycle()
     val currentDevice by viewModel.currentDevice.collectAsStateWithLifecycle()
 
@@ -58,7 +62,8 @@ fun DevicePage(viewModel: SpoofViewModel = hiltViewModel()) {
         devices = availableDevices,
         defaultDevice = viewModel.defaultProperties,
         isDeviceSelected = { device -> device == currentDevice },
-        onDeviceSelected = viewModel::onDeviceSelected
+        onDeviceSelected = viewModel::onDeviceSelected,
+        contentPadding = contentPadding
     )
 }
 
@@ -67,7 +72,8 @@ private fun PageContent(
     defaultDevice: Properties = Properties(),
     devices: List<Properties> = emptyList(),
     isDeviceSelected: (properties: Properties) -> Boolean = { false },
-    onDeviceSelected: (properties: Properties) -> Unit = {}
+    onDeviceSelected: (properties: Properties) -> Unit = {},
+    contentPadding: PaddingValues = PaddingValues()
 ) {
     val focusManager = LocalFocusManager.current
     var query by rememberSaveable { mutableStateOf("") }
@@ -83,13 +89,17 @@ private fun PageContent(
         modifier = Modifier
             .fillMaxSize()
             .imePadding(),
+        contentPadding = contentPadding,
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_xsmall))
     ) {
         item(key = "search") {
             TextField(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(dimensionResource(R.dimen.spacing_medium)),
+                    .padding(
+                        horizontal = dimensionResource(R.dimen.margin_page),
+                        vertical = dimensionResource(R.dimen.spacing_medium)
+                    ),
                 value = query,
                 onValueChange = { query = it },
                 placeholder = { Text(stringResource(R.string.device_search_hint)) },
@@ -160,7 +170,10 @@ private fun PageContent(
         if (!showDefault && groups.isEmpty()) {
             item(key = "no-results") {
                 Text(
-                    modifier = Modifier.padding(dimensionResource(R.dimen.spacing_medium)),
+                    modifier = Modifier.padding(
+                        horizontal = dimensionResource(R.dimen.margin_page),
+                        vertical = dimensionResource(R.dimen.spacing_medium)
+                    ),
                     text = stringResource(R.string.device_no_results),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant

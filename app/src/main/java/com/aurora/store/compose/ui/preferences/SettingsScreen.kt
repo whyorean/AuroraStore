@@ -9,7 +9,6 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Icon
@@ -113,9 +112,8 @@ private fun ScreenContent(state: SettingsState? = null, onNavigateTo: (Destinati
         }
     ) { paddingValues ->
         LazyColumn(
-            modifier = Modifier
-                .padding(paddingValues)
-                .fillMaxSize()
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = paddingValues
         ) {
             items(items = entries, key = { it.title }) { entry ->
                 val summary = state?.let { summaryFor(entry.destination, it) }

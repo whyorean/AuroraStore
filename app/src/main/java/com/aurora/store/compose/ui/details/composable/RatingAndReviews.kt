@@ -107,7 +107,10 @@ fun RatingAndReviews(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(dimensionResource(R.dimen.spacing_medium)),
+            .padding(
+                horizontal = dimensionResource(R.dimen.margin_page),
+                vertical = dimensionResource(R.dimen.spacing_medium)
+            ),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_large))
     ) {
@@ -179,7 +182,7 @@ fun RatingAndReviews(
                 )
             },
             state = pagerState,
-            contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.spacing_medium)),
+            contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.margin_page)),
             pageSpacing = dimensionResource(R.dimen.spacing_medium)
         ) { page ->
             val readAllLabel = stringResource(R.string.details_reviews_read_all)

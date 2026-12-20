@@ -67,13 +67,15 @@ private fun ScreenContent(
     Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
             modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = dimensionResource(R.dimen.spacing_medium)),
+                .fillMaxSize(),
             state = listState
         ) {
             item {
                 Column(
-                    modifier = Modifier.padding(dimensionResource(R.dimen.spacing_medium))
+                    modifier = Modifier.padding(
+                        horizontal = dimensionResource(R.dimen.margin_page),
+                        vertical = dimensionResource(R.dimen.spacing_medium)
+                    )
                 ) {
                     Text(
                         modifier = Modifier.semantics { heading() },
@@ -115,7 +117,10 @@ private fun ScreenContent(
             if (isTicked && !uiState.isInstalled) {
                 item {
                     Text(
-                        modifier = Modifier.padding(dimensionResource(R.dimen.spacing_medium)),
+                        modifier = Modifier.padding(
+                            horizontal = dimensionResource(R.dimen.margin_page),
+                            vertical = dimensionResource(R.dimen.spacing_medium)
+                        ),
                         text = stringResource(R.string.microg_finish_hint),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant

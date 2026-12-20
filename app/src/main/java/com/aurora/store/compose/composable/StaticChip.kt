@@ -17,8 +17,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.aurora.store.R
 
 @Composable
 fun StaticChip(
@@ -41,9 +43,9 @@ fun StaticChip(
         Row(
             modifier = Modifier
                 .height(32.dp)
-                .padding(horizontal = 8.dp),
+                .padding(horizontal = dimensionResource(R.dimen.spacing_small)),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
         ) {
             leadingIcon?.invoke()
             Text(text = label, style = MaterialTheme.typography.bodySmall)

@@ -198,9 +198,8 @@ private fun ScreenContent(
         topBar = { TopAppBar(title = stringResource(R.string.title_privacy_security)) }
     ) { paddingValues ->
         LazyColumn(
-            modifier = Modifier
-                .padding(paddingValues)
-                .fillMaxSize()
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = paddingValues
         ) {
             item {
                 SwitchListItem(

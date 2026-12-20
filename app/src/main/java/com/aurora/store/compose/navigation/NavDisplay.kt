@@ -8,9 +8,6 @@ package com.aurora.store.compose.navigation
 
 import android.content.Intent
 import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.VisibilityThreshold
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
@@ -27,7 +24,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
@@ -88,23 +89,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.components.SingletonComponent
 
-/**
- * Shared spring for the horizontal slide of both the entering and leaving screen. Using a single
- * critically-damped ([Spring.DampingRatioNoBouncy]) spec for both panels keeps them traveling in
- * lock-step and removes the end-of-slide overshoot, which is what made the earlier mismatched
- * enter/exit springs feel choppy.
- */
-private val navSlideSpec = spring<IntOffset>(
-    dampingRatio = Spring.DampingRatioNoBouncy,
-    stiffness = 380f,
-    visibilityThreshold = IntOffset.VisibilityThreshold
-)
-
-/**
- * Gentle cross-fade layered on top of the slide, matched in duration to [navSlideSpec] so the
- * fade and the movement finish together (Material shared-axis motion).
- */
-private val navFadeSpec = spring<Float>(stiffness = 380f)
+private val SharedAxisOffset = 30.dp
 
 /**
  * Lets this VM-less navigation host reach the [AuthProvider] singleton for full sign-out.
@@ -123,6 +108,12 @@ internal interface NavDisplayEntryPoint {
 fun NavDisplay(startDestination: NavKey) {
     val backstack = rememberNavBackStack(startDestination)
     val context = LocalContext.current
+
+    val motionScheme = MaterialTheme.motionScheme
+    val navSlideSpec = motionScheme.defaultSpatialSpec<IntOffset>()
+    val navFadeSpec = motionScheme.defaultEffectsSpec<Float>()
+    val axisOffset = with(LocalDensity.current) { SharedAxisOffset.roundToPx() } *
+        if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1 else 1
 
     fun isMicroGAuthInvalidated(): Boolean =
         Preferences.getBoolean(context, Preferences.PREFERENCE_AUTH_VIA_MICROG, false) &&
@@ -251,16 +242,16 @@ fun NavDisplay(startDestination: NavKey) {
             rememberViewModelStoreNavEntryDecorator()
         ),
         transitionSpec = {
-            (slideInHorizontally(navSlideSpec) { it } + fadeIn(navFadeSpec)) togetherWith
-                (slideOutHorizontally(navSlideSpec) { -it } + fadeOut(navFadeSpec))
+            (slideInHorizontally(navSlideSpec) { axisOffset } + fadeIn(navFadeSpec)) togetherWith
+                (slideOutHorizontally(navSlideSpec) { -axisOffset } + fadeOut(navFadeSpec))
         },
         popTransitionSpec = {
-            (slideInHorizontally(navSlideSpec) { -it } + fadeIn(navFadeSpec)) togetherWith
-                (slideOutHorizontally(navSlideSpec) { it } + fadeOut(navFadeSpec))
+            (slideInHorizontally(navSlideSpec) { -axisOffset } + fadeIn(navFadeSpec)) togetherWith
+                (slideOutHorizontally(navSlideSpec) { axisOffset } + fadeOut(navFadeSpec))
         },
         predictivePopTransitionSpec = {
-            (slideInHorizontally(navSlideSpec) { -it } + fadeIn(navFadeSpec)) togetherWith
-                (slideOutHorizontally(navSlideSpec) { it } + fadeOut(navFadeSpec))
+            (slideInHorizontally(navSlideSpec) { -axisOffset } + fadeIn(navFadeSpec)) togetherWith
+                (slideOutHorizontally(navSlideSpec) { axisOffset } + fadeOut(navFadeSpec))
         },
         entryProvider = entryProvider {
             entry<Screen.Main> { screen ->

@@ -36,7 +36,7 @@ fun TextDividerComposable(modifier: Modifier = Modifier, title: String) {
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(
-                    horizontal = dimensionResource(R.dimen.spacing_medium),
+                    horizontal = dimensionResource(R.dimen.margin_page),
                     vertical = dimensionResource(R.dimen.spacing_small)
                 )
                 .semantics { heading() },

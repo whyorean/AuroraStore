@@ -82,6 +82,7 @@ fun StreamCarousel(
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
                 state = lazyListState,
+                contentPadding = contentPadding,
                 verticalArrangement = Arrangement.spacedBy(
                     dimensionResource(R.dimen.spacing_medium)
                 )
@@ -103,7 +104,7 @@ fun StreamCarousel(
 
     if (clusters.isEmpty()) {
         Placeholder(
-            modifier = modifier,
+            modifier = modifier.padding(contentPadding),
             painter = painterResource(R.drawable.ic_apps),
             message = stringResource(R.string.no_apps_available)
         )
@@ -187,7 +188,7 @@ internal fun ClusterRow(
     Box(modifier = Modifier.hoverable(hoverSource)) {
         LazyRow(
             state = rowState,
-            contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.spacing_small)),
+            contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.spacing_medium)),
             horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
         ) {
             itemsIndexed(

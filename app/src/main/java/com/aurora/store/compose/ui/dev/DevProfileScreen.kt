@@ -6,6 +6,7 @@
 
 package com.aurora.store.compose.ui.dev
 
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -42,6 +43,7 @@ import com.aurora.store.compose.composable.StreamCarousel
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.app.LargeAppListItem
 import com.aurora.store.compose.composable.pagingFooter
+import com.aurora.store.compose.composable.plus
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
@@ -108,9 +110,8 @@ private fun DevStreamContent(
         } else {
             // A null bundle renders the loading shimmer until the stream resolves
             StreamCarousel(
-                modifier = Modifier
-                    .padding(paddingValues)
-                    .fillMaxSize(),
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = paddingValues,
                 streamBundle = streamBundle,
                 onHeaderClick = { onNavigateTo(Destination.StreamBrowse(it)) },
                 onAppClick = { onNavigateTo(Destination.AppDetails(it.packageName)) },
@@ -177,9 +178,9 @@ private fun ScreenContent(
             } else {
                 LazyColumn(
                     modifier = Modifier
-                        .padding(paddingValues)
-                        .fillMaxSize()
-                        .padding(vertical = dimensionResource(R.dimen.spacing_medium))
+                        .fillMaxSize(),
+                    contentPadding = paddingValues +
+                        PaddingValues(vertical = dimensionResource(R.dimen.spacing_medium))
                 ) {
                     items(count = apps.itemCount) { index ->
                         apps[index]?.let { app ->

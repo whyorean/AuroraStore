@@ -98,7 +98,10 @@ import com.aurora.store.compose.composable.ShimmerAppList
 import com.aurora.store.compose.composable.TooltipIconButton
 import com.aurora.store.compose.composable.app.LargeAppListItem
 import com.aurora.store.compose.composable.appKey
+import com.aurora.store.compose.composable.bottomOnly
+import com.aurora.store.compose.composable.exceptBottom
 import com.aurora.store.compose.composable.pagingFooter
+import com.aurora.store.compose.composable.plus
 import com.aurora.store.compose.composable.searchFieldFocus
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.preview.AppPreviewProvider
@@ -276,6 +279,22 @@ private fun ScreenContent(
                 )
                 return@ExpandedDockedSearchBar
             }
+            if (suggestions.isEmpty()) {
+                val query = textFieldState.text.toString().trim()
+                AuroraListItem(
+                    headline = stringResource(R.string.search_for, query),
+                    headlineMaxLines = 1,
+                    onClick = { onRequestSearch(query) },
+                    leading = {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_search_suggestion),
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                )
+                return@ExpandedDockedSearchBar
+            }
             suggestions.forEach { suggestion ->
                 SearchSuggestionListItem(
                     searchSuggestion = suggestion,
@@ -293,9 +312,9 @@ private fun ScreenContent(
         ) { paddingValues ->
             Column(
                 modifier = Modifier
-                    .padding(paddingValues)
+                    .padding(paddingValues.exceptBottom())
                     .fillMaxSize()
-                    .padding(vertical = dimensionResource(R.dimen.spacing_medium))
+                    .padding(top = dimensionResource(R.dimen.spacing_medium))
             ) {
                 if (isSearching) FilterHeader(filter = filter, onFilter = onFilter)
 
@@ -304,6 +323,7 @@ private fun ScreenContent(
 
                     is LoadState.Error -> {
                         ErrorPlaceholder(
+                            modifier = Modifier.padding(paddingValues.bottomOnly()),
                             error = (results.loadState.refresh as? LoadState.Error)?.error,
                             onRetry = { results.retry() }
                         )
@@ -320,6 +340,7 @@ private fun ScreenContent(
                                 ContainedLoadingIndicator()
                             } else {
                                 Placeholder(
+                                    modifier = Modifier.padding(paddingValues.bottomOnly()),
                                     painter = painterResource(R.drawable.ic_tune),
                                     message = pluralStringResource(
                                         R.plurals.search_filtered_empty,
@@ -332,6 +353,7 @@ private fun ScreenContent(
                             }
                         } else if (isSearching && results.itemCount == 0) {
                             Placeholder(
+                                modifier = Modifier.padding(paddingValues.bottomOnly()),
                                 painter = painterResource(R.drawable.ic_round_search),
                                 message = stringResource(R.string.no_apps_available),
                                 description = stringResource(R.string.search_no_results_desc)
@@ -341,7 +363,11 @@ private fun ScreenContent(
                             Box(modifier = Modifier.fillMaxSize()) {
                                 LazyColumn(
                                     state = listState,
-                                    modifier = Modifier.fillMaxSize()
+                                    modifier = Modifier.fillMaxSize(),
+                                    contentPadding = paddingValues.bottomOnly() +
+                                        PaddingValues(
+                                            bottom = dimensionResource(R.dimen.spacing_medium)
+                                        )
                                 ) {
                                     items(
                                         count = results.itemCount,
@@ -358,7 +384,9 @@ private fun ScreenContent(
                                 }
                                 ScrollHint(
                                     listState = listState,
-                                    modifier = Modifier.align(Alignment.BottomCenter)
+                                    modifier = Modifier
+                                        .align(Alignment.BottomCenter)
+                                        .padding(paddingValues.bottomOnly())
                                 )
                             }
                         }
@@ -414,7 +442,10 @@ private fun RecentSearches(
 ) {
     if (queries.isEmpty()) {
         Text(
-            modifier = Modifier.padding(dimensionResource(R.dimen.spacing_medium)),
+            modifier = Modifier.padding(
+                horizontal = dimensionResource(R.dimen.margin_page),
+                vertical = dimensionResource(R.dimen.spacing_medium)
+            ),
             text = stringResource(R.string.search_empty_hint),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -425,7 +456,7 @@ private fun RecentSearches(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = dimensionResource(R.dimen.spacing_medium)),
+            .padding(start = dimensionResource(R.dimen.margin_page)),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
@@ -476,7 +507,7 @@ private fun FilterHeader(filter: SearchFilter, onFilter: (filter: SearchFilter) 
 
     LazyRow(
         modifier = Modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.spacing_medium)),
+        contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.margin_page)),
         horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
     ) {
         item(key = "rating") {

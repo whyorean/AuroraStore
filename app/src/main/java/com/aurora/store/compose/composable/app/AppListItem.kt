@@ -126,7 +126,7 @@ private fun AppMarkerBadge(marker: AppMarker, modifier: Modifier = Modifier) {
     ) {
         Icon(
             modifier = Modifier
-                .padding(4.dp)
+                .padding(dimensionResource(R.dimen.spacing_xsmall))
                 .size(14.dp),
             painter = painterResource(if (update) R.drawable.ic_updates else R.drawable.ic_check),
             contentDescription = null

@@ -30,7 +30,7 @@ fun NeedsGoogleAccount(title: String, reason: String, onSignIn: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(
-                start = dimensionResource(R.dimen.spacing_medium),
+                start = dimensionResource(R.dimen.margin_page),
                 end = dimensionResource(R.dimen.spacing_small)
             ),
         verticalAlignment = Alignment.CenterVertically,

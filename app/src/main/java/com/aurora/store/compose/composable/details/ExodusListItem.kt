@@ -8,8 +8,8 @@ package com.aurora.store.compose.composable.details
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -27,7 +27,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
-import androidx.compose.ui.unit.dp
 import com.aurora.extensions.browse
 import com.aurora.store.R
 import com.aurora.store.compose.composable.ExternalLinkIcon
@@ -41,12 +40,15 @@ import com.aurora.store.data.model.ExodusTracker
  * @param tracker Tracker to display details about
  * @param showSignature Whether to show the code signatures the tracker is detected by
  */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ExodusListItem(
     modifier: Modifier = Modifier,
     tracker: ExodusTracker,
-    showSignature: Boolean = false
+    showSignature: Boolean = false,
+    contentPadding: PaddingValues = PaddingValues(
+        horizontal = dimensionResource(R.dimen.margin_page),
+        vertical = dimensionResource(R.dimen.spacing_small)
+    )
 ) {
     val context = LocalContext.current
     val hasLink = tracker.url.isNotBlank()
@@ -64,7 +66,7 @@ fun ExodusListItem(
                     Modifier.semantics(mergeDescendants = true) {}
                 }
             )
-            .padding(dimensionResource(R.dimen.spacing_small)),
+            .padding(contentPadding),
         verticalAlignment = Alignment.CenterVertically
     ) {
         TrackerDetails(
@@ -76,7 +78,6 @@ fun ExodusListItem(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun TrackerDetails(modifier: Modifier, tracker: ExodusTracker, showSignature: Boolean) {
     Column(modifier = modifier) {
@@ -89,10 +90,11 @@ private fun TrackerDetails(modifier: Modifier, tracker: ExodusTracker, showSigna
             overflow = TextOverflow.Ellipsis
         )
         if (tracker.categories.isNotEmpty()) {
+            val gap = dimensionResource(R.dimen.spacing_xsmall)
             FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-                modifier = Modifier.padding(vertical = 4.dp)
+                horizontalArrangement = Arrangement.spacedBy(gap),
+                verticalArrangement = Arrangement.spacedBy(gap),
+                modifier = Modifier.padding(vertical = gap)
             ) {
                 tracker.categories.forEach { category -> LabelBadge(text = category) }
             }

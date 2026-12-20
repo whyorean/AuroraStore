@@ -29,7 +29,7 @@ fun NoVersionNotice(onOpenSpoof: () -> Unit = {}) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(PaddingValues(horizontal = dimensionResource(R.dimen.spacing_medium)))
+            .padding(PaddingValues(horizontal = dimensionResource(R.dimen.margin_page)))
     ) {
         Text(
             text = stringResource(R.string.no_version_offered),

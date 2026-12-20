@@ -8,6 +8,7 @@
     <dimen name="spacing_medium">12dp</dimen>
     <dimen name="spacing_large">16dp</dimen>
     <dimen name="spacing_xlarge">24dp</dimen>
+    <dimen name="margin_page">16dp</dimen>
 
     <dimen name="icon_size_default">24dp</dimen>
     <dimen name="icon_size_category">32dp</dimen>

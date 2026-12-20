@@ -169,9 +169,8 @@ private fun ScreenContent(
         topBar = { TopAppBar(title = stringResource(R.string.title_installation)) }
     ) { paddingValues ->
         LazyColumn(
-            modifier = Modifier
-                .padding(paddingValues)
-                .fillMaxSize()
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = paddingValues
         ) {
             item {
                 Text(
@@ -265,7 +264,7 @@ private fun FallbackNotice(installerName: String) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(
-                horizontal = dimensionResource(R.dimen.spacing_medium),
+                horizontal = dimensionResource(R.dimen.margin_page),
                 vertical = dimensionResource(R.dimen.spacing_xsmall)
             ),
         shape = MaterialTheme.shapes.medium,

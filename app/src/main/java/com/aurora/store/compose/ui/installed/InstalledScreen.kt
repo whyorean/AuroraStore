@@ -68,7 +68,9 @@ import com.aurora.store.compose.composable.ScrollHint
 import com.aurora.store.compose.composable.TooltipIconButton
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.app.InstalledAppListItem
+import com.aurora.store.compose.composable.bottomOnly
 import com.aurora.store.compose.composable.collapsingBar
+import com.aurora.store.compose.composable.exceptBottom
 import com.aurora.store.compose.composable.pagingFooter
 import com.aurora.store.compose.composable.rememberShortWindowBarBehavior
 import com.aurora.store.compose.navigation.Destination
@@ -244,7 +246,7 @@ private fun ScreenContent(
     ) { paddingValues ->
         Column(
             modifier = Modifier
-                .padding(paddingValues)
+                .padding(paddingValues.exceptBottom())
                 .consumeWindowInsets(paddingValues)
                 .imePadding()
                 .fillMaxSize()
@@ -267,6 +269,7 @@ private fun ScreenContent(
 
                 apps.loadState.refresh is LoadState.Error -> {
                     ErrorPlaceholder(
+                        modifier = Modifier.padding(paddingValues.bottomOnly()),
                         error = (apps.loadState.refresh as? LoadState.Error)?.error,
                         onRetry = { apps.retry() }
                     )
@@ -275,6 +278,7 @@ private fun ScreenContent(
                 else -> {
                     if (apps.itemCount == 0 && (query.isNotBlank() || state.isFiltering)) {
                         Placeholder(
+                            modifier = Modifier.padding(paddingValues.bottomOnly()),
                             painter = painterResource(
                                 if (query.isNotBlank()) {
                                     R.drawable.ic_round_search
@@ -297,12 +301,16 @@ private fun ScreenContent(
                         )
                     } else if (apps.itemCount == 0) {
                         Placeholder(
+                            modifier = Modifier.padding(paddingValues.bottomOnly()),
                             painter = painterResource(R.drawable.ic_apps),
                             message = stringResource(R.string.no_apps_available)
                         )
                     } else {
                         Box(modifier = Modifier.fillMaxSize()) {
-                            LazyColumn(state = listState) {
+                            LazyColumn(
+                                state = listState,
+                                contentPadding = paddingValues.bottomOnly()
+                            ) {
                                 items(count = apps.itemCount) { index ->
                                     apps[index]?.let { app ->
                                         val meta = metadata[app.packageName]
@@ -340,7 +348,9 @@ private fun ScreenContent(
                             }
                             ScrollHint(
                                 listState = listState,
-                                modifier = Modifier.align(Alignment.BottomCenter)
+                                modifier = Modifier
+                                    .align(Alignment.BottomCenter)
+                                    .padding(paddingValues.bottomOnly())
                             )
                         }
                     }
@@ -454,7 +464,7 @@ private fun InstalledSearchField(query: String, onSearch: (String) -> Unit, coun
         modifier = Modifier
             .fillMaxWidth()
             .padding(
-                horizontal = dimensionResource(R.dimen.spacing_medium),
+                horizontal = dimensionResource(R.dimen.margin_page),
                 vertical = dimensionResource(R.dimen.spacing_xsmall)
             ),
         value = query,

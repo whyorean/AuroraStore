@@ -6,6 +6,7 @@
 package com.aurora.store.compose.ui.dispenser
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -37,6 +38,7 @@ import com.aurora.store.compose.composable.DispenserListItem
 import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.TooltipIconButton
 import com.aurora.store.compose.composable.TopAppBar
+import com.aurora.store.compose.composable.plus
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.viewmodel.dispenser.DispenserViewModel
 
@@ -128,9 +130,9 @@ private fun ScreenContent(
         } else {
             LazyColumn(
                 modifier = Modifier
-                    .padding(paddingValues)
-                    .fillMaxSize()
-                    .padding(vertical = dimensionResource(R.dimen.spacing_medium))
+                    .fillMaxSize(),
+                contentPadding = paddingValues +
+                    PaddingValues(vertical = dimensionResource(R.dimen.spacing_medium))
             ) {
                 items(items = dispensers.toList(), key = { url -> url }) { url ->
                     DispenserListItem(

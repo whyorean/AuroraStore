@@ -114,8 +114,8 @@ private fun ScreenContent(
                 } else {
                     LazyColumn(
                         modifier = Modifier
-                            .fillMaxSize()
-                            .padding(paddingValues)
+                            .fillMaxSize(),
+                        contentPadding = paddingValues
                     ) {
                         items(
                             count = apps.itemCount,

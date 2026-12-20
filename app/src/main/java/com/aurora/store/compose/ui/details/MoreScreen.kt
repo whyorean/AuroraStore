@@ -51,6 +51,8 @@ import com.aurora.store.compose.composable.ScrollHint
 import com.aurora.store.compose.composable.SectionHeader
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.app.AppListItem
+import com.aurora.store.compose.composable.bottomOnly
+import com.aurora.store.compose.composable.exceptBottom
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
@@ -106,14 +108,15 @@ private fun ScreenContent(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(paddingValues)
+                .padding(paddingValues.exceptBottom())
         ) {
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
                 state = listState,
                 verticalArrangement = Arrangement.spacedBy(
                     dimensionResource(R.dimen.spacing_medium)
-                )
+                ),
+                contentPadding = paddingValues.bottomOnly()
             ) {
                 item {
                     SectionHeader(title = stringResource(R.string.details_description))
@@ -122,7 +125,7 @@ private fun ScreenContent(
                 item {
                     Text(
                         modifier = Modifier.padding(
-                            horizontal = dimensionResource(R.dimen.spacing_medium)
+                            horizontal = dimensionResource(R.dimen.margin_page)
                         ),
                         text = AnnotatedString.fromHtml(
                             htmlString = app.description
@@ -152,7 +155,9 @@ private fun ScreenContent(
             }
             ScrollHint(
                 listState = listState,
-                modifier = Modifier.align(Alignment.BottomCenter)
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(paddingValues.bottomOnly())
             )
         }
     }

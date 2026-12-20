@@ -152,9 +152,8 @@ private fun ScreenContent(
         topBar = { TopAppBar(title = stringResource(R.string.pref_source_filters_title)) }
     ) { paddingValues ->
         LazyColumn(
-            modifier = Modifier
-                .padding(paddingValues)
-                .fillMaxSize()
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = paddingValues
         ) {
             item { PreferenceHeader(title = stringResource(R.string.source_filters_from_header)) }
             item {
@@ -189,7 +188,7 @@ private fun ScreenContent(
                 item {
                     Text(
                         modifier = Modifier.padding(
-                            horizontal = dimensionResource(R.dimen.spacing_medium)
+                            horizontal = dimensionResource(R.dimen.margin_page)
                         ),
                         text = stringResource(R.string.source_filters_installers_overridden),
                         style = MaterialTheme.typography.bodyMedium,

@@ -21,12 +21,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
-import androidx.compose.ui.unit.dp
 import com.aurora.store.R
 import com.aurora.store.compose.preview.ThemePreviewProvider
 
@@ -47,7 +47,7 @@ fun AppLockScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
-                .padding(24.dp),
+                .padding(dimensionResource(R.dimen.spacing_xlarge)),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -55,8 +55,8 @@ fun AppLockScreen(
                 painter = painterResource(R.drawable.ic_lock),
                 contentDescription = null,
                 modifier = Modifier
-                    .size(64.dp)
-                    .padding(bottom = 16.dp)
+                    .size(dimensionResource(R.dimen.icon_size))
+                    .padding(bottom = dimensionResource(R.dimen.spacing_large))
             )
             Text(
                 text = stringResource(
@@ -66,7 +66,7 @@ fun AppLockScreen(
                         R.string.app_lock_no_screen_lock_message
                     }
                 ),
-                modifier = Modifier.padding(bottom = 24.dp),
+                modifier = Modifier.padding(bottom = dimensionResource(R.dimen.spacing_xlarge)),
                 textAlign = TextAlign.Center
             )
             if (canAuthenticate) {

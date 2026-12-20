@@ -7,7 +7,6 @@ package com.aurora.store.compose.composable
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -57,7 +56,7 @@ fun PageIndicator(modifier: Modifier = Modifier, totalPages: Int, currentPage: I
             val isSelected = currentPage == iteration
             val color by animateColorAsState(
                 targetValue = if (isSelected) selectedColor else unselectedColor,
-                animationSpec = tween()
+                animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()
             )
             val size by animateDpAsState(
                 targetValue = if (isSelected) {
@@ -65,7 +64,7 @@ fun PageIndicator(modifier: Modifier = Modifier, totalPages: Int, currentPage: I
                 } else {
                     DOT_SIZE
                 },
-                animationSpec = tween()
+                animationSpec = MaterialTheme.motionScheme.fastSpatialSpec()
             )
 
             Box(

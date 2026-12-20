@@ -88,7 +88,7 @@ fun AppUpdateItem(
                 }
             )
             .padding(
-                horizontal = dimensionResource(R.dimen.spacing_medium),
+                horizontal = dimensionResource(R.dimen.margin_page),
                 vertical = dimensionResource(R.dimen.spacing_small)
             ),
         verticalAlignment = Alignment.CenterVertically
@@ -109,7 +109,7 @@ fun AppUpdateItem(
                 progress = progress
             )
         }
-        Spacer(Modifier.width(dimensionResource(R.dimen.spacing_medium)))
+        Spacer(Modifier.width(dimensionResource(R.dimen.spacing_large)))
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = update.displayName,

@@ -110,7 +110,7 @@ private fun ReviewSummary(review: Review, busy: Boolean, onEdit: () -> Unit, onD
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = dimensionResource(R.dimen.spacing_medium)),
+            .padding(horizontal = dimensionResource(R.dimen.margin_page)),
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
     ) {
         Row(
@@ -192,7 +192,7 @@ private fun ReviewForm(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = dimensionResource(R.dimen.spacing_medium)),
+            .padding(horizontal = dimensionResource(R.dimen.margin_page)),
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
     ) {
         StarRating(rating = rating, starSize = 32.dp, onRatingChange = { rating = it })

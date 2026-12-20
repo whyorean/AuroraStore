@@ -5,7 +5,6 @@
 package com.aurora.store.compose.ui.sheets
 
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
@@ -18,7 +17,6 @@ import com.aurora.store.compose.ui.commons.AccountIdentity
 import com.aurora.store.compose.ui.commons.AccountSummary
 import com.aurora.store.data.room.account.Account
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AccountActionsSheet(
     account: Account,

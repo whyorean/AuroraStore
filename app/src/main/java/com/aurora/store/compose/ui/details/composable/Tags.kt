@@ -97,7 +97,7 @@ fun Tags(app: App) {
     )
 
     LazyRow(
-        contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.spacing_medium)),
+        contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.margin_page)),
         horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium))
     ) {
         items(items = tags, key = { it.icon }) { tag ->

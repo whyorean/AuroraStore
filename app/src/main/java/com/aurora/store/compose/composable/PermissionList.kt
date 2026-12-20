@@ -15,6 +15,7 @@ import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyItemScope
@@ -78,6 +79,7 @@ fun PermissionList(
     modifier: Modifier = Modifier,
     permissions: List<Permission>,
     header: (@Composable (LazyItemScope.(Int) -> Unit))? = null,
+    contentPadding: PaddingValues = PaddingValues(),
     onPermissionCallback: (type: PermissionType) -> Unit = {}
 ) {
     val context = LocalContext.current
@@ -246,6 +248,7 @@ fun PermissionList(
     val pinned = roomForPinnedHeaders()
     LazyColumn(
         modifier = modifier.fillMaxSize(),
+        contentPadding = contentPadding,
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_xsmall))
     ) {
         if (header != null) pinnableHeader(pinned, content = header)

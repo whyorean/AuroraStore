@@ -7,7 +7,6 @@ package com.aurora.store.compose.ui.preferences.compatibility
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ListItem
@@ -119,9 +118,8 @@ private fun ScreenContent(
         topBar = { TopAppBar(title = stringResource(R.string.title_compatibility)) }
     ) { paddingValues ->
         LazyColumn(
-            modifier = Modifier
-                .padding(paddingValues)
-                .fillMaxSize()
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = paddingValues
         ) {
             item {
                 ListItem(

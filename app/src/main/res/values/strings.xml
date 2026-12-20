@@ -631,6 +631,8 @@
     <string name="permission_blocked_desc">Android won\'t ask for this permission again. You can still allow it in Aurora Store\'s settings.</string>
     <string name="search_hint">Search for apps &amp; games</string>
     <string name="search_empty_hint">Search by app name, developer or package name</string>
+    <!-- The only row under the field when nothing is suggested for what was typed; %1$s is the typed text -->
+    <string name="search_for">Search for “<xliff:g id="query">%1$s</xliff:g>”</string>
     <string name="search_recent_title">Recent searches</string>
     <string name="search_recent_clear">Clear all</string>
     <!-- Removes one past search from the list; %1$s is what was searched -->

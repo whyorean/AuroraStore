@@ -54,7 +54,7 @@ fun OfflineBanner(modifier: Modifier = Modifier, onDismiss: () -> Unit = {}) {
     ) {
         Row(
             modifier = Modifier.padding(
-                start = dimensionResource(R.dimen.spacing_medium),
+                start = dimensionResource(R.dimen.margin_page),
                 top = dimensionResource(R.dimen.spacing_xsmall),
                 bottom = dimensionResource(R.dimen.spacing_xsmall)
             ),

@@ -54,6 +54,8 @@ import com.aurora.store.R
 import com.aurora.store.compose.composable.SectionHeader
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.WithTooltip
+import com.aurora.store.compose.composable.bottomOnly
+import com.aurora.store.compose.composable.exceptBottom
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.ui.commons.RestartBanner
 import com.aurora.store.viewmodel.preferences.LanguageViewModel
@@ -99,7 +101,7 @@ fun LanguagePreferenceScreen(
     ) { paddingValues ->
         Column(
             modifier = Modifier
-                .padding(paddingValues)
+                .padding(paddingValues.exceptBottom())
                 .consumeWindowInsets(paddingValues)
                 .imePadding()
                 .fillMaxSize()
@@ -117,13 +119,17 @@ fun LanguagePreferenceScreen(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth(),
-                state = listState
+                state = listState,
+                contentPadding = paddingValues.bottomOnly()
             ) {
                 item(key = "search") {
                     TextField(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(dimensionResource(R.dimen.spacing_medium)),
+                            .padding(
+                                horizontal = dimensionResource(R.dimen.margin_page),
+                                vertical = dimensionResource(R.dimen.spacing_medium)
+                            ),
                         value = query,
                         onValueChange = viewModel::search,
                         placeholder = { Text(stringResource(R.string.language_search_hint)) },
@@ -290,7 +296,10 @@ fun LanguagePreferenceScreen(
                 if (available.isEmpty()) {
                     item(key = "no-results") {
                         Text(
-                            modifier = Modifier.padding(dimensionResource(R.dimen.spacing_medium)),
+                            modifier = Modifier.padding(
+                                horizontal = dimensionResource(R.dimen.margin_page),
+                                vertical = dimensionResource(R.dimen.spacing_medium)
+                            ),
                             text = stringResource(R.string.language_no_results),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant

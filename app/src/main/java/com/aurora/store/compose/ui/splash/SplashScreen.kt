@@ -23,7 +23,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -66,7 +65,6 @@ import com.aurora.store.util.PackageUtil
 import com.aurora.store.util.Preferences
 import com.aurora.store.viewmodel.auth.AuthViewModel
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SplashScreen(
     viewModel: AuthViewModel = hiltViewModel(),
@@ -250,7 +248,7 @@ fun SplashScreen(
                     when {
                         isLoading -> CircularProgressIndicator(
                             modifier = Modifier
-                                .size(24.dp)
+                                .size(dimensionResource(R.dimen.icon_size_default))
                                 .semantics { contentDescription = loadingLabel },
                             strokeWidth = 2.dp
                         )
@@ -333,7 +331,7 @@ private fun SignInChoices(
     }
     if (isPickingAccount) {
         CircularProgressIndicator(
-            modifier = Modifier.size(24.dp),
+            modifier = Modifier.size(dimensionResource(R.dimen.icon_size_default)),
             strokeWidth = 2.dp
         )
     }

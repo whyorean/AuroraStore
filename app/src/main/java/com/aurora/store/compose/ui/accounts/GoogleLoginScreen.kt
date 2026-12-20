@@ -261,7 +261,10 @@ fun GoogleLoginScreen(
                 Text(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(dimensionResource(R.dimen.spacing_medium))
+                        .padding(
+                            horizontal = dimensionResource(R.dimen.margin_page),
+                            vertical = dimensionResource(R.dimen.spacing_medium)
+                        )
                         .semantics { liveRegion = LiveRegionMode.Polite },
                     text = stringResource(R.string.google_login_signing_in),
                     style = MaterialTheme.typography.bodyMedium

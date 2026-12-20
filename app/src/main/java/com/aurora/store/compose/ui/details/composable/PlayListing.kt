@@ -46,7 +46,7 @@ fun PlayListing(
     FlowRow(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = dimensionResource(R.dimen.spacing_medium)),
+            .padding(horizontal = dimensionResource(R.dimen.margin_page)),
         horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
     ) {
         if (app.categoryName.isNotBlank()) {

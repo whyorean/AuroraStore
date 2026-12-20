@@ -49,7 +49,10 @@ fun Changelog(changelog: String) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(dimensionResource(R.dimen.spacing_medium))
+            .padding(
+                horizontal = dimensionResource(R.dimen.margin_page),
+                vertical = dimensionResource(R.dimen.spacing_medium)
+            )
     ) {
         Box(
             modifier = Modifier

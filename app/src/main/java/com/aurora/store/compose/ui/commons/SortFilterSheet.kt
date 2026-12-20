@@ -6,7 +6,6 @@
 package com.aurora.store.compose.ui.commons
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -14,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -45,7 +43,6 @@ import com.aurora.store.compose.preview.ThemePreviewProvider
  *  to populate the installer filter chips. When empty the installer row is
  *  hidden.
  */
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun SortFilterSheet(
     state: SortFilterState,
@@ -66,7 +63,6 @@ fun SortFilterSheet(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun <T> SortSheet(
     options: List<T>,
@@ -101,7 +97,6 @@ private fun SortSection(state: SortFilterState, onStateChange: (SortFilterState)
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun <T> SortOptions(
     options: List<T>,
@@ -123,7 +118,7 @@ private fun <T> SortOptions(
         modifier = Modifier
             .fillMaxWidth()
             .padding(
-                horizontal = dimensionResource(R.dimen.spacing_medium),
+                horizontal = dimensionResource(R.dimen.margin_page),
                 vertical = dimensionResource(R.dimen.spacing_xsmall)
             )
     ) {
@@ -144,7 +139,6 @@ private fun <T> SortOptions(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun FilterSection(
     state: SortFilterState,
@@ -168,14 +162,14 @@ private fun FilterSection(
             text = stringResource(R.string.installed_filter_installer),
             style = MaterialTheme.typography.titleSmall,
             modifier = Modifier.padding(
-                horizontal = dimensionResource(R.dimen.spacing_medium),
+                horizontal = dimensionResource(R.dimen.margin_page),
                 vertical = dimensionResource(R.dimen.spacing_xsmall)
             )
         )
         FlowRow(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = dimensionResource(R.dimen.spacing_medium)),
+                .padding(horizontal = dimensionResource(R.dimen.margin_page)),
             horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_xsmall))
         ) {
             FilterChip(
@@ -205,7 +199,7 @@ private fun SelectableRow(label: String, selected: Boolean, onClick: () -> Unit)
             .fillMaxWidth()
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
             .padding(
-                horizontal = dimensionResource(R.dimen.spacing_medium),
+                horizontal = dimensionResource(R.dimen.margin_page),
                 vertical = dimensionResource(R.dimen.spacing_xsmall)
             ),
         verticalAlignment = Alignment.CenterVertically,
@@ -223,7 +217,7 @@ private fun CheckableRow(label: String, checked: Boolean, onCheckedChange: (Bool
             .fillMaxWidth()
             .toggleable(value = checked, role = Role.Checkbox, onValueChange = onCheckedChange)
             .padding(
-                horizontal = dimensionResource(R.dimen.spacing_medium),
+                horizontal = dimensionResource(R.dimen.margin_page),
                 vertical = dimensionResource(R.dimen.spacing_xsmall)
             ),
         verticalAlignment = Alignment.CenterVertically,

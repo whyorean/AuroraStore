@@ -93,8 +93,9 @@ fun ScrollHint(
         modifier = modifier
             .fillMaxWidth()
             .padding(bottom = dimensionResource(R.dimen.scroll_hint_padding)),
-        enter = fadeIn() + slideInVertically { it / 2 },
-        exit = fadeOut()
+        enter = fadeIn(MaterialTheme.motionScheme.defaultEffectsSpec()) +
+            slideInVertically(MaterialTheme.motionScheme.defaultSpatialSpec()) { it / 2 },
+        exit = fadeOut(MaterialTheme.motionScheme.defaultEffectsSpec())
     ) {
         Box(
             contentAlignment = Center,
@@ -119,7 +120,7 @@ fun ScrollHint(
                     contentDescription = stringResource(R.string.action_scroll_down),
                     modifier = Modifier
                         .padding(dimensionResource(R.dimen.spacing_small))
-                        .size(24.dp)
+                        .size(dimensionResource(R.dimen.icon_size_default))
                 )
             }
         }

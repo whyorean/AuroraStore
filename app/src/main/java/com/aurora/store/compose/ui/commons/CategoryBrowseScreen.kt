@@ -44,7 +44,7 @@ fun CategoryBrowseScreen(
         } else {
             val bundle = (uiState as? ViewState.Success<*>)?.data as? StreamBundle
             StreamCarousel(
-                modifier = Modifier.padding(paddingValues),
+                contentPadding = paddingValues,
                 streamBundle = bundle,
                 filterSingleAppClusters = false,
                 onHeaderClick = { cluster ->

@@ -69,7 +69,7 @@ fun RowActionDone(text: String, modifier: Modifier = Modifier) {
 @Preview(showBackground = true)
 @Composable
 private fun RowActionPreview() {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))) {
         RowActionButton(text = "Grant", onClick = {})
         RowActionDone(text = "Granted")
     }

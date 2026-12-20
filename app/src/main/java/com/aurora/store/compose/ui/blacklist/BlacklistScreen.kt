@@ -70,6 +70,8 @@ import com.aurora.store.compose.composable.ContainedLoadingIndicator
 import com.aurora.store.compose.composable.ScrollHint
 import com.aurora.store.compose.composable.SectionHeader
 import com.aurora.store.compose.composable.TooltipIconButton
+import com.aurora.store.compose.composable.bottomOnly
+import com.aurora.store.compose.composable.exceptBottom
 import com.aurora.store.compose.composable.searchFieldFocus
 import com.aurora.store.compose.composition.LocalMessenger
 import com.aurora.store.compose.composition.MessengerHost
@@ -254,7 +256,7 @@ private fun ScreenContent(
                             .fillMaxWidth()
                             .clickable { onRequestSearch(pkg.displayName) }
                             .padding(
-                                horizontal = dimensionResource(R.dimen.spacing_medium),
+                                horizontal = dimensionResource(R.dimen.margin_page),
                                 vertical = dimensionResource(R.dimen.spacing_small)
                             )
                     )
@@ -317,7 +319,7 @@ private fun ScreenContent(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(paddingValues)
+                .padding(paddingValues.exceptBottom())
         ) {
             if (packages == null) {
                 ContainedLoadingIndicator()
@@ -361,7 +363,8 @@ private fun ScreenContent(
 
                 LazyColumn(
                     modifier = Modifier.fillMaxWidth(),
-                    state = listState
+                    state = listState,
+                    contentPadding = paddingValues.bottomOnly()
                 ) {
                     item(key = "intro") { Intro(hiddenCount) }
 
@@ -404,7 +407,9 @@ private fun ScreenContent(
                 }
                 ScrollHint(
                     listState = listState,
-                    modifier = Modifier.align(Alignment.BottomCenter)
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .padding(paddingValues.bottomOnly())
                 )
             }
         }
@@ -426,7 +431,7 @@ private fun Intro(hiddenCount: Int?) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(
-                horizontal = dimensionResource(R.dimen.spacing_medium),
+                horizontal = dimensionResource(R.dimen.margin_page),
                 vertical = dimensionResource(R.dimen.spacing_small)
             ),
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_xsmall))

@@ -47,12 +47,14 @@ private fun PageContent(
     onPermissionCallback: (type: PermissionType) -> Unit = {}
 ) {
     PermissionList(
-        modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.spacing_medium)),
         permissions = permissions,
         onPermissionCallback = onPermissionCallback,
         header = {
             Column(
-                modifier = Modifier.padding(dimensionResource(R.dimen.spacing_medium))
+                modifier = Modifier.padding(
+                    horizontal = dimensionResource(R.dimen.margin_page),
+                    vertical = dimensionResource(R.dimen.spacing_medium)
+                )
             ) {
                 Text(
                     modifier = Modifier.semantics { heading() },

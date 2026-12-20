@@ -44,6 +44,7 @@ import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.app.AnimatedAppIcon
 import com.aurora.store.compose.composable.isLargeFontScale
+import com.aurora.store.compose.composable.plus
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
@@ -112,9 +113,8 @@ private fun ScreenContent(
 
         LazyColumn(
             modifier = Modifier
-                .padding(paddingValues)
                 .fillMaxSize(),
-            contentPadding = PaddingValues(
+            contentPadding = paddingValues + PaddingValues(
                 vertical = dimensionResource(R.dimen.spacing_small)
             )
         ) {

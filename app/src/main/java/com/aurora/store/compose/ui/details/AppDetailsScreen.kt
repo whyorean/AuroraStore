@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.adaptive.WindowAdaptiveInfo
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
@@ -91,7 +90,9 @@ import com.aurora.store.compose.composable.StaticChip
 import com.aurora.store.compose.composable.StreamCarousel
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.TrackerUpdateWarningDialog
+import com.aurora.store.compose.composable.bottomOnly
 import com.aurora.store.compose.composable.collapsingBar
+import com.aurora.store.compose.composable.exceptBottom
 import com.aurora.store.compose.composable.offersNoVersion
 import com.aurora.store.compose.composable.rememberShortWindowBarBehavior
 import com.aurora.store.compose.composable.shouldWarnAboutAssetPacks
@@ -383,7 +384,6 @@ private fun ScreenContentError(message: String? = null, onRetry: (() -> Unit)? =
 /**
  * Composable to display app details and suggestions
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ScreenContentApp(
     app: App,
@@ -824,7 +824,7 @@ private fun ScreenContentApp(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(paddingValues)
+                    .padding(paddingValues.exceptBottom())
                     .consumeWindowInsets(paddingValues)
                     .imePadding()
             ) {
@@ -834,7 +834,8 @@ private fun ScreenContentApp(
                     verticalArrangement = Arrangement.spacedBy(
                         dimensionResource(R.dimen.spacing_medium)
                     ),
-                    state = listState
+                    state = listState,
+                    contentPadding = paddingValues.bottomOnly()
                 ) {
                     item {
                         Details(
@@ -1018,7 +1019,9 @@ private fun ScreenContentApp(
                 }
                 ScrollHint(
                     listState = listState,
-                    modifier = Modifier.align(Alignment.BottomCenter)
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .padding(paddingValues.bottomOnly())
                 )
             }
         }
@@ -1037,7 +1040,7 @@ private fun ScreenContentApp(
             val hasContent = suggestionsBundle == null || suggestionsBundle.hasClusters()
             if (hasContent) {
                 StreamCarousel(
-                    modifier = Modifier.padding(paddingValues),
+                    contentPadding = paddingValues,
                     streamBundle = suggestionsBundle,
                     filterSingleAppClusters = false,
                     onAppClick = { onNavigateTo(Destination.AppDetails(it.packageName)) },
@@ -1127,7 +1130,7 @@ private fun SensitivePermissionChips(groups: List<String>) {
     FlowRow(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = dimensionResource(R.dimen.spacing_medium))
+            .padding(horizontal = dimensionResource(R.dimen.margin_page))
             .clearAndSetSemantics { contentDescription = description },
         horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_xsmall)),
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_xsmall))

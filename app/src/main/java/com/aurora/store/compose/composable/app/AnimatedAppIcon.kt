@@ -6,7 +6,6 @@
 package com.aurora.store.compose.composable.app
 
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.requiredSize
@@ -51,11 +50,11 @@ fun AnimatedAppIcon(
 ) {
     val animatedProgress by animateFloatAsState(
         targetValue = progress,
-        animationSpec = tween(durationMillis = 300)
+        animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()
     )
     val animatedScale by animateFloatAsState(
         targetValue = if (inProgress) 0.75F else 1F,
-        animationSpec = tween(durationMillis = 300)
+        animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec()
     )
     val clip = when {
         inProgress -> CircleShape

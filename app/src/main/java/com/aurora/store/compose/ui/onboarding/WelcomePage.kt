@@ -10,7 +10,6 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -78,12 +77,14 @@ private fun PageContent(onAboutAurora: () -> Unit = {}) {
     val pinned = roomForPinnedHeaders()
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.spacing_medium)),
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_xsmall))
     ) {
         pinnableHeader(pinned) {
             Column(
-                modifier = Modifier.padding(dimensionResource(R.dimen.spacing_medium))
+                modifier = Modifier.padding(
+                    horizontal = dimensionResource(R.dimen.margin_page),
+                    vertical = dimensionResource(R.dimen.spacing_medium)
+                )
             ) {
                 Text(
                     modifier = Modifier.semantics { heading() },
@@ -124,9 +125,12 @@ private fun FactItem(fact: Fact) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(dimensionResource(R.dimen.spacing_medium))
+            .padding(
+                horizontal = dimensionResource(R.dimen.margin_page),
+                vertical = dimensionResource(R.dimen.spacing_medium)
+            )
             .semantics(mergeDescendants = true) {},
-        horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium))
+        horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_large))
     ) {
         Icon(
             painter = painterResource(fact.icon),

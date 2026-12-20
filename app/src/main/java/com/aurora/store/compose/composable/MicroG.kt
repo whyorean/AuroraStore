@@ -91,16 +91,14 @@ fun MicroG(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(
-                horizontal = dimensionResource(R.dimen.spacing_small),
-                vertical = dimensionResource(R.dimen.spacing_xsmall)
-            ),
+            .padding(vertical = dimensionResource(R.dimen.spacing_xsmall)),
         verticalArrangement = Arrangement.SpaceBetween
     ) {
         Column(
             verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_xsmall))
         ) {
             Text(
+                modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.margin_page)),
                 text = stringResource(R.string.onboarding_gms_microg),
                 style = MaterialTheme.typography.bodyMedium
             )
@@ -117,7 +115,10 @@ fun MicroG(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(vertical = dimensionResource(R.dimen.spacing_large)),
+                .padding(
+                    horizontal = dimensionResource(R.dimen.margin_page),
+                    vertical = dimensionResource(R.dimen.spacing_large)
+                ),
             verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
         ) {
             uiState.items.fastForEach { item ->
@@ -212,10 +213,7 @@ private fun MicroGItemRow(item: ExternalItem) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(
-                horizontal = dimensionResource(R.dimen.spacing_small),
-                vertical = dimensionResource(R.dimen.spacing_xsmall)
-            ),
+            .padding(vertical = dimensionResource(R.dimen.spacing_xsmall)),
         verticalAlignment = Alignment.CenterVertically
     ) {
         AnimatedAppIcon(
@@ -227,7 +225,10 @@ private fun MicroGItemRow(item: ExternalItem) {
         Column(
             modifier = Modifier
                 .weight(1F)
-                .padding(horizontal = dimensionResource(R.dimen.spacing_small))
+                .padding(
+                    start = dimensionResource(R.dimen.spacing_large),
+                    end = dimensionResource(R.dimen.spacing_small)
+                )
         ) {
             Text(
                 text = item.displayName,

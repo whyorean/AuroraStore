@@ -253,8 +253,8 @@ private fun ScreenContent() {
     ) { paddingValues ->
         LazyColumn(
             modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
+                .fillMaxSize(),
+            contentPadding = paddingValues
         ) {
             item {
                 Surface(modifier = Modifier.fillMaxWidth()) {

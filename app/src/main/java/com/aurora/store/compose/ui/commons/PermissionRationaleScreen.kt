@@ -88,7 +88,7 @@ private fun ScreenContent(
         }
     ) { paddingValues ->
         PermissionList(
-            modifier = Modifier.padding(paddingValues),
+            contentPadding = paddingValues,
             permissions = permissions,
             onPermissionCallback = onPermissionCallback,
             header = if (isReview) {
@@ -103,7 +103,10 @@ private fun ScreenContent(
 @Composable
 private fun GateExplanation(count: Int, resumes: Boolean) {
     Column(
-        modifier = Modifier.padding(dimensionResource(R.dimen.spacing_medium)),
+        modifier = Modifier.padding(
+            horizontal = dimensionResource(R.dimen.margin_page),
+            vertical = dimensionResource(R.dimen.spacing_medium)
+        ),
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
     ) {
         Text(

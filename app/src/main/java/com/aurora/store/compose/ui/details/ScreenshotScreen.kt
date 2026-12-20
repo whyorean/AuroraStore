@@ -140,7 +140,7 @@ private fun ScreenContent(
                 ) {
                     Text(
                         modifier = Modifier.padding(
-                            horizontal = dimensionResource(R.dimen.spacing_medium),
+                            horizontal = dimensionResource(R.dimen.margin_page),
                             vertical = dimensionResource(R.dimen.spacing_xsmall)
                         ),
                         text = stringResource(

@@ -50,6 +50,8 @@ import com.aurora.store.R
 import com.aurora.store.compose.composable.MicroG
 import com.aurora.store.compose.composable.ScrollHint
 import com.aurora.store.compose.composable.TopAppBar
+import com.aurora.store.compose.composable.bottomOnly
+import com.aurora.store.compose.composable.exceptBottom
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.data.model.PermissionType
@@ -108,7 +110,7 @@ private fun ScreenContent(
                     modifier = Modifier
                         .fillMaxWidth()
                         .navigationBarsPadding()
-                        .padding(horizontal = dimensionResource(R.dimen.spacing_medium))
+                        .padding(horizontal = dimensionResource(R.dimen.margin_page))
                         .padding(vertical = dimensionResource(R.dimen.spacing_small)),
                     verticalArrangement = Arrangement.spacedBy(
                         dimensionResource(R.dimen.spacing_small)
@@ -170,13 +172,12 @@ private fun ScreenContent(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(paddingValues)
+                .padding(paddingValues.exceptBottom())
         ) {
             LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(horizontal = dimensionResource(R.dimen.spacing_medium)),
-                state = listState
+                modifier = Modifier.fillMaxSize(),
+                state = listState,
+                contentPadding = paddingValues.bottomOnly()
             ) {
                 item {
                     MicroG(
@@ -201,7 +202,9 @@ private fun ScreenContent(
 
             ScrollHint(
                 listState = listState,
-                modifier = Modifier.align(Alignment.BottomCenter)
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(paddingValues.bottomOnly())
             )
         }
     }

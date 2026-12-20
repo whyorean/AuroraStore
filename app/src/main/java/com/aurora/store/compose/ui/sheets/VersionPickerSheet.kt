@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.ContainedLoadingIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -49,7 +48,6 @@ import com.aurora.store.data.model.formatExodusDate
  * @param latestVersionCode Version code Google Play offers this device now; Exodus can know a
  *  newer one (another track), so it is marked "On Google Play", not "Latest"
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun VersionPickerSheet(
     versions: List<VersionEntry>,
@@ -88,7 +86,7 @@ fun VersionPickerSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(
-                        horizontal = dimensionResource(R.dimen.spacing_medium),
+                        horizontal = dimensionResource(R.dimen.margin_page),
                         vertical = dimensionResource(R.dimen.spacing_small)
                     ),
                 verticalAlignment = Alignment.CenterVertically
@@ -109,7 +107,7 @@ fun VersionPickerSheet(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(
-                    horizontal = dimensionResource(R.dimen.spacing_medium),
+                    horizontal = dimensionResource(R.dimen.margin_page),
                     vertical = dimensionResource(R.dimen.spacing_medium)
                 )
             )

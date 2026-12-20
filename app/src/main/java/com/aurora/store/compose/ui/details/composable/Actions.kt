@@ -58,7 +58,7 @@ fun Actions(
         modifier = Modifier
             .fillMaxWidth()
             .height(IntrinsicSize.Min)
-            .padding(PaddingValues(horizontal = dimensionResource(R.dimen.spacing_medium))),
+            .padding(PaddingValues(horizontal = dimensionResource(R.dimen.margin_page))),
         horizontalArrangement = Arrangement.spacedBy(
             dimensionResource(R.dimen.spacing_small),
             Alignment.End

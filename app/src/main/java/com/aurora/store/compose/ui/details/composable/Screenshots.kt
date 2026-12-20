@@ -42,7 +42,7 @@ fun Screenshots(screenshots: List<Artwork>, onNavigateToScreenshot: (index: Int)
     // pager which displays the same deduped list.
     val distinctScreenshots = screenshots.distinctBy { it.url }
     LazyRow(
-        contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.spacing_medium)),
+        contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.margin_page)),
         horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
     ) {
         items(items = distinctScreenshots, key = { artwork -> artwork.url }) { artwork ->

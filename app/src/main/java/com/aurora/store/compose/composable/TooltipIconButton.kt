@@ -5,7 +5,6 @@
 
 package com.aurora.store.compose.composable
 
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.PlainTooltip
@@ -24,7 +23,6 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import com.aurora.store.R
 import com.aurora.store.compose.preview.ThemePreviewProvider
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WithTooltip(label: String, content: @Composable () -> Unit) {
     TooltipBox(

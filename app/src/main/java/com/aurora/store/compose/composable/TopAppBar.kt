@@ -9,7 +9,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -79,7 +78,6 @@ fun TopAppBar(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun rememberShortWindowBarBehavior(): TopAppBarScrollBehavior? {
     val short = !currentWindowAdaptiveInfoV2().windowSizeClass
@@ -87,7 +85,6 @@ fun rememberShortWindowBarBehavior(): TopAppBarScrollBehavior? {
     return if (short) TopAppBarDefaults.enterAlwaysScrollBehavior() else null
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 fun Modifier.collapsingBar(behavior: TopAppBarScrollBehavior?): Modifier =
     if (behavior == null) this else nestedScroll(behavior.nestedScrollConnection)
 

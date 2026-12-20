@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.material3.Button
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -67,7 +66,6 @@ import com.aurora.store.data.room.update.Update
 import com.aurora.store.util.PackageUtil
 import com.aurora.store.viewmodel.sheets.AppUpdateViewModel
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppUpdateSheet(
     update: Update,
@@ -99,7 +97,7 @@ fun AppUpdateSheet(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(
-                            horizontal = dimensionResource(R.dimen.spacing_medium),
+                            horizontal = dimensionResource(R.dimen.margin_page),
                             vertical = dimensionResource(R.dimen.spacing_small)
                         )
                 ) {
@@ -280,7 +278,7 @@ private fun AppHeader(update: Update, onShowDetails: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(
-                horizontal = dimensionResource(R.dimen.spacing_medium),
+                horizontal = dimensionResource(R.dimen.margin_page),
                 vertical = dimensionResource(R.dimen.spacing_xsmall)
             ),
         verticalAlignment = Alignment.CenterVertically,
@@ -361,7 +359,7 @@ private fun ChangelogSection(html: String) {
         text = stringResource(R.string.details_changelog),
         style = MaterialTheme.typography.titleSmall,
         modifier = Modifier.padding(
-            horizontal = dimensionResource(R.dimen.spacing_medium),
+            horizontal = dimensionResource(R.dimen.margin_page),
             vertical = dimensionResource(R.dimen.spacing_xsmall)
         )
     )
@@ -371,7 +369,7 @@ private fun ChangelogSection(html: String) {
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(
-            horizontal = dimensionResource(R.dimen.spacing_medium),
+            horizontal = dimensionResource(R.dimen.margin_page),
             vertical = dimensionResource(R.dimen.spacing_xsmall)
         )
     )

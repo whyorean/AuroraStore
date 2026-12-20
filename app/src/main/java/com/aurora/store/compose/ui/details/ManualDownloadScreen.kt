@@ -9,7 +9,6 @@ package com.aurora.store.compose.ui.details
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -65,6 +64,8 @@ import com.aurora.store.compose.composable.ConfirmDialog
 import com.aurora.store.compose.composable.DisclosureRow
 import com.aurora.store.compose.composable.Info
 import com.aurora.store.compose.composable.TopAppBar
+import com.aurora.store.compose.composable.bottomOnly
+import com.aurora.store.compose.composable.exceptBottom
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.compose.ui.details.composable.progressActionLabel
@@ -190,12 +191,15 @@ private fun ScreenContent(
             )
         }
     ) { paddingValues ->
+        val margin = Modifier.padding(horizontal = dimensionResource(R.dimen.margin_page))
+
         Column(
             modifier = Modifier
-                .padding(paddingValues)
+                .padding(paddingValues.exceptBottom())
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(dimensionResource(R.dimen.spacing_medium)),
+                .padding(paddingValues.bottomOnly())
+                .padding(vertical = dimensionResource(R.dimen.spacing_medium)),
             verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium))
         ) {
             Info(
@@ -206,7 +210,7 @@ private fun ScreenContent(
 
             progressActionLabel(state)?.let { label ->
                 Row(
-                    modifier = Modifier.semantics(mergeDescendants = true) {
+                    modifier = margin.semantics(mergeDescendants = true) {
                         liveRegion = LiveRegionMode.Polite
                     },
                     horizontalArrangement = Arrangement.spacedBy(
@@ -224,7 +228,7 @@ private fun ScreenContent(
             }
 
             Button(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = margin.fillMaxWidth(),
                 enabled = !state.inProgress(),
                 onClick = {
                     // Dismiss the keyboard so the sheet opens over a settled layout, then load
@@ -245,11 +249,10 @@ private fun ScreenContent(
                 title = stringResource(R.string.manual_download_advanced),
                 description = stringResource(R.string.manual_download_advanced_desc),
                 expanded = showAdvanced,
-                onToggle = { showAdvanced = !showAdvanced },
-                contentPadding = PaddingValues(vertical = dimensionResource(R.dimen.spacing_small))
+                onToggle = { showAdvanced = !showAdvanced }
             )
 
-            AnimatedVisibility(visible = showAdvanced) {
+            AnimatedVisibility(modifier = margin, visible = showAdvanced) {
                 Column(
                     verticalArrangement = Arrangement.spacedBy(
                         dimensionResource(R.dimen.spacing_medium)

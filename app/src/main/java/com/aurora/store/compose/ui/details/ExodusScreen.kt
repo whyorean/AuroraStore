@@ -65,7 +65,10 @@ import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.ScrollHint
 import com.aurora.store.compose.composable.SectionHeader
 import com.aurora.store.compose.composable.TopAppBar
+import com.aurora.store.compose.composable.bottomOnly
 import com.aurora.store.compose.composable.details.ExodusListItem
+import com.aurora.store.compose.composable.exceptBottom
+import com.aurora.store.compose.composable.plus
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.compose.theme.successColor
@@ -173,14 +176,13 @@ private fun ScreenContentReport(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(paddingValues)
+                .padding(paddingValues.exceptBottom())
         ) {
             LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(horizontal = dimensionResource(R.dimen.spacing_medium)),
+                modifier = Modifier.fillMaxSize(),
                 state = listState,
-                contentPadding = PaddingValues(bottom = dimensionResource(R.dimen.fab_clearance))
+                contentPadding = paddingValues.bottomOnly() +
+                    PaddingValues(bottom = dimensionResource(R.dimen.fab_clearance))
             ) {
                 latest?.let { latestReport ->
                     latestTrackers(
@@ -209,6 +211,7 @@ private fun ScreenContentReport(
                 listState = listState,
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
+                    .padding(paddingValues.bottomOnly())
                     .padding(bottom = dimensionResource(R.dimen.fab_clearance))
             )
         }
@@ -263,7 +266,10 @@ private fun LazyListScope.latestTrackers(
         }
     }
     item(key = "latest_view_report") {
-        TextButton(onClick = onViewReport) {
+        TextButton(
+            modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.spacing_xsmall)),
+            onClick = onViewReport
+        ) {
             Text(text = stringResource(R.string.exodus_view_report))
             ExternalLinkIcon(
                 modifier = Modifier.padding(start = dimensionResource(R.dimen.spacing_xsmall))
@@ -344,7 +350,14 @@ private fun ExodusReportDialog(
                 Text(stringResource(R.string.exodus_no_tracker))
             } else {
                 Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                    trackers.forEach { tracker -> ExodusListItem(tracker = tracker) }
+                    trackers.forEach { tracker ->
+                        ExodusListItem(
+                            tracker = tracker,
+                            contentPadding = PaddingValues(
+                                vertical = dimensionResource(R.dimen.spacing_small)
+                            )
+                        )
+                    }
                 }
             }
         },

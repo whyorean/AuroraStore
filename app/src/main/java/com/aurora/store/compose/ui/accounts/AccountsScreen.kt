@@ -18,7 +18,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -56,6 +55,8 @@ import com.aurora.store.compose.composable.ConfirmDialog
 import com.aurora.store.compose.composable.SectionHeader
 import com.aurora.store.compose.composable.TooltipIconButton
 import com.aurora.store.compose.composable.TopAppBar
+import com.aurora.store.compose.composable.bottomOnly
+import com.aurora.store.compose.composable.exceptBottom
 import com.aurora.store.compose.composition.LocalMessenger
 import com.aurora.store.compose.composition.MessengerHost
 import com.aurora.store.compose.navigation.Destination
@@ -69,7 +70,6 @@ import com.aurora.store.util.Preferences
 import com.aurora.store.util.RestartUtil
 import com.aurora.store.viewmodel.accounts.AccountsViewModel
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AccountsScreen(
     onNavigateTo: (Destination) -> Unit,
@@ -328,7 +328,6 @@ fun AccountsScreen(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ScreenContent(
     accounts: List<Account> = emptyList(),
@@ -347,7 +346,7 @@ private fun ScreenContent(
     ) { paddingValues ->
         Column(
             modifier = Modifier
-                .padding(paddingValues)
+                .padding(paddingValues.exceptBottom())
                 .fillMaxSize()
         ) {
             SectionHeader(
@@ -360,8 +359,8 @@ private fun ScreenContent(
             )
             Text(
                 modifier = Modifier.padding(
-                    start = dimensionResource(R.dimen.spacing_medium),
-                    end = dimensionResource(R.dimen.spacing_medium),
+                    start = dimensionResource(R.dimen.margin_page),
+                    end = dimensionResource(R.dimen.margin_page),
                     bottom = dimensionResource(R.dimen.spacing_small)
                 ),
                 text = stringResource(R.string.account_default_explainer),
@@ -369,7 +368,10 @@ private fun ScreenContent(
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
-            LazyColumn(modifier = Modifier.fillMaxWidth()) {
+            LazyColumn(
+                modifier = Modifier.fillMaxWidth(),
+                contentPadding = paddingValues.bottomOnly()
+            ) {
                 items(items = accounts, key = { it.id }) { account ->
                     AccountListItem(
                         account = account,

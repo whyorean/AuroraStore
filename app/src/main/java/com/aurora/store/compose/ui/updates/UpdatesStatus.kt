@@ -69,7 +69,7 @@ fun UpdatesStatusRow(
         modifier = modifier
             .fillMaxWidth()
             .padding(
-                start = dimensionResource(R.dimen.spacing_medium),
+                start = dimensionResource(R.dimen.margin_page),
                 end = dimensionResource(R.dimen.spacing_xsmall)
             ),
         verticalAlignment = Alignment.CenterVertically
@@ -118,7 +118,7 @@ fun UpdatesNoticeCard(
         modifier = modifier
             .fillMaxWidth()
             .padding(
-                horizontal = dimensionResource(R.dimen.spacing_medium),
+                horizontal = dimensionResource(R.dimen.margin_page),
                 vertical = dimensionResource(R.dimen.spacing_xsmall)
             ),
         shape = MaterialTheme.shapes.medium,
@@ -135,7 +135,7 @@ fun UpdatesNoticeCard(
     ) {
         Row(
             modifier = Modifier.padding(
-                start = dimensionResource(R.dimen.spacing_medium),
+                start = dimensionResource(R.dimen.margin_page),
                 end = dimensionResource(R.dimen.spacing_small),
                 top = dimensionResource(R.dimen.spacing_small),
                 bottom = dimensionResource(R.dimen.spacing_small)

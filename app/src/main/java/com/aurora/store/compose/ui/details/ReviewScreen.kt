@@ -57,7 +57,9 @@ import com.aurora.store.compose.composable.ErrorPlaceholder
 import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.ScrollHint
 import com.aurora.store.compose.composable.TopAppBar
+import com.aurora.store.compose.composable.bottomOnly
 import com.aurora.store.compose.composable.details.ReviewListItem
+import com.aurora.store.compose.composable.exceptBottom
 import com.aurora.store.compose.composable.pagingFooter
 import com.aurora.store.compose.preview.ReviewPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
@@ -117,7 +119,7 @@ private fun ScreenContent(
     ) { paddingValues ->
         Column(
             modifier = Modifier
-                .padding(paddingValues)
+                .padding(paddingValues.exceptBottom())
                 .fillMaxSize()
         ) {
             when (reviews.loadState.refresh) {
@@ -125,6 +127,7 @@ private fun ScreenContent(
 
                 is LoadState.Error -> {
                     ErrorPlaceholder(
+                        modifier = Modifier.padding(paddingValues.bottomOnly()),
                         error = (reviews.loadState.refresh as? LoadState.Error)?.error,
                         onRetry = { reviews.retry() }
                     )
@@ -132,6 +135,7 @@ private fun ScreenContent(
 
                 else -> if (reviews.itemCount == 0) {
                     Placeholder(
+                        modifier = Modifier.padding(paddingValues.bottomOnly()),
                         painter = painterResource(R.drawable.ic_star),
                         message = stringResource(R.string.details_reviews_empty),
                         description = if (filter != Review.Filter.ALL) {
@@ -145,7 +149,8 @@ private fun ScreenContent(
                     Box(modifier = Modifier.fillMaxSize()) {
                         LazyColumn(
                             modifier = Modifier.fillMaxSize(),
-                            state = listState
+                            state = listState,
+                            contentPadding = paddingValues.bottomOnly()
                         ) {
                             // By position: pages can overlap and ids can be blank, and a
                             // repeated key crashes the list
@@ -158,7 +163,9 @@ private fun ScreenContent(
                         }
                         ScrollHint(
                             listState = listState,
-                            modifier = Modifier.align(Alignment.BottomCenter)
+                            modifier = Modifier
+                                .align(Alignment.BottomCenter)
+                                .padding(paddingValues.bottomOnly())
                         )
                     }
                 }
@@ -188,7 +195,7 @@ private fun FilterHeader(selected: Review.Filter, onClick: (filter: Review.Filte
         modifier = Modifier
             .fillMaxWidth()
             .selectableGroup(),
-        contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.spacing_medium)),
+        contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.margin_page)),
         horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium))
     ) {
         items(items = filters.keys.toList(), key = { item -> item }) { filter ->
