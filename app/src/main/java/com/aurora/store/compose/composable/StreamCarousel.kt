@@ -54,6 +54,7 @@ fun StreamCarousel(
     modifier: Modifier = Modifier,
     streamBundle: StreamBundle?,
     filterSingleAppClusters: Boolean = true,
+    showDeveloper: Boolean = true,
     lazyListState: LazyListState = rememberLazyListState(),
     contentPadding: PaddingValues = PaddingValues(),
     onHeaderClick: (StreamCluster) -> Unit = {},
@@ -128,6 +129,7 @@ fun StreamCarousel(
             items(count = apps.size, key = { apps[it].id }) { index ->
                 LargeAppListItem(
                     app = apps[index],
+                    showDeveloper = showDeveloper,
                     onClick = { onAppClick(apps[index]) }
                 )
             }

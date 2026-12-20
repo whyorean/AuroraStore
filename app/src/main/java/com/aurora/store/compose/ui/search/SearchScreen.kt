@@ -456,7 +456,7 @@ private fun RecentSearches(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = dimensionResource(R.dimen.margin_page)),
+            .padding(horizontal = dimensionResource(R.dimen.margin_page)),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(

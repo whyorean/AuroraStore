@@ -53,7 +53,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.store.R
 import com.aurora.store.compose.composable.InfoButton
 import com.aurora.store.compose.composable.InfoEntry
-import com.aurora.store.compose.composable.SectionHeader
+import com.aurora.store.compose.composable.PreferenceHeader
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.WithTooltip
 import com.aurora.store.compose.composable.bottomOnly
@@ -178,7 +178,7 @@ fun LanguagePreferenceScreen(
 
                 if (query.isBlank()) {
                     item(key = "header-selected") {
-                        SectionHeader(title = stringResource(R.string.language_selected))
+                        PreferenceHeader(title = stringResource(R.string.language_selected))
                     }
                     itemsIndexed(items = languages, key = { _, locale ->
                         keyOf(locale)
@@ -296,7 +296,7 @@ fun LanguagePreferenceScreen(
                 }
 
                 item(key = "header-available") {
-                    SectionHeader(title = stringResource(R.string.language_add))
+                    PreferenceHeader(title = stringResource(R.string.language_add))
                 }
                 if (available.isEmpty()) {
                     item(key = "no-results") {

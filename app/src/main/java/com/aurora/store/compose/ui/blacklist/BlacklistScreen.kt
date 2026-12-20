@@ -72,6 +72,7 @@ import com.aurora.store.compose.composable.InfoButton
 import com.aurora.store.compose.composable.InfoEntry
 import com.aurora.store.compose.composable.ScrollHint
 import com.aurora.store.compose.composable.SectionHeader
+import com.aurora.store.compose.composable.SectionHeaderTextButton
 import com.aurora.store.compose.composable.TooltipIconButton
 import com.aurora.store.compose.composable.bottomOnly
 import com.aurora.store.compose.composable.exceptBottom
@@ -386,11 +387,10 @@ private fun ScreenContent(
                             SectionHeader(
                                 title = stringResource(R.string.header_hidden_skipped),
                                 trailing = {
-                                    TextButton(
+                                    SectionHeaderTextButton(
+                                        text = stringResource(R.string.action_change),
                                         onClick = { onNavigateTo(Destination.UpdatesPreference) }
-                                    ) {
-                                        Text(text = stringResource(R.string.action_change))
-                                    }
+                                    )
                                 }
                             )
                         },

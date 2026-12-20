@@ -206,7 +206,7 @@ private fun MicroGItemRow(item: ExternalItem) {
     }
     val trailingIcon = when (item.status) {
         InstallStatus.INSTALLED -> R.drawable.ic_check
-        InstallStatus.FAILED -> R.drawable.ic_menu_about
+        InstallStatus.FAILED -> R.drawable.ic_disclaimer
         else -> null
     }
 

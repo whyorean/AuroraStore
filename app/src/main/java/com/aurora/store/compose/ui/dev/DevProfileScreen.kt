@@ -113,6 +113,7 @@ private fun DevStreamContent(
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = paddingValues,
                 streamBundle = streamBundle,
+                showDeveloper = false,
                 onHeaderClick = { onNavigateTo(Destination.StreamBrowse(it)) },
                 onAppClick = { onNavigateTo(Destination.AppDetails(it.packageName)) },
                 onClusterScrolled = onClusterScrolled

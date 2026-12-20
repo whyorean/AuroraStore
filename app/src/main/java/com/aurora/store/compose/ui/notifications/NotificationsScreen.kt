@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -41,6 +40,7 @@ import com.aurora.store.R
 import com.aurora.store.compose.composable.AuroraListItem
 import com.aurora.store.compose.composable.ConfirmDialog
 import com.aurora.store.compose.composable.Placeholder
+import com.aurora.store.compose.composable.RowActionButton
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.app.AnimatedAppIcon
 import com.aurora.store.compose.composable.isLargeFontScale
@@ -171,6 +171,9 @@ private fun PendingInstallItem(
         },
         tertiary = relativeTime(download.downloadedAt),
         headlineStyle = MaterialTheme.typography.bodyMedium,
+        supportingMaxLines = 1,
+        tertiaryMaxLines = 1,
+        verticalPadding = dimensionResource(R.dimen.spacing_small),
         onClick = onClick,
         leading = {
             AnimatedAppIcon(
@@ -185,9 +188,10 @@ private fun PendingInstallItem(
                     Text(stringResource(R.string.action_discard))
                 }
                 if (!isInstalling) {
-                    FilledTonalButton(onClick = onInstall) {
-                        Text(stringResource(R.string.action_install))
-                    }
+                    RowActionButton(
+                        text = stringResource(R.string.action_install),
+                        onClick = onInstall
+                    )
                 }
             }
             if (isLargeFontScale()) {

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
@@ -91,6 +92,16 @@ fun SectionHeader(
     }
 }
 
+@Composable
+fun SectionHeaderTextButton(text: String, onClick: () -> Unit) {
+    TextButton(
+        modifier = Modifier.offset(x = dimensionResource(R.dimen.spacing_medium)),
+        onClick = onClick
+    ) {
+        Text(text = text)
+    }
+}
+
 @PreviewWrapper(ThemePreviewProvider::class)
 @Preview(showBackground = true)
 @Composable
@@ -111,6 +122,6 @@ private fun SectionHeaderWithSubtitlePreview() {
 private fun SectionHeaderWithActionPreview() {
     SectionHeader(
         title = "3 updates available",
-        trailing = { TextButton(onClick = {}) { Text("Update all") } }
+        trailing = { SectionHeaderTextButton(text = "Update all", onClick = {}) }
     )
 }

@@ -55,6 +55,7 @@ import com.aurora.store.compose.composable.ConfirmDialog
 import com.aurora.store.compose.composable.InfoButton
 import com.aurora.store.compose.composable.InfoEntry
 import com.aurora.store.compose.composable.SectionHeader
+import com.aurora.store.compose.composable.SectionHeaderTextButton
 import com.aurora.store.compose.composable.TooltipIconButton
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.bottomOnly
@@ -362,9 +363,10 @@ private fun ScreenContent(
             SectionHeader(
                 title = pluralStringResource(R.plurals.account_count, accounts.size, accounts.size),
                 trailing = {
-                    TextButton(onClick = onAddAccount) {
-                        Text(text = stringResource(R.string.account_add))
-                    }
+                    SectionHeaderTextButton(
+                        text = stringResource(R.string.account_add),
+                        onClick = onAddAccount
+                    )
                 }
             )
 

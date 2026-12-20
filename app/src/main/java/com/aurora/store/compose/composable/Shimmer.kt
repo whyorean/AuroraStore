@@ -16,14 +16,15 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -141,7 +142,7 @@ private fun ShimmerListRow(showTrailing: Boolean) {
                 vertical = dimensionResource(R.dimen.spacing_small)
             ),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
+        horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_large))
     ) {
         ShimmerBlock(
             modifier = Modifier.requiredSize(dimensionResource(R.dimen.icon_size_medium))
@@ -153,8 +154,8 @@ private fun ShimmerListRow(showTrailing: Boolean) {
         if (showTrailing) {
             ShimmerBlock(
                 modifier = Modifier
-                    .width(80.dp)
-                    .height(36.dp),
+                    .width(ROW_ACTION_MIN_WIDTH)
+                    .height(ButtonDefaults.MinHeight),
                 shape = CircleShape
             )
         }
@@ -199,36 +200,39 @@ internal fun ShimmerCarouselSection() = ProvideShimmer {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(all = dimensionResource(R.dimen.spacing_small)),
+            .padding(vertical = dimensionResource(R.dimen.spacing_xsmall)),
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
     ) {
         ShimmerBlock(
             modifier = Modifier
+                .padding(horizontal = dimensionResource(R.dimen.margin_page))
                 .fillMaxWidth(0.42f)
                 .height(16.dp)
         )
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = dimensionResource(R.dimen.spacing_medium)),
             horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
         ) {
             repeat(5) {
                 Column(
+                    modifier = Modifier
+                        .width(dimensionResource(R.dimen.icon_size_cluster))
+                        .padding(all = dimensionResource(R.dimen.spacing_xsmall)),
                     verticalArrangement = Arrangement.spacedBy(
                         dimensionResource(R.dimen.spacing_xsmall)
                     )
                 ) {
-                    ShimmerBlock(
-                        modifier = Modifier.size(dimensionResource(R.dimen.icon_size_cluster)),
-                        shape = MaterialTheme.shapes.large
-                    )
+                    ShimmerTile()
                     ShimmerBlock(
                         modifier = Modifier
-                            .width(dimensionResource(R.dimen.icon_size_cluster) * 0.75f)
+                            .fillMaxWidth(0.75f)
                             .height(11.dp)
                     )
                     ShimmerBlock(
                         modifier = Modifier
-                            .width(dimensionResource(R.dimen.icon_size_cluster) * 0.5f)
+                            .fillMaxWidth(0.5f)
                             .height(11.dp)
                     )
                 }
@@ -238,13 +242,22 @@ internal fun ShimmerCarouselSection() = ProvideShimmer {
 }
 
 @Composable
-internal fun ShimmerAppListItem() = ProvideShimmer {
+private fun ShimmerTile() {
     ShimmerBlock(
         modifier = Modifier
-            .padding(dimensionResource(R.dimen.spacing_xsmall))
-            .size(dimensionResource(R.dimen.icon_size_cluster)),
+            .fillMaxWidth()
+            .aspectRatio(1f),
         shape = MaterialTheme.shapes.large
     )
+}
+
+@Composable
+internal fun ShimmerAppListItem() = ProvideShimmer {
+    Box(
+        modifier = Modifier
+            .width(dimensionResource(R.dimen.icon_size_cluster))
+            .padding(all = dimensionResource(R.dimen.spacing_xsmall))
+    ) { ShimmerTile() }
 }
 
 @Composable
