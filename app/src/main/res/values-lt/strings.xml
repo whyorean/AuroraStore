@@ -82,8 +82,6 @@
     <string name="details_more_about_app">Išsamiau apie programėlę</string>
     <string name="exodus_view_report">Rodyti ataskaitą</string>
     <string name="download_eta_calculating">Skaičiuojama</string>
-    <string name="pref_filter_fdroid_summary">Nepaisyti F-Droid programėlių Atnaujinimuose ir Įdiegtų programėlių sąraše</string>
-    <string name="pref_filter_fdroid_title">Filtruoti F-Droid programėles</string>
     <string name="action_info">Informacija apie programėlę</string>
     <string name="details_free">Nemokama</string>
     <string name="details_gsf_dependent">Reikalauja GSF</string>

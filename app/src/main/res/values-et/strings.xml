@@ -124,8 +124,6 @@
     <string name="onboarding_permission_notifications_desc">Saada teavitusi paigaldamise olekust</string>
     <string name="onboarding_permission_doze">Allalaadimine taustal</string>
     <string name="onboarding_permission_doze_desc">Luba Aurora rakendustepoel rakendusi taustal allalaadida ja uuendada</string>
-    <string name="pref_filter_fdroid_summary">Ära kontrolli F-Droidist paigaldatud rakenduste uuendusi</string>
-    <string name="pref_filter_fdroid_title">Filtreeri F-Droidi rakendused</string>
     <string name="download_queued">Järjekorras</string>
     <string name="download_failed">Allalaadimine ei õnnestunud</string>
     <string name="download_eta_sec">%1$ds jäänud</string>
@@ -404,9 +402,7 @@
         <item quantity="one">%1$d paigaldaja(t) on välistatud</item>
         <item quantity="other">%1$d paigaldaja(t) on välistatud</item>
     </plurals>
-    <string name="source_filters_all">Filtreeri kõiki muid paigaldajaid</string>
     <string name="source_filters_installers_header">Konkreetsed paigaldajad</string>
-    <string name="source_filters_installers_empty">Paigaldajaid pole veel lisatud</string>
     <string name="source_filters_add">Lisa paigaldaja</string>
     <string name="source_filters_add_dialog_hint">Sisesta paketi nimi</string>
     <string name="source_filters_remove">Eemalda paigaldaja</string>

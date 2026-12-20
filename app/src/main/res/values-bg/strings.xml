@@ -95,7 +95,6 @@
     <string name="download_eta_calculating">Изчисляване</string>
     <string name="exodus_powered">Осъществено от Exodus</string>
     <string name="exodus_progress">Проверява се за тракери…</string>
-    <string name="pref_filter_fdroid_summary">Премахва приложенията на F-Droid от списъците с приложения</string>
     <string name="pref_install_mode_am">AM инсталатор.</string>
     <string name="pref_install_mode_root">Root инсталатор</string>
     <string name="pref_install_mode_services">Услуги на Aurora</string>
@@ -162,7 +161,6 @@
     <string name="onboarding_permission_esa_desc">За да запазите изтеглянията (APK и OBB), експортирайте и импортирайте конфигурациите на устройството към и от външно хранилище.</string>
     <string name="onboarding_permission_installer">Разрешение за инсталиране</string>
     <string name="pref_install_delete_summary">APK файловете ще бъдат изтрити по подразбиране</string>
-    <string name="pref_filter_fdroid_title">Филтриране на F-Droid приложения</string>
     <string name="pref_install_delete_title">Изтриване на APK след инсталиране</string>
     <string name="pref_ui_title">Персонализиране</string>
     <string name="pref_ui_no_for_you">Страници за вас</string>

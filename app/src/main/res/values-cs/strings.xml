@@ -37,8 +37,6 @@
     <string name="pref_install_mode_native">Nativní instalátor (zastaralý)</string>
     <string name="pref_install_delete_title">Odstranit soubor APK po instalaci</string>
     <string name="pref_install_delete_summary">Stažené soubory APK budou po ihned po instalaci odstraněny</string>
-    <string name="pref_filter_fdroid_title">Filtrovat aplikace F-Droid</string>
-    <string name="pref_filter_fdroid_summary">Nekontrolovat aktualizace u aplikací nainstalovaných z obchodu F-Droid</string>
     <string name="onboarding_permission_installer_desc">Povolit instalaci aplikací z Obchodu Aurora</string>
     <string name="onboarding_permission_installer">Instalační oprávnění</string>
     <string name="onboarding_permission_esa_desc">Pro uložení rozšiřovacích souborů pro APK (soubory OBB) pro velké aplikace a hry.</string>
@@ -381,9 +379,7 @@
         <item quantity="many">Vyloučeno %1$d instalátorů</item>
         <item quantity="other">Vyloučeno %1$d instalátorů</item>
     </plurals>
-    <string name="source_filters_all">Filtrovat všechny ostatní instalátory</string>
     <string name="source_filters_installers_header">Specifické instalátory</string>
-    <string name="source_filters_installers_empty">Zatím nebyly přidány žádné instalátory</string>
     <string name="source_filters_add">Přidat instalátor</string>
     <string name="source_filters_add_dialog_hint">Zadejte název balíčku</string>
     <string name="source_filters_remove">Odstranit instalátor</string>

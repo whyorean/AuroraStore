@@ -79,8 +79,6 @@
     <string name="onboarding_permission_installer">Дазвол усталёўшчыка</string>
     <string name="onboarding_permission_doze">Фонавыя спампоўкі</string>
     <string name="onboarding_permission_doze_desc">Дазволіць Aurora Store усталёўваць і абнаўляць праграмы ў фоне</string>
-    <string name="pref_filter_fdroid_title">Фільтраваць праграмы з F-Droid</string>
-    <string name="pref_filter_fdroid_summary">Не правяраць наяўнасць абнаўленняў для праграм, якія ўсталяваны з F-Droid</string>
     <string name="pref_install_delete_summary">Спампаваныя APK будуць выдалены неадкладна пасля ўсталявання</string>
     <string name="pref_install_delete_title">Выдаляць APK пасля ўсталявання</string>
     <string name="pref_install_mode_am">Усталёўшчык AM</string>

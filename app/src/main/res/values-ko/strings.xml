@@ -111,8 +111,6 @@
     <string name="onboarding_permission_installer_desc">Aurora Store에서 앱 설치 허용하기</string>
     <string name="onboarding_permission_notifications">알림</string>
     <string name="onboarding_permission_notifications_desc">설치 상태에 대한 알림 보내기</string>
-    <string name="pref_filter_fdroid_summary">업데이트 및 설치된 앱에서 F-Droid 앱 무시</string>
-    <string name="pref_filter_fdroid_title">F-Droid 앱 필터링</string>
     <string name="installer_status_failure">설치 실패</string>
     <string name="installer_status_failure_storage">저장 공간이 충분하지 않음</string>
     <string name="installer_status_failure_incompatible">미호환 앱</string>
@@ -448,9 +446,7 @@
     <plurals name="pref_source_filters_desc_count">
         <item quantity="other">설치 프로그램 %1$d개 제외함</item>
     </plurals>
-    <string name="source_filters_all">다른 설치 프로그램 모두 필터링</string>
     <string name="source_filters_installers_header">특정 설치 프로그램</string>
-    <string name="source_filters_installers_empty">추가한 설치 프로그램 없음</string>
     <string name="source_filters_add">설치 프로그램 추가</string>
     <string name="source_filters_add_dialog_hint">패키지 이름 입력</string>
     <string name="source_filters_remove">설치 프로그램 제거</string>

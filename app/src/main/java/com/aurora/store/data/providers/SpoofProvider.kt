@@ -8,6 +8,7 @@ package com.aurora.store.data.providers
 import android.content.Context
 import android.util.Log
 import androidx.core.app.LocaleManagerCompat
+import androidx.core.content.edit
 import com.aurora.extensions.isHuawei
 import com.aurora.extensions.toast
 import com.aurora.extensions.withPlayRegion
@@ -45,6 +46,14 @@ class SpoofProvider @Inject constructor(
         private const val DEVICE_SPOOF_ENABLED = "DEVICE_SPOOF_ENABLED"
         private const val DEVICE_SPOOF_PROPERTIES = "DEVICE_SPOOF_PROPERTIES"
         private const val PINNED_CONFIGURATION = "PINNED_DEVICE_CONFIGURATION"
+
+        val SETTINGS_KEYS = setOf(
+            LOCALE_SPOOF_ENABLED,
+            LOCALE_SPOOF_LANG,
+            LOCALE_SPOOF_COUNTRY,
+            DEVICE_SPOOF_ENABLED,
+            DEVICE_SPOOF_PROPERTIES
+        )
 
         /**
          * Gated decision 4: the live path always sends these, regardless of what GSF/Vending
@@ -146,14 +155,36 @@ class SpoofProvider @Inject constructor(
         )
     }
 
-    // What the user had before the language list existed: a spoofed locale, else the device
-    // language, plus every system language when "Download all my languages" was on
-    private fun defaultLanguages(): List<Locale> {
-        val primary = if (Preferences.getBoolean(context, LOCALE_SPOOF_ENABLED)) {
+    val followsSystemLanguage: Boolean
+        get() = Preferences.getString(context, PREFERENCE_LANGUAGES).isBlank() &&
+            !Preferences.getBoolean(context, LOCALE_SPOOF_ENABLED)
+
+    fun useSystemLanguages() {
+        Preferences.getPrefs(context).edit {
+            remove(PREFERENCE_LANGUAGES)
+            remove(LOCALE_SPOOF_ENABLED)
+        }
+    }
+
+    fun systemLanguages(): List<Locale> = withSystemLanguages(phoneLocale())
+
+    // What the user had before the language list existed: a spoofed locale, else the app
+    // language set in Android's settings, else the phone's
+    private fun defaultLanguages(): List<Locale> = withSystemLanguages(
+        if (Preferences.getBoolean(context, LOCALE_SPOOF_ENABLED)) {
             spoofLocale
         } else {
-            Locale.getDefault()
-        }.withPlayRegion()
+            LocaleManagerCompat.getApplicationLocales(context)[0] ?: phoneLocale()
+        }
+    )
+
+    // Asked of the system rather than Locale.getDefault(), which keeps an app language that was
+    // just cleared until the activity restarts
+    private fun phoneLocale(): Locale =
+        LocaleManagerCompat.getSystemLocales(context)[0] ?: Locale.getDefault()
+
+    private fun withSystemLanguages(locale: Locale): List<Locale> {
+        val primary = locale.withPlayRegion()
         if (!Preferences.getBoolean(context, PREFERENCE_DOWNLOAD_SYSTEM_LANGUAGES)) {
             return listOf(primary)
         }

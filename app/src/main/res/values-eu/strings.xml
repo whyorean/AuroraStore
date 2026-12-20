@@ -32,8 +32,6 @@
     <string name="pref_install_mode_native">Berezko instalatzailea (zaharkitua)</string>
     <string name="pref_install_delete_title">APK ezabatu deskargatu ondoren</string>
     <string name="pref_install_delete_summary">Besterik adierazi ezean, deskargatutako APK-ak ezabatuko dira instalazioa bukatutakoan</string>
-    <string name="pref_filter_fdroid_title">F-Droid aplikazioak kanpoan utzi</string>
-    <string name="pref_filter_fdroid_summary">Ez egiaztatu F-Droid-etik instalatutako aplikazioen eguneraketak</string>
     <string name="onboarding_permission_installer_desc">Aurora Store-ri aplikazioak instalatzeko baimena eman</string>
     <string name="onboarding_permission_installer">Instalatzailearen baimena</string>
     <string name="onboarding_permission_esa_desc">Deskargak gordetzeko (APK-k eta OBB-ak), konfigurazioa esportatu eta inportatu kanpo memoriara.</string>
@@ -384,9 +382,7 @@
         <item quantity="one">%1$d instalatzaile baztertuta</item>
         <item quantity="other">%1$d instalatzaile baztertuta</item>
     </plurals>
-    <string name="source_filters_all">Iragazi beste instalatzaile guztiak</string>
     <string name="source_filters_installers_header">Instalatzaile espezifikoak</string>
-    <string name="source_filters_installers_empty">Ez da instalatzailerik gehitu oraindik</string>
     <string name="source_filters_add">Gehitu instalatzailea</string>
     <string name="source_filters_add_dialog_hint">Sartu paketearen izena</string>
     <string name="source_filters_remove">Kendu instalatzailea</string>

@@ -58,8 +58,6 @@
     <string name="pref_install_mode_native">Instalador nativo (descontinuado)</string>
     <string name="pref_install_delete_title">Eliminar o APK após a instalação</string>
     <string name="pref_install_delete_summary">Os APKs descarregados serão eliminados imediatamente após a instalação</string>
-    <string name="pref_filter_fdroid_summary">Não procurar por atualizações para as aplicações instaladas do F-Droid</string>
-    <string name="pref_filter_fdroid_title">Filtrar aplicações F-Droid</string>
     <string name="onboarding_permission_installer">Permissão de instalação</string>
     <string name="onboarding_permission_esa_desc">Para guardar ficheiros de expansão APK (OBBs) para aplicações e jogos de grande dimensão.</string>
     <string name="onboarding_permission_esa">Acesso ao armazenamento externo</string>
@@ -376,9 +374,7 @@
         <item quantity="many">%1$d instalador(es) excluído(s)</item>
         <item quantity="other">%1$d instalador(es) excluído(s)</item>
     </plurals>
-    <string name="source_filters_all">Filtrar todos os outros instaladores</string>
     <string name="source_filters_installers_header">Instaladores específicos</string>
-    <string name="source_filters_installers_empty">Nenhum instalador adicionado ainda</string>
     <string name="source_filters_add">Adicionar instalador</string>
     <string name="source_filters_add_dialog_hint">Digite o nome do pacote</string>
     <string name="source_filters_remove">Remover instalador</string>

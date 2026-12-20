@@ -20,7 +20,6 @@
     <string name="menu_license">Licence</string>
     <string name="onboarding_welcome_select">Comment allez-vous ?</string>
     <string name="onboarding_title_welcome">Bienvenue</string>
-    <string name="pref_filter_fdroid_title">Filtrer les applis provenant de F-Droid</string>
     <string name="title_about">À propos</string>
     <string name="tab_trending">Tendances</string>
     <string name="title_apps_games">Mes applis et jeux</string>
@@ -129,7 +128,6 @@
     <string name="pref_install_mode_native">Programme d’installation natif (déconseillé)</string>
     <string name="pref_install_delete_title">Supprimer l’APK après installation</string>
     <string name="pref_install_delete_summary">Les APK téléchargés seront supprimés immédiatement après installation</string>
-    <string name="pref_filter_fdroid_summary">Ignorer les mises à jour d’applis installées avec F-Droid</string>
     <string name="onboarding_permission_installer_desc">Autoriser l’installation d’applis du Aurora Store</string>
     <string name="onboarding_permission_installer">Autorisation du programme d’installation</string>
     <string name="onboarding_permission_esa_desc">Pour enregistrer les fichiers d’extension APK (OBB) pour les applis et jeux volumineux.</string>
@@ -376,9 +374,7 @@
         <item quantity="many">%1$d programme(s) d’installation exclu(s)</item>
         <item quantity="other">%1$d programme(s) d’installation exclu(s)</item>
     </plurals>
-    <string name="source_filters_all">Filtrer tous les autres programmes d\'installation</string>
     <string name="source_filters_installers_header">Programmes d’installation spécifiques</string>
-    <string name="source_filters_installers_empty">Aucun programme d’installation n’a encore été ajouté</string>
     <string name="source_filters_add">Ajouter un programme d’installation</string>
     <string name="source_filters_add_dialog_hint">Saisissez le nom du paquet</string>
     <string name="source_filters_remove">Supprimer le programme d’installation</string>

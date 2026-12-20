@@ -47,6 +47,15 @@ class LanguageViewModel @Inject constructor(
     // Opening the screen must not pin the app locale: only an edit may
     private var edited = false
 
+    private val _followsSystem = MutableStateFlow(
+        spoofProvider.followsSystemLanguage && !hasAppLanguage()
+    )
+
+    val followsSystem = _followsSystem.asStateFlow()
+
+    val systemLanguage: Locale
+        get() = spoofProvider.systemLanguages().first()
+
     private val searchIndex: Map<Locale, String> by lazy {
         spoofProvider.availableLocales.associateWith { locale ->
             normalize(
@@ -87,14 +96,36 @@ class LanguageViewModel @Inject constructor(
         if (updated == _languages.value) return
         _languages.value = updated
         edited = true
+        _followsSystem.value = false
         spoofProvider.setLanguages(updated)
         _primaryChanged.value = updated.first() != initialPrimary
+    }
+
+    fun useSystemLanguage() {
+        spoofProvider.useSystemLanguages()
+        val system = spoofProvider.systemLanguages()
+        _languages.value = system
+        edited = true
+        _followsSystem.value = true
+        _primaryChanged.value = system.first() != initialPrimary
+    }
+
+    private fun hasAppLanguage(): Boolean {
+        if (!isTAndAbove) return false
+        val locales = context.getSystemService<LocaleManager>()?.applicationLocales
+        return locales != null && !locales.isEmpty
     }
 
     // Recreates the activity, so it waits until the user leaves rather than running mid-drag
     fun applyAppLanguage() {
         if (!isTAndAbove || !edited) return
         val manager = context.getSystemService<LocaleManager>() ?: return
+        if (_followsSystem.value) {
+            if (!manager.applicationLocales.isEmpty) {
+                manager.applicationLocales = LocaleList.getEmptyLocaleList()
+            }
+            return
+        }
         val primary = _languages.value.first()
         if (manager.applicationLocales[0] != primary) {
             manager.applicationLocales = LocaleList(primary)

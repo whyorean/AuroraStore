@@ -121,8 +121,6 @@
     <string name="about_gitlab">GitLab</string>
     <string name="about_libera">Liberapay</string>
     <string name="about_telegram">Telegram</string>
-    <string name="pref_filter_fdroid_summary">Nu se verifică actualizările pentru aplicațiile instalate de pe F-Droid</string>
-    <string name="pref_filter_fdroid_title">Filtrează aplicațiile F-Droid</string>
     <string name="pref_install_delete_summary">APK-urile descărcate vor fi șterse imediat după instalare</string>
     <string name="pref_install_delete_title">Șterge fișierul APK după instalare</string>
     <string name="pref_install_mode_am">Instalator AM</string>
@@ -389,9 +387,7 @@
         <item quantity="few">%1$d instalatori excluși</item>
         <item quantity="other">%1$d instalatori excluși</item>
     </plurals>
-    <string name="source_filters_all">Filtrează ceilalți instalatori</string>
     <string name="source_filters_installers_header">Instalatori specifici</string>
-    <string name="source_filters_installers_empty">Nu s-au adăugat încă instalatori</string>
     <string name="source_filters_add">Adaugă instalator</string>
     <string name="source_filters_add_dialog_hint">Introdu numele pachetului</string>
     <string name="source_filters_remove">Elimină instalatorul</string>

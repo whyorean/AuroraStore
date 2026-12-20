@@ -142,8 +142,6 @@
     <string name="pref_install_mode_native">ネイティブインストーラー (非推奨)</string>
     <string name="pref_install_delete_title">インストール後に APK を削除</string>
     <string name="pref_install_delete_summary">ダウンロードしたAPKをインストール後すぐに削除</string>
-    <string name="pref_filter_fdroid_title">F-Droid アプリを除外</string>
-    <string name="pref_filter_fdroid_summary">F-Droidからインストールしたアプリのアップデートを無視する</string>
     <string name="onboarding_permission_installer_desc">Aurora Store からのアプリのインストールを許可</string>
     <string name="onboarding_permission_installer">インストーラー権限</string>
     <string name="title_manual_download">手動ダウンロード</string>

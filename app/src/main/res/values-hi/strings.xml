@@ -75,7 +75,6 @@
     <string name="title_apps_games">मेरे ऐप्स और गेम्स</string>
     <string name="action_update">अपडेट करें</string>
     <string name="filter_review_one">एक</string>
-    <string name="pref_filter_fdroid_title">F-Droid एप्स को फिल्टर करें</string>
     <string name="action_next">अगला</string>
     <string name="menu_disclaimer">अस्वीकरण</string>
     <string name="title_updates">अपडेट</string>
@@ -84,7 +83,6 @@
     <string name="pref_install_mode_am">AM इंस्टॉलर</string>
     <string name="title_download_manager">डाउनलोड</string>
     <string name="tab_trending">रुझान में</string>
-    <string name="pref_filter_fdroid_summary">F-Droid से इंस्टॉल किए गए ऐप्स के अपडेट की जांच न करें</string>
     <string name="title_games">गेम्स</string>
     <string name="title_settings">सेटिंग</string>
     <string name="onboarding_permission_installer">इंस्टॉलर अनुमति</string>

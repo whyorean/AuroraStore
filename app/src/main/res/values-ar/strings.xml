@@ -34,7 +34,6 @@
     <string name="pref_install_mode_root">مثبِّت الجذر</string>
     <string name="pref_install_mode_native">المثبت الأصلي (مهمل)</string>
     <string name="pref_install_delete_title">احذف APK بعد التثبيت</string>
-    <string name="pref_filter_fdroid_title">تصفية تطبيقات F-Droid</string>
     <string name="onboarding_permission_installer">إذن المثبت</string>
     <string name="onboarding_permission_esa">الوصول إلى وحدة التخزين الخارجية</string>
     <string name="onboarding_welcome_select">كيف حالك؟</string>
@@ -107,7 +106,6 @@
     <string name="details_beta_subscribed">أنت أحد مختبري الإصدارات التجريبية</string>
     <string name="onboarding_permission_select">متجر Aurora يتطلب الأذونات التالية</string>
     <string name="pref_install_delete_summary">سيتم حذف ملفات APK التي نُزلّت فورًا بعد التثبيت</string>
-    <string name="pref_filter_fdroid_summary">لا تتحقق من تحديثات التطبيقات المثبتة من F-Droid</string>
     <string name="onboarding_permission_installer_desc">السماح بتثبيت التطبيقات من متجر Aurora</string>
     <string name="details_think_this_app">ما رأيك في هذا التطبيق؟</string>
     <string name="installer_service_available">خدمات Aurora متاحة وجاهزة للتثبيت.</string>
@@ -383,9 +381,7 @@
     <string name="pref_source_filters_title">تصفية التطبيقات من مصادر أخرى</string>
     <string name="pref_source_filters_desc_all">تخطَّ أي تطبيق لم يتم تثبيته بواسطة متجر Aurora</string>
     <string name="pref_source_filters_desc_none">لم يتم استبعاد أي مثبّتات</string>
-    <string name="source_filters_all">تصفية جميع المثبّتات الأخرى</string>
     <string name="source_filters_installers_header">مثبّتات محدّدة</string>
-    <string name="source_filters_installers_empty">لم تُضاف أي مثبّتات بعد</string>
     <string name="source_filters_add">أضف مثبت</string>
     <string name="source_filters_add_dialog_hint">أدخل اسم الحزمة</string>
     <string name="source_filters_remove">أزل المثبت</string>

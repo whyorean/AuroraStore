@@ -138,8 +138,6 @@
     <string name="pref_install_mode_native">Natív telepítő (elavult)</string>
     <string name="pref_install_delete_title">APK törlése telepítés után</string>
     <string name="pref_install_delete_summary">A letöltött APK-k a telepítés után azonnal törlődnek</string>
-    <string name="pref_filter_fdroid_title">F-Droid alkalmazások kiszűrése</string>
-    <string name="pref_filter_fdroid_summary">Ne keressen frissítéseket az F-Droidról letöltött vagy telepített alkalmazásokhoz</string>
     <string name="onboarding_permission_installer_desc">Engedélyezi az alkalmazások telepítését az Aurora Store-ból</string>
     <string name="onboarding_permission_installer">Telepítési engedély</string>
     <string name="onboarding_permission_esa_desc">Nagy méretű alkalmazások és játékok APK-kiterjesztési fájljainak (OBB-k) mentéséhez.</string>
@@ -371,9 +369,7 @@
         <item quantity="one">%1$d telepítő kizárva</item>
         <item quantity="other">%1$d telepítő kizárva</item>
     </plurals>
-    <string name="source_filters_all">Összes egyéb telepítő szűrése</string>
     <string name="source_filters_installers_header">Konkrét telepítők</string>
-    <string name="source_filters_installers_empty">Még nincsenek hozzáadott telepítők</string>
     <string name="source_filters_add">Telepítő hozzáadása</string>
     <string name="source_filters_add_dialog_hint">Csomagnév megadása</string>
     <string name="source_filters_remove">Telepítő eltávolítása</string>

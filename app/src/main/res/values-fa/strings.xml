@@ -7,7 +7,6 @@
     <string name="title_account_manager">حساب ها</string>
     <string name="title_about">درباره</string>
     <string name="tab_for_you">برای شما</string>
-    <string name="pref_filter_fdroid_summary">حذف برنامه های F-Droid از لیست برنامه‌ها</string>
     <string name="onboarding_title_welcome">خوش‌آمَدید</string>
     <string name="filter_review_five">پنج</string>
     <string name="filter_review_four">چهار</string>
@@ -138,7 +137,6 @@
     <string name="installer_status_success">با موفقیت نصب شد</string>
     <string name="pref_ui_no_for_you_desc">نمایش برگه‌های برای شما در صفحه اصلی</string>
     <string name="onboarding_permission_select">فروشگاه آرورا به مجوزهای زیر نیاز دارد</string>
-    <string name="pref_filter_fdroid_title">فیلتر کردن برنامه های F-Droid</string>
     <string name="menu_terms">شرایط استفاده از خدمات</string>
     <string name="toast_rated_failed">نمی تواند امتیاز را ارسال کند</string>
     <string name="installer_status_failure">نصب کننده ناموفق بود</string>

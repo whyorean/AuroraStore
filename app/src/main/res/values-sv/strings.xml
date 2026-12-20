@@ -30,7 +30,6 @@
     <string name="pref_install_mode_root">Installationsprogrammet för Root</string>
     <string name="pref_install_delete_title">Ta bort APK efter installationen</string>
     <string name="pref_install_delete_summary">Hämtade APK:er kommer att tas bort efter installation</string>
-    <string name="pref_filter_fdroid_title">Filtrera F-Droid-appar</string>
     <string name="onboarding_permission_installer_desc">Tillåt att installera appar från Aurora-butiken</string>
     <string name="onboarding_permission_esa_desc">För att spara APK expansionspaket (OBB:er) för stora appar &amp; spel.</string>
     <string name="onboarding_welcome_select">Hur går det för dig?</string>
@@ -135,7 +134,6 @@
     <string name="tab_for_you">Till dig</string>
     <string name="pref_ui_no_for_you_desc">Visa Sidor för dig på hemskärmen</string>
     <string name="pref_ui_no_for_you">Sidor för dig</string>
-    <string name="pref_filter_fdroid_summary">Kontrollera inte uppdateringar för appar installerade från F-Droid</string>
     <string name="onboarding_permission_installer">Behörighet för installationsprogrammet</string>
     <string name="onboarding_permission_esa">Åtkomst till externt lagringsutrymme</string>
     <string name="installer_status_success">Installationen lyckades</string>
@@ -423,9 +421,7 @@
         <item quantity="one">%1$d installationsprogram har uteslutits</item>
         <item quantity="other">%1$d installationsprogram har uteslutits</item>
     </plurals>
-    <string name="source_filters_all">Filtrera alla andra installationsprogram</string>
     <string name="source_filters_installers_header">Specifika installationsprogram</string>
-    <string name="source_filters_installers_empty">Inga installationsprogram har lagts till ännu</string>
     <string name="source_filters_add">Lägg till installationsprogram</string>
     <string name="source_filters_add_dialog_hint">Ange paketnamn</string>
     <string name="source_filters_remove">Ta bort installationsprogram</string>

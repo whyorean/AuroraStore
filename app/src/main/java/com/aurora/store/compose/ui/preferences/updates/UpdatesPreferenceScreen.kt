@@ -24,9 +24,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -35,7 +32,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -59,6 +55,8 @@ import com.aurora.store.compose.composable.CheckboxRow
 import com.aurora.store.compose.composable.PreferenceHeader
 import com.aurora.store.compose.composable.SwitchListItem
 import com.aurora.store.compose.composable.TopAppBar
+import com.aurora.store.compose.composition.LocalMessenger
+import com.aurora.store.compose.composition.MessengerHost
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.compose.ui.preferences.SingleChoiceDialog
@@ -82,7 +80,6 @@ import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_WARN_TRACKERS
 import com.aurora.store.util.save
 import com.aurora.store.viewmodel.all.UpdatesViewModel
 import kotlin.math.abs
-import kotlinx.coroutines.launch
 
 @Composable
 fun UpdatesPreferenceScreen(
@@ -121,15 +118,6 @@ private fun ScreenContent(
         mutableIntStateOf(Preferences.getInteger(context, PREFERENCE_UPDATES_CHECK_INTERVAL, 3))
     }
     val frequencyEntries = stringArrayResource(R.array.pref_updates_check_frequency_options)
-    var filterFDroid by remember {
-        mutableStateOf(
-            Preferences.getBoolean(
-                context,
-                PREFERENCE_FILTER_FDROID,
-                Preferences.DEFAULT_FILTER_FDROID
-            )
-        )
-    }
     var updatesExtended by remember {
         mutableStateOf(Preferences.getBoolean(context, PREFERENCE_UPDATES_EXTENDED))
     }
@@ -162,6 +150,9 @@ private fun ScreenContent(
     val installerCount = remember(refreshKey) {
         Preferences.getStringSet(context, PREFERENCE_FILTER_INSTALLERS).size
     }
+    val filterFDroid = remember(refreshKey) {
+        Preferences.getBoolean(context, PREFERENCE_FILTER_FDROID, Preferences.DEFAULT_FILTER_FDROID)
+    }
     var showAutoDialog by rememberSaveable { mutableStateOf(false) }
     var showFrequencyDialog by rememberSaveable { mutableStateOf(false) }
     var showRestrictionsDialog by rememberSaveable { mutableStateOf(false) }
@@ -176,11 +167,16 @@ private fun ScreenContent(
         )
     }
 
-    val snackbarHostState = remember { SnackbarHostState() }
-    val coroutineScope = rememberCoroutineScope()
+    val messenger = LocalMessenger.current
     val notificationsDenied = stringResource(R.string.pref_updates_notifications_denied)
     val backgroundDenied = stringResource(R.string.pref_updates_background_denied)
     val settingsLabel = stringResource(R.string.title_settings)
+    val checkingLabel = stringResource(R.string.updates_checking)
+
+    fun checkUpdatesNow() {
+        onCheckUpdatesNow()
+        messenger.show(checkingLabel)
+    }
 
     val notifPermissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -192,14 +188,11 @@ private fun ScreenContent(
         } else {
             autoMode = Preferences.getInteger(context, PREFERENCE_UPDATES_AUTO, 2)
             // Once denied for good Android does not ask again: Settings is the only way back
-            coroutineScope.launch {
-                val result = snackbarHostState.showSnackbar(
-                    message = notificationsDenied,
-                    actionLabel = settingsLabel,
-                    withDismissAction = true
-                )
-                if (result == SnackbarResult.ActionPerformed) openAppNotificationSettings(context)
-            }
+            messenger.show(
+                message = notificationsDenied,
+                actionLabel = settingsLabel,
+                onAction = { openAppNotificationSettings(context) }
+            )
         }
     }
 
@@ -213,7 +206,7 @@ private fun ScreenContent(
         } else {
             autoMode = Preferences.getInteger(context, PREFERENCE_UPDATES_AUTO, 2)
             refreshKey++
-            coroutineScope.launch { snackbarHostState.showSnackbar(backgroundDenied) }
+            messenger.show(backgroundDenied)
         }
     }
 
@@ -288,7 +281,7 @@ private fun ScreenContent(
                 title = stringResource(R.string.title_updates)
             )
         },
-        snackbarHost = { SnackbarHost(hostState = snackbarHostState) }
+        snackbarHost = { MessengerHost() }
     ) { paddingValues ->
         LazyColumn(
             modifier = Modifier
@@ -375,26 +368,7 @@ private fun ScreenContent(
                         Text(stringResource(R.string.pref_source_filters_title))
                     },
                     supportingContent = {
-                        Text(sourceFiltersSummary(filterAuroraOnly, installerCount))
-                    }
-                )
-            }
-            item {
-                SwitchListItem(
-                    title = stringResource(R.string.pref_filter_fdroid_title),
-                    summary = stringResource(
-                        if (filterAuroraOnly) {
-                            R.string.pref_filter_fdroid_overridden
-                        } else {
-                            R.string.pref_filter_fdroid_summary
-                        }
-                    ),
-                    checked = filterFDroid,
-                    enabled = !filterAuroraOnly,
-                    onCheckedChange = { checked ->
-                        filterFDroid = checked
-                        context.save(PREFERENCE_FILTER_FDROID, checked)
-                        onCheckUpdatesNow()
+                        Text(sourceFiltersSummary(filterAuroraOnly, filterFDroid, installerCount))
                     }
                 )
             }
@@ -437,7 +411,7 @@ private fun ScreenContent(
                     onCheckedChange = { checked ->
                         updatesExtended = checked
                         context.save(PREFERENCE_UPDATES_EXTENDED, checked)
-                        onCheckUpdatesNow()
+                        checkUpdatesNow()
                     }
                 )
             }
@@ -446,7 +420,7 @@ private fun ScreenContent(
                     fun onSelfUpdateChanged(enabled: Boolean) {
                         selfUpdateEnabled = enabled
                         context.save(PREFERENCE_SELF_UPDATE_ENABLED, enabled)
-                        if (enabled) onCheckUpdatesNow() else onDeleteSelfUpdate()
+                        if (enabled) checkUpdatesNow() else onDeleteSelfUpdate()
                     }
                     SwitchListItem(
                         title = stringResource(R.string.pref_self_update),
@@ -560,11 +534,18 @@ internal fun selectedFrequencyIndex(storedHours: Int): Int {
 }
 
 @Composable
-private fun sourceFiltersSummary(allEnabled: Boolean, count: Int): String = when {
-    allEnabled -> stringResource(R.string.pref_source_filters_desc_all)
-    count == 0 -> stringResource(R.string.pref_source_filters_desc_none)
-    else -> pluralStringResource(R.plurals.pref_source_filters_desc_count, count, count)
-}
+private fun sourceFiltersSummary(auroraOnly: Boolean, skipFDroid: Boolean, count: Int): String =
+    when {
+        auroraOnly -> stringResource(R.string.pref_source_filters_desc_all)
+        skipFDroid && count > 0 -> pluralStringResource(
+            R.plurals.pref_source_filters_desc_fdroid_count,
+            count,
+            count
+        )
+        skipFDroid -> stringResource(R.string.pref_source_filters_desc_fdroid)
+        count > 0 -> pluralStringResource(R.plurals.pref_source_filters_desc_count, count, count)
+        else -> stringResource(R.string.pref_source_filters_desc_none)
+    }
 
 @PreviewWrapper(ThemePreviewProvider::class)
 @Preview

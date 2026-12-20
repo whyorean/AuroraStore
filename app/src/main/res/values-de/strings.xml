@@ -36,8 +36,6 @@
     <string name="toast_clipboard_copied">In die Zwischenablage kopiert</string>
     <string name="title_apps_games">Meine Apps &amp; Spiele</string>
     <string name="title_apps">Apps</string>
-    <string name="pref_filter_fdroid_title">F-Droid-Apps filtern</string>
-    <string name="pref_filter_fdroid_summary">Keine Updates für Apps, die von F-Droid installiert wurden</string>
     <string name="onboarding_permission_installer_desc">Erforderlich für die Installation von Apps aus Aurora Store</string>
     <string name="installer_status_failure_incompatible">Inkompatible App</string>
     <string name="details_more_about_app">Mehr über die App</string>
@@ -371,9 +369,7 @@
         <item quantity="one">%1$d Installationsmethode(n) ausgeschlossen</item>
         <item quantity="other">%1$d Installationsmethode(n) ausgeschlossen</item>
     </plurals>
-    <string name="source_filters_all">Alle anderen Installationsmethoden filtern</string>
     <string name="source_filters_installers_header">Bestimmte Installationsmethoden</string>
-    <string name="source_filters_installers_empty">Bisher keine Installationsmethoden hinzugefügt</string>
     <string name="source_filters_add">Installationsmethode hinzufügen</string>
     <string name="source_filters_add_dialog_hint">Paketnamen eingeben</string>
     <string name="source_filters_remove">Installationsmethode entfernen</string>

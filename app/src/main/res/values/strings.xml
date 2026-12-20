@@ -356,8 +356,6 @@
     <string name="notification_channel_export">App exports</string>
     <string name="notification_channel_install">Install results</string>
     <string name="notification_channel_downloads">Download progress</string>
-    <string name="pref_filter_fdroid_summary">Aurora Store won\'t check them for updates</string>
-    <string name="pref_filter_fdroid_title">Skip apps installed from F-Droid</string>
     <string name="pref_install_delete_summary">Downloaded files are deleted once the app is installed</string>
     <string name="pref_install_delete_summary_off">Downloaded files are kept after installing</string>
     <string name="pref_install_delete_title">Delete downloaded files after installing</string>
@@ -370,6 +368,10 @@
     <string name="pref_install_mode_session">Standard installer</string>
     <string name="pref_install_mode_microg">microG</string>
     <string name="pref_vending_version_title">Google Play version</string>
+    <string name="pref_reset_all">Reset all settings</string>
+    <string name="pref_reset_all_summary">Your accounts, favorites and hidden apps stay</string>
+    <string name="pref_reset_all_title">Reset all settings?</string>
+    <string name="pref_reset_all_message">Every setting goes back to how it was when you installed Aurora Store, including language, device profile, proxy and app lock. Your accounts, favorites and hidden apps stay. Aurora Store then restarts.</string>
     <string name="pref_vending_version_device">Default (from device config)</string>
     <string name="pref_vending_version_named">Google Play <xliff:g id="version">%1$s</xliff:g></string>
     <string name="pref_vending_version_default_desc">The version your device profile reports. Leave it on Default unless you know an app needs another.</string>
@@ -389,22 +391,34 @@
     <string name="pref_self_update">Aurora Store updates</string>
     <string name="pref_self_update_desc">"Offer new Aurora Store builds in the Updates tab."</string>
     <string name="pref_source_filters_title">Apps from other sources</string>
-    <string name="pref_source_filters_desc_all">"Skip every app not installed by Aurora Store"</string>
-    <string name="pref_source_filters_desc_none">No installers skipped</string>
+    <string name="pref_source_filters_desc_all">Only apps installed by Aurora Store</string>
+    <string name="pref_source_filters_desc_none">Any source, nothing skipped</string>
+    <string name="pref_source_filters_desc_fdroid">Skipping apps from F-Droid</string>
+    <plurals name="pref_source_filters_desc_fdroid_count">
+        <item quantity="one">"Skipping apps from F-Droid and %1$d installer"</item>
+        <item quantity="other">"Skipping apps from F-Droid and %1$d installers"</item>
+    </plurals>
     <plurals name="pref_source_filters_desc_count">
         <item quantity="one">"%1$d installer skipped"</item>
         <item quantity="other">"%1$d installers skipped"</item>
     </plurals>
-    <string name="source_filters_all">Only update apps installed by Aurora Store</string>
-    <string name="source_filters_installers_header">Skip these installers</string>
-    <string name="source_filters_installers_empty">"No installers added yet"</string>
+    <string name="source_filters_from_header">Update apps installed by</string>
+    <string name="source_filters_any">Any source</string>
+    <string name="source_filters_any_desc">Except what you skip below</string>
+    <string name="source_filters_aurora_only">Aurora Store only</string>
+    <string name="source_filters_aurora_only_desc">Apps installed by another store or by hand aren\'t checked</string>
+    <string name="source_filters_installers_header">Skip apps from</string>
+    <string name="source_filters_fdroid">F-Droid</string>
+    <string name="source_filters_fdroid_desc">Installed by F-Droid or signed with its key</string>
+    <string name="source_filters_pick_title">Skip an installer</string>
+    <string name="source_filters_pick_empty">No other installers on this phone</string>
+    <string name="source_filters_pick_manual">Type a package name</string>
     <string name="source_filters_add">"Add installer"</string>
     <string name="source_filters_add_dialog_hint">"Enter package name"</string>
     <string name="source_filters_remove">"Remove installer"</string>
-    <string name="source_filters_installers_overridden">Not used while only apps installed by Aurora Store are updated</string>
+    <string name="source_filters_installers_overridden">Not used while only apps installed by Aurora Store are checked</string>
     <string name="source_filters_add_invalid">"Enter a package name, such as org.fdroid.fdroid"</string>
     <string name="source_filters_add_duplicate">"This installer is already in the list"</string>
-    <string name="pref_filter_fdroid_overridden">"Not used while only apps installed by Aurora Store are updated"</string>
     <string name="purchase_no_file">"Could not get files"</string>
     <string name="session_good">"All good."</string>
     <string name="session_init">"Getting things ready…"</string>
@@ -503,6 +517,8 @@
     <string name="language_secondary">Also downloaded with apps</string>
     <string name="language_add">Add a language</string>
     <string name="language_remove">Remove language</string>
+    <string name="language_use_system">Use system language</string>
+    <string name="language_use_system_desc">Follow your phone: <xliff:g id="language">%1$s</xliff:g></string>
     <string name="language_search_hint">Search language or region</string>
     <string name="language_no_results">No matching language or region found</string>
     <string name="details_play_listing">On Google Play</string>

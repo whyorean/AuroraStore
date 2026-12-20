@@ -74,7 +74,6 @@
     <string name="installer_status_failure_blocked">Installationen blev blokeret</string>
     <string name="menu_license">Licens</string>
     <string name="menu_terms">Tjenestevilkår</string>
-    <string name="pref_filter_fdroid_summary">Søg ikke efter opdateringer til apps installeret fra F-Droid</string>
     <string name="pref_install_mode_am">AM-installationsprogram</string>
     <string name="title_manual_download">Manuel download</string>
     <string name="toast_clipboard_copied">Kopieret til udklipsholder</string>
@@ -109,7 +108,6 @@
     <string name="onboarding_permission_esa_desc">For at gemme APK-udvidelsesfiler (OBB\'er) til store apps og spil.</string>
     <string name="onboarding_permission_installer">Installationstilladelse</string>
     <string name="onboarding_permission_installer_desc">Tillad at installere apps fra Aurora Store</string>
-    <string name="pref_filter_fdroid_title">Filtrer F-Droid-apps</string>
     <string name="pref_install_delete_summary">Downloadede APK\'er slettes øjeblikkeligt efter installation</string>
     <string name="pref_install_delete_title">Slet APK efter installation</string>
     <string name="pref_install_mode_native">Native-installationsprogram (forældet)</string>

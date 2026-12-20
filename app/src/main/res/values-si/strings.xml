@@ -65,7 +65,6 @@
     <string name="details_changelog">වෙනස්කම් සටහන</string>
     <string name="details_beta_available">බීටා වැඩසටහනට එක්වෙනවාද?</string>
     <string name="pref_ui_no_for_you">ඔබගේ පිටු සඳහා</string>
-    <string name="pref_filter_fdroid_title">එෆ්-ඩ්‍රොයිඩ් යෙදුම් පෙරන්න</string>
     <string name="onboarding_permission_esa">බාහිර ගබඩා ප්‍රවේශය</string>
     <string name="pref_install_mode_services">අවුරෝරා සේවා</string>
     <string name="tab_categories">ප්‍රවර්ග</string>
@@ -149,7 +148,6 @@
     <string name="pref_install_mode_session">වාර ස්ථාපකය</string>
     <string name="pref_install_mode_root">මූල ස්ථාපකය</string>
     <string name="installer_status_failure_session">වාරය සෑදීමට නොහැකි විය</string>
-    <string name="pref_filter_fdroid_summary">යෙදුම් ලේඛන වලින් එෆ්-ඩ්‍රොයිඩ් යෙදුම් ඉවත් කරයි</string>
     <string name="pref_install_mode_native">නිසග ස්ථාපකය</string>
     <string name="device_miui_description">ස්ථාපන සඳහා ඉඩදීමට MIUI ප්‍රශස්තිකරණය අබල කරන්න, නැතහොත් මූල හෝ සේවා ස්ථාපක තෝරාගත හැකිය.</string>
     <string name="pref_install_mode_am">AM ස්ථාපකය</string>

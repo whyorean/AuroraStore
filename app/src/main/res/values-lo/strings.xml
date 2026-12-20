@@ -137,8 +137,6 @@
     <string name="notification_channel_export">ການແຈ້ງເຕືອນການສົ່ງອອກແອັບ</string>
     <string name="notification_channel_install">ການແຈ້ງເຕືອນການຕິດຕັ້ງ</string>
     <string name="notification_channel_downloads">ການແຈ້ງເຕືອນການດາວໂຫລດ</string>
-    <string name="pref_filter_fdroid_summary">ບໍ່ຕ້ອງກວດສອບອັບເດດສຳລັບແອັບທີ່ຕິດຕັ້ງຈາກ F-Droid</string>
-    <string name="pref_filter_fdroid_title">ກັ່ນຕອງແອັບຈາກ F-Droid</string>
     <string name="pref_install_delete_summary">ໄຟລ໌ APK ທີ່ດາວໂຫລດມາຈະຖືກລຶບທັນທີຫຼັງຈາກຕິດຕັ້ງສຳເລັດ</string>
     <string name="pref_install_delete_title">ລຶບ APK ຫຼັງຕິດຕັ້ງ</string>
     <string name="pref_install_mode_am">ຕົວຕິດຕັ້ງ AM</string>
@@ -415,9 +413,7 @@
     <plurals name="pref_source_filters_desc_count">
         <item quantity="other">ຍົກເວັ້ນ %1$d ຕົວຕິດຕັ້ງ</item>
     </plurals>
-    <string name="source_filters_all">ກັ່ນຕອງຕົວຕິດຕັ້ງອື່ນໆທັງໝົດ</string>
     <string name="source_filters_installers_header">ຕົວຕິດຕັ້ງສະເພາະ</string>
-    <string name="source_filters_installers_empty">ຍັງບໍ່ມີການເພີ່ມຕົວຕິດຕັ້ງເທື່ອ</string>
     <string name="source_filters_add">ເພີ່ມຕົວຕິດຕັ້ງ</string>
     <string name="source_filters_add_dialog_hint">ປ້ອນຊື່ແພັກເກດ</string>
     <string name="source_filters_remove">ລຶບຕົວຕິດຕັ້ງອອກ</string>

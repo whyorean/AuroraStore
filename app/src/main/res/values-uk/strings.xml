@@ -148,8 +148,6 @@
     <string name="filter_review_four">Чотири</string>
     <string name="filter_review_five">П’ять</string>
     <string name="filter_review_critical">Критичні</string>
-    <string name="pref_filter_fdroid_title">Фільтрувати застосунки з F-Droid</string>
-    <string name="pref_filter_fdroid_summary">Не перевіряти оновлення для застосунків, встановлених з F-Droid</string>
     <string name="toast_aas_token_failed">Не вдалося створити токен AAS</string>
     <string name="toast_rated_failed">Не вдалося надіслати оцінку</string>
     <string name="toast_rated_success">Оцінено, може знадобитися деякий час для показу</string>
@@ -381,9 +379,7 @@
         <item quantity="many">Виключено %1$d встановлювач (-ів)</item>
         <item quantity="other">Виключено %1$d встановлювач (-ів)</item>
     </plurals>
-    <string name="source_filters_all">Відфільтрувати всі інші встановлювачі</string>
     <string name="source_filters_installers_header">Специфічні встановлювачі</string>
-    <string name="source_filters_installers_empty">Встановлювачі ще не додано</string>
     <string name="source_filters_add">Додати встановлювач</string>
     <string name="source_filters_add_dialog_hint">Уведіть назву пакета</string>
     <string name="source_filters_remove">Вилучити встановлювач</string>

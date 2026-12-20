@@ -79,8 +79,6 @@
     <string name="pref_install_mode_native">原生安裝器（已棄用）</string>
     <string name="pref_install_delete_title">安裝後刪除 APK</string>
     <string name="pref_install_delete_summary">已下載的 APK 將在安裝後立即刪除</string>
-    <string name="pref_filter_fdroid_title">篩選 F-Droid 應用程式</string>
-    <string name="pref_filter_fdroid_summary">不檢查從 F-Droid 安裝的應用程式更新</string>
     <string name="onboarding_permission_installer_desc">允許從 Aurora Store 安裝應用程式</string>
     <string name="onboarding_permission_installer">安裝器權限</string>
     <string name="onboarding_permission_esa_desc">儲存大型應用程式與遊戲的 APK 擴展檔案 (OBBs)。</string>
@@ -421,9 +419,7 @@
         <item quantity="one">%1$d 個安裝程式被排除</item>
         <item quantity="other">%1$d 個安裝程式被排除</item>
     </plurals>
-    <string name="source_filters_all">篩選所有其他安裝程式</string>
     <string name="source_filters_installers_header">特定安裝程式</string>
-    <string name="source_filters_installers_empty">還未添加安裝程式</string>
     <string name="source_filters_add">添加安裝程式</string>
     <string name="source_filters_add_dialog_hint">鍵入包名</string>
     <string name="source_filters_remove">刪除安裝程式</string>

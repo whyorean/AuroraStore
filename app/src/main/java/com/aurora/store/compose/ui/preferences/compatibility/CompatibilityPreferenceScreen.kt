@@ -9,7 +9,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,7 +27,9 @@ import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.aurora.store.R
+import com.aurora.store.compose.composable.ConfirmDialog
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.preview.ThemePreviewProvider
@@ -34,15 +38,25 @@ import com.aurora.store.compose.ui.preferences.SingleChoiceDialog
 import com.aurora.store.util.Preferences
 import com.aurora.store.util.Preferences.PREFERENCE_VENDING_VERSION
 import com.aurora.store.util.save
+import com.aurora.store.viewmodel.preferences.CompatibilityViewModel
 import com.jakewharton.processphoenix.ProcessPhoenix
 
 @Composable
-fun CompatibilityPreferenceScreen(onNavigateTo: (Destination) -> Unit) {
-    ScreenContent(onNavigateTo = onNavigateTo)
+fun CompatibilityPreferenceScreen(
+    onNavigateTo: (Destination) -> Unit,
+    viewModel: CompatibilityViewModel = hiltViewModel()
+) {
+    ScreenContent(
+        onNavigateTo = onNavigateTo,
+        onResetAllSettings = viewModel::resetAllSettings
+    )
 }
 
 @Composable
-private fun ScreenContent(onNavigateTo: (Destination) -> Unit = {}) {
+private fun ScreenContent(
+    onNavigateTo: (Destination) -> Unit = {},
+    onResetAllSettings: () -> Unit = {}
+) {
     val context = LocalContext.current
 
     // These build strings are what Aurora Store sends to Google Play (SpoofProvider): shown here
@@ -60,6 +74,21 @@ private fun ScreenContent(onNavigateTo: (Destination) -> Unit = {}) {
     }
     var showVendingDialog by rememberSaveable { mutableStateOf(false) }
     var showForceRestartDialog by rememberSaveable { mutableStateOf(false) }
+    var showResetDialog by rememberSaveable { mutableStateOf(false) }
+
+    if (showResetDialog) {
+        ConfirmDialog(
+            title = stringResource(R.string.pref_reset_all_title),
+            text = stringResource(R.string.pref_reset_all_message),
+            confirmLabel = stringResource(R.string.action_reset),
+            onConfirm = {
+                showResetDialog = false
+                onResetAllSettings()
+            },
+            onDismiss = { showResetDialog = false },
+            destructive = true
+        )
+    }
 
     if (showForceRestartDialog) {
         ForceRestartDialog(
@@ -108,6 +137,19 @@ private fun ScreenContent(onNavigateTo: (Destination) -> Unit = {}) {
                     modifier = Modifier.clickable { showVendingDialog = true },
                     headlineContent = { Text(stringResource(R.string.pref_vending_version_title)) },
                     supportingContent = { Text(vendingEntries.getOrElse(vendingVersion) { "" }) }
+                )
+            }
+            item { HorizontalDivider() }
+            item {
+                ListItem(
+                    modifier = Modifier.clickable { showResetDialog = true },
+                    headlineContent = {
+                        Text(
+                            text = stringResource(R.string.pref_reset_all),
+                            color = MaterialTheme.colorScheme.error
+                        )
+                    },
+                    supportingContent = { Text(stringResource(R.string.pref_reset_all_summary)) }
                 )
             }
         }

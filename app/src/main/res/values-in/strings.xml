@@ -66,8 +66,6 @@
     <string name="toast_rated_success">Dinilai, mungkin perlu beberapa saat untuk muncul</string>
     <string name="toast_rated_failed">Tidak dapat mengirimkan peringkat</string>
     <string name="toast_aas_token_failed">Tidak dapat membuat Token AAS</string>
-    <string name="pref_filter_fdroid_title">Saring aplikasi F-droid</string>
-    <string name="pref_filter_fdroid_summary">Jangan periksa pembaruan untuk aplikasi yang terpasang dari F-Droid</string>
     <string name="onboarding_permission_installer_desc">Izinkan memasang aplikasi dari Aurora Store</string>
     <string name="onboarding_permission_installer">Perizinan pemasang</string>
     <string name="onboarding_permission_esa_desc">Untuk menyimpan berkas ekspansi APK (OBB) untuk aplikasi &amp; game berukuran besar.</string>
@@ -366,9 +364,7 @@
     <plurals name="pref_source_filters_desc_count">
         <item quantity="other">%1$d penginstal dikecualikan</item>
     </plurals>
-    <string name="source_filters_all">Filter semua penginstal lainnya</string>
     <string name="source_filters_installers_header">Penginstal tertentu</string>
-    <string name="source_filters_installers_empty">Belum ada penginstal yang ditambahkan</string>
     <string name="source_filters_add">Tambahkan penginstal</string>
     <string name="source_filters_add_dialog_hint">Masukkan nama paket</string>
     <string name="source_filters_remove">Hapus penginstal</string>

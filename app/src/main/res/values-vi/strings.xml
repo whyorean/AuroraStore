@@ -89,8 +89,6 @@
     <string name="pref_install_mode_native">Trình cài đặt gốc (Không dùng nữa)</string>
     <string name="pref_install_delete_title">Xóa APK sau khi cài đặt</string>
     <string name="pref_install_delete_summary">APK đã tải xuống sẽ bị xóa ngay sau khi cài đặt</string>
-    <string name="pref_filter_fdroid_title">Lọc ứng dụng F-Droid</string>
-    <string name="pref_filter_fdroid_summary">Không kiểm tra bản cập nhật cho các ứng dụng được cài đặt từ F-Droid</string>
     <string name="onboarding_permission_installer_desc">Cho phép cài đặt các ứng dụng từ Aurora Store</string>
     <string name="onboarding_permission_installer">Quyền của trình cài đặt</string>
     <string name="onboarding_permission_esa_desc">Để lưu tệp mở rộng APK (OBB) cho các ứng dụng và trò chơi lớn.</string>

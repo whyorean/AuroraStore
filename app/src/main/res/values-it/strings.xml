@@ -29,8 +29,6 @@
     <string name="download_cancel_all">Annulla tutti</string>
     <string name="title_apps_games">Le mie app e i miei giochi</string>
     <string name="title_apps">App</string>
-    <string name="pref_filter_fdroid_title">Escludi le app provenienti da F-Droid</string>
-    <string name="pref_filter_fdroid_summary">Non controllare gli aggiornamenti per le app installate da F-Droid</string>
     <string name="onboarding_permission_installer_desc">Consenti l\'installazione di app da Aurora Store</string>
     <string name="installer_status_failure_incompatible">App incompatibile</string>
     <string name="details_think_this_app">Cosa ne pensi di questa app?</string>
@@ -524,9 +522,7 @@
         <item quantity="many">%1$d installatore(i) escluso(i)</item>
         <item quantity="other">%1$d installatore(i) escluso(i)</item>
     </plurals>
-    <string name="source_filters_all">Filtra tutti gli altri installatori</string>
     <string name="source_filters_installers_header">Installatori specifici</string>
-    <string name="source_filters_installers_empty">Nessun installatore aggiunto</string>
     <string name="source_filters_add">Aggiungi un installatore</string>
     <string name="source_filters_add_dialog_hint">Inserisci il nome del pacchetto</string>
     <string name="source_filters_remove">Rimuovi l\'installatore</string>

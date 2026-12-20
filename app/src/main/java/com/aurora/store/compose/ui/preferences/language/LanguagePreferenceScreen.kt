@@ -72,6 +72,7 @@ fun LanguagePreferenceScreen(
     val available by viewModel.available.collectAsStateWithLifecycle()
     val query by viewModel.query.collectAsStateWithLifecycle()
     val primaryChanged by viewModel.primaryChanged.collectAsStateWithLifecycle()
+    val followsSystem by viewModel.followsSystem.collectAsStateWithLifecycle()
 
     val resources = LocalResources.current
     val focusManager = LocalFocusManager.current
@@ -257,6 +258,29 @@ fun LanguagePreferenceScreen(
                             }
                         } else {
                             null
+                        }
+                    )
+                }
+            }
+
+            if (!followsSystem) {
+                item(key = "use-system") {
+                    ListItem(
+                        modifier = Modifier.clickable { viewModel.useSystemLanguage() },
+                        leadingContent = {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_language),
+                                contentDescription = null
+                            )
+                        },
+                        headlineContent = { Text(stringResource(R.string.language_use_system)) },
+                        supportingContent = {
+                            Text(
+                                stringResource(
+                                    R.string.language_use_system_desc,
+                                    viewModel.systemLanguage.displayName
+                                )
+                            )
                         }
                     )
                 }

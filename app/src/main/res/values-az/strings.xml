@@ -58,7 +58,6 @@
     <string name="toast_clipboard_copied">Buferə köçürüldü</string>
     <string name="onboarding_title_permissions">İcazələr</string>
     <string name="onboarding_permission_installer_desc">Aurora Store-dan tətbiqləri quraşdırmağa icazə ver</string>
-    <string name="pref_filter_fdroid_summary">F-Droid-dən quraşdırılan tətbiqlər üçün yeniləmələri yoxlama</string>
     <string name="about_bhim">BHIM - UPI</string>
     <string name="action_export">İxrac et</string>
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
@@ -121,7 +120,6 @@
     <string name="onboarding_permission_esa">Xarici yaddaş girişi</string>
     <string name="onboarding_permission_esa_desc">Böyük tətbiqlər &amp; oyunlar üçün APK genişlətmə faylların (OBB) saxlamaq üçün.</string>
     <string name="onboarding_permission_installer">Quraşdırıcı icazəsi</string>
-    <string name="pref_filter_fdroid_title">F-Droid tətbiqlərini filtrlə</string>
     <string name="pref_install_delete_summary">Yüklənən APK-lar quraşdırıldıqdan sonra dərhal silinəcək</string>
     <string name="pref_install_delete_title">Quraşdırıldıqdan sonra APK-nı silin</string>
     <string name="pref_install_mode_am">AM quraşdırıcısı</string>
@@ -403,9 +401,7 @@
         <item quantity="one">%1$d quraşdırıcı(lar) xaric edilib</item>
         <item quantity="other">%1$d quraşdırıcı(lar) xaric edilib</item>
     </plurals>
-    <string name="source_filters_all">Bütün digər quraşdırıcıları filtrləyin</string>
     <string name="source_filters_installers_header">Xüsusi quraşdırıcılar</string>
-    <string name="source_filters_installers_empty">Hələ quraşdırıcı əlavə edilməyib</string>
     <string name="source_filters_add">Quraşdırıcı əlavə edin</string>
     <string name="source_filters_add_dialog_hint">Paket adını daxil edin</string>
     <string name="source_filters_remove">Quraşdırıcını silin</string>

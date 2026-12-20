@@ -195,8 +195,6 @@
     <string name="onboarding_permission_installer_desc">Dovoli namestitev aplikacij iz trgovine Aurora</string>
     <string name="onboarding_permission_notifications">Obvestila</string>
     <string name="onboarding_permission_notifications_desc">Pošiljanje obvestil o statusu namestitve</string>
-    <string name="pref_filter_fdroid_summary">Ne preveri posodobitev za aplikacije, prenešene ali nameščene iz F-Droid</string>
-    <string name="pref_filter_fdroid_title">Filtrirajte F-Droid aplikacije</string>
     <string name="pref_ui_title">Prilagajanje</string>
     <string name="pref_ui_no_for_you">Strani za vas</string>
     <string name="menu">Meni</string>

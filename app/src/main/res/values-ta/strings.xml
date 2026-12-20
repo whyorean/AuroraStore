@@ -59,7 +59,6 @@
     <string name="device_miui_description">நிறுவல்களை அனுமதிக்க, MIUI மேம்படுத்தல்களை முடக்கவும், இல்லையெனில் நீங்கள் ரூட் அல்லது சேவைகள் நிறுவியை தேர்வு செய்யலாம்.</string>
     <string name="menu_disclaimer">பொறுப்புத்துறப்பு</string>
     <string name="onboarding_permission_esa_desc">பெரிய பயன்பாடுகள் மற்றும் கேம்களுக்கான APK விரிவாக்க கோப்புகளை (OBBS) சேமிக்க.</string>
-    <string name="pref_filter_fdroid_title">F-Droid செயலிகளை வடிகட்டு</string>
     <string name="pref_install_mode_services">அரோரா சேவைகள் (நீக்கப்பட்டது)</string>
     <string name="purchase_no_file">கோப்புகளைப் பெற முடியவில்லை</string>
     <string name="pref_ui_title">தனிப்பயனாக்கம்</string>
@@ -126,7 +125,6 @@
     <string name="onboarding_permission_esa">வெளிப்புற சேமிப்பிட அணுகல்</string>
     <string name="onboarding_permission_installer">நிறுவி அனுமதி</string>
     <string name="onboarding_permission_installer_desc">அரோரா ஸ்டோரிலிருந்து செயலிகள் நிறுவ அனுமதி</string>
-    <string name="pref_filter_fdroid_summary">F-Droid இலிருந்து நிறுவப்பட்ட பயன்பாடுகளுக்கான புதுப்பிப்புகளைச் சரிபார்க்க வேண்டாம்</string>
     <string name="pref_install_delete_summary">பதிவிறக்கம் செய்யப்பட்ட APK கள் நிறுவிய உடனேயே நீக்கப்படும்</string>
     <string name="pref_install_delete_title">APK நிறுவலுக்குப் பின் அழி</string>
     <string name="pref_install_mode_native">சொந்த நிறுவி (நீக்கப்பட்டது)</string>
@@ -384,9 +382,7 @@
         <item quantity="one">%1$d நிறுவி(கள்) விலக்கப்பட்டுள்ளன</item>
         <item quantity="other">%1$d நிறுவி(கள்) விலக்கப்பட்டுள்ளன</item>
     </plurals>
-    <string name="source_filters_all">மற்ற அனைத்து நிறுவிகளையும் வடிகட்டவும்</string>
     <string name="source_filters_installers_header">குறிப்பிட்ட நிறுவிகள்</string>
-    <string name="source_filters_installers_empty">இன்னும் நிறுவிகள் சேர்க்கப்படவில்லை</string>
     <string name="source_filters_add">கூட்டு installer</string>
     <string name="source_filters_add_dialog_hint">Enter தொகுப்பு பெயர்</string>
     <string name="source_filters_remove">நிறுவியை அகற்று</string>

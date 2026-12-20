@@ -43,6 +43,7 @@ import java.util.UUID
 import java.util.concurrent.TimeUnit.HOURS
 import java.util.concurrent.TimeUnit.MINUTES
 import javax.inject.Inject
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.firstOrNull
@@ -51,6 +52,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 private const val TAG = "UpdateHelper"
 
@@ -276,6 +278,24 @@ class UpdateHelper @Inject constructor(
                 ExistingPeriodicWorkPolicy.KEEP,
                 getAutoUpdateWork(context)
             )
+    }
+
+    /**
+     * Rebuilds the periodic check from the current settings, or removes it when [enabled] is
+     * false, and waits until WorkManager has stored that: for a caller that restarts the app next.
+     */
+    suspend fun resetAutomatedCheck(enabled: Boolean) = withContext(Dispatchers.IO) {
+        val workManager = WorkManager.getInstance(context)
+        val operation = if (enabled) {
+            workManager.enqueueUniquePeriodicWork(
+                UPDATE_WORKER,
+                ExistingPeriodicWorkPolicy.CANCEL_AND_REENQUEUE,
+                getAutoUpdateWork(context)
+            )
+        } else {
+            workManager.cancelUniqueWork(UPDATE_WORKER)
+        }
+        operation.result.get()
     }
 
     /**

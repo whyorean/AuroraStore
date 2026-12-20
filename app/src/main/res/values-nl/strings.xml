@@ -50,8 +50,6 @@
     <string name="pref_install_mode_native">Oorspronkelijke installatie (Verouderd)</string>
     <string name="pref_install_delete_title">Verwijder APK na installatie</string>
     <string name="pref_install_delete_summary">Gedownloade APK\'s zullen onmiddellijk worden verwijderd na installatie</string>
-    <string name="pref_filter_fdroid_title">F-Droid-apps filteren</string>
-    <string name="pref_filter_fdroid_summary">Niet op updates controleren voor apps geïnstalleerd van F-Droid</string>
     <string name="onboarding_permission_installer_desc">Sta installeren van apps met Aurora Store toe</string>
     <string name="onboarding_permission_installer">Installatierecht</string>
     <string name="onboarding_permission_esa_desc">Voor het opslaan van APK-extensiebestanden (OBB\'s) voor grote apps en spellen</string>
@@ -398,9 +396,7 @@
         <item quantity="one">%1$d installatiemethode(s) uitgesloten</item>
         <item quantity="other">%1$d installatiemethode(s) uitgesloten</item>
     </plurals>
-    <string name="source_filters_all">Filter alle andere installatiemethodes</string>
     <string name="source_filters_installers_header">Specifieke installatiemethodes</string>
-    <string name="source_filters_installers_empty">Er zijn nog geen installatiemethodes toegevoegd</string>
     <string name="source_filters_add">Installatiemethode toevoegen</string>
     <string name="source_filters_add_dialog_hint">Voer pakketnaam in</string>
     <string name="source_filters_remove">Installatiemethode verwijderen</string>

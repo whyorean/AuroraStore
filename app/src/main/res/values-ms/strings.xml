@@ -150,8 +150,6 @@
     <string name="notification_channel_export">Pemberitahuan eksport apl</string>
     <string name="notification_channel_install">Pemberitahuan pemasangan</string>
     <string name="notification_channel_downloads">Pemberitahuan muat turun</string>
-    <string name="pref_filter_fdroid_summary">Jangan periksa kemas kini untuk apl yang dipasang daripada F-Droid</string>
-    <string name="pref_filter_fdroid_title">Tapis apl F-Droid</string>
     <string name="pref_install_delete_summary">APK yang dimuat turun akan segera dipadam setelah dipasang</string>
     <string name="pref_install_delete_title">Padam APK selepas dipasang</string>
     <string name="pref_install_mode_am">Pemasang AM</string>
@@ -178,9 +176,7 @@
     <plurals name="pref_source_filters_desc_count">
         <item quantity="other">%1$d pemasang dikecualikan</item>
     </plurals>
-    <string name="source_filters_all">Tapis semua pemasang lain</string>
     <string name="source_filters_installers_header">Pemasang spesifik</string>
-    <string name="source_filters_installers_empty">Tiada pemasang ditambah</string>
     <string name="source_filters_add">Tambah pemasang</string>
     <string name="source_filters_add_dialog_hint">Masukkan nama pakej</string>
     <string name="source_filters_remove">Alih keluar pemasang</string>

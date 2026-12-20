@@ -92,8 +92,6 @@
     <string name="pref_install_mode_native">Instalator natywny (przestarzały)</string>
     <string name="pref_install_delete_title">Usuń APK po zainstalowaniu</string>
     <string name="pref_install_delete_summary">Pobrany plik APKs zostanie usunięty zaraz po zakończonej instalacji</string>
-    <string name="pref_filter_fdroid_title">Filtruj aplikacje F-Droid</string>
-    <string name="pref_filter_fdroid_summary">Nie sprawdzaj aktualizacji dla aplikacji zainstalowanych z F-Droid</string>
     <string name="title_installation">Instalacja</string>
     <string name="pref_ui_title">Dostosowywanie</string>
     <string name="onboarding_permission_installer_desc">Zezwól na instalację aplikacji z Aurora Store</string>
@@ -407,8 +405,6 @@
     <string name="pref_source_filters_title">Filtruj aplikacje z innych źródeł</string>
     <string name="pref_source_filters_desc_all">Pomiń aplikacje, które nie zostały zainstalowane przez Aurora Store</string>
     <string name="pref_source_filters_desc_none">Nie wykluczono żadnych instalatorów</string>
-    <string name="source_filters_all">Filtruj wszystkie pozostałe instalatory</string>
-    <string name="source_filters_installers_empty">Nie dodano jeszcze żadnych instalatorów</string>
     <string name="source_filters_add">Dodaj instalator</string>
     <string name="source_filters_add_dialog_hint">Wpisz nazwę pakietu</string>
     <string name="source_filters_remove">Usuń instalator</string>

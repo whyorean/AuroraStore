@@ -115,8 +115,6 @@
     <string name="onboarding_permission_esa_desc">Për ruajtje kartelash zgjerimi APK (OBBs) për aplikacione &amp; lojëra të mëdha.</string>
     <string name="onboarding_permission_installer">Leje instaluesi</string>
     <string name="onboarding_permission_installer_desc">Lejo instalim aplikacionesh prej Shitores Aurora</string>
-    <string name="pref_filter_fdroid_summary">Mos kontrollo për përditësime për aplikacione të instaluar nga F-Droid</string>
-    <string name="pref_filter_fdroid_title">Filtro aplikacione F-Droid</string>
     <string name="pref_install_delete_summary">APK-të e shkarkuara do të fshihen menjëherë pas instalimit</string>
     <string name="pref_install_delete_title">Fshije APK-në pas instalimit</string>
     <string name="pref_install_mode_native">Instalues i vetë sistemit (Nxjerrë nga përdorimi)</string>
@@ -366,9 +364,7 @@
         <item quantity="one">U përjashtua %1$d instalues()</item>
         <item quantity="other">U përjashtua %1$d instalues()</item>
     </plurals>
-    <string name="source_filters_all">Filtro krejt instaluesit e tjerë</string>
     <string name="source_filters_installers_header">Instalues specifikë</string>
-    <string name="source_filters_installers_empty">Ende pa instalues të shtuar</string>
     <string name="source_filters_add">Shtoni instalues</string>
     <string name="source_filters_add_dialog_hint">Jepni emër pakete</string>
     <string name="source_filters_remove">Hiqe instaluesin</string>

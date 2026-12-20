@@ -193,8 +193,6 @@
     <string name="notification_channel_export">Notìfica de esportatzione de sas aplicatziones</string>
     <string name="notification_channel_install">Notìfica de installatzione</string>
     <string name="notification_channel_downloads">Notìfica de iscarrigamentu</string>
-    <string name="pref_filter_fdroid_summary">Non chirches agiornamentos pro sas aplicatziones installadas dae F-Droid</string>
-    <string name="pref_filter_fdroid_title">Filtra sas aplicatziones de F-Droid</string>
     <string name="pref_install_delete_summary">Sos APK iscarrigados ant a èssere iscantzellados deretu a pustis de s\'installatzione</string>
     <string name="pref_install_delete_title">Iscantzella sos apk a pustis de s\'installatzione</string>
     <string name="pref_install_mode_am">Installadore AM.</string>
@@ -224,9 +222,7 @@
         <item quantity="one">%1$d installadore(s) escluidu(os)</item>
         <item quantity="other">%1$d installadore(s) escluidu(os)</item>
     </plurals>
-    <string name="source_filters_all">Filtra totu sos àteros installadores</string>
     <string name="source_filters_installers_header">Installadores ispetzìficos</string>
-    <string name="source_filters_installers_empty">Perunu installadore annantu ancora</string>
     <string name="source_filters_add">Annanghe un\'installadore</string>
     <string name="source_filters_add_dialog_hint">Inserta su nùmene de su pachete</string>
     <string name="source_filters_remove">Boga s\'installadore</string>

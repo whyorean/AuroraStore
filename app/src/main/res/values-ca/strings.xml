@@ -117,8 +117,6 @@
     <string name="pref_install_mode_root">Instal·lador root</string>
     <string name="onboarding_permission_installer">Permís de l\'instal·lador</string>
     <string name="onboarding_permission_installer_desc">Permet instal·lar aplicacions des d\'Aurora Store</string>
-    <string name="pref_filter_fdroid_summary">No comproves actualitzacions per a les aplicacions F-Droid</string>
-    <string name="pref_filter_fdroid_title">Filtra les aplicacions de F-Droid</string>
     <string name="pref_install_delete_summary">Les APKs baixades es suprimiran després d\'instal·lar</string>
     <string name="pref_install_delete_title">Elimina l\'APK després de la instal·lació</string>
     <string name="pref_install_mode_am">Instal·lador GA</string>
@@ -427,9 +425,7 @@
         <item quantity="many">%1$d instal·ladors exclosos</item>
         <item quantity="other">%1$d instal·ladors exclosos</item>
     </plurals>
-    <string name="source_filters_all">Filtra tots els altres instal·ladors</string>
     <string name="source_filters_installers_header">Instal·ladors específics</string>
-    <string name="source_filters_installers_empty">Encara no s\'ha afegit cap instal·lador</string>
     <string name="source_filters_add">Afegeix instal·lador</string>
     <string name="source_filters_add_dialog_hint">Introdueix el nom del paquet</string>
     <string name="source_filters_remove">Elimina instal·lador</string>

@@ -163,7 +163,6 @@
     <string name="pref_install_mode_services">Aurora pakalpojumi (novecojuši)</string>
     <string name="details_dependencies">Atkarības</string>
     <string name="details_beta_delay">Pieteikšanās var aizņemt kādu laiku, stāvokli var pārbaudīt vēlāk.</string>
-    <string name="pref_filter_fdroid_summary">Nepārbaudīt atjauninājumus lietotnēm, kuras ir uzstādītas no F-Droid</string>
     <string name="details_beta_description">Būs pieejamas jaunas iespējas un nepilnības pirms laišanas klajā. Atgriezeniskās saites sniegšana izstrādātājiem palīdzēs viņiem veikt uzlabojumus.</string>
     <string name="details_gsf_dependent">Nepieciešams GSF</string>
     <string name="download_eta_hrs">Atlicis %1$dh %2$dm %3$ds</string>
@@ -185,7 +184,6 @@
     </plurals>
     <string name="onboarding_permission_esa_desc">Lai saglabātu APK paplašināšanas datnes (OBB) lielām lietotnēm un spēlēm.</string>
     <string name="onboarding_permission_notifications">Paziņojumi</string>
-    <string name="pref_filter_fdroid_title">Atsijāt F-Droid lietotnes</string>
     <string name="toast_aas_token_failed">Nebija iespējams izveidot AAS piekļuves pilnvaru</string>
     <string name="toast_import_success">Ierīces uzstādījumi ir ievietoti</string>
     <string name="toast_import_failed">Nebija iespējams ievietot ierīces uzstādījumus</string>
@@ -371,7 +369,6 @@
         <item quantity="one">%1$d uzstādītājs(i) nav iekļauts(i)</item>
         <item quantity="other">%1$d uzstādītājs(i) nav iekļauts(i)</item>
     </plurals>
-    <string name="source_filters_all">Atsijāt visus citus uzstādītājus</string>
     <string name="download_failed_storage">Nav pietiekami daudz vietas krātuvē, lai lejupielādētu šo lietotni</string>
     <string name="app_lock_title">Lietotnes aizslēgšana</string>
     <string name="app_lock_summary">Pieprasīt biometriju vai ekrāna aizslēgšanas autentificēšanos, lai atvērtu Aurora Store.</string>
@@ -446,7 +443,6 @@
     <string name="pref_updates_check_frequency_24h">Ik pēc 24 stundām</string>
     <string name="pref_ui_dynamic_color">Pielāgojošas krāsas</string>
     <string name="pref_ui_dynamic_color_desc">Izmantot krāsas no ekrāntapetes. Izslēgt, lai izmantotu Aurora zīmola paleti.</string>
-    <string name="source_filters_installers_empty">Vēl nav pievienots neviens uzstādītājs</string>
     <string name="account_switching">Maina kontu…</string>
     <string name="manual_download_lookup">Skatīt pieejamās lejupielādējamās versijas</string>
     <string name="exodus_latest">Jaunākais</string>

@@ -31,7 +31,6 @@
     <string name="installer_status_failure_blocked">Inštalácia bola zablokovaná</string>
     <string name="installer_status_failure_session">Nepodarilo sa vytvoriť reláciu</string>
     <string name="device_miui_description">Prosím zakážte optimalizáciu MIUI, aby ste umožnili inštalácie, v opačnom prípade si môžete vybrať inštalačný program Root alebo Services.</string>
-    <string name="pref_filter_fdroid_summary">Nekontrolovať F-Droid aplikácie z nainštalovaných aplikácií</string>
     <string name="pref_install_mode_am">AM inštalátor</string>
     <string name="pref_vending_version_title">Google obchod verzia</string>
     <string name="pref_ui_no_for_you_desc">Zobraziť stránky pre vás na domovskej obrazovke</string>
@@ -125,7 +124,6 @@
     <string name="onboarding_permission_select">Aurora Store vyžaduje nasledujúce povolenia</string>
     <string name="onboarding_title_welcome">Vitajte</string>
     <string name="onboarding_permission_esa_desc">Uloženie súborov rozšírenia APK (OBB) pre veľké aplikácie a hry.</string>
-    <string name="pref_filter_fdroid_title">Filtrovať aplikácie F-Droid</string>
     <string name="pref_install_mode_native">Natívny inštalátor (zastarané)</string>
     <string name="pref_install_mode_root">Root inštalátor</string>
     <string name="pref_install_mode_services">Aurora Služby (zastarané)</string>
@@ -394,9 +392,7 @@
         <item quantity="many">%1$d inštalátorov bolo vylúčených</item>
         <item quantity="other">%1$d inštalátorov bolo vylúčených</item>
     </plurals>
-    <string name="source_filters_all">Filtrovať všetky ostatné inštalačné programy</string>
     <string name="source_filters_installers_header">Špecifické inštalačné subory</string>
-    <string name="source_filters_installers_empty">Zatiaľ neboli pridané žiadne inštalačné subory</string>
     <string name="source_filters_add">Pridať inštalačný subor</string>
     <string name="source_filters_add_dialog_hint">Zadajte názov balíka</string>
     <string name="source_filters_remove">Odstrániť inštalačný program</string>

@@ -165,8 +165,6 @@
     <string name="onboarding_permission_installer_legacy_desc">نامعلوم ذرائع سے ایپس کی تنصیب کی اجازت دیں</string>
     <string name="onboarding_permission_notifications">اطلاعات</string>
     <string name="onboarding_permission_notifications_desc">تنصیبات کی حیثیت سے متعلق اطلاعات بھیجیں</string>
-    <string name="pref_filter_fdroid_summary">ایف ڈروڈ سے ڈاؤن لوڈ یا انسٹال کردہ ایپس کے لئے اپ ڈیٹس چیک نہ کریں</string>
-    <string name="pref_filter_fdroid_title">فلٹر ایف ڈروڈ ایپس</string>
     <string name="pref_install_delete_summary">ڈاؤن لوڈ کردہ APKs انسٹالیشن کے فورا. بعد حذف کردیئے جائیں گے</string>
     <string name="pref_install_delete_title">APK پوسٹ انسٹال کو حذف کریں</string>
     <string name="pref_install_mode_am">AM انسٹالر</string>

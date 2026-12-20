@@ -125,8 +125,6 @@
     <string name="pref_install_mode_native">Системный установщик (Устарел)</string>
     <string name="pref_install_delete_title">Удалить APK-файлы после установки</string>
     <string name="pref_install_delete_summary">Загруженные APK-файлы будут удаляться сразу после установки</string>
-    <string name="pref_filter_fdroid_title">Фильтр приложений F-Droid</string>
-    <string name="pref_filter_fdroid_summary">Не проверять обновления для приложений установленных из F-Droid</string>
     <string name="onboarding_permission_installer_desc">Разрешить установку приложений из Aurora Store</string>
     <string name="onboarding_permission_installer">Разрешения установщика</string>
     <string name="onboarding_permission_esa_desc">Для сохранения файлов с расширением APK (OBB) для больших приложений и игр.</string>
@@ -394,9 +392,7 @@
         <item quantity="many">%1$d установщик(а) исключены</item>
         <item quantity="other">%1$d установщик(а) исключены</item>
     </plurals>
-    <string name="source_filters_all">Фильтровать все прочие установщики</string>
     <string name="source_filters_installers_header">Определенные установщики</string>
-    <string name="source_filters_installers_empty">Ни один установщик пока не добавлен</string>
     <string name="source_filters_add">Добавить установщик</string>
     <string name="source_filters_add_dialog_hint">Введите имя пакета</string>
     <string name="source_filters_remove">Удалить установщик</string>

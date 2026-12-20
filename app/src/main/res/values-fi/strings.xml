@@ -42,8 +42,6 @@
     <string name="menu_terms">Käyttöehdot</string>
     <string name="menu_license">Lisenssi</string>
     <string name="onboarding_title_welcome">Tervetuloa</string>
-    <string name="pref_filter_fdroid_summary">Älä tarkista päivityksiä F-Droid:sta asennetuille sovelluksille</string>
-    <string name="pref_filter_fdroid_title">Suodata F-Droid-sovellukset</string>
     <string name="pref_ui_no_for_you">Sinulle-sivut</string>
     <string name="purchase_no_file">Tiedostoja ei voitu hakea</string>
     <string name="tab_for_you">Sinulle</string>
@@ -415,9 +413,7 @@
         <item quantity="one">%1$d asennusohjelma(t) suljettu pois</item>
         <item quantity="other">%1$d asennusohjelma(t) suljettu pois</item>
     </plurals>
-    <string name="source_filters_all">Suodata kaikki muut asennusohjelmat</string>
     <string name="source_filters_installers_header">Tietyt asennusohjelmat</string>
-    <string name="source_filters_installers_empty">Ei vielä lisättyjä asennusohjelmia</string>
     <string name="source_filters_add">Lisää asennusohjelma</string>
     <string name="source_filters_add_dialog_hint">Syötä paketin nimi</string>
     <string name="source_filters_remove">Poista asennusohjelma</string>

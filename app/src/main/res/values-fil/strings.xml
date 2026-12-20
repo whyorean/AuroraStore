@@ -191,8 +191,6 @@
     <string name="notification_channel_export">Export notification ng app</string>
     <string name="notification_channel_install">Notification ng install</string>
     <string name="notification_channel_downloads">Notification ng downloads</string>
-    <string name="pref_filter_fdroid_summary">Wag tumingin ng updates ng apps na galing sa F-Droid</string>
-    <string name="pref_filter_fdroid_title">I-filter ang F-Droid na apps</string>
     <string name="pref_install_delete_summary">Ang mga na-download na APK ay matatanggal ng kaagad-agadan pagkatapos mag-install</string>
     <string name="pref_install_delete_title">I-delete ang APK pagkatapos</string>
     <string name="pref_install_mode_am">Installer ng AM</string>
@@ -222,9 +220,7 @@
         <item quantity="one">%1$d installer(s) na binaliwala</item>
         <item quantity="other">%1$d installer(s) na binaliwala</item>
     </plurals>
-    <string name="source_filters_all">I-filter lahat ng ibang installer</string>
     <string name="source_filters_installers_header">Mga tiyak na installer</string>
-    <string name="source_filters_installers_empty">Walang installer ay nalagay</string>
     <string name="source_filters_add">Maglagay ng installer</string>
     <string name="source_filters_add_dialog_hint">Maglagay ng package name</string>
     <string name="source_filters_remove">Tanggaling ang installer</string>

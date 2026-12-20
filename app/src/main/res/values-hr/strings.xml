@@ -88,8 +88,6 @@
     <string name="pref_install_mode_native">Izvorna instalacija (zastarjelo)</string>
     <string name="pref_install_delete_title">Izbriši APK datoteke nakon instaliranja</string>
     <string name="pref_install_delete_summary">Preuzete APK datoteke će se izbrisati odmah nakon instalacije</string>
-    <string name="pref_filter_fdroid_title">Filtriraj F-Droid aplikacije</string>
-    <string name="pref_filter_fdroid_summary">Ne provjeravaj ažuriranja za aplikacije instalirane s F-Droida</string>
     <string name="onboarding_permission_installer_desc">Dozvoli instaliranje aplikacija iz Aurora Store</string>
     <string name="onboarding_permission_installer">Dozvola programa za instalaciju</string>
     <string name="onboarding_permission_esa_desc">Za spremanje APK proširenih datoteka (OBB) za veće aplikacije i igre.</string>

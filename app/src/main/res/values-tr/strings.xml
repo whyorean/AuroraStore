@@ -57,8 +57,6 @@
     <string name="pref_install_mode_native">Yerel kurucu (Kullanılmıyor)</string>
     <string name="pref_install_delete_title">Kurduktan sonra APK\'yi sil</string>
     <string name="pref_install_delete_summary">İndirilen APK\'lar kurulumdan hemen sonra silinecek</string>
-    <string name="pref_filter_fdroid_title">F-Droid uygulamalarını süz</string>
-    <string name="pref_filter_fdroid_summary">F-Droid\'den kurulan uygulamaların güncellemelerini denetleme</string>
     <string name="onboarding_permission_installer_desc">Aurora Store\'dan uygulama kurmaya izin ver</string>
     <string name="onboarding_permission_installer">Kurucu izni</string>
     <string name="onboarding_permission_esa_desc">Büyük uygulamalar ve oyunlar için APK genişletme dosyalarını (OBB\'ler) kaydetmek için.</string>
@@ -384,9 +382,7 @@
         <item quantity="one">%1$d kurucu dışlandı</item>
         <item quantity="other">%1$d kurucu dışlandı</item>
     </plurals>
-    <string name="source_filters_all">Diğer tüm kurucuları süz</string>
     <string name="source_filters_installers_header">Belirli kurucular</string>
-    <string name="source_filters_installers_empty">Henüz kurucu eklenmedi</string>
     <string name="source_filters_add">Kurucu ekle</string>
     <string name="source_filters_add_dialog_hint">Paket adı gir</string>
     <string name="source_filters_remove">Kurucu kaldır</string>
