@@ -14,8 +14,11 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -52,6 +55,8 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
@@ -82,6 +87,7 @@ import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.ScrollHint
 import com.aurora.store.compose.composable.SectionHeader
 import com.aurora.store.compose.composable.ShimmerCarouselSection
+import com.aurora.store.compose.composable.StaticChip
 import com.aurora.store.compose.composable.StreamCarousel
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.TrackerUpdateWarningDialog
@@ -142,6 +148,7 @@ import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_WARN_TRACKERS
 import com.aurora.store.util.ShortcutManagerUtil
 import com.aurora.store.util.StorageUtil
 import com.aurora.store.viewmodel.details.AppDetailsViewModel
+import com.aurora.store.viewmodel.details.PermissionViewModel
 import com.jakewharton.processphoenix.ProcessPhoenix
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -240,8 +247,20 @@ fun AppDetailsScreen(
 
             else -> {
                 val loadedApp = app!!
+                // The permissions pane's own view model (same key, same owner), made as the page
+                // shows: the Permissions row names the sensitive groups it works out
+                val permissionViewModel: PermissionViewModel = hiltViewModel(
+                    key = "$packageName/permission",
+                    creationCallback = { factory: PermissionViewModel.Factory ->
+                        factory.create(loadedApp.packageName, loadedApp.permissions)
+                    }
+                )
+                val permissionGroups by permissionViewModel.groups.collectAsStateWithLifecycle()
                 ScreenContentApp(
                     app = loadedApp,
+                    sensitivePermissionGroups = remember(permissionGroups) {
+                        permissionGroups.filter { it.sensitive }.map { it.label }.distinct()
+                    },
                     featuredReviews = featuredReviews,
                     userReview = remember(userReview) { userReview?.toReview() },
                     reviewBusy = reviewBusy,
@@ -368,6 +387,7 @@ private fun ScreenContentError(message: String? = null, onRetry: (() -> Unit)? =
 @Composable
 private fun ScreenContentApp(
     app: App,
+    sensitivePermissionGroups: List<String> = emptyList(),
     featuredReviews: List<Review> = emptyList(),
     userReview: Review? = null,
     reviewBusy: Boolean = false,
@@ -916,23 +936,28 @@ private fun ScreenContentApp(
                     }
 
                     item {
-                        SectionHeader(
-                            title = stringResource(R.string.details_permission),
-                            subtitle = if (app.permissions.isNotEmpty()) {
-                                pluralStringResource(
-                                    R.plurals.permissions_requested,
-                                    app.permissions.size,
-                                    app.permissions.size
-                                )
-                            } else {
-                                stringResource(R.string.details_no_permission)
-                            },
-                            onClick = if (app.permissions.isNotEmpty()) {
-                                { showExtraPane(ExtraScreen.Permission) }
-                            } else {
-                                null
+                        Column {
+                            SectionHeader(
+                                title = stringResource(R.string.details_permission),
+                                subtitle = if (app.permissions.isNotEmpty()) {
+                                    pluralStringResource(
+                                        R.plurals.permissions_requested,
+                                        app.permissions.size,
+                                        app.permissions.size
+                                    )
+                                } else {
+                                    stringResource(R.string.details_no_permission)
+                                },
+                                onClick = if (app.permissions.isNotEmpty()) {
+                                    { showExtraPane(ExtraScreen.Permission) }
+                                } else {
+                                    null
+                                }
+                            )
+                            if (sensitivePermissionGroups.isNotEmpty()) {
+                                SensitivePermissionChips(groups = sensitivePermissionGroups)
                             }
-                        )
+                        }
                     }
 
                     item {
@@ -1094,6 +1119,21 @@ private fun ScreenContentApp(
             }
         }
     )
+}
+
+@Composable
+private fun SensitivePermissionChips(groups: List<String>) {
+    val description = stringResource(R.string.permission_sensitive_title, groups.joinToString(", "))
+    FlowRow(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = dimensionResource(R.dimen.spacing_medium))
+            .clearAndSetSemantics { contentDescription = description },
+        horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_xsmall)),
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_xsmall))
+    ) {
+        groups.forEach { group -> StaticChip(label = group) }
+    }
 }
 
 /**

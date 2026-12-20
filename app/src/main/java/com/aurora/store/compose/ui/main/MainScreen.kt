@@ -22,11 +22,7 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -46,7 +42,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
 import androidx.core.content.getSystemService
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -61,6 +56,7 @@ import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.TrackerUpdateWarningDialog
 import com.aurora.store.compose.composable.badgeText
 import com.aurora.store.compose.composable.collapsingBar
+import com.aurora.store.compose.composable.maxContentWidth
 import com.aurora.store.compose.composable.rememberShortWindowBarBehavior
 import com.aurora.store.compose.composition.LocalMessenger
 import com.aurora.store.compose.composition.LocalNetworkStatus
@@ -105,7 +101,7 @@ private val obbPermissions = setOf(
     PermissionType.EXTERNAL_STORAGE
 )
 
-private enum class MainTab(
+internal enum class MainTab(
     @StringRes val labelRes: Int,
     @DrawableRes val iconRes: Int
 ) {
@@ -389,7 +385,17 @@ fun MainScreen(
     }
 
     val barBehavior = rememberShortWindowBarBehavior()
-    Scaffold(
+    MainScaffold(
+        selectedTab = pagerState.currentPage,
+        updateCount = updateCount,
+        onTabClick = { index ->
+            if (pagerState.currentPage == index) {
+                scrollToTop.getValue(MainTab.entries[index]).tryEmit(Unit)
+            } else {
+                coroutineScope.launch { pagerState.animateScrollToPage(index) }
+            }
+        },
+        onSearchClick = { onNavigateTo(Destination.Search) },
         modifier = Modifier.collapsingBar(barBehavior),
         topBar = {
             TopAppBar(
@@ -463,62 +469,7 @@ fun MainScreen(
                 }
             )
         },
-        snackbarHost = { MessengerHost() },
-        floatingActionButton = {
-            FloatingActionButton(onClick = { onNavigateTo(Destination.Search) }) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_round_search),
-                    contentDescription = stringResource(R.string.action_search)
-                )
-            }
-        },
-        bottomBar = {
-            NavigationBar {
-                MainTab.entries.forEachIndexed { index, tab ->
-                    NavigationBarItem(
-                        selected = pagerState.currentPage == index,
-                        onClick = {
-                            if (pagerState.currentPage == index) {
-                                scrollToTop.getValue(tab).tryEmit(Unit)
-                            } else {
-                                coroutineScope.launch { pagerState.animateScrollToPage(index) }
-                            }
-                        },
-                        icon = {
-                            if (tab == MainTab.UPDATES && updateCount > 0) {
-                                val badgeLabel = pluralStringResource(
-                                    R.plurals.notification_updates_available,
-                                    updateCount,
-                                    updateCount
-                                )
-                                BadgedBox(
-                                    badge = {
-                                        Badge(
-                                            modifier = Modifier.clearAndSetSemantics {
-                                                contentDescription = badgeLabel
-                                            }
-                                        ) {
-                                            Text(badgeText(updateCount))
-                                        }
-                                    }
-                                ) {
-                                    Icon(
-                                        painter = painterResource(tab.iconRes),
-                                        contentDescription = null
-                                    )
-                                }
-                            } else {
-                                Icon(
-                                    painter = painterResource(tab.iconRes),
-                                    contentDescription = null
-                                )
-                            }
-                        },
-                        label = { Text(stringResource(tab.labelRes)) }
-                    )
-                }
-            }
-        }
+        snackbarHost = { MessengerHost() }
     ) { paddingValues ->
         Column(
             modifier = Modifier
@@ -544,6 +495,7 @@ fun MainScreen(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
+                        .maxContentWidth()
                         .then(
                             if (page == pagerState.currentPage) Modifier else Modifier.hiddenTab()
                         )

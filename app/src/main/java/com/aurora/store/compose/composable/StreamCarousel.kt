@@ -5,20 +5,30 @@
 
 package com.aurora.store.compose.composable
 
+import androidx.compose.foundation.gestures.animateScrollBy
+import androidx.compose.foundation.hoverable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
@@ -34,8 +44,10 @@ import com.aurora.store.compose.composable.app.AppListItem
 import com.aurora.store.compose.composable.app.LargeAppListItem
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.launch
 
 private const val LOAD_MORE_THRESHOLD = 2
+private const val ROW_PAGE_FRACTION = 0.8f
 
 @Composable
 fun StreamCarousel(
@@ -169,22 +181,68 @@ internal fun ClusterRow(
         if (reachedEnd && cluster.hasNext()) onClusterScrolled(cluster)
     }
 
-    LazyRow(
-        state = rowState,
-        contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.spacing_small)),
-        horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
-    ) {
-        itemsIndexed(
-            items = cluster.apps.distinctBy { it.packageName },
-            key = { _, app -> app.packageName }
-        ) { _, app ->
-            AppListItem(
-                app = app,
-                onClick = { onAppClick(app) }
+    val hoverSource = remember { MutableInteractionSource() }
+    val hovered by hoverSource.collectIsHoveredAsState()
+
+    Box(modifier = Modifier.hoverable(hoverSource)) {
+        LazyRow(
+            state = rowState,
+            contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.spacing_small)),
+            horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
+        ) {
+            itemsIndexed(
+                items = cluster.apps.distinctBy { it.packageName },
+                key = { _, app -> app.packageName }
+            ) { _, app ->
+                AppListItem(
+                    app = app,
+                    onClick = { onAppClick(app) }
+                )
+            }
+            if (cluster.hasNext()) {
+                item(key = "shimmer_${cluster.id}") { ShimmerAppListItem() }
+            }
+        }
+
+        if (hovered) {
+            RowPageButton(
+                modifier = Modifier.align(Alignment.CenterStart),
+                state = rowState,
+                forward = false
+            )
+            RowPageButton(
+                modifier = Modifier.align(Alignment.CenterEnd),
+                state = rowState,
+                forward = true
             )
         }
-        if (cluster.hasNext()) {
-            item(key = "shimmer_${cluster.id}") { ShimmerAppListItem() }
+    }
+}
+
+@Composable
+private fun RowPageButton(state: LazyListState, forward: Boolean, modifier: Modifier = Modifier) {
+    val canScroll = if (forward) state.canScrollForward else state.canScrollBackward
+    if (!canScroll) return
+
+    val coroutineScope = rememberCoroutineScope()
+    val label = stringResource(
+        if (forward) R.string.carousel_scroll_forward else R.string.carousel_scroll_back
+    )
+    Box(modifier = modifier.padding(horizontal = dimensionResource(R.dimen.spacing_xsmall))) {
+        WithTooltip(label = label) {
+            FilledTonalIconButton(
+                onClick = {
+                    val step = state.layoutInfo.viewportSize.width * ROW_PAGE_FRACTION
+                    coroutineScope.launch { state.animateScrollBy(if (forward) step else -step) }
+                }
+            ) {
+                Icon(
+                    painter = painterResource(
+                        if (forward) R.drawable.ic_arrow_right else R.drawable.ic_arrow_left
+                    ),
+                    contentDescription = label
+                )
+            }
         }
     }
 }

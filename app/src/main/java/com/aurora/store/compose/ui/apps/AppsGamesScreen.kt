@@ -26,6 +26,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.aurora.gplayapi.api.TopChartType
 import com.aurora.gplayapi.model.ContentType
 import com.aurora.store.R
+import com.aurora.store.compose.composable.pagerSwipes
+import com.aurora.store.compose.composable.rememberPagerSwipes
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.util.Preferences
 import com.aurora.store.viewmodel.category.CategoryViewModel
@@ -89,8 +91,12 @@ fun AppsGamesScreen(
             }
         }
 
+        // The pager's own swipe is off: it would carry a swipe past a carousel's end onto the next
+        // tab. Swipes that start off a carousel move between tabs.
         HorizontalPager(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .fillMaxSize()
+                .pagerSwipes(rememberPagerSwipes(pagerState)),
             state = pagerState,
             verticalAlignment = Alignment.Top,
             userScrollEnabled = false

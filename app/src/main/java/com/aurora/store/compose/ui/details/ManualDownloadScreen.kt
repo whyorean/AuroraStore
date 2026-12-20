@@ -6,15 +6,13 @@
 
 package com.aurora.store.compose.ui.details
 
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.LocalActivity
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
@@ -23,7 +21,6 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ContainedLoadingIndicator
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
@@ -38,12 +35,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.KeyboardType
@@ -61,10 +62,12 @@ import com.aurora.extensions.isWindowCompact
 import com.aurora.gplayapi.model.App
 import com.aurora.store.R
 import com.aurora.store.compose.composable.ConfirmDialog
+import com.aurora.store.compose.composable.DisclosureRow
 import com.aurora.store.compose.composable.Info
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
+import com.aurora.store.compose.ui.details.composable.progressActionLabel
 import com.aurora.store.compose.ui.sheets.VersionPickerSheet
 import com.aurora.store.compose.ui.sheets.title
 import com.aurora.store.data.model.AppState
@@ -122,7 +125,6 @@ private fun ScreenContent(
     onRequestInstall: (versionCode: Long) -> Unit = {},
     windowAdaptiveInfo: WindowAdaptiveInfo = currentWindowAdaptiveInfoV2()
 ) {
-    val activity = LocalActivity.current as? ComponentActivity
     var rejectedInput by remember { mutableStateOf(false) }
 
     val focusManager = LocalFocusManager.current
@@ -132,6 +134,7 @@ private fun ScreenContent(
     }
 
     var showVersionPicker by rememberSaveable { mutableStateOf(false) }
+    var showAdvanced by rememberSaveable { mutableStateOf(false) }
     var pickedVersion by remember { mutableStateOf<VersionEntry?>(null) }
 
     if (showVersionPicker) {
@@ -187,36 +190,76 @@ private fun ScreenContent(
             )
         }
     ) { paddingValues ->
-        BoxWithConstraints(
+        Column(
             modifier = Modifier
                 .padding(paddingValues)
                 .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(dimensionResource(R.dimen.spacing_medium)),
+            verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium))
         ) {
-            Column(
-                modifier = Modifier
-                    .verticalScroll(rememberScrollState())
-                    .heightIn(min = maxHeight)
-                    .fillMaxWidth()
-                    .padding(dimensionResource(R.dimen.spacing_medium)),
-                verticalArrangement = Arrangement.SpaceBetween
+            Info(
+                painter = painterResource(R.drawable.ic_download_manager),
+                title = AnnotatedString(text = stringResource(R.string.manual_download_hint)),
+                titleMaxLines = Int.MAX_VALUE
+            )
+
+            progressActionLabel(state)?.let { label ->
+                Row(
+                    modifier = Modifier.semantics(mergeDescendants = true) {
+                        liveRegion = LiveRegionMode.Polite
+                    },
+                    horizontalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.spacing_small)
+                    ),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    ContainedLoadingIndicator(
+                        modifier = Modifier.requiredSize(
+                            dimensionResource(R.dimen.icon_size_default)
+                        )
+                    )
+                    Text(text = stringResource(label), style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+
+            Button(
+                modifier = Modifier.fillMaxWidth(),
+                enabled = !state.inProgress(),
+                onClick = {
+                    // Dismiss the keyboard so the sheet opens over a settled layout, then load
+                    // versions (a no-op fetch when they are already cached).
+                    focusManager.clearFocus()
+                    showVersionPicker = true
+                    onLookup()
+                }
             ) {
+                Text(
+                    text = stringResource(R.string.manual_download_lookup),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+
+            DisclosureRow(
+                title = stringResource(R.string.manual_download_advanced),
+                description = stringResource(R.string.manual_download_advanced_desc),
+                expanded = showAdvanced,
+                onToggle = { showAdvanced = !showAdvanced },
+                contentPadding = PaddingValues(vertical = dimensionResource(R.dimen.spacing_small))
+            )
+
+            AnimatedVisibility(visible = showAdvanced) {
                 Column(
-                    modifier = Modifier.fillMaxWidth(),
                     verticalArrangement = Arrangement.spacedBy(
                         dimensionResource(R.dimen.spacing_medium)
                     )
                 ) {
-                    Info(
-                        painter = painterResource(R.drawable.ic_download_manager),
-                        title = AnnotatedString(
-                            text = stringResource(R.string.manual_download_hint)
-                        ),
-                        titleMaxLines = Int.MAX_VALUE
-                    )
-                    OutlinedTextField(
-                        modifier = Modifier.fillMaxWidth(),
-                        enabled = !state.inProgress(),
+                    VersionCodeField(
                         value = versionCode,
+                        enabled = !state.inProgress(),
+                        rejectedInput = rejectedInput,
+                        olderThan = installedVersionCode.takeIf { typedOlder },
                         onValueChange = {
                             val code = it.text.filterNot(Char::isWhitespace)
                             if (code.isDigitsOnly() && code.length <= MAX_VERSION_CODE_DIGITS) {
@@ -230,85 +273,14 @@ private fun ScreenContent(
                                 rejectedInput = true
                             }
                         },
-                        label = { Text(stringResource(R.string.manual_download_version_label)) },
-                        isError = rejectedInput,
-                        supportingText = when {
-                            rejectedInput -> {
-                                { Text(stringResource(R.string.manual_download_version_error)) }
-                            }
-
-                            typedOlder -> {
-                                {
-                                    Text(
-                                        stringResource(
-                                            R.string.manual_download_older,
-                                            installedVersionCode.toString()
-                                        )
-                                    )
-                                }
-                            }
-
-                            else -> null
-                        },
-                        singleLine = true,
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                        keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() }),
-                        trailingIcon = {
-                            if (state.inProgress()) {
-                                ContainedLoadingIndicator(
-                                    modifier = Modifier
-                                        .requiredSize(dimensionResource(R.dimen.icon_size_default))
-                                )
-                            }
-                        }
+                        onDone = { focusManager.clearFocus() }
                     )
 
-                    Button(
-                        modifier = Modifier.fillMaxWidth(),
-                        enabled = !state.inProgress(),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                            contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-                        ),
-                        onClick = {
-                            // Dismiss the keyboard so the sheet opens over a settled layout, then
-                            // load versions (a no-op fetch when they are already cached).
-                            focusManager.clearFocus()
-                            showVersionPicker = true
-                            onLookup()
-                        }
-                    ) {
-                        Text(
-                            text = stringResource(R.string.manual_download_lookup),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-                }
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(
-                        dimensionResource(R.dimen.spacing_medium)
-                    )
-                ) {
                     FilledTonalButton(
-                        modifier = Modifier.weight(1F),
-                        onClick = { activity?.onBackPressedDispatcher?.onBackPressed() }
-                    ) {
-                        Text(
-                            text = stringResource(R.string.action_close),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-
-                    Button(
-                        modifier = Modifier.weight(1F),
-                        enabled = !state.inProgress() &&
-                            versionCode.text.toVersionCodeOrNull() != null,
+                        modifier = Modifier.fillMaxWidth(),
+                        enabled = !state.inProgress() && typedCode != null,
                         onClick = {
-                            versionCode.text.toVersionCodeOrNull()?.let(onRequestInstall)
+                            typedCode?.let(onRequestInstall)
                             focusManager.clearFocus()
                         }
                     ) {
@@ -322,6 +294,39 @@ private fun ScreenContent(
             }
         }
     }
+}
+
+@Composable
+private fun VersionCodeField(
+    value: TextFieldValue,
+    enabled: Boolean,
+    rejectedInput: Boolean,
+    olderThan: Long?,
+    onValueChange: (TextFieldValue) -> Unit,
+    onDone: () -> Unit
+) {
+    OutlinedTextField(
+        modifier = Modifier.fillMaxWidth(),
+        enabled = enabled,
+        value = value,
+        onValueChange = onValueChange,
+        label = { Text(stringResource(R.string.manual_download_version_label)) },
+        isError = rejectedInput,
+        supportingText = when {
+            rejectedInput -> {
+                { Text(stringResource(R.string.manual_download_version_error)) }
+            }
+
+            olderThan != null -> {
+                { Text(stringResource(R.string.manual_download_older, olderThan.toString())) }
+            }
+
+            else -> null
+        },
+        singleLine = true,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+        keyboardActions = KeyboardActions(onDone = { onDone() })
+    )
 }
 
 @PreviewWrapper(ThemePreviewProvider::class)

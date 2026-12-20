@@ -28,7 +28,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
@@ -48,7 +47,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.dimensionResource
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -64,6 +62,7 @@ import com.aurora.Constants
 import com.aurora.extensions.openInfo
 import com.aurora.extensions.openPlayStore
 import com.aurora.store.R
+import com.aurora.store.compose.composable.DisclosureRow
 import com.aurora.store.compose.composable.VersionChangeText
 import com.aurora.store.compose.composition.LocalMessenger
 import com.aurora.store.compose.navigation.Destination
@@ -388,38 +387,13 @@ private fun AccountAccordion(
     accounts: List<Account>,
     onSelect: (Account) -> Unit
 ) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = dimensionResource(R.dimen.spacing_xsmall))
-            .clip(MaterialTheme.shapes.medium)
-            .minimumInteractiveComponentSize()
-            .clickable(onClick = onToggle)
-            .padding(
-                horizontal = dimensionResource(R.dimen.spacing_medium),
-                vertical = dimensionResource(R.dimen.spacing_small)
-            ),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = stringResource(R.string.action_update_other_account),
-                style = MaterialTheme.typography.bodyLarge
-            )
-            Text(
-                text = stringResource(R.string.account_binding_note),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-        Icon(
-            painter = painterResource(
-                if (expanded) R.drawable.ic_keyboard_arrow_up else R.drawable.ic_keyboard_arrow_down
-            ),
-            contentDescription = null
-        )
-    }
+    DisclosureRow(
+        modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.spacing_xsmall)),
+        title = stringResource(R.string.action_update_other_account),
+        description = stringResource(R.string.account_binding_note),
+        expanded = expanded,
+        onToggle = onToggle
+    )
 
     Spacer(Modifier.height(dimensionResource(R.dimen.spacing_xsmall)))
 

@@ -764,6 +764,8 @@
     <string name="manual_download_version_label">Version code</string>
     <string name="manual_download_version_error">Version code can only contain digits</string>
     <string name="manual_download_lookup">Show known versions</string>
+    <string name="manual_download_advanced">Advanced</string>
+    <string name="manual_download_advanced_desc">Install by version code</string>
     <string name="manual_download_select_version">Select a version</string>
     <string name="manual_download_no_versions">Exodus Privacy knows no versions of this app</string>
     <string name="manual_download_versions_failed">Couldn\'t load versions</string>
@@ -956,6 +958,8 @@
     <string name="details_review_rating_needed">Select a star rating to post</string>
     <string name="details_review_next">Next review</string>
     <string name="details_review_previous">Previous review</string>
+    <string name="carousel_scroll_back">Scroll back</string>
+    <string name="carousel_scroll_forward">Scroll forward</string>
     <plurals name="details_stars">
         <item quantity="one">%1$d star</item>
         <item quantity="other">%1$d stars</item>
