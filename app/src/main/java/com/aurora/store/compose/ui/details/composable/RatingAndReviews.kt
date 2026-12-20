@@ -210,6 +210,9 @@ fun RatingAndReviews(
 private const val MAX_RATING = 5F
 private const val FEATURED_REVIEW_LINES = 6
 
+internal fun Rating.hasStars(): Boolean =
+    listOf(oneStar, twoStar, threeStar, fourStar, fiveStar).any { it > 0 }
+
 @PreviewWrapper(ThemePreviewProvider::class)
 @Preview(showBackground = true)
 @Composable

@@ -40,7 +40,7 @@ fun PlayListing(
 ) {
     val categoryUrl = app.categoryStreamUrl.orEmpty()
     val topChart = app.topChart?.takeIf { it.title.isNotBlank() }
-    if (app.categoryName.isBlank() && topChart == null && app.deviceSurfaces.isEmpty()) return
+    if (!hasPlayListing(app)) return
 
     SectionHeader(title = stringResource(R.string.details_play_listing))
     FlowRow(
@@ -116,3 +116,7 @@ private fun ListingChip(
         leadingIcon = leadingIcon
     )
 }
+
+internal fun hasPlayListing(app: App): Boolean = app.categoryName.isNotBlank() ||
+    app.topChart?.title?.isNotBlank() == true ||
+    app.deviceSurfaces.isNotEmpty()

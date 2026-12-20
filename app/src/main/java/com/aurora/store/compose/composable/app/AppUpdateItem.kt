@@ -17,8 +17,6 @@ import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Button
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -28,7 +26,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.dimensionResource
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.progressBarRangeInfo
@@ -40,7 +37,6 @@ import com.aurora.store.R
 import com.aurora.store.compose.composable.LabelBadge
 import com.aurora.store.compose.composable.ROW_ACTION_MIN_WIDTH
 import com.aurora.store.compose.composable.VersionChangeText
-import com.aurora.store.compose.composable.WithTooltip
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.data.model.DownloadStatus
 import com.aurora.store.data.room.download.Download
@@ -117,23 +113,26 @@ fun AppUpdateItem(
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
-            Text(
-                text = listOf(update.developerName, update.updatedOn)
-                    .filter { it.isNotBlank() }
-                    .joinToString("  •  "),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
-            )
+            val sizeAndDate = listOfNotNull(
+                shownSize.takeIf { it > 0 }
+                    ?.let { Formatter.formatShortFileSize(LocalContext.current, it) },
+                update.updatedOn.ifBlank { null }
+            ).joinToString("  •  ")
+            if (sizeAndDate.isNotEmpty()) {
+                Text(
+                    text = sizeAndDate,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
             VersionChangeText(
                 packageName = update.packageName,
                 versionName = update.versionName,
                 versionCode = update.versionCode,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 showVersionCodes = false,
-                prefix = shownSize.takeIf { it > 0 }
-                    ?.let { "${Formatter.formatShortFileSize(LocalContext.current, it)}  •  " },
                 maxLines = 1
             )
             updateStatus(isChecking, download)?.let { status ->
@@ -189,16 +188,6 @@ fun AppUpdateItem(
             else -> {
                 Button(modifier = slot, onClick = onUpdate) {
                     Text(stringResource(R.string.action_update))
-                }
-            }
-        }
-        if (onClick != null) {
-            WithTooltip(label = stringResource(R.string.action_more_options)) {
-                IconButton(onClick = onClick) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_more_vert),
-                        contentDescription = optionsLabel
-                    )
                 }
             }
         }

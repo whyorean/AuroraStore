@@ -193,15 +193,17 @@ private fun summaryFor(destination: Destination, state: SettingsState): Summary?
             .getOrNull(state.themeStyle)
             ?.let { Summary(it) }
 
-        Destination.AccountsPreference -> Summary(
-            stringResource(
-                if (state.isAnonymous) {
-                    R.string.pref_accounts_summary_anonymous
-                } else {
-                    R.string.pref_accounts_summary_google
-                }
+        Destination.AccountsPreference -> state.isAnonymous?.let { anonymous ->
+            Summary(
+                stringResource(
+                    if (anonymous) {
+                        R.string.pref_accounts_summary_anonymous
+                    } else {
+                        R.string.pref_accounts_summary_google
+                    }
+                )
             )
-        )
+        }
 
         Destination.SecurityPreference -> listOfNotNull(
             if (state.appLock) stringResource(R.string.pref_privacy_summary_lock) else null,

@@ -186,6 +186,7 @@ private fun ScreenContent(
                         apps[index]?.let { app ->
                             LargeAppListItem(
                                 app = app,
+                                showDeveloper = false,
                                 onClick = { onNavigateTo(Destination.AppDetails(app.packageName)) }
                             )
                         }

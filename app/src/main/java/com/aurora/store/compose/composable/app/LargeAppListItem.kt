@@ -43,6 +43,7 @@ fun LargeAppListItem(
     modifier: Modifier = Modifier,
     app: App,
     rank: Int? = null,
+    showDeveloper: Boolean = true,
     onClick: () -> Unit = {}
 ) {
     val marker = LocalAppMarkers.current.markerFor(app.packageName)
@@ -50,9 +51,11 @@ fun LargeAppListItem(
     AuroraListItem(
         modifier = modifier,
         headline = app.displayName,
-        supporting = app.developerName,
+        supporting = app.developerName.takeIf { showDeveloper },
         tertiary = appFacts(app),
         headlineStyle = MaterialTheme.typography.bodyMedium,
+        supportingMaxLines = 1,
+        tertiaryMaxLines = 2,
         onClick = onClick,
         verticalPadding = dimensionResource(R.dimen.spacing_small),
         leading = {

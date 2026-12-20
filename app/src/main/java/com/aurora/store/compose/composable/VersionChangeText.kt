@@ -33,7 +33,6 @@ fun VersionChangeText(
     style: TextStyle = MaterialTheme.typography.bodySmall,
     color: Color = Color.Unspecified,
     showVersionCodes: Boolean = true,
-    prefix: String? = null,
     maxLines: Int = Int.MAX_VALUE
 ) {
     val context = LocalContext.current
@@ -60,7 +59,6 @@ fun VersionChangeText(
         maxLines = maxLines,
         overflow = TextOverflow.Ellipsis,
         text = buildAnnotatedString {
-            prefix?.let { append(it) }
             // Not swapped for RTL: the paragraph and the arrow already mirror. Each version is
             // isolated, or a Latin name ("2.1-beta") makes the line left-to-right in an RTL layout
             if (installedName.isNotBlank()) {

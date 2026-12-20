@@ -11,6 +11,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.aurora.store.data.installer.AppInstaller
 import com.aurora.store.data.model.Installer
+import com.aurora.store.data.providers.AccountProvider
 import com.aurora.store.data.providers.AuthProvider
 import com.aurora.store.data.providers.PermissionProvider
 import com.aurora.store.data.providers.SpoofProvider
@@ -37,7 +38,7 @@ data class SettingsState(
     val notificationsEnabled: Boolean = true,
     val languages: List<Locale> = emptyList(),
     val themeStyle: Int = 0,
-    val isAnonymous: Boolean = true,
+    val isAnonymous: Boolean? = null,
     val appLock: Boolean = false,
     val proxy: Boolean = false,
     val spoofedDevice: String? = null,
@@ -72,7 +73,11 @@ class SettingsViewModel @Inject constructor(
                     .areNotificationsEnabled(),
                 languages = spoofProvider.languages,
                 themeStyle = Preferences.getInteger(context, PREFERENCE_THEME_STYLE),
-                isAnonymous = authProvider.isAnonymous,
+                isAnonymous = if (AccountProvider.isLoggedIn(context)) {
+                    authProvider.isAnonymous
+                } else {
+                    null
+                },
                 appLock = Preferences.getBoolean(context, PREFERENCE_APP_LOCK_ENABLED, false),
                 proxy = Preferences.getString(context, PREFERENCE_PROXY_URL).isNotBlank(),
                 spoofedDevice = if (spoofProvider.isDeviceSpoofEnabled) {

@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -108,8 +107,8 @@ fun Details(
                 overflow = TextOverflow.Ellipsis
             )
             Text(
+                // No 48 dp touch target: it spreads the name, developer and version apart
                 modifier = Modifier
-                    .minimumInteractiveComponentSize()
                     .clickable(
                         role = Role.Button,
                         onClick = { onNavigateToDetailsDevProfile(app.developerName) }

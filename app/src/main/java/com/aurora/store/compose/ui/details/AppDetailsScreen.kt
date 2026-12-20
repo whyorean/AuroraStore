@@ -121,6 +121,8 @@ import com.aurora.store.compose.ui.details.composable.Screenshots
 import com.aurora.store.compose.ui.details.composable.Tags
 import com.aurora.store.compose.ui.details.composable.Testing
 import com.aurora.store.compose.ui.details.composable.UserReview
+import com.aurora.store.compose.ui.details.composable.hasPlayListing
+import com.aurora.store.compose.ui.details.composable.hasStars
 import com.aurora.store.compose.ui.details.composable.progressActionLabel
 import com.aurora.store.compose.ui.details.menu.AppDetailsMenu
 import com.aurora.store.compose.ui.details.menu.MenuItem
@@ -805,7 +807,7 @@ private fun ScreenContentApp(
     @Composable
     fun MainPane() {
         val listState = rememberLazyListState()
-        val headerGone by remember { derivedStateOf { listState.firstVisibleItemIndex > 1 } }
+        val headerGone by remember { derivedStateOf { listState.firstVisibleItemIndex > 0 } }
         val barBehavior = rememberShortWindowBarBehavior()
         Scaffold(
             modifier = Modifier.collapsingBar(barBehavior),
@@ -832,27 +834,29 @@ private fun ScreenContentApp(
                     modifier = Modifier
                         .fillMaxSize(),
                     verticalArrangement = Arrangement.spacedBy(
-                        dimensionResource(R.dimen.spacing_medium)
+                        dimensionResource(R.dimen.spacing_xlarge)
                     ),
                     state = listState,
                     contentPadding = paddingValues.bottomOnly()
                 ) {
                     item {
-                        Details(
-                            app = app,
-                            state = state,
-                            downloadStatus = downloadStatus,
-                            onNavigateToDetailsDevProfile = { showExtraPane(Screen.DevProfile(it)) }
-                        )
-                    }
-
-                    item {
-                        SetupActions()
-                    }
-
-                    if (offersNoVersion(app.versionCode)) {
-                        item {
-                            NoVersionNotice(onOpenSpoof = { onNavigateTo(Destination.Spoof) })
+                        Column(
+                            verticalArrangement = Arrangement.spacedBy(
+                                dimensionResource(R.dimen.spacing_medium)
+                            )
+                        ) {
+                            Details(
+                                app = app,
+                                state = state,
+                                downloadStatus = downloadStatus,
+                                onNavigateToDetailsDevProfile = {
+                                    showExtraPane(Screen.DevProfile(it))
+                                }
+                            )
+                            SetupActions()
+                            if (offersNoVersion(app.versionCode)) {
+                                NoVersionNotice(onOpenSpoof = { onNavigateTo(Destination.Spoof) })
+                            }
                         }
                     }
 
@@ -860,11 +864,15 @@ private fun ScreenContentApp(
                         Tags(app = app)
                     }
 
-                    item {
-                        Screenshots(
-                            screenshots = app.screenshots,
-                            onNavigateToScreenshot = { showExtraPane(ExtraScreen.Screenshot(it)) }
-                        )
+                    if (app.screenshots.isNotEmpty()) {
+                        item {
+                            Screenshots(
+                                screenshots = app.screenshots,
+                                onNavigateToScreenshot = {
+                                    showExtraPane(ExtraScreen.Screenshot(it))
+                                }
+                            )
+                        }
                     }
 
                     item {
@@ -879,17 +887,19 @@ private fun ScreenContentApp(
                         Changelog(changelog = app.changes)
                     }
 
-                    item {
-                        RatingAndReviews(
-                            rating = app.rating,
-                            featuredReviews = featuredReviews,
-                            onNavigateToDetailsReview = { showExtraPane(ExtraScreen.Review) }
-                        )
+                    if (app.rating.hasStars()) {
+                        item {
+                            RatingAndReviews(
+                                rating = app.rating,
+                                featuredReviews = featuredReviews,
+                                onNavigateToDetailsReview = { showExtraPane(ExtraScreen.Review) }
+                            )
+                        }
                     }
 
-                    item {
-                        // Reviews can only be submitted by personal accounts for installed apps.
-                        if (isInstalled) {
+                    // Reviews can only be submitted by personal accounts for installed apps.
+                    if (isInstalled) {
+                        item {
                             if (isAnonymous) {
                                 NeedsGoogleAccount(
                                     title = stringResource(R.string.details_your_review),
@@ -908,8 +918,8 @@ private fun ScreenContentApp(
                         }
                     }
 
-                    item {
-                        if (app.testingProgram?.isAvailable == true) {
+                    if (app.testingProgram?.isAvailable == true) {
+                        item {
                             if (isAnonymous) {
                                 NeedsGoogleAccount(
                                     title = stringResource(R.string.details_beta),
@@ -961,8 +971,8 @@ private fun ScreenContentApp(
                         }
                     }
 
-                    item {
-                        if (dataSafetyReport != null) {
+                    if (dataSafetyReport != null) {
+                        item {
                             DataSafety(
                                 report = dataSafetyReport,
                                 privacyPolicyUrl = app.privacyPolicyUrl
@@ -988,17 +998,19 @@ private fun ScreenContentApp(
                         )
                     }
 
-                    item {
-                        PlayListing(
-                            app = app,
-                            categoryIconUrl = categoryIconUrl,
-                            isTopChartLoading = isTopChartLoading,
-                            onCategoryClick = { onNavigateTo(Destination.CategoryBrowse(it)) },
-                            onTopChartClick = ::onTopChartClick,
-                            onBrowse = { title, browseUrl ->
-                                onNavigateTo(Destination.ExpandedStreamBrowse(title, browseUrl))
-                            }
-                        )
+                    if (hasPlayListing(app)) {
+                        item {
+                            PlayListing(
+                                app = app,
+                                categoryIconUrl = categoryIconUrl,
+                                isTopChartLoading = isTopChartLoading,
+                                onCategoryClick = { onNavigateTo(Destination.CategoryBrowse(it)) },
+                                onTopChartClick = ::onTopChartClick,
+                                onBrowse = { title, browseUrl ->
+                                    onNavigateTo(Destination.ExpandedStreamBrowse(title, browseUrl))
+                                }
+                            )
+                        }
                     }
 
                     item {
@@ -1158,15 +1170,19 @@ private fun LazyListScope.suggestionClusterItems(
     }
 
     clusters.forEach { cluster ->
-        item(key = "cluster-header-${cluster.id}") {
-            SectionHeader(title = cluster.title)
-        }
-        item(key = "cluster-row-${cluster.id}") {
-            ClusterRow(
-                cluster = cluster,
-                onAppClick = onAppClick,
-                onClusterScrolled = onClusterScrolled
-            )
+        item(key = "cluster-${cluster.id}") {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(
+                    dimensionResource(R.dimen.spacing_xsmall)
+                )
+            ) {
+                SectionHeader(title = cluster.title)
+                ClusterRow(
+                    cluster = cluster,
+                    onAppClick = onAppClick,
+                    onClusterScrolled = onClusterScrolled
+                )
+            }
         }
     }
 }

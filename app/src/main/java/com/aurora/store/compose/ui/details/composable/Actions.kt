@@ -20,8 +20,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.adaptive.WindowAdaptiveInfo
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
@@ -49,6 +49,12 @@ data class ActionsSpec(
     val onSecondary: () -> Unit = {}
 )
 
+/**
+ * Composable to display primary and secondary actions available for the app, supposed to be used
+ * as a part of the Column with proper vertical arrangement spacing in the AppDetailsScreen.
+ * @param spec The actions to show
+ * @param windowAdaptiveInfo Adaptive window information
+ */
 @Composable
 fun Actions(
     spec: ActionsSpec,
@@ -59,16 +65,16 @@ fun Actions(
             .fillMaxWidth()
             .height(IntrinsicSize.Min)
             .padding(PaddingValues(horizontal = dimensionResource(R.dimen.margin_page))),
-        horizontalArrangement = Arrangement.spacedBy(
-            dimensionResource(R.dimen.spacing_small),
-            Alignment.End
-        ),
+        horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium)),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        TextButton(
-            modifier = Modifier
-                .widthIn(max = dimensionResource(R.dimen.width_button))
-                .fillMaxHeight(),
+        val buttonWidth = when {
+            windowAdaptiveInfo.isWindowCompact -> Modifier.weight(1F)
+            else -> Modifier.widthIn(min = dimensionResource(R.dimen.width_button))
+        }
+
+        OutlinedButton(
+            modifier = buttonWidth.fillMaxHeight(),
             onClick = spec.onSecondary,
             enabled = spec.isSecondaryEnabled
         ) {
@@ -81,10 +87,7 @@ fun Actions(
         }
 
         Button(
-            modifier = when {
-                windowAdaptiveInfo.isWindowCompact -> Modifier.weight(1F)
-                else -> Modifier.widthIn(min = dimensionResource(R.dimen.width_button))
-            }.fillMaxHeight(),
+            modifier = buttonWidth.fillMaxHeight(),
             onClick = spec.onPrimary,
             enabled = spec.isPrimaryEnabled
         ) {
