@@ -57,6 +57,7 @@ import com.aurora.extensions.browse
 import com.aurora.extensions.isWindowCompact
 import com.aurora.gplayapi.model.App
 import com.aurora.store.R
+import com.aurora.store.compose.composable.ErrorPlaceholder
 import com.aurora.store.compose.composable.ExternalLinkIcon
 import com.aurora.store.compose.composable.Info
 import com.aurora.store.compose.composable.LabelBadge
@@ -96,19 +97,24 @@ fun ExodusScreen(
     val onRequestAnalysis = { context.browse("${EXODUS_SUBMIT_PAGE}${app!!.packageName}") }
 
     when {
-        report == null && reportMissing -> ScreenContentError(
-            topAppBarTitle = topAppBarTitle,
-            message = stringResource(R.string.exodus_no_report),
-            actionLabel = stringResource(R.string.action_request_analysis),
-            onAction = onRequestAnalysis
-        )
+        report == null && reportMissing -> ScreenContentPlaceholder(
+            topAppBarTitle = topAppBarTitle
+        ) { modifier ->
+            Placeholder(
+                modifier = modifier,
+                painter = painterResource(R.drawable.ic_privacy),
+                message = stringResource(R.string.exodus_no_report),
+                actionLabel = stringResource(R.string.action_request_analysis),
+                onAction = onRequestAnalysis
+            )
+        }
 
-        report == null -> ScreenContentError(
-            topAppBarTitle = topAppBarTitle,
-            message = stringResource(R.string.failed_to_fetch_report),
-            actionLabel = stringResource(R.string.action_retry),
-            onAction = appDetailsViewModel::retryExodusReport
-        )
+        report == null -> ScreenContentPlaceholder(topAppBarTitle = topAppBarTitle) { modifier ->
+            ErrorPlaceholder(
+                modifier = modifier,
+                onRetry = appDetailsViewModel::retryExodusReport
+            )
+        }
 
         report!!.id == -1 -> ScreenContentLoading(topAppBarTitle = topAppBarTitle)
 
@@ -355,16 +361,11 @@ private fun ExodusReportDialog(
     )
 }
 
-/**
- * Composable to display errors related to fetching app details
- */
 @Composable
-private fun ScreenContentError(
+private fun ScreenContentPlaceholder(
     topAppBarTitle: String? = null,
-    message: String = stringResource(R.string.failed_to_fetch_report),
-    actionLabel: String = stringResource(R.string.action_retry),
-    onAction: () -> Unit = {},
-    windowAdaptiveInfo: WindowAdaptiveInfo = currentWindowAdaptiveInfoV2()
+    windowAdaptiveInfo: WindowAdaptiveInfo = currentWindowAdaptiveInfoV2(),
+    placeholder: @Composable (Modifier) -> Unit
 ) {
     Scaffold(
         topBar = {
@@ -375,13 +376,7 @@ private fun ScreenContentError(
             )
         }
     ) { paddingValues ->
-        Placeholder(
-            modifier = Modifier.padding(paddingValues),
-            painter = painterResource(R.drawable.ic_disclaimer),
-            message = message,
-            actionLabel = actionLabel,
-            onAction = onAction
-        )
+        placeholder(Modifier.padding(paddingValues))
     }
 }
 
@@ -402,5 +397,7 @@ private fun ExodusScreenPreviewReport(@PreviewParameter(AppPreviewProvider::clas
 @Preview
 @Composable
 private fun ExodusScreenPreviewError(@PreviewParameter(AppPreviewProvider::class) app: App) {
-    ScreenContentError(topAppBarTitle = app.displayName)
+    ScreenContentPlaceholder(topAppBarTitle = app.displayName) { modifier ->
+        ErrorPlaceholder(modifier = modifier, onRetry = {})
+    }
 }

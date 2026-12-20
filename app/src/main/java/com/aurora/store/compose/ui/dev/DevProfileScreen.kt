@@ -171,7 +171,7 @@ private fun ScreenContent(
             else -> if (apps.itemCount == 0 && apps.loadState.append.endOfPaginationReached) {
                 Placeholder(
                     modifier = Modifier.padding(paddingValues),
-                    painter = painterResource(R.drawable.ic_disclaimer),
+                    painter = painterResource(R.drawable.ic_apps),
                     message = stringResource(R.string.no_apps_available)
                 )
             } else {

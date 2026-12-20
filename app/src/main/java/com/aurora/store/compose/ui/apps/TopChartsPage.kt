@@ -34,6 +34,7 @@ import com.aurora.gplayapi.model.App
 import com.aurora.gplayapi.model.ContentType
 import com.aurora.gplayapi.model.StreamCluster
 import com.aurora.store.R
+import com.aurora.store.compose.composable.ErrorPlaceholder
 import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.RetryWhenBackOnline
 import com.aurora.store.compose.composable.ScrollToTopEffect
@@ -131,12 +132,9 @@ private fun TopChartsBody(
         }
 
         when {
-            state is ViewState.Error -> Placeholder(
+            state is ViewState.Error -> ErrorPlaceholder(
                 modifier = Modifier.weight(1f),
-                painter = painterResource(R.drawable.ic_apps),
-                message = stringResource(R.string.no_apps_available),
-                actionLabel = stringResource(R.string.action_retry),
-                onAction = onRetry
+                onRetry = onRetry
             )
 
             cluster != null && cluster.apps.isEmpty() -> Placeholder(

@@ -82,7 +82,7 @@ fun OfflineBanner(modifier: Modifier = Modifier, onDismiss: () -> Unit = {}) {
             WithTooltip(label = stringResource(R.string.action_dismiss)) {
                 IconButton(onClick = onDismiss) {
                     Icon(
-                        painter = painterResource(R.drawable.ic_cancel),
+                        painter = painterResource(R.drawable.ic_close),
                         contentDescription = stringResource(R.string.action_dismiss)
                     )
                 }

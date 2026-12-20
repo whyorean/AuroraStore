@@ -29,8 +29,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
@@ -40,14 +38,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.unit.dp
-import coil3.compose.AsyncImage
-import coil3.request.ImageRequest
-import coil3.request.crossfade
 import com.aurora.gplayapi.model.Review
 import com.aurora.store.R
 import com.aurora.store.compose.composable.ConfirmDialog
 import com.aurora.store.compose.composable.SectionHeader
 import com.aurora.store.compose.composable.StarRating
+import com.aurora.store.compose.composable.UserAvatar
 import com.aurora.store.compose.preview.ThemePreviewProvider
 
 /**
@@ -121,16 +117,9 @@ private fun ReviewSummary(review: Review, busy: Boolean, onEdit: () -> Unit, onD
             horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small)),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            AsyncImage(
-                model = ImageRequest.Builder(LocalContext.current)
-                    .data(review.userPhotoUrl)
-                    .crossfade(true)
-                    .build(),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .requiredSize(dimensionResource(R.dimen.icon_size_small))
-                    .clip(MaterialTheme.shapes.medium)
+            UserAvatar(
+                model = review.userPhotoUrl.takeIf { it.isNotBlank() },
+                modifier = Modifier.requiredSize(dimensionResource(R.dimen.icon_size_small))
             )
             Column {
                 Text(

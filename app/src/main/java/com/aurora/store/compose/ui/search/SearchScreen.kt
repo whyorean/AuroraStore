@@ -250,7 +250,7 @@ private fun ScreenContent(
                 trailingIcon = {
                     if (textFieldState.text.isNotBlank()) {
                         TooltipIconButton(
-                            painter = painterResource(R.drawable.ic_cancel),
+                            painter = painterResource(R.drawable.ic_close),
                             label = stringResource(R.string.action_clear),
                             onClick = { textFieldState.clearText() }
                         )
@@ -320,7 +320,7 @@ private fun ScreenContent(
                                 ContainedLoadingIndicator()
                             } else {
                                 Placeholder(
-                                    painter = painterResource(R.drawable.ic_disclaimer),
+                                    painter = painterResource(R.drawable.ic_tune),
                                     message = pluralStringResource(
                                         R.plurals.search_filtered_empty,
                                         hidden,
@@ -332,7 +332,7 @@ private fun ScreenContent(
                             }
                         } else if (isSearching && results.itemCount == 0) {
                             Placeholder(
-                                painter = painterResource(R.drawable.ic_disclaimer),
+                                painter = painterResource(R.drawable.ic_round_search),
                                 message = stringResource(R.string.no_apps_available),
                                 description = stringResource(R.string.search_no_results_desc)
                             )
@@ -454,7 +454,7 @@ private fun RecentSearches(
             },
             trailing = {
                 TooltipIconButton(
-                    painter = painterResource(R.drawable.ic_cancel),
+                    painter = painterResource(R.drawable.ic_close),
                     label = stringResource(R.string.search_recent_remove, query),
                     onClick = { onRemove(query) }
                 )
@@ -597,7 +597,7 @@ private fun MenuFilterChip(
                                 role = Role.Button,
                                 onClick = onClear
                             ),
-                        painter = painterResource(R.drawable.ic_cancel),
+                        painter = painterResource(R.drawable.ic_close),
                         contentDescription = clearLabel
                     )
                 } else {

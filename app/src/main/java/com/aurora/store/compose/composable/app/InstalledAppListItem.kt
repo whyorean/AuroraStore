@@ -13,8 +13,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
@@ -24,11 +22,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewWrapper
-import coil3.compose.AsyncImage
-import coil3.request.ImageRequest
-import coil3.request.crossfade
 import com.aurora.gplayapi.model.App
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AppIcon
 import com.aurora.store.compose.composable.AuroraListItem
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
@@ -87,16 +83,9 @@ fun InstalledAppListItem(
                         context.packageManager.getApplicationIcon(app.packageName)
                     }.getOrNull()
             }
-            AsyncImage(
-                modifier = Modifier
-                    .requiredSize(dimensionResource(R.dimen.icon_size_medium))
-                    .clip(MaterialTheme.shapes.medium),
-                model = ImageRequest.Builder(context)
-                    .data(icon)
-                    .crossfade(true)
-                    .build(),
-                contentDescription = null,
-                contentScale = ContentScale.Crop
+            AppIcon(
+                model = icon,
+                modifier = Modifier.requiredSize(dimensionResource(R.dimen.icon_size_medium))
             )
         }
     )

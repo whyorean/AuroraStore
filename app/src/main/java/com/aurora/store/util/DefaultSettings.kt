@@ -23,6 +23,7 @@ import com.aurora.store.util.Preferences.PREFERENCES_UPDATES_RESTRICTIONS_METERE
 import com.aurora.store.util.Preferences.PREFERENCE_APP_LOCK_ENABLED
 import com.aurora.store.util.Preferences.PREFERENCE_APP_LOCK_TIMEOUT
 import com.aurora.store.util.Preferences.PREFERENCE_AUTO_DELETE
+import com.aurora.store.util.Preferences.PREFERENCE_BLACK_THEME
 import com.aurora.store.util.Preferences.PREFERENCE_CONFIRM_EXTERNAL_DEEPLINK
 import com.aurora.store.util.Preferences.PREFERENCE_DEFAULT_SELECTED_TAB
 import com.aurora.store.util.Preferences.PREFERENCE_DISPENSER_URLS
@@ -76,6 +77,7 @@ object DefaultSettings {
         PREFERENCE_DOWNLOAD_SYSTEM_LANGUAGES,
         PREFERENCE_THEME_STYLE,
         PREFERENCE_DYNAMIC_COLORS,
+        PREFERENCE_BLACK_THEME,
         PREFERENCE_FOR_YOU,
         PREFERENCE_DEFAULT_SELECTED_TAB,
         PREFERENCE_DISPENSER_URLS,

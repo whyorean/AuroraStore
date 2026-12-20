@@ -14,6 +14,7 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.LocalActivity
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
@@ -25,6 +26,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import com.aurora.store.util.Preferences
@@ -52,6 +54,9 @@ fun AuroraTheme(content: @Composable () -> Unit) {
             )
         )
     }
+    var blackTheme by remember {
+        mutableStateOf(Preferences.getBoolean(context, Preferences.PREFERENCE_BLACK_THEME))
+    }
     DisposableEffect(Unit) {
         val prefs = Preferences.getPrefs(context)
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
@@ -62,6 +67,9 @@ fun AuroraTheme(content: @Composable () -> Unit) {
                 Preferences.PREFERENCE_DYNAMIC_COLORS ->
                     dynamicColor =
                         Preferences.getBoolean(context, key, Preferences.dynamicColorsDefault)
+
+                Preferences.PREFERENCE_BLACK_THEME ->
+                    blackTheme = Preferences.getBoolean(context, key)
             }
         }
         prefs.registerOnSharedPreferenceChangeListener(listener)
@@ -81,16 +89,16 @@ fun AuroraTheme(content: @Composable () -> Unit) {
         BrandDarkColorScheme
     }
 
-    val colorScheme = when (themeStyle) {
-        1 -> lightScheme
-        2 -> darkScheme
-        else -> if (isSystemInDarkTheme()) darkScheme else lightScheme
-    }
-
     val darkTheme = when (themeStyle) {
         1 -> false
         2 -> true
         else -> isSystemInDarkTheme()
+    }
+
+    val colorScheme = when {
+        !darkTheme -> lightScheme
+        blackTheme -> darkScheme.toBlack()
+        else -> darkScheme
     }
 
     // enableEdgeToEdge picks the bars' icons and pre-Q scrim from the system's dark mode, which
@@ -110,3 +118,10 @@ fun AuroraTheme(content: @Composable () -> Unit) {
 
     MaterialExpressiveTheme(colorScheme = colorScheme, shapes = AuroraShapes, content = content)
 }
+
+private fun ColorScheme.toBlack(): ColorScheme = copy(
+    background = Color.Black,
+    surface = Color.Black,
+    surfaceDim = Color.Black,
+    surfaceContainerLowest = Color.Black
+)

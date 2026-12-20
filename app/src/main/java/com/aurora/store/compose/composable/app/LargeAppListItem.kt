@@ -15,8 +15,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -27,13 +25,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewWrapper
-import coil3.compose.AsyncImage
-import coil3.request.ImageRequest
-import coil3.request.crossfade
 import com.aurora.extensions.averageRating
 import com.aurora.extensions.requiresGMS
 import com.aurora.gplayapi.model.App
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AppIcon
 import com.aurora.store.compose.composable.AuroraListItem
 import com.aurora.store.compose.composable.StaticChip
 import com.aurora.store.compose.composition.LocalAppMarkers
@@ -80,16 +76,9 @@ fun LargeAppListItem(
                         textAlign = TextAlign.Center
                     )
                 }
-                AsyncImage(
-                    modifier = Modifier
-                        .requiredSize(dimensionResource(R.dimen.icon_size_medium))
-                        .clip(MaterialTheme.shapes.medium),
-                    model = ImageRequest.Builder(LocalContext.current)
-                        .data(app.iconArtwork.url)
-                        .crossfade(true)
-                        .build(),
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop
+                AppIcon(
+                    model = app.iconArtwork.url,
+                    modifier = Modifier.requiredSize(dimensionResource(R.dimen.icon_size_medium))
                 )
             }
         },

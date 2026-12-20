@@ -6,34 +6,27 @@
 package com.aurora.store.compose.ui.sheets
 
 import android.text.format.Formatter
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
-import androidx.compose.material3.minimumInteractiveComponentSize
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import com.aurora.store.R
+import com.aurora.store.compose.composable.ActionItem
+import com.aurora.store.compose.composable.AuroraBottomSheet
+import com.aurora.store.compose.composable.SheetDivider
 import com.aurora.store.compose.composable.app.AnimatedAppIcon
 import com.aurora.store.data.room.download.Download
 import com.aurora.store.util.PackageUtil
@@ -55,76 +48,63 @@ fun DownloadActionsSheet(
     val canInstall = download.canInstall(context)
     val canExport = PathUtil.getExportableFiles(context, download).isNotEmpty()
 
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-        ) {
-            DownloadHeader(
-                download = download,
-                onShowDetails = {
-                    onShowDetails()
-                    onDismiss()
-                }
-            )
-
-            download.failureReason?.let { reason ->
-                Text(
-                    text = reason,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.error,
-                    modifier = Modifier.padding(
-                        horizontal = dimensionResource(R.dimen.spacing_medium),
-                        vertical = dimensionResource(R.dimen.spacing_xsmall)
-                    )
-                )
+    AuroraBottomSheet(onDismiss = onDismiss) {
+        DownloadHeader(
+            download = download,
+            onShowDetails = {
+                onShowDetails()
+                onDismiss()
             }
+        )
 
-            HorizontalDivider(
-                modifier = Modifier.padding(vertical = dimensionResource(R.dimen.spacing_xsmall))
-            )
-
-            downloadActions(download.status).forEach { action ->
-                val (label, onClick) = when (action) {
-                    DownloadAction.CANCEL -> R.string.action_cancel to onCancel
-                    DownloadAction.CLEAR -> R.string.action_clear to onClear
-                    DownloadAction.RETRY -> R.string.action_retry to onRetry
-                }
-                Item(
-                    label = stringResource(label),
-                    onClick = {
-                        onClick()
-                        onDismiss()
-                    }
+        download.failureReason?.let { reason ->
+            Text(
+                text = reason,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.error,
+                modifier = Modifier.padding(
+                    horizontal = dimensionResource(R.dimen.spacing_medium),
+                    vertical = dimensionResource(R.dimen.spacing_xsmall)
                 )
-            }
-
-            if (!PackageUtil.isInstalled(context, download.packageName)) {
-                Item(
-                    label = stringResource(R.string.action_install),
-                    enabled = canInstall,
-                    onClick = {
-                        onInstall()
-                        onDismiss()
-                    }
-                )
-            }
-
-            Item(
-                label = stringResource(R.string.action_export),
-                enabled = canExport,
-                onClick = {
-                    onExport()
-                    onDismiss()
-                }
             )
-
-            Spacer(Modifier.navigationBarsPadding())
         }
+
+        SheetDivider()
+
+        downloadActions(download.status).forEach { action ->
+            val (label, onClick) = when (action) {
+                DownloadAction.CANCEL -> R.string.action_cancel to onCancel
+                DownloadAction.CLEAR -> R.string.action_clear to onClear
+                DownloadAction.RETRY -> R.string.action_retry to onRetry
+            }
+            ActionItem(
+                label = stringResource(label),
+                onClick = {
+                    onClick()
+                    onDismiss()
+                }
+            )
+        }
+
+        if (!PackageUtil.isInstalled(context, download.packageName)) {
+            ActionItem(
+                label = stringResource(R.string.action_install),
+                enabled = canInstall,
+                onClick = {
+                    onInstall()
+                    onDismiss()
+                }
+            )
+        }
+
+        ActionItem(
+            label = stringResource(R.string.action_export),
+            enabled = canExport,
+            onClick = {
+                onExport()
+                onDismiss()
+            }
+        )
     }
 }
 
@@ -172,27 +152,4 @@ private fun DownloadHeader(download: Download, onShowDetails: () -> Unit) {
             Text(stringResource(R.string.updates_app_details))
         }
     }
-}
-
-@Composable
-private fun Item(label: String, enabled: Boolean = true, onClick: () -> Unit) {
-    Text(
-        text = label,
-        style = MaterialTheme.typography.bodyLarge,
-        color = if (enabled) {
-            MaterialTheme.colorScheme.onSurface
-        } else {
-            MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
-        },
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = dimensionResource(R.dimen.spacing_xsmall))
-            .clip(MaterialTheme.shapes.medium)
-            .minimumInteractiveComponentSize()
-            .clickable(enabled = enabled, onClick = onClick)
-            .padding(
-                horizontal = dimensionResource(R.dimen.spacing_medium),
-                vertical = dimensionResource(R.dimen.spacing_small)
-            )
-    )
 }

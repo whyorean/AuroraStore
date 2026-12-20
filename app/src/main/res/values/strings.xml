@@ -694,6 +694,9 @@
     <string name="pref_theme_style_dark">Dark</string>
     <string name="pref_ui_dynamic_color">Dynamic colors</string>
     <string name="pref_ui_dynamic_color_desc">Use colors from your wallpaper. Turn off for Aurora\'s brand palette.</string>
+    <string name="pref_ui_black_theme">Pure black</string>
+    <string name="pref_ui_black_theme_desc">Black backgrounds when the theme is dark. Saves power on OLED screens.</string>
+    <string name="pref_ui_black_theme_light">Applies to the dark theme only</string>
     <string name="pref_ui_layout_tab">Default tab</string>
     <string name="app_links_title">App links</string>
     <string name="app_links_desc">Opens Google Play links in Aurora Store</string>

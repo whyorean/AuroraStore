@@ -138,7 +138,7 @@ fun LanguagePreferenceScreen(
                                 WithTooltip(label = stringResource(R.string.action_clear)) {
                                     IconButton(onClick = { viewModel.search("") }) {
                                         Icon(
-                                            painter = painterResource(R.drawable.ic_cancel),
+                                            painter = painterResource(R.drawable.ic_close),
                                             contentDescription = stringResource(
                                                 R.string.action_clear
                                             )
@@ -244,7 +244,7 @@ fun LanguagePreferenceScreen(
                                     WithTooltip(label = stringResource(R.string.language_remove)) {
                                         IconButton(onClick = { viewModel.remove(locale) }) {
                                             Icon(
-                                                painter = painterResource(R.drawable.ic_cancel),
+                                                painter = painterResource(R.drawable.ic_close),
                                                 contentDescription = stringResource(
                                                     R.string.language_remove
                                                 )

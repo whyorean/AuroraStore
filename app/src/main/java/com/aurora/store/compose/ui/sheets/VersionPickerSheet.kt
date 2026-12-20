@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -23,7 +22,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -38,6 +36,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraBottomSheet
 import com.aurora.store.compose.composable.LabelBadge
 import com.aurora.store.data.model.VersionEntry
 import com.aurora.store.data.model.formatExodusDate
@@ -62,90 +61,80 @@ fun VersionPickerSheet(
     installedVersionCode: Long = 0L,
     latestVersionCode: Long = 0L
 ) {
-    ModalBottomSheet(onDismissRequest = onDismiss) {
-        Column(modifier = Modifier.fillMaxWidth()) {
-            Text(
-                text = stringResource(R.string.manual_download_select_version),
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.padding(
-                    horizontal = dimensionResource(R.dimen.spacing_medium),
-                    vertical = dimensionResource(R.dimen.spacing_xsmall)
-                )
+    AuroraBottomSheet(
+        onDismiss = onDismiss,
+        title = stringResource(R.string.manual_download_select_version),
+        scrollable = false
+    ) {
+        AvailabilityWarning(
+            modifier = Modifier.padding(
+                horizontal = dimensionResource(R.dimen.spacing_small)
             )
+        )
 
-            Spacer(Modifier.height(dimensionResource(R.dimen.spacing_xsmall)))
+        Spacer(Modifier.height(dimensionResource(R.dimen.spacing_xsmall)))
 
-            AvailabilityWarning(
-                modifier = Modifier.padding(
-                    horizontal = dimensionResource(R.dimen.spacing_small)
-                )
-            )
+        when {
+            loading -> Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(dimensionResource(R.dimen.spacing_large)),
+                contentAlignment = Alignment.Center
+            ) {
+                ContainedLoadingIndicator()
+            }
 
-            Spacer(Modifier.height(dimensionResource(R.dimen.spacing_xsmall)))
-
-            when {
-                loading -> Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(dimensionResource(R.dimen.spacing_large)),
-                    contentAlignment = Alignment.Center
-                ) {
-                    ContainedLoadingIndicator()
-                }
-
-                failed -> Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(
-                            horizontal = dimensionResource(R.dimen.spacing_medium),
-                            vertical = dimensionResource(R.dimen.spacing_small)
-                        ),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        modifier = Modifier.weight(1F),
-                        text = stringResource(R.string.manual_download_versions_failed),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    TextButton(onClick = onRetry) {
-                        Text(text = stringResource(R.string.action_retry))
-                    }
-                }
-
-                versions.isEmpty() -> Text(
-                    text = stringResource(R.string.manual_download_no_versions),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(
+            failed -> Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(
                         horizontal = dimensionResource(R.dimen.spacing_medium),
-                        vertical = dimensionResource(R.dimen.spacing_medium)
-                    )
+                        vertical = dimensionResource(R.dimen.spacing_small)
+                    ),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    modifier = Modifier.weight(1F),
+                    text = stringResource(R.string.manual_download_versions_failed),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-
-                else -> LazyColumn(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(max = 480.dp)
-                        .padding(horizontal = dimensionResource(R.dimen.spacing_small))
-                        .clip(MaterialTheme.shapes.medium)
-                        .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                ) {
-                    // Positional keys: Exodus can hold more than one report per version code
-                    itemsIndexed(items = versions) { index, entry ->
-                        if (index > 0) HorizontalDivider()
-                        VersionRow(
-                            entry = entry,
-                            installed = installedVersionCode > 0 &&
-                                entry.versionCode == installedVersionCode,
-                            latest = entry.versionCode == latestVersionCode,
-                            onClick = { onSelect(entry) }
-                        )
-                    }
+                TextButton(onClick = onRetry) {
+                    Text(text = stringResource(R.string.action_retry))
                 }
             }
 
-            Spacer(Modifier.navigationBarsPadding())
+            versions.isEmpty() -> Text(
+                text = stringResource(R.string.manual_download_no_versions),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(
+                    horizontal = dimensionResource(R.dimen.spacing_medium),
+                    vertical = dimensionResource(R.dimen.spacing_medium)
+                )
+            )
+
+            else -> LazyColumn(
+                modifier = Modifier
+                    .weight(1f, fill = false)
+                    .fillMaxWidth()
+                    .heightIn(max = 480.dp)
+                    .padding(horizontal = dimensionResource(R.dimen.spacing_small))
+                    .clip(MaterialTheme.shapes.medium)
+                    .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            ) {
+                // Positional keys: Exodus can hold more than one report per version code
+                itemsIndexed(items = versions) { index, entry ->
+                    if (index > 0) HorizontalDivider()
+                    VersionRow(
+                        entry = entry,
+                        installed = installedVersionCode > 0 &&
+                            entry.versionCode == installedVersionCode,
+                        latest = entry.versionCode == latestVersionCode,
+                        onClick = { onSelect(entry) }
+                    )
+                }
+            }
         }
     }
 }

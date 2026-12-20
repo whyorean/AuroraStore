@@ -10,21 +10,15 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -39,6 +33,7 @@ import coil3.request.crossfade
 import com.aurora.extensions.copyToClipBoard
 import com.aurora.gplayapi.model.App
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraBottomSheet
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -58,76 +53,65 @@ fun InstallErrorSheet(
     // always one that hasn't been purchased yet; offer a shortcut to buy it on the Play Store.
     val canBuy = !app.isFree && !isAnonymous
 
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-        ) {
-            Header(app = app, showBuy = canBuy, onBuy = onBuy)
+    AuroraBottomSheet(onDismiss = onDismiss) {
+        Header(app = app, showBuy = canBuy, onBuy = onBuy)
 
-            HorizontalDivider(
+        HorizontalDivider(
+            modifier = Modifier.padding(
+                vertical = dimensionResource(R.dimen.spacing_xsmall)
+            )
+        )
+
+        if (!error.isNullOrBlank()) {
+            Text(
+                text = error,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.error,
                 modifier = Modifier.padding(
+                    horizontal = dimensionResource(R.dimen.spacing_medium),
                     vertical = dimensionResource(R.dimen.spacing_xsmall)
                 )
             )
+        }
 
-            if (!error.isNullOrBlank()) {
-                Text(
-                    text = error,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.error,
-                    modifier = Modifier.padding(
-                        horizontal = dimensionResource(R.dimen.spacing_medium),
-                        vertical = dimensionResource(R.dimen.spacing_xsmall)
-                    )
-                )
-            }
-
-            FlowRow(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(
-                        horizontal = dimensionResource(R.dimen.spacing_xsmall),
-                        vertical = dimensionResource(R.dimen.spacing_xsmall)
-                    ),
-                horizontalArrangement = Arrangement.spacedBy(
-                    dimensionResource(R.dimen.spacing_xsmall),
-                    Alignment.End
+        FlowRow(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(
+                    horizontal = dimensionResource(R.dimen.spacing_xsmall),
+                    vertical = dimensionResource(R.dimen.spacing_xsmall)
                 ),
-                itemVerticalAlignment = Alignment.CenterVertically
+            horizontalArrangement = Arrangement.spacedBy(
+                dimensionResource(R.dimen.spacing_xsmall),
+                Alignment.End
+            ),
+            itemVerticalAlignment = Alignment.CenterVertically
+        ) {
+            TextButton(
+                onClick = {
+                    // Error text can hold a signed download URL; the copy gives its own feedback
+                    context.copyToClipBoard(
+                        listOfNotNull(error, extra).joinToString("\n\n"),
+                        sensitive = true
+                    )
+                }
             ) {
-                TextButton(
-                    onClick = {
-                        // Error text can hold a signed download URL; the copy gives its own feedback
-                        context.copyToClipBoard(
-                            listOfNotNull(error, extra).joinToString("\n\n"),
-                            sensitive = true
-                        )
-                    }
-                ) {
-                    Text(text = stringResource(R.string.action_copy_details))
-                }
-                if (onChangeInstaller != null) {
-                    TextButton(onClick = onChangeInstaller) {
-                        Text(text = stringResource(R.string.installer_change))
-                    }
-                }
-                if (onRetry != null) {
-                    Button(onClick = onRetry) {
-                        Text(text = stringResource(R.string.action_try_again))
-                    }
-                } else {
-                    Button(onClick = onDismiss) {
-                        Text(text = stringResource(R.string.action_close))
-                    }
+                Text(text = stringResource(R.string.action_copy_details))
+            }
+            if (onChangeInstaller != null) {
+                TextButton(onClick = onChangeInstaller) {
+                    Text(text = stringResource(R.string.installer_change))
                 }
             }
-
-            Spacer(Modifier.navigationBarsPadding())
+            if (onRetry != null) {
+                Button(onClick = onRetry) {
+                    Text(text = stringResource(R.string.action_try_again))
+                }
+            } else {
+                Button(onClick = onDismiss) {
+                    Text(text = stringResource(R.string.action_close))
+                }
+            }
         }
     }
 }

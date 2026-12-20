@@ -33,6 +33,7 @@ import com.aurora.store.compose.composable.SwitchListItem
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.util.Preferences
+import com.aurora.store.util.Preferences.PREFERENCE_BLACK_THEME
 import com.aurora.store.util.Preferences.PREFERENCE_DEFAULT_SELECTED_TAB
 import com.aurora.store.util.Preferences.PREFERENCE_DYNAMIC_COLORS
 import com.aurora.store.util.Preferences.PREFERENCE_FOR_YOU
@@ -69,6 +70,9 @@ private fun ScreenContent() {
                 Preferences.dynamicColorsDefault
             )
         )
+    }
+    var blackTheme by remember {
+        mutableStateOf(Preferences.getBoolean(context, PREFERENCE_BLACK_THEME))
     }
     var showThemeDialog by rememberSaveable { mutableStateOf(false) }
     var showTabDialog by rememberSaveable { mutableStateOf(false) }
@@ -119,6 +123,25 @@ private fun ScreenContent() {
                     modifier = Modifier.clickable { showThemeDialog = true },
                     headlineContent = { Text(stringResource(R.string.pref_ui_theme)) },
                     supportingContent = { Text(themeEntries.getOrElse(themeStyle) { "" }) }
+                )
+            }
+            item {
+                val lightOnly = themeStyle == 1
+                SwitchListItem(
+                    title = stringResource(R.string.pref_ui_black_theme),
+                    summary = stringResource(
+                        if (lightOnly) {
+                            R.string.pref_ui_black_theme_light
+                        } else {
+                            R.string.pref_ui_black_theme_desc
+                        }
+                    ),
+                    checked = blackTheme,
+                    enabled = !lightOnly,
+                    onCheckedChange = { checked ->
+                        blackTheme = checked
+                        context.save(PREFERENCE_BLACK_THEME, checked)
+                    }
                 )
             }
             if (isSAndAbove) {

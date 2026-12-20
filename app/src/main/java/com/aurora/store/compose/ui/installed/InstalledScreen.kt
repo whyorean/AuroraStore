@@ -208,7 +208,7 @@ private fun ScreenContent(
                         selected.size,
                         selected.size
                     ),
-                    navigationIcon = painterResource(R.drawable.ic_cancel),
+                    navigationIcon = painterResource(R.drawable.ic_close),
                     navigationLabel = stringResource(R.string.action_clear_selection),
                     actions = {
                         TextButton(
@@ -275,7 +275,13 @@ private fun ScreenContent(
                 else -> {
                     if (apps.itemCount == 0 && (query.isNotBlank() || state.isFiltering)) {
                         Placeholder(
-                            painter = painterResource(R.drawable.ic_apps_outage),
+                            painter = painterResource(
+                                if (query.isNotBlank()) {
+                                    R.drawable.ic_round_search
+                                } else {
+                                    R.drawable.ic_tune
+                                }
+                            ),
                             message = stringResource(R.string.installed_no_match),
                             description = stringResource(R.string.installed_no_match_desc),
                             actionLabel = stringResource(R.string.action_reset),
@@ -291,7 +297,7 @@ private fun ScreenContent(
                         )
                     } else if (apps.itemCount == 0) {
                         Placeholder(
-                            painter = painterResource(R.drawable.ic_apps_outage),
+                            painter = painterResource(R.drawable.ic_apps),
                             message = stringResource(R.string.no_apps_available)
                         )
                     } else {
@@ -461,7 +467,7 @@ private fun InstalledSearchField(query: String, onSearch: (String) -> Unit, coun
         trailingIcon = if (query.isNotEmpty()) {
             {
                 TooltipIconButton(
-                    painter = painterResource(R.drawable.ic_cancel),
+                    painter = painterResource(R.drawable.ic_close),
                     label = stringResource(R.string.action_clear),
                     onClick = { onSearch(String()) }
                 )

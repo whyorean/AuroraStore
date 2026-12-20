@@ -26,7 +26,7 @@ import com.aurora.store.R
 import com.aurora.store.compose.composable.app.AnimatedAppIcon
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
-import com.aurora.store.compose.theme.colorGreen
+import com.aurora.store.compose.theme.successColor
 import com.aurora.store.data.model.DownloadStatus
 import com.aurora.store.data.room.download.Download
 import com.aurora.store.util.CommonUtil.getETAString
@@ -105,7 +105,7 @@ private fun downloadMark(status: DownloadStatus): (@Composable () -> Unit)? = wh
             Icon(
                 painter = painterResource(R.drawable.ic_check),
                 contentDescription = null,
-                tint = colorGreen
+                tint = successColor
             )
         }
     }
@@ -123,7 +123,7 @@ private fun downloadMark(status: DownloadStatus): (@Composable () -> Unit)? = wh
     DownloadStatus.CANCELLED -> {
         {
             Icon(
-                painter = painterResource(R.drawable.ic_cancel),
+                painter = painterResource(R.drawable.ic_close),
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant
             )

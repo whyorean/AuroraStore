@@ -61,13 +61,15 @@ fun VersionChangeText(
         overflow = TextOverflow.Ellipsis,
         text = buildAnnotatedString {
             prefix?.let { append(it) }
+            // Not swapped for RTL: the paragraph and the arrow already mirror. Each version is
+            // isolated, or a Latin name ("2.1-beta") makes the line left-to-right in an RTL layout
             if (installedName.isNotBlank()) {
-                append(localVersion)
+                append(localVersion.isolated())
                 append(" ")
                 appendInlineContent("iconId", arrowText)
                 append(" ")
             }
-            append(updateVersion)
+            append(updateVersion.isolated())
         },
         inlineContent = mapOf(
             "iconId" to InlineTextContent(
@@ -85,3 +87,6 @@ fun VersionChangeText(
         )
     )
 }
+
+/** Wraps in Unicode first-strong isolates (FSI ... PDI), neutral to the text around */
+private fun String.isolated(): String = "\u2068$this\u2069"

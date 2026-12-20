@@ -8,15 +8,10 @@ package com.aurora.store.compose.ui.accounts
 import android.accounts.AccountManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -25,13 +20,10 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -40,17 +32,13 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -62,6 +50,8 @@ import com.aurora.extensions.browse
 import com.aurora.store.BuildConfig
 import com.aurora.store.R
 import com.aurora.store.compose.composable.AccountListItem
+import com.aurora.store.compose.composable.ActionItem
+import com.aurora.store.compose.composable.AuroraBottomSheet
 import com.aurora.store.compose.composable.ConfirmDialog
 import com.aurora.store.compose.composable.SectionHeader
 import com.aurora.store.compose.composable.TooltipIconButton
@@ -264,92 +254,75 @@ fun AccountsScreen(
             value = viewModel.discoverableEmails()
         }
 
-        ModalBottomSheet(
-            onDismissRequest = { showAddSheet = false },
-            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+        AuroraBottomSheet(
+            onDismiss = { showAddSheet = false },
+            title = stringResource(R.string.account_add)
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = dimensionResource(R.dimen.spacing_small))
-            ) {
-                Text(
-                    text = stringResource(R.string.account_add),
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.padding(
-                        horizontal = dimensionResource(R.dimen.spacing_large),
-                        vertical = dimensionResource(R.dimen.spacing_small)
-                    )
-                )
+            HorizontalDivider(
+                modifier = Modifier.padding(bottom = dimensionResource(R.dimen.spacing_xsmall))
+            )
 
-                HorizontalDivider(
-                    modifier = Modifier.padding(bottom = dimensionResource(R.dimen.spacing_xsmall))
-                )
-
-                if (deviceEmails.isNotEmpty()) {
-                    SectionLabel(text = stringResource(R.string.account_add_device))
-                    deviceEmails.forEach { email ->
-                        AddOptionRow(
-                            iconRes = R.drawable.ic_account,
-                            label = email,
-                            onClick = {
-                                showAddSheet = false
-                                isAddingAccount = true
-                                viewModel.addSystemAccount(email)
-                            }
-                        )
-                    }
-                    HorizontalDivider(
-                        modifier = Modifier.padding(
-                            vertical = dimensionResource(R.dimen.spacing_xsmall)
-                        )
-                    )
-                }
-
-                AddOptionRow(
-                    iconRes = R.drawable.ic_google,
-                    label = stringResource(R.string.account_add_google),
-                    onClick = {
-                        showAddSheet = false
-                        if (canMicroGLogin) {
-                            isAddingAccount = true
-                            accountChooserLauncher.launch(
-                                AccountManager.newChooseAccountIntent(
-                                    null,
-                                    null,
-                                    arrayOf(GOOGLE_ACCOUNT_TYPE),
-                                    null,
-                                    null,
-                                    null,
-                                    null
-                                )
-                            )
-                        } else {
-                            onNavigateTo(Destination.GoogleLogin(addAccount = true))
-                        }
-                    }
-                )
-
-                if (BuildConfig.SHOW_ANONYMOUS_LOGIN) {
-                    val hasAnonymous = accounts.any { it.isAnonymous }
-                    AddOptionRow(
-                        iconRes = R.drawable.ic_anonymous,
-                        label = stringResource(R.string.account_add_anonymous),
-                        supportingText = if (hasAnonymous) {
-                            stringResource(R.string.account_add_anonymous_exists)
-                        } else {
-                            null
-                        },
-                        enabled = !hasAnonymous,
+            if (deviceEmails.isNotEmpty()) {
+                SectionLabel(text = stringResource(R.string.account_add_device))
+                deviceEmails.forEach { email ->
+                    ActionItem(
+                        icon = painterResource(R.drawable.ic_account),
+                        label = email,
                         onClick = {
                             showAddSheet = false
                             isAddingAccount = true
-                            viewModel.addAnonymousAccount()
+                            viewModel.addSystemAccount(email)
                         }
                     )
                 }
+                HorizontalDivider(
+                    modifier = Modifier.padding(
+                        vertical = dimensionResource(R.dimen.spacing_xsmall)
+                    )
+                )
+            }
 
-                Spacer(Modifier.navigationBarsPadding())
+            ActionItem(
+                icon = painterResource(R.drawable.ic_google),
+                label = stringResource(R.string.account_add_google),
+                onClick = {
+                    showAddSheet = false
+                    if (canMicroGLogin) {
+                        isAddingAccount = true
+                        accountChooserLauncher.launch(
+                            AccountManager.newChooseAccountIntent(
+                                null,
+                                null,
+                                arrayOf(GOOGLE_ACCOUNT_TYPE),
+                                null,
+                                null,
+                                null,
+                                null
+                            )
+                        )
+                    } else {
+                        onNavigateTo(Destination.GoogleLogin(addAccount = true))
+                    }
+                }
+            )
+
+            if (BuildConfig.SHOW_ANONYMOUS_LOGIN) {
+                val hasAnonymous = accounts.any { it.isAnonymous }
+                ActionItem(
+                    icon = painterResource(R.drawable.ic_anonymous),
+                    label = stringResource(R.string.account_add_anonymous),
+                    description = if (hasAnonymous) {
+                        stringResource(R.string.account_add_anonymous_exists)
+                    } else {
+                        null
+                    },
+                    enabled = !hasAnonymous,
+                    onClick = {
+                        showAddSheet = false
+                        isAddingAccount = true
+                        viewModel.addAnonymousAccount()
+                    }
+                )
             }
         }
     }
@@ -420,50 +393,6 @@ private fun SectionLabel(text: String) {
         )
     )
 }
-
-@Composable
-private fun AddOptionRow(
-    iconRes: Int,
-    label: String,
-    onClick: () -> Unit,
-    supportingText: String? = null,
-    enabled: Boolean = true
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-            .alpha(if (enabled) 1f else DISABLED_ALPHA)
-            .padding(
-                horizontal = dimensionResource(R.dimen.spacing_large),
-                vertical = dimensionResource(R.dimen.spacing_medium)
-            ),
-        horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium)),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(
-            painter = painterResource(iconRes),
-            contentDescription = null
-        )
-        Column {
-            Text(
-                text = label,
-                style = MaterialTheme.typography.bodyLarge,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            supportingText?.let {
-                Text(
-                    text = it,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
-    }
-}
-
-private const val DISABLED_ALPHA = 0.38f
 
 @Composable
 private fun OverflowMenu(onRefreshAll: () -> Unit) {

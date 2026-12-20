@@ -27,7 +27,7 @@ val WindowAdaptiveInfo.adaptiveNavigationIcon: Painter
     @Composable
     get() = when {
         isWindowCompact -> painterResource(R.drawable.ic_arrow_back)
-        else -> painterResource(R.drawable.ic_cancel)
+        else -> painterResource(R.drawable.ic_close)
     }
 
 val WindowAdaptiveInfo.adaptiveNavigationLabel: String

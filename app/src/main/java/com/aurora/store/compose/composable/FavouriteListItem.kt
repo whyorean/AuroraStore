@@ -20,9 +20,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.dimensionResource
@@ -31,17 +29,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewWrapper
-import coil3.compose.AsyncImage
-import coil3.request.ImageRequest
-import coil3.request.crossfade
 import com.aurora.gplayapi.model.App
 import com.aurora.store.AuroraApp
 import com.aurora.store.R
 import com.aurora.store.compose.composable.app.AnimatedAppIcon
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
-import com.aurora.store.compose.theme.colorGreen
-import com.aurora.store.compose.theme.colorRed
+import com.aurora.store.compose.theme.successColor
 import com.aurora.store.data.event.InstallerEvent
 import com.aurora.store.data.model.DownloadStatus
 import com.aurora.store.data.room.download.Download
@@ -115,16 +109,11 @@ fun FavouriteListItem(
                         progress = progress
                     )
                 } else {
-                    AsyncImage(
-                        model = ImageRequest.Builder(context)
-                            .data(favourite.iconURL)
-                            .crossfade(true)
-                            .build(),
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier
-                            .requiredSize(dimensionResource(R.dimen.icon_size_medium))
-                            .clip(MaterialTheme.shapes.medium)
+                    AppIcon(
+                        model = favourite.iconURL,
+                        modifier = Modifier.requiredSize(
+                            dimensionResource(R.dimen.icon_size_medium)
+                        )
                     )
                 }
             },
@@ -139,7 +128,7 @@ fun FavouriteListItem(
                         Icon(
                             painter = painterResource(R.drawable.ic_check),
                             contentDescription = stringResource(R.string.title_installed),
-                            tint = colorGreen
+                            tint = successColor
                         )
                     }
                     WithTooltip(label = stringResource(R.string.action_unfavourite)) {
@@ -152,7 +141,7 @@ fun FavouriteListItem(
                             Icon(
                                 painter = painterResource(R.drawable.ic_favorite_checked),
                                 contentDescription = stringResource(R.string.action_unfavourite),
-                                tint = colorRed
+                                tint = MaterialTheme.colorScheme.primary
                             )
                         }
                     }

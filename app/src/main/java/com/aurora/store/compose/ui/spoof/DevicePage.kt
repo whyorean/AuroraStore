@@ -104,7 +104,7 @@ private fun PageContent(
                         WithTooltip(label = stringResource(R.string.action_clear)) {
                             IconButton(onClick = { query = "" }) {
                                 Icon(
-                                    painter = painterResource(R.drawable.ic_cancel),
+                                    painter = painterResource(R.drawable.ic_close),
                                     contentDescription = stringResource(R.string.action_clear)
                                 )
                             }

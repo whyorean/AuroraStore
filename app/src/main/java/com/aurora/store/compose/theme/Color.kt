@@ -12,6 +12,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.toArgb
+import com.google.android.material.color.MaterialColors
 
 /**
  * Whether the active [MaterialTheme] is dark.
@@ -23,33 +25,27 @@ import androidx.compose.ui.graphics.luminance
 @ReadOnlyComposable
 private fun isAppInDarkTheme(): Boolean = MaterialTheme.colorScheme.surface.luminance() < 0.5f
 
+@Composable
+@ReadOnlyComposable
+private fun harmonized(light: Long, dark: Long): Color {
+    val base = Color(if (isAppInDarkTheme()) dark else light).toArgb()
+    return Color(MaterialColors.harmonize(base, MaterialTheme.colorScheme.primary.toArgb()))
+}
+
 /**
  * Amber used to flag warnings/caveats. Lightened in dark theme for adequate contrast.
  */
 val warningColor: Color
     @Composable @ReadOnlyComposable
-    get() = if (isAppInDarkTheme()) Color(0xFFFFB74D) else Color(0xFFB85000)
+    get() = harmonized(light = 0xFFB85000, dark = 0xFFFFB74D)
 
 /**
  * Green used to flag positive/success states. Lightened in dark theme for adequate contrast.
  */
 val successColor: Color
     @Composable @ReadOnlyComposable
-    get() = if (isAppInDarkTheme()) Color(0xFF5BD27A) else Color(0xFF177A32)
+    get() = harmonized(light = 0xFF177A32, dark = 0xFF5BD27A)
 
-val colorGreen: Color
-    @Composable @ReadOnlyComposable
-    get() = if (isAppInDarkTheme()) Color(0xFF81C784) else Color(0xFF388E3C)
-
-val colorRed: Color
-    @Composable @ReadOnlyComposable
-    get() = if (isAppInDarkTheme()) Color(0xFFE57373) else Color(0xFFD32F2F)
-
-/**
- * Brand color schemes seeded from Aurora's accent (#6C63FF), used on devices that don't support
- * dynamic color (Android 11 and below) so the full palette stays on-brand instead of falling back
- * to Material's default purple baseline.
- */
 val BrandLightColorScheme = lightColorScheme(
     primary = Color(0xFF5B52EE),
     onPrimary = Color(0xFFFFFFFF),

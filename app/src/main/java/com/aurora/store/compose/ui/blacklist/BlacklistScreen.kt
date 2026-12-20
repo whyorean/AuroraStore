@@ -211,7 +211,7 @@ private fun ScreenContent(
                 trailingIcon = {
                     if (textFieldState.text.isNotBlank()) {
                         TooltipIconButton(
-                            painter = painterResource(R.drawable.ic_cancel),
+                            painter = painterResource(R.drawable.ic_close),
                             label = stringResource(R.string.action_clear),
                             onClick = { textFieldState.clearText() }
                         )
