@@ -29,9 +29,10 @@ import com.aurora.store.compose.preview.ThemePreviewProvider
 
 /**
  * Single shared layout for every list-row in the app. A leading slot (icon, image…), a
- * stacked headline + supporting + tertiary text column, and a trailing slot (checkbox,
- * button, chip…). [headlineStyle] toggles between data-row (bodyMedium) and settings-row
- * (bodyLarge) typography while keeping every other dimension consistent.
+ * stacked headline + supporting + tertiary text column with an optional [below] slot under it,
+ * and a trailing slot (checkbox, button, chip…). [headlineStyle] toggles between data-row
+ * (bodyMedium) and settings-row (bodyLarge) typography while keeping every other dimension
+ * consistent.
  *
  * Every text slot wraps rather than truncating; nothing here is worth hiding.
  */
@@ -53,7 +54,8 @@ fun AuroraListItem(
     headlineStyle: TextStyle = MaterialTheme.typography.bodyLarge,
     headlineMaxLines: Int = 2,
     supportingMaxLines: Int = Int.MAX_VALUE,
-    tertiaryMaxLines: Int = Int.MAX_VALUE
+    tertiaryMaxLines: Int = Int.MAX_VALUE,
+    below: (@Composable () -> Unit)? = null
 ) {
     Row(
         modifier = modifier
@@ -116,6 +118,7 @@ fun AuroraListItem(
                     overflow = TextOverflow.Ellipsis
                 )
             }
+            if (below != null) below()
         }
         if (trailing != null) trailing()
     }

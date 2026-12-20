@@ -41,6 +41,7 @@ import com.aurora.store.compose.composable.AppIcon
 import com.aurora.store.compose.composition.LocalAppMarkers
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
+import com.aurora.store.compose.theme.successColor
 import com.aurora.store.data.model.AppMarker
 
 /**
@@ -112,15 +113,11 @@ private fun AppMarkerBadge(marker: AppMarker, modifier: Modifier = Modifier) {
     Surface(
         modifier = modifier,
         shape = CircleShape,
-        color = if (update) {
-            MaterialTheme.colorScheme.primary
-        } else {
-            MaterialTheme.colorScheme.secondaryContainer
-        },
+        color = if (update) MaterialTheme.colorScheme.primary else successColor,
         contentColor = if (update) {
             MaterialTheme.colorScheme.onPrimary
         } else {
-            MaterialTheme.colorScheme.onSecondaryContainer
+            MaterialTheme.colorScheme.surface
         },
         border = BorderStroke(2.dp, MaterialTheme.colorScheme.surface)
     ) {
