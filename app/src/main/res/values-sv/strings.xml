@@ -263,7 +263,6 @@
     <string name="filter_latest">Senaste</string>
     <string name="details_compatibility_title">Kompatibilitet</string>
     <string name="default_spoof">Standard</string>
-    <string name="available_spoof">Tillgänglig</string>
     <string name="status_verifying">Bekräftar</string>
     <string name="action_install_microG">Installera microG-paket</string>
     <string name="details_data_safety_collect">Data som denna app kan samla</string>
@@ -314,7 +313,6 @@
     <string name="export_app_summary_success">Framgångsrikt exporterad appbunt</string>
     <string name="export_app_summary_fail">Misslyckades att exportera appbunt</string>
     <string name="checking_updates">Söker efter uppdateringar</string>
-    <string name="force_restart_snack">Starta om att tillämpa ändringar?</string>
     <string name="force_restart_summary">Aurora Store måste startas om för att tillämpa de nyligen ändrade inställningarna</string>
     <string name="authentication_required_title">Autentisering krävs</string>
     <string name="authentication_required_unarchive">Logga in på ditt Google Play-konto för att packa upp appen!</string>

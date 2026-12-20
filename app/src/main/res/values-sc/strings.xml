@@ -422,7 +422,6 @@
     <string name="export_app_summary_fail">No est istadu possìbile esportare su pachete de s\'aplicatzione</string>
     <string name="check_updates">Chirca agiornamentos</string>
     <string name="checking_updates">Chirchende agiornamentos</string>
-    <string name="force_restart_snack">Torrare a allùghere pro aplicare sas modìficas?</string>
     <string name="force_restart_title">Torra a allùghere Aurora Store</string>
     <string name="force_restart_summary">Aurora Store depet èssere torradu a allùghere pro aplicare sas impostatziones noas</string>
     <string name="status_downloading">Iscarrighende</string>
@@ -440,7 +439,6 @@
     <string name="authentication_required_title">Autenticatzione rechesta</string>
     <string name="authentication_required_unarchive">Intra in su contu tuo de Google Play pro bogare s\'aplicatzione dae s\'archìviu!</string>
     <string name="default_spoof">Predefinida</string>
-    <string name="available_spoof">A disponimentu</string>
     <string name="header_blacklist_selected">In sa lista niedda</string>
     <string name="header_blacklist_others">Àteras</string>
     <string name="no_description">Peruna descritzione a disponimentu</string>

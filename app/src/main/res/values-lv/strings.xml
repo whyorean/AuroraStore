@@ -288,7 +288,6 @@
     <string name="checking_updates">Pārbauda atjauninājumus</string>
     <string name="made_with_love">Ar <xliff:g id="heart_emoji">%1$s</xliff:g> radīta Indijā</string>
     <string name="default_spoof">Noklusējums</string>
-    <string name="available_spoof">Pieejams</string>
     <string name="filter_latest">Jaunākās</string>
     <string name="toast_black_import_failed">Neizdevās ievietot izņēmumus!</string>
     <string name="toast_black_export_success">Izņēmumu saraksts izgūts.</string>
@@ -358,7 +357,6 @@
     <string name="microg_installer_subtitle">Nepieciešams uzstādīt microG pavadošo lietotni</string>
     <string name="microg_installer_desc">Palīdz apiet lietotņu veseluma (tikai uzstādītājs) pārbaudi</string>
     <string name="loading">Notiek ielādēšana</string>
-    <string name="force_restart_snack">Palaist no jauna, lai pielietotu izmaiņas?</string>
     <string name="action_retry">Mēģināt vēlreiz</string>
     <string name="action_view_on_play">Apskatīt Play veikalā</string>
     <string name="pref_source_filters_title">Atsijāt lietotnes no citiem avotiem</string>

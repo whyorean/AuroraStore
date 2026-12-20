@@ -5,6 +5,8 @@
 
 package com.aurora.store.compose.ui.main
 
+import android.content.Context
+import android.net.ConnectivityManager
 import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
@@ -45,6 +47,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.core.content.getSystemService
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.extensions.canWriteObbs
@@ -68,6 +71,8 @@ import com.aurora.store.compose.ui.commons.AccountAvatar
 import com.aurora.store.compose.ui.commons.MoreSheet
 import com.aurora.store.compose.ui.commons.OfflineBanner
 import com.aurora.store.compose.ui.sheets.AppUpdateSheet
+import com.aurora.store.compose.ui.updates.BulkTrackerDialog
+import com.aurora.store.compose.ui.updates.MeteredUpdateDialog
 import com.aurora.store.compose.ui.updates.UpdatesScreen
 import com.aurora.store.data.model.ExodusTracker
 import com.aurora.store.data.model.NetworkStatus
@@ -83,9 +88,16 @@ import com.aurora.store.util.StorageUtil
 import com.aurora.store.viewmodel.all.UpdatesViewModel
 import com.aurora.store.viewmodel.commons.MoreViewModel
 import com.aurora.store.viewmodel.notifications.NotificationsViewModel
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 
 // The permission screen leaves out those the running Android version doesn't have
 private val obbPermissions = setOf(
@@ -223,6 +235,130 @@ fun MainScreen(
         } else {
             checkTrackersThenUpdate(request)
         }
+    }
+
+    var meteredPrompt by remember { mutableStateOf<MeteredPrompt?>(null) }
+    var trackerPrompt by remember { mutableStateOf<TrackerPrompt?>(null) }
+
+    suspend fun newTrackersIn(updates: List<Update>): Map<Update, Int> = coroutineScope {
+        val limit = Semaphore(TRACKER_LOOKUPS_AT_ONCE)
+        updates.map { update ->
+            async {
+                limit.withPermit {
+                    val installed = PackageUtil.getInstalledVersionCode(context, update.packageName)
+                    update to updatesViewModel.getNewTrackers(update.packageName, installed).size
+                }
+            }
+        }.awaitAll().filter { (_, count) -> count > 0 }.toMap()
+    }
+
+    fun updateAll(requested: List<Update>) {
+        val refusals = updatesViewModel.refusals.value
+        val (refused, selectedUpdates) = requested.partition { it.refusalIn(refusals) != null }
+        val skipped = mutableListOf<String>()
+        if (refused.isNotEmpty()) {
+            skipped += resources.getQuantityString(
+                R.plurals.updates_skipped_refused,
+                refused.size,
+                refused.size
+            )
+        }
+        if (selectedUpdates.any { it.fileList.requiresObbDir() } && !context.canWriteObbs()) {
+            onNavigateTo(Destination.PermissionRationale(obbPermissions))
+            if (skipped.isNotEmpty()) messenger.show(skipped.joinToString("\n"))
+            return
+        }
+        val (heldBack, toUpdate) = selectedUpdates.partition {
+            warnPermissions && it.newPermissions.isNotEmpty()
+        }
+        if (heldBack.isNotEmpty()) {
+            skipped += resources.getQuantityString(
+                R.plurals.updates_skipped_new_permissions,
+                heldBack.size,
+                heldBack.size
+            )
+        }
+        if (toUpdate.isEmpty()) {
+            if (skipped.isNotEmpty()) messenger.show(skipped.joinToString("\n"))
+            return
+        }
+        coroutineScope.launch {
+            if (context.isOnMeteredNetwork()) {
+                val answer = CompletableDeferred<Boolean>()
+                meteredPrompt = MeteredPrompt(
+                    count = toUpdate.size,
+                    bytes = toUpdate.sumOf { it.shownSize },
+                    answer = answer
+                )
+                if (!answer.await()) return@launch
+            }
+            var selected = toUpdate
+            if (Preferences.getBoolean(context, PREFERENCE_UPDATES_WARN_TRACKERS, false)) {
+                val self = coroutineContext.job
+                toUpdate.forEach { checkingJobs[it.packageName] = self }
+                val found = try {
+                    newTrackersIn(toUpdate)
+                } finally {
+                    toUpdate.map { it.packageName }
+                        .filter { checkingJobs[it] === self }
+                        .forEach { checkingJobs.remove(it) }
+                }
+                if (found.isNotEmpty()) {
+                    val answer = CompletableDeferred<Boolean?>()
+                    trackerPrompt = TrackerPrompt(
+                        found = found.map { (update, count) -> update.displayName to count },
+                        answer = answer
+                    )
+                    when (answer.await()) {
+                        null -> return@launch
+                        false -> {
+                            selected = toUpdate - found.keys
+                            skipped += resources.getQuantityString(
+                                R.plurals.updates_skipped_new_trackers,
+                                found.size,
+                                found.size
+                            )
+                        }
+                        true -> Unit
+                    }
+                }
+            }
+            updatesViewModel.downloadAll(selected)
+            if (skipped.isNotEmpty()) messenger.show(skipped.joinToString("\n"))
+        }
+    }
+
+    meteredPrompt?.let { prompt ->
+        MeteredUpdateDialog(
+            count = prompt.count,
+            bytes = prompt.bytes,
+            onConfirm = {
+                meteredPrompt = null
+                prompt.answer.complete(true)
+            },
+            onDismiss = {
+                meteredPrompt = null
+                prompt.answer.complete(false)
+            }
+        )
+    }
+
+    trackerPrompt?.let { prompt ->
+        BulkTrackerDialog(
+            found = prompt.found,
+            onUpdateAll = {
+                trackerPrompt = null
+                prompt.answer.complete(true)
+            },
+            onSkip = {
+                trackerPrompt = null
+                prompt.answer.complete(false)
+            },
+            onDismiss = {
+                trackerPrompt = null
+                prompt.answer.complete(null)
+            }
+        )
     }
 
     if (showMoreSheet) {
@@ -431,49 +567,16 @@ fun MainScreen(
                                     onRequestUpdate = { update ->
                                         requestUpdate(UpdateRequest(update))
                                     },
-                                    onRequestUpdateAll = { requested ->
-                                        val refusals = updatesViewModel.refusals.value
-                                        val (refused, selectedUpdates) = requested.partition {
-                                            it.refusalIn(refusals) != null
-                                        }
-                                        val skipped = mutableListOf<String>()
-                                        if (refused.isNotEmpty()) {
-                                            skipped += resources.getQuantityString(
-                                                R.plurals.updates_skipped_refused,
-                                                refused.size,
-                                                refused.size
-                                            )
-                                        }
-                                        val needsObb = selectedUpdates.any {
-                                            it.fileList.requiresObbDir()
-                                        }
-                                        if (needsObb && !context.canWriteObbs()) {
-                                            onNavigateTo(
-                                                Destination.PermissionRationale(obbPermissions)
-                                            )
-                                        } else {
-                                            val (heldBack, toUpdate) = selectedUpdates.partition {
-                                                warnPermissions && it.newPermissions.isNotEmpty()
-                                            }
-                                            if (heldBack.isNotEmpty()) {
-                                                skipped += resources.getQuantityString(
-                                                    R.plurals.updates_skipped_new_permissions,
-                                                    heldBack.size,
-                                                    heldBack.size
-                                                )
-                                            }
-                                            updatesViewModel.downloadAll(toUpdate)
-                                        }
-                                        if (skipped.isNotEmpty()) {
-                                            messenger.show(skipped.joinToString("\n"))
-                                        }
-                                    },
+                                    onRequestUpdateAll = ::updateAll,
                                     onCancelUpdate = ::cancelUpdate,
                                     onCancelAll = { packageNames ->
                                         packageNames.forEach { checkingJobs.remove(it)?.cancel() }
                                         updatesViewModel.cancelDownloads(packageNames)
                                     },
-                                    checkingPackages = checkingJobs.keys
+                                    checkingPackages = checkingJobs.keys,
+                                    isHeldBack = { update ->
+                                        warnPermissions && update.newPermissions.isNotEmpty()
+                                    }
                                 )
                             }
                         }
@@ -526,3 +629,22 @@ private fun Modifier.hiddenTab(): Modifier = this
     .clearAndSetSemantics {}
     .focusProperties { onEnter = { cancelFocusChange() } }
     .focusGroup()
+
+private const val TRACKER_LOOKUPS_AT_ONCE = 4
+
+private class MeteredPrompt(
+    val count: Int,
+    val bytes: Long,
+    val answer: CompletableDeferred<Boolean>
+)
+
+private class TrackerPrompt(
+    val found: List<Pair<String, Int>>,
+    val answer: CompletableDeferred<Boolean?>
+)
+
+private val Update.shownSize: Long
+    get() = if (downloadSize > 0) downloadSize else size
+
+private fun Context.isOnMeteredNetwork(): Boolean =
+    getSystemService<ConnectivityManager>()?.isActiveNetworkMetered == true

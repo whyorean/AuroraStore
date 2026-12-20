@@ -417,7 +417,6 @@
     <string name="export_app_summary_fail">Hindi nag export ang app bundle</string>
     <string name="check_updates">Tumingin ng mga bagong update</string>
     <string name="checking_updates">Tinitignan kung merong mga update</string>
-    <string name="force_restart_snack">Ulitin para ma-apply ang pagbabago?</string>
     <string name="force_restart_title">Ulitin ang Aurora Store</string>
     <string name="force_restart_summary">Ang Aurora Store ay kumakailangan na iulitin upang maiganap ang mga bagong naiba na settings</string>
     <string name="status_downloading">Ni-download</string>
@@ -432,7 +431,6 @@
     <string name="authentication_required_title">Ang authentication ay kinakailangan</string>
     <string name="authentication_required_unarchive">Kailangan mag log in sa iyong Google Play upang matanggal ang pagiging archive ng app!</string>
     <string name="default_spoof">Default</string>
-    <string name="available_spoof">Mga available</string>
     <string name="header_blacklist_selected">Mga naka-blacklist</string>
     <string name="header_blacklist_others">Ang iba</string>
     <string name="no_description">Walang deskripsyon ang nagpapakita</string>

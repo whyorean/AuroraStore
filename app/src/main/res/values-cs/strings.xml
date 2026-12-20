@@ -290,7 +290,6 @@
     <string name="checking_updates">Kontrola aktualizací</string>
     <string name="made_with_love">Vytvořeno s <xliff:g id="heart_emoji">%1$s</xliff:g> v Indii</string>
     <string name="default_spoof">Výchozí</string>
-    <string name="available_spoof">Dostupné</string>
     <string name="toast_black_import_failed">Nepodařilo se importovat černou listinu!</string>
     <string name="toast_black_export_failed">Nepodařilo se exportovat černou listinu!</string>
     <string name="toast_black_export_success">Černá listina exportována!</string>
@@ -362,7 +361,6 @@
     <string name="microg_installer_subtitle">Vyžaduje nainstalovanou Doprovodnou aplikaci microG</string>
     <string name="microg_installer_desc">Pomáhá obejít kontrolu integrity aplikací (pouze instalátor)</string>
     <string name="loading">Probíhá načítání</string>
-    <string name="force_restart_snack">Restartovat pro použití změn?</string>
     <string name="action_retry">Opakovat</string>
     <string name="preparing_to_download">Příprava ke stažení</string>
     <string name="verifying_downloads">Ověřování stahování</string>

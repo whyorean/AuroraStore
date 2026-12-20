@@ -305,7 +305,6 @@
     <string name="checking_updates">מחפש עדכונים</string>
     <string name="status_verifying">מאמת</string>
     <string name="default_spoof">ברירת מחדל</string>
-    <string name="available_spoof">זמין</string>
     <plurals name="permissions_requested">
         <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> הרשאות</item>
         <item quantity="two"><xliff:g id="number_of_permissions">%1$d</xliff:g> הרשאות</item>
@@ -346,7 +345,6 @@
         <item quantity="many">נמצאו <xliff:g id="number_of_trackers">%1$d</xliff:g> רכיבי מעקב מזוהים בתוך <xliff:g id="app_version_name">%2$s</xliff:g></item>
         <item quantity="other">נמצאו <xliff:g id="number_of_trackers">%1$d</xliff:g> רכיבי מעקב מזוהים בתוך <xliff:g id="app_version_name">%2$s</xliff:g></item>
     </plurals>
-    <string name="force_restart_snack">לפתוח מחדש לצורך החלת השינויים?</string>
     <string name="no_description">אין תיאור זמין</string>
     <string name="details_more_info">מידע נוסף</string>
     <string name="details_more_package_name">שם חבילה</string>

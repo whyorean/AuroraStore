@@ -290,7 +290,6 @@
     <string name="checking_updates">Перевірка оновлень</string>
     <string name="made_with_love">Зроблено з <xliff:g id="heart_emoji">%1$s</xliff:g> в Індії</string>
     <string name="default_spoof">Типово</string>
-    <string name="available_spoof">Доступно</string>
     <string name="filter_latest">Останні</string>
     <string name="toast_black_import_failed">Не вдалось імпортувати чорний список!</string>
     <string name="toast_black_export_failed">Не вдалось експортувати чорний список!</string>
@@ -362,7 +361,6 @@
     <string name="microg_installer_subtitle">Необхідно встановити супутній застосунок microG</string>
     <string name="microg_installer_desc">Допомагає обійти перевірку цілісності застосунків (тільки встановлювач)</string>
     <string name="loading">Триває завантаження</string>
-    <string name="force_restart_snack">Перезапустити, щоб застосувати зміни?</string>
     <string name="preparing_to_download">Підготовка до завантаження</string>
     <string name="verifying_downloads">Перевірка завантажень</string>
     <string name="action_retry">Повторити</string>

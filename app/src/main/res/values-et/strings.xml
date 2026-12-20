@@ -234,7 +234,6 @@
     <string name="status_failed">Ebaõnnestunud</string>
     <string name="status_cancelled">Tühistatud</string>
     <string name="default_spoof">Vaikeväärtus</string>
-    <string name="available_spoof">Saadaval</string>
     <string name="plexus_progress">Ühilduvuse kontrollimine…</string>
     <string name="details_compatibility_gms_not_required_title">Töötab ilma Google Play teenusteta</string>
     <string name="details_compatibility_no_gms">Ilma Google Play teenusteta</string>
@@ -354,7 +353,6 @@
     <string name="microg_installer_subtitle">Eeldab, et kaasnev MicroG rakendus on paigaldatud</string>
     <string name="microg_installer_desc">Lubab sul jätta vahele rakenduse tervikluse kontrolli (vaid paigaldaja puhul)</string>
     <string name="loading">Laadimine on töös</string>
-    <string name="force_restart_snack">Kas käivitad muudatuste jõustamiseks uuesti?</string>
     <string name="preparing_to_download">Valmistun allalaadimiseks</string>
     <string name="verifying_downloads">Kontrollin allalaaditu õigsust</string>
     <string name="action_retry">Proovi uuesti</string>

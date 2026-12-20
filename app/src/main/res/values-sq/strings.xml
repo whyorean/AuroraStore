@@ -312,7 +312,6 @@
     <string name="app_info_downloads">Shkarkime</string>
     <string name="permission_required">Lyp leje</string>
     <string name="permissions_required">Lyp leje</string>
-    <string name="force_restart_snack">Të riniset, që të aplikohen ndryshimet?</string>
     <string name="action_install_microG">Instalo Paketën microG</string>
     <string name="details_data_safety_collect">Të dhëna që mund të grumbullojë ky aplikacion</string>
     <string name="details_data_safety_collect_none">Zhvilluesi thotë se ky aplikacion s’grumbullon të dhëna përdoruesi.</string>
@@ -349,7 +348,6 @@
     <string name="action_filter_no_ads">Pa reklama</string>
     <string name="loading">Ngarkim në kryerje e sipër</string>
     <string name="status_unavailable">Nuk është gati</string>
-    <string name="available_spoof">Gati</string>
     <string name="details_more_target_api">Synimi</string>
     <string name="action_retry">Riprovoni</string>
     <string name="preparing_to_download">Po përgatitet të shkarkojë</string>

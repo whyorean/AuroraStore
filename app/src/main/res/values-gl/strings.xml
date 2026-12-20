@@ -293,7 +293,6 @@
     <string name="authentication_required_title">Autenticación obrigatoria</string>
     <string name="authentication_required_unarchive">Por favor, inicia sesión na túa conta de Google Play para desarquivar a aplicación!</string>
     <string name="default_spoof">Por defecto</string>
-    <string name="available_spoof">Dispoñible</string>
     <plurals name="permissions_requested">
         <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> permisos</item>
         <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> permisos</item>
@@ -458,7 +457,6 @@
     </plurals>
     <string name="toast_fav_install_none">Non hai nada que instalar</string>
     <string name="toast_fav_install_failed">Non se puideron obter os detalles da aplicación</string>
-    <string name="force_restart_snack">Reiniciar para aplicar os cambios?</string>
     <plurals name="exodus_report_trackers">
         <item quantity="one"><xliff:g id="number_of_trackers">%1$d</xliff:g> known trackers(s) found in <xliff:g id="app_version_name">%2$s</xliff:g></item>
         <item quantity="other"><xliff:g id="number_of_trackers">%1$d</xliff:g> known trackers(s) found in <xliff:g id="app_version_name">%2$s</xliff:g></item>

@@ -288,7 +288,6 @@
     <string name="status_downloading">Baixando</string>
     <string name="status_cancelled">Cancelado</string>
     <string name="authentication_required_title">Autenticação necessária</string>
-    <string name="available_spoof">Disponível</string>
     <string name="toast_black_export_success">Lista negra exportada!</string>
     <string name="toast_black_import_failed">A importação da lista negra falhou!</string>
     <string name="action_unarchive">Desarquivar</string>
@@ -348,7 +347,6 @@
     <string name="microg_installer_subtitle">Requer a instalação do aplicativo complementar microG</string>
     <string name="microg_installer_desc">Ajuda você a ignorar a verificação de integridade do aplicativo (somente instalador)</string>
     <string name="manual_download_version_error">O código da versão só pode conter dígitos</string>
-    <string name="force_restart_snack">Reiniciar para aplicar mudanças?</string>
     <string name="no_description">Nenhuma descrição disponível</string>
     <string name="details_more_info">Mais informações</string>
     <string name="details_more_target_api">Alvos</string>

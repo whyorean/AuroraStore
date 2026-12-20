@@ -294,7 +294,6 @@
     <string name="pref_network_microg_login_desc">Googleアカウントへのサインイン時にmicroGを使用した認証を行い、よりシンプルなサインインフローを実現します</string>
     <string name="authentication_required_title">認証する必要があります</string>
     <string name="pref_updates_restrictions_title">自動更新の制限</string>
-    <string name="available_spoof">利用可能</string>
     <string name="toast_black_export_success">ブラックリストをエクスポートしました！</string>
     <string name="plexus_progress">互換性をチェックしています…</string>
     <string name="checking_updates">更新の確認</string>
@@ -319,7 +318,6 @@
     <string name="manual_download_version_error">バージョンコードは数字のみが利用できます</string>
     <string name="toast_black_import_failed">ブラックリストのインポートに失敗しました!</string>
     <string name="toast_black_export_failed">ブラックリストのエクスポートに失敗しました!</string>
-    <string name="force_restart_snack">変更を適用するために再起動しますか?</string>
     <string name="status_verifying">検証中</string>
     <string name="authentication_required_unarchive">アプリのアーカイブを解除するためにはGoogle Play アカウントにログインしてください!</string>
     <string name="default_spoof">デフォルト</string>

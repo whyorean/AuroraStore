@@ -47,7 +47,6 @@
     <string name="toast_black_import_failed">بلیک لسٹ درآمد کرنے میں ناکام!</string>
     <string name="authentication_required_unarchive">براہ کرم ایپ کو غیر سنجیدہ کرنے کے لئے اپنے گوگل پلے اکاؤنٹ میں لاگ ان کریں!</string>
     <string name="default_spoof">پہلے سے طے شدہ</string>
-    <string name="available_spoof">دستیاب ہے</string>
     <string name="details_compatibility_gms_not_required_subtitle">یہ ایپ گوگل کی ملکیتی لائبریری کے بغیر کام کرتی ہے۔ تاہم ، اس کے باوجود بھی تیسری پارٹی کے دیگر لائبریریوں کو مناسب طریقے سے کام کرنے کی ضرورت ہوسکتی ہے۔</string>
     <string name="details_compatibility_microg">مائکروگ پروجیکٹ کے ساتھ</string>
     <string name="details_compatibility_status_unsupported">غیر تعاون یافتہ: فعال نہیں</string>

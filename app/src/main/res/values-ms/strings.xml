@@ -356,7 +356,6 @@
     <string name="export_app_summary_fail">Berkas aplikasi gagal dieksport</string>
     <string name="check_updates">Periksa kemas kini</string>
     <string name="checking_updates">Memeriksa kemas kini</string>
-    <string name="force_restart_snack">Mulakan semula untuk menerapkan perubahan?</string>
     <string name="force_restart_title">Mulakan semula Aurora Store</string>
     <string name="force_restart_summary">Aurora Store perlu dimulakan semula untuk menerapkan tetapan yang baru saja diubah</string>
     <string name="status_downloading">Memuat turun</string>
@@ -371,7 +370,6 @@
     <string name="authentication_required_title">Pengesahan identiti diperlukan</string>
     <string name="authentication_required_unarchive">Sila log masuk ke akaun Google Play anda untuk menyaharkib apl ini!</string>
     <string name="default_spoof">Asal</string>
-    <string name="available_spoof">Tersedia</string>
     <string name="header_blacklist_selected">Disenaraihitamkan</string>
     <string name="header_blacklist_others">Lain-lain</string>
     <string name="no_description">Tiada penerangan tersedia</string>

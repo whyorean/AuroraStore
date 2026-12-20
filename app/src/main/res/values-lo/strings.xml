@@ -300,7 +300,6 @@
     <string name="export_app_summary_fail">ສົ່ງອອກ App Bundle ບໍ່ສຳເລັດ</string>
     <string name="check_updates">ກວດສອບອັບເດດ</string>
     <string name="checking_updates">ກຳລັງກວດສອບອັບເດດ</string>
-    <string name="force_restart_snack">ເລີ່ມແອັບໃໝ່ເພື່ອໃຫ້ການປ່ຽນແປງມີຜົນ?</string>
     <string name="force_restart_title">ເລີ່ມ Aurora Store ໃໝ່</string>
     <string name="force_restart_summary">ຕ້ອງເລີ່ມ Aurora Store ໃໝ່ເພື່ອໃຫ້ການຕັ້ງຄ່າທີ່ປ່ຽນແປງມີຜົນ</string>
     <string name="status_downloading">ກຳລັງດາວໂຫລດ</string>
@@ -313,7 +312,6 @@
     <string name="authentication_required_title">ຈຳເປັນຕ້ອງມີການຢືນຢັນຕົວຕົນ</string>
     <string name="authentication_required_unarchive">ກະລຸນາເຂົ້າສູ່ລະບົບບັນຊີ Google Play ຂອງທ່ານເພື່ອຍົກເລີກການເກັບແຟ້ມແອັບ!</string>
     <string name="default_spoof">ຄ່າເລີ່ມຕົ້ນ</string>
-    <string name="available_spoof">ພ້ອມໃຊ້ງານ</string>
     <string name="no_description">ບໍ່ມີຄຳອະທິບາຍ</string>
     <plurals name="permissions_requested">
         <item quantity="other">ການອະນຸຍາດ <xliff:g id="number_of_permissions">%1$d</xliff:g> ລາຍການ</item>

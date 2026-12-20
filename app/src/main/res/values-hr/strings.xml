@@ -211,7 +211,6 @@
     <string name="authentication_required_title">Autentifikacija je neophodna</string>
     <string name="authentication_required_unarchive">Prijavi se na svoj Google Play račun za raspakiranje aplikacije!</string>
     <string name="default_spoof">Zadano</string>
-    <string name="available_spoof">Dostupno</string>
     <string name="unable_to_open">Aplikacija se ne može otvoriti</string>
     <string name="force_restart_title">Ponovo pokreni Aurora Store</string>
     <string name="add_dispenser_title">Dodaj dozator</string>

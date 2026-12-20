@@ -288,7 +288,6 @@
     <string name="checking_updates">Verificando se há atualizações</string>
     <string name="made_with_love">Feito com <xliff:g id="heart_emoji">%1$s</xliff:g> na Índia</string>
     <string name="default_spoof">Padrão</string>
-    <string name="available_spoof">Disponíveis</string>
     <string name="filter_latest">Mais recentes</string>
     <string name="toast_black_import_failed">Falha ao importar a lista de aplicativos com atualizações bloqueadas!</string>
     <string name="toast_black_export_failed">Falha ao exportar a lista de apps com atualizações bloqueadas!</string>
@@ -358,7 +357,6 @@
     <string name="microg_installer_subtitle">Requer que o app companheiro do microG esteja instalado</string>
     <string name="microg_installer_desc">Ajuda a burlar a checagem da Integridade do App (apenas o instalador)</string>
     <string name="loading">Carregando</string>
-    <string name="force_restart_snack">Reiniciar para aplicar mudanças?</string>
     <string name="preparing_to_download">Preparando para baixar</string>
     <string name="verifying_downloads">Verificando downloads</string>
     <string name="action_retry">Tentar novamente</string>

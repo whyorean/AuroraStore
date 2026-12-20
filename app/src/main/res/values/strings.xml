@@ -443,6 +443,27 @@
         <item quantity="one">Skipped %1$d update that requests new permissions</item>
         <item quantity="other">Skipped %1$d updates that request new permissions</item>
     </plurals>
+    <plurals name="updates_skipped_new_trackers">
+        <item quantity="one">Skipped %1$d update that adds trackers</item>
+        <item quantity="other">Skipped %1$d updates that add trackers</item>
+    </plurals>
+    <string name="updates_total_size">About <xliff:g id="size">%1$s</xliff:g> to download</string>
+    <string name="updates_new_permissions_badge">New permissions</string>
+    <string name="updates_metered_title">Update on a metered connection?</string>
+    <plurals name="updates_metered_message">
+        <item quantity="one">You\'re on a metered connection, such as mobile data. Updating %1$d app downloads about %2$s.</item>
+        <item quantity="other">You\'re on a metered connection, such as mobile data. Updating %1$d apps downloads about %2$s.</item>
+    </plurals>
+    <plurals name="updates_trackers_title">
+        <item quantity="one">%1$d update adds trackers</item>
+        <item quantity="other">%1$d updates add trackers</item>
+    </plurals>
+    <string name="updates_trackers_desc">Exodus Privacy lists trackers in these updates that the installed versions don\'t have:</string>
+    <plurals name="updates_trackers_row">
+        <item quantity="one">%1$s: %2$d new tracker</item>
+        <item quantity="other">%1$s: %2$d new trackers</item>
+    </plurals>
+    <string name="action_skip_these">Skip these</string>
     <plurals name="updates_skipped_refused">
         <item quantity="one">Skipped %1$d update that Google Play refused before</item>
         <item quantity="other">Skipped %1$d updates that Google Play refused before</item>
@@ -872,7 +893,8 @@
     <string name="checking_updates">Checking for updates</string>
 
     <!-- ForceRestartDialog -->
-    <string name="force_restart_snack">Restart to apply changes?</string>
+    <string name="restart_banner_device">Restart Aurora Store to use the new device profile</string>
+    <string name="restart_banner_language">Restart Aurora Store to use the new language</string>
     <string name="force_restart_title">Restart Aurora Store</string>
     <string name="force_restart_summary">Aurora Store needs to be restarted to apply the newly changed settings</string>
 
@@ -904,7 +926,14 @@
 
     <!-- SpoofFragment -->
     <string name="default_spoof">This device</string>
-    <string name="available_spoof">Other devices</string>
+    <string name="device_search_hint">Search devices</string>
+    <string name="device_no_results">No device matches</string>
+    <string name="device_group_phones">Phones</string>
+    <string name="device_group_tablets">Tablets</string>
+    <string name="device_group_computers">Chromebooks and PCs</string>
+    <string name="device_group_tvs">TVs</string>
+    <string name="device_group_watches">Watches</string>
+    <string name="device_group_cars">Cars</string>
 
     <!-- BlacklistFragment -->
     <string name="header_blacklist_selected">Hidden</string>

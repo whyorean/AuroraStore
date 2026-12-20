@@ -7,6 +7,7 @@ package com.aurora.store.compose.ui.preferences.language
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -25,15 +26,10 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -44,7 +40,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -60,6 +55,7 @@ import com.aurora.store.compose.composable.SectionHeader
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.WithTooltip
 import com.aurora.store.compose.navigation.Destination
+import com.aurora.store.compose.ui.commons.RestartBanner
 import com.aurora.store.viewmodel.preferences.LanguageViewModel
 import java.util.Locale
 
@@ -74,26 +70,11 @@ fun LanguagePreferenceScreen(
     val primaryChanged by viewModel.primaryChanged.collectAsStateWithLifecycle()
     val followsSystem by viewModel.followsSystem.collectAsStateWithLifecycle()
 
-    val resources = LocalResources.current
     val focusManager = LocalFocusManager.current
-    val snackBarHostState = remember { SnackbarHostState() }
     val listState = rememberLazyListState()
 
     var draggedKey by remember { mutableStateOf<String?>(null) }
     var dragOffset by remember { mutableFloatStateOf(0f) }
-
-    LaunchedEffect(primaryChanged) {
-        if (!primaryChanged) return@LaunchedEffect
-        val result = snackBarHostState.showSnackbar(
-            message = resources.getString(R.string.force_restart_snack),
-            actionLabel = resources.getString(R.string.action_restart),
-            duration = SnackbarDuration.Indefinite
-        )
-        if (result == SnackbarResult.ActionPerformed) {
-            viewModel.applyAppLanguage()
-            onNavigateTo(Destination.Splash())
-        }
-    }
 
     fun onDrag(delta: Float) {
         val key = draggedKey ?: return
@@ -114,204 +95,222 @@ fun LanguagePreferenceScreen(
     }
 
     Scaffold(
-        snackbarHost = { SnackbarHost(hostState = snackBarHostState) },
         topBar = { TopAppBar(title = stringResource(R.string.title_languages)) }
     ) { paddingValues ->
-        LazyColumn(
+        Column(
             modifier = Modifier
                 .padding(paddingValues)
                 .consumeWindowInsets(paddingValues)
                 .imePadding()
-                .fillMaxSize(),
-            state = listState
+                .fillMaxSize()
         ) {
-            item(key = "search") {
-                TextField(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(dimensionResource(R.dimen.spacing_medium)),
-                    value = query,
-                    onValueChange = viewModel::search,
-                    placeholder = { Text(stringResource(R.string.language_search_hint)) },
-                    leadingIcon = {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_round_search),
-                            contentDescription = null
-                        )
-                    },
-                    trailingIcon = {
-                        if (query.isNotEmpty()) {
-                            WithTooltip(label = stringResource(R.string.action_clear)) {
-                                IconButton(onClick = { viewModel.search("") }) {
-                                    Icon(
-                                        painter = painterResource(R.drawable.ic_cancel),
-                                        contentDescription = stringResource(R.string.action_clear)
-                                    )
-                                }
-                            }
-                        }
-                    },
-                    singleLine = true,
-                    shape = CircleShape,
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                    keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
-                    colors = TextFieldDefaults.colors(
-                        focusedIndicatorColor = Color.Transparent,
-                        unfocusedIndicatorColor = Color.Transparent
-                    )
+            if (primaryChanged) {
+                RestartBanner(
+                    text = stringResource(R.string.restart_banner_language),
+                    onRestart = {
+                        viewModel.applyAppLanguage()
+                        onNavigateTo(Destination.Splash())
+                    }
                 )
             }
-
-            if (query.isBlank()) {
-                item(key = "header-selected") {
-                    SectionHeader(
-                        title = stringResource(R.string.language_selected),
-                        subtitle = if (languages.size > 1) {
-                            stringResource(R.string.language_reorder_hint)
-                        } else {
-                            null
-                        }
-                    )
-                }
-                itemsIndexed(items = languages, key = { _, locale ->
-                    keyOf(locale)
-                }) { index, locale ->
-                    val key = keyOf(locale)
-                    val isDragged = draggedKey == key
-                    val moveUp = stringResource(R.string.language_move_up)
-                    val moveDown = stringResource(R.string.language_move_down)
-                    ListItem(
+            LazyColumn(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth(),
+                state = listState
+            ) {
+                item(key = "search") {
+                    TextField(
                         modifier = Modifier
-                            .semantics {
-                                customActions = buildList {
-                                    if (index > 0) {
-                                        add(
-                                            CustomAccessibilityAction(moveUp) {
-                                                viewModel.move(index, index - 1)
-                                                true
-                                            }
-                                        )
-                                    }
-                                    if (index < languages.lastIndex) {
-                                        add(
-                                            CustomAccessibilityAction(moveDown) {
-                                                viewModel.move(index, index + 1)
-                                                true
-                                            }
-                                        )
-                                    }
-                                }
-                            }
-                            .zIndex(if (isDragged) 1f else 0f)
-                            .graphicsLayer { translationY = if (isDragged) dragOffset else 0f }
-                            .pointerInput(key) {
-                                detectDragGesturesAfterLongPress(
-                                    onDragStart = {
-                                        draggedKey = key
-                                        dragOffset = 0f
-                                    },
-                                    onDragEnd = { draggedKey = null },
-                                    onDragCancel = { draggedKey = null },
-                                    onDrag = { change, amount ->
-                                        change.consume()
-                                        onDrag(amount.y)
-                                    }
-                                )
-                            },
-                        colors = if (isDragged) {
-                            ListItemDefaults.colors(
-                                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
-                            )
-                        } else {
-                            ListItemDefaults.colors()
-                        },
-                        leadingContent = {
+                            .fillMaxWidth()
+                            .padding(dimensionResource(R.dimen.spacing_medium)),
+                        value = query,
+                        onValueChange = viewModel::search,
+                        placeholder = { Text(stringResource(R.string.language_search_hint)) },
+                        leadingIcon = {
                             Icon(
-                                painter = painterResource(R.drawable.ic_drag_indicator),
+                                painter = painterResource(R.drawable.ic_round_search),
                                 contentDescription = null
                             )
                         },
-                        headlineContent = { Text(locale.displayName) },
-                        supportingContent = {
-                            Text(
-                                stringResource(
-                                    if (index == 0) {
-                                        R.string.language_primary
-                                    } else {
-                                        R.string.language_secondary
-                                    }
-                                )
-                            )
-                        },
-                        trailingContent = if (languages.size > 1) {
-                            {
-                                WithTooltip(label = stringResource(R.string.language_remove)) {
-                                    IconButton(onClick = { viewModel.remove(locale) }) {
+                        trailingIcon = {
+                            if (query.isNotEmpty()) {
+                                WithTooltip(label = stringResource(R.string.action_clear)) {
+                                    IconButton(onClick = { viewModel.search("") }) {
                                         Icon(
                                             painter = painterResource(R.drawable.ic_cancel),
                                             contentDescription = stringResource(
-                                                R.string.language_remove
+                                                R.string.action_clear
                                             )
                                         )
                                     }
                                 }
                             }
-                        } else {
-                            null
-                        }
-                    )
-                }
-            }
-
-            if (!followsSystem) {
-                item(key = "use-system") {
-                    ListItem(
-                        modifier = Modifier.clickable { viewModel.useSystemLanguage() },
-                        leadingContent = {
-                            Icon(
-                                painter = painterResource(R.drawable.ic_language),
-                                contentDescription = null
-                            )
                         },
-                        headlineContent = { Text(stringResource(R.string.language_use_system)) },
-                        supportingContent = {
-                            Text(
-                                stringResource(
-                                    R.string.language_use_system_desc,
-                                    viewModel.systemLanguage.displayName
+                        singleLine = true,
+                        shape = CircleShape,
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                        keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
+                        colors = TextFieldDefaults.colors(
+                            focusedIndicatorColor = Color.Transparent,
+                            unfocusedIndicatorColor = Color.Transparent
+                        )
+                    )
+                }
+
+                if (query.isBlank()) {
+                    item(key = "header-selected") {
+                        SectionHeader(
+                            title = stringResource(R.string.language_selected),
+                            subtitle = if (languages.size > 1) {
+                                stringResource(R.string.language_reorder_hint)
+                            } else {
+                                null
+                            }
+                        )
+                    }
+                    itemsIndexed(items = languages, key = { _, locale ->
+                        keyOf(locale)
+                    }) { index, locale ->
+                        val key = keyOf(locale)
+                        val isDragged = draggedKey == key
+                        val moveUp = stringResource(R.string.language_move_up)
+                        val moveDown = stringResource(R.string.language_move_down)
+                        ListItem(
+                            modifier = Modifier
+                                .semantics {
+                                    customActions = buildList {
+                                        if (index > 0) {
+                                            add(
+                                                CustomAccessibilityAction(moveUp) {
+                                                    viewModel.move(index, index - 1)
+                                                    true
+                                                }
+                                            )
+                                        }
+                                        if (index < languages.lastIndex) {
+                                            add(
+                                                CustomAccessibilityAction(moveDown) {
+                                                    viewModel.move(index, index + 1)
+                                                    true
+                                                }
+                                            )
+                                        }
+                                    }
+                                }
+                                .zIndex(if (isDragged) 1f else 0f)
+                                .graphicsLayer { translationY = if (isDragged) dragOffset else 0f }
+                                .pointerInput(key) {
+                                    detectDragGesturesAfterLongPress(
+                                        onDragStart = {
+                                            draggedKey = key
+                                            dragOffset = 0f
+                                        },
+                                        onDragEnd = { draggedKey = null },
+                                        onDragCancel = { draggedKey = null },
+                                        onDrag = { change, amount ->
+                                            change.consume()
+                                            onDrag(amount.y)
+                                        }
+                                    )
+                                },
+                            colors = if (isDragged) {
+                                ListItemDefaults.colors(
+                                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
                                 )
-                            )
+                            } else {
+                                ListItemDefaults.colors()
+                            },
+                            leadingContent = {
+                                Icon(
+                                    painter = painterResource(R.drawable.ic_drag_indicator),
+                                    contentDescription = null
+                                )
+                            },
+                            headlineContent = { Text(locale.displayName) },
+                            supportingContent = {
+                                Text(
+                                    stringResource(
+                                        if (index == 0) {
+                                            R.string.language_primary
+                                        } else {
+                                            R.string.language_secondary
+                                        }
+                                    )
+                                )
+                            },
+                            trailingContent = if (languages.size > 1) {
+                                {
+                                    WithTooltip(label = stringResource(R.string.language_remove)) {
+                                        IconButton(onClick = { viewModel.remove(locale) }) {
+                                            Icon(
+                                                painter = painterResource(R.drawable.ic_cancel),
+                                                contentDescription = stringResource(
+                                                    R.string.language_remove
+                                                )
+                                            )
+                                        }
+                                    }
+                                }
+                            } else {
+                                null
+                            }
+                        )
+                    }
+                }
+
+                if (!followsSystem) {
+                    item(key = "use-system") {
+                        ListItem(
+                            modifier = Modifier.clickable { viewModel.useSystemLanguage() },
+                            leadingContent = {
+                                Icon(
+                                    painter = painterResource(R.drawable.ic_language),
+                                    contentDescription = null
+                                )
+                            },
+                            headlineContent = {
+                                Text(stringResource(R.string.language_use_system))
+                            },
+                            supportingContent = {
+                                Text(
+                                    stringResource(
+                                        R.string.language_use_system_desc,
+                                        viewModel.systemLanguage.displayName
+                                    )
+                                )
+                            }
+                        )
+                    }
+                }
+
+                item(key = "header-available") {
+                    SectionHeader(title = stringResource(R.string.language_add))
+                }
+                if (available.isEmpty()) {
+                    item(key = "no-results") {
+                        Text(
+                            modifier = Modifier.padding(dimensionResource(R.dimen.spacing_medium)),
+                            text = stringResource(R.string.language_no_results),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+                items(items = available, key = { "add-${it.toLanguageTag()}" }) { locale ->
+                    ListItem(
+                        modifier = Modifier.clickable {
+                            viewModel.add(locale)
+                            viewModel.search("")
+                            focusManager.clearFocus()
+                        },
+                        headlineContent = { Text(locale.displayName) },
+                        supportingContent = {
+                            val native = locale.getDisplayName(locale)
+                            if (native != locale.displayName) Text(native)
                         }
                     )
                 }
-            }
-
-            item(key = "header-available") {
-                SectionHeader(title = stringResource(R.string.language_add))
-            }
-            if (available.isEmpty()) {
-                item(key = "no-results") {
-                    Text(
-                        modifier = Modifier.padding(dimensionResource(R.dimen.spacing_medium)),
-                        text = stringResource(R.string.language_no_results),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            }
-            items(items = available, key = { "add-${it.toLanguageTag()}" }) { locale ->
-                ListItem(
-                    modifier = Modifier.clickable {
-                        viewModel.add(locale)
-                        viewModel.search("")
-                        focusManager.clearFocus()
-                    },
-                    headlineContent = { Text(locale.displayName) },
-                    supportingContent = {
-                        val native = locale.getDisplayName(locale)
-                        if (native != locale.displayName) Text(native)
-                    }
-                )
             }
         }
     }

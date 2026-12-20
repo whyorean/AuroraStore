@@ -286,7 +286,6 @@
     <string name="checking_updates">Suche nach Updates</string>
     <string name="made_with_love">Hergestellt mit <xliff:g id="heart_emoji">%1$s</xliff:g> in Indien</string>
     <string name="default_spoof">Standard</string>
-    <string name="available_spoof">Verfügbar</string>
     <string name="toast_black_export_failed">Exportieren der Sperrliste fehlgeschlagen!</string>
     <string name="toast_black_export_success">Sperrliste exportiert!</string>
     <string name="toast_black_import_failed">Importieren der Sperrliste fehlgeschlagen!</string>
@@ -354,7 +353,6 @@
     <string name="microg_installer_subtitle">Erfordert die Installation der microG-Companion-App</string>
     <string name="microg_installer_desc">Hilft, die App-Integritätsprüfung (nur Installer) zu umgehen</string>
     <string name="loading">Ladevorgang läuft</string>
-    <string name="force_restart_snack">Neu starten, um Änderungen zu übernehmen?</string>
     <string name="preparing_to_download">Vorbereiten zum Herunterladen</string>
     <string name="verifying_downloads">Downloads werden überprüft</string>
     <string name="action_retry">Wiederholen</string>

@@ -288,7 +288,6 @@
     <string name="status_unavailable">Onbeschikbaar</string>
     <string name="status_verifying">Verifiëren</string>
     <string name="default_spoof">Standaard</string>
-    <string name="available_spoof">Beschikbaar</string>
     <string name="unable_to_open">Kan app niet openen</string>
     <string name="details_compatibility_microg">Met microG project</string>
     <string name="details_compatibility_no_gms">Zonder Google Play Services</string>
@@ -354,7 +353,6 @@
     <string name="microg_installer_subtitle">Vereist installatie van microG Companion app</string>
     <string name="microg_installer_desc">Hiermee kun je de app-integriteitscontrole omzeilen (alleen voor installatieprogramma\'s)</string>
     <string name="loading">Bezig met laden</string>
-    <string name="force_restart_snack">Herstarten om wijzigingen toe te passen?</string>
     <string name="preparing_to_download">Voorbereiden om te downloaden</string>
     <string name="verifying_downloads">Downloads verifiëren</string>
     <string name="action_retry">Opnieuw proberen</string>

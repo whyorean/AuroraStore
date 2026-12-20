@@ -266,7 +266,6 @@
     <string name="force_restart_summary">需要重新啟動 Aurora Store 以套用新變更的設定</string>
     <string name="status_downloading">下載中</string>
     <string name="status_queued">已佇列</string>
-    <string name="available_spoof">可用</string>
     <string name="status_failed">失敗</string>
     <string name="status_unavailable">無法使用</string>
     <string name="authentication_required_title">需要認證</string>
@@ -359,7 +358,6 @@
     <string name="microg_installer_subtitle">需要安裝 microG 助手應用</string>
     <string name="microg_installer_desc">幫助繞過應用程式完整性（僅限安裝包）檢查</string>
     <string name="loading">正在加載</string>
-    <string name="force_restart_snack">重新啟動以套用變更？</string>
     <string name="action_retry">重試</string>
     <string name="action_view_on_play">在 Play 商店中查看</string>
     <string name="microg_removed_auth_warning">microG 已不再安裝。請重新執行設定，讓功能保持順暢運作。</string>

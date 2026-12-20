@@ -284,7 +284,6 @@
     <string name="checking_updates">Memeriksa pembaruan</string>
     <string name="made_with_love">Dibuat dengan <xliff:g id="heart_emoji">%1$s</xliff:g> di India</string>
     <string name="default_spoof">Bawaan</string>
-    <string name="available_spoof">Tersedia</string>
     <string name="filter_latest">Terbaru</string>
     <string name="toast_black_export_failed">Gagal mengekspor daftar hitam!</string>
     <string name="toast_black_export_success">Daftar hitam diekspor!</string>
@@ -350,7 +349,6 @@
     <string name="microg_installer_subtitle">Membutuhkan aplikasi pendamping microG untuk dipasang</string>
     <string name="microg_installer_desc">Membantu Anda melewati pemeriksaan Integritas Aplikasi (hanya untuk pemasang)</string>
     <string name="loading">Pemuatan sedang berlangsung</string>
-    <string name="force_restart_snack">Mulai ulang untuk menerapkan perubahan?</string>
     <string name="action_retry">Coba lagi</string>
     <string name="action_view_on_play">Lihat di Play Store</string>
     <string name="microg_removed_auth_warning">microG sudah tidak terpasang lagi. Jalankan pengaturan ulang agar semuanya tetap berjalan lancar.</string>

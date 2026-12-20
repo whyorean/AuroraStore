@@ -5,12 +5,14 @@
 
 package com.aurora.store.compose.ui.updates
 
+import android.text.format.Formatter
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
@@ -18,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -48,7 +51,8 @@ fun UpdatesScreen(
     onRequestUpdateAll: (List<Update>) -> Unit = {},
     onCancelUpdate: (String) -> Unit = {},
     onCancelAll: (List<String>) -> Unit = {},
-    checkingPackages: Set<String> = emptySet()
+    checkingPackages: Set<String> = emptySet(),
+    isHeldBack: (Update) -> Boolean = { false }
 ) {
     val groups by viewModel.groups.collectAsStateWithLifecycle()
     val ignoredUpdates by viewModel.ignoredUpdates.collectAsStateWithLifecycle()
@@ -192,8 +196,15 @@ fun UpdatesScreen(
                                 mainEntries.size,
                                 mainEntries.size
                             )
+                            val total = mainEntries.sumOf { (update, _) -> update.shownSize }
                             SectionHeader(
                                 title = title,
+                                subtitle = total.takeIf { it > 0 }?.let {
+                                    stringResource(
+                                        R.string.updates_total_size,
+                                        Formatter.formatShortFileSize(LocalContext.current, it)
+                                    )
+                                },
                                 trailing = {
                                     SectionActionButton(SectionAction.of(mainEntries)) {
                                         onSectionAction(it)
@@ -208,7 +219,8 @@ fun UpdatesScreen(
                             onRequestUpdate = onRequestUpdate,
                             onCancelUpdate = onCancelUpdate,
                             checkingPackages = checkingPackages,
-                            refusals = refusals
+                            refusals = refusals,
+                            isHeldBack = isHeldBack
                         )
                     }
 
@@ -231,7 +243,8 @@ fun UpdatesScreen(
                             onRequestUpdate = onRequestUpdate,
                             onCancelUpdate = onCancelUpdate,
                             checkingPackages = checkingPackages,
-                            refusals = refusals
+                            refusals = refusals,
+                            isHeldBack = isHeldBack
                         )
                     }
 
@@ -249,7 +262,8 @@ fun UpdatesScreen(
                             onRequestUpdate = onRequestUpdate,
                             onCancelUpdate = onCancelUpdate,
                             checkingPackages = checkingPackages,
-                            refusals = refusals
+                            refusals = refusals,
+                            isHeldBack = isHeldBack
                         )
                     }
 
@@ -280,17 +294,18 @@ private const val EMPTY_STATE_HEIGHT = 0.7f
 
 @Composable
 private fun SectionActionButton(action: SectionAction, onClick: (SectionAction) -> Unit) {
-    TextButton(onClick = { onClick(action) }) {
-        Text(
-            stringResource(
-                when (action) {
-                    is SectionAction.UpdateAll -> R.string.action_update_all
-                    is SectionAction.CancelAll -> R.string.download_cancel_all
-                }
-            )
-        )
+    when (action) {
+        is SectionAction.UpdateAll -> Button(onClick = { onClick(action) }) {
+            Text(stringResource(R.string.action_update_all))
+        }
+        is SectionAction.CancelAll -> TextButton(onClick = { onClick(action) }) {
+            Text(stringResource(R.string.download_cancel_all))
+        }
     }
 }
+
+private val Update.shownSize: Long
+    get() = if (downloadSize > 0) downloadSize else size
 
 private fun LazyListScope.updateItems(
     entries: List<Pair<Update, Download?>>,
@@ -299,7 +314,8 @@ private fun LazyListScope.updateItems(
     onRequestUpdate: (Update) -> Unit,
     onCancelUpdate: (String) -> Unit,
     checkingPackages: Set<String>,
-    refusals: Map<String, UpdateRefusal>
+    refusals: Map<String, UpdateRefusal>,
+    isHeldBack: (Update) -> Boolean
 ) {
     items(
         items = entries,
@@ -314,7 +330,8 @@ private fun LazyListScope.updateItems(
             },
             onUpdate = { onRequestUpdate(update) },
             onCancel = { onCancelUpdate(update.packageName) },
-            refusal = update.refusalIn(refusals)?.reason
+            refusal = update.refusalIn(refusals)?.reason,
+            heldBack = isHeldBack(update)
         )
     }
 }

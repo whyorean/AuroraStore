@@ -290,7 +290,6 @@
     <string name="toast_black_export_success">Lista neagră a fost exportată!</string>
     <string name="default_spoof">Implicit</string>
     <string name="status_verifying">Se verifică</string>
-    <string name="available_spoof">Disponibil</string>
     <string name="action_unarchive">Dezarhivează</string>
     <string name="checking_updates">Se verifică actualizările</string>
     <string name="authentication_required_title">Este necesară autentificarea</string>
@@ -358,7 +357,6 @@
     <string name="microg_installer_subtitle">Necesită instalarea aplicației companion microG</string>
     <string name="microg_installer_desc">Ajută la ocolirea verificării integrității aplicației (numai instalator)</string>
     <string name="loading">Încărcare în curs</string>
-    <string name="force_restart_snack">Repornești pentru a aplica modificările?</string>
     <string name="preparing_to_download">Se pregătește pentru descărcare</string>
     <string name="verifying_downloads">Verificarea descărcărilor</string>
     <string name="action_retry">Reîncearcă</string>

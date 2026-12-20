@@ -314,7 +314,6 @@
     <string name="details_compatibility_status_limited">Абмежавана: працуе з абмежаваным функцыяналам</string>
     <string name="details_compatibility_status_unsupported">Не падтрымліваецца: не працуе</string>
     <string name="details_compatibility_status_unknown">Невядома: яшчэ не праверана</string>
-    <string name="available_spoof">Даступна</string>
     <string name="checking_updates">Праверка наяўнасці абнаўленняў</string>
     <string name="status_queued">У чарзе</string>
     <string name="status_unavailable">Недаступна</string>
@@ -362,7 +361,6 @@
     <string name="select_app_for_details">Выберыце праграму для атрымання дадатковых звестак</string>
     <string name="action_filter_no_ads">Без рэкламы</string>
     <string name="loading">Адбываецца загрузка</string>
-    <string name="force_restart_snack">Перазапусціць, каб прымяніць змены?</string>
     <string name="account_set_default">Задаць у якасці прадвызначанага</string>
     <string name="account_default">Прадвызначана</string>
     <string name="account_remove">Выдаліць</string>

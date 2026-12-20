@@ -262,7 +262,6 @@
     <string name="status_downloading">Henter</string>
     <string name="status_failed">Mislykket</string>
     <string name="default_spoof">Standard</string>
-    <string name="available_spoof">Tilgængelig</string>
     <string name="status_verifying">Bekræfter</string>
     <string name="action_unarchive">Udpak</string>
     <string name="root_installer_desc">Kræver root/superbruger-rettigheder. Understøtter alle Android-versioner.</string>

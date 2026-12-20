@@ -286,7 +286,6 @@
     <string name="checking_updates">Frissítések ellenőrzése</string>
     <string name="made_with_love">Szeretettel &lt;xliff:g id=„heart_emoji”&gt;%1$s&lt;/xliff:g&gt; készült Indiában</string>
     <string name="default_spoof">Alapértelmezett</string>
-    <string name="available_spoof">Elérhető</string>
     <string name="status_verifying">Ellenőrzés</string>
     <string name="unable_to_open">Az alkalmazás nem nyitható meg</string>
     <string name="details_compatibility_gms_required_subtitle">Lehet, hogy telepítenie kell a Google zárt programkönyvtárát, vagy egy nyílt forráskódú újabb implementációt, például a microG-t.</string>
@@ -354,7 +353,6 @@
     <string name="microg_installer_subtitle">A microG kiegészítő alkalmazás telepítése szükséges</string>
     <string name="microg_installer_desc">Segít megkerülni az App Integrity (csak telepítő) ellenőrzést</string>
     <string name="loading">Betöltés folyamatban</string>
-    <string name="force_restart_snack">Újraindítás a változtatások alkalmazásához?</string>
     <string name="preparing_to_download">Felkészülés a letöltésre</string>
     <string name="verifying_downloads">Letöltések ellenőrzése</string>
     <string name="action_retry">Újrapróbálkozás</string>

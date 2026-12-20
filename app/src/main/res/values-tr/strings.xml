@@ -286,7 +286,6 @@
     <string name="authentication_required_unarchive">Uygulamayı arşivden kaldırmak için lütfen Google Play hesabınızla giriş yapın!</string>
     <string name="checking_updates">Güncelleştirmeler için kontrol ediliyor</string>
     <string name="filter_latest">En Son</string>
-    <string name="available_spoof">Uygun</string>
     <string name="status_verifying">Doğrulanıyor</string>
     <string name="toast_black_import_failed">Kara liste içe aktarılamadı!</string>
     <string name="toast_black_export_success">Kara liste dışa aktarıldı!</string>
@@ -354,7 +353,6 @@
     <string name="microg_installer_subtitle">microG yardımcı uygulamasının kurulmasını gerektirir</string>
     <string name="microg_installer_desc">Uygulama Tümlüğü (yalnızca kurucu) denetimini atlamanıza yardımcı olur</string>
     <string name="loading">Yükleme sürüyor</string>
-    <string name="force_restart_snack">Değişiklikleri uygulamak için yeniden başlatılsın mı?</string>
     <string name="preparing_to_download">İndirmeye hazırlanıyor</string>
     <string name="verifying_downloads">İndirmeler doğrulanıyor</string>
     <string name="action_retry">Yeniden dene</string>

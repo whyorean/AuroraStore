@@ -290,7 +290,6 @@
     <string name="checking_updates">Sprawdzanie aktualizacji</string>
     <string name="made_with_love">Stworzono z <xliff:g id="heart_emoji">%1$s</xliff:g> w Indiach</string>
     <string name="default_spoof">Domyślny</string>
-    <string name="available_spoof">Dostępny</string>
     <string name="toast_black_import_failed">Nie udało się zaimportować czarnej listy!</string>
     <string name="toast_black_export_failed">Nie udało się wyeksportować czarnej listy!</string>
     <string name="toast_black_export_success">Wyeksportowano czarną listę!</string>
@@ -362,7 +361,6 @@
     <string name="loading">Trwa ładowanie</string>
     <string name="microg_installer_desc">Pomaga ominąć kontrolę integralności aplikacji (tylko instalator)</string>
     <string name="microg_installer_subtitle">Wymaga zainstalowania aplikacji microG Companion</string>
-    <string name="force_restart_snack">Uruchomić ponownie, aby zastosować zmiany?</string>
     <string name="preparing_to_download">Przygotowywanie do pobrania</string>
     <string name="verifying_downloads">Weryfikowanie pobranych plików</string>
     <string name="action_retry">Ponów</string>

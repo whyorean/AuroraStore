@@ -37,6 +37,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import com.aurora.store.R
+import com.aurora.store.compose.composable.LabelBadge
 import com.aurora.store.compose.composable.ROW_ACTION_MIN_WIDTH
 import com.aurora.store.compose.composable.VersionChangeText
 import com.aurora.store.compose.composable.WithTooltip
@@ -57,7 +58,8 @@ fun AppUpdateItem(
     onUpdate: () -> Unit = {},
     onCancel: () -> Unit = {},
     onUnignore: (() -> Unit)? = null,
-    refusal: UpdateRefusal.Reason? = null
+    refusal: UpdateRefusal.Reason? = null,
+    heldBack: Boolean = false
 ) {
     // Only the INSTALLING status shows as "Installing"; a downloaded-but-not-installed
     // (COMPLETED) app falls back to the "Update" action. isChecking is the pre-download
@@ -141,6 +143,12 @@ fun AppUpdateItem(
                     color = MaterialTheme.colorScheme.primary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
+                )
+            }
+            if (heldBack && !inProgress && !installing) {
+                LabelBadge(
+                    modifier = Modifier.padding(top = dimensionResource(R.dimen.spacing_xsmall)),
+                    text = stringResource(R.string.updates_new_permissions_badge)
                 )
             }
             if (refusal != null) {

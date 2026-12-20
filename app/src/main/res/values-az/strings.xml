@@ -250,7 +250,6 @@
     <string name="made_with_love">Hindistanda <xliff:g id="heart_emoji"> %1$s</xliff:g> ilə hazırlanıb</string>
     <string name="force_restart_summary">Yeni dəyişdirilən tənzimləmələri tətbiq etmək üçün Aurora Store təkrar başladılmalıdır</string>
     <string name="toast_fav_export_failed">Sevimliləri ixrac etmək alınmadı!</string>
-    <string name="available_spoof">Mövcuddur</string>
     <string name="checking_updates">Yeniləmələr yoxlanılır</string>
     <string name="status_downloading">Endirilir</string>
     <string name="force_restart_title">Aurora Store-u Yenidən Başlat</string>
@@ -450,7 +449,6 @@
     </plurals>
     <string name="toast_fav_install_none">Quraşdırılacaq heç nə yoxdur</string>
     <string name="toast_fav_install_failed">Tətbiq detallarını əldə etmək alınmadı</string>
-    <string name="force_restart_snack">Dəyişiklikləri tətbiq etmək üçün yenidən başladın?</string>
     <string name="status_installing">quraşdırma</string>
     <string name="status_installed">quraşdırılıb</string>
     <string name="header_blacklist_selected">Qara siyahıya alınıb</string>

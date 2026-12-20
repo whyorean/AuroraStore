@@ -294,7 +294,6 @@
     <string name="toast_black_export_success">Черный список экспортирован!</string>
     <string name="default_spoof">По умолчанию</string>
     <string name="toast_black_export_failed">Не удалось экспортировать черный список!</string>
-    <string name="available_spoof">Доступно</string>
     <string name="status_verifying">Проверка</string>
     <string name="action_unarchive">Разархивировать</string>
     <string name="unable_to_open">Не удается открыть приложение</string>
@@ -362,7 +361,6 @@
     <string name="pref_install_mode_microg">Установщик MicroG</string>
     <string name="microg_installer_subtitle">Требует установки дополнительного приложения microG</string>
     <string name="microg_installer_desc">Помогает пропустить проверку целостности приложения (только для установщика)</string>
-    <string name="force_restart_snack">Перезапустить чтобы применить изменения?</string>
     <string name="action_retry">Повтор</string>
     <string name="action_view_on_play">Просмотреть в Play Store</string>
     <string name="microg_removed_auth_warning">microG больше не установлен. Запустите установку снова, чтобы сохранить полную работоспособность.</string>

@@ -249,7 +249,6 @@
     <string name="details_data_safety_subtitle">개발자가 밝힌 개인정보 보호 및 보안 정책</string>
     <string name="filter_latest">최신</string>
     <string name="toast_black_export_failed">블랙리스트 내보내기 실패!</string>
-    <string name="available_spoof">사용 가능</string>
     <string name="details_no_favourites">즐겨찾는 앱을 찾을 수 없음</string>
     <string name="pref_network_proxy_url_message">모든 데이터를 프록시를 거쳐 전달하려면 올바른 프록시 URL을 입력하세요.</string>
     <string name="title_favourites_manager">즐겨찾는 앱</string>
@@ -310,7 +309,6 @@
     <string name="microg_installer_subtitle">microG 컴패니언 앱 설치 필요</string>
     <string name="microg_installer_desc">앱 무결성(설치 프로그램) 확인 우회 지원</string>
     <string name="manual_download_version_error">버전 코드에는 숫자만 입력 가능</string>
-    <string name="force_restart_snack">변경 사항을 적용하기 위해 재시작 할까요?</string>
     <string name="no_description">설명 없음</string>
     <plurals name="permissions_requested">
         <item quantity="other">권한 <xliff:g id="number_of_permissions">%1$d</xliff:g>개</item>

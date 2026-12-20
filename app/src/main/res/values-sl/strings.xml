@@ -289,7 +289,6 @@
     <string name="pref_dispenser_title">Upravljaj dozirnike</string>
     <string name="pref_dispenser_summary">Pokaži in upravljaj dozirnike žetonov za anonimne prijave</string>
     <string name="no_dispensers_available">Na voljo ni dozirnikov</string>
-    <string name="available_spoof">Na voljo</string>
     <string name="default_spoof">Privzeto</string>
     <string name="filter_latest">Zadnje</string>
     <string name="toast_black_import_failed">Uvoz črne liste ni uspel!</string>

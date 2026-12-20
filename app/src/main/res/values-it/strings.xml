@@ -287,7 +287,6 @@
     <string name="about_aurora_store_summary">Aurora Store consente di cercare e scaricare applicazioni da canali ufficiali di Google Play. È possibile controllare le descrizioni delle app, gli screenshot, gli aggiornamenti, i commenti degli altri utenti e scaricare l\'APK direttamente da Google Play sul proprio dispositivo. Per utilizzare Aurora Store, si accede al proprio account Google Play quando si apre e si configura Aurora Store per la prima volta.\n\nA differenza di un app store tradizionale, Aurora Store non possiede, non concede in licenza e non distribuisce alcuna app. Tutte le app, le loro descrizioni, le schermate e gli altri contenuti di Aurora Store sono direttamente accessibili, scaricati e/o visualizzati da Google Play. Aurora Store funziona esattamente come un client o un browser, consentendo di accedere al proprio account Google Play e di trovare le app da Google Play.\n\nNota bene che Aurora Store non ha alcuna approvazione, sponsorizzazione o autorizzazione da parte di Google, di Google Play, delle app scaricate attraverso Aurora Store o degli sviluppatori di app; Aurora Store non ha alcuna affiliazione, collaborazione o collegamento con loro.</string>
     <string name="made_with_love">Fatto con <xliff:g id="heart_emoji">%1$s</xliff:g> in India</string>
     <string name="checking_updates">Controllo degli aggiornamenti in corso</string>
-    <string name="available_spoof">Disponibile</string>
     <string name="default_spoof">Predefinito/a</string>
     <string name="filter_latest">Più recenti</string>
     <string name="toast_black_export_failed">Esportazione della lista nera non riuscita!</string>
@@ -347,7 +346,6 @@
     <string name="microg_installer_subtitle">Richiede l\'installazione dell\'app microG companion</string>
     <string name="microg_installer_desc">Aiuta a bypassare l\'integrità dell\'app (solo installatore)</string>
     <string name="manual_download_version_error">Il codice di versione può contenere solo cifre</string>
-    <string name="force_restart_snack">Riavviare per applicare le modifiche?</string>
     <string name="no_description">Nessuna descrizione disponibile</string>
     <string name="details_more_info">Più info</string>
     <string name="details_more_target_api">Compilato per</string>

@@ -293,7 +293,6 @@
     <string name="authentication_required_title">Autenticació requerida</string>
     <string name="authentication_required_unarchive">Si us plau, inicia sessió al teu compte de Google Play per a extreure l\'aplicació!</string>
     <string name="default_spoof">Per defecte</string>
-    <string name="available_spoof">Disponible</string>
     <string name="no_description">Cap descripció disponible</string>
     <plurals name="permissions_requested">
         <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> permisos</item>
@@ -358,7 +357,6 @@
     </plurals>
     <string name="permission_required">Permís requerit</string>
     <string name="permissions_required">Permisos requerits</string>
-    <string name="force_restart_snack">Reiniciar per tal d\'aplicar els canvis?</string>
     <string name="account_set_default">Estableix com a predeterminat</string>
     <string name="account_default">Per defecte</string>
     <string name="account_remove">Elimina</string>

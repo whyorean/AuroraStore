@@ -290,7 +290,6 @@
     <string name="checking_updates">Kontrola aktualizácie</string>
     <string name="made_with_love">Vyrobené s <xliff:g id="heart_emoji">%1$s</xliff:g> v Indii</string>
     <string name="default_spoof">Predvolené</string>
-    <string name="available_spoof">K dispozícií</string>
     <string name="filter_latest">Najnovšia</string>
     <string name="toast_black_import_failed">Nepodarilo sa importovať čiernu listinu!</string>
     <string name="status_verifying">Overujem</string>
@@ -362,7 +361,6 @@
     <string name="microg_installer_subtitle">Vyžaduje doplnkovú MicroG aplikáciu na správne fungovanie</string>
     <string name="microg_installer_desc">Pomáha obísť kontrolu App Integrity (iba inštalátor)</string>
     <string name="loading">Prebieha načítanie</string>
-    <string name="force_restart_snack">Reštartovať pre uplatnenie zmien?</string>
     <string name="action_retry">Skúsiť znova</string>
     <string name="verifying_downloads">Overovanie stiahnutí</string>
     <string name="action_view_on_play">Zobraziť v obchode Play</string>

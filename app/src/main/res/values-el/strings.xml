@@ -294,7 +294,6 @@
     <string name="verification_failed">Αποτυχία επαλήθευσης αρχείων λήψης</string>
     <string name="toast_black_export_failed">Αποτυχία εξαγωγής μαύρης λίστας!</string>
     <string name="default_spoof">Προεπιλογή</string>
-    <string name="available_spoof">Διαθέσιμο</string>
     <string name="unable_to_open">Αδυναμία ανοίγματος εφαρμογής</string>
     <string name="details_compatibility_gms_not_required_title">Λειτουργεί χωρίς Υπηρεσίες Google Play</string>
     <string name="details_compatibility_gms_required_subtitle">Μπορεί να χρειαστεί να εγκαταστήσετε την ιδιόκτητη βιβλιοθήκη της Google ή μια FOSS επανέκδοση, όπως microG.</string>
@@ -344,7 +343,6 @@
     <string name="microg_installer_subtitle">Απαιτείται η εγκατάσταση της συνοδευτικής εφαρμογής microG</string>
     <string name="microg_installer_desc">Σας βοηθά να παρακάμψετε τον Έλεγχο Ακεραιότητας Εφαρμογής (μόνο για το πρόγραμμα εγκατάστασης)</string>
     <string name="manual_download_version_error">Ο κωδικός έκδοσης μπορεί να περιέχει μόνο ψηφία</string>
-    <string name="force_restart_snack">Επανεκκίνηση για εφαρμογή αλλαγών;</string>
     <string name="no_description">Δεν υπάρχει διαθέσιμη περιγραφή</string>
     <plurals name="permissions_requested">
         <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> δικαιώματα</item>
