@@ -7,7 +7,10 @@ package com.aurora.store.compose.ui.preferences
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -17,6 +20,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -28,7 +32,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.store.BuildConfig
 import com.aurora.store.R
 import com.aurora.store.compose.composable.TopAppBar
@@ -91,7 +94,9 @@ fun SettingsScreen(
     onNavigateTo: (Destination) -> Unit,
     viewModel: SettingsViewModel = hiltViewModel()
 ) {
-    val state by viewModel.state.collectAsStateWithLifecycle()
+    // Not lifecycle-bound: the screen isn't started until its transition ends, and the rows
+    // wait for the state
+    val state by viewModel.state.collectAsState()
     LifecycleResumeEffect(Unit) {
         viewModel.refresh()
         onPauseOrDispose {}
@@ -111,32 +116,44 @@ private fun ScreenContent(state: SettingsState? = null, onNavigateTo: (Destinati
             )
         }
     ) { paddingValues ->
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = paddingValues
-        ) {
-            items(items = entries, key = { it.title }) { entry ->
-                val summary = state?.let { summaryFor(entry.destination, it) }
-                ListItem(
-                    modifier = Modifier.clickable { onNavigateTo(entry.destination) },
-                    leadingContent = {
-                        Icon(painter = painterResource(entry.icon), contentDescription = null)
-                    },
-                    headlineContent = { Text(stringResource(entry.title)) },
-                    supportingContent = summary?.let {
-                        {
-                            Text(
-                                text = it.text,
-                                color = if (it.attention) {
-                                    MaterialTheme.colorScheme.error
-                                } else {
-                                    Color.Unspecified
-                                }
-                            )
-                        }
+        AnimatedVisibility(visible = state != null, enter = fadeIn()) {
+            val loaded = state ?: return@AnimatedVisibility
+            SettingsList(state = loaded, paddingValues = paddingValues, onNavigateTo = onNavigateTo)
+        }
+    }
+}
+
+@Composable
+private fun SettingsList(
+    state: SettingsState,
+    paddingValues: PaddingValues,
+    onNavigateTo: (Destination) -> Unit
+) {
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = paddingValues
+    ) {
+        items(items = entries, key = { it.title }) { entry ->
+            val summary = summaryFor(entry.destination, state)
+            ListItem(
+                modifier = Modifier.clickable { onNavigateTo(entry.destination) },
+                leadingContent = {
+                    Icon(painter = painterResource(entry.icon), contentDescription = null)
+                },
+                headlineContent = { Text(stringResource(entry.title)) },
+                supportingContent = summary?.let {
+                    {
+                        Text(
+                            text = it.text,
+                            color = if (it.attention) {
+                                MaterialTheme.colorScheme.error
+                            } else {
+                                Color.Unspecified
+                            }
+                        )
                     }
-                )
-            }
+                }
+            )
         }
     }
 }

@@ -56,6 +56,12 @@ class SettingsViewModel @Inject constructor(
     private val _state = MutableStateFlow<SettingsState?>(null)
     val state = _state.asStateFlow()
 
+    // Read as the screen opens, not on resume: that waits for the screen's transition
+    // to end, and the rows would show without their summaries until then
+    init {
+        refresh()
+    }
+
     fun refresh() {
         viewModelScope.launch(Dispatchers.IO) {
             val permissions = PermissionProvider.getAllKnownPermissions(context)

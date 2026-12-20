@@ -1,0 +1,142 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Aurora OSS
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+package com.aurora.store.compose.composable
+
+import androidx.annotation.DrawableRes
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewWrapper
+import com.aurora.store.R
+import com.aurora.store.compose.preview.ThemePreviewProvider
+
+@Composable
+fun NoticeCard(
+    @DrawableRes icon: Int,
+    title: String,
+    actionLabel: String,
+    onAction: () -> Unit,
+    modifier: Modifier = Modifier,
+    description: String? = null,
+    problem: Boolean = true,
+    actionBelow: Boolean = false
+) {
+    Surface(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(
+                horizontal = dimensionResource(R.dimen.margin_page),
+                vertical = dimensionResource(R.dimen.spacing_xsmall)
+            ),
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        contentColor = MaterialTheme.colorScheme.onSurface
+    ) {
+        val action = @Composable {
+            TextButton(onClick = onAction) {
+                Text(actionLabel)
+            }
+        }
+        Column(
+            modifier = Modifier.padding(
+                start = dimensionResource(R.dimen.margin_page),
+                end = dimensionResource(R.dimen.spacing_small),
+                top = dimensionResource(
+                    if (actionBelow) R.dimen.margin_page else R.dimen.spacing_small
+                ),
+                bottom = dimensionResource(
+                    if (actionBelow) R.dimen.spacing_xsmall else R.dimen.spacing_small
+                )
+            )
+        ) {
+            Row(
+                modifier = if (actionBelow) {
+                    Modifier.padding(end = dimensionResource(R.dimen.spacing_small))
+                } else {
+                    Modifier
+                },
+                verticalAlignment = if (actionBelow) Alignment.Top else Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(
+                    dimensionResource(R.dimen.spacing_medium)
+                )
+            ) {
+                Icon(
+                    painter = painterResource(icon),
+                    contentDescription = null,
+                    modifier = Modifier.requiredSize(dimensionResource(R.dimen.icon_size_default)),
+                    tint = if (problem) {
+                        MaterialTheme.colorScheme.error
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    }
+                )
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .semantics { liveRegion = LiveRegionMode.Polite }
+                ) {
+                    Text(text = title, style = MaterialTheme.typography.titleSmall)
+                    if (description != null) {
+                        Text(
+                            text = description,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+                if (!actionBelow) action()
+            }
+            if (actionBelow) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.End
+                ) {
+                    action()
+                }
+            }
+        }
+    }
+}
+
+@PreviewWrapper(ThemePreviewProvider::class)
+@Preview
+@Composable
+private fun NoticeCardPreview() {
+    Column {
+        NoticeCard(
+            icon = R.drawable.ic_disclaimer,
+            title = stringResource(R.string.updates_notice_failed_title),
+            description = stringResource(R.string.updates_notice_failed_desc),
+            actionLabel = stringResource(R.string.action_retry),
+            onAction = {}
+        )
+        NoticeCard(
+            icon = R.drawable.ic_updates,
+            title = stringResource(R.string.updates_notice_off_title),
+            actionLabel = stringResource(R.string.action_turn_on),
+            onAction = {},
+            problem = false
+        )
+    }
+}

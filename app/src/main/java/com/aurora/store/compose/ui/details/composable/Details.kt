@@ -44,6 +44,7 @@ import com.aurora.gplayapi.model.App
 import com.aurora.store.R
 import com.aurora.store.compose.composable.VersionChangeText
 import com.aurora.store.compose.composable.app.AnimatedAppIcon
+import com.aurora.store.compose.composable.offersNoVersion
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.data.model.AppState
@@ -129,29 +130,28 @@ fun Details(
                     return@AnimatedContent
                 }
 
-                Text(
-                    style = MaterialTheme.typography.bodySmall,
-                    text = when (cState) {
-                        AppState.Downloading::class -> {
-                            "${Formatter.formatShortFileSize(context, speed)}/s" +
-                                ", " + CommonUtil.getETAString(context, timeRemaining)
-                        }
-
-                        AppState.Installing::class -> stringResource(R.string.action_installing)
-
-                        AppState.Queued::class -> stringResource(R.string.status_queued)
-
-                        AppState.Purchasing::class ->
-                            stringResource(R.string.preparing_to_download)
-
-                        AppState.Verifying::class ->
-                            stringResource(R.string.verifying_downloads)
-
-                        else -> {
-                            stringResource(R.string.version, versionName, versionCode)
-                        }
+                val status = when (cState) {
+                    AppState.Downloading::class -> {
+                        "${Formatter.formatShortFileSize(context, speed)}/s" +
+                            ", " + CommonUtil.getETAString(context, timeRemaining)
                     }
-                )
+
+                    AppState.Installing::class -> stringResource(R.string.action_installing)
+
+                    AppState.Queued::class -> stringResource(R.string.status_queued)
+
+                    AppState.Purchasing::class ->
+                        stringResource(R.string.preparing_to_download)
+
+                    AppState.Verifying::class ->
+                        stringResource(R.string.verifying_downloads)
+
+                    else -> stringResource(R.string.version, versionName, versionCode)
+                        .takeUnless { offersNoVersion(versionCode) }
+                }
+                if (status != null) {
+                    Text(style = MaterialTheme.typography.bodySmall, text = status)
+                }
             }
         }
     }

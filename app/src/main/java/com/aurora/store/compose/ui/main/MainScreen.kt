@@ -373,10 +373,6 @@ fun MainScreen(
             update = app,
             onDismiss = { appUpdateTarget = null },
             onUpdateWith = { accountId -> requestUpdate(UpdateRequest(app, accountId)) },
-            onUpdate = { requestUpdate(UpdateRequest(app)) },
-            onCancel = { cancelUpdate(app.packageName) },
-            inProgress = app.packageName in checkingJobs ||
-                downloads.any { it.packageName == app.packageName && !it.isFinished },
             onNavigateTo = { destination ->
                 appUpdateTarget = null
                 onNavigateTo(destination)

@@ -6,17 +6,12 @@
 package com.aurora.store.compose.ui.updates
 
 import android.text.format.DateUtils
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.requiredSize
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -34,6 +29,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import com.aurora.store.R
+import com.aurora.store.compose.composable.NoticeCard
 import com.aurora.store.compose.composable.TooltipIconButton
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.data.model.UpdatesNotice
@@ -114,61 +110,15 @@ fun UpdatesNoticeCard(
         UpdatesNotice.AUTO_CHECKS_OFF -> R.string.action_turn_on to onTurnOn
     }
 
-    Surface(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(
-                horizontal = dimensionResource(R.dimen.margin_page),
-                vertical = dimensionResource(R.dimen.spacing_xsmall)
-            ),
-        shape = MaterialTheme.shapes.medium,
-        color = if (isProblem) {
-            MaterialTheme.colorScheme.errorContainer
-        } else {
-            MaterialTheme.colorScheme.secondaryContainer
-        },
-        contentColor = if (isProblem) {
-            MaterialTheme.colorScheme.onErrorContainer
-        } else {
-            MaterialTheme.colorScheme.onSecondaryContainer
-        }
-    ) {
-        Row(
-            modifier = Modifier.padding(
-                start = dimensionResource(R.dimen.margin_page),
-                end = dimensionResource(R.dimen.spacing_small),
-                top = dimensionResource(R.dimen.spacing_small),
-                bottom = dimensionResource(R.dimen.spacing_small)
-            ),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium))
-        ) {
-            Icon(
-                painter = painterResource(
-                    if (isProblem) R.drawable.ic_disclaimer else R.drawable.ic_updates
-                ),
-                contentDescription = null,
-                modifier = Modifier.requiredSize(dimensionResource(R.dimen.icon_size_default))
-            )
-            Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .semantics { liveRegion = LiveRegionMode.Polite }
-            ) {
-                Text(
-                    text = stringResource(title),
-                    style = MaterialTheme.typography.titleSmall
-                )
-                Text(
-                    text = stringResource(description),
-                    style = MaterialTheme.typography.bodySmall
-                )
-            }
-            TextButton(onClick = onAction) {
-                Text(stringResource(actionLabel))
-            }
-        }
-    }
+    NoticeCard(
+        modifier = modifier,
+        icon = if (isProblem) R.drawable.ic_disclaimer else R.drawable.ic_updates,
+        title = stringResource(title),
+        description = stringResource(description),
+        actionLabel = stringResource(actionLabel),
+        onAction = onAction,
+        problem = isProblem
+    )
 }
 
 @PreviewWrapper(ThemePreviewProvider::class)

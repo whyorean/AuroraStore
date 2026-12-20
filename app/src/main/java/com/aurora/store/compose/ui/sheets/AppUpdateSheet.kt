@@ -11,7 +11,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -19,11 +18,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
-import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -62,7 +58,6 @@ import com.aurora.store.compose.composable.VersionChangeText
 import com.aurora.store.compose.composition.LocalMessenger
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.ui.commons.AccountChoices
-import com.aurora.store.data.installer.AppInstaller
 import com.aurora.store.data.room.account.Account
 import com.aurora.store.data.room.update.Update
 import com.aurora.store.util.PackageUtil
@@ -74,9 +69,6 @@ fun AppUpdateSheet(
     onDismiss: () -> Unit,
     onNavigateTo: (Destination) -> Unit = {},
     onUpdateWith: (accountId: String) -> Unit = {},
-    onUpdate: (() -> Unit)? = null,
-    onCancel: () -> Unit = {},
-    inProgress: Boolean = false,
     viewModel: AppUpdateViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
@@ -90,40 +82,7 @@ fun AppUpdateSheet(
         PackageUtil.isInstalled(context, Constants.PACKAGE_NAME_PLAY_STORE)
     }
 
-    AuroraBottomSheet(
-        onDismiss = onDismiss,
-        footer = if (onUpdate != null) {
-            {
-                HorizontalDivider()
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(
-                            horizontal = dimensionResource(R.dimen.margin_page),
-                            vertical = dimensionResource(R.dimen.spacing_small)
-                        )
-                ) {
-                    if (inProgress) {
-                        OutlinedButton(modifier = Modifier.fillMaxWidth(), onClick = onCancel) {
-                            Text(stringResource(R.string.action_cancel))
-                        }
-                    } else {
-                        Button(
-                            modifier = Modifier.fillMaxWidth(),
-                            onClick = {
-                                onUpdate()
-                                onDismiss()
-                            }
-                        ) {
-                            Text(stringResource(R.string.action_update))
-                        }
-                    }
-                }
-            }
-        } else {
-            null
-        }
-    ) {
+    AuroraBottomSheet(onDismiss = onDismiss) {
         AppHeader(
             update = update,
             onShowDetails = {
@@ -244,8 +203,8 @@ fun AppUpdateSheet(
             )
         }
 
-        // Per-app update override: only meaningful with more than one account. The primary
-        // update button keeps using the default (or the app's existing binding).
+        // Per-app update override: only meaningful with more than one account. The list's
+        // Update button keeps using the default (or the app's existing binding).
         if (accounts.size > 1) {
             SheetDivider()
 
@@ -275,19 +234,6 @@ fun AppUpdateSheet(
                 label = stringResource(R.string.action_view_on_play),
                 onClick = {
                     context.openPlayStore(update.packageName)
-                    onDismiss()
-                }
-            )
-        }
-
-        if (PackageUtil.canUninstall(context, update.packageName)) {
-            SheetDivider()
-
-            ActionItem(
-                label = stringResource(R.string.action_uninstall),
-                destructive = true,
-                onClick = {
-                    AppInstaller.uninstall(context, update.packageName)
                     onDismiss()
                 }
             )

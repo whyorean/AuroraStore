@@ -5,16 +5,7 @@
 
 package com.aurora.store.compose.composable
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
@@ -26,20 +17,14 @@ internal fun offersNoVersion(versionCode: Long): Boolean = versionCode <= 0L
 
 @Composable
 fun NoVersionNotice(onOpenSpoof: () -> Unit = {}) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(PaddingValues(horizontal = dimensionResource(R.dimen.margin_page)))
-    ) {
-        Text(
-            text = stringResource(R.string.no_version_offered),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.error
-        )
-        TextButton(onClick = onOpenSpoof) {
-            Text(stringResource(R.string.title_spoof_manager))
-        }
-    }
+    NoticeCard(
+        icon = R.drawable.ic_disclaimer,
+        title = stringResource(R.string.toast_app_unavailable),
+        description = stringResource(R.string.no_version_offered),
+        actionLabel = stringResource(R.string.title_spoof_manager),
+        onAction = onOpenSpoof,
+        actionBelow = true
+    )
 }
 
 @PreviewWrapper(ThemePreviewProvider::class)
