@@ -1,0 +1,8 @@
+• Paransime vea, mille tõttu rakenduse teave ja teegid ei laadunud pärast Play poe muudatust
+• Rakenduste vaikimisi paigaldus Dhizuku alusel
+• Enam ei küsita juurdepääsu kõigile failidele
+• Parandasime OBB-faile kasutavate mängude uuendamise, ka taustal
+• Parandasime rakenduse kokkujooksmise, kui rakendusest väljutakse täisloendist
+• Rakendusesisesed ostud ja väljalaskekuupäev on taas infovaates näha
+• Uuematel seadmetel kuvatakse taas Plexuse ühilduvusreitingud
+• Tõlgete uuendused
