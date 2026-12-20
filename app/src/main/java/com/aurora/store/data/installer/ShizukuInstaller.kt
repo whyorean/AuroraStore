@@ -86,15 +86,19 @@ class ShizukuInstaller @Inject constructor(
             download.sharedLibs.forEach {
                 // Shared library packages cannot be updated
                 if (!isSharedLibraryInstalled(context, it.packageName, it.versionCode)) {
-                    install(download, it.packageName)
+                    installPackage(download, it.packageName)
                 }
             }
-            install(download)
+            installPackage(download)
         }
         if (!ran) Log.i(TAG, "${download.packageName} already queued")
     }
 
-    private fun install(download: Download, sharedLibPkgName: String = "") {
+    /**
+     * Not an install() overload: with a default argument, install(download) would resolve to
+     * the override above, which finds the package claimed by itself and drops the request.
+     */
+    private fun installPackage(download: Download, sharedLibPkgName: String = "") {
         val packageName = download.packageName
         val target = sharedLibPkgName.ifBlank { packageName }
         Log.i(TAG, "Received session install request for $target")
