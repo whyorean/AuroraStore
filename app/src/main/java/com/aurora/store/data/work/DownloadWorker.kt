@@ -186,7 +186,15 @@ class DownloadWorker @AssistedInject constructor(
 
         // Fetch required data for download
         val packageName = inputData.getString(DownloadHelper.PACKAGE_NAME).orEmpty()
-        download = runCatching { downloadDao.getDownload(packageName) }.getOrNull() ?: run {
+        val versionCode = inputData.getLong(DownloadHelper.VERSION_CODE, -1)
+        download = runCatching {
+            if (versionCode > 0) {
+                downloadDao.getDownload(packageName, versionCode)
+            } else {
+                // Queued before downloads were kept per version, when an app had one at most
+                downloadDao.getDownloads(packageName).firstOrNull()
+            }
+        }.getOrNull() ?: run {
             Log.i(TAG, "No download row for $packageName, nothing to do")
             return Result.success()
         }
@@ -317,8 +325,12 @@ class DownloadWorker @AssistedInject constructor(
         totalBytes = files.sumOf { if (it in patchSources) patchEstimate(it) else it.size }
 
         // Update database with all latest purchases
-        downloadDao.updateFiles(download.packageName, download.fileList)
-        downloadDao.updateSharedLibs(download.packageName, download.sharedLibs)
+        downloadDao.updateFiles(download.packageName, download.versionCode, download.fileList)
+        downloadDao.updateSharedLibs(
+            download.packageName,
+            download.versionCode,
+            download.sharedLibs
+        )
 
         // Fail fast (and let the system free its cache) if there isn't room for the download,
         // instead of dying mid-write with a partial file. Only the not-yet-downloaded bytes
@@ -433,7 +445,8 @@ class DownloadWorker @AssistedInject constructor(
         val cancelReasons = listOf(STOP_REASON_USER, STOP_REASON_CANCELLED_BY_APP)
         if (isSAndAbove && stopReason in cancelReasons) return true
         return runCatching {
-            downloadDao.getDownload(download.packageName).status == DownloadStatus.CANCELLED
+            downloadDao.getDownload(download.packageName, download.versionCode)
+                ?.status == DownloadStatus.CANCELLED
         }.getOrDefault(false)
     }
 
@@ -457,7 +470,10 @@ class DownloadWorker @AssistedInject constructor(
         return withContext(NonCancellable) {
             Log.i(TAG, "Job failed: ${download.packageName}", exception)
 
-            if (runCatching { downloadDao.getDownload(download.packageName) }.isFailure) {
+            val row = runCatching {
+                downloadDao.getDownload(download.packageName, download.versionCode)
+            }.getOrNull()
+            if (row == null) {
                 notificationManager.cancel(NOTIFICATION_ID)
                 return@withContext Result.success()
             }
@@ -473,7 +489,11 @@ class DownloadWorker @AssistedInject constructor(
                 // longer holds the download slot, and its work still resumes it
                 if (download.isAutomatic) {
                     runCatching {
-                        downloadDao.updateStatus(download.packageName, DownloadStatus.QUEUED)
+                        downloadDao.updateStatus(
+                            download.packageName,
+                            download.versionCode,
+                            DownloadStatus.QUEUED
+                        )
                     }
                 }
                 return@withContext Result.retry()
@@ -949,9 +969,14 @@ class DownloadWorker @AssistedInject constructor(
                     // re-purchases fresh URLs instead of hammering the dead one.
                     if (code == HTTP_FORBIDDEN || code == HTTP_GONE) {
                         Log.w(TAG, "Download URL for ${download.packageName} expired (code=$code)")
-                        downloadDao.updateFiles(download.packageName, emptyList())
+                        downloadDao.updateFiles(
+                            download.packageName,
+                            download.versionCode,
+                            emptyList()
+                        )
                         downloadDao.updateSharedLibs(
                             download.packageName,
+                            download.versionCode,
                             download.sharedLibs.map { it.copy(fileList = emptyList()) }
                         )
                         throw ExpiredUrlException()
@@ -1047,6 +1072,7 @@ class DownloadWorker @AssistedInject constructor(
 
                 downloadDao.updateProgress(
                     download.packageName,
+                    download.versionCode,
                     download.progress,
                     download.speed,
                     download.timeRemaining
@@ -1084,9 +1110,14 @@ class DownloadWorker @AssistedInject constructor(
         // Update status in database
         download.status = status
         if (status == DownloadStatus.FAILED) {
-            downloadDao.updateStatusFailed(download.packageName, status, message)
+            downloadDao.updateStatusFailed(
+                download.packageName,
+                download.versionCode,
+                status,
+                message
+            )
         } else {
-            downloadDao.updateStatus(download.packageName, status)
+            downloadDao.updateStatus(download.packageName, download.versionCode, status)
         }
 
         when (status) {
@@ -1104,7 +1135,7 @@ class DownloadWorker @AssistedInject constructor(
             DownloadStatus.COMPLETED -> {
                 // Mark progress as 100 manually to avoid race conditions
                 download.progress = 100
-                downloadDao.updateProgress(download.packageName, 100, 0, 0)
+                downloadDao.updateProgress(download.packageName, download.versionCode, 100, 0, 0)
 
                 // Silently-installable apps install automatically and get a single
                 // "installed" notification afterwards, so a separate "download complete"

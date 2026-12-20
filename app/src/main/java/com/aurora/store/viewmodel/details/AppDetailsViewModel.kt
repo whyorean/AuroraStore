@@ -49,6 +49,7 @@ import com.aurora.store.data.model.appStateFor
 import com.aurora.store.data.model.hasNoReport
 import com.aurora.store.data.providers.AuthProvider
 import com.aurora.store.data.room.download.Download
+import com.aurora.store.data.room.download.forPackage
 import com.aurora.store.data.room.favourite.Favourite
 import com.aurora.store.data.room.favourite.FavouriteDao
 import com.aurora.store.data.room.review.LocalReview
@@ -209,7 +210,7 @@ class AppDetailsViewModel @Inject constructor(
 
     private val download = combine(app, downloadHelper.downloadsList) { a, list ->
         if (a?.packageName.isNullOrBlank()) return@combine null
-        list.find { d -> d.packageName == a.packageName }
+        list.forPackage(a.packageName, a.versionCode)
     }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     val downloadStatus = download.map { it?.status }
@@ -290,14 +291,15 @@ class AppDetailsViewModel @Inject constructor(
                     Log.w(TAG, "Google Play offered no version of $packageName to this device")
                 }
                 _testingProgramSubscribed.value = fetched.testingProgram?.isSubscribed
-                val existingDownload = downloadHelper.getDownload(packageName)
+                val existingDownload = downloadHelper.getDownloads(packageName)
+                    .forPackage(packageName, fetched.versionCode)
 
                 // A COMPLETED record for an app that is no longer installed means the app was
                 // installed then removed while Aurora held a stale record.
                 // Remove it so the live download observer doesn't lock the UI in Installing state
                 // indefinitely.
                 if (existingDownload?.status == DownloadStatus.COMPLETED && !isInstalled) {
-                    downloadHelper.removeDownload(packageName)
+                    downloadHelper.removeDownload(packageName, existingDownload.versionCode)
                     _state.value = defaultAppState
                 } else {
                     // Seed state from any in-flight download for this package so reopening
@@ -543,8 +545,15 @@ class AppDetailsViewModel @Inject constructor(
 
     fun retryInstall() {
         val packageName = app.value?.packageName ?: return
+        val versionCode = download.value?.versionCode
         _installError.value = null
-        viewModelScope.launch(Dispatchers.IO) { downloadHelper.retryDownload(packageName) }
+        viewModelScope.launch(Dispatchers.IO) {
+            if (versionCode != null) {
+                downloadHelper.retryDownload(packageName, versionCode)
+            } else {
+                downloadHelper.retryDownload(packageName)
+            }
+        }
     }
 
     private fun observeAppState() {

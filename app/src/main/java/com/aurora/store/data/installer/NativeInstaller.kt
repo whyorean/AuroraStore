@@ -46,6 +46,8 @@ class NativeInstaller @Inject constructor(
     }
 
     override fun install(download: Download) {
+        // Doesn't go through InstallerBase.install, which records it for everyone else
+        recordInstalling(download)
         if (isAlreadyQueued(download.packageName)) {
             Log.i(TAG, "${download.packageName} already queued")
             return

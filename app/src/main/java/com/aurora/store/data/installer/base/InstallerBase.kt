@@ -49,6 +49,14 @@ abstract class InstallerBase(private val context: Context) : IInstaller {
             pendingConfirmations.remove(sessionId)
         }
 
+        private val installingVersions: MutableMap<String, Long> = ConcurrentHashMap()
+
+        fun recordInstalling(download: Download) {
+            installingVersions[download.packageName] = download.versionCode
+        }
+
+        fun installingVersion(packageName: String): Long? = installingVersions[packageName]
+
         fun notifyInstallation(context: Context, displayName: String, packageName: String) {
             NotificationUtil.notifyInstalled(context, displayName, packageName)
         }
@@ -88,6 +96,7 @@ abstract class InstallerBase(private val context: Context) : IInstaller {
     private val pendingDownloads = ConcurrentHashMap<String, Download>()
 
     override fun install(download: Download) {
+        recordInstalling(download)
         pendingDownloads[download.packageName] = download
     }
 

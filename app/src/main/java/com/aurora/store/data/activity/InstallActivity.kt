@@ -77,8 +77,7 @@ class InstallActivity : AppCompatActivity() {
         // Process scope on purpose: a rotation must not cancel staging half way through the copy
         AuroraApp.scope.launch(Dispatchers.IO) {
             try {
-                val download = downloadHelper.getDownload(target)
-                    ?.takeIf { it.versionCode == versionCode }
+                val download = downloadHelper.getDownload(target, versionCode)
                     ?: error("No finished download of $target ($versionCode) to install")
                 sessionInstaller.install(download)
             } catch (exception: Exception) {

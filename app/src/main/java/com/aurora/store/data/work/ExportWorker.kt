@@ -109,13 +109,8 @@ class ExportWorker @AssistedInject constructor(
         }
 
         try {
-            val download = downloadDao.getDownload(packageName)
-
-            // The download row is keyed by package name only, so guard against it having
-            // been replaced by a manual download of a different version between enqueue and
-            // execution; the old version's file list is no longer available to export.
-            if (download.versionCode != versionCode) {
-                Log.e(TAG, "Download for $packageName is no longer version $versionCode, bailing!")
+            val download = downloadDao.getDownload(packageName, versionCode) ?: run {
+                Log.e(TAG, "No download of $packageName $versionCode any more, bailing!")
                 return fail(displayName ?: packageName, uri)
             }
 

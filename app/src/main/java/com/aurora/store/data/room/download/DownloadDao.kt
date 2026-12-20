@@ -24,34 +24,51 @@ interface DownloadDao {
 
     @Query(
         "UPDATE download SET downloadStatus=:downloadStatus, failureReason=NULL " +
-            "WHERE packageName=:packageName"
+            "WHERE packageName=:packageName AND versionCode=:versionCode"
     )
-    suspend fun updateStatus(packageName: String, downloadStatus: DownloadStatus)
+    suspend fun updateStatus(packageName: String, versionCode: Long, downloadStatus: DownloadStatus)
 
     @Query(
         "UPDATE download SET downloadStatus=:downloadStatus, failureReason=:reason " +
-            "WHERE packageName=:packageName"
+            "WHERE packageName=:packageName AND versionCode=:versionCode"
     )
     suspend fun updateStatusFailed(
         packageName: String,
+        versionCode: Long,
         downloadStatus: DownloadStatus,
         reason: String?
     )
 
-    @Query("UPDATE download SET fileList=:fileList WHERE packageName=:packageName")
-    suspend fun updateFiles(packageName: String, fileList: List<AppFile>)
+    @Query(
+        "UPDATE download SET fileList=:fileList " +
+            "WHERE packageName=:packageName AND versionCode=:versionCode"
+    )
+    suspend fun updateFiles(packageName: String, versionCode: Long, fileList: List<AppFile>)
 
-    @Query("UPDATE download SET sharedLibs=:sharedLibs WHERE packageName=:packageName")
-    suspend fun updateSharedLibs(packageName: String, sharedLibs: List<SharedLib>)
+    @Query(
+        "UPDATE download SET sharedLibs=:sharedLibs " +
+            "WHERE packageName=:packageName AND versionCode=:versionCode"
+    )
+    suspend fun updateSharedLibs(
+        packageName: String,
+        versionCode: Long,
+        sharedLibs: List<SharedLib>
+    )
 
     @Query(
         """
         UPDATE download
         SET progress=:progress, speed=:speed, timeRemaining=:timeRemaining
-        WHERE packageName=:packageName
+        WHERE packageName=:packageName AND versionCode=:versionCode
         """
     )
-    suspend fun updateProgress(packageName: String, progress: Int, speed: Long, timeRemaining: Long)
+    suspend fun updateProgress(
+        packageName: String,
+        versionCode: Long,
+        progress: Int,
+        speed: Long,
+        timeRemaining: Long
+    )
 
     @Query("SELECT * FROM download")
     fun downloads(): Flow<List<Download>>
@@ -68,11 +85,14 @@ interface DownloadDao {
     @RawQuery(observedEntities = [Download::class])
     fun pagedDownloads(query: SupportSQLiteQuery): PagingSource<Int, Download>
 
-    @Query("SELECT * FROM download WHERE packageName = :packageName")
-    suspend fun getDownload(packageName: String): Download
+    @Query("SELECT * FROM download WHERE packageName = :packageName AND versionCode = :versionCode")
+    suspend fun getDownload(packageName: String, versionCode: Long): Download?
 
-    @Query("DELETE FROM download WHERE packageName = :packageName")
-    suspend fun delete(packageName: String)
+    @Query("SELECT * FROM download WHERE packageName = :packageName ORDER BY downloadedAt DESC")
+    suspend fun getDownloads(packageName: String): List<Download>
+
+    @Query("DELETE FROM download WHERE packageName = :packageName AND versionCode = :versionCode")
+    suspend fun delete(packageName: String, versionCode: Long)
 
     @Query("DELETE FROM download")
     suspend fun deleteAll()

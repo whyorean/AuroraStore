@@ -96,12 +96,13 @@ fun DownloadsScreen(
 
     // With a zip type the picker turns a name like app.apks into app.apks.zip
     val exportMimeType = "application/octet-stream"
+    // Saved state crosses binder: keep the download's key, not the whole download
     var requestedExport by rememberSaveable { mutableStateOf<String?>(null) }
     val documentLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument(exportMimeType),
         onResult = {
             if (it != null) {
-                requestedExport?.let { packageName -> viewModel.export(packageName, it) }
+                requestedExport?.let { key -> viewModel.export(key, it) }
             }
             requestedExport = null
         }
@@ -116,20 +117,20 @@ fun DownloadsScreen(
         onCancelAll = { viewModel.cancelAll() },
         onForceClearAll = { viewModel.clearAll() },
         onClearFinished = { viewModel.clearFinished() },
-        onCancel = { packageName -> viewModel.cancel(packageName) },
-        onRetry = { packageName -> viewModel.retry(packageName) },
+        onCancel = { download -> viewModel.cancel(download) },
+        onRetry = { download -> viewModel.retry(download) },
         onInstall = { download -> viewModel.install(download) },
         onClear = { download ->
             viewModel.clear(download)
             messenger.show(
                 message = resources.getString(R.string.download_cleared, download.displayName),
                 actionLabel = resources.getString(R.string.action_undo),
-                onDismiss = { viewModel.commitClear(download.packageName) }
-            ) { viewModel.undoClear(download.packageName) }
+                onDismiss = { viewModel.commitClear(download.key) }
+            ) { viewModel.undoClear(download.key) }
         },
         onExport = { download ->
-            requestedExport = download.packageName
-            documentLauncher.launch("${download.packageName}.zip")
+            requestedExport = download.key
+            documentLauncher.launch("${download.packageName}-${download.versionCode}.zip")
         }
     )
 }
@@ -141,8 +142,8 @@ private fun ScreenContent(
     sort: DownloadSort = DownloadSort(),
     onSortChange: (DownloadSort) -> Unit = {},
     onNavigateTo: (Destination) -> Unit = {},
-    onCancel: (packageName: String) -> Unit = {},
-    onRetry: (packageName: String) -> Unit = {},
+    onCancel: (download: Download) -> Unit = {},
+    onRetry: (download: Download) -> Unit = {},
     onClear: (download: Download) -> Unit = {},
     onExport: (download: Download) -> Unit = {},
     onInstall: (download: Download) -> Unit = {},
@@ -157,6 +158,8 @@ private fun ScreenContent(
      * Save the initial loading state to make sure we don't replay the loading animation again.
      */
     var initialLoad by rememberSaveable { mutableStateOf(true) }
+    // The download's key, not a copy of its row: the sheet must offer what the row's status
+    // allows now, not when it was opened
     var actionsTarget by rememberSaveable { mutableStateOf<String?>(null) }
     var sortSheetVisible by rememberSaveable { mutableStateOf(false) }
     var pendingMenuAction by remember { mutableStateOf<MenuItem?>(null) }
@@ -173,10 +176,10 @@ private fun ScreenContent(
         )
     }
 
-    actionsTarget?.let { packageName ->
+    actionsTarget?.let { key ->
         val target = downloads.itemSnapshotList.items
             .filterIsInstance<DownloadRow.Item>()
-            .firstOrNull { it.download.packageName == packageName }
+            .firstOrNull { it.download.key == key }
             ?.download
         if (target == null) {
             actionsTarget = null
@@ -186,11 +189,11 @@ private fun ScreenContent(
             download = target,
             onDismiss = { actionsTarget = null },
             onShowDetails = { onNavigateTo(Destination.AppDetails(target.packageName)) },
-            onCancel = { onCancel(target.packageName) },
+            onCancel = { onCancel(target) },
             onInstall = { onInstall(target) },
             onExport = { onExport(target) },
             onClear = { onClear(target) },
-            onRetry = { onRetry(target.packageName) }
+            onRetry = { onRetry(target) }
         )
     }
 
@@ -342,7 +345,7 @@ private fun ScreenContent(
                                             modifier = Modifier.animateItem(),
                                             download = row.download,
                                             onClick = {
-                                                actionsTarget = row.download.packageName
+                                                actionsTarget = row.download.key
                                             }
                                         )
 

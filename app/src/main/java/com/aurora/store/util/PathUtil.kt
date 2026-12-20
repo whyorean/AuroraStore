@@ -81,6 +81,36 @@ object PathUtil {
         }
     }
 
+    fun getDownloadFiles(context: Context, download: Download): List<DownloadFile> = downloadFiles(
+        appDir = getAppDownloadDir(context, download.packageName, download.versionCode),
+        obbDir = getObbDownloadDir(download.packageName),
+        download = download
+    )
+
+    internal fun downloadFiles(appDir: File, obbDir: File, download: Download): List<DownloadFile> {
+        fun isObb(file: AppFile) = file.type == AppFile.Type.OBB || file.type == AppFile.Type.PATCH
+        fun apksIn(files: List<AppFile>, dir: File, prefix: String) = files.filterNot(::isObb)
+            .sortedWith(compareBy({ it.type != AppFile.Type.BASE }, { it.name }))
+            .map { DownloadFile("$prefix${it.name}", File(dir, it.name), it.size) }
+
+        val own = apksIn(download.fileList, appDir, "")
+        val libraries = download.sharedLibs.flatMap { lib ->
+            val prefix = "$LIBRARIES/${lib.packageName}/"
+            apksIn(lib.fileList, File(appDir, prefix), prefix)
+        }
+        val obbs = (download.fileList + download.sharedLibs.flatMap { it.fileList })
+            .filter(::isObb)
+            .sortedBy { it.name }
+            .map {
+                DownloadFile(
+                    "Android/obb/${download.packageName}/${it.name}",
+                    File(obbDir, it.name),
+                    it.size
+                )
+            }
+        return own + libraries + obbs
+    }
+
     internal fun <K> allPresent(expected: Map<K, File>): Map<K, File>? =
         expected.takeIf { it.isNotEmpty() && it.values.all(File::exists) }
 
@@ -180,3 +210,5 @@ object PathUtil {
         return file
     }
 }
+
+data class DownloadFile(val path: String, val file: File, val expectedSize: Long)

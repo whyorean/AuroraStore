@@ -76,6 +76,7 @@ import com.aurora.store.compose.ui.favourite.menu.FavouriteMenu
 import com.aurora.store.compose.ui.favourite.menu.MenuItem
 import com.aurora.store.data.model.StorageRequirement
 import com.aurora.store.data.room.download.Download
+import com.aurora.store.data.room.download.forPackage
 import com.aurora.store.data.room.favourite.Favourite
 import com.aurora.store.util.StorageUtil
 import com.aurora.store.viewmodel.all.FavouriteViewModel
@@ -97,7 +98,13 @@ fun FavouriteScreen(
     val hasInstallableFavourites by viewModel.hasInstallableFavourites
         .collectAsStateWithLifecycle()
     val downloads by viewModel.downloadsList.collectAsStateWithLifecycle()
-    val downloadMap = remember(downloads) { downloads.associateBy { it.packageName } }
+    val downloadMap = remember(downloads) {
+        downloads.groupBy { it.packageName }
+            .mapNotNull { (packageName, rows) ->
+                rows.forPackage(packageName)?.let { packageName to it }
+            }
+            .toMap()
+    }
     var storageWarning by remember { mutableStateOf<StorageRequirement?>(null) }
 
     LaunchedEffect(Unit) {

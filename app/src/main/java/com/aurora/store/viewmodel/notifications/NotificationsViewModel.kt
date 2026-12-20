@@ -11,6 +11,7 @@ import com.aurora.store.AuroraApp
 import com.aurora.store.data.event.InstallerEvent
 import com.aurora.store.data.helper.DownloadHelper
 import com.aurora.store.data.model.NotificationEntry
+import com.aurora.store.data.room.download.Download
 import com.aurora.store.data.room.notification.NotificationDao
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -66,14 +67,15 @@ class NotificationsViewModel @Inject constructor(
         }.launchIn(viewModelScope)
     }
 
-    fun install(packageName: String) {
+    fun install(download: Download) {
+        val packageName = download.packageName
         // Marked before handing off: staging a large session takes seconds, and a silent
         // install reports no progress at all, so events alone would show nothing.
         _installing.update { it + packageName }
         // Off the main thread: staging a session copies every APK, which blocks recomposition
         // (and risks an ANR) for as long as the app is large.
         viewModelScope.launch(Dispatchers.IO + NonCancellable) {
-            if (!downloadHelper.installPending(packageName)) {
+            if (!downloadHelper.installPending(packageName, download.versionCode)) {
                 _installing.update { it - packageName }
             }
         }

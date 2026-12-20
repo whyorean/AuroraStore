@@ -41,7 +41,11 @@ fun DownloadListItem(modifier: Modifier = Modifier, download: Download, onClick:
     }
     val uninstalled = download.status == DownloadStatus.INSTALLED && installedVersionCode == 0L
     val versionLabel = remember(download.packageName, download.versionCode, installedVersionCode) {
-        if (installedVersionCode == download.versionCode) {
+        // Recorded with the download since an app can have several versions downloaded; older
+        // rows don't have it
+        if (download.versionName.isNotBlank()) {
+            download.versionName
+        } else if (installedVersionCode == download.versionCode) {
             PackageUtil.getInstalledVersionName(context, download.packageName)
                 .ifBlank { download.versionCode.toString() }
         } else {

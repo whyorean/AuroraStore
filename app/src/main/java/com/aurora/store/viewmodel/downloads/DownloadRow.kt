@@ -17,7 +17,7 @@ sealed interface DownloadRow {
     }
 
     data class Item(val download: Download) : DownloadRow {
-        override val key get() = download.packageName
+        override val key get() = download.key
     }
 }
 

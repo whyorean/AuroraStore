@@ -25,6 +25,7 @@ import com.aurora.store.data.installer.AppInstaller.Companion.EXTRA_VERSION_CODE
 import com.aurora.store.data.installer.base.InstallerBase
 import com.aurora.store.data.model.DownloadStatus
 import com.aurora.store.data.room.download.DownloadDao
+import com.aurora.store.data.room.download.installTarget
 import com.aurora.store.util.NotificationUtil
 import com.aurora.store.util.PackageUtil
 import com.aurora.store.util.PathUtil
@@ -95,7 +96,7 @@ abstract class BaseInstallerStatusReceiver : BroadcastReceiver() {
             }
 
             if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
-                parkAwaitingInstall(context, packageName)
+                parkAwaitingInstall(context, packageName, versionCode)
                 AuroraApp.events.send(InstallerEvent.PendingUserAction(packageName))
                 doAppropriatePrompt(context, intent, sessionId)
             } else {
@@ -116,18 +117,28 @@ abstract class BaseInstallerStatusReceiver : BroadcastReceiver() {
         }
     }
 
-    private fun parkAwaitingInstall(context: Context, packageName: String) {
+    private fun parkAwaitingInstall(context: Context, packageName: String, versionCode: Long) {
         val downloadDao = EntryPointAccessors
             .fromApplication(context, InstallerStatusEntryPoint::class.java)
             .downloadDao()
 
         AuroraApp.scope.launch {
             runCatching {
-                val existing = downloadDao.getDownload(packageName)
+                val existing = downloadDao.getDownloads(packageName)
+                    .installTarget(
+                        packageName,
+                        versionCode.takeIf { it > 0 }
+                            ?: InstallerBase.installingVersion(packageName)
+                    )
+                    ?: return@runCatching
                 // A stale session can report back while a newer version is mid-download; parking
                 // the row then would clobber that download and free the serialization slot.
                 if (existing.status != DownloadStatus.INSTALLED && !existing.isActive) {
-                    downloadDao.updateStatus(packageName, DownloadStatus.AWAITING_INSTALL)
+                    downloadDao.updateStatus(
+                        packageName,
+                        existing.versionCode,
+                        DownloadStatus.AWAITING_INSTALL
+                    )
                 }
             }.onFailure { Log.e(TAG, "Failed to park $packageName", it) }
         }

@@ -57,7 +57,7 @@ class DownloadsViewModel @Inject constructor(
     private val pendingClears = MutableStateFlow<Map<String, Download>>(emptyMap())
 
     val downloads = combine(pagedDownloads, pendingClears) { data, pending ->
-        data.filter { it.packageName !in pending }
+        data.filter { it.key !in pending }
             .map<Download, DownloadRow> { DownloadRow.Item(it) }
             .insertSeparators { before, after ->
                 DownloadGroup.headerBetween(
@@ -68,7 +68,7 @@ class DownloadsViewModel @Inject constructor(
     }
 
     val counts = combine(downloadHelper.downloadsList, pendingClears) { downloads, pending ->
-        DownloadCounts.of(downloads.filter { it.packageName !in pending })
+        DownloadCounts.of(downloads.filter { it.key !in pending })
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), DownloadCounts())
 
     private val _sort = MutableStateFlow(loadDownloadSort(context))
@@ -84,9 +84,9 @@ class DownloadsViewModel @Inject constructor(
         sort.save(context)
     }
 
-    fun cancel(packageName: String) {
+    fun cancel(download: Download) {
         viewModelScope.launch(NonCancellable) {
-            downloadHelper.cancelDownload(packageName)
+            downloadHelper.cancelDownload(download.packageName, download.versionCode)
         }
     }
 
@@ -101,29 +101,29 @@ class DownloadsViewModel @Inject constructor(
      * after this screen is left, so nothing is committed when this view model goes.
      */
     fun clear(download: Download) {
-        pendingClears.update { it + (download.packageName to download) }
+        pendingClears.update { it + (download.key to download) }
     }
 
-    fun undoClear(packageName: String) {
-        pendingClears.update { it - packageName }
+    fun undoClear(key: String) {
+        pendingClears.update { it - key }
     }
 
     /** Deletes unless it changed since: a download restarted meanwhile keeps its files. */
-    fun commitClear(packageName: String) {
-        val staged = pendingClears.value[packageName] ?: return
+    fun commitClear(key: String) {
+        val staged = pendingClears.value[key] ?: return
         // The message can outlive this screen, so the delete can't run in its scope
         AuroraApp.scope.launch {
-            val current = downloadHelper.getDownload(packageName)
-            if (current?.versionCode == staged.versionCode && current.status == staged.status) {
-                downloadHelper.clearDownload(packageName, staged.versionCode)
+            val current = downloadHelper.getDownload(staged.packageName, staged.versionCode)
+            if (current?.status == staged.status) {
+                downloadHelper.clearDownload(staged.packageName, staged.versionCode)
             }
-            pendingClears.update { it - packageName }
+            pendingClears.update { it - key }
         }
     }
 
-    fun retry(packageName: String) {
+    fun retry(download: Download) {
         viewModelScope.launch(NonCancellable) {
-            downloadHelper.retryDownload(packageName)
+            downloadHelper.retryDownload(download.packageName, download.versionCode)
         }
     }
 
@@ -150,9 +150,11 @@ class DownloadsViewModel @Inject constructor(
         }
     }
 
-    fun export(packageName: String, uri: Uri) {
+    fun export(key: String, uri: Uri) {
+        val packageName = key.substringBeforeLast('/')
+        val versionCode = key.substringAfterLast('/').toLongOrNull() ?: return
         viewModelScope.launch {
-            val download = downloadHelper.getDownload(packageName)
+            val download = downloadHelper.getDownload(packageName, versionCode)
             if (download != null) {
                 ExportWorker.exportDownloadedApp(context, download, uri)
             } else {

@@ -64,7 +64,7 @@ fun NotificationsScreen(
     ScreenContent(
         entries = entries,
         installing = installing,
-        onInstall = { viewModel.install(it.download.packageName) },
+        onInstall = { viewModel.install(it.download) },
         onDismiss = { viewModel.dismiss(it) },
         onClick = { entry ->
             viewModel.markRead(entry)

@@ -58,12 +58,50 @@ class MigrationTest {
 
     @Test
     fun aFailedStatementFailsTheMigration() {
-        withDatabase(versions.last()) { _, db ->
+        // 17 -> 18 adds a column, which fails on a schema that has it; later migrations that
+        // rebuild a table can run twice without failing.
+        withDatabase(18) { _, db ->
             assertThrows(StatementFailed::class.java) {
-                migration(versions.last() - 1).migrate(db)
+                migration(17).migrate(db)
             }
         }
     }
+
+    @Test
+    fun downloadsKeepTheirRowsWhenKeyedByVersion() {
+        withDatabase(18) { connection, db ->
+            db.execSQL(insertDownload(versionCode = 7))
+            migration(18).migrate(db)
+
+            connection.createStatement().use { statement ->
+                statement.executeQuery(
+                    "SELECT packageName, versionCode, versionName, downloadStatus FROM download"
+                ).use { rows ->
+                    assertThat(rows.next()).isTrue()
+                    assertThat(rows.getString(1)).isEqualTo("com.example")
+                    assertThat(rows.getLong(2)).isEqualTo(7)
+                    assertThat(rows.getString(3)).isEmpty()
+                    assertThat(rows.getString(4)).isEqualTo("COMPLETED")
+                    assertThat(rows.next()).isFalse()
+                }
+            }
+
+            db.execSQL(insertDownload(versionCode = 8))
+            connection.createStatement().use { statement ->
+                statement.executeQuery("SELECT COUNT(*) FROM download").use { rows ->
+                    rows.next()
+                    assertThat(rows.getInt(1)).isEqualTo(2)
+                }
+            }
+        }
+    }
+
+    private fun insertDownload(versionCode: Long) =
+        "INSERT INTO download (packageName, versionCode, offerType, isInstalled, " +
+            "displayName, iconURL, size, id, downloadStatus, progress, speed, timeRemaining, " +
+            "totalFiles, downloadedFiles, fileList, sharedLibs, targetSdk, downloadedAt, " +
+            "requiresGMS) VALUES ('com.example', $versionCode, 1, 0, 'Example', '', 10, 0, " +
+            "'COMPLETED', 100, 0, 0, 1, 1, '[]', '[]', 34, 5, 0)"
 
     private fun migration(from: Int) = MigrationHelper.ALL_MIGRATIONS.single {
         it.startVersion == from

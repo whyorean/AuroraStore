@@ -86,6 +86,10 @@ object MigrationHelper {
         override fun migrate(db: SupportSQLiteDatabase) = migrateFrom17To18(db)
     }
 
+    val MIGRATION_18_19 = object : Migration(18, 19) {
+        override fun migrate(db: SupportSQLiteDatabase) = migrateFrom18To19(db)
+    }
+
     val ALL_MIGRATIONS: Array<Migration> = arrayOf(
         MIGRATION_1_2,
         MIGRATION_2_3,
@@ -103,7 +107,8 @@ object MigrationHelper {
         MIGRATION_14_15,
         MIGRATION_15_16,
         MIGRATION_16_17,
-        MIGRATION_17_18
+        MIGRATION_17_18,
+        MIGRATION_18_19
     )
 
     private const val TAG = "MigrationHelper"
@@ -457,6 +462,45 @@ object MigrationHelper {
             database.setTransactionSuccessful()
         } catch (exception: Exception) {
             Log.e(TAG, "Failed while migrating from database version 17 to 18", exception)
+            throw exception
+        } finally {
+            database.endTransaction()
+        }
+    }
+
+    private fun migrateFrom18To19(database: SupportSQLiteDatabase) {
+        database.beginTransaction()
+        try {
+            database.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `download_new` (`packageName` TEXT NOT NULL,
+                `versionCode` INTEGER NOT NULL, `offerType` INTEGER NOT NULL,
+                `isInstalled` INTEGER NOT NULL, `displayName` TEXT NOT NULL,
+                `iconURL` TEXT NOT NULL, `size` INTEGER NOT NULL, `id` INTEGER NOT NULL,
+                `downloadStatus` TEXT NOT NULL, `progress` INTEGER NOT NULL,
+                `speed` INTEGER NOT NULL, `timeRemaining` INTEGER NOT NULL,
+                `totalFiles` INTEGER NOT NULL, `downloadedFiles` INTEGER NOT NULL,
+                `fileList` TEXT NOT NULL, `sharedLibs` TEXT NOT NULL,
+                `targetSdk` INTEGER NOT NULL, `downloadedAt` INTEGER NOT NULL,
+                `requiresGMS` INTEGER NOT NULL, `isAutomatic` INTEGER NOT NULL DEFAULT 0,
+                `failureReason` TEXT, `versionName` TEXT NOT NULL DEFAULT '',
+                PRIMARY KEY(`packageName`, `versionCode`))
+                """.trimIndent()
+            )
+            val columns = "`packageName`, `versionCode`, `offerType`, `isInstalled`, " +
+                "`displayName`, `iconURL`, `size`, `id`, `downloadStatus`, " +
+                "`progress`, `speed`, `timeRemaining`, `totalFiles`, " +
+                "`downloadedFiles`, `fileList`, `sharedLibs`, `targetSdk`, " +
+                "`downloadedAt`, `requiresGMS`, `isAutomatic`, " +
+                "`failureReason`"
+            database.execSQL(
+                "INSERT INTO `download_new` ($columns) SELECT $columns FROM `download`"
+            )
+            database.execSQL("DROP TABLE `download`")
+            database.execSQL("ALTER TABLE `download_new` RENAME TO `download`")
+            database.setTransactionSuccessful()
+        } catch (exception: Exception) {
+            Log.e(TAG, "Failed while migrating from database version 18 to 19", exception)
             throw exception
         } finally {
             database.endTransaction()

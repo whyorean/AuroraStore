@@ -83,29 +83,27 @@ fun UpdatesScreen(
         }
     }
 
-    val downloadByPackage = remember(downloads, installing) {
+    val downloadByVersion = remember(downloads, installing) {
         downloads.associate { download ->
             val shown = if (download.isAwaitingInstall && download.packageName in installing) {
                 download.copy(status = DownloadStatus.INSTALLING)
             } else {
                 download
             }
-            download.packageName to shown
+            download.key to shown
         }
     }
 
     fun List<Update>.withDownloads(): List<Pair<Update, Download?>> = map { update ->
-        update to downloadByPackage[update.packageName]?.takeIf {
-            it.versionCode == update.versionCode
-        }
+        update to downloadByVersion["${update.packageName}/${update.versionCode}"]
     }
 
-    val selfEntries = remember(groups, downloadByPackage) { groups?.self.orEmpty().withDownloads() }
-    val mainEntries = remember(groups, downloadByPackage) { groups?.main.orEmpty().withDownloads() }
-    val approvalEntries = remember(groups, downloadByPackage) {
+    val selfEntries = remember(groups, downloadByVersion) { groups?.self.orEmpty().withDownloads() }
+    val mainEntries = remember(groups, downloadByVersion) { groups?.main.orEmpty().withDownloads() }
+    val approvalEntries = remember(groups, downloadByVersion) {
         groups?.approval.orEmpty().withDownloads()
     }
-    val incompatibleEntries = remember(groups, downloadByPackage) {
+    val incompatibleEntries = remember(groups, downloadByVersion) {
         groups?.incompatible.orEmpty().withDownloads()
     }
 

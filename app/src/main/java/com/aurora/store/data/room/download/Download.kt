@@ -9,7 +9,6 @@ import android.content.Context
 import android.os.Parcelable
 import androidx.room.ColumnInfo
 import androidx.room.Entity
-import androidx.room.PrimaryKey
 import com.aurora.extensions.requiresGMS
 import com.aurora.gplayapi.model.App
 import com.aurora.gplayapi.model.AppFile
@@ -24,9 +23,9 @@ import kotlinx.parcelize.TypeParceler
 
 @Parcelize
 @TypeParceler<AppFile, AppFileParceler>
-@Entity(tableName = "download")
+@Entity(tableName = "download", primaryKeys = ["packageName", "versionCode"])
 data class Download(
-    @PrimaryKey val packageName: String,
+    val packageName: String,
     val versionCode: Long,
     val offerType: Int,
     val isInstalled: Boolean,
@@ -48,8 +47,12 @@ data class Download(
     val requiresGMS: Boolean = false,
     @ColumnInfo(defaultValue = "0")
     val isAutomatic: Boolean = false,
-    val failureReason: String? = null
+    val failureReason: String? = null,
+    @ColumnInfo(defaultValue = "")
+    val versionName: String = ""
 ) : Parcelable {
+    val key: String get() = "$packageName/$versionCode"
+
     val isFinished get() = status in DownloadStatus.finished
     val isRunning get() = status in DownloadStatus.running
     private val isSuccessful get() = status in DownloadStatus.installable
@@ -83,7 +86,8 @@ data class Download(
             app.dependencies.dependentLibraries.map { SharedLib.fromApp(it) },
             app.targetSdk,
             Date().time,
-            app.requiresGMS()
+            app.requiresGMS(),
+            versionName = app.versionName
         )
 
         fun fromUpdate(update: Update): Download = Download(
@@ -104,7 +108,8 @@ data class Download(
             update.fileList.filterNot { it.url.isBlank() },
             update.sharedLibs,
             update.targetSdk,
-            Date().time
+            Date().time,
+            versionName = update.versionName
         )
 
         fun fromExternalApk(externalApk: ExternalApk): Download = Download(
@@ -123,7 +128,8 @@ data class Download(
             totalFiles = 1,
             downloadedFiles = 0,
             fileList = externalApk.fileList,
-            sharedLibs = emptyList()
+            sharedLibs = emptyList(),
+            versionName = externalApk.versionName
         )
     }
 
