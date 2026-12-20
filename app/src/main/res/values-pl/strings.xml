@@ -691,4 +691,11 @@
         <item quantity="many">%1$d wybranych</item>
         <item quantity="other">%1$d wybranych</item>
     </plurals>
+    <string name="installer_dhizuku_unavailable">Program Dhizuku nie został poprawnie zainstalowany ani skonfigurowany.</string>
+    <string name="installer_dhizuku_outdated">Dhizuku jest zbyt stare. Zaktualizuj Dhizuku do wersji 2.9 lub nowszej.</string>
+    <string name="pref_install_mode_dhizuku">Instalator Dhizuku</string>
+    <string name="dhizuku_installer_subtitle">Cicha instalacja za pośrednictwem właściciela urządzenia Dhizuku</string>
+    <string name="dhizuku_installer_desc">Wymaga skonfigurowania Dhizuku jako właściciela urządzenia oraz przyznania uprawnień; instalacje są rejestrowane jako zainstalowane przez Dhizuku</string>
+    <string name="details_more_in_app_purchases">Zakupy w aplikacji</string>
+    <string name="details_more_released_on">Data wydania</string>
 </resources>
