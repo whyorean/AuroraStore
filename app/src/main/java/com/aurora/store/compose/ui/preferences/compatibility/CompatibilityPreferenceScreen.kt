@@ -29,6 +29,8 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.aurora.store.R
 import com.aurora.store.compose.composable.ConfirmDialog
+import com.aurora.store.compose.composable.InfoButton
+import com.aurora.store.compose.composable.InfoEntry
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.preview.ThemePreviewProvider
@@ -77,7 +79,7 @@ private fun ScreenContent(
 
     if (showResetDialog) {
         ConfirmDialog(
-            title = stringResource(R.string.pref_reset_all_title),
+            title = stringResource(R.string.pref_reset_all),
             text = stringResource(R.string.pref_reset_all_message),
             confirmLabel = stringResource(R.string.action_reset),
             onConfirm = {
@@ -115,7 +117,22 @@ private fun ScreenContent(
     }
 
     Scaffold(
-        topBar = { TopAppBar(title = stringResource(R.string.title_compatibility)) }
+        topBar = {
+            TopAppBar(
+                title = stringResource(R.string.details_compatibility_title),
+                actions = {
+                    InfoButton(
+                        title = stringResource(R.string.details_compatibility_title),
+                        entries = listOf(
+                            InfoEntry(
+                                title = stringResource(R.string.title_spoof_manager),
+                                text = stringResource(R.string.pref_device_profile_summary)
+                            )
+                        )
+                    )
+                }
+            )
+        }
     ) { paddingValues ->
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
@@ -124,10 +141,7 @@ private fun ScreenContent(
             item {
                 ListItem(
                     modifier = Modifier.clickable { onNavigateTo(Destination.Spoof) },
-                    headlineContent = { Text(stringResource(R.string.title_spoof_manager)) },
-                    supportingContent = {
-                        Text(stringResource(R.string.pref_device_profile_summary))
-                    }
+                    headlineContent = { Text(stringResource(R.string.title_spoof_manager)) }
                 )
             }
             item {
@@ -146,8 +160,7 @@ private fun ScreenContent(
                             text = stringResource(R.string.pref_reset_all),
                             color = MaterialTheme.colorScheme.error
                         )
-                    },
-                    supportingContent = { Text(stringResource(R.string.pref_reset_all_summary)) }
+                    }
                 )
             }
         }

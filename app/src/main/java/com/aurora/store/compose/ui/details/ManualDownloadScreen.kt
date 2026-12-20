@@ -246,7 +246,7 @@ private fun ScreenContent(
             }
 
             DisclosureRow(
-                title = stringResource(R.string.manual_download_advanced),
+                title = stringResource(R.string.title_advanced),
                 description = stringResource(R.string.manual_download_advanced_desc),
                 expanded = showAdvanced,
                 onToggle = { showAdvanced = !showAdvanced }

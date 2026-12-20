@@ -20,6 +20,8 @@
     <string name="about_xda_summary">Вижте темата на Aurora Store XDA за дискусии или предложения.</string>
     <string name="account_anonymous">Анонимен</string>
     <string name="action_export">Експортиране</string>
+    <string name="account_google">Google</string>
+    <string name="account_login_using">Влизане чрез</string>
     <string name="action_back">Назад</string>
     <string name="action_blacklist_add">Добавяне към черен списък</string>
     <string name="action_cancel">Отказ</string>
@@ -31,6 +33,7 @@
     <string name="action_filter_rating">Отзиви</string>
     <string name="action_install">Инсталиране</string>
     <string name="action_later">По-късно</string>
+    <string name="toast_anonymous_restriction">Не е налично за анонимни акаунти</string>
     <string name="filter_review_positive">Позитивни</string>
     <string name="filter_review_two">Двойка</string>
     <string name="filter_review_three">Тройка</string>
@@ -70,6 +73,7 @@
     <string name="action_info">Информация за приложението</string>
     <string name="details_contains_ads">Съдържа реклами</string>
     <string name="details_dev_details">Контакт с програмиста</string>
+    <string name="details_dev_profile">Профил на разработчика</string>
     <string name="details_no_permission">Няма разрешения</string>
     <string name="installer_status_failure">Инсталаторът е неуспешен</string>
     <string name="installer_status_failure_storage">Недостатъчно място в паметта</string>
@@ -90,6 +94,7 @@
     <string name="download_queued">На опашка</string>
     <string name="download_force_clear_all">Принудително изчистване на всички</string>
     <string name="pref_install_mode_session">Инсталатор на сесии</string>
+    <string name="pref_network_title">Работа в мрежа</string>
     <string name="action_import">Импортиране</string>
     <string name="details_beta_description">Ще видите нови функции и грешки преди обществеността. Дайте вашите отзиви на разработчиците, за да им помогнете да се подобрят.</string>
     <string name="download_eta_calculating">Изчисляване</string>
@@ -136,6 +141,7 @@
     <string name="title_blacklist_manager">Мениджър на черния списък</string>
     <string name="tab_trending">Тенденция</string>
     <string name="title_installed">Инсталиран</string>
+    <string name="title_advanced">Разширено</string>
     <string name="notification_channel_updates">Известия за актуализации</string>
     <string name="notification_updates_available_desc_1">Налична е нова версия на <xliff:g id="app_one_name">%1$s</xliff:g></string>
     <string name="action_whitelist">списък с желания</string>

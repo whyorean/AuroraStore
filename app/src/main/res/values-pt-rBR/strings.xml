@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="details_dev_website">Site</string>
+    <string name="details_dev_profile">Perfil do desenvolvedor</string>
     <string name="details_dev_details">Contato do desenvolvedor</string>
     <string name="details_dev_address">Endereço</string>
     <string name="details_dev_email">E-mail</string>
@@ -20,9 +21,12 @@
     <string name="about_bhim">BHIM - UPI</string>
     <string name="action_export">Exportar</string>
     <string name="action_blacklist_add">Bloquear atualizações</string>
+    <string name="account_login_using">Conectar-se usando</string>
+    <string name="account_google">Google</string>
     <string name="about_xda">Fóruns XDA</string>
     <string name="about_libera">Liberapay</string>
     <string name="toast_clipboard_copied">Copiado para a área de transferência</string>
+    <string name="toast_anonymous_restriction">Não está disponível em contas anônimas</string>
     <string name="title_updates">Atualizações</string>
     <string name="title_settings">Configurações</string>
     <string name="title_no_network">Sem rede</string>
@@ -147,7 +151,9 @@
     <string name="pref_ui_no_for_you">Páginas de recomendação</string>
     <string name="title_manual_download">Baixar manualmente</string>
     <string name="pref_ui_no_for_you_desc">Exibir páginas de recomendação na tela inicial</string>
+    <string name="pref_network_title">Rede</string>
     <string name="pref_ui_layout_tab">Alterar aba padrão</string>
+    <string name="pref_ui_layout">Organização</string>
     <string name="toast_aas_token_failed">Não foi possível gerar o token AAS</string>
     <string name="toast_rated_failed">Não foi possível enviar a avaliação</string>
     <string name="toast_rated_success">Limitado, pode levar um tempo para aparecer</string>
@@ -182,6 +188,7 @@
     <string name="installer_shizuku_unavailable">O Shizuku não está instalado ou configurado corretamente.</string>
     <string name="onboarding_permission_notifications_desc">Enviar notificações a respeito do estado das instalações</string>
     <string name="pref_install_mode_shizuku">Instalador Shizuku</string>
+    <string name="title_advanced">Avançado</string>
     <string name="toast_import_failed">Não foi possível importar as configurações de dispositivo</string>
     <string name="toast_import_success">Configurações de dispositivo importadas</string>
     <string name="requesting_new_session">Solicitando uma sessão nova</string>
@@ -231,10 +238,14 @@
     <string name="shizuku_installer_subtitle">Utilizando APIs do sistema diretamente com privilégios de adb/root</string>
     <string name="session_installer_subtitle">Instalador baseado em sessão para APKs em pacote/divididos</string>
     <string name="session_installer_desc">Recomendado, é integrado e suporta todas as versões do Android</string>
+    <string name="faqs_subtitle">Tem dúvidas? Encontre as respostas</string>
+    <string name="source_code_title">Código-fonte</string>
+    <string name="source_code_subtitle">Descubra o que há por dentro</string>
     <string name="privacy_policy_title">Política de privacidade</string>
     <string name="disclaimer_subtitle">Responsabilização</string>
     <string name="privacy_policy_subtitle">Saiba mais sobre como a Aurora Store usa seus dados</string>
     <string name="manual_download_hint">Digite o código da versão que deseja baixar</string>
+    <string name="title_more">Mais</string>
     <string name="manage_account">Gerenciar sua conta</string>
     <string name="pref_clear_device_owner_title">Limpar proprietário do dispositivo</string>
     <string name="pref_clear_device_owner_summary">Remove a Aurora Store como o app proprietário do dispositivo</string>
@@ -357,6 +368,7 @@
     <string name="microg_installer_subtitle">Requer que o app companheiro do microG esteja instalado</string>
     <string name="microg_installer_desc">Ajuda a burlar a checagem da Integridade do App (apenas o instalador)</string>
     <string name="loading">Carregando</string>
+    <string name="force_restart_snack">Reiniciar para aplicar mudanças?</string>
     <string name="preparing_to_download">Preparando para baixar</string>
     <string name="verifying_downloads">Verificando downloads</string>
     <string name="action_retry">Tentar novamente</string>
@@ -413,6 +425,7 @@
     <string name="installed_filter_all">Tudo</string>
     <string name="installed_updated_at">Atualizado em <xliff:g id="when">%1$s</xliff:g></string>
     <string name="download_failed_storage">Não há espaço suficiente para baixar este app</string>
+    <string name="installer_fallback_session">O instalador escolhido está indisponível, usando o instalando padrão em seu lugar.</string>
     <string name="app_lock_title">Bloqueio de app</string>
     <string name="app_lock_summary">Requeira biometria ou autenticação da tela de bloqueio para abrir a Aurora Store.</string>
     <string name="app_lock_no_credential">Defina um bloqueio de tela (PIN, padrão, senha ou biometria) em seu dispositivo primeiro.</string>

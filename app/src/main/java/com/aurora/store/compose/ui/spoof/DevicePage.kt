@@ -102,7 +102,7 @@ private fun PageContent(
                     ),
                 value = query,
                 onValueChange = { query = it },
-                placeholder = { Text(stringResource(R.string.device_search_hint)) },
+                placeholder = { Text(stringResource(R.string.action_search)) },
                 leadingIcon = {
                     Icon(
                         painter = painterResource(R.drawable.ic_round_search),

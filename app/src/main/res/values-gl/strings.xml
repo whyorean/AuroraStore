@@ -13,7 +13,9 @@
     <string name="pref_ui_no_for_you_desc">Amosar Suxestións Personalizadas na pantalla de inicio</string>
     <string name="pref_ui_no_for_you">Suxestións personalizadas</string>
     <string name="pref_ui_layout_tab">Seleccione a lapela por defecto</string>
+    <string name="pref_ui_layout">Deseño</string>
     <string name="pref_ui_title">Personalización</string>
+    <string name="pref_network_title">Rede</string>
     <string name="pref_install_mode_session">Instalador de sesión</string>
     <string name="pref_install_mode_services">Servizos Aurora (Obsoleto)</string>
     <string name="pref_install_mode_root">Instalador root</string>
@@ -77,6 +79,7 @@
     <string name="details_gsf_dependent">Require GSF</string>
     <string name="details_free">Gratuita</string>
     <string name="details_dev_website">Sitio Web</string>
+    <string name="details_dev_profile">Perfil do programador</string>
     <string name="details_dev_email">Correo electrónico</string>
     <string name="details_dev_details">Contacto do programador</string>
     <string name="details_dev_address">Enderezo</string>
@@ -104,6 +107,8 @@
     <string name="action_cancel">Cancelar</string>
     <string name="action_blacklist_add">Engadir á lista negra</string>
     <string name="action_back">Volver</string>
+    <string name="account_login_using">Iniciar sesión con</string>
+    <string name="account_google">Google</string>
     <string name="account_anonymous">Anónimo</string>
     <string name="about_xda_summary">Visite o fío de Aurora Store no XDA para participar en discusións e suxestións.</string>
     <string name="about_xda">Foro XDA</string>
@@ -134,6 +139,7 @@
     <string name="action_search">Procurar</string>
     <string name="action_close">Fechar</string>
     <string name="action_clear">Limpar</string>
+    <string name="toast_anonymous_restriction">Non dispoñíbel en contas anónimas</string>
     <string name="title_manual_download">Descarga manual</string>
     <string name="title_updates">Actualizacións</string>
     <string name="title_settings">Configuración</string>
@@ -170,6 +176,7 @@
     <string name="onboarding_permission_notifications_desc">Enviar notificacións sobre o estado das instalacións</string>
     <string name="session_init">Preparando as cousas…</string>
     <string name="session_verifying">Verificando a sesión</string>
+    <string name="title_advanced">Avanzado</string>
     <string name="toast_import_success">Configuración do dispositivo importada</string>
     <string name="error">Un erro aconteceu!</string>
     <string name="menu">Menú</string>
@@ -249,6 +256,9 @@
     <string name="shizuku_installer_subtitle">Uso directo das API do sistema con privilexios ADB/root</string>
     <string name="shizuku_installer_desc">Require que primeiro se configure e se lle concedan permisos a aplicación Shizuku ou Sui</string>
     <string name="manual_download_hint">Introduce o código da versión que desexas descargar</string>
+    <string name="faqs_subtitle">Tes preguntas? Descubre as respostas</string>
+    <string name="source_code_title">Código Fonte</string>
+    <string name="source_code_subtitle">Descubre qué hai dentro</string>
     <string name="privacy_policy_title">Política de privacidade</string>
     <string name="privacy_policy_subtitle">Aprende sobre como usa Aurora Store os teus datos</string>
     <string name="disclaimer_subtitle">Responsabilidade</string>
@@ -256,6 +266,7 @@
     <string name="about_aurora_store_title">En canto a Aurora Store</string>
     <string name="about_aurora_store_subtitle">Máis información sobre Aurora Store</string>
     <string name="about_aurora_store_summary">Aurora Store permíteche a busca e a descarga de aplicacións da Google Play Store oficial. Podes consultar as descricións das aplicacións, as capturas de pantalla, as actualizacións e os comentarios doutros usuarios, así como descargar o ficheiro APK directamente desde Google Play ao teu dispositivo. Para usar Aurora Store, debes iniciar sesión coa túa conta de Google Play ao abrir e configurar a aplicación por primeira vez.\n\nA diferenza dunha tenda de aplicacións tradicional, Aurora Store non posúe, licencia nin distribúe ningunha aplicación. O acceso, a descarga e a visualización de todas as aplicacións, descricións, capturas de pantalla e demais contido de Aurora Store realízanse directamente desde Google Play. Aurora Store funciona exactamente coma unha porta de acceso ou un navegador, permitíndoche iniciar sesión na túa conta de Google Play e atopar as aplicacións dispoñibles nesa plataforma.\n\nTen en conta que Aurora Store non conta coa aprobación, o patrocinio nin a autorización de Google, Google Play, ningunha das aplicacións descargadas a través dela nin os seus desenvolvedores; tampouco mantén ningunha afiliación, colaboración nin vínculo con eles.</string>
+    <string name="title_more">Máis</string>
     <string name="manage_account">Xestionar a túa conta</string>
     <string name="pref_clear_device_owner_title">Restablecer propietario do dispositivo</string>
     <string name="pref_clear_device_owner_summary">Elimina Aurora Store como a aplicación propietaria do dispositivo</string>
@@ -372,6 +383,7 @@
         <item quantity="other">%1$s • %2$d rastrexadores</item>
     </plurals>
     <string name="exodus_latest">Derradeiro</string>
+    <string name="installer_fallback_session">O instalador escollido non está dispoñible; usarase o instalador predeterminado.</string>
     <string name="installer_provider">%1$s · Servido por %2$s</string>
     <string name="app_lock_title">Bloqueo da aplicación</string>
     <string name="app_lock_summary">Require autenticación biométrica ou de bloqueo de pantalla para abrir Aurora Store.</string>
@@ -457,6 +469,7 @@
     </plurals>
     <string name="toast_fav_install_none">Non hai nada que instalar</string>
     <string name="toast_fav_install_failed">Non se puideron obter os detalles da aplicación</string>
+    <string name="force_restart_snack">Reiniciar para aplicar os cambios?</string>
     <plurals name="exodus_report_trackers">
         <item quantity="one"><xliff:g id="number_of_trackers">%1$d</xliff:g> known trackers(s) found in <xliff:g id="app_version_name">%2$s</xliff:g></item>
         <item quantity="other"><xliff:g id="number_of_trackers">%1$d</xliff:g> known trackers(s) found in <xliff:g id="app_version_name">%2$s</xliff:g></item>

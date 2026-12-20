@@ -203,7 +203,7 @@ private fun ScreenContent(
                     counts.cancellable
                 ),
                 message = R.string.download_cancel_all_confirm,
-                confirmLabel = R.string.download_cancel_all_action,
+                confirmLabel = R.string.download_cancel_all,
                 dismissLabel = R.string.download_keep,
                 onConfirm = onCancelAll
             )

@@ -27,6 +27,8 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import com.aurora.extensions.isSAndAbove
 import com.aurora.extensions.setAppTheme
 import com.aurora.store.R
+import com.aurora.store.compose.composable.InfoButton
+import com.aurora.store.compose.composable.InfoEntry
 import com.aurora.store.compose.composable.PreferenceHeader
 import com.aurora.store.compose.composable.SwitchListItem
 import com.aurora.store.compose.composable.TopAppBar
@@ -108,7 +110,18 @@ private fun ScreenContent() {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = stringResource(R.string.pref_ui_title)
+                title = stringResource(R.string.pref_ui_title),
+                actions = {
+                    InfoButton(
+                        title = stringResource(R.string.pref_ui_title),
+                        entries = listOf(
+                            InfoEntry(
+                                title = stringResource(R.string.pref_ui_black_theme),
+                                text = stringResource(R.string.pref_ui_black_theme_desc)
+                            )
+                        )
+                    )
+                }
             )
         }
     ) { paddingValues ->
@@ -127,13 +140,11 @@ private fun ScreenContent() {
                 val lightOnly = themeStyle == 1
                 SwitchListItem(
                     title = stringResource(R.string.pref_ui_black_theme),
-                    summary = stringResource(
-                        if (lightOnly) {
-                            R.string.pref_ui_black_theme_light
-                        } else {
-                            R.string.pref_ui_black_theme_desc
-                        }
-                    ),
+                    summary = if (lightOnly) {
+                        stringResource(R.string.pref_ui_black_theme_light)
+                    } else {
+                        null
+                    },
                     checked = blackTheme,
                     enabled = !lightOnly,
                     onCheckedChange = { checked ->
@@ -155,7 +166,7 @@ private fun ScreenContent() {
                     )
                 }
             }
-            item { PreferenceHeader(title = stringResource(R.string.pref_group_home_screen)) }
+            item { PreferenceHeader(title = stringResource(R.string.pref_ui_layout)) }
             item {
                 ListItem(
                     modifier = Modifier.clickable { showTabDialog = true },

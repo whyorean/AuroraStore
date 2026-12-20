@@ -7,6 +7,8 @@
     <string name="action_cancel">रद्द करें</string>
     <string name="action_blacklist_add">कालीसूची में डालें</string>
     <string name="action_back">वापस जाएं</string>
+    <string name="account_login_using">इनसे लॉगिन करें</string>
+    <string name="account_google">गूगल</string>
     <string name="account_anonymous">अज्ञात</string>
     <string name="about_xda_summary">चर्चा या सुझाव के लिए ऑरोरा स्टोर XDA थ्रेड देखें।</string>
     <string name="about_xda">XDA फोरम</string>
@@ -73,6 +75,7 @@
     <string name="installer_service_unavailable">1.0.9 या ऊपर की Aurora Services इंस्टॉल करें, या इंस्टॉलर बदलें।</string>
     <string name="details_permission">अनुमति</string>
     <string name="title_apps_games">मेरे ऐप्स और गेम्स</string>
+    <string name="pref_ui_layout">अभिन्यास</string>
     <string name="action_update">अपडेट करें</string>
     <string name="filter_review_one">एक</string>
     <string name="action_next">अगला</string>
@@ -108,6 +111,8 @@
     <string name="details_free">निःशुल्क</string>
     <string name="details_beta_available">बीटा प्रोग्राम से जुड़ें?</string>
     <string name="details_description">जानकारी</string>
+    <string name="details_dev_profile">डेवलपर प्रोफाइल</string>
+    <string name="toast_anonymous_restriction">अनाम खातों पर उपलब्ध नहीं है</string>
     <string name="installer_status_failure_conflict">विरोधाभासी पैकेज मौजूद है</string>
     <string name="onboarding_permission_installer_desc">ऑरोरा स्टोर से ऐप इंस्टॉल करने की अनुमति दें</string>
     <string name="details_ratings">रेटिंग और समीक्षाएं</string>
@@ -117,6 +122,7 @@
     <string name="installer_status_failure_blocked">इंस्टालेशन अवरुद्ध किया गया</string>
     <string name="onboarding_permission_select">ऑरोरा स्टोर को निम्नलिखित अनुमतियों की आवश्यकता है</string>
     <string name="onboarding_title_permissions">अनुमतियां</string>
+    <string name="pref_network_title">नेटवर्क</string>
     <string name="purchase_no_file">फाइलें नहीं मिल सकी</string>
     <string name="tab_top_paid">शीर्ष सशुल्क</string>
     <string name="toast_export_success">डिवाइस विन्यास निर्यात किया गया</string>
@@ -168,6 +174,7 @@
     <string name="download_eta_hrs">%1$dh %2$dm %3$ds शेष</string>
     <string name="download_eta_min">%1$dm %2$ds शेष</string>
     <string name="download_eta_sec">%1$ds शेष</string>
+    <string name="title_advanced">उन्नत</string>
     <plurals name="notification_updates_available_desc_4">
         <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> और <xliff:g id="apps_count">%4$d</xliff:g> अन्य</item>
         <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> और <xliff:g id="apps_count">%4$d</xliff:g> अन्य</item>
@@ -230,9 +237,13 @@
     <string name="am_installer_subtitle">पूर्ण विशेषताओं वाला ओपन सोर्स पैकेज प्रबंधक</string>
     <string name="shizuku_installer_subtitle">adb/रूट विशेषाधिकारों के साथ सीधे सिस्टम API का उपयोग करके</string>
     <string name="manual_download_hint">वह संस्करण कोड दर्ज करें जिसे आप डाउनलोड करना चाहते हैं</string>
+    <string name="faqs_subtitle">कोई सवाल? उत्तर खोजें</string>
+    <string name="source_code_title">स्रोत कोड</string>
     <string name="privacy_policy_subtitle">जानें कि ऑरोरा स्टोर आपके डेटा का उपयोग कैसे करता है</string>
     <string name="disclaimer_subtitle">जवाबदेही और जिम्मेदारी</string>
+    <string name="source_code_subtitle">जानिए अंदर क्या है</string>
     <string name="privacy_policy_title">गोपनीयता नीति</string>
+    <string name="title_more">अधिक</string>
     <string name="manage_account">अपना खाता प्रबंधित करें</string>
     <string name="pref_clear_device_owner_title">डिवाइस स्वामी हटाएं</string>
     <string name="pref_clear_device_owner_summary">ऑरोरा स्टोर को डिवाइस स्वामी ऐप के रूप में हटाता है</string>

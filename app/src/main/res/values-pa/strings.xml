@@ -10,6 +10,7 @@
     <string name="toast_rated_failed">ਰੇਟਿੰਗ ਜਮ੍ਹਾਂ ਕਰਨ ਚ ਅਸਫਲ</string>
     <string name="toast_rated_success">ਰੇਟਿੰਗ ਸਫਲ, ਇਸ ਨੂੰ ਵਿਖਾਉਣ ਵਿੱਚ ਕੁਝ ਸਮਾਂ ਲੱਗ ਸਕਦਾ ਹੈ</string>
     <string name="toast_clipboard_copied">ਕਲਿਪਬੋਰਡ ਚ ਕਾਪੀ ਹੋ ਗਿਆ ਹੈ</string>
+    <string name="toast_anonymous_restriction">ਇਹ ਅਗਿਆਤ ਖਾਤਾ ਲੌਗ-ਇਨ ਵਿਧੀ ਵਿੱਚ ਉਪਲਬੱਧ ਨਹੀਂ ਹੈ</string>
     <string name="title_manual_download">ਖੁਦ ਡਾਊਨਲੋਡ ਕਰੋ</string>
     <string name="title_updates">ਅੱਪਡੇਟਾਂ</string>
     <string name="title_spoof_manager">ਧੋਖਾ ਸੈਟਿੰਗਾਂ</string>
@@ -35,7 +36,9 @@
     <string name="pref_ui_no_for_you_desc">ਖਾਸ ਤੁਹਾਡੇ ਲਈ ਚੁਣੇ ਹੋਏ ਐਪਸ ਵਾਲਾ ਪੰਨਾ ਵਿਖਾਓ</string>
     <string name="pref_ui_no_for_you">ਤੁਹਾਡੇ ਲਈ ਚੁਣੇ ਹੋਏ ਐਪਸ</string>
     <string name="pref_ui_layout_tab">ਮੂਲ Tab ਚੁਣੋ</string>
+    <string name="pref_ui_layout">ਇੰਟਰਫੇਸ ਸਟਾਈਲ</string>
     <string name="pref_ui_title">ਪਸੰਦੀਦਾ ਇੰਟਰਫੇਸ</string>
+    <string name="pref_network_title">ਨੈਟਵਰਕਿੰਗ</string>
     <string name="device_miui_description">ਸੈਸ਼ਨ ਐਪ ਇੰਸਟਾਲੇਸ਼ਨ ਵਿਧੀ ਵਰਤਣ ਲਈ ਕਿਰਪਾ ਕਰਕੇ MIUI optimizations ਨੂੰ ਬੰਦ ਕਰੋ, ਜਾਂ ਫਿਰ ਰੂਟ ਜਾਂ ਔਰੋਰਾ ਸਰਵੀਸਿਜ਼ ਵਿਚੋਂ ਕੋਈ ਇੱਕ ਤਰੀਕਾ ਵਰਤੋ।</string>
     <string name="installer_service_misconfigured">ਔਰੋਰਾ ਸਰਵਿਸਿਜ਼ ਨੂੰ ਖੋਲੋ ਅਤੇ ਸਾਰੇ ਲੋੜੀਂਦੇ ਅਧਿਕਾਰ ਦਿਓ।</string>
     <string name="installer_service_unavailable">ਔਰੋਰਾ ਸਰਵਿਸਿਜ਼ ਦਾ 1.0 .9 ਜਾਂ ਇਸਤੋਂ ਉੱਪਰ ਦਾ ਸੰਸਕਰਣ ਵਰਤੋਂ ਜਾਂ ਐਪ ਇੰਸਟਾਲੇਸ਼ਨ ਦਾ ਤਰੀਕਾ ਬਦਲੋ।</string>
@@ -101,6 +104,7 @@
     <string name="details_free">ਮੁਫ਼ਤ</string>
     <string name="about_fdroid_summary">F-Droid ਜ਼ਰੀਏ ਔਰੋਰਾ ਸਟੋਰ ਪ੍ਰਾਪਤ ਕਰੋ।</string>
     <string name="details_dev_website">ਵੈਬਸਾਈਟ</string>
+    <string name="details_dev_profile">ਡਿਵੈਲਪਰ ਪ੍ਰੋਫਾਈਲ</string>
     <string name="details_dev_email">ਈ-ਮੇਲ</string>
     <string name="details_dev_details">ਡਿਵੈਲਪਰ ਸੰਪਰਕ</string>
     <string name="details_dev_address">ਪਤਾ</string>
@@ -141,6 +145,8 @@
     <string name="action_cancel">ਰੱਦ ਕਰੋ</string>
     <string name="action_blacklist_add">ਬਲੈਕ ਲਿਸਟ ਵਿੱਚ ਸ਼ਾਮਿਲ ਕਰੋ</string>
     <string name="action_back">ਪਿੱਛੇ</string>
+    <string name="account_login_using">ਲਾਗ-ਇਨ ਕਰਨ ਦਾ ਜ਼ਰੀਆ ਚੁਣੋ</string>
+    <string name="account_google">ਗੂਗਲ</string>
     <string name="account_anonymous">ਅਨਾਮ</string>
     <string name="about_xda_summary">ਕੋਈ ਚਰਚਾ ਜਾਂ ਸੁਝਾਅ ਵਾਸਤੇ ਔਰੋਰਾ ਸਟੋਰ ਦੀ XDA ਵੈੱਬਸਾਈਟ ਵੇਖੋ।</string>
     <string name="about_xda">XDA ਫ਼ੋਰਮ</string>
@@ -183,6 +189,7 @@
     <string name="pref_install_mode_shizuku">Shizuku ਇੰਸਟਾਲਰ</string>
     <string name="session_good">ਵਾਹ! ਸਭ ਕੁਝ ਵਧੀਆ।</string>
     <string name="session_init">ਤਿਆਰੀ ਹੋ ਰਹੀ…</string>
+    <string name="title_advanced">ਐਡਵਾਂਸਡ</string>
     <string name="toast_import_success">ਡਿਵਾਈਸ ਸੰਰਚਨਾ ਇੰਮਪੋਰਟ ਹੋਈ</string>
     <string name="notification_channel_updates">ਅੱਪਡੇਟਸ ਦੀ ਸੂਚਨਾ</string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> ਅਤੇ <xliff:g id="app_three_name">%3$s</xliff:g></string>
@@ -222,10 +229,14 @@
     <string name="root_installer_desc">ਰੂਟ/ਸੁਪਰ ਯੂਜ਼ਰ ਵਿਸ਼ੇਸ਼ ਅਧਿਕਾਰਾਂ ਦੀ ਲੋੜ ਹੈ, ਸਾਰੇ ਐਂਡਰਾਇਡ ਸੰਸਕਰਣਾਂ ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ।</string>
     <string name="privacy_policy_title">ਗੋਪਨੀਯਤਾ ਨੀਤੀ</string>
     <string name="privacy_policy_subtitle">ਜਾਣੋ ਕਿ ਔਰੋਰਾ ਸਟੋਰ ਤੁਹਾਡੇ ਡੇਟਾ ਦੀ ਵਰਤੋਂ ਕਿਵੇਂ ਕਰਦਾ ਹੈ</string>
+    <string name="title_more">ਹੋਰ</string>
     <string name="manage_account">ਆਪਣੇ ਖਾਤੇ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ</string>
     <string name="services_installer_desc">ਔਰੋਰਾ ਸੇਵਾਵਾਂ ਨੂੰ ਇੱਕ ਵਿਸ਼ੇਸ਼ ਅਧਿਕਾਰ-ਸਿਸਟਮ ਐਪ ਵਜੋਂ ਸਥਾਪਤ ਕਰਨ ਦੀ ਲੋੜ ਹੈ</string>
     <string name="am_installer_desc">ਐਪ ਮੈਨੇਜਰ ਲੋੜੀਂਦਾ ਹੈ, ਜਦੋਂ miui ਓਪਟੀਮਾਈਜੇਸ਼ਨ ਚਾਲੂ ਹੋਵੇ ਤਾਂ ਇੰਸਟਾਲ ਕਰਨ ਲਈ adb/root ਮੋਡ ਦੀ ਲੋੜ ਹੈ</string>
     <string name="manual_download_hint">ਵਰਸ਼ਨ ਕੋਡ ਦਰਜ ਕਰੋ ਜੋ ਤੁਸੀਂ ਡਾਊਨਲੋਡ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ</string>
+    <string name="faqs_subtitle">ਕੋਈ ਸਵਾਲ ਹਨ? ਜਵਾਬ ਲੱਭੋ</string>
+    <string name="source_code_title">ਸ੍ਰੋਤ ਕੋਡ</string>
+    <string name="source_code_subtitle">ਅੰਦਰ ਕੀ ਹੈ ਪਤਾ ਲਗਾਓ</string>
     <string name="disclaimer_subtitle">ਜਵਾਬਦੇਹੀ ਅਤੇ ਜ਼ਿੰਮੇਵਾਰੀ</string>
     <string name="root_installer_subtitle">ਰੂਟ ਅਧਿਕਾਰਾਂ ਦੀ ਵਰਤੋਂ ਕਰਦੇ ਹੋਏ ਸ਼ੈੱਲ ਅਧਾਰਤ ਇੰਸਟਾਲਰ</string>
     <string name="native_installer_subtitle">ਇੰਟੈਂਟ ਆਧਾਰਿਤ ਇੰਸਟਾਲਰ, ਸਾਰੀਆਂ ਡਿਵਾਈਸਾਂ \'ਤੇ ਉਪਲਬਧ ਹੈ</string>

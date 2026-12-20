@@ -5,6 +5,7 @@
     <string name="title_blacklist_manager">Správa černé listiny</string>
     <string name="action_whitelist">Bílá Listina</string>
     <string name="toast_clipboard_copied">Zkopírováno do schránky</string>
+    <string name="toast_anonymous_restriction">Není k dispozici na anonymních účtech</string>
     <string name="title_manual_download">Ruční stažení</string>
     <string name="title_updates">Aktualizace</string>
     <string name="title_spoof_manager">Správa spoofingu</string>
@@ -30,7 +31,9 @@
     <string name="pref_ui_no_for_you_desc">Zobrazit stránky pro vás na domovské obrazovce</string>
     <string name="pref_ui_no_for_you">Stránky pro vás</string>
     <string name="pref_ui_layout_tab">Vybrat výchozí kartu</string>
+    <string name="pref_ui_layout">Rozložení</string>
     <string name="pref_ui_title">Přizpůsobení</string>
+    <string name="pref_network_title">Síť</string>
     <string name="pref_install_mode_session">Relační instalátor</string>
     <string name="pref_install_mode_services">Služby Aurora (zastaralé)</string>
     <string name="pref_install_mode_root">Root instalátor</string>
@@ -94,6 +97,7 @@
     <string name="details_gsf_dependent">Vyžaduje GSF</string>
     <string name="details_free">Bezplatné</string>
     <string name="details_dev_website">Webová stránka</string>
+    <string name="details_dev_profile">Profil vývojáře</string>
     <string name="details_dev_email">E-mail</string>
     <string name="details_dev_details">Kontakt na vývojáře</string>
     <string name="details_dev_address">Adresa</string>
@@ -131,6 +135,8 @@
     <string name="action_clear">Vymazat</string>
     <string name="action_cancel">Zrušit</string>
     <string name="action_back">Zpět</string>
+    <string name="account_login_using">Přihlaste se pomocí</string>
+    <string name="account_google">Google</string>
     <string name="account_anonymous">Anonymní</string>
     <string name="about_xda_summary">Diskuze a návrhy najdete na XDA stránce Obchodu Aurora.</string>
     <string name="about_xda">XDA Forums</string>
@@ -168,6 +174,7 @@
     <string name="session_good">Všechno funguje.</string>
     <string name="permissions_denied">Požadovaná oprávnění byla odepřena. Pro pokračování v akci je prosím udělte</string>
     <string name="session_verifying">Ověřování relace</string>
+    <string name="title_advanced">Pokročilé</string>
     <string name="menu">Nabídka</string>
     <string name="error">Vyskytla se chyba!</string>
     <string name="server_maintenance">Výpadek serveru z důvodu údržby</string>
@@ -233,10 +240,14 @@
     <string name="native_installer_desc">Vhodný pro zařízení se systémem starším než Android 4.4</string>
     <string name="services_installer_subtitle">Instalátor pro instalace na pozadí</string>
     <string name="shizuku_installer_desc">Vyžaduje aplikaci Shizuku nebo Sui, kterou je třeba nejprve nastavit a udělit jí oprávnění</string>
+    <string name="source_code_title">Zdrojový kód</string>
     <string name="privacy_policy_title">Ochrana soukromí</string>
     <string name="disclaimer_subtitle">Odpovědnost</string>
     <string name="manual_download_hint">Zadejte kód verze, kterou si přejete stáhnout</string>
+    <string name="faqs_subtitle">Máte otázky? Máme odpovědi</string>
+    <string name="source_code_subtitle">Mrkněte, co je uvnitř</string>
     <string name="privacy_policy_subtitle">Podívejte se, jak Obchod Aurora používá vaše data</string>
+    <string name="title_more">Více</string>
     <string name="manage_account">Správa účtu</string>
     <string name="pref_clear_device_owner_title">Odstranit majitele zařízení</string>
     <string name="pref_clear_device_owner_summary">Odebere Obchod Aurora ze seznamu majitelů zařízení</string>
@@ -361,6 +372,7 @@
     <string name="microg_installer_subtitle">Vyžaduje nainstalovanou Doprovodnou aplikaci microG</string>
     <string name="microg_installer_desc">Pomáhá obejít kontrolu integrity aplikací (pouze instalátor)</string>
     <string name="loading">Probíhá načítání</string>
+    <string name="force_restart_snack">Restartovat pro použití změn?</string>
     <string name="action_retry">Opakovat</string>
     <string name="preparing_to_download">Příprava ke stažení</string>
     <string name="verifying_downloads">Ověřování stahování</string>
@@ -418,6 +430,7 @@
     <string name="installed_filter_all">Vše</string>
     <string name="installed_updated_at">Aktualizováno <xliff:g id="when">%1$s</xliff:g></string>
     <string name="download_failed_storage">Nemáte dostatek místa v úložišti pro stažení této aplikace</string>
+    <string name="installer_fallback_session">Zvolený instalátor není dostupný, bude použit výchozí instalátor.</string>
     <string name="app_lock_title">Zámek aplikace</string>
     <string name="app_lock_summary">Vyžadovat biometrické nebo jiné ověření pro otevření Obchodu Aurora.</string>
     <string name="app_lock_no_credential">Nejprve nastavte zámek obrazovky (PIN, vzor, heslo nebo biometrický) na vašem zařízení.</string>

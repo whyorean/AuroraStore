@@ -3,6 +3,7 @@
     <string name="installer_service_available">Aurora zerbitzuak eskuragarri eta instalatzeko prest daude.</string>
     <string name="installer_root_unavailable">Ez dago root sarbiderik, aktibatu root sarbidea edo aldatu instatzailea.</string>
     <string name="toast_clipboard_copied">Arbelean kopiatu da</string>
+    <string name="toast_anonymous_restriction">Ezin da erabili kontu ezezagunekin</string>
     <string name="title_updates">Eguneratzeak</string>
     <string name="title_spoof_manager">Simulazio gestorea</string>
     <string name="title_settings">Doikuntzak</string>
@@ -87,6 +88,7 @@
     <string name="details_gsf_dependent">GSF behar du</string>
     <string name="details_free">Dohainik</string>
     <string name="details_dev_website">Webgunea</string>
+    <string name="details_dev_profile">Programatzailearen profila</string>
     <string name="details_dev_email">Posta elektronikoa</string>
     <string name="details_dev_details">Programatzaileren kontaktua</string>
     <string name="details_dev_address">Helbidea</string>
@@ -127,6 +129,8 @@
     <string name="action_cancel">Bertan utzi</string>
     <string name="action_blacklist_add">Zerrenda beltzan sartu</string>
     <string name="action_back">Atzera</string>
+    <string name="account_login_using">Saioa hasi hau erabiliz</string>
+    <string name="account_google">Google</string>
     <string name="account_anonymous">Ezezaguna</string>
     <string name="about_xda_summary">Ikustazu Aurora Store-en garapen haria XDA-n eztabaidak eta iradokizunak aurkitzeko.</string>
     <string name="about_xda">XDA Foroak</string>
@@ -153,6 +157,8 @@
     <string name="pref_ui_no_for_you_desc">Erakutsi zuretzako orriak hasierako pantailan</string>
     <string name="pref_ui_no_for_you">Zuretzako orrialdeak</string>
     <string name="pref_ui_layout_tab">Fitxa lehentsia hautatu</string>
+    <string name="pref_ui_layout">Diseinua</string>
+    <string name="pref_network_title">Sarea</string>
     <string name="installer_am_unavailable">Instalatu App Manager edo aldatu instalatzailea.</string>
     <string name="app_updater_service_notif_text">Aplikazioak atzeko planoan deskargatzea ahalbidetzen du</string>
     <string name="pref_install_mode_am">AM instalatzailea</string>
@@ -162,6 +168,7 @@
     <string name="onboarding_permission_notifications_desc">Bidali jakinarazpenak instalazioen egoerari buruz</string>
     <string name="session_good">Dena ondo.</string>
     <string name="session_init">Prestatzen eta txukuntzen…</string>
+    <string name="title_advanced">Aurreratua</string>
     <string name="toast_import_success">Gailuaren konfigurazioa inportatuta</string>
     <string name="toast_import_failed">Ezin izan da gailuaren konfigurazioa inportatu</string>
     <string name="error">Errore bat gertatu da!</string>
@@ -235,6 +242,7 @@
     <string name="status_completed">Burutu da</string>
     <string name="default_spoof">Lehenetsia</string>
     <string name="services_installer_desc">Aurora Zerbitzuak sistema pribilegiatuen aplikazio gisa instalatu behar du</string>
+    <string name="faqs_subtitle">Galderarik? Aurkitu erantzunak</string>
     <string name="pref_clear_device_owner_desc">Horrek aplikazioa isilean instalatzeko saioaren instalatzailearen baimena kenduko du. Gailuaren jabetza garbitzen jarraitu nahi duzu?</string>
     <string name="onboarding_permission_installer_legacy_desc">Baimendu iturri ezezagunetako aplikazioak instalatzea</string>
     <string name="pref_updates_incompatible_desc">Erakutsi instalatzen ez diren edo desgaitutako aplikazioen eguneraketak.</string>
@@ -266,6 +274,8 @@
     <string name="native_installer_desc">Android 4.4 azpitik dabiltzan gailuetarako egokiena</string>
     <string name="services_installer_subtitle">Atzeko planoko instalazioetarako instalatzailea</string>
     <string name="shizuku_installer_desc">Shizuku edo Sui behar da, konfiguratu eta baimena eman behar da</string>
+    <string name="source_code_title">Kode-iturburua</string>
+    <string name="source_code_subtitle">Ezagutu zer dagoen barruan</string>
     <string name="remove_dispenser_summary">Nahi duzu banagailua ezabatu \"<xliff:g id="url">%1$s</xliff:g>\"?</string>
     <string name="add">Gehitu</string>
     <string name="remove">Ezabatu</string>
@@ -282,6 +292,7 @@
     <string name="notification_channel_downloads">Deskargei buruzko jakinarazpena</string>
     <string name="pref_network_proxy_url_message">Idatzi baliozko proxy URL bat datu guztiak proxytik pasatzeko.</string>
     <string name="check_updates">Eguneraketak bilatu</string>
+    <string name="title_more">Gehiago</string>
     <string name="about_aurora_store_summary">Aurora Store-k Google Play Store ofizialetik aplikazioak bilatu eta deskargatzeko aukera ematen dizu. Aplikazioen deskribapenak, pantaila-argazkiak, eguneraketak, beste erabiltzaileen iruzkinak egiaztatu ditzakezu, eta APK fitxategia zuzenean Google Play-tik zure gailura deskargatu. Aurora Store erabiltzeko, hasi saioa Google Play kontua erabiliz, Aurora Store lehen aldiz ireki eta konfiguratzen duzunean.\n\nAplikazio-denda tradizional bat ez bezala, Aurora Store-k ez du aplikaziorik jabetzen, lizentziatzen edo banatzen. Aurora Store-ko aplikazio, aplikazioen deskribapen, pantaila-argazki eta bestelako eduki guztiak zuzenean atzitzen, deskargatzen eta/edo bistaratzen dira Google Play-tik. Aurora Store-k ate edo arakatzaile baten antzera funtzionatzen du, zure Google Play kontuan saioa hasi eta Google Play-ko aplikazioak aurkitzeko aukera emanez.\n\nKontuan izan Aurora Store-k ez duela inolako baimenik, babesletzarik edo baimenik Google-ren, Google Play-ren, Aurora Store-ren bidez deskargatutako aplikazioen edo aplikazio-garatzaileen aldetik; ezta Aurora Store-k ere ez duela haiekin inolako afiliaziorik, lankidetzarik edo loturarik.</string>
     <string name="manage_account">Zure kontua kudeatu</string>
     <string name="pref_clear_device_owner_title">Garbitu gailuaren jabea</string>
@@ -353,6 +364,7 @@
     <string name="microg_installer_subtitle">microG aplikazio osagarria instalatuta edukitzea eskatzen du</string>
     <string name="microg_installer_desc">Aplikazioaren Osotasun egiaztapena (instalatzailearentzat bakarrik) saihesten laguntzen dizu</string>
     <string name="loading">Kargatzen ari da</string>
+    <string name="force_restart_snack">Aldaketak aplikatzeko berrabiarazi?</string>
     <string name="action_retry">Berriro saiatu</string>
     <string name="action_view_on_play">Play Store aplikazioan ikusi</string>
     <string name="microg_removed_auth_warning">microG ez dago instalatuta. Exekutatu berriro konfigurazioa gauzek ondo funtziona dezaten.</string>
@@ -361,6 +373,7 @@
     <string name="preparing_to_download">Deskargatzeko prestatzen</string>
     <string name="verifying_downloads">Deskargak berifikatzen</string>
     <string name="download_failed_storage">Ez dago aplikazio hau deskargatzeko biltegiratze leku nahikorik</string>
+    <string name="installer_fallback_session">Aukeratutako instalatzailea ez dago erabilgarri, lehenetsitako instalatzailea erabiltzen ari da.</string>
     <string name="app_lock_title">Aplikazioen blokeoa</string>
     <string name="app_lock_summary">Beharrezkoa da autentifikazio biometrikoa edo pantaila blokeatzearen bidezko identifikazioa Aurora denda irekitzeko.</string>
     <string name="app_lock_no_credential">Lehenik eta behin, konfiguratu pantaila-blokeo bat (PINa, eredua, pasahitza edo datu biometrikoak) zure gailuan.</string>

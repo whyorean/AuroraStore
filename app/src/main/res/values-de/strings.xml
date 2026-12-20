@@ -10,6 +10,7 @@
     <string name="action_close">Schließen</string>
     <string name="action_clear">Löschen</string>
     <string name="action_cancel">Abbrechen</string>
+    <string name="account_google">Google</string>
     <string name="about_telegram">Telegram</string>
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
     <string name="about_libera">Liberapay</string>
@@ -40,6 +41,7 @@
     <string name="installer_status_failure_incompatible">Inkompatible App</string>
     <string name="details_more_about_app">Mehr über die App</string>
     <string name="action_info">Infos zur App</string>
+    <string name="toast_anonymous_restriction">Bei anonymen Konten nicht verfügbar</string>
     <string name="title_updates">Updates</string>
     <string name="title_spoof_manager">Vortäuschungen</string>
     <string name="title_settings">Einstellungen</string>
@@ -109,6 +111,7 @@
     <string name="details_paid">Kostenpflichtig</string>
     <string name="details_no_dependencies">Keine Abhängigkeiten</string>
     <string name="details_gsf_dependent">Erfordert GSF</string>
+    <string name="details_dev_profile">Entwicklerprofil</string>
     <string name="details_dev_details">Den Entwickler kontaktieren</string>
     <string name="details_dev_address">Adresse</string>
     <string name="details_description">Beschreibung</string>
@@ -138,15 +141,18 @@
     <string name="action_open">Öffnen</string>
     <string name="action_installing">Wird installiert</string>
     <string name="action_export">Exportieren</string>
+    <string name="account_login_using">Anmelden mit</string>
     <string name="about_paypal_summary">Mit PayPal spenden</string>
     <string name="tab_top_grossing">Erfolgreich</string>
     <string name="pref_install_mode_session">Sitzungsinstallation</string>
     <string name="pref_install_mode_root">Root-Installation</string>
     <string name="pref_install_mode_native">Systemeigene Installation (Veraltet)</string>
     <string name="onboarding_permission_installer">Installation unbekannter Apps</string>
+    <string name="pref_network_title">Netzwerk</string>
     <string name="pref_ui_no_for_you_desc">„Für dich“-Tab auf der Startseite anzeigen</string>
     <string name="pref_ui_no_for_you">„Für dich“-Tab</string>
     <string name="pref_ui_layout_tab">Startseite</string>
+    <string name="pref_ui_layout">Seitengestaltung</string>
     <string name="title_manual_download">Version auswählen</string>
     <string name="toast_rated_success">Bewertet (es kann bis zur Anzeige etwas dauern)</string>
     <string name="toast_rated_failed">Bewertung konnte nicht gesendet werden</string>
@@ -165,6 +171,7 @@
     <string name="download_progress">Wird heruntergeladen • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
     <string name="onboarding_permission_notifications">Benachrichtigungen</string>
     <string name="onboarding_permission_notifications_desc">Benachrichtigungen zum Stand der Installationen senden</string>
+    <string name="title_advanced">Erweitert</string>
     <string name="error">Es ist ein Fehler aufgetreten!</string>
     <string name="permissions_denied">Erforderliche Berechtigungen wurden verweigert. Bitte erteile diese, um die Aktion fortzusetzen</string>
     <string name="download_eta_hrs">noch %1$d h %2$d min %3$d s</string>
@@ -217,9 +224,13 @@
     <string name="pref_updates_incompatible">Updates anzeigen, die fehlschlagen könnten</string>
     <string name="pref_updates_incompatible_desc">Updates für inkompatible oder deaktivierte Apps anzeigen, die möglicherweise nicht installiert werden können.</string>
     <string name="action_home_screen">Zur Startseite hinzufügen</string>
+    <string name="source_code_title">Quellcode</string>
     <string name="privacy_policy_title">Datenschutzerklärung</string>
+    <string name="source_code_subtitle">Finde heraus, was drin steckt</string>
+    <string name="faqs_subtitle">Hast du Fragen? Hier findest du die Antworten</string>
     <string name="privacy_policy_subtitle">Erfahre, wie Aurora Store deine Daten verwendet</string>
     <string name="disclaimer_subtitle">Haftung und Verantwortung</string>
+    <string name="title_more">Mehr</string>
     <string name="manage_account">Dein Konto verwalten</string>
     <string name="manual_download_hint">Gib den Code der Version ein, die du herunterladen möchtest</string>
     <string name="session_installer_subtitle">Sitzungsbasiertes Installationsprogramm für gebündelte/geteilte APKs</string>
@@ -353,6 +364,7 @@
     <string name="microg_installer_subtitle">Erfordert die Installation der microG-Companion-App</string>
     <string name="microg_installer_desc">Hilft, die App-Integritätsprüfung (nur Installer) zu umgehen</string>
     <string name="loading">Ladevorgang läuft</string>
+    <string name="force_restart_snack">Neu starten, um Änderungen zu übernehmen?</string>
     <string name="preparing_to_download">Vorbereiten zum Herunterladen</string>
     <string name="verifying_downloads">Downloads werden überprüft</string>
     <string name="action_retry">Wiederholen</string>
@@ -408,6 +420,7 @@
     <string name="installed_filter_all">Alle</string>
     <string name="installed_updated_at">Aktualisiert <xliff:g id="when">%1$s</xliff:g></string>
     <string name="download_failed_storage">Nicht genügend Speicherplatz zum Herunterladen dieser App</string>
+    <string name="installer_fallback_session">Die ausgewählte Installationsmethode ist nicht verfügbar, stattdessen wird die Standardmethode verwendet.</string>
     <string name="app_lock_title">App-Sperre</string>
     <string name="app_lock_summary">Zum Öffnen von Aurora Store ist eine Authentifizierung per biometrische Daten oder Bildschirmsperre erforderlich.</string>
     <string name="app_lock_no_credential">Richte zunächst eine Bildschirmsperre (PIN, Muster, Passwort oder biometrische Daten) auf deinem Gerät ein.</string>

@@ -16,6 +16,7 @@
     <string name="about_telegram_summary">Далучыцца да суполкі Aurora Support для абмеркавання або прапаноў.</string>
     <string name="about_xda">Форумы XDA</string>
     <string name="about_xda_summary">Далучайцеся да абмеркавання Aurora Store у адпаведным раздзеле вэб-сайта XDA.</string>
+    <string name="account_login_using">Увайсці з дапамогай</string>
     <string name="action_back">Вярнуцца</string>
     <string name="action_blacklist_add">Дадаць у чорны спіс</string>
     <string name="action_cancel">Скасаваць</string>
@@ -94,6 +95,7 @@
     <string name="title_apps_games">Мае праграмы і гульні</string>
     <string name="title_blacklist_manager">Кіраванне чорным спісам</string>
     <string name="title_favourites_manager">Абраныя праграмы</string>
+    <string name="toast_anonymous_restriction">Недаступна з ананімным уліковым запісам</string>
     <string name="toast_rated_failed">Немагчыма адправіць ацэнку</string>
     <string name="toast_aas_token_failed">Немагчыма стварыць токен AAS</string>
     <string name="toast_export_success">Канфігурацыі прылады экспартавана</string>
@@ -115,14 +117,19 @@
     <string name="failed_to_fetch_report">Не ўдалося атрымаць справаздачу аб прыватнасці</string>
     <string name="failed_generating_session">Не ўдалося згенерыраваць сеанс, код памылкі: <xliff:g id="status_code">%1$d</xliff:g></string>
     <string name="check_connectivity">Праверце падключэнне да інтэрнэту</string>
+    <string name="pref_ui_layout">Макет</string>
     <string name="session_installer_subtitle">Праграма ўсталявання для раздзеленых/пакетных файлаў APK</string>
     <string name="root_installer_subtitle">Усталёўшчык на базе Shell з выкарыстаннем правоў суперкарыстальніка</string>
     <string name="root_installer_desc">Патрабуюцца прывілеі суперкарыстальніка для падтрымкі ўсіх версій Android.</string>
     <string name="session_installer_desc">Рэкамендавана, убудаваны і падтрымлівае ўсе версіі Android</string>
     <string name="am_installer_desc">Менеджар праграм з\'яўляецца абавязковым. Для яго ўсталявання неабходны рэжым adb/root пры ўключанай аптымізацыя MIUI</string>
     <string name="am_installer_subtitle">Поўнафункцыянальны менеджар пакетаў з адкрытым зыходным кодам</string>
+    <string name="source_code_title">Зыходны код</string>
+    <string name="faqs_subtitle">Засталіся пытанні? Знаходзьце адказы</string>
     <string name="manual_download_hint">Увядзіце код версіі, якую хочаце спампаваць</string>
     <string name="privacy_policy_title">Палітыка прыватнасці</string>
+    <string name="source_code_subtitle">Даведайцеся, што ўнутры</string>
+    <string name="title_more">Дадаткова</string>
     <string name="manage_account">Кіраванне ўліковым запісам</string>
     <string name="pref_clear_device_owner_title">Ачысціць прыладу ўладальніка</string>
     <string name="add_dispenser_title">Дадаць размеркавальнік</string>
@@ -139,6 +146,7 @@
     <string name="action_close">Закрыць</string>
     <string name="about_gitlab_summary">Атрымаць зыходны код Aurora Store з Aurora OSS на GitLab.</string>
     <string name="account_anonymous">Ананімна</string>
+    <string name="account_google">Google</string>
     <string name="action_export">Экспартаваць</string>
     <string name="details_beta">Бэта-тэсціраванне</string>
     <string name="action_install">Усталяваць</string>
@@ -155,6 +163,7 @@
     <string name="details_dependencies">Залежнасці</string>
     <string name="details_paid">Платнае</string>
     <string name="details_ratings">Ацэнкі і водгукі</string>
+    <string name="details_dev_profile">Профіль распрацоўшчыка</string>
     <string name="details_free">Бясплатна</string>
     <string name="details_description">Апісанне</string>
     <string name="details_dev_address">Адрас</string>
@@ -204,10 +213,12 @@
     <string name="pref_install_mode_shizuku">Усталёўшчык Shizuku</string>
     <string name="pref_install_mode_native">Сістэмны ўсталёўшчык (састарэлы)</string>
     <string name="pref_vending_version_device">Прадвызначана (праз налады прылады)</string>
+    <string name="pref_network_title">Сетка</string>
     <string name="title_updates">Абнаўленні</string>
     <string name="title_no_network">Адсутнічае сетка</string>
     <string name="title_settings">Налады</string>
     <string name="title_spoof_manager">Менеджар падмены</string>
+    <string name="title_advanced">Пашыраныя</string>
     <string name="title_manual_download">Спампаваць уручную</string>
     <string name="toast_app_unavailable">Праграма недаступна на гэтай прыладзе</string>
     <string name="toast_rated_success">Ацэнка адпраўлена. Можа спатрэбіцца пэўны час перад тым, як яна будзе паказана</string>
@@ -361,6 +372,7 @@
     <string name="select_app_for_details">Выберыце праграму для атрымання дадатковых звестак</string>
     <string name="action_filter_no_ads">Без рэкламы</string>
     <string name="loading">Адбываецца загрузка</string>
+    <string name="force_restart_snack">Перазапусціць, каб прымяніць змены?</string>
     <string name="account_set_default">Задаць у якасці прадвызначанага</string>
     <string name="account_default">Прадвызначана</string>
     <string name="account_remove">Выдаліць</string>

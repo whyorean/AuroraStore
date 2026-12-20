@@ -43,7 +43,7 @@ fun NeedsGoogleAccount(title: String, reason: String, onSignIn: () -> Unit) {
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         TextButton(onClick = onSignIn) {
-            Text(stringResource(R.string.action_sign_in))
+            Text(stringResource(R.string.account_add_google))
         }
     }
 }
@@ -54,7 +54,7 @@ fun NeedsGoogleAccount(title: String, reason: String, onSignIn: () -> Unit) {
 private fun NeedsGoogleAccountPreview() {
     NeedsGoogleAccount(
         title = stringResource(R.string.details_your_review),
-        reason = stringResource(R.string.details_review_needs_account),
+        reason = stringResource(R.string.toast_anonymous_restriction),
         onSignIn = {}
     )
 }

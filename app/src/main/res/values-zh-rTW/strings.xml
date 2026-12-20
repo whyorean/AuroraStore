@@ -24,6 +24,8 @@
     <string name="action_cancel">取消</string>
     <string name="action_blacklist_add">加入黑名單</string>
     <string name="action_back">返回</string>
+    <string name="account_login_using">登入方式</string>
+    <string name="account_google">Google</string>
     <string name="account_anonymous">匿名</string>
     <string name="about_xda_summary">檢視 Aurora 商店的 XDA 討論串來討論或提供意見。</string>
     <string name="about_telegram_summary">加入 Aurora 支援社群來討論或提供建議。</string>
@@ -46,6 +48,7 @@
     <string name="toast_rated_failed">無法提交評分</string>
     <string name="toast_rated_success">已評分，但可能一段時間後才會顯示</string>
     <string name="toast_clipboard_copied">已複製到剪貼簿</string>
+    <string name="toast_anonymous_restriction">匿名帳戶中不可用</string>
     <string name="title_manual_download">手動下載</string>
     <string name="title_updates">更新</string>
     <string name="title_spoof_manager">偽裝管理</string>
@@ -72,7 +75,9 @@
     <string name="pref_ui_no_for_you_desc">在首頁顯示「為你精選」頁面</string>
     <string name="pref_ui_no_for_you">為你精選頁面</string>
     <string name="pref_ui_layout_tab">選擇預設標籤頁</string>
+    <string name="pref_ui_layout">佈局</string>
     <string name="pref_ui_title">個人化</string>
+    <string name="pref_network_title">網路</string>
     <string name="pref_install_mode_session">階段安裝程式</string>
     <string name="pref_install_mode_services">Aurora 服務（已棄用）</string>
     <string name="pref_install_mode_root">Root 安裝方式</string>
@@ -134,6 +139,7 @@
     <string name="details_more_about_app">同類應用程式</string>
     <string name="details_gsf_dependent">需要 Google 服務架構</string>
     <string name="details_free">免費</string>
+    <string name="details_dev_profile">開發人員資料</string>
     <string name="details_dev_details">開發人員聯絡資訊</string>
     <string name="details_dev_address">地址</string>
     <string name="details_description">簡介</string>
@@ -161,6 +167,7 @@
     <string name="pref_install_mode_shizuku">Shizuku 安裝程式</string>
     <string name="pref_install_mode_dhizuku">Dhizuku 安裝程式</string>
     <string name="session_good">一切良好。</string>
+    <string name="title_advanced">進階</string>
     <string name="toast_import_success">已匯入裝置設定</string>
     <string name="toast_import_failed">無法匯入裝置設定</string>
     <string name="error">發生錯誤！</string>
@@ -221,10 +228,12 @@
     <string name="onboarding_permission_doze_desc">允許 Aurora Store 在背景中下載與更新應用程式</string>
     <string name="download_clear_finished">清除已完成的部分</string>
     <string name="disclaimer_subtitle">問責和責任</string>
+    <string name="title_more">更多</string>
     <string name="pref_clear_device_owner_title">清除裝置擁有者</string>
     <string name="manage_account">管理你的帳戶</string>
     <string name="about_wiki_title">維基</string>
     <string name="session_login">請登入你的 Google Play 帳戶</string>
+    <string name="source_code_title">原始碼</string>
     <string name="session_installer_desc">推薦，內建並且支援所有 Android 版本</string>
     <string name="about_aurora_store_title">關於 Aurora 商店</string>
     <string name="toast_app_unavailable">應用程式不適用於你的裝置</string>
@@ -236,6 +245,7 @@
     <string name="shizuku_installer_subtitle">直接使用具有 adb/Root 權限的系統 API 進行操作</string>
     <string name="dhizuku_installer_subtitle">透過 Dhizuku 裝置所有者靜默安裝</string>
     <string name="manual_download_hint">輸入您想下載的版本代號</string>
+    <string name="faqs_subtitle">有疑問嗎？在這裡找到答案</string>
     <string name="action_favourite">最愛</string>
     <string name="details_no_favourites">未找到最愛的應用程式</string>
     <string name="title_favourites_manager">最愛的應用程式</string>
@@ -290,6 +300,7 @@
     <string name="notification_channel_install">安裝通知</string>
     <string name="checking_updates">正在檢查更新</string>
     <string name="no_apps_available">無應用程式可用</string>
+    <string name="source_code_subtitle">找出裡面有什麼</string>
     <string name="unable_to_open">無法打開應用程式</string>
     <string name="toast_black_import_failed">匯入黑名單失敗！</string>
     <string name="notification_channel_export">應用程式匯出通知</string>
@@ -358,6 +369,7 @@
     <string name="microg_installer_subtitle">需要安裝 microG 助手應用</string>
     <string name="microg_installer_desc">幫助繞過應用程式完整性（僅限安裝包）檢查</string>
     <string name="loading">正在加載</string>
+    <string name="force_restart_snack">重新啟動以套用變更？</string>
     <string name="action_retry">重試</string>
     <string name="action_view_on_play">在 Play 商店中查看</string>
     <string name="microg_removed_auth_warning">microG 已不再安裝。請重新執行設定，讓功能保持順暢運作。</string>
@@ -393,6 +405,7 @@
     <string name="details_review_delete_message">你的評分和評論將從 Google Play 刪除。</string>
     <string name="details_your_review">你的評論</string>
     <string name="download_failed_storage">儲存空間不足以下載這個應用程式</string>
+    <string name="installer_fallback_session">已選安裝程式不可用，將換用默認安裝程式。</string>
     <string name="app_lock_title">應用程式鎖定</string>
     <string name="app_lock_summary">要求生物辨識或螢幕鎖定驗證以打開 Aurora Store。</string>
     <string name="app_lock_no_credential">請先在你的裝置設定一個螢幕鎖定（PIN 碼、圖案、密碼或生物辨識）。</string>

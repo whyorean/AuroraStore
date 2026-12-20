@@ -468,7 +468,7 @@ private fun RecentSearches(
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         TextButton(onClick = onClear) {
-            Text(text = stringResource(R.string.search_recent_clear))
+            Text(text = stringResource(R.string.action_clear))
         }
     }
     queries.forEach { query ->
@@ -486,7 +486,7 @@ private fun RecentSearches(
             trailing = {
                 TooltipIconButton(
                     painter = painterResource(R.drawable.ic_close),
-                    label = stringResource(R.string.search_recent_remove, query),
+                    label = stringResource(R.string.remove_named, query),
                     onClick = { onRemove(query) }
                 )
             }

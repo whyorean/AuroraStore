@@ -61,5 +61,5 @@ fun RestartBanner(text: String, onRestart: () -> Unit, modifier: Modifier = Modi
 @Preview
 @Composable
 private fun RestartBannerPreview() {
-    RestartBanner(text = stringResource(R.string.restart_banner_device), onRestart = {})
+    RestartBanner(text = stringResource(R.string.force_restart_snack), onRestart = {})
 }

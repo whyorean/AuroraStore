@@ -7,6 +7,7 @@
     <string name="details_gsf_dependent">Wymaga GSF</string>
     <string name="details_free">Darmowa</string>
     <string name="details_dev_website">Strona internetowa</string>
+    <string name="details_dev_profile">Profil dewelopera</string>
     <string name="details_dev_email">E-mail</string>
     <string name="details_dev_details">Kontakt z deweloperem</string>
     <string name="details_dev_address">Adres</string>
@@ -45,6 +46,8 @@
     <string name="action_cancel">Anuluj</string>
     <string name="action_blacklist_add">Dodaj do czarnej listy</string>
     <string name="action_back">Wstecz</string>
+    <string name="account_login_using">Zaloguj się za pomocą konta</string>
+    <string name="account_google">Google</string>
     <string name="account_anonymous">Anonimowe</string>
     <string name="about_xda_summary">Zobacz wątek Aurora Store XDA, aby móc dyskutować i proponować sugestie.</string>
     <string name="about_xda">Forum XDA</string>
@@ -66,6 +69,7 @@
     <string name="action_grant">Zezwól</string>
     <string name="device_miui_description">Wyłącz optymalizację MIUI, aby zezwolić na instalacje, w przeciwnym razie wybierz instalator root lub usługi Aurora.</string>
     <string name="toast_clipboard_copied">Skopiowano do schowka</string>
+    <string name="toast_anonymous_restriction">Niedostępne na kontach anonimowych</string>
     <string name="title_updates">Aktualizacje</string>
     <string name="title_spoof_manager">Menedżer emulacji</string>
     <string name="title_settings">Ustawienia</string>
@@ -144,9 +148,11 @@
     <string name="details_permission">Uprawnienia</string>
     <string name="details_paid">Płatna</string>
     <string name="details_no_updates">Brak dostępnych aktualizacji</string>
+    <string name="pref_network_title">Sieć</string>
     <string name="pref_ui_no_for_you">Strony dla Ciebie</string>
     <string name="pref_ui_no_for_you_desc">Wyświetl strony Dla Ciebie na ekranie głównym</string>
     <string name="pref_ui_layout_tab">Wybierz domyślną kartę</string>
+    <string name="pref_ui_layout">Układ</string>
     <string name="title_manual_download">Pobierz ręcznie</string>
     <string name="toast_rated_success">Oceniono (może upłynąć trochę czasu, zanim recenzja się pojawi)</string>
     <string name="toast_aas_token_failed">Nie można wygenerować tokena AAS</string>
@@ -160,6 +166,7 @@
     <string name="menu">Menu</string>
     <string name="download_eta_sec">Pozostało %1$ds</string>
     <string name="download_progress">Pobieranie • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
+    <string name="title_advanced">Zaawansowane</string>
     <string name="error">Wystąpił błąd!</string>
     <string name="download_eta_hrs">Pozostało %1$dh %2$dm %3$ds</string>
     <string name="download_eta_min">Pozostało %1$dm %2$ds</string>
@@ -221,7 +228,10 @@
     <string name="pref_updates_incompatible_desc">Wyświetl aktualizacje dla niekompatybilnych lub wyłączonych aplikacji, których instalacja może zakończyć się niepowodzeniem.</string>
     <string name="download_clear_finished">Wyczyść zakończone</string>
     <string name="action_home_screen">Dodaj do ekranu głównego</string>
+    <string name="faqs_subtitle">Masz pytania? Znajdź odpowiedzi</string>
     <string name="disclaimer_subtitle">Odpowiedzialność i rozliczalność</string>
+    <string name="source_code_title">Kod źródłowy</string>
+    <string name="source_code_subtitle">Dowiedz się, co jest w środku</string>
     <string name="privacy_policy_title">Polityka prywatności</string>
     <string name="privacy_policy_subtitle">Dowiedz się, jak Aurora Store wykorzystuje Twoje dane</string>
     <string name="manual_download_hint">Wprowadź kod wersji, którą chcesz pobrać</string>
@@ -237,6 +247,7 @@
     <string name="native_installer_subtitle">Instalator oparty na intencjach, dostępny na wszystkich urządzeniach</string>
     <string name="services_installer_desc">Wymaga zainstalowania Aurora Services jako uprzywilejowanej aplikacji systemowej</string>
     <string name="am_installer_desc">Wymaga Menedżera aplikacji, wymaga trybu adb/root do instalacji, gdy włączona jest optymalizacja miui</string>
+    <string name="title_more">Więcej</string>
     <string name="manage_account">Zarządzaj swoim kontem</string>
     <string name="pref_clear_device_owner_title">Usuń właściciela urządzenia</string>
     <string name="pref_clear_device_owner_summary">Usuwa Aurora Store z listy właścicieli urządzeń</string>
@@ -361,6 +372,7 @@
     <string name="loading">Trwa ładowanie</string>
     <string name="microg_installer_desc">Pomaga ominąć kontrolę integralności aplikacji (tylko instalator)</string>
     <string name="microg_installer_subtitle">Wymaga zainstalowania aplikacji microG Companion</string>
+    <string name="force_restart_snack">Uruchomić ponownie, aby zastosować zmiany?</string>
     <string name="preparing_to_download">Przygotowywanie do pobrania</string>
     <string name="verifying_downloads">Weryfikowanie pobranych plików</string>
     <string name="action_retry">Ponów</string>
@@ -418,6 +430,7 @@
     <string name="updates_incompatible_desc">Te aktualizacje aplikacji systemowych nie są kompatybilne z tym systemem operacyjnym</string>
     <string name="source_filters_installers_header">Wykluczone instalatory</string>
     <string name="download_failed_storage">Za mało miejsca w pamięci urządzenia, aby pobrać tę aplikację</string>
+    <string name="installer_fallback_session">Wybrany instalator jest niedostępny, użyto domyślnego instalatora.</string>
     <string name="app_lock_summary">Wymagaj uwierzytelnienia biometrycznego lub odblokowania ekranu do otwarcia Aurora Store.</string>
     <string name="app_lock_title">Blokada aplikacji</string>
     <string name="app_lock_locked_message">Aby uzyskać dostęp do Aurora Store, wymagane jest uwierzytelnienie</string>

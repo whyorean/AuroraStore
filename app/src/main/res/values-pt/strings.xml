@@ -2,6 +2,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="details_dev_website">Sítio eletrónico</string>
     <string name="details_dev_email">Endereço de correio eletrónico</string>
+    <string name="account_google">Google</string>
     <string name="account_anonymous">Anónimo</string>
     <string name="about_xda_summary">Visite o tópico Aurora Store no XDA para participar em discussões e sugestões.</string>
     <string name="about_xda">Fóruns XDA</string>
@@ -26,6 +27,7 @@
     <string name="toast_aas_token_failed">Não foi possível gerar o Token AAS</string>
     <string name="toast_rated_success">Avaliada, pode demorar algum tempo a aparecer</string>
     <string name="toast_clipboard_copied">Copiado para a área de transferência</string>
+    <string name="toast_anonymous_restriction">Não disponível em contas anónimas</string>
     <string name="title_manual_download">Descarga manual</string>
     <string name="title_updates">Atualizações</string>
     <string name="title_spoof_manager">Gerir disfarce</string>
@@ -52,7 +54,9 @@
     <string name="pref_ui_no_for_you_desc">Exibir páginas de recomendação no ecrã inicial</string>
     <string name="pref_ui_no_for_you">Páginas de recomendação</string>
     <string name="pref_ui_layout_tab">Selecione o separador padrão</string>
+    <string name="pref_ui_layout">Apresentação</string>
     <string name="pref_ui_title">Personalização</string>
+    <string name="pref_network_title">Rede</string>
     <string name="pref_install_mode_session">Instalador de sessão</string>
     <string name="pref_install_mode_root">Instalador root</string>
     <string name="pref_install_mode_native">Instalador nativo (descontinuado)</string>
@@ -117,6 +121,7 @@
     <string name="details_no_dependencies">Nenhuma dependência</string>
     <string name="details_no_ads">Sem anúncios</string>
     <string name="details_gsf_dependent">Requer GSF</string>
+    <string name="details_dev_profile">Perfil do programador</string>
     <string name="details_dev_details">Contacto do programador</string>
     <string name="details_dependencies">Dependências</string>
     <string name="details_changelog">Novidades</string>
@@ -151,6 +156,7 @@
     <string name="action_cancel">Cancelar</string>
     <string name="action_blacklist_add">Adicionar à lista de bloqueio</string>
     <string name="action_back">Recuar</string>
+    <string name="account_login_using">Iniciar sessão com</string>
     <string name="toast_export_failed">Não foi possível exportar a configuração do dispositivo</string>
     <string name="toast_export_success">Configuração do dispositivo exportada</string>
     <string name="app_updater_service_notif_text">Permite descarregar aplicações em segundo plano</string>
@@ -174,6 +180,7 @@
     <string name="download_progress">A descarregar • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
     <string name="onboarding_permission_notifications">Notificações</string>
     <string name="onboarding_permission_notifications_desc">Permitir notificações acerca do estado das instalações</string>
+    <string name="title_advanced">Avançado</string>
     <string name="installer_shizuku_unavailable">Shizuku não instalado ou configurado erradamente.</string>
     <string name="pref_install_mode_shizuku">Instalador Shizuku</string>
     <string name="session_good">Tudo certo.</string>
@@ -220,6 +227,9 @@
     <string name="download_clear_finished">Limpeza efetuada</string>
     <string name="pref_updates_incompatible_desc">Exibir atualizações de apps incompatíveis ou desativados que podem falhar ao instalar.</string>
     <string name="manual_download_hint">Insira o código da versão que pretende descarregar</string>
+    <string name="faqs_subtitle">Tem perguntas? Encontre as respostas</string>
+    <string name="source_code_title">Código fonte</string>
+    <string name="source_code_subtitle">Descubra o que está no interior</string>
     <string name="privacy_policy_title">Política de privacidade</string>
     <string name="privacy_policy_subtitle">Saiba como a Loja Aurora utiliza os seus dados</string>
     <string name="disclaimer_subtitle">Responsabilidade e Prestação de Contas</string>
@@ -233,6 +243,7 @@
     <string name="root_installer_subtitle">Instalador baseado em shell usando permissões de root</string>
     <string name="root_installer_desc">Requer privilégios de root / superutilizador, suporta todas as versões do Android.</string>
     <string name="native_installer_subtitle">Instalador baseado em intenções, disponível em todos os dispositivos</string>
+    <string name="title_more">Mais</string>
     <string name="manage_account">Gerir a sua conta</string>
     <string name="pref_clear_device_owner_title">Limpar o proprietário do dispositivo</string>
     <string name="pref_clear_device_owner_summary">Remove a Aurora Store como a aplicação do proprietário do dispositivo</string>
@@ -347,6 +358,7 @@
     <string name="microg_installer_subtitle">Requer a instalação do aplicativo complementar microG</string>
     <string name="microg_installer_desc">Ajuda você a ignorar a verificação de integridade do aplicativo (somente instalador)</string>
     <string name="manual_download_version_error">O código da versão só pode conter dígitos</string>
+    <string name="force_restart_snack">Reiniciar para aplicar mudanças?</string>
     <string name="no_description">Nenhuma descrição disponível</string>
     <string name="details_more_info">Mais informações</string>
     <string name="details_more_target_api">Alvos</string>
@@ -440,6 +452,7 @@
     <string name="details_review_delete_message">A sua avaliação será removida do Google Play.</string>
     <string name="details_your_review">A sua avaliação</string>
     <string name="download_failed_storage">Não há espaço suficiente para descarregar esta app</string>
+    <string name="installer_fallback_session">O instalador escolhido está indisponível, usando o instalador predefinido ao invés.</string>
     <string name="app_lock_title">Bloqueio da app</string>
     <string name="app_lock_summary">Requeira biometria ou autenticação do ecrã de bloqueio para abrir a Aurora Store.</string>
     <string name="app_lock_no_credential">Defina um bloqueio de ecrã (PIN, modelo, palavra-passe ou biometria) primeiro no seu dispositivo.</string>

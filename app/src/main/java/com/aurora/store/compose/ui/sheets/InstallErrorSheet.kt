@@ -93,7 +93,7 @@ fun InstallErrorSheet(
                     )
                 }
             ) {
-                Text(text = stringResource(R.string.action_copy_details))
+                Text(text = stringResource(R.string.action_copy))
             }
             if (onChangeInstaller != null) {
                 TextButton(onClick = onChangeInstaller) {
@@ -102,7 +102,7 @@ fun InstallErrorSheet(
             }
             if (onRetry != null) {
                 Button(onClick = onRetry) {
-                    Text(text = stringResource(R.string.action_try_again))
+                    Text(text = stringResource(R.string.action_retry))
                 }
             } else {
                 Button(onClick = onDismiss) {

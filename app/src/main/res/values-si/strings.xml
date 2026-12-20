@@ -6,6 +6,7 @@
     <string name="action_close">වසන්න</string>
     <string name="action_cancel">අවලංගු</string>
     <string name="action_back">ආපසු</string>
+    <string name="account_google">ගූගල්</string>
     <string name="account_anonymous">නිර්නාමික</string>
     <string name="about_telegram">ටෙලිග්‍රෑම්</string>
     <string name="about_libera">ලිබෙරාපේ</string>
@@ -58,6 +59,7 @@
     <string name="exodus_no_tracker">දන්නා ලුහුබැඳීම් අන්තර්ගත නොවේ</string>
     <string name="download_none">බාගැනීම් නැත</string>
     <string name="details_more_about_app">යෙදුම ගැන තවත්</string>
+    <string name="details_dev_profile">සංවර්ධකගේ පැතිකඩ</string>
     <string name="details_description">විස්තරය</string>
     <string name="details_dependencies">පරායත්ත</string>
     <string name="details_contains_ads">දැන්වීම් අන්තර්ගතයි</string>
@@ -68,6 +70,7 @@
     <string name="onboarding_permission_esa">බාහිර ගබඩා ප්‍රවේශය</string>
     <string name="pref_install_mode_services">අවුරෝරා සේවා</string>
     <string name="tab_categories">ප්‍රවර්ග</string>
+    <string name="toast_anonymous_restriction">නිර්නාමික ගිණුම් හි නැත</string>
     <string name="title_updates">යාවත්කාල</string>
     <string name="title_settings">සැකසුම්</string>
     <string name="title_no_network">ජාලයක් නැත</string>
@@ -78,10 +81,12 @@
     <string name="title_account_manager">ගිණුම්</string>
     <string name="title_about">පිළිබඳව</string>
     <string name="action_blacklist_add">කළු ලේඛනයට දමන්න</string>
+    <string name="account_login_using">විකල්පයකින් පිවිසෙන්න</string>
     <string name="title_blacklist_manager">කළු ලේඛන කළමනාකරු</string>
     <string name="title_games">ක්‍රීඩා</string>
     <string name="title_apps_games">මාගේ යෙදුම් සහ ක්‍රීඩා</string>
     <string name="pref_ui_title">අභිරුචිකරණය</string>
+    <string name="pref_ui_layout">පිරිසැලසුම</string>
     <string name="pref_ui_no_for_you_desc">මුල් තිරය මත ඔබ සඳහා පිටු ප්‍රදර්ශනය කරන්න</string>
     <string name="purchase_no_file">ගොනු ගැනීමට නොහැකි විය</string>
     <string name="toast_clipboard_copied">පසුරු පුවරුවට පිටපත් විය</string>
@@ -112,6 +117,7 @@
     <string name="installer_am_unavailable">යෙදුම් කළමණාකරු ස්ථාපනය හෝ ස්ථාපකය වෙනස් කරන්න.</string>
     <string name="filter_review_critical">තීරණාත්මක</string>
     <string name="installer_status_failure_storage">මතකයේ ඉඩ ප්‍රමාණවත් නැත</string>
+    <string name="pref_network_title">ජාලකරණය</string>
     <string name="pref_ui_layout_tab">පෙරනිමි පටිත්ත තෝරන්න</string>
     <string name="tab_trending">නැගී එන</string>
     <string name="tab_top_free">ප්‍රචලිත නොමිලේ</string>
@@ -166,6 +172,7 @@
     <string name="session_init">සූදානම් කෙරෙමින්…</string>
     <string name="tab_top_charts">ප්‍රචලිත දෑ</string>
     <string name="tab_top_grossing">වඩාත් ප්‍රචලිත</string>
+    <string name="title_advanced">වැඩිදුර</string>
     <string name="toast_import_success">උපාගයේ වින්‍යාසය ආයාත කෙරිණි</string>
     <string name="toast_import_failed">උපාංගයේ වින්‍යාසය ආයාත නොවිණි</string>
     <string name="menu">වට්ටෝරුව</string>
@@ -204,9 +211,11 @@
     <string name="remove">ඉවත් කරන්න</string>
     <string name="add">එකතු</string>
     <string name="session_login">ඔබගේ ගූගල් ප්ලේ ගිණුමට පිවිසෙන්න</string>
+    <string name="source_code_title">මූලාශ්‍ර කේතය</string>
     <string name="about_aurora_store_title">අවුරෝරා ස්ටෝර් ගැන</string>
     <string name="about_aurora_store_subtitle">අවුරෝරා ස්ටෝර් ගැන තව දැනගන්න</string>
     <string name="privacy_policy_title">රහස්‍යතා ප්‍රතිපත්තිය</string>
+    <string name="title_more">තවත්</string>
     <string name="manage_account">ගිණුම කළමනාකරණය</string>
     <string name="pref_vending_version_device">පෙරනිමි (උපාංගයේ වින්‍යාසයෙන්)</string>
     <string name="details_no_favourites">ප්‍රියතම යෙදුම් හමු නොවිණි</string>

@@ -389,7 +389,7 @@ class AppInstaller @Inject constructor(
         val selected = getCurrentInstaller(context)
         if (!isUsable(context, selected)) {
             Log.i(TAG, "$selected installer unavailable, falling back to session installer")
-            if (notifyOnFallback) NotificationUtil.notifyInstallerFallback(context, selected)
+            if (notifyOnFallback) NotificationUtil.notifyInstallerFallback(context)
             return defaultInstaller
         }
 

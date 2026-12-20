@@ -395,7 +395,7 @@ private fun SelectionMenu(enabled: Boolean, onFavourite: () -> Unit, onUnfavouri
         )
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             DropdownMenuItem(
-                text = { Text(stringResource(R.string.action_add_favourites)) },
+                text = { Text(stringResource(R.string.action_favourite)) },
                 onClick = {
                     expanded = false
                     onFavourite()
@@ -470,7 +470,7 @@ private fun InstalledSearchField(query: String, onSearch: (String) -> Unit, coun
         value = query,
         onValueChange = onSearch,
         singleLine = true,
-        placeholder = { Text(stringResource(R.string.installed_search_hint)) },
+        placeholder = { Text(stringResource(R.string.action_search)) },
         leadingIcon = {
             Icon(painter = painterResource(R.drawable.ic_round_search), contentDescription = null)
         },

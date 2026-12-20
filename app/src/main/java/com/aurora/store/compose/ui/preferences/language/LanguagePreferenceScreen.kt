@@ -51,6 +51,8 @@ import androidx.compose.ui.zIndex
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.store.R
+import com.aurora.store.compose.composable.InfoButton
+import com.aurora.store.compose.composable.InfoEntry
 import com.aurora.store.compose.composable.SectionHeader
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.WithTooltip
@@ -97,7 +99,17 @@ fun LanguagePreferenceScreen(
     }
 
     Scaffold(
-        topBar = { TopAppBar(title = stringResource(R.string.title_languages)) }
+        topBar = {
+            TopAppBar(
+                title = stringResource(R.string.title_languages),
+                actions = {
+                    InfoButton(
+                        title = stringResource(R.string.title_languages),
+                        entries = listOf(InfoEntry(stringResource(R.string.language_reorder_hint)))
+                    )
+                }
+            )
+        }
     ) { paddingValues ->
         Column(
             modifier = Modifier
@@ -108,7 +120,7 @@ fun LanguagePreferenceScreen(
         ) {
             if (primaryChanged) {
                 RestartBanner(
-                    text = stringResource(R.string.restart_banner_language),
+                    text = stringResource(R.string.force_restart_snack),
                     onRestart = {
                         viewModel.applyAppLanguage()
                         onNavigateTo(Destination.Splash())
@@ -166,14 +178,7 @@ fun LanguagePreferenceScreen(
 
                 if (query.isBlank()) {
                     item(key = "header-selected") {
-                        SectionHeader(
-                            title = stringResource(R.string.language_selected),
-                            subtitle = if (languages.size > 1) {
-                                stringResource(R.string.language_reorder_hint)
-                            } else {
-                                null
-                            }
-                        )
+                        SectionHeader(title = stringResource(R.string.language_selected))
                     }
                     itemsIndexed(items = languages, key = { _, locale ->
                         keyOf(locale)

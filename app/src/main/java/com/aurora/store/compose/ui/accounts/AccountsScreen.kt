@@ -52,6 +52,8 @@ import com.aurora.store.compose.composable.AccountListItem
 import com.aurora.store.compose.composable.ActionItem
 import com.aurora.store.compose.composable.AuroraBottomSheet
 import com.aurora.store.compose.composable.ConfirmDialog
+import com.aurora.store.compose.composable.InfoButton
+import com.aurora.store.compose.composable.InfoEntry
 import com.aurora.store.compose.composable.SectionHeader
 import com.aurora.store.compose.composable.TooltipIconButton
 import com.aurora.store.compose.composable.TopAppBar
@@ -340,7 +342,15 @@ private fun ScreenContent(
         topBar = {
             TopAppBar(
                 title = stringResource(R.string.title_account_manager),
-                actions = { OverflowMenu(onRefreshAll = onRefreshAll) }
+                actions = {
+                    InfoButton(
+                        title = stringResource(R.string.title_account_manager),
+                        entries = listOf(
+                            InfoEntry(stringResource(R.string.account_default_explainer))
+                        )
+                    )
+                    OverflowMenu(onRefreshAll = onRefreshAll)
+                }
             )
         }
     ) { paddingValues ->
@@ -356,16 +366,6 @@ private fun ScreenContent(
                         Text(text = stringResource(R.string.account_add))
                     }
                 }
-            )
-            Text(
-                modifier = Modifier.padding(
-                    start = dimensionResource(R.dimen.margin_page),
-                    end = dimensionResource(R.dimen.margin_page),
-                    bottom = dimensionResource(R.dimen.spacing_small)
-                ),
-                text = stringResource(R.string.account_default_explainer),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
             LazyColumn(

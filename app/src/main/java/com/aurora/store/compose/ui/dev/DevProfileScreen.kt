@@ -74,7 +74,7 @@ fun DevProfileScreen(
         // Play sends some device profiles the page's apps without its header
         title = devStream?.title?.takeIf { it.isNotBlank() }
             ?: fallbackTitle
-            ?: stringResource(R.string.title_developer),
+            ?: stringResource(R.string.details_dev_profile),
         streamBundle = devStream?.streamBundle,
         isError = state is ViewState.Error,
         onRetry = { viewModel.getStreamBundle(developerId) },

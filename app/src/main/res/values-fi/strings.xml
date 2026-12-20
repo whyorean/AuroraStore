@@ -4,6 +4,8 @@
     <string name="action_cancel">Peruuta</string>
     <string name="action_blacklist_add">Lisää mustalle listalle</string>
     <string name="action_back">Takaisin</string>
+    <string name="account_login_using">Kirjaudu sisään käyttäen</string>
+    <string name="account_google">Google</string>
     <string name="about_telegram">Telegram</string>
     <string name="about_fdroid">F-Droid</string>
     <string name="about_bitcoin_eth">Ethereum</string>
@@ -11,6 +13,7 @@
     <string name="about_bitcoin_btc">Bitcoin</string>
     <string name="details_free">Ilmainen</string>
     <string name="details_dev_website">Verkkosivusto</string>
+    <string name="details_dev_profile">Kehittäjän profiili</string>
     <string name="details_dev_email">Sähköposti</string>
     <string name="details_dev_address">Osoite</string>
     <string name="toast_clipboard_copied">Kopioitu leikepöydälle</string>
@@ -119,6 +122,7 @@
     <string name="toast_export_success">Laitteen määritys viety</string>
     <string name="toast_aas_token_failed">AAS-tokenin luonti epäonnistui</string>
     <string name="toast_rated_failed">Arvion lähettäminen epäonnistui</string>
+    <string name="toast_anonymous_restriction">Ei saatavilla anonyymeillä tileillä</string>
     <string name="title_manual_download">Manuaalinen lataus</string>
     <string name="title_updates">Päivitykset</string>
     <string name="title_spoof_manager">Huijausten hallinta</string>
@@ -129,7 +133,9 @@
     <string name="tab_top_charts">Suosituimmat</string>
     <string name="pref_ui_no_for_you_desc">Näytä Sinulle räätälöity-sivut kotinäytöllä</string>
     <string name="pref_ui_layout_tab">Valitse oletusvälilehti</string>
+    <string name="pref_ui_layout">Ulkoasu</string>
     <string name="pref_ui_title">Mukauttaminen</string>
+    <string name="pref_network_title">Verkkoyhteys</string>
     <string name="pref_install_mode_session">Sessioasentaja</string>
     <string name="pref_install_mode_services">Aurora-palvelut (Vanhentunut)</string>
     <string name="pref_install_mode_root">Root-asentaja</string>
@@ -171,6 +177,7 @@
     <string name="download_eta_sec">%1$d s jäljellä</string>
     <string name="onboarding_permission_notifications_desc">Lähetä ilmoituksia asennusten tilasta</string>
     <string name="session_verifying">Vahvistetaan istuntoa</string>
+    <string name="title_advanced">Edistynyt</string>
     <string name="error">Tapahtui virhe!</string>
     <string name="menu">Valikko</string>
     <string name="permissions_denied">Tarvittavat oikeudet evättiin. Myönnä ne, jotta voit jatkaa toimenpidettä</string>
@@ -229,7 +236,9 @@
     <string name="session_login">Kirjaudu Google Play -tilillesi</string>
     <string name="onboarding_permission_installer_legacy_desc">Salli sovellusten lataus tuntemattomista lähteistä</string>
     <string name="about_wiki_summary">Löydä vastauksia usein kysyttyihin kysymyksiin (UKK), vianetsinnän vaiheisiin ja muihin asioihin</string>
+    <string name="source_code_title">Lähdekoodi</string>
     <string name="filter_latest">Viimeisimmät</string>
+    <string name="faqs_subtitle">Kysymyksiä? Löydä vastaukset</string>
     <string name="export_app_summary_fail">Sovellusnipun vienti epäonnistui</string>
     <string name="item_optional">Valinnainen</string>
     <string name="item_required">Vaadittu</string>
@@ -268,6 +277,7 @@
     <string name="root_installer_desc">Vaatii root/järjestelmänvalvojan oikeudet, tukee kaikkia Android-versioita.</string>
     <string name="services_installer_subtitle">Asentaja tausta-asennuksille</string>
     <string name="services_installer_desc">Vaatii Aurora Services -sovelluksen asennettuna etuoikeutettuna järjestelmäsovelluksena</string>
+    <string name="source_code_subtitle">Näe mitä sisältä löytyy</string>
     <string name="shizuku_installer_desc">Vaatii Shizuku tai Sui -sovelluksen, käytteenotettuna ja luvat myönnettyinä</string>
     <string name="pref_dispenser_title">Hallitse jakelijoita</string>
     <string name="default_spoof">Oletus</string>
@@ -304,6 +314,7 @@
     <string name="native_installer_desc">Parhaiten soveltuva alle Android 4.4:ää käyttäville laitteille</string>
     <string name="pref_updates_incompatible_desc">Näytä yhteensopimattomien tai käytöstä poistettujen sovellusten päivitykset, joiden asennus saattaa epäonnistua.</string>
     <string name="pref_network_proxy_url_message">Syötä välityspalvelimen URL-osoite välittääksesi kaiken datan sen kautta.</string>
+    <string name="title_more">Lisää</string>
     <string name="remove_dispenser_title">Poistetaanko jakelija?</string>
     <string name="about_aurora_store_summary">Aurora Store mahdollistaa sovellusten etsimisen ja lataamisen virallisesta Google Play -kaupasta. Voit tutkia sovellusten kuvaksia, kuvankaappauksia, päivityksiä, muiden käyttäjien kommentteja ja ladata sovelluksia suoraan Google Playstä laitteellesi. Käyttääksesi Aurora Storea, kirjaudu sisään Google Play -tiliä käyttäen kun avaat ja asetat Aurora Storen.\n\nToisin kuin perinteiset sovelluskaupat, Aurora Store ei omista, lisensoi tai jakele sovelluksia. Kaikki sovellukset, sovellusten kuvaukset, kuvankaappaukset ja muu sisältö Aurora Storessa ovat suoraan haettu, ladattu ja/tai näytetty Google Play -kaupasta. Aurora Store toimii kuten ovi tai selain, mahdollistaen sisäänkirjautumisen Google Play -tilillesi ja sovellusten hakemiseen Google Play -kaupasta.\n\nHuomaa, että Aurora Store ei ole Googlen tai Google Playn hyväksymä, sponsoroima tai valtuuttama, eikä myöskään minkään Aurora Storen kautta ladatun sovelluksen tai sovelluksien kehittäjien hyväksymä; Aurora Store:lla ei myöskään ole mitään kytköstä, yhteistyötä tai yhteyttä niihin.</string>
     <string name="no_apps_available">Sovelluksia ei saatavilla</string>
@@ -352,6 +363,7 @@
     <string name="pref_install_mode_microg">MicroG-asentaja</string>
     <string name="microg_installer_subtitle">Vaatii microG-liitännäissovelluksen olevan asennettuna</string>
     <string name="microg_installer_desc">Auttaa App Integrity -tarkistuksen ohittamisessa (vain asentajan osalta)</string>
+    <string name="force_restart_snack">Uudelleenkäynnistä muutoksien käyttöönottamiseksi?</string>
     <string name="loading">Lataus meneillään</string>
     <string name="action_retry">Yritä uudelleen</string>
     <string name="action_view_on_play">Näytä Play Kaupassa</string>
@@ -387,6 +399,7 @@
     <string name="details_review_delete_message">Arvostelusi poistetaan Google Playstä.</string>
     <string name="details_your_review">Arvostelusi</string>
     <string name="download_failed_storage">Ei tarpeeksi tallennustilaa tämän sovelluksen lataamiseen</string>
+    <string name="installer_fallback_session">Valittu asennusohjelma ei ole saatavilla, käytetään oletusasennusohjelmaa sen sijaan.</string>
     <string name="app_lock_title">Sovelluksen lukitus</string>
     <string name="app_lock_summary">Vaadi biometrisiä tunnistetietoja tai näytön lukituksen avaamistapaa Aurora Storen avaamiseen.</string>
     <string name="app_lock_no_credential">Aseta näytön lukitus (PIN, kuvio, salasana tai biometriikka) laitteellesi ensin.</string>

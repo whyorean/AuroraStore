@@ -41,6 +41,7 @@
     <string name="details_dev_address">Naslov</string>
     <string name="details_dev_details">Stik z razvijalcem</string>
     <string name="details_dev_email">E-pošta</string>
+    <string name="details_dev_profile">Profil razvijalca</string>
     <string name="details_dev_website">Spletna stran</string>
     <string name="details_free">Brezplačno</string>
     <string name="details_gsf_dependent">Zahteva GSF</string>
@@ -87,6 +88,8 @@
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
     <string name="about_bitcoin_eth">Ethereum</string>
     <string name="action_close">Zapri</string>
+    <string name="account_google">Google</string>
+    <string name="account_login_using">Prijavite se</string>
     <string name="action_cancel">Prekliči</string>
     <string name="action_clear">Počisti</string>
     <string name="action_installing">Nameščanje</string>
@@ -132,6 +135,7 @@
     <string name="download_eta_sec">še %1$ds</string>
     <string name="download_progress">Prenašanje • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
     <string name="pref_install_mode_session">Sejni namestitveni program</string>
+    <string name="pref_network_title">Omreženje</string>
     <string name="tab_top_grossing">Najboljše dobičkonosne</string>
     <string name="tab_top_paid">Najboljše plačane</string>
     <string name="title_blacklist_manager">Upravitelj črnega seznama</string>
@@ -148,6 +152,8 @@
     <string name="title_manual_download">Ročni prenos</string>
     <string name="title_spoof_manager">Upravitelj prevare</string>
     <string name="title_updates">Posodobitve</string>
+    <string name="title_advanced">Napredno</string>
+    <string name="toast_anonymous_restriction">Ni na voljo za anonimne račune</string>
     <string name="toast_rated_success">Ocenjeno, lahko traja nekaj časa, da se prikaže</string>
     <string name="toast_rated_failed">Ocene ni bilo mogoče poslati</string>
     <string name="toast_aas_token_failed">Žetona AAS ni bilo mogoče ustvariti</string>
@@ -220,6 +226,7 @@
     <string name="pref_network_proxy_url_message">Vnesite veljaven URL posrednika za prenos vseh podatkov skozi posrednika.</string>
     <string name="pref_updates_auto_off">Ne posodobi aplikacij samodejno</string>
     <string name="app_links_title">Povezave aplikacij</string>
+    <string name="pref_ui_layout">Razporeditev</string>
     <string name="pref_network_proxy_url">URL posrednika</string>
     <string name="session_login">Prijavite se v vaš Google Play račun</string>
     <string name="pref_updates_auto_notify">Preveri in obvesti za razpoložljivimi posodobitvami</string>
@@ -242,6 +249,8 @@
     <string name="add_dispenser_summary">Dodaj dozirnik žetona v Aurora Store. Dozirnik žetona priskrbi podatke računa v Aurora Store, za anonimno prijavljanje.</string>
     <string name="remove_dispenser_summary">Ali želite odstraniti dozirnik \"<xliff:g id="url">%1$s</xliff:g>\"?</string>
     <string name="manual_download_hint">Vnesite kodo različice, ki jo želite prenesti</string>
+    <string name="source_code_title">Izvorna koda</string>
+    <string name="source_code_subtitle">Odkrijte, kaj se skriva znotraj</string>
     <string name="disclaimer_subtitle">Odgovornost</string>
     <string name="services_installer_subtitle">Namestitveni program za namestitve v ozadju</string>
     <string name="native_installer_subtitle">Namenski namestitveni program, na voljo na vseh napravah</string>
@@ -268,6 +277,8 @@
     <string name="root_installer_subtitle">Namestitveni program na podlagi lupine, z uporabo skrbniških dovoljenj</string>
     <string name="am_installer_subtitle">Odprtokodni upravitelj paketov z vsemi funkcijami</string>
     <string name="am_installer_desc">Zahteva upravitelja aplikacij, potrebuje adb/skrbniški način za namestitev, ko je miui optimizacija vlkopljena</string>
+    <string name="faqs_subtitle">Imate vprašanja? Najdite odgovore</string>
+    <string name="title_more">Več</string>
     <string name="pref_clear_device_owner_desc">To bo razveljavilo dovoljenje sejnega namestitvenega programa za tiho nameščanje aplikacije. Nadaljuj s čiščenjem lastništva naprave?</string>
     <string name="pref_clear_device_owner_summary">Odstrani Aurora Store kot aplikacijo lastnika naprave</string>
     <string name="check_updates">Preveri za posodobitve</string>

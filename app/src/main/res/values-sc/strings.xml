@@ -19,6 +19,8 @@
     <string name="about_xda">Forum de XDA</string>
     <string name="about_xda_summary">Pòmpia·ti sa discussione de Aurora Store in XDA pro arresonos o impòsitos.</string>
     <string name="account_anonymous">Anònimu</string>
+    <string name="account_google">Google</string>
+    <string name="account_login_using">Intra impreende</string>
     <string name="account_set_default">Imposta comente predefinidu</string>
     <string name="account_default">Predefinidu</string>
     <string name="account_remove">Boga</string>
@@ -90,6 +92,7 @@
     <string name="details_dev_address">Indiritzu</string>
     <string name="details_dev_details">Cuntatos de s\'isvilupadore</string>
     <string name="details_dev_email">Posta eletrònica</string>
+    <string name="details_dev_profile">Profilu de s\'isvilupadore</string>
     <string name="details_dev_website">Situ web</string>
     <string name="details_free">De badas</string>
     <string name="details_gsf_dependent">Tenet bisòngiu de GSF</string>
@@ -158,6 +161,7 @@
     <string name="installer_am_unavailable">Installa su gestore de aplicatzione o muda s\'installadore.</string>
     <string name="installer_root_unavailable">Chene atzessu de raighina. Fruni·lu o muda s\'installadore.</string>
     <string name="installer_shizuku_unavailable">Shizuku no est installadu o no est impostadu bene.</string>
+    <string name="installer_fallback_session">S\'installadore ischertadu no est a disponimentu, si imprea s\'installadore predefinidu.</string>
     <string name="installer_provider">%1$s · Frunidu dae %2$s</string>
     <string name="app_lock_title">Blocu de s\'aplicatzione</string>
     <string name="app_lock_summary">Pedi s\'autenticatzione biomètrica o cun su blocu de s\'ischermu pro abèrrere Aurora Store.</string>
@@ -204,6 +208,7 @@
     <string name="pref_install_mode_microg">Installadore MicroG</string>
     <string name="pref_vending_version_title">Versione de Google Play</string>
     <string name="pref_vending_version_device">Predefinida (dae sa configuratzione de su dispositivu)</string>
+    <string name="pref_network_title">Retze</string>
     <string name="pref_network_proxy_url">URL de su serbidore intermediàriu (proxy)</string>
     <string name="pref_network_proxy_url_message">Inserta un\'URL vàlida de su serbidore intermediàriu pro chi totu sos datos passent pro cussu.</string>
     <string name="pref_ui_title">Personalizatzione</string>
@@ -266,7 +271,9 @@
     <string name="pref_notification_disabled_desc">Toca pro abilitare sas notìficas de Aurora Store</string>
     <string name="title_spoof_manager">Gestore de simulatzione</string>
     <string name="title_updates">Agiornamentos</string>
+    <string name="title_advanced">Avantzadu</string>
     <string name="title_manual_download">Iscarrigamentu manuale</string>
+    <string name="toast_anonymous_restriction">No a disponimentu in sos contos anònimos</string>
     <string name="toast_app_unavailable">Aplicatzione no a disponimentu pro su dispositivu tuo</string>
     <string name="toast_clipboard_copied">Copiadu in punta de billete</string>
     <string name="toast_rated_success">Votadu, podet bisongiare unu pagu de tempus pro chi si bidat</string>
@@ -338,6 +345,7 @@
     <string name="pref_theme_style_dark">Iscuru</string>
     <string name="pref_ui_dynamic_color">Colores dinàmicos</string>
     <string name="pref_ui_dynamic_color_desc">Imprea sos colores de s\'isfundu de s\'ischermu. Istuda·lu pro sos colores de Aurora.</string>
+    <string name="pref_ui_layout">Dispositzione</string>
     <string name="pref_ui_layout_tab">Ischerta s\'ischeda predefinida</string>
     <string name="app_links_title">Ligàmenes de sas aplicatziones</string>
     <string name="app_links_desc">Permite a Aurora Store de abèrrere sos ligàmenes suportados</string>
@@ -384,6 +392,9 @@
     <string name="manual_download_select_version">Seletziona una versione</string>
     <string name="manual_download_no_versions">Peruna versione connota agatada</string>
     <string name="manual_download_availability_warning">Unas cantas versiones podent no èssere a disponimentu pro s\'iscarrigamentu o non cumpatìbiles cun su dispositivu tuo.</string>
+    <string name="faqs_subtitle">Tenes preguntas? Agata sas rispostas</string>
+    <string name="source_code_title">Còdighe de orìgine</string>
+    <string name="source_code_subtitle">Iscoberi ite b\'at in intro</string>
     <string name="privacy_policy_title">Polìtica de riservadesa</string>
     <string name="privacy_policy_subtitle">Iscoberi comente Aurora Store imprea sos datos tuos</string>
     <string name="disclaimer_subtitle">Responsabilidade</string>
@@ -391,6 +402,7 @@
     <string name="about_aurora_store_title">Informatziones subra de Aurora Store</string>
     <string name="about_aurora_store_subtitle">Iscoberi de prus subra de Aurora Store</string>
     <string name="about_aurora_store_summary">Aurora Store ti permitit de chircare e iscarrigare aplicatziones dae su Google Play Store ufitziale. Podes bìdere sas descritziones de sas aplicatziones, sas ischermadas, sos agiornamentos, sos cummentos de sos àteros impreadores, e iscarrigare s\'APK deretu dae Google Play a su dispositivu tuo. Pro impreare Aurora Store, intra cun su contu tuo de Google Play cando aberis e cunfiguras Aurora Store pro sa prima borta.\n\nA diferèntzia de una butega de aplicatziones traditzionale, Aurora Store no est mere, non dat in lissèntzia e non distribuit peruna aplicatzione. Totu sas aplicatziones, sas descritziones, sas ischermadas e sos àteros cuntenutos in Aurora Store benint lèghidos, iscarrigados e/o ammustrados deretu dae Google Play. Aurora Store funtzionat pròpiu comente una ghenna o unu navigadore, e ti permitit de intrare in su contu tuo de Google Play e de agatare sas aplicatziones de Google Play.\n\nAmmenta·ti chi Aurora Store non tenet peruna aprovatzione, patrotzìniu o autorizatzione dae Google, dae Google Play, dae sas aplicatziones iscarrigadas cun Aurora Store o dae sos isvilupadores de aplicatziones; e Aurora Store non tenet perunu ligàmene, collaboratzione o relatzione cun issos.</string>
+    <string name="title_more">Àteru</string>
     <string name="manage_account">Gesti su contu tuo</string>
     <string name="pref_clear_device_owner_title">Boga su mere de su dispositivu</string>
     <string name="pref_clear_device_owner_summary">Bogat Aurora Store comente aplicatzione mere de su dispositivu</string>
@@ -422,6 +434,7 @@
     <string name="export_app_summary_fail">No est istadu possìbile esportare su pachete de s\'aplicatzione</string>
     <string name="check_updates">Chirca agiornamentos</string>
     <string name="checking_updates">Chirchende agiornamentos</string>
+    <string name="force_restart_snack">Torrare a allùghere pro aplicare sas modìficas?</string>
     <string name="force_restart_title">Torra a allùghere Aurora Store</string>
     <string name="force_restart_summary">Aurora Store depet èssere torradu a allùghere pro aplicare sas impostatziones noas</string>
     <string name="status_downloading">Iscarrighende</string>

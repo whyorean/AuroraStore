@@ -170,7 +170,7 @@ private fun ScreenContent(
     val notificationsDenied = stringResource(R.string.pref_updates_notifications_denied)
     val backgroundDenied = stringResource(R.string.pref_updates_background_denied)
     val settingsLabel = stringResource(R.string.title_settings)
-    val checkingLabel = stringResource(R.string.updates_checking)
+    val checkingLabel = stringResource(R.string.checking_updates)
 
     fun checkUpdatesNow() {
         onCheckUpdatesNow()
@@ -373,8 +373,7 @@ private fun ScreenContent(
             item {
                 ListItem(
                     modifier = Modifier.clickable { onNavigateTo(Destination.Blacklist) },
-                    headlineContent = { Text(stringResource(R.string.title_blacklist_manager)) },
-                    supportingContent = { Text(stringResource(R.string.hidden_apps_desc)) }
+                    headlineContent = { Text(stringResource(R.string.title_blacklist_manager)) }
                 )
             }
             item { PreferenceHeader(title = stringResource(R.string.pref_group_before_updating)) }
@@ -400,7 +399,7 @@ private fun ScreenContent(
                     }
                 )
             }
-            item { PreferenceHeader(title = stringResource(R.string.pref_group_more)) }
+            item { PreferenceHeader(title = stringResource(R.string.title_more)) }
             item {
                 SwitchListItem(
                     title = stringResource(R.string.pref_updates_incompatible),

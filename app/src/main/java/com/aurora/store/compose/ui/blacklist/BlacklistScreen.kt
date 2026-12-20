@@ -15,6 +15,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -67,6 +68,8 @@ import com.aurora.Constants
 import com.aurora.store.R
 import com.aurora.store.compose.composable.BlackListItem
 import com.aurora.store.compose.composable.ContainedLoadingIndicator
+import com.aurora.store.compose.composable.InfoButton
+import com.aurora.store.compose.composable.InfoEntry
 import com.aurora.store.compose.composable.ScrollHint
 import com.aurora.store.compose.composable.SectionHeader
 import com.aurora.store.compose.composable.TooltipIconButton
@@ -199,7 +202,7 @@ private fun ScreenContent(
                 onSearch = { query -> onRequestSearch(query) },
                 placeholder = {
                     Text(
-                        text = stringResource(R.string.hidden_search_hint),
+                        text = stringResource(R.string.action_search),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -382,7 +385,6 @@ private fun ScreenContent(
                         title = {
                             SectionHeader(
                                 title = stringResource(R.string.header_hidden_skipped),
-                                subtitle = stringResource(R.string.header_hidden_skipped_desc),
                                 trailing = {
                                     TextButton(
                                         onClick = { onNavigateTo(Destination.UpdatesPreference) }
@@ -436,16 +438,25 @@ private fun Intro(hiddenCount: Int?) {
             ),
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_xsmall))
     ) {
-        Text(
-            text = stringResource(R.string.title_blacklist_manager),
-            style = MaterialTheme.typography.headlineSmall,
-            modifier = Modifier.semantics { heading() }
-        )
-        Text(
-            text = stringResource(R.string.hidden_apps_desc),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = stringResource(R.string.title_blacklist_manager),
+                style = MaterialTheme.typography.headlineSmall,
+                modifier = Modifier
+                    .weight(1f)
+                    .semantics { heading() }
+            )
+            InfoButton(
+                title = stringResource(R.string.title_blacklist_manager),
+                entries = listOf(
+                    InfoEntry(stringResource(R.string.hidden_apps_desc)),
+                    InfoEntry(
+                        title = stringResource(R.string.header_hidden_skipped),
+                        text = stringResource(R.string.header_hidden_skipped_desc)
+                    )
+                )
+            )
+        }
         if (hiddenCount != null) {
             Text(
                 text = if (hiddenCount == 0) {

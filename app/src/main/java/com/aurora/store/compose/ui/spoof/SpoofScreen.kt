@@ -108,7 +108,7 @@ private fun ScreenContent(
         ) {
             if (pendingChanges) {
                 RestartBanner(
-                    text = stringResource(R.string.restart_banner_device),
+                    text = stringResource(R.string.force_restart_snack),
                     onRestart = { onNavigateTo(Destination.Splash()) }
                 )
             }

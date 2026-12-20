@@ -21,6 +21,8 @@
     <string name="about_telegram">Telegram</string>
     <string name="about_gitlab_summary">Obteniu el codi font de l\'Aurora Store des d\'Aurora OSS a GitLab.</string>
     <string name="about_paypal_summary">Dona a través de PayPal</string>
+    <string name="account_google">Google</string>
+    <string name="account_login_using">Inicia la sessió via</string>
     <string name="action_next">Següent</string>
     <string name="action_leave">Sortir</string>
     <string name="action_pending">Pendent</string>
@@ -30,6 +32,7 @@
     <string name="details_beta">Programa beta</string>
     <string name="details_beta_subscribed">Ets un provador beta</string>
     <string name="details_dev_details">Contacte del desenvolupador</string>
+    <string name="details_dev_profile">Perfil del desenvolupador</string>
     <string name="details_ratings">Valoració i revisions</string>
     <string name="details_think_this_app">Què en penses d\'aquesta aplicació\?</string>
     <string name="download_canceled">Cancel·lat</string>
@@ -115,6 +118,7 @@
     <string name="app_updater_service_notif_text">Habilita la baixada d\'aplicacions en segon pla</string>
     <string name="onboarding_permission_esa_desc">Per desar fitxers d\'expansió d\'APKs (OBBs) per a aplicacions i jocs pesats.</string>
     <string name="pref_install_mode_root">Instal·lador root</string>
+    <string name="pref_network_title">Xarxes</string>
     <string name="onboarding_permission_installer">Permís de l\'instal·lador</string>
     <string name="onboarding_permission_installer_desc">Permet instal·lar aplicacions des d\'Aurora Store</string>
     <string name="pref_install_delete_summary">Les APKs baixades es suprimiran després d\'instal·lar</string>
@@ -124,6 +128,7 @@
     <string name="pref_install_mode_services">Serveis d\'Aurora (obsolet)</string>
     <string name="pref_install_mode_session">Instal·lador de sessió</string>
     <string name="pref_ui_title">Personalització</string>
+    <string name="pref_ui_layout">Disposició</string>
     <string name="pref_ui_layout_tab">Seleccionar la pestanya per defecte</string>
     <string name="pref_ui_no_for_you">Pàgines per a tu</string>
     <string name="title_blacklist_manager">Gestor de llistes negres</string>
@@ -155,6 +160,7 @@
     <string name="app_updater_service_notif_title">Descàrrega d\'aplicacions en segon pla</string>
     <string name="title_device">Dispositiu</string>
     <string name="title_installed">Instal·lat</string>
+    <string name="toast_anonymous_restriction">No disponible en comptes anònims</string>
     <string name="title_spoof_manager">Gestor de falsificacions</string>
     <string name="title_about">Quant a</string>
     <string name="action_import">Importa</string>
@@ -195,6 +201,7 @@
     <string name="session_login">Per favor, inicia sessió al teu compte de Google Play</string>
     <string name="session_verifying">Verificant sessió</string>
     <string name="title_favourites_manager">Aplicacions preferides</string>
+    <string name="title_advanced">Avançat</string>
     <string name="toast_app_unavailable">L\'aplicació no està disponible al teu dispositiu</string>
     <string name="toast_import_success">Configuració de dispositiu importada</string>
     <string name="toast_import_failed">No s\'ha pogut importar la configuració del dispositiu</string>
@@ -249,6 +256,9 @@
     <string name="shizuku_installer_desc">Requereix Shizuku o Sui, necessita posta a punt i concessió de permisos</string>
     <string name="manual_download_hint">Introdueix el codi de versió que vols baixar</string>
     <string name="manual_download_version_error">El codi de versió sols pot contindre dígits</string>
+    <string name="faqs_subtitle">Tens dubtes? Troba respostes</string>
+    <string name="source_code_title">Codi font</string>
+    <string name="source_code_subtitle">Esbrina què hi ha dins</string>
     <string name="privacy_policy_title">Política de privacitat</string>
     <string name="privacy_policy_subtitle">Aprén com l\'Aurora Store gestiona les teues dades</string>
     <string name="disclaimer_subtitle">Responsabilitat i obligacions</string>
@@ -256,6 +266,7 @@
     <string name="about_aurora_store_title">Quant a l\'Aurora Store</string>
     <string name="about_aurora_store_subtitle">Aprén més sobre l\'Aurora Store</string>
     <string name="about_aurora_store_summary">Aurora Store et permet cercar i descarregar aplicacions des de la botiga oficial Google Play Store. Pots consultar les descripcions de les aplicacions, les captures de pantalla, les actualitzacions, els comentaris d\'altres usuaris i descarregar l\'APK directament des de Google Play al teu dispositiu. Per utilitzar Aurora Store, inicia sessió amb el teu compte de Google Play la primera vegada que obris i configuris Aurora Store.\n\nA diferència d\'una botiga d\'aplicacions tradicional, Aurora Store no posseeix, llicencia ni distribueix cap aplicació. Totes les aplicacions, les descripcions, les captures de pantalla i altres continguts d\'Aurora Store s\'accedeixen, es descarreguen i/o es mostren directament des de Google Play. Aurora Store funciona exactament com una porta d\'accés o un navegador, i us permet iniciar la sessió al vostre compte de Google Play i trobar les aplicacions de Google Play.\n\nTingueu en compte que Aurora Store no té cap aprovació, patrocini ni autorització de Google, Google Play, de les aplicacions descarregades a través d\'Aurora Store ni dels desenvolupadors d\'aplicacions; tampoc no té cap afiliació, cooperació ni connexió amb ells.</string>
+    <string name="title_more">Més</string>
     <string name="manage_account">Gestiona el teu compte</string>
     <string name="pref_clear_device_owner_title">Neteja el propietari del dispositiu</string>
     <string name="pref_clear_device_owner_summary">Esborra l\'Aurora Store com a aplicació propietària del dispositiu</string>
@@ -357,6 +368,7 @@
     </plurals>
     <string name="permission_required">Permís requerit</string>
     <string name="permissions_required">Permisos requerits</string>
+    <string name="force_restart_snack">Reiniciar per tal d\'aplicar els canvis?</string>
     <string name="account_set_default">Estableix com a predeterminat</string>
     <string name="account_default">Per defecte</string>
     <string name="account_remove">Elimina</string>
@@ -396,6 +408,7 @@
         <item quantity="other">%1$s · %2$d seguidors</item>
     </plurals>
     <string name="exodus_latest">Ultims</string>
+    <string name="installer_fallback_session">L\'instal·lador seleccionat no està disponible, utilitzant l\'instal·lador per defecte.</string>
     <string name="app_lock_title">Aplicació bloquejada</string>
     <string name="app_lock_summary">Demana autenticació biomètrica o de bloqueig de pantalla per obrir Aurora Store.</string>
     <string name="app_lock_no_credential">Primer, activa el bloqueig de pantalla (PIN, patró, contrasenya o biomètric) al teu dispositiu.</string>

@@ -3,6 +3,7 @@
     <string name="about_telegram">Telegram</string>
     <string name="about_fdroid">F-Droid</string>
     <string name="about_gitlab">GitLab</string>
+    <string name="account_google">Google</string>
     <string name="action_back">返轉頭</string>
     <string name="action_cancel">取消</string>
     <string name="action_close">關閉</string>
@@ -16,6 +17,7 @@
     <string name="details_description">描述</string>
     <string name="details_dev_address">地址</string>
     <string name="details_dev_details">開發人員嘅聯絡方式</string>
+    <string name="details_dev_profile">開發人員嘅資料</string>
     <string name="download_eta_min">仲要 %1$d 分 %2$d 秒</string>
     <string name="download_eta_sec">仲要 %1$d 秒</string>
     <string name="exodus_view_report">睇下報告</string>
@@ -31,6 +33,7 @@
     <string name="onboarding_permission_select">Aurora Store 須要下列權限</string>
     <string name="onboarding_permission_esa">外置儲存空間存取</string>
     <string name="onboarding_permission_notifications">通知</string>
+    <string name="pref_ui_layout">版面</string>
     <string name="purchase_no_file">攞唔到啲檔案</string>
     <string name="tab_categories">分類</string>
     <string name="title_about">關於</string>
@@ -42,6 +45,7 @@
     <string name="title_installation">安裝</string>
     <string name="title_installed">安裝咗</string>
     <string name="title_updates">更新</string>
+    <string name="title_advanced">進階</string>
     <string name="title_manual_download">手動下載</string>
     <string name="toast_rated_success">評咗分，可能要等等至騷出嚟</string>
     <string name="app_updater_service_notif_title">幕後 app 下載</string>
@@ -52,6 +56,7 @@
     <string name="requesting_new_session">請求緊新嘅工作階段</string>
     <string name="server_maintenance">伺服器落咗場唞唞</string>
     <string name="account_anonymous">無名氏</string>
+    <string name="account_login_using">登入方式</string>
     <string name="action_filter_rating">評分</string>
     <string name="action_finish">搞掂</string>
     <string name="action_installing">安裝緊</string>
@@ -137,10 +142,12 @@
     <string name="notification_updates_available_desc_1"><xliff:g id="app_one_name">%1$s</xliff:g> 出咗更新喇</string>
     <string name="exodus_progress">檢查緊有冇追蹤器…</string>
     <string name="installer_status_failure_session">建立唔到工作階段</string>
+    <string name="pref_network_title">上網</string>
     <string name="exodus_no_tracker">未內藏已知追蹤器</string>
     <string name="failed_to_fetch_report">攞唔到私隱報告</string>
     <string name="pref_ui_layout_tab">揀選預設分頁</string>
     <string name="verifying_new_session">驗證緊新嘅工作階段</string>
+    <string name="toast_anonymous_restriction">無名氏帳戶冇得用</string>
     <string name="details_think_this_app">呢個 app 您點睇？</string>
     <string name="session_init">幫緊您幫緊您…</string>
     <plurals name="notification_updates_available">

@@ -19,6 +19,8 @@
     <string name="about_xda">XDA Forums</string>
     <string name="about_xda_summary">Gweles an neusen XDA Aurora Store rag omgussulyansow po profansyow.</string>
     <string name="account_anonymous">Dihanow</string>
+    <string name="account_google">Google</string>
+    <string name="account_login_using">Omgelmi ow devnydhya</string>
     <string name="action_back">War Gamm</string>
     <string name="action_blacklist_add">Addya dhe rol-du</string>
     <string name="action_cancel">Hedhi</string>
@@ -64,6 +66,7 @@
     <string name="details_dev_address">Trigva</string>
     <string name="details_dev_details">Kestav awtour</string>
     <string name="details_dev_email">Ebost</string>
+    <string name="details_dev_profile">Profil awtour</string>
     <string name="details_dev_website">Gwiasva</string>
     <string name="details_free">Heb Kost</string>
     <string name="details_gsf_dependent">Rekwirya GSF</string>

@@ -17,6 +17,7 @@
     <string name="about_telegram_summary">Pripojte sa k skupine podpory Aurora pre diskusie alebo návrhy.</string>
     <string name="about_xda_summary">Diskusie alebo návrhy nájdete vo vlákne Aurora Store XDA.</string>
     <string name="account_anonymous">Anonymný</string>
+    <string name="account_google">Google</string>
     <string name="action_blacklist_add">Pridať na čiernu listinu</string>
     <string name="action_cancel">Zrušiť</string>
     <string name="action_close">Zavrieť</string>
@@ -42,6 +43,7 @@
     <string name="title_download_manager">Sťahovanie</string>
     <string name="title_updates">Aktualizácie</string>
     <string name="toast_clipboard_copied">Skopírované do schránky</string>
+    <string name="toast_anonymous_restriction">Nie je k dispozícii na anonymných účtoch</string>
     <string name="notification_channel_updates">Oznámenia o aktualizáciách</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="aplikácia_jedna_názov">%1$s</xliff:g> and <xliff:g id="aplikácia_dva_názov">%2$s</xliff:g></string>
     <string name="failed_to_fetch_report">Nepodarilo sa načítať správu o ochrane osobných údajov</string>
@@ -65,6 +67,7 @@
     <string name="details_beta_available">Pripojiť sa k beta programu?</string>
     <string name="details_dev_details">Kontakt na vývojára</string>
     <string name="details_dev_email">E-mail</string>
+    <string name="details_dev_profile">Profil vývojára</string>
     <string name="details_dev_website">Webová stránka</string>
     <string name="details_free">Bezplatné</string>
     <string name="details_gsf_dependent">Vyžaduje GSF</string>
@@ -78,6 +81,7 @@
     <string name="details_description">Popis</string>
     <string name="details_dev_address">Adresa</string>
     <string name="details_more_about_app">Viac o aplikácií</string>
+    <string name="pref_network_title">Sieť</string>
     <string name="app_updater_service_notif_title">Sťahovanie aplikácie na pozadí</string>
     <string name="app_updater_service_notif_text">Umožňuje sťahovanie aplikácie na pozadí</string>
     <string name="privacy_policy_title">Zásady ochrany osobných údajov</string>
@@ -102,6 +106,7 @@
     <string name="pref_updates_incompatible">Nekompatibilné aktualizácie</string>
     <string name="pref_updates_incompatible_desc">Zobraziť aktualizácie pre nekompatibilné alebo zakázané aplikácie, ktoré môžu zlyhať pri nštalovaní.</string>
     <string name="title_installed">Nainštalované</string>
+    <string name="title_advanced">Pokročilé</string>
     <string name="requesting_new_session">Požiadať o novú reláciu</string>
     <string name="pref_updates_check_frequency">Frekvencia automatických aktualizácií</string>
     <string name="server_unreachable">Server je nedostupný</string>
@@ -116,6 +121,7 @@
     <string name="export_app_summary_fail">Export balíka aplikácie zlyhal</string>
     <string name="about_bitcoin_eth">Ethereum</string>
     <string name="about_xda">XDA Forum</string>
+    <string name="account_login_using">Prihláste sa pomocou</string>
     <string name="action_back">Späť</string>
     <string name="details_data_safety_subtitle">Postupy ochrany osobných údajov a zabezpečenia deklarované vývojárom</string>
     <string name="download_eta_calculating">Výpočitávam</string>
@@ -186,6 +192,7 @@
     <string name="onboarding_permission_installer">Povolenie inštalátora</string>
     <string name="onboarding_permission_installer_desc">Povoliť inštaláciu aplikácií z obchodu Aurora</string>
     <string name="pref_install_delete_summary">Stiahnuté súbory APK budú odstránené ihneď po inštalácii</string>
+    <string name="title_more">Viac</string>
     <string name="manage_account">Spravovať účet</string>
     <string name="pref_clear_device_owner_title">Odstrániť majiteľa zariadenia</string>
     <string name="about_aurora_store_subtitle">Zistite viac o obchode Aurora</string>
@@ -258,10 +265,14 @@
     <string name="toast_import_success">Konfigurácia zariadenia bola importovaná</string>
     <string name="toast_import_failed">Nepodarilo sa importovať konfiguráciu zariadenia</string>
     <string name="toast_proxy_invalid">Neplatná adresa URL servera proxy, skontrolujte formát!</string>
+    <string name="pref_ui_layout">Rozloženie</string>
     <string name="am_installer_subtitle">Plne vybavený správca balíkov s otvoreným zdrojovým kódom</string>
     <string name="am_installer_desc">Vyžaduje správcu aplikácií, keď je zapnutá optimalizácia MIUI, je potrebné nainštalovať režim adb/root</string>
     <string name="shizuku_installer_subtitle">Používanie systémových rozhraní API priamo s oprávneniami adb/root</string>
     <string name="shizuku_installer_desc">Vyžaduje Shizuku alebo Sui, je potrebné nastaviť a udeliť povolenie</string>
+    <string name="faqs_subtitle">Máte otázky? Pozrite odpovede</string>
+    <string name="source_code_title">Zdrojový kód</string>
+    <string name="source_code_subtitle">Zistite, čo je vo vnútri</string>
     <string name="privacy_policy_subtitle">Zistite ako Aurora používa vaše údaje</string>
     <string name="disclaimer_subtitle">Zodpovednosť</string>
     <string name="about_aurora_store_title">O aplikácií Aurora</string>
@@ -361,6 +372,7 @@
     <string name="microg_installer_subtitle">Vyžaduje doplnkovú MicroG aplikáciu na správne fungovanie</string>
     <string name="microg_installer_desc">Pomáha obísť kontrolu App Integrity (iba inštalátor)</string>
     <string name="loading">Prebieha načítanie</string>
+    <string name="force_restart_snack">Reštartovať pre uplatnenie zmien?</string>
     <string name="action_retry">Skúsiť znova</string>
     <string name="verifying_downloads">Overovanie stiahnutí</string>
     <string name="action_view_on_play">Zobraziť v obchode Play</string>
@@ -369,6 +381,7 @@
     <string name="header_blacklist_others">Ostatné</string>
     <string name="preparing_to_download">Pripravujem na stiahnutie</string>
     <string name="download_failed_storage">Na stiahnutie tejto aplikácie nie je dostatok voľného miesta</string>
+    <string name="installer_fallback_session">Zvolený inštalačný program nie je k dispozícii, namiesto neho sa použije predvolený inštalačný program.</string>
     <string name="app_lock_title">Zámok aplikácií</string>
     <string name="app_lock_summary">Na otvorenie obchodu Aurora Store je potrebné biometrické overenie alebo overenie pomocou zámku obrazovky.</string>
     <string name="app_lock_no_credential">Najskôr si na zariadení nastavte uzamknutie obrazovky (PIN, vzor, heslo alebo biometrické údaje).</string>

@@ -39,6 +39,8 @@
     <string name="action_cancel">Huỷ bỏ</string>
     <string name="action_blacklist_add">Thêm vô danh sách đen</string>
     <string name="action_back">Trở về</string>
+    <string name="account_login_using">Đăng nhập bằng</string>
+    <string name="account_google">Google</string>
     <string name="account_anonymous">Ẩn danh</string>
     <string name="about_xda_summary">Xem chủ đề XDA Aurora Store để thảo luận và góp ý.</string>
     <string name="about_xda">Diễn đàn XDA</string>
@@ -60,6 +62,7 @@
     <string name="filter_review_critical">Quan trọng</string>
     <string name="action_later">Để sau</string>
     <string name="toast_clipboard_copied">Đã chép vào bộ nhớ tạm</string>
+    <string name="toast_anonymous_restriction">Không khả dụng trên tài khoản ẩn danh</string>
     <string name="title_updates">Cập nhật</string>
     <string name="title_spoof_manager">Trình quản lý giả mạo</string>
     <string name="title_settings">Thiết đặt</string>
@@ -83,6 +86,7 @@
     <string name="tab_categories">Thể loại</string>
     <string name="purchase_no_file">Không thể lấy được tệp</string>
     <string name="pref_ui_title">Tùy chỉnh</string>
+    <string name="pref_network_title">Kết nối mạng</string>
     <string name="pref_install_mode_session">Trình cài đặt phiên</string>
     <string name="pref_install_mode_services">Dịch vụ Aurora (Không dùng nữa)</string>
     <string name="pref_install_mode_root">Trình cài đặt root</string>
@@ -151,6 +155,7 @@
     <string name="pref_ui_no_for_you_desc">Hiển thị trang Cho bạn trên màn hình chính</string>
     <string name="pref_ui_no_for_you">Trang Cho Bạn</string>
     <string name="pref_ui_layout_tab">Chọn tab mặc định</string>
+    <string name="pref_ui_layout">Bố cục</string>
     <string name="toast_export_failed">Không thể xuất thiết lập thiết bị</string>
     <string name="toast_export_success">Đã xuất thiết lập thiết bị</string>
     <string name="app_updater_service_notif_text">Bật tải xuống ứng dụng trong nền</string>
@@ -159,6 +164,7 @@
     <string name="installer_am_unavailable">Hãy cài đặt App Manager hoặc đổi trình cài đặt.</string>
     <string name="requesting_new_session">Đang yêu cầu phiên dùng mới</string>
     <string name="session_good">Wow! Tất cả đều ổn.</string>
+    <string name="title_advanced">Nâng cao</string>
     <string name="search_hint">Tìm kiếm Ứng dụng &amp; Trò chơi</string>
     <string name="server_maintenance">Máy chủ đang bảo trì</string>
     <string name="action_import">Nhập</string>
@@ -220,10 +226,13 @@
     <string name="services_installer_desc">Yêu cầu cài đặt Dịch vụ Aurora dưới dạng ứng dụng hệ thống đặc quyền</string>
     <string name="am_installer_desc">Yêu cầu App Manager, cần cài đặt chế độ adb/root khi bật tối ưu hóa miui</string>
     <string name="shizuku_installer_subtitle">Sử dụng API hệ thống trực tiếp với đặc quyền adb/root</string>
+    <string name="source_code_subtitle">Tìm hiểu những gì bên trong</string>
     <string name="privacy_policy_subtitle">Tìm hiểu cách Aurora Store sử dụng dữ liệu của bạn</string>
     <string name="privacy_policy_title">Chính sách bảo mật</string>
     <string name="disclaimer_subtitle">Trách nhiệm và nghĩa vụ</string>
     <string name="manual_download_hint">Nhập mã phiên bản bạn muốn tải xuống</string>
+    <string name="faqs_subtitle">Có một vài câu hỏi? Hãy tìm câu trả lời</string>
+    <string name="source_code_title">Mã nguồn</string>
     <string name="session_installer_subtitle">Trình cài đặt dựa trên phiên cho APK được nhóm/tách</string>
     <string name="session_installer_desc">Được đề xuất, tích hợp sẵn và hỗ trợ tất cả các phiên bản Android</string>
     <string name="shizuku_installer_desc">Yêu cầu Shizuku hoặc Sui, cần được thiết lập và cấp phép</string>
@@ -231,6 +240,7 @@
     <string name="root_installer_subtitle">Trình cài đặt dựa trên Shell sử dụng quyền root</string>
     <string name="native_installer_subtitle">Trình cài đặt dựa trên ý định, có sẵn trên tất cả các thiết bị</string>
     <string name="native_installer_desc">Phù hợp nhất cho các thiết bị chạy dưới Android 4.4</string>
+    <string name="title_more">Nhiều hơn</string>
     <string name="manage_account">Quản lý tài khoản của bạn</string>
     <string name="pref_clear_device_owner_title">Xóa chủ sở hữu thiết bị</string>
     <string name="pref_clear_device_owner_summary">Xóa Aurora Store làm ứng dụng của chủ sở hữu thiết bị</string>
@@ -313,4 +323,5 @@
     <string name="preparing_to_install">Chuẩn bị cài đặt</string>
     <string name="permission_required">Cần có sự cho phép</string>
     <string name="permissions_required">Cần có sự cho phép</string>
+    <string name="details_dev_profile">Hồ sơ nhà phát triển</string>
 </resources>

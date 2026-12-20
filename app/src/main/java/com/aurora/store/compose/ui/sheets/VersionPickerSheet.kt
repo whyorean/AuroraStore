@@ -194,10 +194,10 @@ private fun VersionRow(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            if (installed) LabelBadge(stringResource(R.string.manual_download_installed))
+            if (installed) LabelBadge(stringResource(R.string.status_installed))
             if (latest) {
                 LabelBadge(
-                    text = stringResource(R.string.manual_download_on_play),
+                    text = stringResource(R.string.details_play_listing),
                     emphasized = true
                 )
             }

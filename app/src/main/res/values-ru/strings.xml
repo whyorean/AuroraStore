@@ -29,6 +29,8 @@
     <string name="about_telegram">Telegram</string>
     <string name="action_blacklist_add">Добавить в черный список</string>
     <string name="action_back">Назад</string>
+    <string name="account_login_using">Войти с помощью</string>
+    <string name="account_google">Google</string>
     <string name="account_anonymous">Анонимный</string>
     <string name="about_telegram_summary">Присоединяйтесь к группе поддержки Aurora для обсуждения или предложений.</string>
     <string name="about_xda_summary">Присоединяйтесь к обсуждению Aurora Store в теме.</string>
@@ -74,6 +76,7 @@
     <string name="details_gsf_dependent">Требуется GSF</string>
     <string name="details_free">Бесплатно</string>
     <string name="details_dev_website">Веб-сайт</string>
+    <string name="details_dev_profile">Профиль разработчика</string>
     <string name="details_dev_email">Электронная почта</string>
     <string name="details_dev_details">Связь с разработчиком</string>
     <string name="details_dev_address">Адрес</string>
@@ -99,6 +102,7 @@
     <string name="filter_review_critical">Отрицательный</string>
     <string name="action_post">Отправить</string>
     <string name="toast_clipboard_copied">Скопировано в буфер обмена</string>
+    <string name="toast_anonymous_restriction">Недоступно когда анонимно</string>
     <string name="title_updates">Обновления</string>
     <string name="title_settings">Настройки</string>
     <string name="title_installed">Установлено</string>
@@ -144,8 +148,10 @@
     <string name="installer_status_failure_session">Невозможно создать сеанс</string>
     <string name="title_no_network">Нет соединения</string>
     <string name="installer_status_failure">Ошибка установки</string>
+    <string name="pref_network_title">Сеть</string>
     <string name="pref_ui_no_for_you_desc">Показать страницу рекомендаций на главном экране</string>
     <string name="pref_ui_layout_tab">Вкладка по умолчанию</string>
+    <string name="pref_ui_layout">Вкладки</string>
     <string name="pref_ui_no_for_you">Страница рекомендаций</string>
     <string name="title_manual_download">Ручная загрузка</string>
     <string name="toast_aas_token_failed">Не удалось сгенерировать AAS-токен</string>
@@ -167,6 +173,7 @@
     <string name="onboarding_permission_notifications">Уведомления</string>
     <string name="session_good">Все хорошо.</string>
     <string name="session_init">Подготовка…</string>
+    <string name="title_advanced">Дополнительно</string>
     <string name="error">Произошла ошибка!</string>
     <string name="permissions_denied">Необходимые разрешения были отклонены. Пожалуйста, предоставьте их, чтобы продолжить действие</string>
     <string name="search_hint">Поиск приложений и игр</string>
@@ -221,6 +228,8 @@
     <string name="pref_updates_incompatible">Показывать обновления которые могут не сработать</string>
     <string name="pref_updates_incompatible_desc">Отображать обновления для несовместимых или отключенных приложений, которые могут не установиться.</string>
     <string name="action_home_screen">Добавить на главный экран</string>
+    <string name="faqs_subtitle">У вас есть вопросы? Узнайте ответы</string>
+    <string name="source_code_title">Исходный код</string>
     <string name="privacy_policy_title">Политика конфиденциальности</string>
     <string name="disclaimer_subtitle">Подотчетность и ответственность</string>
     <string name="session_installer_subtitle">Сеансовый установщик для разделенных/пакетных файлов APK</string>
@@ -233,10 +242,12 @@
     <string name="am_installer_subtitle">Полнофункциональный менеджер пакетов с открытым исходным кодом</string>
     <string name="shizuku_installer_desc">Требуется Shizuku или Sui, нужно настроить и выдать разрешения</string>
     <string name="manual_download_hint">Введите код версии, которую необходимо загрузить</string>
+    <string name="source_code_subtitle">Узнайте, что внутри</string>
     <string name="privacy_policy_subtitle">Узнайте, как Aurora Store использует ваши данные</string>
     <string name="native_installer_subtitle">Классический установщик, доступный на всех устройствах</string>
     <string name="am_installer_desc">Требуется диспетчер приложений, необходим режим adb/root, чтобы произвести установку при включенной оптимизации MIUI</string>
     <string name="shizuku_installer_subtitle">Использует API системы напрямую с adb/root привилегиями</string>
+    <string name="title_more">Еще</string>
     <string name="manage_account">Управление профилем</string>
     <string name="pref_clear_device_owner_title">Удалить запись о владельце устройства</string>
     <string name="pref_clear_device_owner_summary">Удаляет Aurora Store как приложение владельца устройства</string>
@@ -361,6 +372,7 @@
     <string name="pref_install_mode_microg">Установщик MicroG</string>
     <string name="microg_installer_subtitle">Требует установки дополнительного приложения microG</string>
     <string name="microg_installer_desc">Помогает пропустить проверку целостности приложения (только для установщика)</string>
+    <string name="force_restart_snack">Перезапустить чтобы применить изменения?</string>
     <string name="action_retry">Повтор</string>
     <string name="action_view_on_play">Просмотреть в Play Store</string>
     <string name="microg_removed_auth_warning">microG больше не установлен. Запустите установку снова, чтобы сохранить полную работоспособность.</string>
@@ -369,6 +381,7 @@
     <string name="preparing_to_download">Подготовка к загрузке</string>
     <string name="verifying_downloads">Проверка загрузок</string>
     <string name="download_failed_storage">Недостаточно места для загрузки этого приложения</string>
+    <string name="installer_fallback_session">Выбранный установщик недоступен, вместо него используется установщик по умолчанию.</string>
     <string name="app_lock_title">Блокировка приложения</string>
     <string name="app_lock_summary">Требовать биометрическую аутентификацию или блокировку экрана, чтобы открыть Aurora Store.</string>
     <string name="app_lock_no_credential">Сначала настройте блокировку экрана (PIN-код, графический ключ, пароль или биометрию) на своем устройстве.</string>

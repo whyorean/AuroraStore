@@ -55,7 +55,7 @@ fun UpdatesStatusRow(
     }
 
     val status = when {
-        checking -> stringResource(R.string.updates_checking)
+        checking -> stringResource(R.string.checking_updates)
         lastChecked <= 0L -> stringResource(R.string.updates_not_checked)
         now - lastChecked < DateUtils.MINUTE_IN_MILLIS ->
             stringResource(R.string.updates_checked_just_now)
@@ -110,7 +110,7 @@ fun UpdatesNoticeCard(
     }
     val (actionLabel, onAction) = when (notice) {
         UpdatesNotice.CHECK_FAILED -> R.string.action_retry to onRetry
-        UpdatesNotice.NEEDS_ACCOUNT -> R.string.action_sign_in to onSignIn
+        UpdatesNotice.NEEDS_ACCOUNT -> R.string.account_add_google to onSignIn
         UpdatesNotice.AUTO_CHECKS_OFF -> R.string.action_turn_on to onTurnOn
     }
 

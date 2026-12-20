@@ -58,7 +58,7 @@ fun ExodusListItem(
             .then(
                 if (hasLink) {
                     Modifier.clickable(
-                        onClickLabel = stringResource(R.string.action_open_in_browser),
+                        onClickLabel = stringResource(R.string.action_open),
                         role = Role.Button,
                         onClick = { context.browse(tracker.url) }
                     )

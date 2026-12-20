@@ -21,6 +21,7 @@
     <string name="action_close">Fermi</string>
     <string name="action_cancel">Nuligi</string>
     <string name="action_back">Reen</string>
+    <string name="account_login_using">Ensaluti per</string>
     <string name="account_anonymous">Anonima</string>
     <string name="filter_review_two">Du</string>
     <string name="filter_review_three">Tri</string>
@@ -58,6 +59,7 @@
     <string name="action_blacklist_add">Aldoni al nigra listo</string>
     <string name="action_clear">Vakigi</string>
     <string name="details_dev_details">Kontakto kun programisto</string>
+    <string name="details_dev_profile">Programista profilo</string>
     <string name="details_no_updates">Nenia ĝisdatigo disponebla</string>
     <string name="download_eta_calculating">Kalkulas</string>
     <string name="details_permission">Permeso</string>
@@ -84,6 +86,7 @@
     <string name="pref_install_delete_title">Forigi APK post instalado</string>
     <string name="pref_install_mode_native">Operaciuma instalilo (troantikva)</string>
     <string name="pref_install_mode_root">Ĉefuzanta instalilo</string>
+    <string name="pref_ui_layout">Aranĝo</string>
     <string name="tab_categories">Kategorioj</string>
     <string name="tab_top_free">Senkostaj</string>
     <string name="title_about">Pri</string>
@@ -143,6 +146,7 @@
     <string name="pref_updates_incompatible">Neakordigeblaj ĝisdatoj</string>
     <string name="pref_updates_incompatible_desc">Vidigi ĝisdatigojn al neakordigeblaj aŭ malaktivigitaj apoj kiujn eble malsukcese instalos</string>
     <string name="installer_service_misconfigured">Agordu Aurora services kaj donu ĉiujn permesojn unue.</string>
+    <string name="pref_network_title">Reto-konekto</string>
     <string name="installer_service_unavailable">Instalu Aurora services 1.0.9 aŭ supra, aŭ ŝanĝu la instalilon.</string>
     <string name="installer_service_available">Aurora services estas havebla kaj preta por la instalado.</string>
     <string name="onboarding_permission_notifications_desc">Sendi sciigojn pri instaladoj statojn</string>
@@ -177,6 +181,7 @@
     <string name="verifying_new_session">Kontrolas novan seancon</string>
     <string name="app_links_title">Apon ligiloj</string>
     <string name="privacy_policy_subtitle">Eksciu, kiel Aurora Store uzas viajn datumojn</string>
+    <string name="source_code_subtitle">Trovu kio estas ene</string>
     <string name="privacy_policy_title">Politiko de privateco</string>
     <string name="tab_top_grossing">Sukcesaj</string>
     <string name="toast_export_success">Aparaton agordo eksportita</string>
@@ -190,8 +195,10 @@
     <string name="toast_export_failed">Eksporto de la aparaton agordo fiaskis</string>
     <string name="title_blacklist_manager">Nigran liston administri</string>
     <string name="action_favourite">Marki kiel preferato</string>
+    <string name="toast_anonymous_restriction">Maldisponebla per anonimaj kontoj</string>
     <string name="error">Miso okasis!</string>
     <string name="shizuku_installer_desc">Necesigas Shizuku aŭ Sui, akomodita kaj permesata</string>
+    <string name="faqs_subtitle">Ĉu vi havas demandoj? Vi povas trovi tie respondoj</string>
     <string name="toast_rated_failed">Takson publikigo fiaskis</string>
     <string name="toast_aas_token_failed">Generado de la AAS ĵetonon fiaskis</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> kaj <xliff:g id="app_two_name">%2$s</xliff:g></string>
@@ -215,6 +222,7 @@
     <string name="pref_ui_layout_tab">Elekti defaŭltan paĝon</string>
     <string name="manual_download_hint">Enigu la versiokodaĵon ke vi deziras elŝuti</string>
     <string name="about_aurora_store_title">Pri Aurora Store</string>
+    <string name="source_code_title">Fontkodo</string>
     <string name="about_aurora_store_subtitle">Eksciu pli pri Aurora Store</string>
     <string name="search_hint">Serĉi apojn kaj ludojn</string>
     <string name="tab_top_paid">Pagendaj</string>
@@ -224,6 +232,7 @@
     <string name="failed_generating_session">Seancon generado fiaskis, erorkodaĵo: <xliff:g id="status_code">%1$d</xliff:g></string>
     <string name="pref_clear_device_owner_title">Aparatpropulon elviŝi</string>
     <string name="manage_account">Administri vian konton</string>
+    <string name="title_more">Pli</string>
     <string name="shizuku_installer_subtitle">Uzas sistemajn APIjn rekte per abd/ĉefuzantaj privilegioj</string>
     <string name="add">Aldoni</string>
     <string name="details_ratings_title_hint">Recenzon titolo</string>
@@ -266,4 +275,5 @@
     <string name="account_refresh_all">Ĝisdatigi ĉiujn kontojn</string>
     <string name="account_refreshing">Ĝisdatigante kontojn…</string>
     <string name="account_refresh_done">Ĉiuj kontoj ĝisdatigitaj</string>
+    <string name="account_google">Google</string>
 </resources>

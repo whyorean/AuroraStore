@@ -35,6 +35,7 @@
     <string name="details_gsf_dependent">需要 Google 服务框架</string>
     <string name="details_free">免费</string>
     <string name="details_dev_website">网站</string>
+    <string name="details_dev_profile">开发者资料</string>
     <string name="details_dev_email">电子邮件</string>
     <string name="details_dev_details">开发者联系信息</string>
     <string name="details_dev_address">地址</string>
@@ -67,6 +68,8 @@
     <string name="action_cancel">取消</string>
     <string name="action_blacklist_add">加入黑名单</string>
     <string name="action_back">返回</string>
+    <string name="account_login_using">登录方式</string>
+    <string name="account_google">Google</string>
     <string name="account_anonymous">匿名</string>
     <string name="about_xda_summary">前往 Aurora Store 的 XDA 主题以参与讨论或提出建议。</string>
     <string name="about_xda">XDA 论坛</string>
@@ -94,6 +97,7 @@
     <string name="action_pending">等待中</string>
     <string name="onboarding_welcome_select">你好吗？</string>
     <string name="toast_clipboard_copied">已复制到剪贴板</string>
+    <string name="toast_anonymous_restriction">对匿名帐号不可用</string>
     <string name="title_updates">更新</string>
     <string name="title_spoof_manager">伪装</string>
     <string name="title_settings">设置</string>
@@ -144,9 +148,11 @@
     <string name="installer_status_failure">安装失败</string>
     <string name="installer_service_misconfigured">配置 Aurora 服务并首先授予所有权限。</string>
     <string name="installer_service_unavailable">安装 Aurora 服务 1.09 或以上版本，或更改安装程序。</string>
+    <string name="pref_network_title">网络</string>
     <string name="pref_ui_no_for_you_desc">在主页展示 For You 页面</string>
     <string name="pref_ui_no_for_you">For You 页面</string>
     <string name="pref_ui_layout_tab">选择默认标签</string>
+    <string name="pref_ui_layout">布局</string>
     <string name="title_manual_download">手动下载</string>
     <string name="toast_aas_token_failed">无法生成 AAS 令牌</string>
     <string name="toast_rated_failed">提交评分失败</string>
@@ -169,6 +175,7 @@
     <string name="download_eta_min">还剩 %1$d分钟 %2$d秒</string>
     <string name="session_good">一切正常。</string>
     <string name="session_init">准备中…</string>
+    <string name="title_advanced">高级</string>
     <string name="error">出错了！</string>
     <string name="menu">菜单</string>
     <string name="search_hint">搜索应用和游戏</string>
@@ -233,9 +240,13 @@
     <string name="shizuku_installer_desc">需要 Shizuku 或 Sui，需要进行设置并授予权限</string>
     <string name="dhizuku_installer_desc">需要 Dhizuku 设置为设备所有者并授予权限；安装来源将记录为 Dhizuku</string>
     <string name="manual_download_hint">输入你希望下载的版本码</string>
+    <string name="faqs_subtitle">有问题？找出答案</string>
+    <string name="source_code_subtitle">弄清内里玄机</string>
     <string name="disclaimer_subtitle">问责和责任</string>
+    <string name="source_code_title">源代码</string>
     <string name="privacy_policy_title">隐私政策</string>
     <string name="privacy_policy_subtitle">了解 Aurora Store 如何使用您的数据</string>
+    <string name="title_more">更多</string>
     <string name="manage_account">管理账户</string>
     <string name="pref_clear_device_owner_desc">这会撤销会话安装程序静默安装应用的权限。要继续清除设备所有权吗？</string>
     <string name="pref_clear_device_owner_title">清除设备所有者</string>
@@ -354,6 +365,7 @@
     <string name="microg_installer_subtitle">需要安装 microG 助手应用</string>
     <string name="microg_installer_desc">帮助绕过应用完整性（仅安装包）检查</string>
     <string name="loading">正在加载</string>
+    <string name="force_restart_snack">重启应用更改吗？</string>
     <string name="preparing_to_download">正在准备下载</string>
     <string name="verifying_downloads">正在验证下载</string>
     <string name="action_retry">重试</string>
@@ -408,6 +420,7 @@
     <string name="installed_filter_all">所有</string>
     <string name="installed_updated_at">更新于 <xliff:g id="when">%1$s</xliff:g></string>
     <string name="download_failed_storage">存储空间不足以下载此应用</string>
+    <string name="installer_fallback_session">所选的安装器不可用，改用默认安装器。</string>
     <string name="app_lock_title">应用锁</string>
     <string name="app_lock_summary">需要生物特征或屏幕锁身份认证来打开 Aurora 商店。</string>
     <string name="app_lock_no_credential">请先在设备上设置屏幕锁（PIN、图案、密码或生物特征）。</string>

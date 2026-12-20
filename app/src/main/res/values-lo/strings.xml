@@ -19,6 +19,8 @@
     <string name="about_xda">XDA Forums</string>
     <string name="about_xda_summary">ເບິ່ງຫົວຂໍ້ Aurora Store ໃນ XDA ເພື່ອສົນທະນາ ຫຼື ແນະນຳ.</string>
     <string name="account_anonymous">ບໍ່ລະບຸຕົວຕົນ</string>
+    <string name="account_google">Google</string>
+    <string name="account_login_using">ເຂົ້າສູ່ລະບົບໂດຍໃຊ້</string>
     <string name="action_back">ກັບຄືນ</string>
     <string name="action_blacklist_add">ເພີ່ມເຂົ້າໃນບັນຊີດຳ</string>
     <string name="action_cancel">ຍົກເລີກ</string>
@@ -64,6 +66,7 @@
     <string name="details_dev_address">ທີ່ຢູ່</string>
     <string name="details_dev_details">ຂໍ້ມູນຕິດຕໍ່ຜູ້ພັດທະນາ</string>
     <string name="details_dev_email">ອີເມວ</string>
+    <string name="details_dev_profile">ໂປຣໄຟລ໌ຜູ້ພັດທະນາ</string>
     <string name="details_dev_website">ເວັບໄຊທ໌</string>
     <string name="details_free">ຟຣີ</string>
     <string name="details_gsf_dependent">ຕ້ອງໃຊ້ GSF</string>
@@ -148,6 +151,7 @@
     <string name="pref_install_mode_microg">ຕົວຕິດຕັ້ງ MicroG</string>
     <string name="pref_vending_version_title">ເວີຊັນຂອງ Google Play</string>
     <string name="pref_vending_version_device">ຄ່າເລີ່ມຕົ້ນ (ຈາກການຕັ້ງຄ່າອຸປະກອນ)</string>
+    <string name="pref_network_title">ເຄືອຂ່າຍ</string>
     <string name="pref_network_proxy_url">URL ຂອງ Proxy</string>
     <string name="pref_network_proxy_url_message">ປ້ອນ URL ຂອງ Proxy ທີ່ຖືກຕ້ອງເພື່ອສົ່ງຂໍ້ມູນທັງໝົດຜ່ານ Proxy.</string>
     <string name="pref_ui_title">ການປັບແຕ່ງ</string>
@@ -182,7 +186,9 @@
     <string name="title_settings">ການຕັ້ງຄ່າ</string>
     <string name="title_spoof_manager">ຈັດການການປອມແປງຂໍ້ມູນ</string>
     <string name="title_updates">ອັບເດດ</string>
+    <string name="title_advanced">ຂັ້ນສູງ</string>
     <string name="title_manual_download">ດາວໂຫລດດ້ວຍຕົນເອງ</string>
+    <string name="toast_anonymous_restriction">ບໍ່ສາມາດໃຊ້ງານໄດ້ໃນບັນຊີທີ່ບໍ່ລະບຸຕົວຕົນ</string>
     <string name="toast_app_unavailable">ແອັບບໍ່ຮອງຮັບກັບອຸປະກອນຂອງທ່ານ</string>
     <string name="toast_clipboard_copied">ສຳເນົາໃສ່ຄລິບບອດແລ້ວ</string>
     <string name="toast_rated_success">ໃຫ້ຄະແນນແລ້ວ, ອາດຈະໃຊ້ເວລາຄາວໜຶ່ງກ່ອນຈະສະແດງຜົນ</string>
@@ -227,6 +233,7 @@
     <string name="verifying_new_session">ກຳລັງກວດສອບ Session ໃໝ່</string>
     <string name="failed_generating_session">ສ້າງ Session ບໍ່ສຳເລັດ, ລະຫັດຂໍ້ຜິດພາດ: <xliff:g id="status_code">%1$d</xliff:g></string>
     <string name="check_connectivity">ກວດສອບການເຊື່ອມຕໍ່ອິນເຕີເນັດ</string>
+    <string name="pref_ui_layout">ຮູບແບບການສະແດງຜົນ</string>
     <string name="pref_ui_layout_tab">ເລືອກແຖບເລີ່ມຕົ້ນ</string>
     <string name="app_links_title">ລິ້ງຂອງແອັບ</string>
     <string name="app_links_desc">ອະນຸຍາດໃຫ້ Aurora Store ເປີດລິ້ງທີ່ຮອງຮັບ</string>
@@ -268,6 +275,9 @@
     <string name="shizuku_installer_desc">ຕ້ອງການ Shizuku ຫຼື Sui, ຕ້ອງຕັ້ງຄ່າ ແລະ ອະນຸຍາດສິດກ່ອນ</string>
     <string name="manual_download_hint">ປ້ອນເວີຊັນໂຄ້ດທີ່ທ່ານຕ້ອງການດາວໂຫລດ</string>
     <string name="manual_download_version_error">ເວີຊັນໂຄ້ດຕ້ອງເປັນຕົວເລກເທົ່ານັ້ນ</string>
+    <string name="faqs_subtitle">ມີຄຳຖາມບໍ່? ຊອກຫາຄຳຕອບໄດ້ທີ່ນີ້</string>
+    <string name="source_code_title">ຊອດໂຄ້ດ (Source code)</string>
+    <string name="source_code_subtitle">ເບິ່ງວ່າຂ້າງໃນມີຫຍັງແດ່</string>
     <string name="privacy_policy_title">ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ</string>
     <string name="privacy_policy_subtitle">ສຶກສາວິທີທີ່ Aurora Store ໃຊ້ຂໍ້ມູນຂອງທ່ານ</string>
     <string name="disclaimer_subtitle">ຄວາມຮັບຜິດຊອບ</string>
@@ -275,6 +285,7 @@
     <string name="about_aurora_store_title">ກ່ຽວກັບ Aurora Store</string>
     <string name="about_aurora_store_subtitle">ຮຽນຮູ້ເພີ່ມເຕີມກ່ຽວກັບ Aurora Store</string>
     <string name="about_aurora_store_summary">Aurora Store ຊ່ວຍໃຫ້ທ່ານສາມາດຄົ້ນຫາ ແລະ ດາວໂຫຼດແອັບຈາກ Google Play Store ຢ່າງເປັນທາງການ. ທ່ານສາມາດກວດເບິ່ງລາຍລະອຽດຂອງແອັບ, ຮູບໜ້າຈໍ, ການອັບເດດ, ຄຳຄິດເຫັນຂອງຜູ້ໃຊ້ຄົນອື່ນໆ, ແລະ ດາວໂຫຼດ APK ໂດຍກົງຈາກ Google Play ໄປຍັງອຸປະກອນຂອງທ່ານ. ເພື່ອໃຊ້ Aurora Store, ໃຫ້ເຂົ້າສູ່ລະບົບໂດຍໃຊ້ບັນຊີ Google Play, ເມື່ອທ່ານເປີດ ແລະ ຕັ້ງຄ່າ Aurora Store ເປັນຄັ້ງທຳອິດ.\n\nບໍ່ຄືກັບຮ້ານຄ້າແອັບແບບດັ້ງເດີມ, Aurora Store ບໍ່ໄດ້ເປັນເຈົ້າຂອງ, ບໍ່ມີໃບອະນຸຍາດ ຫຼື ແຈກຢາຍແອັບໃດໆ. ທຸກໆແອັບ, ລາຍລະອຽດຂອງແອັບ, ຮູບໜ້າຈໍ ແລະ ເນື້ອຫາອື່ນໆໃນ Aurora Store ແມ່ນຖືກເຂົ້າເຖິງ, ດາວໂຫຼດ ແລະ/ຫຼື ສະແດງໂດຍກົງຈາກ Google Play. Aurora Store ເຮັດວຽກຄືກັບປະຕູ ຫຼື ບຣາວເຊີ, ທີ່ຊ່ວຍໃຫ້ທ່ານເຂົ້າສູ່ລະບົບບັນຊີ Google Play ຂອງທ່ານ ແລະ ຊອກຫາແອັບຕ່າງໆຈາກ Google Play ໄດ້.\n\nກະລຸນາຮັບຊາບວ່າ Aurora Store ບໍ່ໄດ້ຮັບການອະນຸມັດ, ການສະໜັບສະໜູນ ຫຼື ການມອບສິດໃດໆຈາກ Google, Google Play, ແອັບໃດໆທີ່ດາວໂຫຼດຜ່ານ Aurora Store ຫຼື ຜູ້ພັດທະນາແອັບໃດໆ; ທັງ Aurora Store ກໍບໍ່ມີຄວາມກ່ຽວຂ້ອງ, ການຮ່ວມມື ຫຼື ການຕິດຕໍ່ພົວພັນກັບພວກເຂົາແຕ່ຢ່າງໃດ.</string>
+    <string name="title_more">ເພີ່ມເຕີມ</string>
     <string name="manage_account">ຈັດການບັນຊີຂອງທ່ານ</string>
     <string name="pref_clear_device_owner_title">ລຶບສິດເຈົ້າຂອງອຸປະກອນ</string>
     <string name="pref_clear_device_owner_summary">ລຶບ Aurora Store ອອກຈາກການເປັນເຈົ້າຂອງອຸປະກອນ</string>
@@ -300,6 +311,7 @@
     <string name="export_app_summary_fail">ສົ່ງອອກ App Bundle ບໍ່ສຳເລັດ</string>
     <string name="check_updates">ກວດສອບອັບເດດ</string>
     <string name="checking_updates">ກຳລັງກວດສອບອັບເດດ</string>
+    <string name="force_restart_snack">ເລີ່ມແອັບໃໝ່ເພື່ອໃຫ້ການປ່ຽນແປງມີຜົນ?</string>
     <string name="force_restart_title">ເລີ່ມ Aurora Store ໃໝ່</string>
     <string name="force_restart_summary">ຕ້ອງເລີ່ມ Aurora Store ໃໝ່ເພື່ອໃຫ້ການຕັ້ງຄ່າທີ່ປ່ຽນແປງມີຜົນ</string>
     <string name="status_downloading">ກຳລັງດາວໂຫລດ</string>
@@ -386,6 +398,7 @@
         <item quantity="other">%1$s • ຕົວຕິດຕາມ %2$d ຕົວ</item>
     </plurals>
     <string name="exodus_latest">ຫຼ້າສຸດ</string>
+    <string name="installer_fallback_session">ຕົວຕິດຕັ້ງທີ່ເລືອກບໍ່ພ້ອມໃຊ້ງານ, ກຳລັງໃຊ້ຕົວຕິດຕັ້ງເລີ່ມຕົ້ນແທນ.</string>
     <string name="app_lock_title">ລັອກແອັບ</string>
     <string name="app_lock_summary">ຕ້ອງມີການຢືນຢັນຕົວຕົນດ້ວຍຊີວະມິຕິ ຫຼື ການລັອກໜ້າຈໍເພື່ອເປີດ Aurora Store.</string>
     <string name="app_lock_no_credential">ຕັ້ງຄ່າການລັອກໜ້າຈໍ (PIN, ຮູບແບບ, ລະຫັດຜ່ານ ຫຼື ຊີວະມິຕິ) ໃນອຸປະກອນຂອງທ່ານກ່ອນ.</string>

@@ -82,7 +82,7 @@ private fun ScreenContent() {
     val community = listOf(
         Link(
             id = 0,
-            title = stringResource(R.string.about_website),
+            title = stringResource(R.string.details_dev_website),
             subtitle = stringResource(R.string.about_website_summary),
             url = URL_WEBSITE,
             icon = R.drawable.ic_about
@@ -96,7 +96,7 @@ private fun ScreenContent() {
         ),
         Link(
             id = 2,
-            title = stringResource(R.string.about_whats_new),
+            title = stringResource(R.string.details_changelog),
             subtitle = stringResource(R.string.about_whats_new_summary),
             url = URL_RELEASES,
             icon = R.drawable.ic_campaign
@@ -232,7 +232,7 @@ private fun ScreenContent() {
                 onClick = { open(link) },
                 onClickLabel = stringResource(
                     if (link.url.startsWith("http")) {
-                        R.string.action_open_in_browser
+                        R.string.action_open
                     } else {
                         R.string.action_copy
                     }

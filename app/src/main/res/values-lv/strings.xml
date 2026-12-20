@@ -22,6 +22,8 @@
     <string name="action_cancel">Atcelt</string>
     <string name="action_blacklist_add">Pievienot izņēmumiem</string>
     <string name="action_back">Atpakaļ</string>
+    <string name="account_login_using">Pieteikties ar</string>
+    <string name="account_google">Google</string>
     <string name="account_anonymous">Anonīms</string>
     <string name="about_telegram_summary">Pievienoties Aurora atbalsta kopai apspriedēm un ieteikumiem.</string>
     <string name="about_paypal_summary">Ziedot ar PayPal</string>
@@ -46,6 +48,7 @@
     <string name="details_changelog">Izmaiņu žurnāls</string>
     <string name="details_contains_ads">Satur reklāmas</string>
     <string name="details_dev_details">Izstrādātāja saziņas informācija</string>
+    <string name="details_dev_profile">Izstrādātāja profils</string>
     <string name="details_free">Bezmaksas</string>
     <string name="details_more_about_app">Vairāk par lietotni</string>
     <string name="details_no_ads">Nav reklāmu</string>
@@ -115,6 +118,7 @@
     <string name="download_none">Nav lejupielāžu</string>
     <string name="menu_disclaimer">Atruna</string>
     <string name="onboarding_permission_select">Aurora Store ir nepieciešamas šādas atļaujas</string>
+    <string name="pref_ui_layout">Izkārtojums</string>
     <string name="pref_ui_title">Pielāgošana</string>
     <string name="purchase_no_file">Nevarēja iegūt datnes</string>
     <string name="tab_top_charts">Top sadaļas</string>
@@ -135,6 +139,8 @@
     <string name="session_verifying">Pārbauda sesiju</string>
     <string name="session_good">Viss kārtībā.</string>
     <string name="session_init">Tiek sagatavots nepieciešamais…</string>
+    <string name="title_advanced">Papildu</string>
+    <string name="toast_anonymous_restriction">Nav pieejams anonīmiem kontiem</string>
     <string name="installer_shizuku_unavailable">Shizuku nav uzstādīta vai pareizi iestatīta.</string>
     <string name="about_xda_summary">Skatīt XDA forums Aurora Store tēmas diskusijas un ieteikumus.</string>
     <string name="about_bhim">BHIM - UPI</string>
@@ -184,6 +190,7 @@
     </plurals>
     <string name="onboarding_permission_esa_desc">Lai saglabātu APK paplašināšanas datnes (OBB) lielām lietotnēm un spēlēm.</string>
     <string name="onboarding_permission_notifications">Paziņojumi</string>
+    <string name="pref_network_title">Tīklošana</string>
     <string name="toast_aas_token_failed">Nebija iespējams izveidot AAS piekļuves pilnvaru</string>
     <string name="toast_import_success">Ierīces uzstādījumi ir ievietoti</string>
     <string name="toast_import_failed">Nebija iespējams ievietot ierīces uzstādījumus</string>
@@ -217,6 +224,9 @@
     <string name="pref_vending_version_device">Noklusējuma (no ierīces konfigurācijas)</string>
     <string name="pref_updates_incompatible_desc">Rādīt atjauninājumus nesaderīgām vai atspējotām lietotnēm, kuru uzstādīšana var neizdoties.</string>
     <string name="manual_download_hint">Norādiet lejupielādējamās versijas kodu</string>
+    <string name="faqs_subtitle">Ir jautājumi? Atrodi atbildes</string>
+    <string name="source_code_title">Pirmkods</string>
+    <string name="source_code_subtitle">Atklāj, kas ir iekšā</string>
     <string name="privacy_policy_subtitle">Uzzini, kā Aurora veikals izmanto Tavus datus</string>
     <string name="disclaimer_subtitle">Uzskaitāmība un atbildība</string>
     <string name="root_installer_subtitle">Čaulā balstīts uzstādītājs ar superlietotāja atļaujām</string>
@@ -235,6 +245,7 @@
     <string name="native_installer_desc">Vispiemērotākais ierīcēm, kurās darbojas par Android 4.4 vecāka versija</string>
     <string name="am_installer_desc">Nepieciešams Lietotņu pārvaldnieks, jāizmanto adb/saknes stāvoklis, lai uzstādītu, kad ir ieslēgta miui optimizācija</string>
     <string name="privacy_policy_title">Privātuma pamatnostādnes</string>
+    <string name="title_more">Vairāk</string>
     <string name="manage_account">Pārvaldīt savu kontu</string>
     <string name="about_wiki_title">Viki vietne</string>
     <string name="about_wiki_summary">Atrast atbildes uz biežāk uzdotajiem jautājumiem (BUJ), sarežģījumu novēršanas soļiem un vēl</string>
@@ -357,6 +368,7 @@
     <string name="microg_installer_subtitle">Nepieciešams uzstādīt microG pavadošo lietotni</string>
     <string name="microg_installer_desc">Palīdz apiet lietotņu veseluma (tikai uzstādītājs) pārbaudi</string>
     <string name="loading">Notiek ielādēšana</string>
+    <string name="force_restart_snack">Palaist no jauna, lai pielietotu izmaiņas?</string>
     <string name="action_retry">Mēģināt vēlreiz</string>
     <string name="action_view_on_play">Apskatīt Play veikalā</string>
     <string name="pref_source_filters_title">Atsijāt lietotnes no citiem avotiem</string>
@@ -368,6 +380,7 @@
         <item quantity="other">%1$d uzstādītājs(i) nav iekļauts(i)</item>
     </plurals>
     <string name="download_failed_storage">Nav pietiekami daudz vietas krātuvē, lai lejupielādētu šo lietotni</string>
+    <string name="installer_fallback_session">Izvēlētais uzstādītājs nav pieejams, tā vietā tiks izmantots noklusējuma uzstādītājs.</string>
     <string name="app_lock_title">Lietotnes aizslēgšana</string>
     <string name="app_lock_summary">Pieprasīt biometriju vai ekrāna aizslēgšanas autentificēšanos, lai atvērtu Aurora Store.</string>
     <string name="app_lock_no_credential">Vispirms ierīcē jāiestata ekrāna slēgšana (PIN, zīmējums, parole vai biometrija).</string>

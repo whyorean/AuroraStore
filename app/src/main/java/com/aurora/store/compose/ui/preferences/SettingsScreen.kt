@@ -74,7 +74,7 @@ private val entries = listOf(
         Destination.SecurityPreference
     ),
     SettingsEntry(
-        R.string.title_compatibility,
+        R.string.details_compatibility_title,
         R.drawable.ic_spoof,
         Destination.CompatibilityPreference
     ),
@@ -166,7 +166,7 @@ private fun summaryFor(destination: Destination, state: SettingsState): Summary?
                 Summary(installer)
             } else {
                 Summary(
-                    stringResource(R.string.installer_unavailable_fallback, installer),
+                    stringResource(R.string.installer_fallback_session),
                     attention = true
                 )
             }

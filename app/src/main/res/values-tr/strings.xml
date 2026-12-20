@@ -9,6 +9,8 @@
     <string name="action_cancel">İptal et</string>
     <string name="action_blacklist_add">Kara listeye ekle</string>
     <string name="action_back">Geri</string>
+    <string name="account_login_using">Şununla giriş yap</string>
+    <string name="account_google">Google</string>
     <string name="account_anonymous">Anonim</string>
     <string name="about_xda_summary">Tartışmalar veya öneriler için Aurora Store XDA başlığına bakın.</string>
     <string name="about_telegram_summary">Tartışmalar veya öneriler için Aurora Destek grubuna katılın.</string>
@@ -24,6 +26,7 @@
     <string name="about_bitcoin_eth">Ethereum</string>
     <string name="about_bhim_summary">UPI aracılığıyla bağış yapın</string>
     <string name="toast_clipboard_copied">Panoya kopyalandı</string>
+    <string name="toast_anonymous_restriction">Anonim hesaplarda kullanılamaz</string>
     <string name="title_manual_download">Elle indir</string>
     <string name="title_updates">Güncellemeler</string>
     <string name="title_spoof_manager">Kandırma yöneticisi</string>
@@ -50,7 +53,9 @@
     <string name="pref_ui_no_for_you_desc">Ana ekranda Sana özel sayfaları göster</string>
     <string name="pref_ui_no_for_you">Sana özel sayfalar</string>
     <string name="pref_ui_layout_tab">Öntanımlı sekmeyi seç</string>
+    <string name="pref_ui_layout">Yerleşim</string>
     <string name="pref_ui_title">Özelleştirme</string>
+    <string name="pref_network_title">Ağ oluşturma</string>
     <string name="pref_install_mode_session">Oturum kurucu</string>
     <string name="pref_install_mode_services">Aurora Hizmetleri (Kullanılmıyor)</string>
     <string name="pref_install_mode_root">Kök kurucu</string>
@@ -113,6 +118,7 @@
     <string name="details_more_about_app">Uygulamayla ilgili daha çoğu</string>
     <string name="details_gsf_dependent">GSF Gerekir</string>
     <string name="details_free">Ücretsiz</string>
+    <string name="details_dev_profile">Geliştirici profili</string>
     <string name="details_dev_details">Geliştiriciye ulaş</string>
     <string name="details_dev_address">Adres</string>
     <string name="details_description">Açıklama</string>
@@ -158,6 +164,7 @@
     <string name="installer_am_unavailable">App Manager kurun veya kurucuyu değiştirin.</string>
     <string name="pref_install_mode_am">AM kurucu</string>
     <string name="session_verifying">Oturum doğrulanıyor</string>
+    <string name="title_advanced">Gelişmiş</string>
     <string name="error">Hata oluştu!</string>
     <string name="menu">Menü</string>
     <string name="download_eta_sec">%1$dsn kaldı</string>
@@ -229,10 +236,14 @@
     <string name="root_installer_desc">Kök/yetkili kullanıcı ayrıcalıkları gerektirir, tüm Android sürümlerini destekler.</string>
     <string name="native_installer_subtitle">Intent tabanlı kurucu, tüm aygıtlarda kullanılabilir</string>
     <string name="native_installer_desc">Android 4.4 sürümünden önceki aygıtlar için en uygun</string>
+    <string name="faqs_subtitle">Sorularınız mı var? Yanıtlarını öğrenin</string>
+    <string name="source_code_title">Kaynak kodu</string>
+    <string name="source_code_subtitle">İçinde ne olduğunu öğrenin</string>
     <string name="disclaimer_subtitle">Hesap verebilirlik ve sorumluluk</string>
     <string name="manual_download_hint">İndirmek istediğiniz sürüm kodunu girin</string>
     <string name="privacy_policy_title">Gizlilik politikası</string>
     <string name="privacy_policy_subtitle">Aurora Store\'un verilerinizi nasıl kullandığını öğrenin</string>
+    <string name="title_more">Daha Çoğu</string>
     <string name="manage_account">Hesabınızı yönetin</string>
     <string name="pref_clear_device_owner_title">Aygıt sahibini temizle</string>
     <string name="pref_clear_device_owner_summary">Aurora Store\'un aygıt sahibi uygulaması olmasını kaldırır</string>
@@ -353,6 +364,7 @@
     <string name="microg_installer_subtitle">microG yardımcı uygulamasının kurulmasını gerektirir</string>
     <string name="microg_installer_desc">Uygulama Tümlüğü (yalnızca kurucu) denetimini atlamanıza yardımcı olur</string>
     <string name="loading">Yükleme sürüyor</string>
+    <string name="force_restart_snack">Değişiklikleri uygulamak için yeniden başlatılsın mı?</string>
     <string name="preparing_to_download">İndirmeye hazırlanıyor</string>
     <string name="verifying_downloads">İndirmeler doğrulanıyor</string>
     <string name="action_retry">Yeniden dene</string>
@@ -361,6 +373,7 @@
     <string name="header_blacklist_others">Diğerleri</string>
     <string name="microg_removed_auth_warning">microG artık kurulu değil. Her şeyin sorunsuzca çalışabilmesi için kurulumu yeniden çalıştırın.</string>
     <string name="download_failed_storage">Bu uygulamayı indirecek yeterli depolama alanı yok</string>
+    <string name="installer_fallback_session">Seçili kurucu kullanılamıyor, yerine öntanımlı kurucu kullanılıyor.</string>
     <string name="app_lock_title">Uygulama kilidi</string>
     <string name="app_lock_summary">Aurora Store\'u açmak için ekran kilidi ya da biyometrik kimlik doğrulaması gerekli.</string>
     <string name="app_lock_no_credential">Önce aygıtınızda (PIN, örüntü, parola ya da biyometrik) ekran kilidi kurun.</string>

@@ -27,6 +27,7 @@
     <string name="details_more_about_app">Докладніше про застосунок</string>
     <string name="details_gsf_dependent">Потребує GSF</string>
     <string name="details_free">Безплатний</string>
+    <string name="details_dev_profile">Профіль розробника</string>
     <string name="details_dev_details">Зв\'язок із розробником</string>
     <string name="details_dev_address">Адреса</string>
     <string name="details_description">Опис</string>
@@ -66,6 +67,8 @@
     <string name="action_cancel">Скасувати</string>
     <string name="action_blacklist_add">Додати до чорного списку</string>
     <string name="action_back">Назад</string>
+    <string name="account_login_using">Увійти за допомогою</string>
+    <string name="account_google">Google</string>
     <string name="account_anonymous">Анонімно</string>
     <string name="about_xda_summary">Переглянути розділ Aurora Store на XDA для обговорень чи пропозицій.</string>
     <string name="about_xda">Форуми XDA</string>
@@ -84,6 +87,7 @@
     <string name="about_bhim_summary">Допомогти через UPI</string>
     <string name="about_bhim">BHIM - UPI</string>
     <string name="toast_clipboard_copied">Скопійовано до буфера обміну</string>
+    <string name="toast_anonymous_restriction">Недоступно для знеособлених облікових записів</string>
     <string name="title_manual_download">Ручне завантаження</string>
     <string name="title_updates">Оновлення</string>
     <string name="title_spoof_manager">Менеджер підміни</string>
@@ -110,7 +114,9 @@
     <string name="pref_ui_no_for_you_desc">Показувати сторінки для вас на головному екрані</string>
     <string name="pref_ui_no_for_you">Персоналізовані сторінки</string>
     <string name="pref_ui_layout_tab">Оберіть типову вкладку</string>
+    <string name="pref_ui_layout">Макет</string>
     <string name="pref_ui_title">Зовнішній вигляд</string>
+    <string name="pref_network_title">Мережа</string>
     <string name="pref_install_mode_session">Установлювач Android</string>
     <string name="pref_install_mode_services">Сервіси Aurora (застарілі)</string>
     <string name="pref_install_mode_root">Root-установлювач</string>
@@ -169,6 +175,7 @@
     <string name="download_progress">Завантаження • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
     <string name="onboarding_permission_notifications_desc">Надсилати сповіщення про стан установлення</string>
     <string name="session_good">Усе добре.</string>
+    <string name="title_advanced">Розширені</string>
     <string name="permissions_denied">Необхідні дозволи відхилено. Надайте їх, щоби продовжити дію</string>
     <string name="server_maintenance">Сервер вимкнено для технічного обслуговування</string>
     <string name="requesting_new_session">Запит нового сеансу</string>
@@ -234,9 +241,13 @@
     <string name="am_installer_subtitle">Повнофункціональний менеджер пакунків із відкритим початковим кодом</string>
     <string name="am_installer_desc">Потребує Менеджера застосунків, для встановлення якого потрібен режим adb/root, якщо увімкнено оптимізації MIUI</string>
     <string name="manual_download_hint">Уведіть код версії, яку хочете завантажити</string>
+    <string name="faqs_subtitle">Маєте питання? Знайдіть відповіді</string>
+    <string name="source_code_subtitle">Дізнатися, що всередині</string>
     <string name="disclaimer_subtitle">Підзвітність та відповідальність</string>
+    <string name="source_code_title">Початковий код</string>
     <string name="privacy_policy_title">Політика приватності</string>
     <string name="privacy_policy_subtitle">Дізнатися, як Aurora Store використовує ваші дані</string>
+    <string name="title_more">Докладніше</string>
     <string name="manage_account">Керувати обліковим записом</string>
     <string name="pref_clear_device_owner_title">Видалити власника пристрою</string>
     <string name="pref_clear_device_owner_summary">Вилучає Aurora Store зі списку власників пристроїв</string>
@@ -361,6 +372,7 @@
     <string name="microg_installer_subtitle">Необхідно встановити супутній застосунок microG</string>
     <string name="microg_installer_desc">Допомагає обійти перевірку цілісності застосунків (тільки встановлювач)</string>
     <string name="loading">Триває завантаження</string>
+    <string name="force_restart_snack">Перезапустити, щоб застосувати зміни?</string>
     <string name="preparing_to_download">Підготовка до завантаження</string>
     <string name="verifying_downloads">Перевірка завантажень</string>
     <string name="action_retry">Повторити</string>
@@ -418,6 +430,7 @@
     <string name="installed_filter_all">Усі</string>
     <string name="installed_updated_at">Оновлено <xliff:g id="when">%1$s</xliff:g></string>
     <string name="download_failed_storage">Недостатньо місця в пам’яті для завантаження цього застосунку</string>
+    <string name="installer_fallback_session">Вибраний встановлювач недоступний, замість нього використовується стандартний.</string>
     <string name="app_lock_title">Блокування застосунку</string>
     <string name="app_lock_summary">Вимагати біометричну автентифікацію або блокування екрана для відкриття Aurora Store.</string>
     <string name="app_lock_no_credential">Спочатку встановіть блокування екрана (PIN-код, графічний ключ, пароль або біометричні дані) на своєму пристрої.</string>

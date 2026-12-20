@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="toast_clipboard_copied">Copiado al portapapeles</string>
+    <string name="toast_anonymous_restriction">No disponible en cuentas anónimas</string>
     <string name="title_updates">Actualizaciones</string>
     <string name="title_spoof_manager">Gestor de suplantación de dispositivo</string>
     <string name="title_settings">Ajustes</string>
@@ -90,6 +91,7 @@
     <string name="details_gsf_dependent">Requiere GSF</string>
     <string name="details_free">Gratis</string>
     <string name="details_dev_website">Sitio web</string>
+    <string name="details_dev_profile">Perfil del desarrollador</string>
     <string name="details_dev_email">Correo electrónico</string>
     <string name="details_dev_details">Contacto del desarrollador</string>
     <string name="details_dev_address">Dirección</string>
@@ -128,6 +130,8 @@
     <string name="action_cancel">Cancelar</string>
     <string name="action_blacklist_add">Añadir a la lista negra</string>
     <string name="action_back">Atrás</string>
+    <string name="account_login_using">Iniciar sesión con</string>
+    <string name="account_google">Google</string>
     <string name="account_anonymous">Anónimo</string>
     <string name="about_xda_summary">Consulta el hilo de Aurora Store en XDA para debatir o hacer sugerencias.</string>
     <string name="about_xda">Foros XDA</string>
@@ -144,10 +148,12 @@
     <string name="about_bitcoin_btc">Bitcoin</string>
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
     <string name="about_bhim_summary">Donar mediante UPI</string>
+    <string name="pref_network_title">Redes</string>
     <string name="title_manual_download">Descarga manual</string>
     <string name="pref_ui_no_for_you_desc">Mostrar las páginas Para ti en la pantalla de inicio</string>
     <string name="pref_ui_no_for_you">Páginas para ti</string>
     <string name="pref_ui_layout_tab">Elegir pestaña predeterminada</string>
+    <string name="pref_ui_layout">Disposición</string>
     <string name="toast_aas_token_failed">No se ha podido generar el token AAS</string>
     <string name="toast_rated_failed">No se ha podido enviar la valoración</string>
     <string name="toast_rated_success">Valorado, puede tardar un rato en aparecer</string>
@@ -165,6 +171,7 @@
     <string name="session_good">Todo está bien.</string>
     <string name="session_init">Preparando las cosas…</string>
     <string name="session_verifying">Verificando la sesión</string>
+    <string name="title_advanced">Avanzado</string>
     <string name="permissions_denied">Se denegaron los permisos requeridos. Por favor, otórgalos para continuar con la acción</string>
     <string name="search_hint">Buscar aplicaciones y juegos</string>
     <string name="onboarding_permission_notifications_desc">Enviar notificaciones sobre el estado de las instalaciones</string>
@@ -225,6 +232,7 @@
     <string name="services_installer_subtitle">Instalador para instalaciones en segundo plano</string>
     <string name="root_installer_subtitle">Instalador basado en shell que utiliza permisos de root</string>
     <string name="native_installer_desc">Ideal para dispositivos con versiones anteriores a Android 4.4</string>
+    <string name="source_code_title">Código fuente</string>
     <string name="privacy_policy_title">Política de privacidad</string>
     <string name="privacy_policy_subtitle">Aprende cómo Aurora Store utiliza tus datos</string>
     <string name="services_installer_desc">Requiere que los servicios de Aurora se instalen como una aplicación con privilegios de sistema</string>
@@ -233,8 +241,11 @@
     <string name="shizuku_installer_subtitle">Uso directo de las API del sistema con privilegios adb/root</string>
     <string name="shizuku_installer_desc">Requiere que primero se configure y se le otorguen permisos a la aplicación Shizuku o Sui</string>
     <string name="manual_download_hint">Introduce el código de la versión que deseas descargar</string>
+    <string name="faqs_subtitle">¿Tienes preguntas? Descubre las respuestas</string>
+    <string name="source_code_subtitle">Descubre qué hay dentro</string>
     <string name="disclaimer_subtitle">Responsabilidad</string>
     <string name="native_installer_subtitle">Instalador basado en intención, disponible en todos los dispositivos</string>
+    <string name="title_more">Más</string>
     <string name="manage_account">Gestiona tu cuenta</string>
     <string name="pref_clear_device_owner_title">Restablecer propietario del dispositivo</string>
     <string name="pref_clear_device_owner_summary">Elimina Aurora Store como la aplicación propietaria del dispositivo</string>
@@ -357,6 +368,7 @@
     <string name="permission_required">Permiso requerido</string>
     <string name="permissions_required">Permisos requeridos</string>
     <string name="loading">Se está cargando</string>
+    <string name="force_restart_snack">¿Reiniciar para aplicar los cambios?</string>
     <string name="preparing_to_download">Preparando la descarga</string>
     <string name="verifying_downloads">Verificando descargas</string>
     <string name="action_retry">Reintentar</string>
@@ -413,6 +425,7 @@
     <string name="installed_filter_all">Todo</string>
     <string name="installed_updated_at">Actualizada <xliff:g id="when">%1$s</xliff:g></string>
     <string name="download_failed_storage">No hay suficiente espacio de almacenamiento para descargar esta aplicación</string>
+    <string name="installer_fallback_session">El instalador elegido no está disponible; se usará el instalador predeterminado.</string>
     <string name="app_lock_title">Bloqueo de aplicaciones</string>
     <string name="app_lock_summary">Requerir autenticación biométrica o bloqueo de pantalla para abrir Aurora Store.</string>
     <string name="app_lock_no_credential">Configura primero un bloqueo de pantalla (PIN, patrón, contraseña o biométrico) en tu dispositivo.</string>

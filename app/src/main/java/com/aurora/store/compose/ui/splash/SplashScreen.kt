@@ -55,6 +55,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.store.BuildConfig
 import com.aurora.store.R
+import com.aurora.store.compose.composable.InfoButton
+import com.aurora.store.compose.composable.InfoEntry
 import com.aurora.store.compose.composable.TooltipIconButton
 import com.aurora.store.compose.composition.LocalNetworkStatus
 import com.aurora.store.compose.navigation.Destination
@@ -170,10 +172,24 @@ fun SplashScreen(
                         label = stringResource(R.string.title_settings),
                         onClick = { onNavigateTo(Destination.Settings) }
                     )
-                    TooltipIconButton(
-                        painter = painterResource(R.drawable.ic_menu_about),
-                        label = stringResource(R.string.title_about),
-                        onClick = { onNavigateTo(Destination.About) }
+                    InfoButton(
+                        title = stringResource(R.string.account_login_using),
+                        entries = buildList {
+                            add(
+                                InfoEntry(
+                                    title = stringResource(R.string.account_google),
+                                    text = stringResource(R.string.splash_google_desc)
+                                )
+                            )
+                            if (BuildConfig.SHOW_ANONYMOUS_LOGIN) {
+                                add(
+                                    InfoEntry(
+                                        title = stringResource(R.string.account_anonymous),
+                                        text = stringResource(R.string.splash_anonymous_desc)
+                                    )
+                                )
+                            }
+                        }
                     )
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -259,7 +275,7 @@ fun SplashScreen(
                                 enabled = isOnline,
                                 onClick = { viewModel.retry() }
                             ) {
-                                Text(stringResource(R.string.action_try_again))
+                                Text(stringResource(R.string.action_retry))
                             }
                             TextButton(onClick = { wantsOtherAccount = true }) {
                                 Text(stringResource(R.string.splash_other_account))
@@ -309,25 +325,17 @@ private fun SignInChoices(
     onGoogle: () -> Unit,
     onAnonymous: () -> Unit
 ) {
-    Button(
-        modifier = Modifier.fillMaxWidth(),
-        enabled = enabled,
-        onClick = onGoogle
-    ) {
-        Text(stringResource(R.string.account_add_google))
+    Button(modifier = Modifier.fillMaxWidth(), enabled = enabled, onClick = onGoogle) {
+        Text(stringResource(R.string.account_google))
     }
-    ChoiceDescription(stringResource(R.string.splash_google_desc))
     if (BuildConfig.SHOW_ANONYMOUS_LOGIN) {
         OutlinedButton(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = dimensionResource(R.dimen.spacing_small)),
+            modifier = Modifier.fillMaxWidth(),
             enabled = enabled,
             onClick = onAnonymous
         ) {
-            Text(stringResource(R.string.splash_continue_anonymous))
+            Text(stringResource(R.string.account_anonymous))
         }
-        ChoiceDescription(stringResource(R.string.splash_anonymous_desc))
     }
     if (isPickingAccount) {
         CircularProgressIndicator(
@@ -335,16 +343,6 @@ private fun SignInChoices(
             strokeWidth = 2.dp
         )
     }
-}
-
-@Composable
-private fun ChoiceDescription(text: String) {
-    Text(
-        text = text,
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        textAlign = TextAlign.Center
-    )
 }
 
 @Composable

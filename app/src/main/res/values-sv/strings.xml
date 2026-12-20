@@ -6,6 +6,7 @@
     <string name="about_gitlab_summary">Hämta Aurora-butiken\'s källkod från Aurora OSS i GitLab.</string>
     <string name="toast_rated_success">Betygsattes, det kan ta ett tag innan det visas</string>
     <string name="toast_clipboard_copied">Kopierat till klippbordet</string>
+    <string name="toast_anonymous_restriction">Inte tillgängligt på anonyma konton</string>
     <string name="title_manual_download">Manuell hämtning</string>
     <string name="title_updates">Uppdateringar</string>
     <string name="title_settings">Inställningar</string>
@@ -24,7 +25,9 @@
     <string name="tab_categories">Kategorier</string>
     <string name="purchase_no_file">Kunde inte hämta filer</string>
     <string name="pref_ui_layout_tab">Välj standardflik</string>
+    <string name="pref_ui_layout">Layout</string>
     <string name="pref_ui_title">Anpassning</string>
+    <string name="pref_network_title">Nätverk</string>
     <string name="pref_install_mode_session">Installationsprogrammet för Sessionen</string>
     <string name="pref_install_mode_services">Aurora-tjänster (Föråldrat)</string>
     <string name="pref_install_mode_root">Installationsprogrammet för Root</string>
@@ -114,6 +117,7 @@
     <string name="action_cancel">Avbryt</string>
     <string name="action_blacklist_add">Lägg till i svartlista</string>
     <string name="action_back">Bakåt</string>
+    <string name="account_google">Google</string>
     <string name="account_anonymous">Anonym</string>
     <string name="about_xda_summary">Se Aurora-butikens XDA-tråd för diskussioner eller förslag.</string>
     <string name="about_telegram">Telegram</string>
@@ -139,6 +143,7 @@
     <string name="installer_status_success">Installationen lyckades</string>
     <string name="details_ratings">Betyg och recensioner</string>
     <string name="details_paid">Köpta</string>
+    <string name="details_dev_profile">Utvecklarens profil</string>
     <string name="details_dev_details">Utvecklarkontakt</string>
     <string name="toast_export_failed">Kunde inte exportera enhetens konfiguration</string>
     <string name="toast_export_success">Enhetens konfiguration exporterades</string>
@@ -176,6 +181,7 @@
     <string name="bad_request">Internt fel! Vänligen försök igen efter ett tag</string>
     <string name="search_hint">Sök efter appar och spel</string>
     <string name="action_import">Importera</string>
+    <string name="title_advanced">Avancerat</string>
     <string name="menu">Meny</string>
     <string name="download_eta_min">%1$dm %2$ds kvar</string>
     <string name="session_good">Allt bra.</string>
@@ -226,6 +232,7 @@
     <string name="manage_account">Hantera ditt konto</string>
     <string name="add">Lägg till</string>
     <string name="manual_download_hint">Ange versionskoden som du vill hämta</string>
+    <string name="source_code_subtitle">Ta reda på vad som finns inuti</string>
     <string name="export_app_title">Fil-exporterare</string>
     <string name="status_unavailable">Ej tillgänglig</string>
     <string name="session_login">Vänligen logga in på ditt Google Play-konto</string>
@@ -243,11 +250,13 @@
     <string name="pref_network_proxy_url_message">Ange en giltig URL för proxyn för att skicka vidare all data genom proxyn.</string>
     <string name="session_installer_desc">Rekommenderas, inbyggd och har stöd för alla Android-versioner</string>
     <string name="native_installer_subtitle">Avsiktsbaserat installationsprogram, tillgängligt på alla enheter</string>
+    <string name="source_code_title">Källkod</string>
     <string name="privacy_policy_title">Sekretesspolicy</string>
     <string name="about_aurora_store_subtitle">Lär dig mer om Aurora Store</string>
     <string name="pref_clear_device_owner_summary">Tar bort Aurora Store som enhetens ägare i appen</string>
     <string name="toast_fav_export_failed">Exporteringen av favoriterna misslyckades!</string>
     <string name="root_installer_subtitle">Skal-baserat installationsprogram med root-behörigheter</string>
+    <string name="title_more">Mer</string>
     <string name="notification_channel_downloads">Avisering för hämtningar</string>
     <string name="notification_channel_export">Avisering vid exportering av app</string>
     <string name="notification_channel_install">Avisering vid installation</string>
@@ -256,6 +265,7 @@
     <string name="force_restart_title">Starta om Aurora Store</string>
     <string name="toast_fav_import_failed">Importeringen av favoriterna misslyckades!</string>
     <string name="export_app_summary">Vänta lite, exporterar din fil</string>
+    <string name="faqs_subtitle">Har du frågor? Ta reda på svaren</string>
     <string name="privacy_policy_subtitle">Lär dig hur Aurora Store använder din data</string>
     <string name="toast_app_unavailable">Appen är inte tillgänglig för din enhet</string>
     <string name="item_required">Krävs</string>
@@ -313,6 +323,7 @@
     <string name="export_app_summary_success">Framgångsrikt exporterad appbunt</string>
     <string name="export_app_summary_fail">Misslyckades att exportera appbunt</string>
     <string name="checking_updates">Söker efter uppdateringar</string>
+    <string name="force_restart_snack">Starta om att tillämpa ändringar?</string>
     <string name="force_restart_summary">Aurora Store måste startas om för att tillämpa de nyligen ändrade inställningarna</string>
     <string name="authentication_required_title">Autentisering krävs</string>
     <string name="authentication_required_unarchive">Logga in på ditt Google Play-konto för att packa upp appen!</string>
@@ -457,6 +468,7 @@
     <string name="installed_filter_installer">Installerad från</string>
     <string name="installed_filter_all">Alla</string>
     <string name="installed_updated_at">Uppdaterad <xliff:g id="when">%1$s</xliff:g></string>
+    <string name="installer_fallback_session">Det valda installationsprogrammet är inte tillgängligt. Standardinstallationsprogrammet används i stället.</string>
     <string name="app_lock_summary">Kräv biometrisk autentisering eller skärmlåsautentisering för att öppna Aurora Store.</string>
     <string name="app_lock_no_credential">Konfigurera först ett skärmlås (PIN-kod, mönster, lösenord eller biometrisk autentisering) på enheten.</string>
     <string name="app_lock_prompt_subtitle">Ange telefonens skärmlåsmönster, PIN-kod, lösenord eller fingeravtryck</string>
@@ -564,4 +576,5 @@
     <string name="language_remove">Ta bort språk</string>
     <string name="language_search_hint">Sökspråk eller region</string>
     <string name="language_no_results">Inget matchande språk eller region hittades</string>
+    <string name="account_login_using">Logga in med</string>
 </resources>

@@ -30,7 +30,6 @@ import com.aurora.store.data.activity.InstallActivity
 import com.aurora.store.data.helper.DownloadHelper
 import com.aurora.store.data.installer.AppInstaller
 import com.aurora.store.data.model.DownloadStatus
-import com.aurora.store.data.model.Installer
 import com.aurora.store.data.receiver.DownloadCancelReceiver
 import com.aurora.store.data.receiver.DownloadRetryReceiver
 import com.aurora.store.data.room.download.Download
@@ -394,11 +393,8 @@ object NotificationUtil {
         refreshGroupSummaries(context)
     }
 
-    fun notifyInstallerFallback(context: Context, installer: Installer) {
-        val text = context.getString(
-            R.string.installer_unavailable_fallback,
-            context.getString(AppInstaller.getInstallerInfo(installer).title)
-        )
+    fun notifyInstallerFallback(context: Context) {
+        val text = context.getString(R.string.installer_fallback_session)
         if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) {
             context.toast(text)
             return
@@ -410,7 +406,7 @@ object NotificationUtil {
             Constants.NOTIFICATION_CHANNEL_ALERTS
         )
             .setSmallIcon(R.drawable.ic_installation)
-            .setContentTitle(context.getString(R.string.installer_fallback_title))
+            .setContentTitle(context.getString(R.string.pref_install_mode_session))
             .setContentText(text)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
             .setContentIntent(contentIntent)

@@ -4,6 +4,7 @@
     <string name="details_dev_email">E-post</string>
     <string name="action_cancel">Tühista</string>
     <string name="action_search">Otsi</string>
+    <string name="details_dev_profile">Arendaja profiil</string>
     <string name="details_paid">Tasuline</string>
     <string name="action_blacklist_add">Lisa keeluloendisse</string>
     <string name="action_install">Paigalda</string>
@@ -24,6 +25,7 @@
     <string name="about_telegram">Telegram</string>
     <string name="about_xda_summary">Vestlusi ja soovitusi leiad Aurora poe XDA lõimest.</string>
     <string name="account_anonymous">Anonüümne</string>
+    <string name="account_google">Google</string>
     <string name="action_clear">Tühjenda</string>
     <string name="action_close">Sule</string>
     <string name="action_import">Impordi</string>
@@ -61,6 +63,7 @@
     <string name="action_export">Ekspordi</string>
     <string name="action_open">Ava</string>
     <string name="details_no_updates">Uuendusi pole</string>
+    <string name="account_login_using">Sisselogimise viis</string>
     <string name="about_telegram_summary">Liitu Aurora tugirühmaga vestluste või ettepanekute jaoks.</string>
     <string name="about_xda">XDA foorumid</string>
     <string name="action_finish">Lõpeta</string>
@@ -144,6 +147,7 @@
     <string name="pref_install_mode_am">AM paigaldusrakendus</string>
     <string name="pref_vending_version_title">Google Play versioon</string>
     <string name="pref_vending_version_device">Vaikimisi (seadme seadetest)</string>
+    <string name="pref_network_title">Võrguühendus</string>
     <string name="pref_network_proxy_url">Puhverserveri URL</string>
     <string name="toast_rated_success">Hinnatud, kuvamine võib veidi aega võtta</string>
     <string name="error">Ilmnes viga!</string>
@@ -176,6 +180,7 @@
     </plurals>
     <string name="title_account_manager">Kontod</string>
     <string name="title_apps">Rakendused</string>
+    <string name="toast_anonymous_restriction">Anonüümsetel kontodel saadaval pole saadaval</string>
     <string name="pref_network_proxy_url_message">Sisesta kehtiv puhverserveri URL, et edastada kõik andmed puhverserveri kaudu.</string>
     <string name="session_good">Kõik on hästi.</string>
     <string name="toast_aas_token_failed">AAS-tunnusloa loomine ei õnnestunud</string>
@@ -215,12 +220,15 @@
     <string name="pref_updates_check_frequency">Automaatsete uuenduste sagedus</string>
     <string name="pref_ui_layout_tab">Vali vaikekaart</string>
     <string name="app_links_desc">Luba Aurora rakendustepoel avada toetatud linke</string>
+    <string name="pref_ui_layout">Asetus</string>
     <string name="no_apps_available">Rakendusi pole saadaval</string>
     <string name="am_installer_subtitle">Täisfunktsionaalne avatud lähtekoodiga paketihaldur</string>
+    <string name="faqs_subtitle">Kas on küsimusi? Otsi vastuseid</string>
     <string name="privacy_policy_title">Andmekaitsepõhimõtted</string>
     <string name="privacy_policy_subtitle">Vaata, kuidas Aurora pood sinu andmeid kasutab</string>
     <string name="about_aurora_store_title">Aurora poest</string>
     <string name="manage_account">Halda oma kontot</string>
+    <string name="title_more">Veel</string>
     <string name="add">Lisa</string>
     <string name="toast_fav_import_failed">Lemmikute import ei õnnestunud!</string>
     <string name="toast_black_import_failed">Keeluloendi importimine ei õnnestunud!</string>
@@ -256,6 +264,8 @@
     <string name="pref_updates_auto_notify">Otsi saadaolevaid uuendusi ja teavita neist</string>
     <string name="failed_to_fetch_report">Privaatsusaruande laadimine ei õnnestunud</string>
     <string name="verifying_new_session">Uue seansi kinnitamine</string>
+    <string name="source_code_title">Lähtekood</string>
+    <string name="source_code_subtitle">Uuri, mis on sees</string>
     <string name="unable_to_open">Rakendust ei saa avada</string>
     <string name="toast_fav_export_failed">Lemmikute eksport ei õnnestunud!</string>
     <string name="status_queued">Järjekorras</string>
@@ -296,6 +306,7 @@
     <string name="made_with_love">Loodud <xliff:g id="heart_emoji">%1$s</xliff:g> kasutades Indias</string>
     <string name="pref_clear_device_owner_desc">See tühistab seansi paigaldaja loa rakendust vaikselt paigaldada. Kas jätkata?</string>
     <string name="about_aurora_store_summary">Aurora Store võimaldab otsida ja alla laadida rakendusi ametlikust Google Play poest. Saad otsida rakenduste kirjeldusi, ekraanipilte, uuendusi, teiste kasutajate kommentaare ja laadida APK otse teenusest Google Play oma seadmesse. Aurora rakendustepoe puhul pead esmakordsel avamisel ja seadistamisel logima sisse Google Play kontoga.\n\nErinevalt traditsioonilisest rakendustepoest ei oma, litsentsi ega levita Aurora Store ühtegi rakendust. Kõikidele rakendustele, rakenduste kirjeldustele, ekraanipiltidele ja muule Aurora poe sisule pääseb otse juurde, laaditakse alla ja/või kuvatakse Google Playst. Aurora pood töötab täpselt nagu uks või brauser, võimaldades oma Google Play kontole sisse logida ja Google Playst rakendusi leida.\n\nPane tähele, et Aurora poel pole Google, Google Play, Aurora poe kaudu allalaaditud rakenduste ega rakenduste arendajate heakskiitu, sponsorlust ega volitusi; samuti ei ole Aurora poel nendega mingit seost, koostööd ega ühendust.</string>
+    <string name="title_advanced">Täpsemalt</string>
     <string name="details_compatibility_gms_required_subtitle">Võimalik, paigaldada tuleb Google teek või selle FOSS alternatiiv, näiteks microG.</string>
     <string name="pref_ui_no_for_you">Vahekaart \"Sinule\"</string>
     <string name="pref_ui_no_for_you_desc">Kuva avalehel vahekaart „Sinule”</string>
@@ -353,6 +364,7 @@
     <string name="microg_installer_subtitle">Eeldab, et kaasnev MicroG rakendus on paigaldatud</string>
     <string name="microg_installer_desc">Lubab sul jätta vahele rakenduse tervikluse kontrolli (vaid paigaldaja puhul)</string>
     <string name="loading">Laadimine on töös</string>
+    <string name="force_restart_snack">Kas käivitad muudatuste jõustamiseks uuesti?</string>
     <string name="preparing_to_download">Valmistun allalaadimiseks</string>
     <string name="verifying_downloads">Kontrollin allalaaditu õigsust</string>
     <string name="action_retry">Proovi uuesti</string>
@@ -408,6 +420,7 @@
     <string name="action_ignore_version">Jäta versioon <xliff:g id="version_name">%1$s</xliff:g> vahele</string>
     <string name="action_unignore">Lõpeta eiramine</string>
     <string name="download_failed_storage">Selle rakenduse allalaadimiseks pole piisavalt vaba andmeruumi</string>
+    <string name="installer_fallback_session">Valitud paigaldaja pole saadaval, kasutan selle asemel vaikimisi paigaldajat.</string>
     <string name="app_lock_title">Rakenduse lukustus</string>
     <string name="app_lock_summary">Kasuta Aurora rakendustepoe avamisel biomeetrilist või muud ekraanilukustust.</string>
     <string name="app_lock_no_credential">Esmalt seadista ekraanilukustus (PIN-kood, viipemuster, salasõna või biomeetriline).</string>

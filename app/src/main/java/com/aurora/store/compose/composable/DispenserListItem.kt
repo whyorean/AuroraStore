@@ -40,11 +40,11 @@ fun DispenserListItem(
         },
         trailing = {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                WithTooltip(label = stringResource(R.string.dispenser_copy_address)) {
+                WithTooltip(label = stringResource(R.string.action_copy)) {
                     IconButton(onClick = onCopy) {
                         Icon(
                             painter = painterResource(R.drawable.ic_file_copy),
-                            contentDescription = stringResource(R.string.dispenser_copy_address)
+                            contentDescription = stringResource(R.string.action_copy)
                         )
                     }
                 }

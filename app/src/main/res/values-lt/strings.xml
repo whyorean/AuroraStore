@@ -25,6 +25,7 @@
     <string name="menu_terms">Paslaugų teikimo sąlygos</string>
     <string name="onboarding_title_welcome">Sveiki</string>
     <string name="onboarding_permission_installer">Diegimo programos leidimas</string>
+    <string name="pref_ui_layout">Išdėstymas</string>
     <string name="pref_ui_layout_tab">Pasirinkti numatytąją kortelę</string>
     <string name="purchase_no_file">Nepavyko gauti failų</string>
     <string name="tab_categories">Kategorijos</string>
@@ -36,6 +37,7 @@
     <string name="title_settings">Nustatymai</string>
     <string name="title_updates">Atnaujinimai</string>
     <string name="title_manual_download">Rankinis atsiuntimas</string>
+    <string name="toast_anonymous_restriction">Neprieinama anoniminėse paskyrose</string>
     <string name="toast_clipboard_copied">Nukopijuota į iškarpinę</string>
     <string name="about_bitcoin_eth">Ethereum</string>
     <string name="about_libera">Liberapay</string>
@@ -61,12 +63,15 @@
     <string name="details_privacy">Privatumas</string>
     <string name="installer_status_failure_conflict">Yra konfliktuojantis paketas</string>
     <string name="installer_status_failure_incompatible">Nesuderinama programėlė</string>
+    <string name="pref_network_title">Darbas tinkle</string>
     <string name="onboarding_title_permissions">Leidimai</string>
     <string name="title_account_manager">Paskyros</string>
     <string name="title_apps">Programėlės</string>
     <string name="title_apps_games">Mano programėlės ir žaidimai</string>
     <string name="about_paypal_summary">Paaukoti per „PayPal“</string>
+    <string name="account_login_using">Prisijungti naudojant</string>
     <string name="action_blacklist_add">Pridėti į juodąjį sąrašą</string>
+    <string name="account_google">„Google“</string>
     <string name="details_dev_website">Internetinė svetainė</string>
     <string name="details_paid">Mokama</string>
     <string name="download_none">Nėra atsiuntimų</string>
@@ -113,6 +118,7 @@
     <string name="details_beta_delay">Registracija gali šiek tiek užtrukti, galite pasitikrinti būseną vėliau.</string>
     <string name="details_contains_ads">Yra reklamų</string>
     <string name="details_dev_details">Plėtotojo kontaktai</string>
+    <string name="details_dev_profile">Plėtotojo profilis</string>
     <string name="details_no_ads">Be reklamų</string>
     <string name="details_no_dependencies">Nėra priklausomybių</string>
     <string name="details_no_permission">Nėra leidimų</string>
@@ -169,6 +175,7 @@
     <string name="search_hint">Ieškoti programėlių ir žaidimų</string>
     <string name="action_import">Importuoti</string>
     <string name="toast_proxy_invalid">Neteisingas įgaliotojo serverio URL, patikrinkite formatą!</string>
+    <string name="title_advanced">Išplėstiniai</string>
     <string name="menu">Meniu</string>
     <string name="session_good">Valio! Viskas gerai.</string>
     <string name="toast_import_success">Įrenginio konfigūracija importuota</string>
@@ -179,9 +186,12 @@
     <string name="onboarding_permission_notifications_desc">Siųsti pranešimus apie įdiegimo būseną</string>
     <string name="access_denied_using_vpn">Prieiga negalima! Ar jūs naudojate VPN arba Tor\?</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> ir <xliff:g id="app_two_name">%2$s</xliff:g></string>
+    <string name="source_code_title">Pradinis kodas</string>
+    <string name="title_more">Daugiau</string>
     <string name="session_init">Paruošiama…</string>
     <string name="session_verifying">Tikrinamas seansas</string>
     <string name="session_login">Prisijunkite prie „Google Play“ paskyros</string>
+    <string name="source_code_subtitle">Sužinokite, kas yra viduje</string>
     <string name="privacy_policy_subtitle">Sužinokite, kaip Auror Store naudoja jūsų duomenis</string>
     <string name="toast_app_unavailable">Programėlė neprieinama jūsų įrenginiui</string>
     <string name="verifying_new_session">Tikrinamas naujas seansas</string>
@@ -211,6 +221,7 @@
     <string name="force_restart_title">Paleisti Aurora Store iš naujo</string>
     <string name="pref_updates_incompatible_desc">Rodyti nesuderinamų ar išjungtų programėlių atnaujinimus, kurių gali nepavykti įdiegti</string>
     <string name="am_installer_subtitle">Visiškai parengta atvirojo kodo paketų tvarkytuvė</string>
+    <string name="faqs_subtitle">Turite klausimų? Sužinokite atsakymus</string>
     <string name="export_app_summary">Palaukite, eksportuojamas jūsų failas</string>
     <string name="about_wiki_title">Viki</string>
     <string name="status_failed">Nepavyko</string>

@@ -36,6 +36,7 @@
     <string name="details_dependencies">Asılılıqlar</string>
     <string name="details_dev_email">E-poçt</string>
     <string name="details_dev_address">Ünvan</string>
+    <string name="details_dev_profile">Tərtibatçı profili</string>
     <string name="details_dev_website">Veb sayt</string>
     <string name="details_more_about_app">Tətbiq barəsində daha ətraflı</string>
     <string name="details_no_ads">Reklam yoxdur</string>
@@ -72,6 +73,8 @@
     <string name="about_xda">XDA Forumları</string>
     <string name="about_xda_summary">Müzakirələr və ya təkliflər üçün Aurora Store XDA mövzusuna baxın.</string>
     <string name="account_anonymous">Gizli</string>
+    <string name="account_google">Google</string>
+    <string name="account_login_using">... ilə daxil olun</string>
     <string name="action_back">Geri</string>
     <string name="action_blacklist_add">Qara siyahıya əlavə et</string>
     <string name="action_cancel">Ləğv et</string>
@@ -127,7 +130,9 @@
     <string name="pref_install_mode_root">Root(kök) quraşdırıcı</string>
     <string name="pref_install_mode_services">Aurora Xidmətləri (köhnəlmişdir)</string>
     <string name="pref_install_mode_session">Hesab quraşdırıcısı</string>
+    <string name="pref_network_title">Şəbəkə yaratma</string>
     <string name="pref_ui_title">Fərdiləşdirmə</string>
+    <string name="pref_ui_layout">Tərtibat</string>
     <string name="pref_ui_layout_tab">İlkin səhifəni seç</string>
     <string name="purchase_no_file">Faylları əldə etmək olmadı</string>
     <string name="tab_categories">Kateqoriyalar</string>
@@ -146,6 +151,7 @@
     <string name="title_spoof_manager">Saxtalaşdırma meneceri</string>
     <string name="title_updates">Yenilənmələr</string>
     <string name="title_manual_download">Əl ilə yükləmə</string>
+    <string name="toast_anonymous_restriction">Gizli hesablarda mövcud deyil</string>
     <string name="toast_rated_success">Qiymətləndirildi, göstərilməsi bir az çəkə bilər</string>
     <string name="toast_rated_failed">Qiymətləndirmək mümkün olmadı</string>
     <string name="toast_aas_token_failed">AAS Tokeni yaratmaq mümkün olmadı</string>
@@ -203,6 +209,7 @@
     <string name="app_links_desc">Aurora Store-un dəstəklənən linkləri açmasına icazə ver</string>
     <string name="item_required">Tələb olunur</string>
     <string name="item_optional">Zəruri deyil</string>
+    <string name="title_advanced">Qabaqcıl</string>
     <string name="failed_to_fetch_report">Məxfilik hesabatını almaq olmadı</string>
     <string name="server_unreachable">Server əlçatmazdır</string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> and <xliff:g id="app_three_name">%3$s</xliff:g></string>
@@ -246,6 +253,7 @@
     <string name="toast_black_import_failed">Qara siyahını idxal etmək alınmadı!</string>
     <string name="export_app_summary_fail">Tətbiq paketi ixrac edilmədi</string>
     <string name="authentication_required_unarchive">Tətbiqi arxivdən çıxarmaq üçün Google Play hesabınıza daxil olun!</string>
+    <string name="source_code_title">Mənbə kodu</string>
     <string name="disclaimer_subtitle">Hesabat vermə və məsuliyyət</string>
     <string name="made_with_love">Hindistanda <xliff:g id="heart_emoji"> %1$s</xliff:g> ilə hazırlanıb</string>
     <string name="force_restart_summary">Yeni dəyişdirilən tənzimləmələri tətbiq etmək üçün Aurora Store təkrar başladılmalıdır</string>
@@ -259,12 +267,15 @@
     <string name="pref_clear_device_owner_summary">Aurora Store cihaz imtiyaz tətbiqi kimi silinir</string>
     <string name="am_installer_desc">App Manager tələb olunur, miui optimallaşması aktivdirsə quraşdırmaq üçün adb/root üsulu lazımdır</string>
     <string name="shizuku_installer_subtitle">Sistem API-lərin birbaşa adb/root icazələri ilə istifadə</string>
+    <string name="faqs_subtitle">Suallarınız var? Cavabları öyrənin</string>
     <string name="am_installer_subtitle">Tam xüsusiyyətli, açıq mənbə paket idarəedici</string>
     <string name="root_installer_desc">Root/superuser imtiyazları tələb edir, bütün Android versiyalarını dəstəkləyir.</string>
     <string name="services_installer_subtitle">Arxa plan quraşdırmalar üçün quraşdırıcı</string>
+    <string name="source_code_subtitle">İçində nə olduğunu öyrənin</string>
     <string name="root_installer_subtitle">Root icazələrin işlədən Shell əsaslı quraşdırıcı</string>
     <string name="services_installer_desc">Aurora Xidmətlərini icazəli sistem tətbiqi kimi quraşdırmağı tələb edir</string>
     <string name="toast_fav_import_failed">Sevimliləri idxal etmək alınmadı!</string>
+    <string name="title_more">Daha çox</string>
     <string name="native_installer_desc">Android 4.4-dən aşağı işləyən cihazlar üçün daha uyğundur</string>
     <string name="manual_download_hint">Yükləmək istədiyiniz versiya kodunu qoyun</string>
     <string name="privacy_policy_title">Məxfilik siyasəti</string>
@@ -374,6 +385,7 @@
     <string name="details_review_delete_message">Reytinqiniz və rəyiniz Google Play-dən silinəcək.</string>
     <string name="details_your_review">Rəyiniz</string>
     <string name="download_failed_storage">Bu tətbiqi yükləmək üçün kifayət qədər yaddaş yeri yoxdur</string>
+    <string name="installer_fallback_session">Seçilmiş quraşdırıcı mövcud deyil, əvəzinə standart quraşdırıcıdan istifadə olunur.</string>
     <string name="app_lock_title">Tətbiq kilidi</string>
     <string name="app_lock_summary">Aurora Mağazasını açmaq üçün biometrik və ya ekran kilidi identifikasiyası tələb olunur.</string>
     <string name="app_lock_no_credential">Əvvəlcə cihazınızda ekran kilidi (PIN, model, parol və ya biometrik) qurun.</string>
@@ -449,6 +461,7 @@
     </plurals>
     <string name="toast_fav_install_none">Quraşdırılacaq heç nə yoxdur</string>
     <string name="toast_fav_install_failed">Tətbiq detallarını əldə etmək alınmadı</string>
+    <string name="force_restart_snack">Dəyişiklikləri tətbiq etmək üçün yenidən başladın?</string>
     <string name="status_installing">quraşdırma</string>
     <string name="status_installed">quraşdırılıb</string>
     <string name="header_blacklist_selected">Qara siyahıya alınıb</string>

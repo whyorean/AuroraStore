@@ -9,9 +9,9 @@ import androidx.annotation.StringRes
 import com.aurora.store.R
 
 enum class DownloadGroup(@StringRes val title: Int) {
-    IN_PROGRESS(R.string.download_group_in_progress),
+    IN_PROGRESS(R.string.status_downloading),
     WAITING_TO_INSTALL(R.string.download_group_waiting),
-    FINISHED(R.string.download_group_finished);
+    FINISHED(R.string.status_completed);
 
     companion object {
 

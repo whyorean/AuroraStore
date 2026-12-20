@@ -49,7 +49,7 @@ fun DeveloperDetails(address: String, website: String, email: String) {
                 descriptionColor = MaterialTheme.colorScheme.primary,
                 painter = painterResource(R.drawable.ic_network),
                 trailing = { ExternalLinkIcon() },
-                onClickLabel = stringResource(R.string.action_open_in_browser),
+                onClickLabel = stringResource(R.string.action_open),
                 onClick = { context.browse(website) }
             )
         }
@@ -60,7 +60,7 @@ fun DeveloperDetails(address: String, website: String, email: String) {
                 description = AnnotatedString(text = email),
                 descriptionColor = MaterialTheme.colorScheme.primary,
                 painter = painterResource(R.drawable.ic_mail),
-                onClickLabel = stringResource(R.string.action_send_email),
+                onClickLabel = stringResource(R.string.details_dev_email),
                 onClick = { context.mailTo(email) }
             )
         }

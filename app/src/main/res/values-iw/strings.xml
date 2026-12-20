@@ -12,6 +12,8 @@
     <string name="title_games">משחקים</string>
     <string name="title_apps_games">היישומים והמשחקים שלי</string>
     <string name="title_account_manager">חשבונות</string>
+    <string name="account_login_using">התחברות לחשבון</string>
+    <string name="account_google">‏Google</string>
     <string name="details_more_about_app">עוד על היישום</string>
     <string name="details_ratings">דירוג וביקורות</string>
     <string name="filter_review_critical">שלילי</string>
@@ -23,6 +25,7 @@
     <string name="filter_review_five">חמישה</string>
     <string name="filter_review_all">הכול</string>
     <string name="action_filter_rating">דירוג</string>
+    <string name="toast_anonymous_restriction">לא זמין בחשבונות אנונימיים</string>
     <string name="account_anonymous">בעילום שם</string>
     <string name="action_search">חיפוש</string>
     <string name="installer_status_success">ההתקנה צלחה</string>
@@ -63,6 +66,7 @@
     <string name="action_later">מאוחר יותר</string>
     <string name="download_failed">ההורדה נכשלה</string>
     <string name="title_download_manager">הורדות</string>
+    <string name="pref_ui_layout">פריסה</string>
     <string name="tab_top_paid">המובילים בתשלום</string>
     <string name="toast_clipboard_copied">הועתק ללוח</string>
     <string name="pref_ui_no_for_you">עמודים בשבילך</string>
@@ -108,6 +112,7 @@
     <string name="download_queued">מחכה בתור</string>
     <string name="pref_install_delete_title">מחיקת קובצי ה־APK לאחר ההתקנה</string>
     <string name="pref_install_mode_services">שירותי Aurora (לא עדכני)</string>
+    <string name="pref_network_title">תעבורת רשת</string>
     <string name="title_manual_download">הורדה ידנית</string>
     <string name="exodus_progress">מתבצעת בדיקת עוקבנים…</string>
     <string name="onboarding_permission_esa">גישה לאחסון חיצוני</string>
@@ -118,6 +123,7 @@
     <string name="purchase_no_file">לא היה ניתן להוריד את הקבצים</string>
     <string name="action_info">מידע יישום</string>
     <string name="details_beta">תוכנית גרסת הביתא</string>
+    <string name="details_dev_profile">פרופיל המפתח</string>
     <string name="details_gsf_dependent">נדרש GSF</string>
     <string name="download_force_clear_all">לכפות ניקוי של הכול</string>
     <string name="exodus_no_tracker">לא מכילה עוקבנים ידועים</string>
@@ -178,6 +184,7 @@
     <string name="search_hint">חיפוש יישומים ומשחקים</string>
     <string name="action_import">ייבוא</string>
     <string name="toast_proxy_invalid">כתובת אתר פרוקסי לא חוקית, בדוק פורמט!</string>
+    <string name="title_advanced">מתקדם</string>
     <string name="menu">תפריט</string>
     <string name="download_eta_min">%1$dדק %2$dשנ נותרו</string>
     <string name="app_links_title">קישורי יישום</string>
@@ -225,8 +232,10 @@
     <string name="session_installer_desc">מומלץ, מובנה ותומך בכל גרסאות האנדרואיד</string>
     <string name="root_installer_desc">דורש הרשאות שורש/משתמש-על, תומך בכל גרסאות האנדרואיד.</string>
     <string name="services_installer_subtitle">מתקין להתקנות רקע</string>
+    <string name="source_code_title">קוד מקור</string>
     <string name="about_aurora_store_title">על חנות אורורה</string>
     <string name="about_aurora_store_subtitle">למידע נוסף על חנות אורורה</string>
+    <string name="source_code_subtitle">גלה מה יש בפנים</string>
     <string name="privacy_policy_title">מדיניות הפרטיות</string>
     <string name="disclaimer_subtitle">אחריות ואחריות</string>
     <string name="privacy_policy_subtitle">למד כיצד חנות אורורה משתמש בנתונים שלך</string>
@@ -234,6 +243,7 @@
     <string name="root_installer_subtitle">מתקין מבוסס מעטפת המשתמש בהרשאות שורש</string>
     <string name="session_installer_subtitle">מתקין מבוסס הפעלה עבור חבילות APK מצורפות/מפוצלות</string>
     <string name="manual_download_hint">הזן את קוד הגרסה שברצונך להוריד</string>
+    <string name="faqs_subtitle">יש שאלות? גלה את התשובות</string>
     <string name="about_wiki_title">ויקי</string>
     <string name="about_wiki_summary">מצא תשובות לשאלות נפוצות (F.A.Q.), שלבי פתרון בעיות ועוד</string>
     <string name="native_installer_subtitle">מתקין מבוסס כוונות, זמין בכל המכשירים</string>
@@ -243,6 +253,7 @@
     <string name="native_installer_desc">המתאים ביותר למכשירים הפועלים מתחת ל-Android 4.4</string>
     <string name="services_installer_desc">דורש התקנה של שירותי אורורה כאפליקציית מערכת מיוחסת</string>
     <string name="am_installer_subtitle">מנהל חבילות קוד פתוח מלא</string>
+    <string name="title_more">יותר</string>
     <string name="about_aurora_store_summary">חנות אורורה מאפשר לך לחפש ולהוריד יישומים מהחנות הרשמית של Google Play. ניתן לבדוק תיאורי יישומים, צילומי מסך, עדכונים, תגובות של משתמשים אחרים, ולהוריד את קובץ ה-APK ישירות מ-Google Play אל ההתקן שלך. כדי להשתמש בחנות אורורה, עליך להחזיק חשבון Google Play ולהתחבר אליו בעת פתיחה והגדרה ראשונית של חנות אורורה.\n\nבשונה מחנויות יישומים מסורתיות, חנות אורורה אינו מחזיק, רוכש רישוי או מפיץ יישומים. כל היישומים, תיאורי היישומים, צילומי המסך ותוכן נוסף בחנות אורורה ניגשים, מוצגים או מורדים ישירות מ-Google Play. חנות אורורה פועלת בדיוק כמו דפדפן או שער, המאפשר לך להתחבר לחשבון Google Play שלך ולמצוא יישומים מ-Google Play.\n\nלתשומת לבך: חנות אורורה אינה מאושרת, ממומנת או מורשה על ידי Google, Google Play, יישומים שהורדו דרך חנות אורורה או מפתחי יישומים; ואין לו כל שותפות, שיתוף פעולה או קשר איתם.</string>
     <string name="pref_clear_device_owner_title">נקה את בעל המכשיר</string>
     <string name="pref_clear_device_owner_summary">מסיר את חנות אורורה כאפליקציה לבעלי המכשיר</string>
@@ -345,6 +356,7 @@
         <item quantity="many">נמצאו <xliff:g id="number_of_trackers">%1$d</xliff:g> רכיבי מעקב מזוהים בתוך <xliff:g id="app_version_name">%2$s</xliff:g></item>
         <item quantity="other">נמצאו <xliff:g id="number_of_trackers">%1$d</xliff:g> רכיבי מעקב מזוהים בתוך <xliff:g id="app_version_name">%2$s</xliff:g></item>
     </plurals>
+    <string name="force_restart_snack">לפתוח מחדש לצורך החלת השינויים?</string>
     <string name="no_description">אין תיאור זמין</string>
     <string name="details_more_info">מידע נוסף</string>
     <string name="details_more_package_name">שם חבילה</string>
@@ -397,6 +409,7 @@
     <string name="details_review_delete_title">למחוק ביקורת?</string>
     <string name="details_review_delete_message">הדירוג והביקורת שלך יוסרו מ־Google Play.</string>
     <string name="details_your_review">הביקורת שלך</string>
+    <string name="installer_fallback_session">המתקין שנבחר אינו זמין, משתמש במתקין ברירת המחדל במקום זאת.</string>
     <string name="app_lock_title">נעילת יישומון</string>
     <string name="app_lock_summary">דרוש אימות ביומטרי או באמצעות נעילת מסך כדי לפתוח את Aurora Store.</string>
     <string name="app_lock_no_credential">הגדר קודם נעילת מסך במכשיר שלך (קוד PIN, תבנית, סיסמה או ביומטריה).</string>

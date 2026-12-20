@@ -13,6 +13,7 @@
     <string name="about_libera">Liberapay</string>
     <string name="about_telegram">Telegram</string>
     <string name="account_anonymous">Udrig</string>
+    <string name="account_google">Google</string>
     <string name="action_back">Tuɣalin</string>
     <string name="action_finish">Fakk</string>
     <string name="action_install">Sbedd</string>
@@ -55,10 +56,13 @@
     <string name="title_installed">Yettwasbedd</string>
     <string name="title_settings">Iɣewwaren</string>
     <string name="title_updates">Ileqman</string>
+    <string name="title_advanced">Leqqayen</string>
     <string name="menu">Umuɣ</string>
     <string name="item_optional">D axetṛan</string>
+    <string name="pref_ui_layout">Taneɣruft</string>
     <string name="onboarding_title_permissions">Tisirag</string>
     <string name="onboarding_title_welcome">Ansuf</string>
+    <string name="title_more">Ugar</string>
     <string name="add">Rnu</string>
     <string name="remove">Kkes</string>
     <string name="status_failed">Yecceḍ</string>
@@ -70,6 +74,7 @@
     <string name="action_update_all">Leqqem-iten akk</string>
     <string name="details_beta">Ahil n Biṭa</string>
     <string name="details_contains_ads">Deg-s adellel</string>
+    <string name="details_dev_profile">Amaɣnu n uneflay</string>
     <string name="details_no_ads">war adellel</string>
     <string name="download_cancel_all">Semmet-iten akk</string>
     <string name="installer_status_success">Yedda usbeddi akken iwata</string>

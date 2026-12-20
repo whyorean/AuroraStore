@@ -47,6 +47,8 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.store.R
 import com.aurora.store.compose.composable.ConfirmDialog
+import com.aurora.store.compose.composable.InfoButton
+import com.aurora.store.compose.composable.InfoEntry
 import com.aurora.store.compose.composable.InstallerListItem
 import com.aurora.store.compose.composable.PreferenceHeader
 import com.aurora.store.compose.composable.SwitchListItem
@@ -67,7 +69,7 @@ private const val TAG = "InstallationPreferences"
 
 private enum class InstallerGroup(@StringRes val title: Int) {
     RECOMMENDED(R.string.installer_group_recommended),
-    ADVANCED(R.string.installer_group_advanced),
+    ADVANCED(R.string.title_advanced),
     LEGACY(R.string.installer_group_legacy)
 }
 
@@ -166,29 +168,25 @@ private fun ScreenContent(
 
     Scaffold(
         snackbarHost = { SnackbarHost(hostState = snackBarHostState) },
-        topBar = { TopAppBar(title = stringResource(R.string.title_installation)) }
+        topBar = {
+            TopAppBar(
+                title = stringResource(R.string.title_installation),
+                actions = {
+                    InfoButton(
+                        title = stringResource(R.string.title_installation),
+                        entries = listOf(InfoEntry(stringResource(R.string.installer_intro)))
+                    )
+                }
+            )
+        }
     ) { paddingValues ->
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = paddingValues
         ) {
-            item {
-                Text(
-                    modifier = Modifier.padding(
-                        horizontal = dimensionResource(R.dimen.spacing_large),
-                        vertical = dimensionResource(R.dimen.spacing_small)
-                    ),
-                    text = stringResource(R.string.installer_intro),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-
             if (current?.isSetUp == false) {
                 item {
-                    FallbackNotice(
-                        installerName = stringResource(current.info.title)
-                    )
+                    FallbackNotice()
                 }
             }
 
@@ -241,7 +239,7 @@ private fun ScreenContent(
             }
 
             if (isDeviceOwner) {
-                item { PreferenceHeader(title = stringResource(R.string.pref_group_more)) }
+                item { PreferenceHeader(title = stringResource(R.string.title_more)) }
                 item {
                     ListItem(
                         modifier = Modifier.clickable { showClearOwnerDialog = true },
@@ -259,7 +257,7 @@ private fun ScreenContent(
 }
 
 @Composable
-private fun FallbackNotice(installerName: String) {
+private fun FallbackNotice() {
     Surface(
         modifier = Modifier
             .fillMaxWidth()
@@ -278,7 +276,7 @@ private fun FallbackNotice(installerName: String) {
         ) {
             Icon(painter = painterResource(R.drawable.ic_disclaimer), contentDescription = null)
             Text(
-                text = stringResource(R.string.installer_unavailable_fallback, installerName),
+                text = stringResource(R.string.installer_fallback_session),
                 style = MaterialTheme.typography.bodyMedium
             )
         }

@@ -44,6 +44,7 @@
     <string name="action_export">Exportă</string>
     <string name="action_filter_rating">Evaluări</string>
     <string name="action_finish">Finalizare</string>
+    <string name="account_login_using">Conectează-te utilizând</string>
     <string name="download_force_clear_all">Șterge forțat totul</string>
     <string name="action_back">Înapoi</string>
     <string name="details_no_ads">Fără reclame</string>
@@ -79,6 +80,7 @@
     <string name="download_cancel_all">Anulează tot</string>
     <string name="details_dev_email">E-mail</string>
     <string name="installer_status_failure_storage">Spațiu de memorie insuficient</string>
+    <string name="details_dev_profile">Profilul dezvoltatorului</string>
     <string name="filter_review_one">Unu</string>
     <string name="details_gsf_dependent">Necesită GSF</string>
     <string name="download_eta_calculating">Se calculează</string>
@@ -121,6 +123,7 @@
     <string name="about_gitlab">GitLab</string>
     <string name="about_libera">Liberapay</string>
     <string name="about_telegram">Telegram</string>
+    <string name="account_google">Google</string>
     <string name="pref_install_delete_summary">APK-urile descărcate vor fi șterse imediat după instalare</string>
     <string name="pref_install_delete_title">Șterge fișierul APK după instalare</string>
     <string name="pref_install_mode_am">Instalator AM</string>
@@ -146,13 +149,16 @@
     <string name="app_updater_service_notif_title">Descărcare aplicațiilor în fundal</string>
     <string name="toast_clipboard_copied">Copiat în clipboard</string>
     <string name="pref_install_mode_session">Instalator sesiune</string>
+    <string name="pref_network_title">Rețea</string>
     <string name="session_good">Toate bune.</string>
     <string name="pref_ui_title">Personalizare</string>
     <string name="purchase_no_file">Nu s-au putut obține fișiere</string>
+    <string name="pref_ui_layout">Aspect</string>
     <string name="pref_ui_layout_tab">Selectează fila implicită</string>
     <string name="pref_ui_no_for_you_desc">Afișare Recomandări pe ecranul de pornire</string>
     <string name="pref_ui_no_for_you">Pagina de recomandări</string>
     <string name="title_updates">Actualizări</string>
+    <string name="title_advanced">Avansat</string>
     <string name="session_init">Se pregătesc lucrurile…</string>
     <string name="session_verifying">Verificare sesiune</string>
     <string name="title_settings">Setări</string>
@@ -165,6 +171,7 @@
     <string name="title_manual_download">Descărcare manuală</string>
     <string name="toast_export_success">Configurația dispozitivului a fost exportată</string>
     <string name="app_updater_service_notif_text">Activează descărcarea aplicațiilor în fundal</string>
+    <string name="toast_anonymous_restriction">Nu este disponibil pentru conturile anonime</string>
     <string name="toast_export_failed">Nu s-a putut exporta configurația dispozitivului</string>
     <string name="menu">Meniu</string>
     <string name="search_hint">Caută aplicații și jocuri</string>
@@ -219,6 +226,9 @@
     <string name="action_home_screen">Adaugă la ecranul de pornire</string>
     <string name="pref_updates_incompatible">Afișează actualizările ce pot eșua</string>
     <string name="pref_updates_incompatible_desc">Afișează actualizări pentru aplicațiile incompatibile sau dezactivate pentru care ar putea eșua instalarea.</string>
+    <string name="faqs_subtitle">Ai întrebări? Află răspunsurile</string>
+    <string name="source_code_title">Cod sursă</string>
+    <string name="source_code_subtitle">Află ce se află înăuntru</string>
     <string name="disclaimer_subtitle">Responsabilitate și responsabilitate</string>
     <string name="native_installer_subtitle">Program de instalare bazat pe intenție, disponibil pe toate dispozitivele</string>
     <string name="services_installer_subtitle">Instalator pentru instalări în fundal</string>
@@ -235,6 +245,7 @@
     <string name="root_installer_subtitle">Program de instalare bazat pe Shell folosind permisiunile root</string>
     <string name="root_installer_desc">Necesită privilegii root/super-utilizator, acceptă toate versiunile Android.</string>
     <string name="native_installer_desc">Cel mai potrivit pentru dispozitivele care rulează Android sub v. 4.4</string>
+    <string name="title_more">Mai multe</string>
     <string name="manage_account">Gestionează contul</string>
     <string name="pref_clear_device_owner_title">Elimină proprietarul dispozitivului</string>
     <string name="pref_clear_device_owner_summary">Elimină Magazinul Aurora ca aplicație pentru proprietarul dispozitivului</string>
@@ -357,6 +368,7 @@
     <string name="microg_installer_subtitle">Necesită instalarea aplicației companion microG</string>
     <string name="microg_installer_desc">Ajută la ocolirea verificării integrității aplicației (numai instalator)</string>
     <string name="loading">Încărcare în curs</string>
+    <string name="force_restart_snack">Repornești pentru a aplica modificările?</string>
     <string name="preparing_to_download">Se pregătește pentru descărcare</string>
     <string name="verifying_downloads">Verificarea descărcărilor</string>
     <string name="action_retry">Reîncearcă</string>
@@ -365,6 +377,7 @@
     <string name="header_blacklist_selected">În lista neagră</string>
     <string name="header_blacklist_others">Altele</string>
     <string name="download_failed_storage">Nu este suficient spațiu de stocare pentru a descărca această aplicație</string>
+    <string name="installer_fallback_session">Programul de instalare ales nu este disponibil, se utilizează programul de instalare implicit.</string>
     <string name="app_lock_title">Blocare aplicație</string>
     <string name="app_lock_summary">Solicită autentificare biometrică sau deblocarea ecranului pentru a deschide Magazinul Aurora.</string>
     <string name="app_lock_no_credential">Configurează mai întâi o blocare a ecranului (cod PIN, model, parolă sau amprentă) pe dispozitiv.</string>

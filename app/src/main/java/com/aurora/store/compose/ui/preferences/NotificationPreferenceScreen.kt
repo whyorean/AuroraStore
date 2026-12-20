@@ -36,6 +36,8 @@ import com.aurora.Constants
 import com.aurora.extensions.areNotificationsEnabled
 import com.aurora.extensions.isOAndAbove
 import com.aurora.store.R
+import com.aurora.store.compose.composable.InfoButton
+import com.aurora.store.compose.composable.InfoEntry
 import com.aurora.store.compose.composable.SwitchListItem
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.preview.ThemePreviewProvider
@@ -96,7 +98,20 @@ private fun ScreenContent() {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = stringResource(R.string.title_notification_settings)
+                title = stringResource(R.string.title_notifications),
+                actions = {
+                    if (isOAndAbove) {
+                        InfoButton(
+                            title = stringResource(R.string.pref_notification_categories),
+                            entries = channels.map { channel ->
+                                InfoEntry(
+                                    title = stringResource(channel.name),
+                                    text = stringResource(channel.description)
+                                )
+                            }
+                        )
+                    }
+                }
             )
         }
     ) { paddingValues ->
@@ -152,7 +167,6 @@ private fun ScreenContent() {
                                 openChannelSettings(context, channel.id)
                             },
                             headlineContent = { Text(stringResource(channel.name)) },
-                            supportingContent = { Text(stringResource(channel.description)) },
                             trailingContent = {
                                 Icon(
                                     painter = painterResource(R.drawable.ic_open_in_new),

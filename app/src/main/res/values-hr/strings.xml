@@ -38,6 +38,8 @@
     <string name="action_cancel">Prekini</string>
     <string name="action_blacklist_add">Dodaj u popis blokiranih</string>
     <string name="action_back">Natrag</string>
+    <string name="account_login_using">Prijavi se, koristeći</string>
+    <string name="account_google">Google</string>
     <string name="account_anonymous">Anonimno</string>
     <string name="about_xda_summary">Pregledaj rasprave ili prijedloge u Aurora Store XDA razgovorima.</string>
     <string name="about_xda">XDA forumi</string>
@@ -58,7 +60,9 @@
     <string name="details_dev_address">Adresa</string>
     <string name="details_dev_website">Web-stranica</string>
     <string name="details_dev_email">E-pošta</string>
+    <string name="details_dev_profile">Profil programera</string>
     <string name="toast_clipboard_copied">Kopirano u međuspremnik</string>
+    <string name="toast_anonymous_restriction">Nije dostupno na anonimnim računima</string>
     <string name="title_updates">Aktualiziranja</string>
     <string name="title_spoof_manager">Upravljač lažnog predstavljanja</string>
     <string name="title_settings">Postavke</string>
@@ -82,6 +86,7 @@
     <string name="tab_categories">Kategorije</string>
     <string name="purchase_no_file">Neuspjelo dohvaćanje datoteka</string>
     <string name="pref_ui_title">Prilagođavanje</string>
+    <string name="pref_network_title">Umrežavanje</string>
     <string name="pref_install_mode_session">Instalacija sesija</string>
     <string name="pref_install_mode_services">Aurora usluge (zastarjelo)</string>
     <string name="pref_install_mode_root">Administratorska instalacija</string>
@@ -148,6 +153,7 @@
     <string name="pref_ui_no_for_you_desc">Prikaži „Stranice za tebe” na početnom ekranu</string>
     <string name="pref_ui_no_for_you">Stranice za tebe</string>
     <string name="pref_ui_layout_tab">Odaberi standardnu karticu</string>
+    <string name="pref_ui_layout">Raspored</string>
     <string name="toast_aas_token_failed">Neuspjelo generiranje AAS tokena</string>
     <string name="toast_rated_failed">Neuspjelo slanje ocjene</string>
     <string name="toast_rated_success">Ocjenjeno, može potrajati da bude vidljivo</string>
@@ -163,6 +169,7 @@
     <string name="menu">Izbronik</string>
     <string name="permissions_denied">Potrebne dozvole su odbijene. Odobri ih za nastavljanje radnje</string>
     <string name="search_hint">Traži aplikacije i igre</string>
+    <string name="title_advanced">Napredno</string>
     <string name="download_eta_hrs">Preostalo: %1$d h %2$d min %3$d s</string>
     <string name="download_eta_min">Preostalo: %1$d min %2$d s</string>
     <string name="download_progress">Preuzimanje • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
@@ -236,6 +243,7 @@
     <string name="pref_vending_version_device">Zadano (iz konfiguracije uređaja)</string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> i <xliff:g id="app_three_name">%3$s</xliff:g></string>
     <string name="session_installer_subtitle">Program za instalaciju temeljen na sesiji za pakete/podijeljene APK datoteke</string>
+    <string name="title_more">Više</string>
     <string name="pref_clear_device_owner_title">Izbriši vlasnika uređaja</string>
     <string name="disclaimer_subtitle">Odgovornost</string>
     <plurals name="notification_updates_available">
@@ -262,9 +270,11 @@
     <string name="am_installer_subtitle">Potpuni upravljač paketa otvorenog koda</string>
     <string name="am_installer_desc">Zahtijeva „Upravljanje aplikacijama”. Za instalaciju je potreban je administratorski modus kada je MIUI optimizacija uključena</string>
     <string name="manual_download_hint">Upiši kod verzije koju želiš preuzeti</string>
+    <string name="source_code_subtitle">Saznaj što je unutra</string>
     <string name="notification_updates_available_desc_1">Dostupna je nova verzija za <xliff:g id="app_one_name">%1$s</xliff:g></string>
     <string name="failed_to_fetch_report">Dohvaćanje izvještaja o privatnosti nije uspjelo</string>
     <string name="shizuku_installer_subtitle">Korištenje API-ja sustava izravno s administratorskim pravima</string>
+    <string name="source_code_title">Izvorni kod</string>
     <string name="made_with_love">Izrađeno sa <xliff:g id="heart_emoji">%1$s</xliff:g> u Indiji</string>
     <string name="manage_account">Upravljaj tvojim računom</string>
     <string name="pref_install_mode_shizuku">Instalacija sa Shizuku</string>
@@ -278,6 +288,7 @@
         <item quantity="few"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> i još <xliff:g id="apps_count">%4$d</xliff:g></item>
         <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> i još <xliff:g id="apps_count">%4$d</xliff:g></item>
     </plurals>
+    <string name="faqs_subtitle">Imaš pitanja? Pronađi odgovore</string>
     <string name="privacy_policy_title">Politika privatnosti</string>
     <string name="notification_channel_export">Obavijest o izvozu aplikacija</string>
     <string name="notification_channel_install">Obavijest o instaliranjima</string>

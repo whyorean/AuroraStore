@@ -127,7 +127,7 @@ fun ErrorPlaceholder(modifier: Modifier = Modifier, error: Throwable? = null, on
         ),
         message = stringResource(
             when {
-                offline -> R.string.error_offline
+                offline -> R.string.offline_banner_title
                 networkError -> R.string.error_connection
                 else -> R.string.error
             }

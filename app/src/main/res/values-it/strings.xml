@@ -48,6 +48,7 @@
     <string name="details_no_ads">Senza annunci</string>
     <string name="details_gsf_dependent">Richiede GSF</string>
     <string name="details_free">Gratuita</string>
+    <string name="details_dev_profile">Profilo sviluppatore</string>
     <string name="details_dependencies">Dipendenze</string>
     <string name="details_beta_delay">L\'iscrizione potrebbe richiedere del tempo, potrai verificarne lo stato più tardi.</string>
     <string name="details_beta_description">Vedrai nuove funzionalità e bug prima che lo faccia il pubblico. Scrivi i tuoi commenti agli sviluppatori per aiutarli a migliorare.</string>
@@ -83,6 +84,8 @@
     <string name="action_cancel">Annulla</string>
     <string name="action_blacklist_add">Aggiungi alla lista nera</string>
     <string name="action_back">Indietro</string>
+    <string name="account_login_using">Accedi usando</string>
+    <string name="account_google">Google</string>
     <string name="account_anonymous">Anonimo</string>
     <string name="about_telegram">Telegram</string>
     <string name="about_paypal_summary">Dona via PayPal</string>
@@ -97,6 +100,7 @@
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
     <string name="about_bhim_summary">Dona via UPI</string>
     <string name="about_bhim">BHIM - UPI</string>
+    <string name="toast_anonymous_restriction">Non disponibile su profili anonimi</string>
     <string name="title_spoof_manager">Gestore simulazione</string>
     <string name="title_account_manager">Profili</string>
     <string name="title_about">Informazioni</string>
@@ -144,9 +148,11 @@
     <string name="filter_review_critical">Critiche</string>
     <string name="filter_review_all">Tutte</string>
     <string name="exodus_view_report">Visualizza rapporto</string>
+    <string name="pref_network_title">Rete</string>
     <string name="pref_ui_no_for_you_desc">Visualizza le pagine «Per te» sulla schermata iniziale</string>
     <string name="pref_ui_no_for_you">Pagine «Per te»</string>
     <string name="pref_ui_layout_tab">Seleziona la scheda predefinita</string>
+    <string name="pref_ui_layout">Disposizione</string>
     <string name="title_manual_download">Scaricamento manuale</string>
     <string name="toast_aas_token_failed">Impossibile generare un token AAS</string>
     <string name="toast_rated_failed">Impossibile inviare la valutazione</string>
@@ -161,6 +167,7 @@
     <string name="download_progress">Download in corso • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
     <string name="onboarding_permission_notifications_desc">Invia notifiche sullo stato delle installazioni</string>
     <string name="session_verifying">Verifica della sessione</string>
+    <string name="title_advanced">Avanzato</string>
     <string name="toast_import_success">Configurazione del dispositivo importata</string>
     <string name="toast_import_failed">Impossibile importare la configurazione del dispositivo</string>
     <string name="requesting_new_session">Richiesta di una nuova sessione</string>
@@ -220,6 +227,9 @@
     <string name="pref_updates_incompatible_desc">Mostra gli aggiornamenti per le app incompatibili o disabilitate che potrebbero non essere installabili.</string>
     <string name="action_home_screen">Aggiungi alla pagina principale</string>
     <string name="manual_download_hint">Inserisci il codice della versione che vuoi scaricare</string>
+    <string name="faqs_subtitle">Domande? Trova le risposte</string>
+    <string name="source_code_title">Codice sorgente</string>
+    <string name="source_code_subtitle">Scopri cosa c\'è dentro</string>
     <string name="privacy_policy_title">Informativa sulla privacy</string>
     <string name="privacy_policy_subtitle">Scopri come Aurora Store utilizza i tuoi dati</string>
     <string name="disclaimer_subtitle">Responsabilità</string>
@@ -235,6 +245,7 @@
     <string name="am_installer_desc">Richiede App Manager, necessita della modalità adb/root per l\'installazione quando l\'ottimizzazione miui è attiva</string>
     <string name="shizuku_installer_subtitle">Uso API di sistema direttamente con i privilegi di adb/root</string>
     <string name="shizuku_installer_desc">Richiede Shizuku o Sui, deve essere configurato e autorizzato</string>
+    <string name="title_more">Altro</string>
     <string name="manage_account">Gestisci il tuo account</string>
     <string name="pref_dispenser_title">Gestisci distributori</string>
     <string name="add_dispenser_title">Aggiungi distributore</string>
@@ -346,6 +357,7 @@
     <string name="microg_installer_subtitle">Richiede l\'installazione dell\'app microG companion</string>
     <string name="microg_installer_desc">Aiuta a bypassare l\'integrità dell\'app (solo installatore)</string>
     <string name="manual_download_version_error">Il codice di versione può contenere solo cifre</string>
+    <string name="force_restart_snack">Riavviare per applicare le modifiche?</string>
     <string name="no_description">Nessuna descrizione disponibile</string>
     <string name="details_more_info">Più info</string>
     <string name="details_more_target_api">Compilato per</string>
@@ -509,6 +521,7 @@
     <string name="action_free_up_space">Libera spazio</string>
     <string name="download_version_unavailable">La versione %1$d non è disponibile per questo dispositivo</string>
     <string name="download_signing_key_rotated">Accedi con un account Google per aggiornare questa app: la sua chiave di firma è cambiata e gli scaricamenti anonimi non possono gestire quello</string>
+    <string name="installer_fallback_session">L\'installatore scelto non è disponibile. L\'installatore predefinito sarà usato invece.</string>
     <string name="installer_provider">%1$s · Servito da %2$s</string>
     <string name="installer_status_aborted">Installazione annullata</string>
     <string name="pref_updates_warn_permissions">Segnala le nuove autorizzazioni negli aggiornamenti delle app</string>

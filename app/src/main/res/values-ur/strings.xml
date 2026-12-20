@@ -11,6 +11,7 @@
     <string name="about_fdroid_summary">ایف ڈروڈ کے ذریعے ارورہ اسٹور حاصل کریں۔</string>
     <string name="about_xda_summary">بات چیت یا تجاویز کے لئے ارورہ اسٹور XDA تھریڈ دیکھیں۔</string>
     <string name="account_anonymous">گمنام</string>
+    <string name="account_google">گوگل</string>
     <string name="action_installing">انسٹال کرنا</string>
     <string name="action_join">شامل ہوں</string>
     <string name="action_later">بعد میں</string>
@@ -31,7 +32,9 @@
     <string name="title_about">کے بارے میں</string>
     <string name="title_account_manager">اکاؤنٹس</string>
     <string name="title_apps">ایپس</string>
+    <string name="title_advanced">ایڈوانسڈ</string>
     <string name="title_manual_download">دستی ڈاؤن لوڈ</string>
+    <string name="toast_anonymous_restriction">گمنام اکاؤنٹس پر دستیاب نہیں</string>
     <string name="search_hint">ایپس اور کھیلوں کی تلاش کریں</string>
     <string name="requesting_new_session">نئے سیشن کی درخواست کرنا</string>
     <string name="failed_to_fetch_report">رازداری کی رپورٹ لانے میں ناکام</string>
@@ -41,6 +44,7 @@
     <string name="app_links_desc">ارورہ اسٹور کو معاون لنکس کھولنے کی اجازت دیں</string>
     <string name="services_installer_subtitle">پس منظر کی تنصیبات کے لئے انسٹالر</string>
     <string name="manual_download_hint">ورژن کوڈ درج کریں جس کی آپ ڈاؤن لوڈ کرنا چاہتے ہیں</string>
+    <string name="faqs_subtitle">سوالات ہیں؟ جوابات تلاش کریں</string>
     <string name="about_aurora_store_subtitle">ارورہ اسٹور کے بارے میں مزید معلومات حاصل کریں</string>
     <string name="pref_dispenser_summary">گمنام لاگ ان کیلئے ٹوکن ڈسپینسروں کو دیکھیں اور ان کا نظم کریں</string>
     <string name="no_dispensers_available">کوئی ڈسپینسر دستیاب نہیں ہے</string>
@@ -58,6 +62,7 @@
     <string name="about_telegram">ٹیلیگرام</string>
     <string name="about_telegram_summary">مباحثوں یا تجاویز کے لئے ارورہ سپورٹ گروپ میں شامل ہوں۔</string>
     <string name="about_xda">ایکس ڈی اے فورمز</string>
+    <string name="account_login_using">استعمال میں لاگ ان کریں</string>
     <string name="action_back">پیچھے</string>
     <string name="about_gitlab_summary">گٹ لیب پر Aurora OSS سے Aurora Store سورس کوڈ حاصل کریں۔</string>
     <string name="action_cancel">منسوخ کریں</string>
@@ -95,6 +100,7 @@
     <string name="details_dependencies">انحصار</string>
     <string name="details_description">تفصیل</string>
     <string name="details_dev_details">ڈویلپر سے رابطہ</string>
+    <string name="details_dev_profile">ڈویلپر پروفائل</string>
     <string name="details_dev_website">ویب سائٹ</string>
     <string name="details_free">مفت</string>
     <string name="details_gsf_dependent">جی ایس ایف کی ضرورت ہے</string>
@@ -174,6 +180,7 @@
     <string name="pref_install_mode_session">سیشن انسٹالر</string>
     <string name="pref_vending_version_title">گوگل پلے ورژن</string>
     <string name="pref_vending_version_device">ڈیفالٹ (ڈیوائس کنفیگ سے)</string>
+    <string name="pref_network_title">نیٹ ورکنگ</string>
     <string name="pref_network_proxy_url">پراکسی یو آر ایل</string>
     <string name="pref_network_proxy_url_message">پراکسی کے ذریعے تمام ڈیٹا کو منتقل کرنے کے لئے ایک درست پراکسی یو آر ایل درج کریں۔</string>
     <string name="pref_ui_title">تخصیص</string>
@@ -243,6 +250,7 @@
     <string name="failed_to_generate_session">سیشن پیدا نہیں کرسکا</string>
     <string name="verifying_new_session">نئے سیشن کی تصدیق کرنا</string>
     <string name="check_connectivity">انٹرنیٹ کنیکٹیویٹی چیک کریں</string>
+    <string name="pref_ui_layout">لے آؤٹ</string>
     <string name="no_apps_available">کوئی ایپس دستیاب نہیں ہے</string>
     <string name="session_installer_subtitle">بنڈل/اسپلٹ APKs کے لئے سیشن پر مبنی انسٹالر</string>
     <string name="session_installer_desc">تجویز کردہ ، ان بلٹ اور تمام Android ورژن کی حمایت کرتا ہے</string>
@@ -255,6 +263,8 @@
     <string name="am_installer_desc">ایپ مینیجر کی ضرورت ہے ، جب MIUI کی اصلاح جاری ہے تو انسٹال کرنے کے لئے ADB/روٹ موڈ کی ضرورت ہے</string>
     <string name="shizuku_installer_subtitle">ADB/جڑ کے مراعات کے ساتھ براہ راست سسٹم APIs کا استعمال</string>
     <string name="shizuku_installer_desc">شیزوکو یا سوئی کی ضرورت ہے ، سیٹ اپ اور اجازت دینے کی ضرورت ہے</string>
+    <string name="source_code_title">ماخذ کوڈ</string>
+    <string name="source_code_subtitle">معلوم کریں کہ اندر کیا ہے</string>
     <string name="privacy_policy_title">رازداری کی پالیسی</string>
     <string name="privacy_policy_subtitle">سیکھیں کہ ارورہ اسٹور آپ کے ڈیٹا کو کس طرح استعمال کرتا ہے</string>
     <string name="disclaimer_subtitle">احتساب اور ذمہ داری</string>
@@ -266,6 +276,7 @@
     <string name="onboarding_title_permissions">اجازتیں</string>
     <string name="pref_dispenser_title">ڈسپینسروں کا انتظام کریں</string>
     <string name="add_dispenser_title">ڈسپنسر شامل کریں</string>
+    <string name="title_more">زیادہ</string>
     <string name="manage_account">اپنے اکاؤنٹ کا نظم کریں</string>
     <string name="pref_clear_device_owner_title">آلہ کا مالک صاف کریں</string>
     <string name="pref_clear_device_owner_summary">آلہ کے مالک ایپ کے طور پر ارورہ اسٹور کو ہٹا دیتا ہے</string>

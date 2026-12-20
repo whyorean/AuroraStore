@@ -55,6 +55,8 @@ import com.aurora.store.R
 import com.aurora.store.compose.composable.ActionItem
 import com.aurora.store.compose.composable.AuroraBottomSheet
 import com.aurora.store.compose.composable.DisclosureRow
+import com.aurora.store.compose.composable.InfoButton
+import com.aurora.store.compose.composable.InfoEntry
 import com.aurora.store.compose.composable.SheetDivider
 import com.aurora.store.compose.composable.VersionChangeText
 import com.aurora.store.compose.composition.LocalMessenger
@@ -136,21 +138,44 @@ fun AppUpdateSheet(
 
         SheetDivider()
 
-        Text(
-            text = stringResource(R.string.update_sheet_stop_header),
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier
-                .padding(
-                    horizontal = dimensionResource(R.dimen.spacing_large),
-                    vertical = dimensionResource(R.dimen.spacing_xsmall)
+        val ignoreVersionLabel = stringResource(R.string.action_ignore_version, update.versionName)
+        Row(
+            modifier = Modifier.padding(start = dimensionResource(R.dimen.spacing_large)),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = stringResource(R.string.update_sheet_stop_header),
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier
+                    .weight(1f)
+                    .semantics { heading() }
+            )
+            InfoButton(
+                title = stringResource(R.string.update_sheet_stop_header),
+                entries = listOfNotNull(
+                    InfoEntry(
+                        title = ignoreVersionLabel,
+                        text = stringResource(R.string.action_ignore_version_desc)
+                    ),
+                    InfoEntry(
+                        title = stringResource(R.string.action_ignore_all),
+                        text = stringResource(R.string.action_ignore_all_desc)
+                    ),
+                    if (isBlacklisted) {
+                        null
+                    } else {
+                        InfoEntry(
+                            title = stringResource(R.string.action_blacklist_add),
+                            text = stringResource(R.string.action_hide_desc)
+                        )
+                    }
                 )
-                .semantics { heading() }
-        )
+            )
+        }
 
         ActionItem(
-            label = stringResource(R.string.action_ignore_version, update.versionName),
-            description = stringResource(R.string.action_ignore_version_desc),
+            label = ignoreVersionLabel,
             onClick = {
                 viewModel.ignoreVersion(update.packageName, update.versionCode)
                 messenger.show(
@@ -167,7 +192,6 @@ fun AppUpdateSheet(
 
         ActionItem(
             label = stringResource(R.string.action_ignore_all),
-            description = stringResource(R.string.action_ignore_all_desc),
             onClick = {
                 viewModel.ignoreAllUpdates(update.packageName)
                 messenger.show(
@@ -201,7 +225,6 @@ fun AppUpdateSheet(
         } else {
             ActionItem(
                 label = stringResource(R.string.action_blacklist_add),
-                description = stringResource(R.string.action_hide_desc),
                 onClick = {
                     if (viewModel.hide(update.packageName)) {
                         messenger.show(

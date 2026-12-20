@@ -458,12 +458,12 @@ fun MainScreen(
                         }
                     }
                     TooltipIconButton(
-                        label = stringResource(R.string.title_account_and_more),
+                        label = stringResource(R.string.title_more),
                         onClick = { showMoreSheet = true }
                     ) {
                         AccountAvatar(
                             authProvider = moreViewModel.authProvider,
-                            contentDescription = stringResource(R.string.title_account_and_more)
+                            contentDescription = stringResource(R.string.title_more)
                         )
                     }
                 }

@@ -43,6 +43,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.aurora.Constants.URL_POLICY
 import com.aurora.extensions.browse
 import com.aurora.store.R
+import com.aurora.store.compose.composable.InfoButton
+import com.aurora.store.compose.composable.InfoEntry
 import com.aurora.store.compose.composable.PreferenceHeader
 import com.aurora.store.compose.composable.SwitchListItem
 import com.aurora.store.compose.composable.TopAppBar
@@ -195,7 +197,22 @@ private fun ScreenContent(
 
     Scaffold(
         snackbarHost = { MessengerHost() },
-        topBar = { TopAppBar(title = stringResource(R.string.title_privacy_security)) }
+        topBar = {
+            TopAppBar(
+                title = stringResource(R.string.title_privacy_security),
+                actions = {
+                    InfoButton(
+                        title = stringResource(R.string.title_privacy_security),
+                        entries = listOf(
+                            InfoEntry(
+                                title = stringResource(R.string.privacy_reports_title),
+                                text = stringResource(R.string.privacy_reports_summary)
+                            )
+                        )
+                    )
+                }
+            )
+        }
     ) { paddingValues ->
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
@@ -229,7 +246,7 @@ private fun ScreenContent(
                 )
             }
 
-            item { PreferenceHeader(title = stringResource(R.string.pref_group_network)) }
+            item { PreferenceHeader(title = stringResource(R.string.pref_network_title)) }
             item {
                 ListItem(
                     modifier = Modifier.clickable { showProxyDialog = true },
@@ -244,7 +261,6 @@ private fun ScreenContent(
             item {
                 SwitchListItem(
                     title = stringResource(R.string.privacy_reports_title),
-                    summary = stringResource(R.string.privacy_reports_summary),
                     checked = privacyReports,
                     onCheckedChange = { setPrivacyReports(it) }
                 )
@@ -284,7 +300,7 @@ private fun ProxyURLDialog(
                         url = it
                         isInvalid = false
                     },
-                    label = { Text(stringResource(R.string.pref_network_proxy_address)) },
+                    label = { Text(stringResource(R.string.pref_network_proxy_url)) },
                     placeholder = { Text(stringResource(R.string.pref_network_proxy_url_hint)) },
                     isError = isInvalid,
                     supportingText = if (isInvalid) {

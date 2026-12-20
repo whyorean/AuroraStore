@@ -6,6 +6,7 @@
     <string name="about_bitcoin_btc">Bitcoin</string>
     <string name="about_libera">Liberapay</string>
     <string name="about_telegram">Telegram</string>
+    <string name="account_google">Google</string>
     <string name="about_bhim">BHIM - UPI</string>
     <string name="about_bitcoin_eth">Ethereum</string>
     <string name="about_gitlab">GitLab</string>
@@ -75,6 +76,7 @@
     <string name="menu_license">Licens</string>
     <string name="menu_terms">Tjenestevilkår</string>
     <string name="pref_install_mode_am">AM-installationsprogram</string>
+    <string name="pref_ui_layout">Layout</string>
     <string name="title_manual_download">Manuel download</string>
     <string name="toast_clipboard_copied">Kopieret til udklipsholder</string>
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
@@ -82,6 +84,7 @@
     <string name="details_contains_ads">Indeholder reklamer</string>
     <string name="details_dependencies">Afhængigheder</string>
     <string name="details_dev_details">Kontakt udvikleren</string>
+    <string name="details_dev_profile">Udviklerprofil</string>
     <string name="details_gsf_dependent">Kræver GSF</string>
     <string name="details_more_about_app">Mere om appen</string>
     <string name="details_no_ads">Ingen reklamer</string>
@@ -114,6 +117,7 @@
     <string name="pref_install_mode_root">Root-installationsprogram</string>
     <string name="pref_install_mode_services">Aurora Services (forældet)</string>
     <string name="pref_install_mode_session">Session-installationsprogram</string>
+    <string name="pref_network_title">Netværk</string>
     <string name="pref_ui_title">Tilpasning</string>
     <string name="pref_ui_layout_tab">Vælg standardfane</string>
     <string name="pref_ui_no_for_you">Til Dig-sider</string>
@@ -125,6 +129,7 @@
     <string name="title_settings">Indstillinger</string>
     <string name="title_spoof_manager">Spoof-administrator</string>
     <string name="title_updates">Opdateringer</string>
+    <string name="toast_anonymous_restriction">Ikke tilgængelig på anonyme konti</string>
     <string name="action_finish">Afslut</string>
     <string name="tab_for_you">Til dig</string>
     <string name="tab_top_grossing">Bedste indtjening</string>
@@ -148,6 +153,7 @@
     <string name="about_xda">XDA-forum</string>
     <string name="about_xda_summary">Se Aurora Store XDA-tråden for diskussioner eller forslag.</string>
     <string name="account_anonymous">Anonym</string>
+    <string name="account_login_using">Log ind med</string>
     <string name="details_paid">Betalt</string>
     <string name="toast_rated_success">Bedømt. Det kan tage noget tid, før det vises.</string>
     <string name="toast_rated_failed">Kunne ikke indsende bedømmelse</string>
@@ -182,6 +188,7 @@
     <string name="onboarding_permission_installer_legacy_desc">Tillad at installere apps fra ukendte kilder</string>
     <string name="pref_updates_incompatible_desc">Vis opdateringer til inkompatible eller deaktiverede apps, som muligvis ikke kan installeres</string>
     <string name="session_verifying">Verificerer session</string>
+    <string name="title_advanced">Avanceret</string>
     <string name="toast_import_failed">Kunne ikke importere enhedskonfiguration</string>
     <string name="toast_import_success">Enhedskonfiguration importeret</string>
     <string name="toast_proxy_invalid">Ugyldig proxy-URL. Tjek formatet!</string>
@@ -198,6 +205,7 @@
     <string name="failed_to_generate_session">Kunne ikke generere session</string>
     <string name="pref_clear_device_owner_title">Ryd enhedens ejer</string>
     <string name="session_installer_desc">Anbefalet. Indbygget og understøtter alle Android-versioner</string>
+    <string name="source_code_title">Kildekode</string>
     <string name="privacy_policy_subtitle">Lær, hvordan Aurora Store bruger dine data</string>
     <string name="about_aurora_store_title">Om Aurora Store</string>
     <string name="about_aurora_store_subtitle">Lær mere om Aurora Store</string>
@@ -209,6 +217,7 @@
     <string name="check_updates">Søg efter opdateringer</string>
     <string name="access_denied_using_vpn">Adgang nægtet! Bruger du VPN eller Tor?</string>
     <string name="bad_request">Intern fejl! Prøv venligst igen senere</string>
+    <string name="title_more">Mere</string>
     <string name="manage_account">Administrer din konto</string>
     <string name="toast_fav_import_failed">Kunne ikke importere favoritter!</string>
     <string name="toast_fav_export_failed">Kunne ikke eksportere favoritter!</string>
@@ -220,6 +229,7 @@
     <string name="details_no_favourites">Ingen favoritapps fundet</string>
     <string name="manual_download_hint">Indtast den versionskode, du vil hente</string>
     <string name="pref_install_mode_shizuku">Shizuku-installationsprogram</string>
+    <string name="faqs_subtitle">Har du spørgsmål? Find ud af svarene</string>
     <string name="server_maintenance">Serveren er nede grundet vedligeholdelse</string>
     <string name="menu">Menu</string>
     <string name="error">En fejl opstod!</string>
@@ -230,6 +240,7 @@
     <string name="pref_vending_version_title">Google Play-version</string>
     <string name="title_favourites_manager">Favoritapps</string>
     <string name="shizuku_installer_desc">Kræver Shizuku eller Sui; skal opsættes og have tilladelse</string>
+    <string name="source_code_subtitle">Find ud af, hvad der er indeni</string>
     <string name="native_installer_desc">Bedst egnet til enheder under Android 4.4</string>
     <string name="search_hint">Søg efter apps og spil</string>
     <string name="app_links_title">App-links</string>

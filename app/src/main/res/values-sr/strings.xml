@@ -2,6 +2,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="action_clear">Очисти</string>
     <string name="toast_clipboard_copied">Копирано у привремену меморију</string>
+    <string name="toast_anonymous_restriction">Није доступно на анонимним налозима</string>
     <string name="title_updates">Ажурирања</string>
     <string name="title_spoof_manager">Менаџер лажне верзије</string>
     <string name="title_settings">Подешавања</string>
@@ -88,6 +89,7 @@
     <string name="details_gsf_dependent">Захтева GSF</string>
     <string name="details_free">Бесплатно</string>
     <string name="details_dev_website">Веб-сајт</string>
+    <string name="details_dev_profile">Профил програмера</string>
     <string name="details_dev_email">Е-пошта</string>
     <string name="details_dev_details">Контакт подаци програмера</string>
     <string name="details_dev_address">Адреса</string>
@@ -127,6 +129,8 @@
     <string name="action_cancel">Откажи</string>
     <string name="action_blacklist_add">Додај на црну листу</string>
     <string name="action_back">Назад</string>
+    <string name="account_login_using">Пријавите се користећи</string>
+    <string name="account_google">Google</string>
     <string name="account_anonymous">Анонимно</string>
     <string name="about_xda_summary">Погледајте Aurora Store XDA форум за дискусије или предлоге.</string>
     <string name="about_xda">XDA форум</string>
@@ -150,7 +154,9 @@
     <string name="title_manual_download">Ручно преузимање</string>
     <string name="pref_ui_no_for_you_desc">Прикажите странице за вас на почетном екрану</string>
     <string name="pref_ui_no_for_you">Странице за вас</string>
+    <string name="pref_ui_layout">Распоред</string>
     <string name="pref_ui_layout_tab">Избор подразумеване картице</string>
+    <string name="pref_network_title">Умрежавање</string>
     <string name="toast_export_failed">Није могуће извести конфигурацију уређаја</string>
     <string name="toast_export_success">Конфигурација уређаја је извезена</string>
     <string name="session_init">Припремање ствари…</string>
@@ -176,6 +182,7 @@
     <string name="onboarding_permission_notifications">Обавештења</string>
     <string name="onboarding_permission_notifications_desc">Слање обавештења о статусу инсталације</string>
     <string name="session_verifying">Верификација сесије</string>
+    <string name="title_advanced">Напредно</string>
     <string name="toast_import_success">Конфигурација уређаја је увезена</string>
     <string name="app_updater_service_notif_text">Омогућава преузимање апликација у позадини</string>
     <string name="app_updater_service_notif_title">Преузимање апликација у позадини</string>
@@ -253,6 +260,8 @@
     <string name="pref_updates_incompatible">Прикажи ажурирања која можда неће успети</string>
     <string name="pref_updates_incompatible_desc">Прикажите ажурирања за некомпатибилне или онемогућене апликације које можда неће бити успешно инсталиране</string>
     <string name="action_home_screen">Додај на почетни екран</string>
+    <string name="faqs_subtitle">Имате питања? Сазнајте одговоре</string>
+    <string name="source_code_title">Изворни кôд</string>
     <string name="session_installer_desc">Препоручено, уграђено и подржава све Android верзије</string>
     <string name="services_installer_desc">Захтева да се Aurora услуге инсталирају као привилегована системска апликација</string>
     <string name="root_installer_desc">Захтева привилегије root/суперкорисника, подржава све Android верзије.</string>
@@ -267,8 +276,10 @@
     <string name="shizuku_installer_desc">Захтева Shizuku или Sui, потребно је подесити и дати дозволу</string>
     <string name="manual_download_hint">Унесите кôд верзије коју желите да преузмете</string>
     <string name="disclaimer_subtitle">Одговорност</string>
+    <string name="source_code_subtitle">Сазнајте шта је унутра</string>
     <string name="privacy_policy_title">Политика приватности</string>
     <string name="privacy_policy_subtitle">Сазнајте како Aurora Store користи ваше податке</string>
+    <string name="title_more">Више</string>
     <string name="manage_account">Управљајте својим налогом</string>
     <string name="pref_clear_device_owner_title">Уклањање власника уређаја</string>
     <string name="pref_clear_device_owner_desc">Ово ће опозвати дозволу програма за инсталацију „Сесија“ да тихо инсталира апликацију. Наставити с уклањањем власништва над уређајем?</string>
@@ -387,6 +398,7 @@
     <string name="pref_install_mode_microg">MicroG Програм за инсталацију</string>
     <string name="microg_installer_subtitle">MicroG Companion је неопходан за инсталацију ове апликације</string>
     <string name="microg_installer_desc">Помаже Вам да заобиђете проверу App Integrity (само у програму за инсталацију)</string>
+    <string name="force_restart_snack">Поновно покренути ради примењивања нових подешавања?</string>
     <string name="preparing_to_install">Припрема се за инсталацију</string>
     <string name="loading">Учитавање у току</string>
     <string name="account_set_default">Постави као подразумевано</string>

@@ -2,6 +2,8 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="details_dev_website">ウェブサイト</string>
     <string name="details_dev_email">電子メール</string>
+    <string name="account_login_using">次の方法でログイン</string>
+    <string name="account_google">Google</string>
     <string name="account_anonymous">匿名</string>
     <string name="about_xda_summary">Aurora Store の XDA スレッドを見て、議論や提案をしましょう。</string>
     <string name="about_xda">XDA Forums</string>
@@ -72,6 +74,7 @@
     <string name="details_more_about_app">アプリについて</string>
     <string name="details_gsf_dependent">GSF が必要</string>
     <string name="details_free">無料</string>
+    <string name="details_dev_profile">開発者情報</string>
     <string name="details_dev_details">開発者連絡先</string>
     <string name="details_dev_address">住所</string>
     <string name="details_description">概要</string>
@@ -114,6 +117,7 @@
     <string name="title_device">デバイス</string>
     <string name="onboarding_permission_esa_desc">大容量アプリやゲームの APK 拡張ファイル (OBB) を保存します。</string>
     <string name="toast_clipboard_copied">クリップボードにコピーしました</string>
+    <string name="toast_anonymous_restriction">匿名アカウントでは使用できません</string>
     <string name="title_updates">更新</string>
     <string name="title_spoof_manager">偽装マネージャー</string>
     <string name="title_settings">設定</string>
@@ -144,10 +148,12 @@
     <string name="pref_install_delete_summary">ダウンロードしたAPKをインストール後すぐに削除</string>
     <string name="onboarding_permission_installer_desc">Aurora Store からのアプリのインストールを許可</string>
     <string name="onboarding_permission_installer">インストーラー権限</string>
+    <string name="pref_network_title">ネットワーク</string>
     <string name="title_manual_download">手動ダウンロード</string>
     <string name="pref_ui_no_for_you_desc">ホーム画面におすすめページを表示する</string>
     <string name="pref_ui_no_for_you">おすすめページ</string>
     <string name="pref_ui_layout_tab">デフォルトタブを設定</string>
+    <string name="pref_ui_layout">レイアウト</string>
     <string name="toast_aas_token_failed">AASトークンを生成できませんでした</string>
     <string name="toast_rated_failed">評価に失敗しました</string>
     <string name="toast_rated_success">評価完了、表示まで時間がかかる場合があります</string>
@@ -168,6 +174,7 @@
     <string name="onboarding_permission_notifications_desc">インストール状況の通知を送る</string>
     <string name="session_init">準備中…</string>
     <string name="session_verifying">セッションを認証中</string>
+    <string name="title_advanced">高度な設定</string>
     <string name="session_good">すべて順調。</string>
     <string name="error">エラーが発生しました！</string>
     <string name="menu">メニュー</string>
@@ -220,6 +227,9 @@
     <string name="pref_clear_device_owner_summary">Aurora Store を端末所有者から解除します</string>
     <string name="pref_clear_device_owner_desc">これにより、アプリをサイレントインストールするための権限が取り消されます。端末所有者の解除を続行しますか？</string>
     <string name="manual_download_hint">ダウンロードしたいバージョンコードを入力</string>
+    <string name="faqs_subtitle">質問がありますか？回答を探してください</string>
+    <string name="source_code_title">ソースコード</string>
+    <string name="source_code_subtitle">中身を確認</string>
     <string name="privacy_policy_title">プライバシーポリシー</string>
     <string name="privacy_policy_subtitle">Aurora Store がデータをどのように使用するかを知る</string>
     <string name="disclaimer_subtitle">免責事項</string>
@@ -239,6 +249,7 @@
     <string name="dhizuku_installer_desc">Dhizuku がデバイス所有者として設定され、権限が付与されている必要があります。インストール元は Dhizuku として記録されます</string>
     <string name="download_clear_finished">完了したら削除</string>
     <string name="action_home_screen">ホーム画面に追加</string>
+    <string name="title_more">更に</string>
     <string name="manage_account">アカウントを管理</string>
     <string name="about_wiki_title">Wiki</string>
     <string name="pref_dispenser_title">ディスペンサーの管理</string>
@@ -318,6 +329,7 @@
     <string name="manual_download_version_error">バージョンコードは数字のみが利用できます</string>
     <string name="toast_black_import_failed">ブラックリストのインポートに失敗しました!</string>
     <string name="toast_black_export_failed">ブラックリストのエクスポートに失敗しました!</string>
+    <string name="force_restart_snack">変更を適用するために再起動しますか?</string>
     <string name="status_verifying">検証中</string>
     <string name="authentication_required_unarchive">アプリのアーカイブを解除するためにはGoogle Play アカウントにログインしてください!</string>
     <string name="default_spoof">デフォルト</string>

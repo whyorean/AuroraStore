@@ -38,6 +38,8 @@
     <string name="action_cancel">Mégse</string>
     <string name="action_blacklist_add">Hozzáadás a tiltólistához</string>
     <string name="action_back">Vissza</string>
+    <string name="account_login_using">Bejelentkezés ezzel</string>
+    <string name="account_google">Google</string>
     <string name="account_anonymous">Anonim</string>
     <string name="about_xda_summary">Tekintse meg az Aurora Store XDA-fórumát megbeszélésekhez vagy javaslatokhoz.</string>
     <string name="about_xda">XDA-fórum</string>
@@ -108,8 +110,10 @@
     <string name="details_gsf_dependent">GSF szükséges</string>
     <string name="details_free">Ingyenes</string>
     <string name="details_dev_website">Weboldal</string>
+    <string name="details_dev_profile">Fejlesztői profil</string>
     <string name="pref_install_mode_session">Session-telepítő</string>
     <string name="toast_clipboard_copied">Vágólapra másolva</string>
+    <string name="toast_anonymous_restriction">Névtelen fiókoknál nem elérhető</string>
     <string name="title_updates">Frissítések</string>
     <string name="title_spoof_manager">Álcakezelő</string>
     <string name="title_settings">Beállítások</string>
@@ -133,6 +137,7 @@
     <string name="tab_categories">Kategóriák</string>
     <string name="purchase_no_file">Fájlok lekérése sikertelen</string>
     <string name="pref_ui_title">Testreszabás</string>
+    <string name="pref_network_title">Hálózat</string>
     <string name="pref_install_mode_services">Aurora-szolgáltatások (elavult)</string>
     <string name="pref_install_mode_root">Root-telepítő</string>
     <string name="pref_install_mode_native">Natív telepítő (elavult)</string>
@@ -147,6 +152,7 @@
     <string name="pref_ui_no_for_you_desc">„Ajánlott” oldal megjelenítése a kezdőlapon</string>
     <string name="pref_ui_no_for_you">Ajánlott oldalak</string>
     <string name="pref_ui_layout_tab">Alapértelmezett lap kiválasztása</string>
+    <string name="pref_ui_layout">Elrendezés</string>
     <string name="title_manual_download">Kézi letöltés</string>
     <string name="toast_aas_token_failed">Az AAS token létrehozása sikertelen</string>
     <string name="toast_rated_failed">Az értékelés elküldése sikertelen</string>
@@ -167,6 +173,7 @@
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> és <xliff:g id="app_three_name">%3$s</xliff:g></string>
     <string name="session_init">Előkészítés…</string>
     <string name="session_verifying">Munkamenet hitelesítése</string>
+    <string name="title_advanced">Haladó</string>
     <string name="toast_import_success">Eszközbeállítások importálva</string>
     <string name="menu">Menü</string>
     <plurals name="notification_updates_available">
@@ -217,6 +224,9 @@
     <string name="pref_updates_incompatible">Sikertelen frissítések megjelenítése</string>
     <string name="pref_updates_incompatible_desc">Megjeleníti a nem kompatibilis vagy letiltott alkalmazások frissítéseit, amelyek telepítése sikertelen lehet.</string>
     <string name="action_home_screen">Főképernyőhöz adás</string>
+    <string name="faqs_subtitle">Kérdései vannak? Itt találja a válaszokat</string>
+    <string name="source_code_title">Forráskód</string>
+    <string name="source_code_subtitle">Tudja meg, mi van belül</string>
     <string name="privacy_policy_title">Adatvédelmi irányelvek</string>
     <string name="privacy_policy_subtitle">Ismerje meg, hogyan használja az Aurora Store az adatait</string>
     <string name="session_installer_subtitle">Munkamenet-alapú telepítő a kötegelt/felosztott APK-khoz</string>
@@ -235,6 +245,7 @@
     <string name="am_installer_desc">App Manager szükséges, adb/root mód szükséges a telepítéshez, ha a miui optimalizálás be van kapcsolva</string>
     <string name="about_wiki_title">Wiki</string>
     <string name="session_login">Jelentkezzen be a Google Play-fiókjába</string>
+    <string name="title_more">Több</string>
     <string name="manage_account">Fiók kezelése</string>
     <string name="about_aurora_store_title">Az Aurora Store névjegye</string>
     <string name="pref_clear_device_owner_summary">Eltávolítja az Aurora Store-t az eszköztulajdonosi rangból</string>
@@ -353,6 +364,7 @@
     <string name="microg_installer_subtitle">A microG kiegészítő alkalmazás telepítése szükséges</string>
     <string name="microg_installer_desc">Segít megkerülni az App Integrity (csak telepítő) ellenőrzést</string>
     <string name="loading">Betöltés folyamatban</string>
+    <string name="force_restart_snack">Újraindítás a változtatások alkalmazásához?</string>
     <string name="preparing_to_download">Felkészülés a letöltésre</string>
     <string name="verifying_downloads">Letöltések ellenőrzése</string>
     <string name="action_retry">Újrapróbálkozás</string>
@@ -408,6 +420,7 @@
     <string name="installed_filter_all">Összes</string>
     <string name="installed_updated_at">Frissítve: <xliff:g id="when">%1$s</xliff:g></string>
     <string name="download_failed_storage">Nincs elég tárhely az alkalmazás letöltéséhez</string>
+    <string name="installer_fallback_session">A kiválasztott telepítő nem érhető el, helyette az alapértelmezett telepítő lesz használva.</string>
     <string name="app_lock_title">Alkalmazás zárolása</string>
     <string name="app_lock_summary">Az Aurora Store megnyitásához biometrikus vagy képernyőzáras hitelesítés szükséges.</string>
     <string name="app_lock_no_credential">Először állítson be egy képernyőzárat (PIN-kód, minta, jelszó vagy biometrikus) az eszközén.</string>

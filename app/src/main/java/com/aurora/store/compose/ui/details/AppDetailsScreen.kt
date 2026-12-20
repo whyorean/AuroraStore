@@ -893,7 +893,7 @@ private fun ScreenContentApp(
                             if (isAnonymous) {
                                 NeedsGoogleAccount(
                                     title = stringResource(R.string.details_your_review),
-                                    reason = stringResource(R.string.details_review_needs_account),
+                                    reason = stringResource(R.string.toast_anonymous_restriction),
                                     onSignIn = { onNavigateTo(Destination.Accounts) }
                                 )
                             } else {
@@ -913,7 +913,7 @@ private fun ScreenContentApp(
                             if (isAnonymous) {
                                 NeedsGoogleAccount(
                                     title = stringResource(R.string.details_beta),
-                                    reason = stringResource(R.string.details_beta_needs_account),
+                                    reason = stringResource(R.string.toast_anonymous_restriction),
                                     onSignIn = { onNavigateTo(Destination.Accounts) }
                                 )
                             } else {

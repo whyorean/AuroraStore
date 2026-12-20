@@ -49,6 +49,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.store.R
 import com.aurora.store.compose.composable.ContainedLoadingIndicator
+import com.aurora.store.compose.composable.InfoButton
+import com.aurora.store.compose.composable.InfoEntry
 import com.aurora.store.compose.composable.PreferenceHeader
 import com.aurora.store.compose.composable.SwitchListItem
 import com.aurora.store.compose.composable.TopAppBar
@@ -82,7 +84,7 @@ private fun ScreenContent(
 ) {
     val context = LocalContext.current
     val messenger = LocalMessenger.current
-    val checkingLabel = stringResource(R.string.updates_checking)
+    val checkingLabel = stringResource(R.string.checking_updates)
 
     var auroraOnly by remember {
         mutableStateOf(Preferences.getBoolean(context, PREFERENCE_FILTER_AURORA_ONLY))
@@ -149,7 +151,30 @@ private fun ScreenContent(
     }
 
     Scaffold(
-        topBar = { TopAppBar(title = stringResource(R.string.pref_source_filters_title)) }
+        topBar = {
+            TopAppBar(
+                title = stringResource(R.string.pref_source_filters_title),
+                actions = {
+                    InfoButton(
+                        title = stringResource(R.string.pref_source_filters_title),
+                        entries = listOf(
+                            InfoEntry(
+                                title = stringResource(R.string.source_filters_any),
+                                text = stringResource(R.string.source_filters_any_desc)
+                            ),
+                            InfoEntry(
+                                title = stringResource(R.string.source_filters_aurora_only),
+                                text = stringResource(R.string.source_filters_aurora_only_desc)
+                            ),
+                            InfoEntry(
+                                title = stringResource(R.string.about_fdroid),
+                                text = stringResource(R.string.source_filters_fdroid_desc)
+                            )
+                        )
+                    )
+                }
+            )
+        }
     ) { paddingValues ->
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
@@ -160,7 +185,6 @@ private fun ScreenContent(
                 Column(modifier = Modifier.selectableGroup()) {
                     SourceChoice(
                         title = stringResource(R.string.source_filters_any),
-                        summary = stringResource(R.string.source_filters_any_desc),
                         selected = !auroraOnly,
                         onSelect = {
                             auroraOnly = false
@@ -170,7 +194,6 @@ private fun ScreenContent(
                     )
                     SourceChoice(
                         title = stringResource(R.string.source_filters_aurora_only),
-                        summary = stringResource(R.string.source_filters_aurora_only_desc),
                         selected = auroraOnly,
                         onSelect = {
                             auroraOnly = true
@@ -198,8 +221,7 @@ private fun ScreenContent(
             }
             item {
                 SwitchListItem(
-                    title = stringResource(R.string.source_filters_fdroid),
-                    summary = stringResource(R.string.source_filters_fdroid_desc),
+                    title = stringResource(R.string.about_fdroid),
                     checked = skipFDroid,
                     enabled = !auroraOnly,
                     onCheckedChange = { checked ->
@@ -255,7 +277,7 @@ private fun ScreenContent(
 }
 
 @Composable
-private fun SourceChoice(title: String, summary: String, selected: Boolean, onSelect: () -> Unit) {
+private fun SourceChoice(title: String, selected: Boolean, onSelect: () -> Unit) {
     ListItem(
         modifier = Modifier.selectable(
             selected = selected,
@@ -263,8 +285,7 @@ private fun SourceChoice(title: String, summary: String, selected: Boolean, onSe
             onClick = onSelect
         ),
         leadingContent = { RadioButton(selected = selected, onClick = null) },
-        headlineContent = { Text(text = title) },
-        supportingContent = { Text(text = summary) }
+        headlineContent = { Text(text = title) }
     )
 }
 

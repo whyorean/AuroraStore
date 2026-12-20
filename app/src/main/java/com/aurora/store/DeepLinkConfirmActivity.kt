@@ -122,7 +122,7 @@ class DeepLinkConfirmActivity : FragmentActivity() {
         is Screen.PublisherProfile ->
             DeepLinkTarget(title = getString(R.string.confirm_deeplink_developer, publisherId))
         is Screen.Search ->
-            DeepLinkTarget(title = getString(R.string.confirm_deeplink_search, query))
+            DeepLinkTarget(title = getString(R.string.search_for, query))
         else -> DeepLinkTarget(title = "")
     }
 

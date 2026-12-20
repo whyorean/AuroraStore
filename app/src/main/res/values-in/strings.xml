@@ -25,6 +25,7 @@
     <string name="action_granted">Diizinkan</string>
     <string name="action_finish">Selesai</string>
     <string name="action_filter_rating">Penilaian</string>
+    <string name="account_google">Google</string>
     <string name="account_anonymous">Anonim</string>
     <string name="about_xda_summary">Lihat utas Aurora Store XDA untuk diskusi atau saran.</string>
     <string name="about_xda">Forum XDA</string>
@@ -32,6 +33,7 @@
     <string name="about_bitcoin_eth">Ethereum</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
     <string name="about_bitcoin_bch">Bitcoin Tunai</string>
+    <string name="account_login_using">Masuk menggunakan</string>
     <string name="about_libera_summary">Jadilah patron di Liberapay</string>
     <string name="details_beta">Program beta</string>
     <string name="action_whitelist">Daftar Putih</string>
@@ -48,6 +50,7 @@
     <string name="action_next">Berikutnya</string>
     <string name="action_grant">Izinkan</string>
     <string name="toast_clipboard_copied">Disalin ke papan klip</string>
+    <string name="toast_anonymous_restriction">Tidak tersedia di akun anonim</string>
     <string name="title_blacklist_manager">Pengelola daftar hitam</string>
     <string name="title_apps_games">Aplikasi &amp; permainan saya</string>
     <string name="title_apps">Aplikasi</string>
@@ -118,6 +121,7 @@
     <string name="details_more_about_app">Selengkapnya tentang aplikasi</string>
     <string name="details_gsf_dependent">Memerlukan GSF</string>
     <string name="details_free">Gratis</string>
+    <string name="details_dev_profile">Profil pengembang</string>
     <string name="details_dev_details">Kontak pengembang</string>
     <string name="details_dev_address">Alamat</string>
     <string name="details_description">Deskripsi</string>
@@ -138,7 +142,9 @@
     <string name="pref_ui_no_for_you_desc">Tampilkan halaman Untuk Anda di layar beranda</string>
     <string name="pref_ui_no_for_you">Halaman Untuk Anda</string>
     <string name="pref_ui_layout_tab">Pilih tab bawaan</string>
+    <string name="pref_ui_layout">Tata letak</string>
     <string name="pref_ui_title">Kostumisasi</string>
+    <string name="pref_network_title">Jaringan</string>
     <string name="pref_install_mode_session">Pemasang sesi</string>
     <string name="pref_install_mode_services">Layanan Aurora (Tidak digunakan lagi)</string>
     <string name="pref_install_mode_root">Pemasang root</string>
@@ -170,6 +176,7 @@
     <string name="download_eta_sec">%1$dd tersisa</string>
     <string name="download_progress">Mengunduh • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
     <string name="session_init">Menyiapkan segala sesuatu…</string>
+    <string name="title_advanced">Lanjutan</string>
     <string name="pref_install_mode_shizuku">Pemasang Shizuku</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> dan <xliff:g id="app_two_name">%2$s</xliff:g></string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> dan <xliff:g id="app_three_name">%3$s</xliff:g></string>
@@ -210,6 +217,7 @@
     <string name="pref_updates_auto_off">Jangan perbarui otomatis aplikasi</string>
     <string name="pref_updates_auto_notify">Periksa &amp; beri tahu apabila tersedia pembaruan</string>
     <string name="pref_updates_auto_install">Periksa &amp; pasang pembaruan yang tersedia secara otomatis</string>
+    <string name="title_more">Selengkapnya</string>
     <string name="about_wiki_summary">Temukan jawaban atas pertanyaan yang sering diajukan (F.A.Q.), langkah-langkah pemecahan masalah dan lainnya</string>
     <string name="about_wiki_title">Wiki</string>
     <string name="download_clear_finished">Hapus yang sudah selesai</string>
@@ -225,6 +233,9 @@
     <string name="add">Tambah</string>
     <string name="pref_updates_incompatible_desc">Tampilkan pembaruan untuk aplikasi yang tidak kompatibel atau aplikasi yang dinonaktifkan yang mungkin gagal terpasang.</string>
     <string name="manual_download_hint">Masukkan kode versi yang ingin Anda unduh</string>
+    <string name="source_code_title">Kode sumber</string>
+    <string name="source_code_subtitle">Cari tahu apa yang ada di dalamnya</string>
+    <string name="faqs_subtitle">Ada pertanyaan? Temukan jawabannya</string>
     <string name="privacy_policy_title">Kebijakan privasi</string>
     <string name="privacy_policy_subtitle">Pelajari bagaimana Aurora Store menggunakan data Anda</string>
     <string name="disclaimer_subtitle">Akuntabilitas dan tanggung jawab</string>
@@ -349,6 +360,7 @@
     <string name="microg_installer_subtitle">Membutuhkan aplikasi pendamping microG untuk dipasang</string>
     <string name="microg_installer_desc">Membantu Anda melewati pemeriksaan Integritas Aplikasi (hanya untuk pemasang)</string>
     <string name="loading">Pemuatan sedang berlangsung</string>
+    <string name="force_restart_snack">Mulai ulang untuk menerapkan perubahan?</string>
     <string name="action_retry">Coba lagi</string>
     <string name="action_view_on_play">Lihat di Play Store</string>
     <string name="microg_removed_auth_warning">microG sudah tidak terpasang lagi. Jalankan pengaturan ulang agar semuanya tetap berjalan lancar.</string>
@@ -411,6 +423,7 @@
     <string name="details_review_delete_message">Rating dan ulasan Anda akan dihapus dari Google Play.</string>
     <string name="details_your_review">Ulasan Anda</string>
     <string name="download_failed_storage">Ruang penyimpanan tidak cukup untuk mengunduh aplikasi ini</string>
+    <string name="installer_fallback_session">Penginstal yang dipilih tidak tersedia, menggunakan penginstal default sebagai gantinya.</string>
     <string name="app_lock_title">Kunci aplikasi</string>
     <string name="app_lock_summary">Wajibkan autentikasi biometrik atau kunci layar untuk membuka Aurora Store.</string>
     <string name="app_lock_no_credential">Siapkan kunci layar (PIN, pola, sandi, atau biometrik) di perangkat Anda terlebih dahulu.</string>

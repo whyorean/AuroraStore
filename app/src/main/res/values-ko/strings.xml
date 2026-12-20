@@ -20,6 +20,7 @@
     <string name="about_paypal_summary">PayPal로 후원</string>
     <string name="about_telegram_summary">Aurora 지원 그룹에 가입해 토의 및 제안하세요.</string>
     <string name="account_anonymous">익명</string>
+    <string name="account_google">구글</string>
     <string name="action_blacklist_add">블랙리스트에 추가</string>
     <string name="action_open">열기</string>
     <string name="action_whitelist">화이트리스트</string>
@@ -27,6 +28,7 @@
     <string name="about_xda_summary">토의나 제안 사항은 Aurora Store XDA 스레드를 참조하세요.</string>
     <string name="about_xda">XDA 포럼</string>
     <string name="action_cancel">취소</string>
+    <string name="account_login_using">로그인 방식</string>
     <string name="action_clear">지우기</string>
     <string name="action_close">닫기</string>
     <string name="action_export">내보내기</string>
@@ -59,6 +61,7 @@
     <string name="details_contains_ads">광고 포함</string>
     <string name="details_dependencies">종속성</string>
     <string name="details_dev_details">개발자 연락처</string>
+    <string name="details_dev_profile">개발자 프로필</string>
     <string name="details_free">무료</string>
     <string name="details_gsf_dependent">GSF 필요</string>
     <string name="details_more_about_app">앱 추가 정보</string>
@@ -135,6 +138,7 @@
     <string name="pref_install_mode_session">세션 설치 프로그램</string>
     <string name="pref_vending_version_title">Google Play 버전</string>
     <string name="pref_network_proxy_url">프록시 URL</string>
+    <string name="pref_network_title">네트워킹</string>
     <string name="pref_ui_title">사용자화</string>
     <string name="pref_ui_no_for_you">맞춤 추천 페이지</string>
     <string name="pref_vending_version_device">기본값(장치 구성에서)</string>
@@ -162,6 +166,7 @@
     <string name="title_installation">설치</string>
     <string name="title_updates">업데이트</string>
     <string name="title_manual_download">수동 다운로드</string>
+    <string name="toast_anonymous_restriction">익명 계정에서 사용 불가</string>
     <string name="toast_clipboard_copied">클립보드에 복사</string>
     <string name="app_updater_service_notif_text">백그라운드 앱 다운로드 활성화</string>
     <string name="error">오류가 발생했습니다!</string>
@@ -195,6 +200,8 @@
     <string name="failed_to_generate_session">세션 생성 불가</string>
     <string name="title_installed">설치됨</string>
     <string name="title_spoof_manager">스푸핑 관리자</string>
+    <string name="title_advanced">고급</string>
+    <string name="pref_ui_layout">레이아웃</string>
     <string name="pref_ui_layout_tab">기본 탭 선택</string>
     <string name="tab_categories">카테고리</string>
     <string name="notification_updates_available_desc_1">새로운 버전의 <xliff:g id="app_one_name">%1$s</xliff:g> 가 대기 중</string>
@@ -212,6 +219,9 @@
     <string name="toast_rated_success">평가 제출 완료 (표시에는 시간이 걸릴 수 있음)</string>
     <string name="toast_import_success">장치 구성 가져오기</string>
     <string name="toast_proxy_invalid">프록시 URL이 잘못되었습니다. 형식을 확인하세요!</string>
+    <string name="faqs_subtitle">문제가 있습니까? 답을 찾으십시오</string>
+    <string name="source_code_title">소스 코드</string>
+    <string name="source_code_subtitle">내부 구조 알아보기</string>
     <string name="disclaimer_subtitle">책임과 의무</string>
     <string name="app_updater_service_notif_title">백그라운드 앱 다운로드</string>
     <string name="toast_import_failed">장치 구성을 가져올 수 없습니다</string>
@@ -231,6 +241,7 @@
     <string name="privacy_policy_title">개인정보 취급방침</string>
     <string name="privacy_policy_subtitle">Aurora Store에서 데이터를 사용하는 방법 알아보기</string>
     <string name="native_installer_desc">Android 4.4 이하를 실행하는 장치에 가장 적합합니다</string>
+    <string name="title_more">더 보기</string>
     <string name="manage_account">계정 관리</string>
     <string name="pref_clear_device_owner_title">장치 소유자 삭제</string>
     <string name="pref_clear_device_owner_summary">장치 소유자 앱에서 Aurora Store를 제거</string>
@@ -309,6 +320,7 @@
     <string name="microg_installer_subtitle">microG 컴패니언 앱 설치 필요</string>
     <string name="microg_installer_desc">앱 무결성(설치 프로그램) 확인 우회 지원</string>
     <string name="manual_download_version_error">버전 코드에는 숫자만 입력 가능</string>
+    <string name="force_restart_snack">변경 사항을 적용하기 위해 재시작 할까요?</string>
     <string name="no_description">설명 없음</string>
     <plurals name="permissions_requested">
         <item quantity="other">권한 <xliff:g id="number_of_permissions">%1$d</xliff:g>개</item>
@@ -448,6 +460,7 @@
     <string name="source_filters_add">설치 프로그램 추가</string>
     <string name="source_filters_add_dialog_hint">패키지 이름 입력</string>
     <string name="source_filters_remove">설치 프로그램 제거</string>
+    <string name="installer_fallback_session">선택한 설치 프로그램을 사용할 수 없어, 대신 기본 설치 프로그램을 사용합니다.</string>
     <string name="updates_approval_header">업데이트에 승인 필요</string>
     <string name="updates_approval_desc">Aurora에서 설치한 앱이 아닙니다. 업데이트하면 앱 업데이트 권한을 이전하는 알림을 받게 됩니다.</string>
     <string name="install_favourites_warning">각 앱마다 별도의 설치 화면이 표시될 수 있습니다.</string>

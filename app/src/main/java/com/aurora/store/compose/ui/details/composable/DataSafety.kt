@@ -63,11 +63,11 @@ fun DataSafety(report: DataSafetyReport, privacyPolicyUrl: String) {
     if (policyUrl.isNotBlank()) {
         Info(
             painter = painterResource(R.drawable.ic_disclaimer),
-            title = AnnotatedString(stringResource(R.string.details_privacy_policy)),
+            title = AnnotatedString(stringResource(R.string.privacy_policy_title)),
             description = AnnotatedString(text = policyUrl),
             descriptionColor = MaterialTheme.colorScheme.primary,
             trailing = { ExternalLinkIcon() },
-            onClickLabel = stringResource(R.string.action_open_in_browser),
+            onClickLabel = stringResource(R.string.action_open),
             onClick = { context.browse(policyUrl) }
         )
     }

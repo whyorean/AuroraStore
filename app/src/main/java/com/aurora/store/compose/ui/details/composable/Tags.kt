@@ -57,10 +57,10 @@ fun Tags(app: App) {
     val averageRating = remember(app, locale) { app.averageRating(locale) }
     val reviews = reviewsLabel(app.rating)
     val ratingLabel = averageRating?.let { average ->
-        reviews?.let { stringResource(R.string.details_rating_chip, average, it) } ?: average
+        reviews?.let { stringResource(R.string.pref_summary_joined, average, it) } ?: average
     }
     val ratingDescription = averageRating?.let { average ->
-        listOfNotNull(stringResource(R.string.details_rating_description, average), reviews)
+        listOfNotNull(stringResource(R.string.details_rating_out_of_5, average), reviews)
             .joinToString(", ")
     }
     // "Paid" needs a price to back it: a listing fetched anonymously can say "not free" with
@@ -79,7 +79,7 @@ fun Tags(app: App) {
     // Play sends 0 for an unknown size and a blank date
     val sizeLabel = app.size.takeIf { it > 0 }?.let { Formatter.formatShortFileSize(context, it) }
     val updatedLabel = app.updatedOn.ifBlank { null }
-        ?.let { stringResource(R.string.details_updated_on, it) }
+        ?.let { stringResource(R.string.installed_updated_at, it) }
 
     val tags = listOfNotNull(
         ratingLabel?.let { Tag(it, R.drawable.ic_star, ratingDescription) },

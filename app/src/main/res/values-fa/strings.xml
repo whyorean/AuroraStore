@@ -21,6 +21,7 @@
     <string name="action_next">پَسین</string>
     <string name="action_install">نصب</string>
     <string name="action_finish">پایان</string>
+    <string name="account_google">گوگل</string>
     <string name="about_gitlab">گیت‌لَب</string>
     <string name="about_fdroid">اِف‌دروید</string>
     <string name="about_bitcoin_btc">بیت کوین</string>
@@ -39,6 +40,7 @@
     <string name="pref_ui_no_for_you">برگه‌های برای شما</string>
     <string name="pref_ui_layout_tab">برگزیدن برگه پیش فرض</string>
     <string name="pref_ui_title">سفارشی سازی</string>
+    <string name="pref_ui_layout">چیدمان</string>
     <string name="tab_trending">پرطرفدار</string>
     <string name="tab_top_paid">برترین پولی‌ها</string>
     <string name="tab_top_grossing">پرفروش‌ترین</string>
@@ -49,6 +51,7 @@
     <string name="action_join">پیوستن</string>
     <string name="action_later">بعدا</string>
     <string name="about_bitcoin_bch">بیتکوین کش</string>
+    <string name="account_login_using">وارد شوید به کمک</string>
     <string name="about_telegram_summary">به گروه پشتیبانی آرورا جهت بحث و پیشنهاد بپیوندید.</string>
     <string name="action_filter_rating">امتیازها</string>
     <string name="action_whitelist">لیست سفید</string>
@@ -89,6 +92,7 @@
     <string name="details_dev_details">تماس با توسعه‌دهنده</string>
     <string name="details_changelog">تغییرات</string>
     <string name="details_no_ads">بدون تبلیغات</string>
+    <string name="details_dev_profile">مشخصات توسعه‌دهنده</string>
     <string name="exodus_no_tracker">فاقد ردیاب</string>
     <string name="download_none">هیچ دانلودی موجود نیست</string>
     <string name="details_dependencies">نیازمندی ها</string>
@@ -126,6 +130,7 @@
     <string name="installer_status_failure_conflict">بسته متناقض وجود دارد</string>
     <string name="installer_service_unavailable">خدمات آرورا 1.0.9 یا بالاتر را نصب کنید، یا نصب کننده را تغییر دهید.</string>
     <string name="toast_export_failed">پیکربندی دستگاه صادر نشد</string>
+    <string name="pref_network_title">شبکه سازی</string>
     <string name="pref_install_mode_session">نصب کننده جلسه</string>
     <string name="about_xda_summary">برای بحث ها یا پیشنهادها به تاپیک XDA فروشگاه آرورا نگاه کنید.</string>
     <string name="details_gsf_dependent">نیاز به GSF</string>
@@ -140,6 +145,7 @@
     <string name="menu_terms">شرایط استفاده از خدمات</string>
     <string name="toast_rated_failed">نمی تواند امتیاز را ارسال کند</string>
     <string name="installer_status_failure">نصب کننده ناموفق بود</string>
+    <string name="toast_anonymous_restriction">در حساب های ناشناس در دسترس نیست</string>
     <string name="toast_rated_success">ارزیابی شده</string>
     <string name="app_updater_service_notif_title">دانلود برنامه پس زمینه</string>
     <string name="installer_status_failure_storage">فضای حافظه ناکافی</string>
@@ -169,6 +175,7 @@
     <string name="installer_shizuku_unavailable">Shizuku به درستی نصب یا راه اندازی نشده است.</string>
     <string name="session_init">در حال آماده شدن…</string>
     <string name="session_verifying">در حال تایید جلسه</string>
+    <string name="title_advanced">پیشرفته</string>
     <string name="toast_import_failed">پیکربندی دستگاه وارد نشد</string>
     <string name="permissions_denied">اجازه های لازم رد شد. لطفا به آنها اجازه دهید تا به عمل ادامه دهند</string>
     <string name="search_hint">جستجو برای نرم افزار و بازی</string>
