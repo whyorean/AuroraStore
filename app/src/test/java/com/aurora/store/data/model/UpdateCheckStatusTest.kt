@@ -49,6 +49,20 @@ class UpdateCheckStatusTest {
     }
 
     @Test
+    fun `a closed checks-off notice stays closed, but problems still show`() {
+        val closed = UpdateCheckStatus(
+            lastChecked = 1L,
+            lastResult = UpdateCheckResult.SUCCESS,
+            autoMode = UpdateMode.DISABLED,
+            offNoticeDismissed = true
+        )
+        assertNull(closed.notice(checking = false))
+
+        val failed = closed.copy(lastResult = UpdateCheckResult.FAILED)
+        assertEquals(UpdatesNotice.CHECK_FAILED, failed.notice(checking = false))
+    }
+
+    @Test
     fun `nothing to say when checks run and the last one worked`() {
         assertNull(UpdateCheckStatus(1L, UpdateCheckResult.SUCCESS, on).notice(checking = false))
     }

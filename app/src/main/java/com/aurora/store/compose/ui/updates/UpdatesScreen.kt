@@ -106,7 +106,8 @@ fun UpdatesScreen(
                     notice = it,
                     onRetry = { viewModel.fetchUpdates() },
                     onSignIn = { onNavigateTo(Destination.Accounts) },
-                    onTurnOn = { onNavigateTo(Destination.UpdatesPreference) }
+                    onOpenSettings = { onNavigateTo(Destination.UpdatesPreference) },
+                    onDismissOff = { viewModel.dismissAutoChecksOffNotice() }
                 )
             }
         }

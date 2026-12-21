@@ -24,7 +24,8 @@ enum class UpdatesNotice {
 data class UpdateCheckStatus(
     val lastChecked: Long = 0L,
     val lastResult: UpdateCheckResult? = null,
-    val autoMode: UpdateMode = UpdateMode.DISABLED
+    val autoMode: UpdateMode = UpdateMode.DISABLED,
+    val offNoticeDismissed: Boolean = false
 ) {
 
     /**
@@ -41,7 +42,7 @@ data class UpdateCheckStatus(
     fun notice(checking: Boolean): UpdatesNotice? = when {
         !checking && lastResult == UpdateCheckResult.NEEDS_ACCOUNT -> UpdatesNotice.NEEDS_ACCOUNT
         !checking && lastResult == UpdateCheckResult.FAILED -> UpdatesNotice.CHECK_FAILED
-        autoMode == UpdateMode.DISABLED -> UpdatesNotice.AUTO_CHECKS_OFF
+        autoMode == UpdateMode.DISABLED && !offNoticeDismissed -> UpdatesNotice.AUTO_CHECKS_OFF
         else -> null
     }
 }

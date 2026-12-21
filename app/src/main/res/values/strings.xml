@@ -585,7 +585,6 @@
     <string name="updates_notice_account_desc">Sign in with Google to check for updates.</string>
     <string name="updates_notice_off_title">Automatic update checks are off</string>
     <string name="updates_notice_off_desc">Aurora Store checks only when you ask.</string>
-    <string name="action_turn_on">Turn on</string>
     <string name="splash_other_account">Use a different account</string>
     <string name="splash_google_desc">Your own Google account: apps you bought, reviews and beta programs. Aurora Store never stores your password.</string>
     <string name="splash_anonymous_desc">No account needed. A shared account gets you free apps; you can\'t buy apps, write reviews or join beta programs.</string>

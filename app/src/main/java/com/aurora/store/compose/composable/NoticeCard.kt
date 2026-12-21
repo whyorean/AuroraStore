@@ -6,6 +6,7 @@
 package com.aurora.store.compose.composable
 
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -20,10 +21,12 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
@@ -40,7 +43,9 @@ fun NoticeCard(
     onAction: (() -> Unit)? = null,
     description: String? = null,
     problem: Boolean = true,
-    actionBelow: Boolean = false
+    actionBelow: Boolean = false,
+    onClick: (() -> Unit)? = null,
+    onDismiss: (() -> Unit)? = null
 ) {
     Surface(
         modifier = modifier
@@ -48,6 +53,15 @@ fun NoticeCard(
             .padding(
                 horizontal = dimensionResource(R.dimen.margin_page),
                 vertical = dimensionResource(R.dimen.spacing_xsmall)
+            )
+            .then(
+                if (onClick != null) {
+                    Modifier
+                        .clip(MaterialTheme.shapes.medium)
+                        .clickable(role = Role.Button, onClick = onClick)
+                } else {
+                    Modifier
+                }
             ),
         shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
@@ -65,7 +79,11 @@ fun NoticeCard(
             modifier = Modifier.padding(
                 start = dimensionResource(R.dimen.margin_page),
                 end = dimensionResource(
-                    if (hasAction) R.dimen.spacing_small else R.dimen.margin_page
+                    if (hasAction || onDismiss != null) {
+                        R.dimen.spacing_small
+                    } else {
+                        R.dimen.margin_page
+                    }
                 ),
                 top = dimensionResource(
                     if (actionBelow || !hasAction) R.dimen.margin_page else R.dimen.spacing_small
@@ -115,6 +133,13 @@ fun NoticeCard(
                     }
                 }
                 if (!actionBelow) action()
+                if (onDismiss != null) {
+                    TooltipIconButton(
+                        painter = painterResource(R.drawable.ic_close),
+                        label = stringResource(R.string.action_dismiss),
+                        onClick = onDismiss
+                    )
+                }
             }
             if (actionBelow && hasAction) {
                 Row(
@@ -143,9 +168,10 @@ private fun NoticeCardPreview() {
         NoticeCard(
             icon = R.drawable.ic_updates,
             title = stringResource(R.string.updates_notice_off_title),
-            actionLabel = stringResource(R.string.action_turn_on),
-            onAction = {},
-            problem = false
+            description = stringResource(R.string.updates_notice_off_desc),
+            problem = false,
+            onClick = {},
+            onDismiss = {}
         )
     }
 }

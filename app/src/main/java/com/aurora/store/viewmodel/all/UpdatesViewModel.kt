@@ -27,6 +27,7 @@ import com.aurora.store.util.Preferences
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_AUTO
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_LAST_CHECKED
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_LAST_RESULT
+import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_OFF_NOTICE_DISMISSED
 import com.aurora.store.util.StorageUtil
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -110,7 +111,8 @@ class UpdatesViewModel @Inject constructor(
             keys = setOf(
                 PREFERENCE_UPDATES_LAST_CHECKED,
                 PREFERENCE_UPDATES_LAST_RESULT,
-                PREFERENCE_UPDATES_AUTO
+                PREFERENCE_UPDATES_AUTO,
+                PREFERENCE_UPDATES_OFF_NOTICE_DISMISSED
             ),
             scope = viewModelScope,
             initial = readCheckStatus()
@@ -124,6 +126,10 @@ class UpdatesViewModel @Inject constructor(
         // Unset means onboarding never scheduled a check
         autoMode = UpdateMode.fromOrdinal(
             Preferences.getInteger(context, PREFERENCE_UPDATES_AUTO, UpdateMode.DISABLED.ordinal)
+        ),
+        offNoticeDismissed = Preferences.getBoolean(
+            context,
+            PREFERENCE_UPDATES_OFF_NOTICE_DISMISSED
         )
     )
 
@@ -151,6 +157,9 @@ class UpdatesViewModel @Inject constructor(
             if (sort.sortBy == UpdateSortBy.RELEVANCE) updates.orEmpty() else emptyList()
         }.onEach(::lookUpTrackers).launchIn(viewModelScope)
     }
+
+    fun dismissAutoChecksOffNotice() =
+        Preferences.putBoolean(context, PREFERENCE_UPDATES_OFF_NOTICE_DISMISSED, true)
 
     fun setSort(sort: UpdateSort) {
         _sort.value = sort

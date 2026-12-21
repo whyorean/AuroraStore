@@ -6,6 +6,7 @@
 package com.aurora.store.data.helper
 
 import android.content.Context
+import android.content.SharedPreferences
 import android.util.Log
 import androidx.work.Constraints
 import androidx.work.Data
@@ -38,6 +39,7 @@ import com.aurora.store.util.Preferences.PREFERENCES_UPDATES_RESTRICTIONS_METERE
 import com.aurora.store.util.Preferences.PREFERENCE_INTRO
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_AUTO
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_CHECK_INTERVAL
+import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_OFF_NOTICE_DISMISSED
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.UUID
 import java.util.concurrent.TimeUnit.HOURS
@@ -140,6 +142,17 @@ class UpdateHelper @Inject constructor(
         .map { list -> list.any { it.state == WorkInfo.State.RUNNING } }
         .stateIn(AuroraApp.scope, SharingStarted.WhileSubscribed(), false)
 
+    // SharedPreferences holds its listeners weakly: this field keeps the one registered in init()
+    private val autoModeListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (key == PREFERENCE_UPDATES_AUTO && currentMode() != UpdateMode.DISABLED) {
+            Preferences.remove(context, PREFERENCE_UPDATES_OFF_NOTICE_DISMISSED)
+        }
+    }
+
+    private fun currentMode(): UpdateMode? = UpdateMode.entries.getOrNull(
+        Preferences.getInteger(context, PREFERENCE_UPDATES_AUTO, UpdateMode.DISABLED.ordinal)
+    )
+
     /**
      * Deletes invalid updates from database and starts observing events
      */
@@ -150,6 +163,7 @@ class UpdateHelper @Inject constructor(
             observeUpdates()
         }
         ensureAutomatedCheck()
+        Preferences.getPrefs(context).registerOnSharedPreferenceChangeListener(autoModeListener)
     }
 
     /**
@@ -158,10 +172,7 @@ class UpdateHelper @Inject constructor(
      */
     private fun ensureAutomatedCheck() {
         val introDone = Preferences.getBoolean(context, PREFERENCE_INTRO)
-        val mode = UpdateMode.entries.getOrNull(
-            Preferences.getInteger(context, PREFERENCE_UPDATES_AUTO, UpdateMode.DISABLED.ordinal)
-        )
-        if (keepsAutomatedCheck(introDone, mode)) scheduleAutomatedCheck()
+        if (keepsAutomatedCheck(introDone, currentMode())) scheduleAutomatedCheck()
     }
 
     private fun observeUpdates() {

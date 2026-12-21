@@ -100,8 +100,9 @@ fun UpdatesNoticeCard(
     notice: UpdatesNotice,
     onRetry: () -> Unit,
     onSignIn: () -> Unit,
-    onTurnOn: () -> Unit,
-    modifier: Modifier = Modifier
+    onOpenSettings: () -> Unit,
+    modifier: Modifier = Modifier,
+    onDismissOff: () -> Unit = {}
 ) {
     val isProblem = notice != UpdatesNotice.AUTO_CHECKS_OFF
     val (title, description) = when (notice) {
@@ -112,10 +113,10 @@ fun UpdatesNoticeCard(
         UpdatesNotice.AUTO_CHECKS_OFF ->
             R.string.updates_notice_off_title to R.string.updates_notice_off_desc
     }
-    val (actionLabel, onAction) = when (notice) {
+    val action = when (notice) {
         UpdatesNotice.CHECK_FAILED -> R.string.action_retry to onRetry
         UpdatesNotice.NEEDS_ACCOUNT -> R.string.account_add_google to onSignIn
-        UpdatesNotice.AUTO_CHECKS_OFF -> R.string.action_turn_on to onTurnOn
+        UpdatesNotice.AUTO_CHECKS_OFF -> null
     }
 
     NoticeCard(
@@ -123,9 +124,11 @@ fun UpdatesNoticeCard(
         icon = if (isProblem) R.drawable.ic_disclaimer else R.drawable.ic_updates,
         title = stringResource(title),
         description = stringResource(description),
-        actionLabel = stringResource(actionLabel),
-        onAction = onAction,
-        problem = isProblem
+        actionLabel = action?.let { stringResource(it.first) },
+        onAction = action?.second,
+        problem = isProblem,
+        onClick = if (isProblem) null else onOpenSettings,
+        onDismiss = if (isProblem) null else onDismissOff
     )
 }
 
@@ -144,13 +147,13 @@ private fun UpdatesStatusPreview() {
             notice = UpdatesNotice.CHECK_FAILED,
             onRetry = {},
             onSignIn = {},
-            onTurnOn = {}
+            onOpenSettings = {}
         )
         UpdatesNoticeCard(
             notice = UpdatesNotice.AUTO_CHECKS_OFF,
             onRetry = {},
             onSignIn = {},
-            onTurnOn = {}
+            onOpenSettings = {}
         )
     }
 }
