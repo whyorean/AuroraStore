@@ -46,6 +46,12 @@ interface DownloadDao {
     suspend fun updateFiles(packageName: String, versionCode: Long, fileList: List<AppFile>)
 
     @Query(
+        "UPDATE download SET size=:size " +
+            "WHERE packageName=:packageName AND versionCode=:versionCode"
+    )
+    suspend fun updateSize(packageName: String, versionCode: Long, size: Long)
+
+    @Query(
         "UPDATE download SET sharedLibs=:sharedLibs " +
             "WHERE packageName=:packageName AND versionCode=:versionCode"
     )

@@ -48,6 +48,7 @@ import com.aurora.store.data.model.Scores
 import com.aurora.store.data.model.StorageRequirement
 import com.aurora.store.data.model.VersionEntry
 import com.aurora.store.data.model.appStateFor
+import com.aurora.store.data.model.followedState
 import com.aurora.store.data.model.hasNoReport
 import com.aurora.store.data.providers.AuthProvider
 import com.aurora.store.data.room.download.Download
@@ -219,9 +220,12 @@ class AppDetailsViewModel @Inject constructor(
     private val _canDownload = MutableStateFlow(false)
     val canDownload = _canDownload.asStateFlow()
 
+    private var followedVersion: Long? = null
+
     private val download = combine(app, downloadHelper.downloadsList) { a, list ->
         if (a?.packageName.isNullOrBlank()) return@combine null
-        list.forPackage(a.packageName, a.versionCode)
+        list.forPackage(a.packageName, a.versionCode, followedVersion)
+            ?.also { followedVersion = it.versionCode }
     }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     val downloadStatus = download.map { it?.status }
@@ -590,8 +594,15 @@ class AppDetailsViewModel @Inject constructor(
                 }
             }.launchIn(viewModelScope)
 
-        download.filterNotNull().onEach {
-            _state.value = stateFromDownload(it)
+        download.onEach {
+            _state.value = followedState(
+                current = _state.value,
+                download = it,
+                installedVersionCode = it?.let { row ->
+                    PackageUtil.getInstalledVersionCode(context, row.packageName)
+                } ?: 0L,
+                defaultState = { defaultAppState }
+            )
         }.launchIn(viewModelScope)
     }
 

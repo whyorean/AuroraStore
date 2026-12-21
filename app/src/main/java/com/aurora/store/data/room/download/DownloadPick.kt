@@ -10,9 +10,19 @@ import com.aurora.store.data.model.DownloadStatus
 fun List<Download>.forVersion(packageName: String, versionCode: Long): Download? =
     firstOrNull { it.packageName == packageName && it.versionCode == versionCode }
 
-fun List<Download>.forPackage(packageName: String, versionCode: Long? = null): Download? {
+/**
+ * The download a page about [packageName] shows: one in flight, else the [followed] version
+ * the page showed last, so a cancelled older version still reads as cancelled, else
+ * [versionCode]'s.
+ */
+fun List<Download>.forPackage(
+    packageName: String,
+    versionCode: Long? = null,
+    followed: Long? = null
+): Download? {
     val rows = filter { it.packageName == packageName }
     return rows.firstOrNull { it.isActive || it.status == DownloadStatus.INSTALLING }
+        ?: followed?.let { code -> rows.firstOrNull { it.versionCode == code } }
         ?: if (versionCode != null) {
             rows.firstOrNull { it.versionCode == versionCode }
         } else {

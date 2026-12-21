@@ -78,6 +78,18 @@ sealed class AppState {
  * would match the old version mid-update.
  * @param installedVersionCode 0 when the app is not installed
  */
+/** [download] is null once its row is gone, which leaves nothing in progress. */
+internal fun followedState(
+    current: AppState,
+    download: Download?,
+    installedVersionCode: Long,
+    defaultState: () -> AppState
+): AppState = when {
+    download != null -> appStateFor(download, installedVersionCode, defaultState)
+    current.inProgress() -> defaultState()
+    else -> current
+}
+
 internal fun appStateFor(
     download: Download,
     installedVersionCode: Long,

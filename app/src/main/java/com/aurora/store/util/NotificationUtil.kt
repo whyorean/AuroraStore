@@ -47,8 +47,10 @@ object NotificationUtil {
 
     // Terminal install/failure notifications are bundled under a group so a bulk update
     // shows a single collapsible summary instead of one notification per app.
-    private const val GROUP_INSTALLED = "com.aurora.store.INSTALLED"
-    private const val GROUP_FAILED = "com.aurora.store.FAILED"
+    enum class SummaryGroup(val key: String) {
+        INSTALLED("com.aurora.store.INSTALLED"),
+        FAILED("com.aurora.store.FAILED")
+    }
 
     // Fixed IDs for the two group summaries. Kept well clear of the per-app IDs
     // (packageName.hashCode()) and the worker IDs (100/200/500/501).
@@ -211,7 +213,7 @@ object NotificationUtil {
                 builder.setContentText(message ?: context.getString(R.string.download_failed))
                 builder.color = Color.RED
                 builder.setCategory(Notification.CATEGORY_ERROR)
-                builder.setGroup(GROUP_FAILED)
+                builder.setGroup(SummaryGroup.FAILED.key)
                 builder.setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_SUMMARY)
                 builder.addAction(getRetryAction(context, download.packageName))
             }
@@ -300,7 +302,7 @@ object NotificationUtil {
         .setContentText(context.getString(R.string.installer_status_success))
         .setContentIntent(getContentIntentForDetails(context, packageName))
         .setCategory(Notification.CATEGORY_STATUS)
-        .setGroup(GROUP_INSTALLED)
+        .setGroup(SummaryGroup.INSTALLED.key)
         .setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_SUMMARY)
         .setAutoCancel(true)
         .setTimeoutAfter(INSTALLED_TIMEOUT_MS)
@@ -317,7 +319,7 @@ object NotificationUtil {
         .setContentText(content)
         .setContentIntent(getContentIntentForDetails(context, packageName))
         .setCategory(Notification.CATEGORY_ERROR)
-        .setGroup(GROUP_FAILED)
+        .setGroup(SummaryGroup.FAILED.key)
         .setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_SUMMARY)
         .addAction(getRetryAction(context, packageName))
         .build()
@@ -334,7 +336,7 @@ object NotificationUtil {
             packageName.hashCode(),
             getInstallNotification(context, displayName, packageName)
         )
-        refreshGroupSummaries(context)
+        refreshGroupSummaries(context, newChildIn = SummaryGroup.INSTALLED)
     }
 
     fun notifyInstallPrompt(
@@ -390,7 +392,7 @@ object NotificationUtil {
             packageName.hashCode(),
             getInstallerStatusNotification(context, packageName, displayName, content)
         )
-        refreshGroupSummaries(context)
+        refreshGroupSummaries(context, newChildIn = SummaryGroup.FAILED)
     }
 
     fun notifyInstallerFallback(context: Context) {
@@ -457,8 +459,11 @@ object NotificationUtil {
      * summary lists its apps via [NotificationCompat.InboxStyle] and is removed once no
      * children remain. Reading the live notifications (rather than tracking state ourselves)
      * keeps the summaries correct across retries, dismissals and process restarts.
+     *
+     * Only the summary of [newChildIn] may sound: re-posting the others, e.g. the failure
+     * summary after another app installed, would ring again for failures already seen.
      */
-    fun refreshGroupSummaries(context: Context) {
+    fun refreshGroupSummaries(context: Context, newChildIn: SummaryGroup? = null) {
         // Grouping/summaries are only rendered from Android N onwards; on older versions a
         // summary would just show as an extra standalone notification, so leave the children
         // to display individually.
@@ -469,7 +474,8 @@ object NotificationUtil {
         refreshSummary(
             notificationManager = notificationManager,
             context = context,
-            group = GROUP_INSTALLED,
+            group = SummaryGroup.INSTALLED,
+            alert = summaryAlerts(SummaryGroup.INSTALLED, newChildIn),
             summaryId = SUMMARY_ID_INSTALLED,
             channelId = Constants.NOTIFICATION_CHANNEL_INSTALL,
             smallIcon = R.drawable.ic_aurora,
@@ -480,7 +486,8 @@ object NotificationUtil {
         refreshSummary(
             notificationManager = notificationManager,
             context = context,
-            group = GROUP_FAILED,
+            group = SummaryGroup.FAILED,
+            alert = summaryAlerts(SummaryGroup.FAILED, newChildIn),
             summaryId = SUMMARY_ID_FAILED,
             channelId = Constants.NOTIFICATION_CHANNEL_ALERTS,
             smallIcon = R.drawable.ic_download_fail,
@@ -494,7 +501,8 @@ object NotificationUtil {
     private fun refreshSummary(
         notificationManager: NotificationManager,
         context: Context,
-        group: String,
+        group: SummaryGroup,
+        alert: Boolean,
         summaryId: Int,
         channelId: String,
         smallIcon: Int,
@@ -503,7 +511,7 @@ object NotificationUtil {
         contentIntent: PendingIntent?
     ) {
         val children = notificationManager.activeNotifications.filter {
-            it.notification.group == group && it.id != summaryId
+            it.notification.group == group.key && it.id != summaryId
         }
 
         if (children.isEmpty()) {
@@ -524,8 +532,9 @@ object NotificationUtil {
             .setContentTitle(title)
             .setContentText(titles.joinToString(", "))
             .setStyle(inboxStyle)
-            .setGroup(group)
+            .setGroup(group.key)
             .setGroupSummary(true)
+            .setOnlyAlertOnce(!alert)
             .setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_SUMMARY)
             .setAutoCancel(true)
             .setContentIntent(contentIntent)
@@ -534,6 +543,9 @@ object NotificationUtil {
 
         notificationManager.notify(summaryId, summary)
     }
+
+    internal fun summaryAlerts(group: SummaryGroup, newChildIn: SummaryGroup?): Boolean =
+        group == newChildIn
 
     fun getUpdateNotification(context: Context): Notification =
         NotificationCompat.Builder(context, Constants.NOTIFICATION_CHANNEL_UPDATES)

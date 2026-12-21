@@ -231,6 +231,10 @@ fun NavDisplay(startDestination: NavKey) {
         }
     }
 
+    fun navigateFrom(source: Screen): (Destination) -> Unit = { destination ->
+        if (backstack.isShowing(source)) navigate(destination)
+    }
+
     NavDisplay(
         onBack = { backstack.removeLastOrNull() },
         backStack = backstack,
@@ -257,28 +261,28 @@ fun NavDisplay(startDestination: NavKey) {
             entry<Screen.Main> { screen ->
                 MainScreen(
                     initialTab = screen.initialTab,
-                    onNavigateTo = ::navigate
+                    onNavigateTo = navigateFrom(screen)
                 )
             }
 
             entry<Screen.AppDetails> { screen ->
                 AppDetailsScreen(
                     packageName = screen.packageName,
-                    onNavigateTo = ::navigate
+                    onNavigateTo = navigateFrom(screen)
                 )
             }
 
             entry<Screen.DevProfile> { screen ->
                 DevProfileScreen(
                     developerId = screen.developerId,
-                    onNavigateTo = ::navigate
+                    onNavigateTo = navigateFrom(screen)
                 )
             }
 
             entry<Screen.PublisherProfile> { screen ->
                 DevProfileScreen(
                     publisherId = screen.publisherId,
-                    onNavigateTo = ::navigate
+                    onNavigateTo = navigateFrom(screen)
                 )
             }
 
@@ -305,7 +309,7 @@ fun NavDisplay(startDestination: NavKey) {
             ) { screen ->
                 StreamBrowseScreen(
                     streamCluster = screen.streamCluster,
-                    onNavigateTo = ::navigate
+                    onNavigateTo = navigateFrom(screen)
                 )
             }
 
@@ -313,7 +317,7 @@ fun NavDisplay(startDestination: NavKey) {
                 ExpandedStreamBrowseScreen(
                     browseUrl = screen.browseUrl,
                     defaultTitle = screen.title,
-                    onNavigateTo = ::navigate
+                    onNavigateTo = navigateFrom(screen)
                 )
             }
 
@@ -321,14 +325,14 @@ fun NavDisplay(startDestination: NavKey) {
                 CategoryBrowseScreen(
                     title = screen.title,
                     browseUrl = screen.browseUrl,
-                    onNavigateTo = ::navigate
+                    onNavigateTo = navigateFrom(screen)
                 )
             }
 
             entry<Screen.InstallationPreference> { InstallationPreferenceScreen() }
 
             entry<Screen.LanguagePreference> {
-                LanguagePreferenceScreen(onNavigateTo = ::navigate)
+                LanguagePreferenceScreen(onNavigateTo = navigateFrom(it))
             }
 
             entry<Screen.Search>(
@@ -346,7 +350,9 @@ fun NavDisplay(startDestination: NavKey) {
                             slideOutVertically(navSlideSpec) { it }
                     }
                 }
-            ) { screen -> SearchScreen(initialQuery = screen.query, onNavigateTo = ::navigate) }
+            ) { screen ->
+                SearchScreen(initialQuery = screen.query, onNavigateTo = navigateFrom(screen))
+            }
 
             entry<Screen.Splash> { screen ->
                 SplashScreen(
@@ -362,28 +368,32 @@ fun NavDisplay(startDestination: NavKey) {
             entry<Screen.GoogleLogin> { screen ->
                 GoogleLoginScreen(
                     addAccount = screen.addAccount,
-                    onNavigateTo = ::navigate
+                    onNavigateTo = navigateFrom(screen)
                 )
             }
 
             entry<Screen.Onboarding> { OnboardingScreen() }
-            entry<Screen.Blacklist> { BlacklistScreen(onNavigateTo = ::navigate) }
-            entry<Screen.Downloads> { DownloadsScreen(onNavigateTo = ::navigate) }
-            entry<Screen.Notifications> { NotificationsScreen(onNavigateTo = ::navigate) }
-            entry<Screen.Accounts> { AccountsScreen(onNavigateTo = ::navigate) }
+            entry<Screen.Blacklist> { BlacklistScreen(onNavigateTo = navigateFrom(it)) }
+            entry<Screen.Downloads> { DownloadsScreen(onNavigateTo = navigateFrom(it)) }
+            entry<Screen.Notifications> { NotificationsScreen(onNavigateTo = navigateFrom(it)) }
+            entry<Screen.Accounts> { AccountsScreen(onNavigateTo = navigateFrom(it)) }
             entry<Screen.About> { AboutScreen() }
-            entry<Screen.Favourite> { FavouriteScreen(onNavigateTo = ::navigate) }
-            entry<Screen.Spoof> { SpoofScreen(onNavigateTo = ::navigate) }
+            entry<Screen.Favourite> { FavouriteScreen(onNavigateTo = navigateFrom(it)) }
+            entry<Screen.Spoof> { SpoofScreen(onNavigateTo = navigateFrom(it)) }
             entry<Screen.Dispenser> { DispenserScreen() }
-            entry<Screen.Installed> { InstalledScreen(onNavigateTo = ::navigate) }
-            entry<Screen.Settings> { SettingsScreen(onNavigateTo = ::navigate) }
-            entry<Screen.AccountsPreference> { AccountsPreferenceScreen(onNavigateTo = ::navigate) }
+            entry<Screen.Installed> { InstalledScreen(onNavigateTo = navigateFrom(it)) }
+            entry<Screen.Settings> { SettingsScreen(onNavigateTo = navigateFrom(it)) }
+            entry<Screen.AccountsPreference> {
+                AccountsPreferenceScreen(onNavigateTo = navigateFrom(it))
+            }
             entry<Screen.CompatibilityPreference> {
-                CompatibilityPreferenceScreen(onNavigateTo = ::navigate)
+                CompatibilityPreferenceScreen(onNavigateTo = navigateFrom(it))
             }
             entry<Screen.UIPreference> { UIPreferenceScreen() }
             entry<Screen.NotificationPreference> { NotificationPreferenceScreen() }
-            entry<Screen.UpdatesPreference> { UpdatesPreferenceScreen(onNavigateTo = ::navigate) }
+            entry<Screen.UpdatesPreference> {
+                UpdatesPreferenceScreen(onNavigateTo = navigateFrom(it))
+            }
             entry<Screen.SourceFilters> { SourceFiltersScreen() }
             entry<Screen.SecurityPreference> { SecurityPreferenceScreen() }
         }

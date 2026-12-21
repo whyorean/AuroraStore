@@ -29,11 +29,12 @@ class ProgressActionLabelTest {
         AppState.Loading
     )
 
+    // One short word per step: a label that wraps makes the buttons, and the page, jump
     @Test
     fun eachStepIsNamedInsteadOfOpen() {
         assertThat(inProgress.map { progressActionLabel(it) }).containsExactly(
             R.string.status_queued,
-            R.string.preparing_to_download,
+            R.string.status_downloading,
             R.string.status_downloading,
             R.string.status_verifying,
             R.string.status_installing

@@ -279,7 +279,6 @@
         <item quantity="other"><xliff:g id="count">%1$d</xliff:g> optional permissions not allowed</item>
     </plurals>
     <string name="pref_permissions_summary_all">All allowed</string>
-    <string name="pref_about_summary">Version <xliff:g id="version">%1$s</xliff:g></string>
     <string name="pref_device_profile_summary">Google Play decides which apps to offer based on your device. Choose another device to see the apps it gets.</string>
     <string name="app_lock_title">App lock</string>
     <string name="app_lock_summary">Require biometric or screen-lock authentication to open Aurora Store.</string>

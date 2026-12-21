@@ -10,3 +10,6 @@ fun <T> MutableList<T>.pushIfNew(item: T): Boolean = if (lastOrNull() == item) {
 } else {
     add(item)
 }
+
+/** Taps on two rows at once both arrive; only the screen still on top may open another. */
+fun <T> List<T>.isShowing(source: T): Boolean = lastOrNull() == source

@@ -14,14 +14,19 @@ import kotlinx.parcelize.Parcelize
  * what was asked for. Only the version code, not the [App], to stay small in saved state.
  */
 @Parcelize
-data class InstallRequest(val versionCode: Long? = null, val accountId: String? = null) :
-    Parcelable {
+data class InstallRequest(
+    val versionCode: Long? = null,
+    val versionName: String = "",
+    val accountId: String? = null
+) : Parcelable {
 
-    fun appFrom(app: App): App = versionCode?.let { app.atVersion(it) } ?: app
+    fun appFrom(app: App): App = versionCode?.let { app.atVersion(it, versionName) } ?: app
 }
 
-fun App.atVersion(versionCode: Long): App = copy(
+/** Blank [versionName] when it isn't known: the latest version's name would be wrong. */
+fun App.atVersion(versionCode: Long, versionName: String): App = copy(
     versionCode = versionCode,
+    versionName = versionName,
     dependencies = dependencies.copy(
         dependentLibraries = dependencies.dependentLibraries.map { lib ->
             lib.copy(versionCode = versionCode)

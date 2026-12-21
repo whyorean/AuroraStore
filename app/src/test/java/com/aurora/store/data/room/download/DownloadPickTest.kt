@@ -35,6 +35,21 @@ class DownloadPickTest {
     }
 
     @Test
+    fun aPageKeepsFollowingAVersionOnceItStops() {
+        val cancelled = older.copy(status = DownloadStatus.CANCELLED)
+        assertThat(listOf(cancelled).forPackage("com.example", 8, followed = 7))
+            .isEqualTo(cancelled)
+    }
+
+    @Test
+    fun aVersionInFlightOutranksTheFollowedOne() {
+        val cancelled = older.copy(status = DownloadStatus.CANCELLED)
+        val queued = newer.copy(status = DownloadStatus.QUEUED)
+        assertThat(listOf(cancelled, queued).forPackage("com.example", 8, followed = 7))
+            .isEqualTo(queued)
+    }
+
+    @Test
     fun withNoVersionAskedForTheNewestDownloadSpeaks() {
         assertThat(listOf(older, newer, other).forPackage("com.example")).isEqualTo(newer)
     }

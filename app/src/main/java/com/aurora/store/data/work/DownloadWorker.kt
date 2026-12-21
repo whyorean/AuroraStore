@@ -326,6 +326,10 @@ class DownloadWorker @AssistedInject constructor(
 
         // Update database with all latest purchases
         downloadDao.updateFiles(download.packageName, download.versionCode, download.fileList)
+        // The size Play listed is the latest version's; another version's files say their own
+        download.fileList.sumOf { it.size }.takeIf { it > 0 }?.let {
+            downloadDao.updateSize(download.packageName, download.versionCode, it)
+        }
         downloadDao.updateSharedLibs(
             download.packageName,
             download.versionCode,
@@ -1173,7 +1177,10 @@ class DownloadWorker @AssistedInject constructor(
         // A failed download is a grouped child; reconcile the failure summary so a bulk
         // update collapses into a single "N apps failed" entry.
         if (status == DownloadStatus.FAILED) {
-            NotificationUtil.refreshGroupSummaries(context)
+            NotificationUtil.refreshGroupSummaries(
+                context,
+                newChildIn = NotificationUtil.SummaryGroup.FAILED
+            )
         }
     }
 

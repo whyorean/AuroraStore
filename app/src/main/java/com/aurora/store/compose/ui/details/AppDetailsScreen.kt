@@ -743,7 +743,7 @@ private fun ScreenContentApp(
         val cancel = stringResource(R.string.action_cancel)
         if (isChecking) {
             return ActionsSpec(
-                primary = stringResource(R.string.preparing_to_download),
+                primary = stringResource(R.string.status_queued),
                 secondary = cancel,
                 isPrimaryEnabled = false,
                 onSecondary = ::onCancelCheck
@@ -1097,7 +1097,12 @@ private fun ScreenContentApp(
         is ExtraScreen.ManualDownload -> ManualDownloadScreen(
             packageName = app.packageName,
             onRequestInstall = { requestedApp ->
-                onInstall(InstallRequest(versionCode = requestedApp.versionCode))
+                onInstall(
+                    InstallRequest(
+                        versionCode = requestedApp.versionCode,
+                        versionName = requestedApp.versionName
+                    )
+                )
             }
         )
 

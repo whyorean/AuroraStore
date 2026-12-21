@@ -72,6 +72,19 @@ class AppStateTest {
     }
 
     @Test
+    fun aPageLeftWithoutItsDownloadStopsShowingProgress() {
+        val downloading = AppState.Downloading(40f, 0, 0)
+        assertThat(followedState(downloading, null, 10) { fallback }).isEqualTo(fallback)
+        assertThat(followedState(AppState.Queued, null, 10) { fallback }).isEqualTo(fallback)
+    }
+
+    @Test
+    fun aPageWithoutADownloadKeepsItsOwnState() {
+        val installed = AppState.Installed("1.0", 10)
+        assertThat(followedState(installed, null, 10) { fallback }).isEqualTo(installed)
+    }
+
+    @Test
     fun failedAndCancelledFallBack() {
         assertThat(stateFor(DownloadStatus.FAILED, 10)).isEqualTo(fallback)
         assertThat(stateFor(DownloadStatus.CANCELLED, 10)).isEqualTo(fallback)

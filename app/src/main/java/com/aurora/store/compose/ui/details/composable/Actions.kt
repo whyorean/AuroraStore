@@ -118,7 +118,7 @@ fun CompactPrimaryAction(spec: ActionsSpec) {
 @StringRes
 internal fun progressActionLabel(state: AppState): Int? = when (state) {
     AppState.Queued -> R.string.status_queued
-    AppState.Purchasing -> R.string.preparing_to_download
+    AppState.Purchasing -> R.string.status_downloading
     is AppState.Downloading -> R.string.status_downloading
     AppState.Verifying -> R.string.status_verifying
     is AppState.Installing -> R.string.status_installing

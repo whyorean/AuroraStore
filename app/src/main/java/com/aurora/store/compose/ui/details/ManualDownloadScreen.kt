@@ -109,9 +109,19 @@ fun ManualDownloadScreen(
         lookupInProgress = lookupInProgress,
         lookupFailed = lookupFailed,
         onLookup = viewModel::lookupVersions,
-        onRequestInstall = { versionCode -> onRequestInstall(app!!.atVersion(versionCode)) }
+        onRequestInstall = { versionCode ->
+            onRequestInstall(
+                app!!.atVersion(versionCode, versionNameOf(versionCode, app!!, versions))
+            )
+        }
     )
 }
+
+internal fun versionNameOf(versionCode: Long, latest: App, known: List<VersionEntry>): String =
+    when (versionCode) {
+        latest.versionCode -> latest.versionName
+        else -> known.firstOrNull { it.versionCode == versionCode }?.version.orEmpty()
+    }
 
 @Composable
 private fun ScreenContent(

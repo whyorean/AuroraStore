@@ -32,7 +32,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
-import com.aurora.store.BuildConfig
 import com.aurora.store.R
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.collapsingBar
@@ -85,8 +84,7 @@ private val entries = listOf(
         R.string.onboarding_title_permissions,
         R.drawable.ic_list_check,
         Destination.PermissionRationale(PermissionType.entries.toSet())
-    ),
-    SettingsEntry(R.string.title_about, R.drawable.ic_menu_about, Destination.About)
+    )
 )
 
 @Composable
@@ -251,10 +249,6 @@ private fun summaryFor(destination: Destination, state: SettingsState): Summary?
 
             else -> Summary(stringResource(R.string.pref_permissions_summary_all))
         }
-
-        Destination.About -> Summary(
-            stringResource(R.string.pref_about_summary, BuildConfig.VERSION_NAME)
-        )
 
         else -> null
     }

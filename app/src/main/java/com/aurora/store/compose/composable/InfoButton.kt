@@ -58,7 +58,7 @@ fun InfoDialog(title: String, entries: List<InfoEntry>, onDismiss: () -> Unit) {
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                         }
-                        Text(text = entry.text)
+                        ArrowText(text = entry.text)
                     }
                 }
             }
