@@ -347,14 +347,14 @@ class AppDetailsViewModel @Inject constructor(
                         packageName,
                         countryLookup.lookup(packageName, withApp = true)
                     )
-                    _state.value = AppState.Error(context.getString(R.string.details_not_on_play))
+                    _state.value = AppState.Error(exception)
                 }
             } catch (exception: Exception) {
                 Log.e(TAG, "Failed to fetch app details", exception)
                 if (!alreadyLoaded) {
                     _app.value = null
                     _notOnPlay.value = null
-                    _state.value = AppState.Error(exception.message)
+                    _state.value = AppState.Error(exception)
                 }
             }
         }.invokeOnCompletion { throwable ->

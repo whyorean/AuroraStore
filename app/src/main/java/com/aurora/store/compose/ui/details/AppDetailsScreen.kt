@@ -51,7 +51,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.dimensionResource
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -79,10 +78,10 @@ import com.aurora.store.R
 import com.aurora.store.compose.composable.AssetPackWarningDialog
 import com.aurora.store.compose.composable.ClusterRow
 import com.aurora.store.compose.composable.ContainedLoadingIndicator
+import com.aurora.store.compose.composable.ErrorPlaceholder
 import com.aurora.store.compose.composable.InsufficientStorageDialog
 import com.aurora.store.compose.composable.NoVersionNotice
 import com.aurora.store.compose.composable.PermissionUpdateWarningDialog
-import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.ScrollHint
 import com.aurora.store.compose.composable.SectionHeader
 import com.aurora.store.compose.composable.ShimmerCarouselSection
@@ -250,7 +249,7 @@ fun AppDetailsScreen(
 
             currentState is AppState.Error ->
                 ScreenContentError(
-                    message = currentState.message,
+                    error = currentState.error,
                     onRetry = { viewModel.fetchAppDetails(packageName, force = true) }
                 )
 
@@ -380,16 +379,14 @@ private fun ScreenContentLoading() {
  * Composable to display errors related to fetching app details
  */
 @Composable
-private fun ScreenContentError(message: String? = null, onRetry: (() -> Unit)? = null) {
+private fun ScreenContentError(error: Throwable? = null, onRetry: () -> Unit = {}) {
     Scaffold(
         topBar = { TopAppBar() }
     ) { paddingValues ->
-        Placeholder(
+        ErrorPlaceholder(
             modifier = Modifier.padding(paddingValues),
-            painter = painterResource(R.drawable.ic_refresh),
-            message = message ?: stringResource(R.string.toast_app_unavailable),
-            actionLabel = onRetry?.let { stringResource(R.string.action_retry) },
-            onAction = onRetry
+            error = error,
+            onRetry = onRetry
         )
     }
 }

@@ -21,7 +21,7 @@ class ProgressActionLabelTest {
     )
 
     private val idle = listOf(
-        AppState.Error("failed"),
+        AppState.Error(),
         AppState.Installed(versionName = "1.0", versionCode = 1L),
         AppState.Archived,
         AppState.Updatable,

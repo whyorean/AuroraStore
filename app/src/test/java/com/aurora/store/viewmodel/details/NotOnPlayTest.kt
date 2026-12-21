@@ -13,7 +13,7 @@ import org.junit.Test
 class NotOnPlayTest {
 
     private val notListed = NotOnPlay("a.b", CountryAvailability.NotListed)
-    private val error = AppState.Error("Google Play has no page for this app")
+    private val error = AppState.Error()
 
     @Test
     fun theNoPageAnswerShowingForThisAppIsKept() {

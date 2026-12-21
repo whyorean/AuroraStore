@@ -45,7 +45,7 @@ sealed class AppState {
     data object Purchasing : AppState()
     data object Verifying : AppState()
     data class Installing(val progress: Float) : AppState()
-    data class Error(val message: String?) : AppState()
+    data class Error(val error: Throwable? = null) : AppState()
     data class Installed(val versionName: String, val versionCode: Long) : AppState()
     data object Archived : AppState()
     data object Updatable : AppState()
