@@ -175,6 +175,7 @@ configure<ApplicationExtension> {
 
         create("tv") {
             dimension = "device"
+            applicationId = "com.aurora.store.tv"
             versionNameSuffix = "-tv"
             buildConfigField("Boolean", "SHOW_ANONYMOUS_LOGIN", "true")
             buildConfigField(

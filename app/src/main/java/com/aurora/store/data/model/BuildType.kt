@@ -5,6 +5,7 @@
 
 package com.aurora.store.data.model
 
+import com.aurora.Constants
 import com.aurora.store.BuildConfig
 
 /**
@@ -32,6 +33,19 @@ enum class BuildType(val packageName: String) {
          * Returns package names for all possible build types
          */
         val PACKAGE_NAMES: List<String>
-            get() = BuildType.entries.map { it.packageName }
+            get() = BuildType.entries.map { it.packageName } + TV_PACKAGE_NAMES
+
+        private val TV_PACKAGE_NAMES = listOf("com.aurora.store.tv", "com.aurora.store.tv.debug")
+    }
+
+    /** The feed this build type's self-updates come from in [flavor], or null when it has none. */
+    fun selfUpdateFeedUrl(flavor: String): String? = when (this) {
+        RELEASE -> if (flavor == Constants.FLAVOUR_TV) {
+            Constants.UPDATE_URL_TV
+        } else {
+            Constants.UPDATE_URL_VANILLA
+        }
+        NIGHTLY -> if (flavor == Constants.FLAVOUR_TV) null else Constants.UPDATE_URL_NIGHTLY
+        DEBUG -> null
     }
 }

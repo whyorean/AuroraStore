@@ -14,7 +14,6 @@ import androidx.hilt.work.HiltWorker
 import androidx.work.ForegroundInfo
 import androidx.work.ListenableWorker.Result
 import androidx.work.WorkerParameters
-import com.aurora.Constants
 import com.aurora.extensions.canWriteObbs
 import com.aurora.extensions.isGrapheneOS
 import com.aurora.extensions.isHyperOS
@@ -375,13 +374,9 @@ class UpdateWorker @AssistedInject constructor(
      * code. Best-effort: any failure logs and yields no update.
      */
     private suspend fun getSelfUpdate(): App? = withContext(Dispatchers.IO) {
-        val updateUrl = when (BuildType.CURRENT) {
-            BuildType.RELEASE -> Constants.UPDATE_URL_VANILLA
-            BuildType.NIGHTLY -> Constants.UPDATE_URL_NIGHTLY
-            else -> {
-                Log.i(TAG, "Self-updates are not available for this build!")
-                return@withContext null
-            }
+        val updateUrl = BuildType.CURRENT.selfUpdateFeedUrl(BuildConfig.FLAVOR) ?: run {
+            Log.i(TAG, "Self-updates are not available for this build!")
+            return@withContext null
         }
 
         try {

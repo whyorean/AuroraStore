@@ -26,6 +26,7 @@ import androidx.core.content.pm.PackageInfoCompat
 import androidx.core.graphics.drawable.toBitmap
 import androidx.core.net.toUri
 import com.aurora.Constants.FLAVOUR_PRELOAD
+import com.aurora.Constants.FLAVOUR_TV
 import com.aurora.Constants.FLAVOUR_VANILLA
 import com.aurora.Constants.PACKAGE_NAME_APP_GALLERY
 import com.aurora.Constants.PACKAGE_NAME_GMS
@@ -193,7 +194,8 @@ object PackageUtil {
      */
     fun isSelfUpdateSupported(context: Context): Boolean {
         val flavorEligible = BuildConfig.FLAVOR == FLAVOUR_VANILLA ||
-            BuildConfig.FLAVOR == FLAVOUR_PRELOAD
+            BuildConfig.FLAVOR == FLAVOUR_PRELOAD ||
+            BuildConfig.FLAVOR == FLAVOUR_TV
         return flavorEligible &&
             BuildType.CURRENT != BuildType.DEBUG &&
             !CertUtil.isFDroidApp(context, BuildConfig.APPLICATION_ID)
