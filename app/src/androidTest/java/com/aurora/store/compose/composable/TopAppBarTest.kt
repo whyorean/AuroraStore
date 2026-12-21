@@ -5,9 +5,23 @@
 
 package com.aurora.store.compose.composable
 
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.Button
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.requestFocus
 import com.aurora.store.IsolatedTest
 import org.junit.Test
 
@@ -24,5 +38,28 @@ class TopAppBarTest : IsolatedTest() {
 
         composeTestRule.onNodeWithContentDescription("Back")
             .assertDoesNotExist()
+    }
+
+    @OptIn(ExperimentalTestApi::class)
+    @Test
+    fun downFromTheBarReachesContentDrawnUnderIt() {
+        setContent {
+            Scaffold(topBar = { TopAppBar(title = "Settings") }) { paddingValues ->
+                LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = paddingValues) {
+                    item {
+                        Button(onClick = {}, modifier = Modifier.testTag("first")) {
+                            Text("First")
+                        }
+                    }
+                }
+            }
+        }
+
+        composeTestRule.onNodeWithContentDescription("Back").run {
+            requestFocus()
+            performKeyInput { pressKey(Key.DirectionDown) }
+        }
+
+        composeTestRule.onNodeWithTag("first").assertIsFocused()
     }
 }
