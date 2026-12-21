@@ -91,6 +91,11 @@ configure<ApplicationExtension> {
         testInstrumentationRunnerArguments["disableAnalytics"] = "true"
 
         buildConfigField("long", "BUILD_TIMESTAMP", "${lastCommitTimestamp.get()}L")
+        buildConfigField(
+            "com.aurora.gplayapi.web.PlayFormFactor",
+            "PLAY_FORM_FACTOR",
+            "com.aurora.gplayapi.web.PlayFormFactor.PHONE"
+        )
 
         missingDimensionStrategy("device", "vanilla")
     }
@@ -172,6 +177,11 @@ configure<ApplicationExtension> {
             dimension = "device"
             versionNameSuffix = "-tv"
             buildConfigField("Boolean", "SHOW_ANONYMOUS_LOGIN", "true")
+            buildConfigField(
+                "com.aurora.gplayapi.web.PlayFormFactor",
+                "PLAY_FORM_FACTOR",
+                "com.aurora.gplayapi.web.PlayFormFactor.TV"
+            )
         }
     }
 

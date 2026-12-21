@@ -12,6 +12,7 @@ import com.aurora.gplayapi.net.HttpEngine
 import com.aurora.gplayapi.session.DefaultPlaySessions
 import com.aurora.gplayapi.session.PlaySessions
 import com.aurora.gplayapi.web.WebPlayClient
+import com.aurora.store.BuildConfig
 import com.aurora.store.data.availability.CountryLookup
 import com.aurora.store.data.availability.WebRegionLookup
 import com.aurora.store.data.availability.needsUsFallback
@@ -97,7 +98,11 @@ object PlayClientModule {
     @Singleton
     @Provides
     fun providesWebPlayClient(engine: HttpEngine, spoofProvider: SpoofProvider): WebPlayClient =
-        WebPlayClient(engine, locale = { spoofProvider.locale })
+        WebPlayClient(
+            engine,
+            locale = { spoofProvider.locale },
+            formFactor = { BuildConfig.PLAY_FORM_FACTOR }
+        )
 
     /**
      * The user's own region first; then the US, which lists the most apps, so an app this
