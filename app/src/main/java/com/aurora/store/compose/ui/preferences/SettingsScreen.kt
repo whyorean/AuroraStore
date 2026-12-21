@@ -82,7 +82,7 @@ private val entries = listOf(
     ),
     SettingsEntry(
         R.string.onboarding_title_permissions,
-        R.drawable.ic_list_check,
+        R.drawable.ic_key,
         Destination.PermissionRationale(PermissionType.entries.toSet())
     )
 )

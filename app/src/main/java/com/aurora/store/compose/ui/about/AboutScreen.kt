@@ -99,7 +99,7 @@ private fun ScreenContent() {
             title = stringResource(R.string.details_changelog),
             subtitle = stringResource(R.string.about_whats_new_summary),
             url = URL_RELEASES,
-            icon = R.drawable.ic_campaign
+            icon = R.drawable.ic_history
         ),
         Link(
             id = 3,
@@ -162,7 +162,7 @@ private fun ScreenContent() {
             title = stringResource(R.string.menu_disclaimer),
             subtitle = stringResource(R.string.disclaimer_subtitle),
             url = URL_DISCLAIMER,
-            icon = R.drawable.ic_disclaimer
+            icon = R.drawable.ic_gavel
         ),
         Link(
             id = 103,

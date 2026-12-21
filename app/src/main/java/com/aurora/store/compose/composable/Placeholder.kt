@@ -123,7 +123,7 @@ fun ErrorPlaceholder(modifier: Modifier = Modifier, error: Throwable? = null, on
     Placeholder(
         modifier = modifier,
         painter = painterResource(
-            if (networkError) R.drawable.ic_network else R.drawable.ic_refresh
+            if (networkError) R.drawable.ic_cloud_off else R.drawable.ic_refresh
         ),
         message = stringResource(
             when {

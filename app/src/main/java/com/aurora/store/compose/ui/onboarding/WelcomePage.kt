@@ -93,7 +93,7 @@ private fun PageContent(onAboutAurora: () -> Unit = {}) {
             id = 5,
             title = stringResource(R.string.menu_disclaimer),
             subtitle = stringResource(R.string.disclaimer_subtitle),
-            icon = R.drawable.ic_disclaimer,
+            icon = R.drawable.ic_gavel,
             url = Constants.URL_DISCLAIMER
         )
     )

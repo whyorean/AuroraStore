@@ -45,7 +45,7 @@ fun Compatibility(
 
     if (!needsGms) {
         Info(
-            painter = painterResource(R.drawable.ic_menu_about),
+            painter = painterResource(R.drawable.ic_check_circle),
             titleColor = successColor,
             title = AnnotatedString(
                 text = stringResource(R.string.details_compatibility_gms_not_required_title)
@@ -76,13 +76,11 @@ fun Compatibility(
             R.string.details_compatibility_gms_required_title to
                 R.string.details_compatibility_gms_required_subtitle
     }
+    val works = title == R.string.details_compatibility_gms_used_title
+    val icon = if (works) R.drawable.ic_check_circle else R.drawable.ic_disclaimer
     Info(
-        painter = painterResource(R.drawable.ic_menu_about),
-        titleColor = if (title == R.string.details_compatibility_gms_used_title) {
-            successColor
-        } else {
-            warningColor
-        },
+        painter = painterResource(icon),
+        titleColor = if (works) successColor else warningColor,
         title = AnnotatedString(text = stringResource(title)),
         description = AnnotatedString(text = stringResource(subtitle))
     )

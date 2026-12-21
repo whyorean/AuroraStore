@@ -57,7 +57,7 @@ fun NotOnPlayContent(notOnPlay: NotOnPlay, onRetry: () -> Unit) {
             when (availability) {
                 is CountryAvailability.Found -> {
                     NoticeCard(
-                        icon = R.drawable.ic_disclaimer,
+                        icon = R.drawable.ic_public_off,
                         title = stringResource(R.string.details_not_in_country)
                     )
                     if (availability.countries.isNotEmpty()) {

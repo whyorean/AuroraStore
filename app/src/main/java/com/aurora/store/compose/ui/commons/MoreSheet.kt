@@ -38,7 +38,7 @@ fun MoreSheet(
         MoreItem(R.string.title_apps_games, R.drawable.ic_installed_apps) {
             onNavigateTo(Destination.Installed)
         },
-        MoreItem(R.string.title_blacklist_manager, R.drawable.ic_blacklist) {
+        MoreItem(R.string.title_blacklist_manager, R.drawable.ic_visibility_off) {
             onNavigateTo(Destination.Blacklist)
         },
         MoreItem(R.string.title_favourites_manager, R.drawable.ic_favorite_unchecked) {

@@ -62,7 +62,7 @@ fun OfflineBanner(modifier: Modifier = Modifier, onDismiss: () -> Unit = {}) {
             horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
         ) {
             Icon(
-                painter = painterResource(R.drawable.ic_network),
+                painter = painterResource(R.drawable.ic_cloud_off),
                 contentDescription = null,
                 modifier = Modifier.requiredSize(dimensionResource(R.dimen.icon_size_default))
             )

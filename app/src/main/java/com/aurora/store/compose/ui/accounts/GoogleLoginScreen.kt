@@ -272,7 +272,7 @@ fun GoogleLoginScreen(
             }
             if (loadFailed) {
                 Placeholder(
-                    painter = painterResource(R.drawable.ic_network),
+                    painter = painterResource(R.drawable.ic_cloud_off),
                     message = stringResource(R.string.google_login_load_failed),
                     actionLabel = stringResource(R.string.action_retry),
                     onAction = {

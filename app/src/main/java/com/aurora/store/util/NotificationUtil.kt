@@ -616,7 +616,7 @@ object NotificationUtil {
         displayName: String? = null,
         progress: Int = -1
     ): Notification = NotificationCompat.Builder(context, Constants.NOTIFICATION_CHANNEL_EXPORT)
-        .setSmallIcon(R.drawable.ic_file_copy)
+        .setSmallIcon(R.drawable.ic_file_export)
         .setContentTitle(displayName ?: context.getString(R.string.export_app_title))
         .setContentText(context.getString(R.string.export_app_summary))
         .setProgress(100, progress.coerceAtLeast(0), progress < 0)
@@ -679,7 +679,7 @@ object NotificationUtil {
         }
 
         val builder = NotificationCompat.Builder(context, Constants.NOTIFICATION_CHANNEL_EXPORT)
-            .setSmallIcon(R.drawable.ic_file_copy)
+            .setSmallIcon(R.drawable.ic_file_export)
             .setContentTitle(displayName).setContentText(content)
             .setContentIntent(getContentIntentForExport(context, uri))
             .setAutoCancel(true)
