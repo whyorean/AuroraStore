@@ -21,6 +21,7 @@ import com.aurora.store.data.model.UpdateCheckStatus
 import com.aurora.store.data.model.UpdateMode
 import com.aurora.store.data.room.update.Update
 import com.aurora.store.data.room.update.UpdateRefusal
+import com.aurora.store.util.PackageUtil
 import com.aurora.store.util.Preferences
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_AUTO
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_LAST_CHECKED
@@ -30,12 +31,16 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
@@ -43,6 +48,8 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 
 @HiltViewModel
 class UpdatesViewModel @Inject constructor(
@@ -60,18 +67,26 @@ class UpdatesViewModel @Inject constructor(
     val downloadsList get() = downloadHelper.downloadsList
     val ignoredUpdates get() = updateHelper.ignoredUpdates
 
-    val groups: StateFlow<UpdateGroups?> = updateHelper.updates
-        .map { updates ->
+    private val _sort = MutableStateFlow(UpdateSort.load(context))
+    val sort = _sort.asStateFlow()
+
+    // New trackers per update key, looked up only for the Relevance sort
+    private val newTrackers = MutableStateFlow<Map<String, Int>>(emptyMap())
+    private var trackerLookup: Job? = null
+
+    val groups: StateFlow<UpdateGroups?> =
+        combine(updateHelper.updates, _sort, newTrackers) { updates, sort, trackers ->
             updates?.let {
+                val known = trackers.takeIf { found -> it.all { update -> update.key in found } }
                 UpdateGroups.of(
-                    it,
+                    it.sortedFor(sort, known),
                     isSelf = { update -> update.isSelfUpdate(context) },
                     needsApproval = { update -> update.requiresOwnershipTransfer(context) }
                 )
             }
         }
-        .flowOn(Dispatchers.IO)
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+            .flowOn(Dispatchers.IO)
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     /**
      * Versions Play refused, by package; see [UpdateRefusal]. Read again whenever a download
@@ -125,6 +140,34 @@ class UpdatesViewModel @Inject constructor(
 
         // An empty list only means "no updates" once a check has actually run
         if (Preferences.getLong(context, PREFERENCE_UPDATES_LAST_CHECKED) == 0L) fetchUpdates()
+
+        combine(updateHelper.updates, _sort) { updates, sort ->
+            if (sort.sortBy == UpdateSortBy.RELEVANCE) updates.orEmpty() else emptyList()
+        }.onEach(::lookUpTrackers).launchIn(viewModelScope)
+    }
+
+    fun setSort(sort: UpdateSort) {
+        _sort.value = sort
+        sort.save(context)
+    }
+
+    private fun lookUpTrackers(updates: List<Update>) {
+        val missing = updates.filterNot { it.key in newTrackers.value }
+        if (missing.isEmpty()) return
+        trackerLookup?.cancel()
+        trackerLookup = viewModelScope.launch {
+            val limit = Semaphore(TRACKER_LOOKUPS_AT_ONCE)
+            val found = missing.map { update ->
+                async {
+                    limit.withPermit {
+                        val installed =
+                            PackageUtil.getInstalledVersionCode(context, update.packageName)
+                        update.key to getNewTrackers(update.packageName, installed).size
+                    }
+                }
+            }.awaitAll()
+            newTrackers.update { it + found }
+        }
     }
 
     fun fetchUpdates() {
@@ -173,5 +216,9 @@ class UpdatesViewModel @Inject constructor(
 
     fun cancelDownloads(packageNames: List<String>) {
         viewModelScope.launch { downloadHelper.cancelDownloads(packageNames) }
+    }
+
+    private companion object {
+        const val TRACKER_LOOKUPS_AT_ONCE = 4
     }
 }

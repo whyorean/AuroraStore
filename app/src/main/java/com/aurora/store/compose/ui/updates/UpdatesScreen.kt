@@ -18,7 +18,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
@@ -35,13 +38,16 @@ import com.aurora.store.compose.composable.ShimmerGroup
 import com.aurora.store.compose.composable.ShimmerUpdateItem
 import com.aurora.store.compose.composable.app.AppUpdateItem
 import com.aurora.store.compose.navigation.Destination
+import com.aurora.store.compose.ui.commons.SortSheet
 import com.aurora.store.data.model.DownloadStatus
 import com.aurora.store.data.room.download.Download
 import com.aurora.store.data.room.update.Update
 import com.aurora.store.data.room.update.UpdateRefusal
 import com.aurora.store.data.room.update.refusalIn
 import com.aurora.store.viewmodel.all.SectionAction
+import com.aurora.store.viewmodel.all.UpdateSortBy
 import com.aurora.store.viewmodel.all.UpdatesViewModel
+import com.aurora.store.viewmodel.all.labelRes
 
 @Composable
 fun UpdatesScreen(
@@ -61,14 +67,33 @@ fun UpdatesScreen(
     val installing by viewModel.installing.collectAsStateWithLifecycle()
     val refusals by viewModel.refusals.collectAsStateWithLifecycle()
     val checkStatus by viewModel.checkStatus.collectAsStateWithLifecycle()
+    val sort by viewModel.sort.collectAsStateWithLifecycle()
     val notice = checkStatus.notice(checking = fetchingUpdates)
+    var sortSheetVisible by rememberSaveable { mutableStateOf(false) }
 
-    fun LazyListScope.statusItems() {
+    if (sortSheetVisible) {
+        SortSheet(
+            options = UpdateSortBy.entries,
+            sortBy = sort.sortBy,
+            sortOrder = sort.sortOrder,
+            labelRes = { it.labelRes() },
+            onSortByChange = { viewModel.setSort(sort.copy(sortBy = it)) },
+            onSortOrderChange = { viewModel.setSort(sort.copy(sortOrder = it)) },
+            onDismiss = { sortSheetVisible = false }
+        )
+    }
+
+    fun LazyListScope.statusItems(sortable: Boolean = false) {
         item(key = "status") {
             UpdatesStatusRow(
                 checking = fetchingUpdates,
                 lastChecked = checkStatus.lastChecked,
-                onCheckNow = { viewModel.fetchUpdates() }
+                onCheckNow = { viewModel.fetchUpdates() },
+                onSort = if (sortable) {
+                    { sortSheetVisible = true }
+                } else {
+                    null
+                }
             )
         }
         notice?.let {
@@ -162,7 +187,7 @@ fun UpdatesScreen(
                         bottom = dimensionResource(R.dimen.fab_clearance)
                     )
                 ) {
-                    statusItems()
+                    statusItems(sortable = groups?.installableCount?.let { it > 1 } == true)
 
                     if (selfEntries.isNotEmpty()) {
                         item(key = "header_self") {
@@ -176,6 +201,7 @@ fun UpdatesScreen(
                             key = { "self-${it.first.packageName}" }
                         ) { (update, download) ->
                             AppUpdateItem(
+                                modifier = Modifier.animateItem(),
                                 update = update,
                                 download = download,
                                 isChecking = update.packageName in checkingPackages,
@@ -320,6 +346,7 @@ private fun LazyListScope.updateItems(
         key = { "$keyPrefix-${it.first.packageName}" }
     ) { (update, download) ->
         AppUpdateItem(
+            modifier = Modifier.animateItem(),
             update = update,
             download = download,
             isChecking = update.packageName in checkingPackages,

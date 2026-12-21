@@ -1038,6 +1038,8 @@
     <string name="installed_sort_date_installed">Date installed</string>
     <string name="installed_sort_date_updated">Date updated</string>
     <string name="installed_sort_package_name">Package name</string>
+    <!-- Updates sort: updates that bring no new permission or tracker first -->
+    <string name="updates_sort_relevance">Relevance</string>
     <string name="installed_sort_size">Size</string>
     <string name="installed_sort_ascending">Ascending</string>
     <string name="installed_sort_descending">Descending</string>

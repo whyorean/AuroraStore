@@ -40,7 +40,8 @@ fun UpdatesStatusRow(
     checking: Boolean,
     lastChecked: Long,
     onCheckNow: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onSort: (() -> Unit)? = null
 ) {
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(lastChecked) {
@@ -78,6 +79,13 @@ fun UpdatesStatusRow(
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+        if (onSort != null) {
+            TooltipIconButton(
+                painter = painterResource(R.drawable.ic_tune),
+                label = stringResource(R.string.installed_sort_by),
+                onClick = onSort
+            )
+        }
         TooltipIconButton(
             painter = painterResource(R.drawable.ic_refresh),
             label = stringResource(R.string.check_updates),
@@ -129,7 +137,8 @@ private fun UpdatesStatusPreview() {
         UpdatesStatusRow(
             checking = false,
             lastChecked = System.currentTimeMillis() - 3 * DateUtils.HOUR_IN_MILLIS,
-            onCheckNow = {}
+            onCheckNow = {},
+            onSort = {}
         )
         UpdatesNoticeCard(
             notice = UpdatesNotice.CHECK_FAILED,
