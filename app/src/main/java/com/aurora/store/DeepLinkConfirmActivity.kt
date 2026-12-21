@@ -9,6 +9,12 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.core.graphics.drawable.toBitmap
 import androidx.fragment.app.FragmentActivity
@@ -19,6 +25,9 @@ import com.aurora.store.compose.theme.AuroraTheme
 import com.aurora.store.compose.ui.commons.DeepLinkConfirmDialog
 import com.aurora.store.compose.ui.commons.DeepLinkTarget
 import com.aurora.store.util.Preferences
+import kotlinx.coroutines.delay
+
+private const val OPEN_ARM_DELAY_MS = 1_000L
 
 /**
  * Translucent trampoline that gates every external way into a listing: [Intent.ACTION_VIEW]
@@ -31,10 +40,50 @@ import com.aurora.store.util.Preferences
  */
 class DeepLinkConfirmActivity : FragmentActivity() {
 
+    private class Request(val target: Screen, val shown: DeepLinkTarget, val sourceLabel: String?)
+
+    private var request by mutableStateOf<Request?>(null)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
 
+        confirmOrForward()
+        if (isFinishing) return
+
+        setContent {
+            AuroraTheme {
+                request?.let { current ->
+                    // The sender can swap the link just as the user taps: a new link gets a new
+                    // dialog, which drops a press already under way, and Open arms only after
+                    // a moment so a tap aimed at the old link can't open the new one
+                    key(current) {
+                        var armed by remember { mutableStateOf(false) }
+                        LaunchedEffect(Unit) {
+                            delay(OPEN_ARM_DELAY_MS)
+                            armed = true
+                        }
+                        DeepLinkConfirmDialog(
+                            target = current.shown,
+                            sourceLabel = current.sourceLabel,
+                            onOpen = { forwardToAurora(current.target) },
+                            onDismiss = { finish() },
+                            openEnabled = armed
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    // singleTop: a link sent while the prompt is up arrives here, not in onCreate
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        confirmOrForward()
+    }
+
+    private fun confirmOrForward() {
         val target = resolveDeepLink()
         val shouldConfirm = target != null &&
             Preferences.getBoolean(this, Preferences.PREFERENCE_CONFIRM_EXTERNAL_DEEPLINK, true)
@@ -44,17 +93,7 @@ class DeepLinkConfirmActivity : FragmentActivity() {
             return
         }
 
-        val referrerLabel = resolveReferrerLabel()
-        setContent {
-            AuroraTheme {
-                DeepLinkConfirmDialog(
-                    target = target.deepLinkTarget(),
-                    sourceLabel = referrerLabel,
-                    onOpen = { forwardToAurora(target) },
-                    onDismiss = { finish() }
-                )
-            }
-        }
+        request = Request(target, target.deepLinkTarget(), resolveReferrerLabel())
     }
 
     /**

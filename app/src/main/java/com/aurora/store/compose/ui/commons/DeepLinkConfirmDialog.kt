@@ -38,7 +38,8 @@ fun DeepLinkConfirmDialog(
     target: DeepLinkTarget,
     sourceLabel: String?,
     onOpen: () -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    openEnabled: Boolean = true
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -90,7 +91,9 @@ fun DeepLinkConfirmDialog(
             }
         },
         confirmButton = {
-            Button(onClick = onOpen) { Text(text = stringResource(R.string.action_open)) }
+            Button(onClick = onOpen, enabled = openEnabled) {
+                Text(text = stringResource(R.string.action_open))
+            }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.action_cancel)) }
