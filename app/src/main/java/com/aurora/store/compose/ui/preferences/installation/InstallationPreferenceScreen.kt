@@ -120,7 +120,7 @@ fun InstallationPreferenceScreen(viewModel: InstallerViewModel = hiltViewModel()
 @Composable
 private fun ScreenContent(
     currentInstaller: Installer = Installer.SESSION,
-    installers: List<InstallerOption> = emptyList(),
+    installers: List<InstallerOption>? = emptyList(),
     onInstallerSelected: (installer: Installer) -> Unit = {},
     isDeviceOwner: Boolean = false,
     onClearDeviceOwner: () -> Unit = {}
@@ -131,7 +131,7 @@ private fun ScreenContent(
     }
     var showClearOwnerDialog by rememberSaveable { mutableStateOf(false) }
     var showMicroGPrerequisite by rememberSaveable { mutableStateOf(false) }
-    val current = installers.find { it.info.installer == currentInstaller }
+    val current = installers?.find { it.info.installer == currentInstaller }
 
     if (showMicroGPrerequisite) {
         MicroGInstallerPrerequisiteDialog(
@@ -174,6 +174,8 @@ private fun ScreenContent(
             modifier = Modifier.fillMaxSize(),
             contentPadding = paddingValues
         ) {
+            if (installers == null) return@LazyColumn
+
             if (current?.isSetUp == false) {
                 item {
                     FallbackNotice()

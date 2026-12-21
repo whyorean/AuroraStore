@@ -38,14 +38,19 @@ fun InstallerListItem(
             onClick = onClick
         ),
         headline = stringResource(installerInfo.title),
-        supporting = if (isSetUp == false) {
-            stringResource(
+        supporting = when (isSetUp) {
+            true -> subtitle
+            false -> stringResource(
                 R.string.pref_summary_joined,
                 stringResource(R.string.installer_not_set_up),
                 subtitle
             )
-        } else {
-            subtitle
+            // Holds the line a status will take, so the rows below stay put once it is known
+            null -> stringResource(
+                R.string.pref_summary_joined,
+                stringResource(R.string.status_verifying),
+                subtitle
+            )
         },
         // Name the app providing this installer, where several can serve the same one
         tertiary = installerInfo.provider

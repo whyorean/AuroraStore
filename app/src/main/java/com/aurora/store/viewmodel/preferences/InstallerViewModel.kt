@@ -69,7 +69,7 @@ class InstallerViewModel @Inject constructor(
         valueProvider = { installerId }
     )
 
-    private val _installers = MutableStateFlow<List<InstallerOption>>(emptyList())
+    private val _installers = MutableStateFlow<List<InstallerOption>?>(null)
     val installers = _installers.asStateFlow()
 
     init {
