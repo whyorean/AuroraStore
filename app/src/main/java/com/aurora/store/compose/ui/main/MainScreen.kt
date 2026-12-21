@@ -61,7 +61,6 @@ import com.aurora.store.compose.composable.maxContentWidth
 import com.aurora.store.compose.composable.rememberShortWindowBarBehavior
 import com.aurora.store.compose.composition.LocalMessenger
 import com.aurora.store.compose.composition.LocalNetworkStatus
-import com.aurora.store.compose.composition.MessengerHost
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.ui.apps.AppsGamesScreen
 import com.aurora.store.compose.ui.commons.AccountAvatar
@@ -466,8 +465,7 @@ fun MainScreen(
                     }
                 }
             )
-        },
-        snackbarHost = { MessengerHost() }
+        }
     ) { paddingValues ->
         Column(
             modifier = Modifier

@@ -49,7 +49,6 @@ import com.aurora.store.compose.composable.PreferenceHeader
 import com.aurora.store.compose.composable.SwitchListItem
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composition.LocalMessenger
-import com.aurora.store.compose.composition.MessengerHost
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.compose.ui.commons.ForceRestartDialog
 import com.aurora.store.compose.ui.preferences.SingleChoiceDialog
@@ -196,7 +195,6 @@ private fun ScreenContent(
     }
 
     Scaffold(
-        snackbarHost = { MessengerHost() },
         topBar = {
             TopAppBar(
                 title = stringResource(R.string.title_privacy_security),

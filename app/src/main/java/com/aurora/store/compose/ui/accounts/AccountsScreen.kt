@@ -61,7 +61,6 @@ import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.bottomOnly
 import com.aurora.store.compose.composable.exceptBottom
 import com.aurora.store.compose.composition.LocalMessenger
-import com.aurora.store.compose.composition.MessengerHost
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.compose.ui.commons.LoadingDialog
@@ -339,7 +338,6 @@ private fun ScreenContent(
     onRefreshAll: () -> Unit = {}
 ) {
     Scaffold(
-        snackbarHost = { MessengerHost() },
         topBar = {
             TopAppBar(
                 title = stringResource(R.string.title_account_manager),

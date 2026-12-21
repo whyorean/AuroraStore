@@ -78,7 +78,6 @@ import com.aurora.store.compose.composable.bottomOnly
 import com.aurora.store.compose.composable.exceptBottom
 import com.aurora.store.compose.composable.searchFieldFocus
 import com.aurora.store.compose.composition.LocalMessenger
-import com.aurora.store.compose.composition.MessengerHost
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.compose.ui.blacklist.menu.BlacklistMenu
@@ -316,8 +315,7 @@ private fun ScreenContent(
     }
 
     Scaffold(
-        topBar = { SearchBar() },
-        snackbarHost = { MessengerHost() }
+        topBar = { SearchBar() }
     ) { paddingValues ->
         val listState = rememberLazyListState()
         Box(

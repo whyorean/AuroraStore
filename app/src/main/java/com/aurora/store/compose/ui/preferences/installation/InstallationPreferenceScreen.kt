@@ -20,9 +20,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -30,7 +27,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -53,6 +49,7 @@ import com.aurora.store.compose.composable.InstallerListItem
 import com.aurora.store.compose.composable.PreferenceHeader
 import com.aurora.store.compose.composable.SwitchListItem
 import com.aurora.store.compose.composable.TopAppBar
+import com.aurora.store.compose.composition.LocalMessenger
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.compose.ui.commons.MicroGInstallerPrerequisiteDialog
 import com.aurora.store.data.installer.RootInstaller
@@ -63,7 +60,6 @@ import com.aurora.store.util.Preferences.PREFERENCE_AUTO_DELETE
 import com.aurora.store.util.save
 import com.aurora.store.viewmodel.preferences.InstallerOption
 import com.aurora.store.viewmodel.preferences.InstallerViewModel
-import kotlinx.coroutines.launch
 
 private const val TAG = "InstallationPreferences"
 
@@ -88,14 +84,11 @@ fun InstallationPreferenceScreen(viewModel: InstallerViewModel = hiltViewModel()
     var isDeviceOwner by remember { mutableStateOf(readDeviceOwner()) }
     val currentInstallerId by viewModel.currentInstaller.collectAsStateWithLifecycle()
     val installers by viewModel.installers.collectAsStateWithLifecycle()
-    val snackBarHostState = remember { SnackbarHostState() }
-    val scope = rememberCoroutineScope()
+    val messenger = LocalMessenger.current
     val removedAsOwner = stringResource(R.string.pref_clear_device_owner_done)
 
     LaunchedEffect(key1 = Unit) {
-        viewModel.error.collect { error ->
-            snackBarHostState.showSnackbar(message = error, duration = SnackbarDuration.Long)
-        }
+        viewModel.error.collect { error -> messenger.show(error) }
     }
 
     // A manager grants in its own screen, and its result callback may never reach us
@@ -106,7 +99,6 @@ fun InstallationPreferenceScreen(viewModel: InstallerViewModel = hiltViewModel()
     }
 
     ScreenContent(
-        snackBarHostState = snackBarHostState,
         currentInstaller = Installer.fromId(currentInstallerId),
         installers = installers,
         onInstallerSelected = { installer -> viewModel.save(installer) },
@@ -120,14 +112,13 @@ fun InstallationPreferenceScreen(viewModel: InstallerViewModel = hiltViewModel()
                 Log.w(TAG, "Could not clear device owner", exception)
             }
             isDeviceOwner = readDeviceOwner()
-            if (!isDeviceOwner) scope.launch { snackBarHostState.showSnackbar(removedAsOwner) }
+            if (!isDeviceOwner) messenger.show(removedAsOwner)
         }
     )
 }
 
 @Composable
 private fun ScreenContent(
-    snackBarHostState: SnackbarHostState = SnackbarHostState(),
     currentInstaller: Installer = Installer.SESSION,
     installers: List<InstallerOption> = emptyList(),
     onInstallerSelected: (installer: Installer) -> Unit = {},
@@ -167,7 +158,6 @@ private fun ScreenContent(
     }
 
     Scaffold(
-        snackbarHost = { SnackbarHost(hostState = snackBarHostState) },
         topBar = {
             TopAppBar(
                 title = stringResource(R.string.title_installation),

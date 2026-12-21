@@ -97,7 +97,6 @@ import com.aurora.store.compose.composable.offersNoVersion
 import com.aurora.store.compose.composable.rememberShortWindowBarBehavior
 import com.aurora.store.compose.composable.shouldWarnAboutAssetPacks
 import com.aurora.store.compose.composition.LocalMessenger
-import com.aurora.store.compose.composition.MessengerHost
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.navigation.NavigationToken.putScreen
 import com.aurora.store.compose.navigation.Screen
@@ -830,7 +829,6 @@ private fun ScreenContentApp(
         val barBehavior = rememberShortWindowBarBehavior()
         Scaffold(
             modifier = Modifier.collapsingBar(barBehavior),
-            snackbarHost = { MessengerHost() },
             topBar = {
                 TopAppBar(
                     scrollBehavior = barBehavior,

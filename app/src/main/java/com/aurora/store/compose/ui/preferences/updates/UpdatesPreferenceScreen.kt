@@ -55,7 +55,6 @@ import com.aurora.store.compose.composable.PreferenceHeader
 import com.aurora.store.compose.composable.SwitchListItem
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composition.LocalMessenger
-import com.aurora.store.compose.composition.MessengerHost
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.compose.ui.preferences.SingleChoiceDialog
@@ -279,8 +278,7 @@ private fun ScreenContent(
             TopAppBar(
                 title = stringResource(R.string.title_updates)
             )
-        },
-        snackbarHost = { MessengerHost() }
+        }
     ) { paddingValues ->
         LazyColumn(
             modifier = Modifier.fillMaxSize(),

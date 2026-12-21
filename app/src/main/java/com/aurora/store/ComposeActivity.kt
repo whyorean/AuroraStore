@@ -10,6 +10,7 @@ import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.CompositionLocalProvider
@@ -20,6 +21,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.Lifecycle
@@ -32,6 +34,7 @@ import com.aurora.store.compose.composable.ConsentHost
 import com.aurora.store.compose.composition.LocalAppMarkers
 import com.aurora.store.compose.composition.LocalMessenger
 import com.aurora.store.compose.composition.LocalNetworkStatus
+import com.aurora.store.compose.composition.MessengerHost
 import com.aurora.store.compose.composition.rememberMessenger
 import com.aurora.store.compose.navigation.NavDisplay
 import com.aurora.store.compose.navigation.NavigationToken.trustedScreen
@@ -163,8 +166,11 @@ class ComposeActivity : FragmentActivity() {
                         LocalAppMarkers provides appMarkers,
                         LocalMessenger provides messenger
                     ) {
-                        contentState.SaveableStateProvider(CONTENT_STATE_KEY) {
-                            NavDisplay(startDestination = startDestination)
+                        Box(modifier = Modifier.fillMaxSize()) {
+                            contentState.SaveableStateProvider(CONTENT_STATE_KEY) {
+                                NavDisplay(startDestination = startDestination)
+                            }
+                            MessengerHost(modifier = Modifier.align(Alignment.BottomCenter))
                         }
                     }
 

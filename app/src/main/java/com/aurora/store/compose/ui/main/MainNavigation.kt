@@ -48,7 +48,6 @@ internal fun MainScaffold(
     onSearchClick: () -> Unit,
     modifier: Modifier = Modifier,
     topBar: @Composable () -> Unit = {},
-    snackbarHost: @Composable () -> Unit = {},
     content: @Composable (PaddingValues) -> Unit
 ) {
     val useRail = !currentWindowAdaptiveInfoV2().isWindowCompact
@@ -93,7 +92,6 @@ internal fun MainScaffold(
                     }
                 ),
             topBar = topBar,
-            snackbarHost = snackbarHost,
             floatingActionButton = {
                 if (!useRail) SearchButton(onClick = onSearchClick)
             },
