@@ -1,0 +1,8 @@
+• Corregido el fallo al cargar detalles y biblioteca tras un cambio en Play
+• Instala aplicaciones en silencio mediante Dhizuku
+• Ya no pide acceso a todos los archivos
+• Corregidas las actualizaciones de juegos con archivos OBB, incluso en segundo plano
+• Corregido un cierre al salir desde una lista desplegada
+• Vuelven a mostrarse las compras integradas y la fecha de lanzamiento
+• Vuelven a cargarse las notas de Plexus en dispositivos nuevos
+• Traducciones actualizadas
