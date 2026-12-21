@@ -96,6 +96,21 @@ class MigrationTest {
         }
     }
 
+    @Test
+    fun downloadsHaveNoOlderVersionApprovedAfterTheMigration() {
+        withDatabase(19) { connection, db ->
+            db.execSQL(insertDownload(versionCode = 7))
+            migration(19).migrate(db)
+
+            connection.createStatement().use { statement ->
+                statement.executeQuery("SELECT olderVersionApproved FROM download").use { rows ->
+                    assertThat(rows.next()).isTrue()
+                    assertThat(rows.getInt(1)).isEqualTo(0)
+                }
+            }
+        }
+    }
+
     private fun insertDownload(versionCode: Long) =
         "INSERT INTO download (packageName, versionCode, offerType, isInstalled, " +
             "displayName, iconURL, size, id, downloadStatus, progress, speed, timeRemaining, " +

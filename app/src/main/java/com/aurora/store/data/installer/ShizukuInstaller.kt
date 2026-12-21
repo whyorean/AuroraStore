@@ -18,6 +18,7 @@ import com.aurora.store.data.installer.base.runClaimed
 import com.aurora.store.data.model.Installer
 import com.aurora.store.data.model.InstallerInfo
 import com.aurora.store.data.room.download.Download
+import com.aurora.store.data.room.download.OlderVersionApproval
 import com.aurora.store.util.PackageUtil.isSharedLibraryInstalled
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.File
@@ -110,16 +111,11 @@ class ShizukuInstaller @Inject constructor(
         }
 
         val created = exec(
-            listOf(
-                "pm",
-                "install-create",
-                "-i",
-                PLAY_PACKAGE_NAME,
-                "--user",
-                (Process.myUid() / 100_000).toString(),
-                "-r",
-                "-S",
-                files.sumOf { it.length() }.toString()
+            installCreateArgs(
+                userId = Process.myUid() / 100_000,
+                totalSize = files.sumOf { it.length() },
+                olderVersion = download.olderVersionApproval != OlderVersionApproval.NONE &&
+                    sharedLibPkgName.isBlank()
             )
         ).getOrElse { error ->
             fail(packageName, error.localizedMessage, error.stackTraceToString())
@@ -174,6 +170,13 @@ class ShizukuInstaller @Inject constructor(
             error ?: context.getString(R.string.installer_status_failure),
             extra ?: context.getString(R.string.installer_shizuku_unavailable)
         )
+    }
+
+    /** Uninstalls [packageName] for this user only, as the Shizuku server's own uid. */
+    fun uninstall(packageName: String): Result<Unit> = exec(
+        listOf("pm", "uninstall", "--user", (Process.myUid() / 100_000).toString(), packageName)
+    ).mapCatching { output ->
+        if (!output.contains("Success")) throw IOException(output)
     }
 
     /**

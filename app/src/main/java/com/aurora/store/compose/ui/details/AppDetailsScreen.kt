@@ -143,6 +143,7 @@ import com.aurora.store.data.model.StorageRequirement
 import com.aurora.store.data.providers.PermissionProvider.Companion.isGranted
 import com.aurora.store.data.providers.PermissionProvider.Companion.isPermittedToInstall
 import com.aurora.store.data.room.account.Account
+import com.aurora.store.data.room.download.OlderVersionApproval
 import com.aurora.store.data.room.review.LocalReview.Companion.toReview
 import com.aurora.store.util.FlavouredUtil
 import com.aurora.store.util.PackageUtil
@@ -298,9 +299,11 @@ fun AppDetailsScreen(
                     accounts = accounts,
                     storageWarning = storageWarning,
                     onDismissStorageWarning = { storageWarning = null },
-                    onDownload = { requestedApp -> viewModel.enqueueDownload(requestedApp) },
-                    onDownloadWith = { requestedApp, accountId ->
-                        viewModel.enqueueDownloadWith(requestedApp, accountId)
+                    onDownload = { requestedApp, olderVersionApproval ->
+                        viewModel.enqueueDownload(requestedApp, olderVersionApproval)
+                    },
+                    onDownloadWith = { requestedApp, accountId, olderVersionApproval ->
+                        viewModel.enqueueDownloadWith(requestedApp, accountId, olderVersionApproval)
                     },
                     onFavorite = {
                         val add = !favorite
@@ -424,8 +427,15 @@ private fun ScreenContentApp(
     accounts: List<Account> = emptyList(),
     storageWarning: StorageRequirement? = null,
     onDismissStorageWarning: () -> Unit = {},
-    onDownload: (requestedApp: App) -> Unit = {},
-    onDownloadWith: (requestedApp: App, accountId: String) -> Unit = { _, _ -> },
+    onDownload: (
+        requestedApp: App,
+        olderVersionApproval: OlderVersionApproval
+    ) -> Unit = { _, _ -> },
+    onDownloadWith: (
+        requestedApp: App,
+        accountId: String,
+        olderVersionApproval: OlderVersionApproval
+    ) -> Unit = { _, _, _ -> },
     onFavorite: () -> Unit = {},
     onCancelDownload: () -> Unit = {},
     onUninstall: () -> Unit = {},
@@ -565,9 +575,9 @@ private fun ScreenContentApp(
                 val request = installRequest
                 val requestedApp = request.appFrom(app)
                 if (request.accountId != null) {
-                    onDownloadWith(requestedApp, request.accountId)
+                    onDownloadWith(requestedApp, request.accountId, request.olderVersionApproval)
                 } else {
-                    onDownload(requestedApp)
+                    onDownload(requestedApp, request.olderVersionApproval)
                 }
                 onNavigateBack()
             }
@@ -1107,11 +1117,12 @@ private fun ScreenContentApp(
 
         is ExtraScreen.ManualDownload -> ManualDownloadScreen(
             packageName = app.packageName,
-            onRequestInstall = { requestedApp ->
+            onRequestInstall = { requestedApp, olderVersionApproval ->
                 onInstall(
                     InstallRequest(
                         versionCode = requestedApp.versionCode,
-                        versionName = requestedApp.versionName
+                        versionName = requestedApp.versionName,
+                        olderVersionApproval = olderVersionApproval
                     )
                 )
             }

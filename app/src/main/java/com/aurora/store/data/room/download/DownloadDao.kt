@@ -23,6 +23,22 @@ interface DownloadDao {
     suspend fun insert(download: Download)
 
     @Query(
+        "UPDATE download SET olderVersionApproved = :approval " +
+            "WHERE packageName = :packageName AND versionCode = :versionCode"
+    )
+    suspend fun approveOlderVersion(
+        packageName: String,
+        versionCode: Long,
+        approval: OlderVersionApproval
+    )
+
+    @Query(
+        "UPDATE download SET olderVersionApproved = 0 " +
+            "WHERE packageName = :packageName AND versionCode = :versionCode"
+    )
+    suspend fun clearOlderVersionApproval(packageName: String, versionCode: Long)
+
+    @Query(
         "UPDATE download SET downloadStatus=:downloadStatus, failureReason=NULL " +
             "WHERE packageName=:packageName AND versionCode=:versionCode"
     )

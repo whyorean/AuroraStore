@@ -38,7 +38,7 @@ import com.aurora.store.data.room.update.UpdateDao
         AppAccountBinding::class,
         AppNotification::class
     ],
-    version = 19,
+    version = 20,
     exportSchema = true
 )
 @TypeConverters(DownloadConverter::class, AccountConverter::class)

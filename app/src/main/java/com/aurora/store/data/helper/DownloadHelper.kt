@@ -29,6 +29,7 @@ import com.aurora.store.data.model.DownloadSortBy
 import com.aurora.store.data.model.DownloadStatus
 import com.aurora.store.data.room.download.Download
 import com.aurora.store.data.room.download.DownloadDao
+import com.aurora.store.data.room.download.OlderVersionApproval
 import com.aurora.store.data.room.download.forVersion
 import com.aurora.store.data.room.download.installTarget
 import com.aurora.store.data.room.suite.ExternalApk
@@ -60,6 +61,22 @@ internal fun downloadNetworkType(isAutomatic: Boolean, unmeteredOnly: Boolean): 
  * The queued download to start next, in queue order but manual ones first: an automatic one
  * may wait for Wi-Fi, and would hold up everything queued behind it.
  */
+/**
+ * Whether [download] was left mid-install, its files there but its version not installed. A newer
+ * version installed counts only for an older version the user approved.
+ */
+internal fun isStalledInstall(
+    download: Download,
+    installedVersionCode: Long,
+    hasFiles: Boolean
+): Boolean = download.status in setOf(DownloadStatus.COMPLETED, DownloadStatus.INSTALLING) &&
+    hasFiles &&
+    if (download.olderVersionApproval == OlderVersionApproval.NONE) {
+        installedVersionCode < download.versionCode
+    } else {
+        installedVersionCode != download.versionCode
+    }
+
 internal fun nextQueued(downloads: List<Download>): Download? =
     downloads.filter { it.status == DownloadStatus.QUEUED }.minByOrNull { it.isAutomatic }
 
@@ -169,6 +186,9 @@ class DownloadHelper @Inject constructor(
         }.forEach {
             Log.i(TAG, "${it.packageName} was installed while Aurora was away")
             downloadDao.updateStatus(it.packageName, it.versionCode, DownloadStatus.INSTALLED)
+            if (it.olderVersionApproval != OlderVersionApproval.NONE) {
+                downloadDao.clearOlderVersionApproval(it.packageName, it.versionCode)
+            }
             WorkManager.getInstance(context)
                 .cancelUniqueWork(workName(it.packageName, it.versionCode))
         }
@@ -177,9 +197,11 @@ class DownloadHelper @Inject constructor(
     private suspend fun recoverStalledInstalls(downloads: List<Download>) {
         downloads.filter {
             it.packageName != context.packageName &&
-                it.status in setOf(DownloadStatus.COMPLETED, DownloadStatus.INSTALLING) &&
-                it.hasDownloadedFiles(context) &&
-                !PackageUtil.isInstalled(context, it.packageName, it.versionCode)
+                isStalledInstall(
+                    it,
+                    PackageUtil.getInstalledVersionCode(context, it.packageName),
+                    it.hasDownloadedFiles(context)
+                )
         }.forEach {
             Log.i(TAG, "Recovering stalled install for ${it.packageName}")
             downloadDao.updateStatus(
@@ -248,8 +270,14 @@ class DownloadHelper @Inject constructor(
                     downloadDao.updateStatus(packageName, versionCode, DownloadStatus.INSTALLING)
                 }
 
-                is InstallerEvent.Installed -> if (existing.status != DownloadStatus.INSTALLED) {
-                    downloadDao.updateStatus(packageName, versionCode, DownloadStatus.INSTALLED)
+                is InstallerEvent.Installed -> {
+                    if (existing.status != DownloadStatus.INSTALLED) {
+                        downloadDao.updateStatus(packageName, versionCode, DownloadStatus.INSTALLED)
+                    }
+                    // Used up: installing this again later must not replace a newer version
+                    if (existing.olderVersionApproval != OlderVersionApproval.NONE) {
+                        downloadDao.clearOlderVersionApproval(packageName, versionCode)
+                    }
                 }
 
                 is InstallerEvent.Failed -> if (
@@ -298,18 +326,26 @@ class DownloadHelper @Inject constructor(
     /**
      * Enqueues an app for download & install
      * @param app [App] to download
+     * @param olderVersionApproval what the user agreed to if a newer version is installed
      */
-    suspend fun enqueueApp(app: App) {
-        enqueue(Download.fromApp(app))
+    suspend fun enqueueApp(
+        app: App,
+        olderVersionApproval: OlderVersionApproval = OlderVersionApproval.NONE
+    ) {
+        enqueue(Download.fromApp(app).copy(olderVersionApproval = olderVersionApproval))
     }
 
     /**
      * Enqueues an app for download using a chosen account. Binding to the default clears any
      * existing binding; a non-default account is persisted so future updates use it.
      */
-    suspend fun enqueueApp(app: App, accountId: String) {
+    suspend fun enqueueApp(
+        app: App,
+        accountId: String,
+        olderVersionApproval: OlderVersionApproval = OlderVersionApproval.NONE
+    ) {
         accountRepository.bindApp(app.packageName, accountId)
-        enqueueApp(app)
+        enqueueApp(app, olderVersionApproval)
     }
 
     /**
@@ -358,7 +394,15 @@ class DownloadHelper @Inject constructor(
      * each version is a download of its own.
      */
     private suspend fun enqueue(download: Download) {
-        val existing = getDownload(download.packageName, download.versionCode)
+        val found = getDownload(download.packageName, download.versionCode)
+        val existing = found?.withApprovalOf(download)
+        if (existing != null && existing != found) {
+            downloadDao.approveOlderVersion(
+                download.packageName,
+                download.versionCode,
+                existing.olderVersionApproval
+            )
+        }
         if (existing != null && download.isSameBuild(existing)) {
             if (existing.canInstall(context)) {
                 Log.i(TAG, "${download.packageName} already downloaded, installing directly")
@@ -372,8 +416,7 @@ class DownloadHelper @Inject constructor(
                 // thread, which is the main one when this comes from a view model.
                 withContext(Dispatchers.IO) {
                     runCatching {
-                        appInstaller.getPreferredInstaller(notifyOnFallback = true)
-                            .install(existing)
+                        appInstaller.install(existing)
                     }.onFailure { Log.e(TAG, "Failed to install ${download.packageName}", it) }
                 }
                 return
@@ -427,7 +470,7 @@ class DownloadHelper @Inject constructor(
         NotificationUtil.clearAppNotification(context, packageName)
         return withContext(Dispatchers.IO) {
             runCatching {
-                appInstaller.getPreferredInstaller(notifyOnFallback = true).install(existing)
+                appInstaller.install(existing)
                 true
             }.getOrElse {
                 Log.e(TAG, "Failed to install $packageName", it)

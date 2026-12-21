@@ -22,6 +22,7 @@ import com.aurora.store.BuildConfig
 import com.aurora.store.data.installer.base.IInstaller
 import com.aurora.store.data.model.Installer
 import com.aurora.store.data.model.InstallerInfo
+import com.aurora.store.data.room.download.Download
 import com.aurora.store.util.NotificationUtil
 import com.aurora.store.util.PackageUtil
 import com.aurora.store.util.PackageUtil.hasMicroGCompanion
@@ -49,7 +50,8 @@ class AppInstaller @Inject constructor(
     private val amInstaller: AMInstaller,
     private val shizukuInstaller: ShizukuInstaller,
     private val microGInstaller: MicroGInstaller,
-    private val dhizukuInstaller: DhizukuInstaller
+    private val dhizukuInstaller: DhizukuInstaller,
+    private val olderVersionInstall: OlderVersionInstall
 ) {
 
     companion object {
@@ -377,6 +379,45 @@ class AppInstaller @Inject constructor(
 
     private val defaultInstaller: IInstaller
         get() = sessionInstaller
+
+    /**
+     * Whether the installer in use puts an older version over a newer one, keeping its data,
+     * rather than needing it uninstalled first: only a root caller may. Blocks on the root probe.
+     */
+    fun installsOverNewerVersions(): Boolean = getPreferredInstaller().installsOverNewerVersions()
+
+    fun versionLeftByUninstall(packageName: String): Long =
+        olderVersionInstall.versionLeftByUninstall(packageName)
+
+    private fun IInstaller.installsOverNewerVersions(): Boolean = when (this) {
+        rootInstaller -> true
+        shizukuInstaller -> runCatching { Shizuku.getUid() == 0 }.getOrDefault(false)
+        else -> false
+    }
+
+    /**
+     * Installs [download] with the installer in use. An approved older version goes over the
+     * newer one where the installer can, and otherwise in its place once it is uninstalled.
+     */
+    fun install(download: Download) {
+        val installer = getPreferredInstaller(notifyOnFallback = true)
+        val installedVersionCode = PackageUtil.getInstalledVersionCode(
+            context,
+            download.packageName
+        )
+        when (
+            olderVersionStep(
+                download,
+                installedVersionCode,
+                installer.installsOverNewerVersions()
+            ) { olderVersionInstall.versionLeftByUninstall(download.packageName) }
+        ) {
+            OlderVersionStep.INSTALL -> installer.install(download)
+            OlderVersionStep.UNINSTALL_FIRST ->
+                olderVersionInstall.uninstallThenInstall(download, installer)
+            OlderVersionStep.REFUSE -> olderVersionInstall.refuse(download)
+        }
+    }
 
     /**
      * Returns the installer for the user's chosen mode, transparently falling back to the

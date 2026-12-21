@@ -37,6 +37,7 @@ import com.aurora.store.data.availability.CountryLookup
 import com.aurora.store.data.event.AuthEvent
 import com.aurora.store.data.event.InstallerEvent
 import com.aurora.store.data.helper.DownloadHelper
+import com.aurora.store.data.installer.AppInstaller
 import com.aurora.store.data.model.AppState
 import com.aurora.store.data.model.DownloadStatus
 import com.aurora.store.data.model.ExodusTracker
@@ -52,6 +53,7 @@ import com.aurora.store.data.model.followedState
 import com.aurora.store.data.model.hasNoReport
 import com.aurora.store.data.providers.AuthProvider
 import com.aurora.store.data.room.download.Download
+import com.aurora.store.data.room.download.OlderVersionApproval
 import com.aurora.store.data.room.download.forPackage
 import com.aurora.store.data.room.favourite.Favourite
 import com.aurora.store.data.room.favourite.FavouriteDao
@@ -113,7 +115,8 @@ class AppDetailsViewModel @Inject constructor(
     private val json: Json,
     private val accountRepository: AccountRepository,
     private val exodusRepository: ExodusRepository,
-    private val countryLookup: CountryLookup
+    private val countryLookup: CountryLookup,
+    private val appInstaller: AppInstaller
 ) : ViewModel() {
 
     private val _app = MutableStateFlow<App?>(null)
@@ -516,17 +519,32 @@ class AppDetailsViewModel @Inject constructor(
     val accounts = accountRepository.accounts
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    fun enqueueDownload(app: App) {
+    fun enqueueDownload(
+        app: App,
+        olderVersionApproval: OlderVersionApproval = OlderVersionApproval.NONE
+    ) {
         viewModelScope.launch(Dispatchers.IO) {
-            if (hasSpaceFor(app)) downloadHelper.enqueueApp(app)
+            if (hasSpaceFor(app)) downloadHelper.enqueueApp(app, olderVersionApproval)
         }
     }
 
-    fun enqueueDownloadWith(app: App, accountId: String) {
+    fun enqueueDownloadWith(
+        app: App,
+        accountId: String,
+        olderVersionApproval: OlderVersionApproval = OlderVersionApproval.NONE
+    ) {
         viewModelScope.launch(Dispatchers.IO) {
-            if (hasSpaceFor(app)) downloadHelper.enqueueApp(app, accountId)
+            if (hasSpaceFor(app)) {
+                downloadHelper.enqueueApp(app, accountId, olderVersionApproval)
+            }
         }
     }
+
+    /** See [AppInstaller.installsOverNewerVersions]; blocks on the root probe. */
+    fun installsOverNewerVersions(): Boolean = appInstaller.installsOverNewerVersions()
+
+    fun versionLeftByUninstall(packageName: String): Long =
+        appInstaller.versionLeftByUninstall(packageName)
 
     private suspend fun hasSpaceFor(app: App): Boolean {
         if (!downloadHelper.needsDownload(app.packageName, app.versionCode)) return true

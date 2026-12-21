@@ -49,7 +49,9 @@ data class Download(
     val isAutomatic: Boolean = false,
     val failureReason: String? = null,
     @ColumnInfo(defaultValue = "")
-    val versionName: String = ""
+    val versionName: String = "",
+    @ColumnInfo(name = "olderVersionApproved", defaultValue = "0")
+    val olderVersionApproval: OlderVersionApproval = OlderVersionApproval.NONE
 ) : Parcelable {
     val key: String get() = "$packageName/$versionCode"
 
@@ -65,6 +67,14 @@ data class Download(
     val isActive get() = isRunning || status == DownloadStatus.VERIFYING
 
     val isAwaitingInstall get() = status == DownloadStatus.AWAITING_INSTALL
+
+    /** This download, with what [request] approved for an older version when that is more. */
+    fun withApprovalOf(request: Download): Download =
+        if (request.olderVersionApproval > olderVersionApproval) {
+            copy(olderVersionApproval = request.olderVersionApproval)
+        } else {
+            this
+        }
 
     companion object {
         fun fromApp(app: App): Download = Download(

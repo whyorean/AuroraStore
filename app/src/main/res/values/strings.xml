@@ -114,6 +114,7 @@
     <string name="action_search">"Search"</string>
     <string name="action_share">"Share"</string>
     <string name="action_uninstall">"Uninstall"</string>
+    <string name="action_uninstall_and_install">Uninstall and install</string>
     <string name="action_free_up_space">Free up space</string>
     <string name="action_home_screen">Add to home screen</string>
     <string name="action_info">"App info"</string>
@@ -322,6 +323,7 @@
     <string name="installer_status_failure_blocked">Android blocked the install</string>
     <string name="installer_status_failure_session">Couldn\'t start the install. Try again, or choose another installer in Settings.</string>
     <string name="installer_status_failure_conflict">A version signed with a different key is already installed. Uninstall it first.</string>
+    <string name="installer_status_failure_older">An older version can\'t be installed over the newer one</string>
     <string name="installer_status_failure_incompatible">This app isn\'t compatible with this device</string>
     <string name="installer_status_failure_invalid">The downloaded files are damaged. Download the app again.</string>
     <string name="installer_status_failure_storage">Not enough storage space. Free up space and try again.</string>
@@ -743,7 +745,9 @@
     <string name="manual_download_versions_failed">Couldn\'t load versions</string>
     <string name="manual_download_confirm_title">Install this version?</string>
     <string name="manual_download_confirm_text">%1$s\n\nDownloads it from Google Play and installs it.</string>
-    <string name="manual_download_confirm_downgrade">%1$s\n\nThis is older than the version installed (%2$s). Android may refuse to install an older version unless you uninstall the app first.</string>
+    <string name="manual_download_confirm_downgrade">%1$s\n\nThis is older than the version installed (%2$s). Android can\'t install it over a newer version, so the app will be uninstalled first and its data deleted.</string>
+    <string name="manual_download_confirm_keep_data">%1$s\n\nThis is older than the version installed (%2$s). It will be installed over it, keeping the app\'s data.</string>
+    <string name="manual_download_older_than_kept">%1$s\n\nThis can\'t be installed. Uninstalling the app would still leave version %2$s, because it came with the device or is installed in another profile.</string>
     <string name="manual_download_older">Older than the version installed (%1$s)</string>
     <string name="manual_download_availability_warning">Some versions may be unavailable to download or incompatible with your device.</string>
     <string name="faqs_title" translatable="false">FAQs</string>

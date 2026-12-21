@@ -16,6 +16,7 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import android.net.Uri
 import android.os.Build
+import androidx.annotation.StringRes
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.PendingIntentCompat
@@ -343,7 +344,8 @@ object NotificationUtil {
         context: Context,
         packageName: String,
         displayName: String,
-        confirmIntent: Intent
+        confirmIntent: Intent,
+        @StringRes actionLabel: Int = R.string.action_install
     ) {
         val pendingIntent = PendingIntentCompat.getActivity(
             context,
@@ -367,7 +369,7 @@ object NotificationUtil {
             .addAction(
                 NotificationCompat.Action.Builder(
                     R.drawable.ic_install,
-                    context.getString(R.string.action_install),
+                    context.getString(actionLabel),
                     pendingIntent
                 ).build()
             )

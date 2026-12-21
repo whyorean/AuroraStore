@@ -16,6 +16,7 @@ import com.aurora.store.data.installer.base.runClaimed
 import com.aurora.store.data.model.Installer
 import com.aurora.store.data.model.InstallerInfo
 import com.aurora.store.data.room.download.Download
+import com.aurora.store.data.room.download.OlderVersionApproval
 import com.aurora.store.util.PackageUtil.isSharedLibraryInstalled
 import com.topjohnwu.superuser.Shell
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -110,8 +111,14 @@ class RootInstaller @Inject constructor(
 
         val userId = Process.myUid() / 100_000
         val result: Shell.Result =
-            Shell.cmd("pm install-create -i $PLAY_PACKAGE_NAME --user $userId -r -S $totalSize")
-                .exec()
+            Shell.cmd(
+                installCreateArgs(
+                    userId = userId,
+                    totalSize = totalSize,
+                    olderVersion = download.olderVersionApproval != OlderVersionApproval.NONE &&
+                        sharedLibPkgName.isBlank()
+                ).joinToString(" ")
+            ).exec()
 
         val sessionId = parseSessionId(result.out)
 

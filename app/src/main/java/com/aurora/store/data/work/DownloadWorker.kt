@@ -429,7 +429,7 @@ class DownloadWorker @AssistedInject constructor(
                 // so the user sees a clean "Downloading -> Installing" progression instead of
                 // a stale download bar lingering at 100%.
                 notifyStatus(DownloadStatus.INSTALLING, isProgress = true)
-                appInstaller.getPreferredInstaller(notifyOnFallback = true).install(download)
+                appInstaller.install(download)
                 Result.success()
             } catch (exception: Exception) {
                 Log.e(TAG, "Failed to install ${download.packageName}", exception)

@@ -36,6 +36,13 @@ class DownloadConverter @Inject constructor(private val json: Json) {
     @TypeConverter
     fun fromStringList(list: List<String>): String = json.encodeToString(list)
 
+    @TypeConverter
+    fun toOlderVersionApproval(value: Int): OlderVersionApproval =
+        OlderVersionApproval.entries.getOrElse(value) { OlderVersionApproval.NONE }
+
+    @TypeConverter
+    fun fromOlderVersionApproval(approval: OlderVersionApproval): Int = approval.ordinal
+
     /**
      * Empty rather than throwing on an undecodable value: Room reads the downloads at
      * startup, so one bad row would crash every launch. The worker re-resolves an empty list.

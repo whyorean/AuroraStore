@@ -16,3 +16,21 @@ internal fun shellQuote(value: String): String = "'" + value.replace("'", "'\\''
 
 internal fun failureText(err: List<String>, out: List<String>): String =
     err.ifEmpty { out }.joinToString(separator = "\n")
+
+/**
+ * `pm install-create` for root and Shizuku, both attributing the install to Play. Android lets
+ * only root install an [olderVersion] over a newer one (keeping its data), and only with `-d`.
+ */
+internal fun installCreateArgs(userId: Int, totalSize: Long, olderVersion: Boolean): List<String> =
+    listOfNotNull(
+        "pm",
+        "install-create",
+        "-i",
+        RootInstaller.PLAY_PACKAGE_NAME,
+        "--user",
+        userId.toString(),
+        "-r",
+        "-d".takeIf { olderVersion },
+        "-S",
+        totalSize.toString()
+    )

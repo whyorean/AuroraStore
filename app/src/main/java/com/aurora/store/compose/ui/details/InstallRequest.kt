@@ -7,6 +7,7 @@ package com.aurora.store.compose.ui.details
 
 import android.os.Parcelable
 import com.aurora.gplayapi.model.App
+import com.aurora.store.data.room.download.OlderVersionApproval
 import kotlinx.parcelize.Parcelize
 
 /**
@@ -17,7 +18,8 @@ import kotlinx.parcelize.Parcelize
 data class InstallRequest(
     val versionCode: Long? = null,
     val versionName: String = "",
-    val accountId: String? = null
+    val accountId: String? = null,
+    val olderVersionApproval: OlderVersionApproval = OlderVersionApproval.NONE
 ) : Parcelable {
 
     fun appFrom(app: App): App = versionCode?.let { app.atVersion(it, versionName) } ?: app

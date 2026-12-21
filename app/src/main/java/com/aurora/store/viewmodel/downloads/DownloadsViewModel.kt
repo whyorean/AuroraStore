@@ -143,7 +143,7 @@ class DownloadsViewModel @Inject constructor(
         // Staging copies every APK and the root probe blocks, neither belongs on the main thread
         viewModelScope.launch(Dispatchers.IO) {
             try {
-                appInstaller.getPreferredInstaller(notifyOnFallback = true).install(download)
+                appInstaller.install(download)
             } catch (exception: Exception) {
                 Log.e(TAG, "Failed to install ${download.packageName}", exception)
             }

@@ -185,6 +185,11 @@
             android:name=".data.receiver.InstallerStatusReceiver"
             android:exported="false" />
 
+        <!-- Uninstall Status Receiver (making way for an older version) -->
+        <receiver
+            android:name=".data.receiver.UninstallStatusReceiver"
+            android:exported="false" />
+
         <!-- Cancel Download Receiver-->
         <receiver
             android:name=".data.receiver.DownloadCancelReceiver"

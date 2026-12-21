@@ -19,6 +19,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ContainedLoadingIndicator
 import androidx.compose.material3.FilledTonalButton
@@ -26,11 +27,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.adaptive.WindowAdaptiveInfo
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -73,15 +76,18 @@ import com.aurora.store.compose.ui.sheets.VersionPickerSheet
 import com.aurora.store.compose.ui.sheets.title
 import com.aurora.store.data.model.AppState
 import com.aurora.store.data.model.VersionEntry
+import com.aurora.store.data.room.download.OlderVersionApproval
 import com.aurora.store.util.MAX_VERSION_CODE_DIGITS
 import com.aurora.store.util.PackageUtil
 import com.aurora.store.util.toVersionCodeOrNull
 import com.aurora.store.viewmodel.details.AppDetailsViewModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 @Composable
 fun ManualDownloadScreen(
     packageName: String,
-    onRequestInstall: (requestedApp: App) -> Unit,
+    onRequestInstall: (requestedApp: App, olderVersionApproval: OlderVersionApproval) -> Unit,
     viewModel: AppDetailsViewModel = hiltViewModel(key = packageName),
     windowAdaptiveInfo: WindowAdaptiveInfo = currentWindowAdaptiveInfoV2()
 ) {
@@ -95,6 +101,12 @@ fun ManualDownloadScreen(
     val installedVersionCode = remember(packageName, state.inProgress()) {
         PackageUtil.getInstalledVersionCode(context, packageName)
     }
+    val installsOverNewer by produceState(initialValue = false, packageName) {
+        value = withContext(Dispatchers.IO) { viewModel.installsOverNewerVersions() }
+    }
+    val leftByUninstall by produceState(initialValue = 0L, packageName, installedVersionCode) {
+        value = withContext(Dispatchers.IO) { viewModel.versionLeftByUninstall(packageName) }
+    }
     val topAppBarTitle = when {
         windowAdaptiveInfo.isWindowCompact -> app!!.displayName
         else -> stringResource(R.string.title_manual_download)
@@ -106,12 +118,15 @@ fun ManualDownloadScreen(
         currentVersionCode = app!!.versionCode,
         versions = versions,
         installedVersionCode = installedVersionCode,
+        installsOverNewer = installsOverNewer,
+        leftByUninstall = leftByUninstall,
         lookupInProgress = lookupInProgress,
         lookupFailed = lookupFailed,
         onLookup = viewModel::lookupVersions,
-        onRequestInstall = { versionCode ->
+        onRequestInstall = { versionCode, olderVersionApproval ->
             onRequestInstall(
-                app!!.atVersion(versionCode, versionNameOf(versionCode, app!!, versions))
+                app!!.atVersion(versionCode, versionNameOf(versionCode, app!!, versions)),
+                olderVersionApproval
             )
         }
     )
@@ -130,10 +145,15 @@ private fun ScreenContent(
     currentVersionCode: Long = 0L,
     versions: List<VersionEntry> = emptyList(),
     installedVersionCode: Long = 0L,
+    installsOverNewer: Boolean = false,
+    leftByUninstall: Long = 0,
     lookupInProgress: Boolean = false,
     lookupFailed: Boolean = false,
     onLookup: () -> Unit = {},
-    onRequestInstall: (versionCode: Long) -> Unit = {},
+    onRequestInstall: (
+        versionCode: Long,
+        olderVersionApproval: OlderVersionApproval
+    ) -> Unit = { _, _ -> },
     windowAdaptiveInfo: WindowAdaptiveInfo = currentWindowAdaptiveInfoV2()
 ) {
     var rejectedInput by remember { mutableStateOf(false) }
@@ -167,25 +187,65 @@ private fun ScreenContent(
     }
 
     pickedVersion?.let { entry ->
-        val downgrade = installedVersionCode > 0 && entry.versionCode < installedVersionCode
-        ConfirmDialog(
-            title = stringResource(R.string.manual_download_confirm_title),
-            text = if (downgrade) {
-                stringResource(
-                    R.string.manual_download_confirm_downgrade,
-                    entry.title(),
-                    installedVersionCode.toString()
-                )
-            } else {
-                stringResource(R.string.manual_download_confirm_text, entry.title())
-            },
-            confirmLabel = stringResource(R.string.action_install),
-            onConfirm = {
-                pickedVersion = null
-                onRequestInstall(entry.versionCode)
-            },
-            onDismiss = { pickedVersion = null }
-        )
+        val older = installedVersionCode > 0 && entry.versionCode < installedVersionCode
+        val uninstallsFirst = older && !installsOverNewer
+        if (uninstallsFirst && leftByUninstall > entry.versionCode) {
+            AlertDialog(
+                title = { Text(stringResource(R.string.manual_download_confirm_title)) },
+                text = {
+                    Text(
+                        stringResource(
+                            R.string.manual_download_older_than_kept,
+                            entry.title(),
+                            leftByUninstall.toString()
+                        )
+                    )
+                },
+                onDismissRequest = { pickedVersion = null },
+                confirmButton = {
+                    TextButton(onClick = { pickedVersion = null }) {
+                        Text(stringResource(R.string.action_close))
+                    }
+                }
+            )
+        } else {
+            ConfirmDialog(
+                title = stringResource(R.string.manual_download_confirm_title),
+                text = when {
+                    !older -> stringResource(R.string.manual_download_confirm_text, entry.title())
+                    uninstallsFirst -> stringResource(
+                        R.string.manual_download_confirm_downgrade,
+                        entry.title(),
+                        installedVersionCode.toString()
+                    )
+                    else -> stringResource(
+                        R.string.manual_download_confirm_keep_data,
+                        entry.title(),
+                        installedVersionCode.toString()
+                    )
+                },
+                confirmLabel = stringResource(
+                    if (uninstallsFirst) {
+                        R.string.action_uninstall_and_install
+                    } else {
+                        R.string.action_install
+                    }
+                ),
+                destructive = uninstallsFirst,
+                onConfirm = {
+                    pickedVersion = null
+                    onRequestInstall(
+                        entry.versionCode,
+                        when {
+                            !older -> OlderVersionApproval.NONE
+                            uninstallsFirst -> OlderVersionApproval.UNINSTALL_FIRST
+                            else -> OlderVersionApproval.INSTALL_OVER
+                        }
+                    )
+                },
+                onDismiss = { pickedVersion = null }
+            )
+        }
     }
 
     val typedCode = versionCode.text.toVersionCodeOrNull()
@@ -293,7 +353,14 @@ private fun ScreenContent(
                         modifier = Modifier.fillMaxWidth(),
                         enabled = !state.inProgress() && typedCode != null,
                         onClick = {
-                            typedCode?.let(onRequestInstall)
+                            typedCode?.let { code ->
+                                if (typedOlder) {
+                                    pickedVersion = versions.firstOrNull { it.versionCode == code }
+                                        ?: VersionEntry(version = "", versionCode = code)
+                                } else {
+                                    onRequestInstall(code, OlderVersionApproval.NONE)
+                                }
+                            }
                             focusManager.clearFocus()
                         }
                     ) {
