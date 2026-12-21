@@ -412,8 +412,8 @@
     <string name="tab_trending">"Trending"</string>
     <string name="tracker_warning_title">New trackers detected</string>
     <string name="tracker_warning_desc">This update adds trackers that weren\'t in the installed version:</string>
-    <string name="asset_pack_warning_title">Some files may be missing</string>
-    <string name="asset_pack_warning_desc">%1$s comes with asset packs, extra files that the Play Store can deliver after the app is installed. Aurora Store can\'t download those later deliveries, so the app may ask for Google Play or not work fully.</string>
+    <string name="asset_pack_warning_title">Some files will be missing</string>
+    <string name="asset_pack_warning_desc">%1$s needs asset packs, extra files that only the Play Store can deliver after the app is installed. Aurora Store can\'t download them, so the app will ask for Google Play or not work fully.</string>
     <string name="details_not_on_play">Google Play has no page for this app</string>
     <string name="details_not_on_play_desc">It may have been removed, or not be offered in this account\'s country.</string>
     <string name="details_not_in_country">Not offered in this account\'s country</string>

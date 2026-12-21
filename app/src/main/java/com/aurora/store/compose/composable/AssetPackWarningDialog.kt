@@ -20,8 +20,8 @@ import com.aurora.store.R
 import com.aurora.store.compose.preview.ThemePreviewProvider
 
 /**
- * Fast-follow and on-demand asset packs come from the Play Store itself, which Aurora
- * can't do. Details don't say how a pack is delivered; installed apps have theirs.
+ * Play lists only the packs it delivers after install (install-time packs arrive as splits),
+ * and only the Play Store can fetch those; an installed app already has its packs.
  */
 internal fun shouldWarnAboutAssetPacks(packs: List<AppAssetPack>, isInstalled: Boolean): Boolean =
     !isInstalled && packs.isNotEmpty()
