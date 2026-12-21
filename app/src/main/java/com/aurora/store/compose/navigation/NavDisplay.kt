@@ -368,7 +368,8 @@ fun NavDisplay(startDestination: NavKey) {
             entry<Screen.GoogleLogin> { screen ->
                 GoogleLoginScreen(
                     addAccount = screen.addAccount,
-                    onNavigateTo = navigateFrom(screen)
+                    onNavigateTo = navigateFrom(screen),
+                    onClose = { backstack.popIfShowing(screen) }
                 )
             }
 

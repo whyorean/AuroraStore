@@ -127,6 +127,7 @@ private fun clearSignInData(webView: WebView) {
 @Composable
 fun GoogleLoginScreen(
     onNavigateTo: (Destination) -> Unit,
+    onClose: () -> Unit,
     addAccount: Boolean = false,
     viewModel: AuthViewModel = hiltViewModel()
 ) {
@@ -163,7 +164,7 @@ fun GoogleLoginScreen(
                         event.error ?: resources.getString(R.string.toast_aas_token_failed),
                         Toast.LENGTH_LONG
                     ).show()
-                    onNavigateTo(if (addAccount) Destination.Accounts else Destination.Splash())
+                    if (addAccount) onClose() else onNavigateTo(Destination.Splash())
                 }
             }
         }
@@ -175,7 +176,7 @@ fun GoogleLoginScreen(
         LaunchedEffect(Unit) {
             viewModel.accountAdded.collect { error ->
                 if (error != null) Toast.makeText(context, error, Toast.LENGTH_LONG).show()
-                onNavigateTo(Destination.Accounts)
+                onClose()
             }
         }
     } else {
@@ -195,7 +196,7 @@ fun GoogleLoginScreen(
     if (!hasWebView) {
         LaunchedEffect(Unit) {
             Toast.makeText(context, R.string.webview_unavailable, Toast.LENGTH_LONG).show()
-            onNavigateTo(if (addAccount) Destination.Accounts else Destination.Splash())
+            if (addAccount) onClose() else onNavigateTo(Destination.Splash())
         }
         return
     }
@@ -216,7 +217,7 @@ fun GoogleLoginScreen(
             if (backDispatcher != null) {
                 backDispatcher.onBackPressed()
             } else {
-                onNavigateTo(if (addAccount) Destination.Accounts else Destination.Splash())
+                if (addAccount) onClose() else onNavigateTo(Destination.Splash())
             }
         }
         AlertDialog(

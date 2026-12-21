@@ -6,6 +6,7 @@
 package com.aurora.store.compose
 
 import com.aurora.store.compose.navigation.isShowing
+import com.aurora.store.compose.navigation.popIfShowing
 import com.aurora.store.compose.navigation.pushIfNew
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
@@ -40,5 +41,24 @@ class BackStackTest {
         if (stack.isShowing("main")) stack.pushIfNew("details-b")
 
         assertThat(stack).containsExactly("main", "details-a").inOrder()
+    }
+
+    @Test
+    fun aScreenThatClosesLeavesTheOneBelowOnTop() {
+        val stack = mutableListOf("main", "accounts", "login")
+
+        assertThat(stack.popIfShowing("login")).isTrue()
+
+        assertThat(stack).containsExactly("main", "accounts").inOrder()
+    }
+
+    @Test
+    fun aScreenNoLongerOnTopCannotCloseAnother() {
+        val stack = mutableListOf("main", "accounts", "login")
+
+        stack.popIfShowing("login")
+        assertThat(stack.popIfShowing("login")).isFalse()
+
+        assertThat(stack).containsExactly("main", "accounts").inOrder()
     }
 }
