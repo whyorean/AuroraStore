@@ -49,7 +49,11 @@ fun LinkListItem(
                 modifier = Modifier
                     .requiredSize(dimensionResource(R.dimen.icon_size_default))
                     .clip(CircleShape),
-                colorFilter = if (iconTint != null) ColorFilter.tint(color = iconTint) else null
+                colorFilter = if (iconTint != null && !link.brand) {
+                    ColorFilter.tint(color = iconTint)
+                } else {
+                    null
+                }
             )
         }
     )

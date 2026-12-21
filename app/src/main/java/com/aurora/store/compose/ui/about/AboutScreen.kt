@@ -85,7 +85,7 @@ private fun ScreenContent() {
             title = stringResource(R.string.details_dev_website),
             subtitle = stringResource(R.string.about_website_summary),
             url = URL_WEBSITE,
-            icon = R.drawable.ic_about
+            icon = R.drawable.ic_web
         ),
         Link(
             id = 1,
@@ -106,35 +106,39 @@ private fun ScreenContent() {
             title = stringResource(R.string.about_report_problem),
             subtitle = stringResource(R.string.about_report_problem_summary),
             url = URL_ISSUES,
-            icon = R.drawable.ic_help
+            icon = R.drawable.ic_bug_report
         ),
         Link(
             id = 4,
             title = stringResource(R.string.about_xda),
             subtitle = stringResource(R.string.about_xda_summary),
             url = URL_XDA,
-            icon = R.drawable.ic_xda
+            icon = R.drawable.ic_xda,
+            brand = true
         ),
         Link(
             id = 5,
             title = stringResource(R.string.about_telegram),
             subtitle = stringResource(R.string.about_telegram_summary),
             url = URL_TELEGRAM,
-            icon = R.drawable.ic_telegram
+            icon = R.drawable.ic_telegram,
+            brand = true
         ),
         Link(
             id = 6,
             title = stringResource(R.string.about_gitlab),
             subtitle = stringResource(R.string.about_gitlab_summary),
             url = GITLAB_URL,
-            icon = R.drawable.ic_gitlab
+            icon = R.drawable.ic_gitlab,
+            brand = true
         ),
         Link(
             id = 7,
             title = stringResource(R.string.about_fdroid),
             subtitle = stringResource(R.string.about_fdroid_summary),
             url = URL_FDROID,
-            icon = R.drawable.ic_fdroid
+            icon = R.drawable.ic_fdroid,
+            brand = true
         )
     )
 
@@ -175,42 +179,48 @@ private fun ScreenContent() {
             title = stringResource(R.string.about_bitcoin_btc),
             subtitle = stringResource(R.string.about_copy_address, shortAddress(ADDRESS_BTC)),
             url = ADDRESS_BTC,
-            icon = R.drawable.ic_bitcoin_btc
+            icon = R.drawable.ic_bitcoin_btc,
+            brand = true
         ),
         Link(
             id = 201,
             title = stringResource(R.string.about_bitcoin_bch),
             subtitle = stringResource(R.string.about_copy_address, shortAddress(ADDRESS_BCH)),
             url = ADDRESS_BCH,
-            icon = R.drawable.ic_bitcoin_bch
+            icon = R.drawable.ic_bitcoin_bch,
+            brand = true
         ),
         Link(
             id = 202,
             title = stringResource(R.string.about_bitcoin_eth),
             subtitle = stringResource(R.string.about_copy_address, shortAddress(ADDRESS_ETH)),
             url = ADDRESS_ETH,
-            icon = R.drawable.ic_ethereum_eth
+            icon = R.drawable.ic_ethereum_eth,
+            brand = true
         ),
         Link(
             id = 203,
             title = stringResource(R.string.about_bhim),
             subtitle = stringResource(R.string.about_bhim_summary),
             url = URL_UPI,
-            icon = R.drawable.ic_bhim
+            icon = R.drawable.ic_bhim,
+            brand = true
         ),
         Link(
             id = 204,
             title = stringResource(R.string.about_paypal),
             subtitle = stringResource(R.string.about_paypal_summary),
             url = URL_PAYPAL,
-            icon = R.drawable.ic_paypal
+            icon = R.drawable.ic_paypal,
+            brand = true
         ),
         Link(
             id = 205,
             title = stringResource(R.string.about_libera),
             subtitle = stringResource(R.string.about_libera_summary),
             url = URL_LIBERAPAY,
-            icon = R.drawable.ic_libera_pay
+            icon = R.drawable.ic_libera_pay,
+            brand = true
         )
     )
 
@@ -230,6 +240,7 @@ private fun ScreenContent() {
             LinkListItem(
                 link = link,
                 onClick = { open(link) },
+                iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
                 onClickLabel = stringResource(
                     if (link.url.startsWith("http")) {
                         R.string.action_open

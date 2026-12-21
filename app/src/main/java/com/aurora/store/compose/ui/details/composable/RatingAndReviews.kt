@@ -198,17 +198,13 @@ fun RatingAndReviews(
                     )
                     .requiredHeight(fontScaled(dimensionResource(R.dimen.review_height)))
             ) {
-                ReviewListItem(
-                    review = featuredReviews[page],
-                    maxCommentLines = FEATURED_REVIEW_LINES
-                )
+                ReviewListItem(review = featuredReviews[page], fitToHeight = true)
             }
         }
     }
 }
 
 private const val MAX_RATING = 5F
-private const val FEATURED_REVIEW_LINES = 6
 
 internal fun Rating.hasStars(): Boolean =
     listOf(oneStar, twoStar, threeStar, fourStar, fiveStar).any { it > 0 }

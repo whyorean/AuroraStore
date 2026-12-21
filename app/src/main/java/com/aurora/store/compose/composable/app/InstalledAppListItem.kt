@@ -107,7 +107,7 @@ private fun buildInstalledExtras(
         add(stringResource(R.string.installed_updated_at, relative))
     }
     if (!installerLabel.isNullOrBlank()) add(installerLabel)
-}.joinToString(separator = "  •  ")
+}.joinToString(separator = " • ")
 
 @PreviewWrapper(ThemePreviewProvider::class)
 @Preview(showBackground = true)

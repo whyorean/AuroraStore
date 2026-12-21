@@ -152,7 +152,7 @@ private fun appFacts(app: App): String {
         if (!app.isFree && app.price.isNotBlank()) add(app.price)
         if (app.containsAds) add(stringResource(R.string.details_contains_ads))
         if (app.requiresGMS()) add(stringResource(R.string.details_gsf_dependent))
-    }.joinToString(separator = "  •  ")
+    }.joinToString(separator = " • ")
 }
 
 @PreviewWrapper(ThemePreviewProvider::class)

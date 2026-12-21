@@ -31,6 +31,6 @@
 
     <dimen name="review_height">200dp</dimen>
 
-    <dimen name="scroll_hint_padding">5dp</dimen>
+    <dimen name="scroll_fade_height">48dp</dimen>
     <dimen name="fab_clearance">88dp</dimen>
 </resources>

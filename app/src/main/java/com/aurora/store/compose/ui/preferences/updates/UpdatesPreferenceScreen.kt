@@ -350,7 +350,7 @@ private fun ScreenContent(
                             Text(
                                 restrictions.map { stringResource(it) }
                                     .ifEmpty { listOf(none) }
-                                    .joinToString(" · ")
+                                    .joinToString(" • ")
                             )
                         }
                     )

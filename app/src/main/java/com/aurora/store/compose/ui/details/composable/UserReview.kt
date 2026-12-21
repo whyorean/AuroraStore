@@ -136,7 +136,7 @@ private fun ReviewSummary(review: Review, busy: Boolean, onEdit: () -> Unit, onD
                 ) {
                     StarRating(rating = review.rating, starSize = 20.dp)
                     if (review.timeStamp > 0L) {
-                        Text(text = "·", style = MaterialTheme.typography.bodySmall)
+                        Text(text = "•", style = MaterialTheme.typography.bodySmall)
                         Text(
                             text = DateUtils.formatDateTime(
                                 LocalContext.current,

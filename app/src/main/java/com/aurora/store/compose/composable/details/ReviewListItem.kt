@@ -10,6 +10,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
@@ -35,21 +36,23 @@ import com.aurora.store.compose.preview.ReviewPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
 
 /**
- * Composable for viewing a review about an app, read by TalkBack as one item
+ * Composable for viewing a review about an app
  * @param modifier The modifier to be applied to the composable
  * @param review [Review] about an app
- * @param maxCommentLines Lines of the comment to show before an ellipsis
+ * @param fitToHeight Fill the height the caller fixes, the comment ending in an ellipsis where
+ * the space runs out (a card of fixed height); otherwise as tall as the review
  */
 @Composable
 fun ReviewListItem(
     modifier: Modifier = Modifier,
     review: Review,
     showReply: Boolean = false,
-    maxCommentLines: Int = Int.MAX_VALUE
+    fitToHeight: Boolean = false
 ) {
     Row(
         modifier = modifier
             .fillMaxWidth()
+            .then(if (fitToHeight) Modifier.fillMaxHeight() else Modifier)
             .semantics(mergeDescendants = true) {}
             .padding(
                 horizontal = dimensionResource(R.dimen.margin_page),
@@ -60,7 +63,11 @@ fun ReviewListItem(
             model = review.userPhotoUrl.takeIf { it.isNotBlank() },
             modifier = Modifier.requiredSize(dimensionResource(R.dimen.icon_size_small))
         )
-        Column(modifier = Modifier.padding(start = dimensionResource(R.dimen.spacing_large))) {
+        Column(
+            modifier = Modifier
+                .padding(start = dimensionResource(R.dimen.spacing_large))
+                .then(if (fitToHeight) Modifier.fillMaxHeight() else Modifier)
+        ) {
             Text(
                 text = review.userName,
                 style = MaterialTheme.typography.bodyMedium,
@@ -85,9 +92,9 @@ fun ReviewListItem(
                 )
             }
             Text(
+                modifier = if (fitToHeight) Modifier.weight(1F, fill = false) else Modifier,
                 text = review.comment,
                 style = MaterialTheme.typography.bodySmall,
-                maxLines = maxCommentLines,
                 overflow = TextOverflow.Ellipsis
             )
             if (showReply && review.replyText.isNotBlank()) {

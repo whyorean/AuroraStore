@@ -117,7 +117,7 @@ fun AppUpdateItem(
                 shownSize.takeIf { it > 0 }
                     ?.let { Formatter.formatShortFileSize(LocalContext.current, it) },
                 update.updatedOn.ifBlank { null }
-            ).joinToString("  •  ")
+            ).joinToString(" • ")
             if (sizeAndDate.isNotEmpty()) {
                 Text(
                     text = sizeAndDate,

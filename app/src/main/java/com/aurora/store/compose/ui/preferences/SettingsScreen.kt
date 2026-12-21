@@ -225,7 +225,7 @@ private fun summaryFor(destination: Destination, state: SettingsState): Summary?
         Destination.SecurityPreference -> listOfNotNull(
             if (state.appLock) stringResource(R.string.pref_privacy_summary_lock) else null,
             if (state.proxy) stringResource(R.string.pref_privacy_summary_proxy) else null
-        ).takeIf { it.isNotEmpty() }?.let { Summary(it.joinToString(" · ")) }
+        ).takeIf { it.isNotEmpty() }?.let { Summary(it.joinToString(" • ")) }
 
         Destination.CompatibilityPreference -> state.spoofedDevice?.let {
             Summary(stringResource(R.string.pref_compatibility_summary_device, it))

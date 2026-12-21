@@ -14,7 +14,7 @@
     <string name="about_whats_new_summary">Release notes for each version</string>
     <string name="about_report_problem">Report a problem</string>
     <string name="about_report_problem_summary">Tell the developers on GitLab</string>
-    <string name="about_copy_address">Copy address · <xliff:g id="address">%1$s</xliff:g></string>
+    <string name="about_copy_address">Copy address • <xliff:g id="address">%1$s</xliff:g></string>
     <string name="about_terms_summary">The terms you agree to when you use Google Play</string>
     <string name="about_wiki_title">Wiki</string>
     <string name="about_wiki_summary">Find answers to frequently asked questions (F.A.Q.), troubleshooting steps and more</string>
@@ -38,7 +38,7 @@
     <string name="account_anonymous">"Anonymous"</string>
     <string name="account_google">"Google"</string>
     <string name="account_login_using">Log in using</string>
-    <string name="account_anonymous_summary">Shared account · free apps only</string>
+    <string name="account_anonymous_summary">Shared account • free apps only</string>
     <string name="account_set_default">Set as default</string>
     <string name="account_default">Default</string>
     <string name="account_remove">Remove</string>
@@ -110,7 +110,6 @@
     <string name="action_request_analysis">Request new analysis</string>
     <string name="action_restart">"Restart"</string>
     <string name="action_retry">"Retry"</string>
-    <string name="action_scroll_down">Scroll down</string>
     <string name="action_search">"Search"</string>
     <string name="action_share">"Share"</string>
     <string name="action_uninstall">"Uninstall"</string>
@@ -256,11 +255,12 @@
     <string name="title_privacy_security">Privacy and security</string>
     <string name="title_accounts_sign_in">Accounts and sign-in</string>
     <string name="pref_accounts_summary">Switch, add or remove the accounts Aurora Store signs in with</string>
+    <!-- Two facts on one settings summary line, e.g. "Install automatically • Every 3 hours" -->
     <string name="pref_group_which_apps">Which apps to update</string>
     <string name="pref_group_before_updating">Before updating</string>
     <string name="pref_group_after_installing">After installing</string>
     <string name="pref_group_your_data">Your data</string>
-    <string name="pref_summary_joined"><xliff:g id="first">%1$s</xliff:g> · <xliff:g id="second">%2$s</xliff:g></string>
+    <string name="pref_summary_joined"><xliff:g id="first">%1$s</xliff:g> • <xliff:g id="second">%2$s</xliff:g></string>
     <string name="pref_notifications_off_summary">Off for Aurora Store</string>
     <!-- The first two languages, then how many more, e.g. "English, Hindi +1" -->
     <string name="pref_language_summary_more"><xliff:g id="languages">%1$s</xliff:g> +<xliff:g id="count">%2$d</xliff:g></string>

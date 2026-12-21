@@ -209,10 +209,8 @@ private fun ScreenContentReport(
             }
             ScrollHint(
                 listState = listState,
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(paddingValues.bottomOnly())
-                    .padding(bottom = dimensionResource(R.dimen.fab_clearance))
+                modifier = Modifier.align(Alignment.BottomCenter),
+                bottomPadding = paddingValues.calculateBottomPadding()
             )
         }
     }
