@@ -5,51 +5,69 @@
 
 package com.aurora.store.tv.theme
 
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.ColorScheme as Material3ColorScheme
 import androidx.compose.material3.LocalContentColor as Material3LocalContentColor
 import androidx.compose.material3.MaterialTheme as Material3Theme
-import androidx.compose.material3.darkColorScheme as material3DarkColorScheme
-import androidx.compose.material3.lightColorScheme as material3LightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.luminance
+import androidx.tv.material3.ColorScheme
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.darkColorScheme
 import androidx.tv.material3.lightColorScheme
+import com.aurora.store.compose.theme.AuroraTheme
 
-/**
- * App theme for the TV flavor.
- *
- * TV screens mix two design systems: our own chrome uses Compose-for-TV (`androidx.tv.material3`),
- * while the reused app-details sections come from the phone UI and use Material3
- * (`androidx.compose.material3`). The two libraries have *separate* `MaterialTheme` and
- * `LocalContentColor` composition locals, so both must be themed or one set of components renders
- * with wrong/black colors. We therefore:
- *  - provide the TV color scheme + a TV [Surface] (themed background and TV content color), and
- *  - provide the Material3 color scheme + explicitly set the Material3 content color to onSurface
- *    (the TV [Surface] only sets the TV content color; the Material3 one would otherwise default to
- *    black and be invisible in dark mode).
- *
- * TVs are predominantly dark-themed; we follow the system setting but default to dark.
- */
+/** The phone's theme, which reused phone pages draw with, mirrored into Compose for TV. */
 @Composable
 fun Theme(content: @Composable () -> Unit) {
-    val darkTheme = isSystemInDarkTheme()
-    val tvColorScheme = if (darkTheme) darkColorScheme() else lightColorScheme()
-    val material3ColorScheme =
-        if (darkTheme) material3DarkColorScheme() else material3LightColorScheme()
-
-    MaterialTheme(colorScheme = tvColorScheme) {
-        Material3Theme(colorScheme = material3ColorScheme) {
+    AuroraTheme {
+        val material3 = Material3Theme.colorScheme
+        MaterialTheme(colorScheme = material3.toTv()) {
             Surface(modifier = Modifier.fillMaxSize()) {
                 CompositionLocalProvider(
-                    Material3LocalContentColor provides material3ColorScheme.onSurface
+                    Material3LocalContentColor provides material3.onSurface
                 ) {
                     content()
                 }
             }
         }
     }
+}
+
+private fun Material3ColorScheme.toTv(): ColorScheme {
+    val scheme = if (background.luminance() < 0.5f) darkColorScheme() else lightColorScheme()
+    return scheme.copy(
+        primary = primary,
+        onPrimary = onPrimary,
+        primaryContainer = primaryContainer,
+        onPrimaryContainer = onPrimaryContainer,
+        inversePrimary = inversePrimary,
+        secondary = secondary,
+        onSecondary = onSecondary,
+        secondaryContainer = secondaryContainer,
+        onSecondaryContainer = onSecondaryContainer,
+        tertiary = tertiary,
+        onTertiary = onTertiary,
+        tertiaryContainer = tertiaryContainer,
+        onTertiaryContainer = onTertiaryContainer,
+        background = background,
+        onBackground = onBackground,
+        surface = surface,
+        onSurface = onSurface,
+        surfaceVariant = surfaceVariant,
+        onSurfaceVariant = onSurfaceVariant,
+        surfaceTint = surfaceTint,
+        inverseSurface = inverseSurface,
+        inverseOnSurface = inverseOnSurface,
+        error = error,
+        onError = onError,
+        errorContainer = errorContainer,
+        onErrorContainer = onErrorContainer,
+        border = outline,
+        borderVariant = outlineVariant,
+        scrim = scrim
+    )
 }
