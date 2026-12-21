@@ -99,22 +99,28 @@ class ExodusRepository @Inject constructor(
      * when either report is missing, nothing is new, or the lookup fails.
      */
     suspend fun newTrackers(packageName: String, installedVersionCode: Long): List<ExodusTracker> =
-        withContext(Dispatchers.IO) {
-            try {
-                val url = appUrl(packageName, "new-trackers").newBuilder()
-                    .addQueryParameter("installed", installedVersionCode.toString())
-                    .build()
-                get(url)
-                    ?.let { json.decodeFromString<NewTrackersResponse>(it).trackers }
-                    .orEmpty()
-                    .map { it.sanitized() }
-            } catch (exception: CancellationException) {
-                throw exception
-            } catch (exception: Exception) {
-                Log.e(TAG, "Failed to fetch new exodus trackers", exception)
-                emptyList()
-            }
+        newTrackersOrNull(packageName, installedVersionCode).orEmpty()
+
+    /** As [newTrackers], but `null` when the lookup failed rather than found none. */
+    suspend fun newTrackersOrNull(
+        packageName: String,
+        installedVersionCode: Long
+    ): List<ExodusTracker>? = withContext(Dispatchers.IO) {
+        try {
+            val url = appUrl(packageName, "new-trackers").newBuilder()
+                .addQueryParameter("installed", installedVersionCode.toString())
+                .build()
+            get(url)
+                ?.let { json.decodeFromString<NewTrackersResponse>(it).trackers }
+                .orEmpty()
+                .map { it.sanitized() }
+        } catch (exception: CancellationException) {
+            throw exception
+        } catch (exception: Exception) {
+            Log.e(TAG, "Failed to fetch new exodus trackers", exception)
+            null
         }
+    }
 
     private fun ExodusTracker.sanitized(): ExodusTracker =
         if (url.toHttpUrlOrNull() != null) this else copy(url = String())

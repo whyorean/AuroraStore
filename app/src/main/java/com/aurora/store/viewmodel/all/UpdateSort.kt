@@ -55,10 +55,12 @@ val Update.key: String get() = "$packageName/$versionCode"
 /**
  * Relevance puts first the updates that bring no new permission and no new tracker. Until
  * [newTrackers] is known (`null`) it keeps name order, so rows move once rather than twice.
+ * A count that is missing or `null` (the lookup failed) is not taken to mean none.
+ * @param locale Play's language, which [Update.updatedOn] is written in
  */
 fun List<Update>.sortedFor(
     sort: UpdateSort,
-    newTrackers: Map<String, Int>?,
+    newTrackers: Map<String, Int?>?,
     locale: Locale = Locale.getDefault()
 ): List<Update> {
     val byName = compareBy<Update> { it.displayName.lowercase(locale) }
@@ -73,13 +75,17 @@ fun List<Update>.sortedFor(
             byName
         } else {
             compareBy<Update> {
-                it.newPermissions.isNotEmpty() || (newTrackers[it.key] ?: 0) > 0
+                it.newPermissions.isNotEmpty() || newTrackers[it.key] != 0
             }.then(byName)
         }
     }
     val descending = Comparator<Update> { a, b -> comparator.compare(b, a) }
     return sortedWith(if (sort.sortOrder == SortOrder.ASC) comparator else descending)
 }
+
+/** Updates whose new trackers were never looked up, or whose lookup failed. */
+internal fun List<Update>.trackerLookupsDue(results: Map<String, Int?>) =
+    filter { results[it.key] == null }
 
 /** Play gives the date as display text in the session's language, e.g. "Aug 27, 2026". */
 internal fun updatedOnMillis(text: String, locale: Locale): Long? {

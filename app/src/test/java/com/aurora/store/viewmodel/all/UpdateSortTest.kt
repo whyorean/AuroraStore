@@ -41,7 +41,7 @@ class UpdateSortTest {
     private fun List<Update>.sorted(
         sortBy: UpdateSortBy,
         order: SortOrder = SortOrder.ASC,
-        newTrackers: Map<String, Int>? = emptyMap()
+        newTrackers: Map<String, Int?>? = emptyMap()
     ) = sortedFor(UpdateSort(sortBy, order), newTrackers, Locale.US)
 
     @Test
@@ -76,9 +76,42 @@ class UpdateSortTest {
         val permissions = update("a", newPermissions = listOf("android.permission.CAMERA"))
         val trackers = update("b")
         val updates = listOf(trackers, update("d"), permissions, update("c"))
-        val found = mapOf(trackers.key to 2)
+        val found = updates.associate { it.key to 0 } + (trackers.key to 2)
         assertThat(updates.sorted(UpdateSortBy.RELEVANCE, newTrackers = found).names())
             .containsExactly("c", "d", "a", "b").inOrder()
+    }
+
+    @Test
+    fun relevanceDoesNotCountAFailedTrackerLookupAsNothingNew() {
+        val failed = update("a")
+        val clean = update("b")
+        val found = mapOf(clean.key to 0)
+        assertThat(
+            listOf(failed, clean).sorted(UpdateSortBy.RELEVANCE, newTrackers = found).names()
+        )
+            .containsExactly("b", "a").inOrder()
+    }
+
+    @Test
+    fun onlyUpdatesNotLookedUpOrWhoseLookupFailedAreLookedUpAgain() {
+        val done = update("a")
+        val failed = update("b")
+        val fresh = update("c")
+        val results = mapOf(done.key to 0, failed.key to null)
+        assertThat(listOf(done, failed, fresh).trackerLookupsDue(results).names())
+            .containsExactly("b", "c").inOrder()
+    }
+
+    @Test
+    fun theDateSortReadsDatesInPlaysLanguage() {
+        val updates =
+            listOf(update("a", updatedOn = "03.01.2026"), update("b", updatedOn = "27.08.2026"))
+        val sorted = updates.sortedFor(
+            UpdateSort(UpdateSortBy.DATE_UPDATED, SortOrder.DESC),
+            newTrackers = emptyMap(),
+            locale = Locale.GERMANY
+        )
+        assertThat(sorted.names()).containsExactly("b", "a").inOrder()
     }
 
     @Test

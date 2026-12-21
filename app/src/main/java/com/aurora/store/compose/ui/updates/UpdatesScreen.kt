@@ -32,6 +32,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.store.R
 import com.aurora.store.compose.composable.Placeholder
+import com.aurora.store.compose.composable.RetryWhenBackOnline
 import com.aurora.store.compose.composable.ScrollToTopEffect
 import com.aurora.store.compose.composable.SectionHeader
 import com.aurora.store.compose.composable.ShimmerGroup
@@ -68,6 +69,9 @@ fun UpdatesScreen(
     val refusals by viewModel.refusals.collectAsStateWithLifecycle()
     val checkStatus by viewModel.checkStatus.collectAsStateWithLifecycle()
     val sort by viewModel.sort.collectAsStateWithLifecycle()
+    val trackerLookupFailed by viewModel.trackerLookupFailed.collectAsStateWithLifecycle()
+
+    RetryWhenBackOnline(failed = trackerLookupFailed, retry = viewModel::retryTrackerLookups)
     val notice = checkStatus.notice(checking = fetchingUpdates)
     var sortSheetVisible by rememberSaveable { mutableStateOf(false) }
 

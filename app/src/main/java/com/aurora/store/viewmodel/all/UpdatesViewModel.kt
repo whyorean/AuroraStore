@@ -19,6 +19,7 @@ import com.aurora.store.data.model.StorageRequirement
 import com.aurora.store.data.model.UpdateCheckResult
 import com.aurora.store.data.model.UpdateCheckStatus
 import com.aurora.store.data.model.UpdateMode
+import com.aurora.store.data.providers.SpoofProvider
 import com.aurora.store.data.room.update.Update
 import com.aurora.store.data.room.update.UpdateRefusal
 import com.aurora.store.util.PackageUtil
@@ -56,6 +57,7 @@ class UpdatesViewModel @Inject constructor(
     val updateHelper: UpdateHelper,
     private val downloadHelper: DownloadHelper,
     private val exodusRepository: ExodusRepository,
+    private val spoofProvider: SpoofProvider,
     @ApplicationContext private val context: Context
 ) : ViewModel() {
 
@@ -70,16 +72,20 @@ class UpdatesViewModel @Inject constructor(
     private val _sort = MutableStateFlow(UpdateSort.load(context))
     val sort = _sort.asStateFlow()
 
-    // New trackers per update key, looked up only for the Relevance sort
-    private val newTrackers = MutableStateFlow<Map<String, Int>>(emptyMap())
+    // New trackers per update key, looked up only for the Relevance sort; null if it failed
+    private val newTrackers = MutableStateFlow<Map<String, Int?>>(emptyMap())
     private var trackerLookup: Job? = null
+
+    val trackerLookupFailed: StateFlow<Boolean> = combine(_sort, newTrackers) { sort, found ->
+        sort.sortBy == UpdateSortBy.RELEVANCE && found.containsValue(null)
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
     val groups: StateFlow<UpdateGroups?> =
         combine(updateHelper.updates, _sort, newTrackers) { updates, sort, trackers ->
             updates?.let {
                 val known = trackers.takeIf { found -> it.all { update -> update.key in found } }
                 UpdateGroups.of(
-                    it.sortedFor(sort, known),
+                    it.sortedFor(sort, known, spoofProvider.locale),
                     isSelf = { update -> update.isSelfUpdate(context) },
                     needsApproval = { update -> update.requiresOwnershipTransfer(context) }
                 )
@@ -151,8 +157,14 @@ class UpdatesViewModel @Inject constructor(
         sort.save(context)
     }
 
+    fun retryTrackerLookups() {
+        if (_sort.value.sortBy == UpdateSortBy.RELEVANCE) {
+            lookUpTrackers(updateHelper.updates.value.orEmpty())
+        }
+    }
+
     private fun lookUpTrackers(updates: List<Update>) {
-        val missing = updates.filterNot { it.key in newTrackers.value }
+        val missing = updates.trackerLookupsDue(newTrackers.value)
         if (missing.isEmpty()) return
         trackerLookup?.cancel()
         trackerLookup = viewModelScope.launch {
@@ -162,7 +174,8 @@ class UpdatesViewModel @Inject constructor(
                     limit.withPermit {
                         val installed =
                             PackageUtil.getInstalledVersionCode(context, update.packageName)
-                        update.key to getNewTrackers(update.packageName, installed).size
+                        update.key to exodusRepository
+                            .newTrackersOrNull(update.packageName, installed)?.size
                     }
                 }
             }.awaitAll()
