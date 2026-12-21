@@ -216,16 +216,18 @@ private fun ScreenContent(
             modifier = Modifier.fillMaxSize(),
             contentPadding = paddingValues
         ) {
-            item {
-                SwitchListItem(
-                    title = stringResource(R.string.app_lock_title),
-                    summary = stringResource(R.string.app_lock_summary),
-                    checked = appLockEnabled,
-                    onCheckedChange = { setAppLock(it) }
-                )
+            if (AppLockManager.isSupported) {
+                item {
+                    SwitchListItem(
+                        title = stringResource(R.string.app_lock_title),
+                        summary = stringResource(R.string.app_lock_summary),
+                        checked = appLockEnabled,
+                        onCheckedChange = { setAppLock(it) }
+                    )
+                }
             }
 
-            if (appLockEnabled) {
+            if (AppLockManager.isSupported && appLockEnabled) {
                 item {
                     ListItem(
                         modifier = Modifier.clickable { timeoutDialogVisible = true },

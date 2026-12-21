@@ -6,6 +6,8 @@
 package com.aurora.store.data
 
 import android.content.Context
+import com.aurora.Constants
+import com.aurora.store.BuildConfig
 import com.aurora.store.util.Preferences
 import com.aurora.store.util.Preferences.PREFERENCE_APP_LOCK_ENABLED
 import com.aurora.store.util.Preferences.PREFERENCE_APP_LOCK_TIMEOUT
@@ -22,6 +24,10 @@ import javax.inject.Singleton
 class AppLockManager @Inject constructor() {
 
     companion object {
+        /** False on TV, whose activity has no lock to enforce the setting with. */
+        val isSupported: Boolean
+            get() = BuildConfig.FLAVOR != Constants.FLAVOUR_TV
+
         // Grace period before a backgrounded app re-locks, in seconds
         const val DEFAULT_TIMEOUT_SECONDS = 30
 
