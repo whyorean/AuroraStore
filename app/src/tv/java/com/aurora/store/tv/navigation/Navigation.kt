@@ -47,11 +47,11 @@ import com.aurora.store.compose.ui.preferences.language.LanguagePreferenceScreen
 import com.aurora.store.compose.ui.preferences.security.SecurityPreferenceScreen
 import com.aurora.store.compose.ui.preferences.updates.SourceFiltersScreen
 import com.aurora.store.compose.ui.preferences.updates.UpdatesPreferenceScreen
+import com.aurora.store.compose.ui.splash.SplashScreen
 import com.aurora.store.compose.ui.spoof.SpoofScreen
 import com.aurora.store.data.event.AuthEvent
 import com.aurora.store.tv.ui.details.AppDetailsScreen
 import com.aurora.store.tv.ui.home.HomeScreen
-import com.aurora.store.tv.ui.login.LoginScreen
 import com.aurora.store.tv.ui.onboarding.OnboardingScreen
 
 @Composable
@@ -62,7 +62,7 @@ fun Navigation(startDestination: NavKey) {
         AuroraApp.events.authEvent.collect { event ->
             if (event is AuthEvent.SessionExpired && backStack.lastOrNull() !is TvScreen.Login) {
                 backStack.clear()
-                backStack.add(TvScreen.Login(event.packageName?.let(TvScreen::AppDetails)))
+                backStack.add(TvScreen.Login(event.packageName))
             }
         }
     }
@@ -112,20 +112,23 @@ fun Navigation(startDestination: NavKey) {
                 OnboardingScreen(onFinished = { open(TvScreen.Login()) })
             }
             entry<TvScreen.Login> { key ->
-                LoginScreen(
-                    onLoggedIn = {
-                        if (backStack.isShowing(key)) {
-                            backStack.clear()
-                            backStack.addAll(key.afterLogin())
+                SplashScreen(
+                    deepLinkPackageName = key.packageName,
+                    onNavigateTo = { destination ->
+                        val target = destination.toTvKey()
+                        when {
+                            !backStack.isShowing(key) || target == null -> Unit
+                            target is TvScreen.AppDetails || target is TvScreen.DevProfile -> {
+                                backStack.clear()
+                                backStack.addAll(listOf(TvScreen.Home(), target))
+                            }
+                            else -> open(target)
                         }
                     }
                 )
             }
             entry<TvScreen.Home> { key ->
-                HomeScreen(
-                    initialSection = key.section,
-                    onAppClick = { open(TvScreen.AppDetails(it)) }
-                )
+                HomeScreen(initialSection = key.section, onNavigateTo = navigateFrom(key))
             }
             entry<TvScreen.AppDetails> { key ->
                 AppDetailsScreen(packageName = key.packageName)

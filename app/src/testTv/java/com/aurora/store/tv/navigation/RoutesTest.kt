@@ -23,8 +23,7 @@ class RoutesTest {
     @Test
     fun splashOpensLogin() {
         assertThat(Destination.Splash().toTvKey()).isEqualTo(TvScreen.Login())
-        assertThat(Destination.Splash("a").toTvKey())
-            .isEqualTo(TvScreen.Login(TvScreen.AppDetails("a")))
+        assertThat(Destination.Splash("a").toTvKey()).isEqualTo(TvScreen.Login("a"))
     }
 
     @Test
@@ -62,19 +61,10 @@ class RoutesTest {
     fun trustedScreensMapLikeDestinations() {
         assertThat(Screen.AppDetails("a").toTvKey()).isEqualTo(TvScreen.AppDetails("a"))
         assertThat(Screen.Main(2).toTvKey()).isEqualTo(TvScreen.Home(HomeSection.UPDATES))
-        assertThat(Screen.Splash("a").toTvKey()).isEqualTo(TvScreen.Login(TvScreen.AppDetails("a")))
+        assertThat(Screen.Splash("a").toTvKey()).isEqualTo(TvScreen.Login("a"))
         assertThat(Screen.InstallationPreference.toTvKey())
             .isEqualTo(Screen.InstallationPreference)
         assertThat(Screen.Onboarding.toTvKey()).isEqualTo(TvScreen.Onboarding)
-    }
-
-    @Test
-    fun afterLoginOpensHomeThenTheTarget() {
-        assertThat(TvScreen.Login().afterLogin()).containsExactly(TvScreen.Home())
-        assertThat(TvScreen.Login(TvScreen.AppDetails("a")).afterLogin())
-            .containsExactly(TvScreen.Home(), TvScreen.AppDetails("a")).inOrder()
-        assertThat(TvScreen.Login(TvScreen.Home(HomeSection.UPDATES)).afterLogin())
-            .containsExactly(TvScreen.Home(HomeSection.UPDATES))
     }
 
     private companion object {

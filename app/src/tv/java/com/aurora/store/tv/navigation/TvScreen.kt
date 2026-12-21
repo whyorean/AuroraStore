@@ -16,9 +16,9 @@ sealed class TvScreen : NavKey {
     @Serializable
     data object Onboarding : TvScreen()
 
-    /** Checks the saved session, then opens [afterLogin]. */
+    /** The phone's sign-in page: checks the saved session, then opens Home or [packageName]. */
     @Serializable
-    data class Login(val next: TvScreen? = null) : TvScreen()
+    data class Login(val packageName: String? = null) : TvScreen()
 
     @Serializable
     data class Home(val section: HomeSection = HomeSection.APPS) : TvScreen()

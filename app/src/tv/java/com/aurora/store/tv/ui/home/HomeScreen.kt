@@ -5,6 +5,8 @@
 
 package com.aurora.store.tv.ui.home
 
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -31,13 +33,16 @@ import androidx.tv.material3.Text
 import com.aurora.gplayapi.model.ContentType
 import com.aurora.store.HomeStash
 import com.aurora.store.R
+import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.data.model.ViewState
 import com.aurora.store.tv.navigation.HomeSection
 import com.aurora.store.viewmodel.homestream.StreamViewModel
 import kotlinx.coroutines.android.awaitFrame
 
 @Composable
-fun HomeScreen(initialSection: HomeSection, onAppClick: (String) -> Unit) {
+fun HomeScreen(initialSection: HomeSection, onNavigateTo: (Destination) -> Unit) {
+    val onAppClick: (String) -> Unit = { onNavigateTo(Destination.AppDetails(it)) }
+
     // Saved so navigating into an app's details and back restores the section the user left from
     // (e.g. Search), rather than resetting to Apps.
     var section by rememberSaveable { mutableStateOf(initialSection) }
@@ -89,56 +94,19 @@ fun HomeScreen(initialSection: HomeSection, onAppClick: (String) -> Unit) {
         modifier = Modifier.fillMaxSize(),
         drawerContent = { _ ->
             Column(modifier = Modifier.selectableGroup()) {
-                NavigationDrawerItem(
-                    selected = section == HomeSection.APPS,
-                    onClick = { section = HomeSection.APPS },
-                    leadingContent = {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_apps),
-                            contentDescription = null
-                        )
+                DRAWER.forEach { item ->
+                    NavigationDrawerItem(
+                        selected = item.section != null && item.section == section,
+                        onClick = {
+                            item.section?.let { section = it }
+                            item.destination?.let(onNavigateTo)
+                        },
+                        leadingContent = {
+                            Icon(painter = painterResource(item.icon), contentDescription = null)
+                        }
+                    ) {
+                        Text(stringResource(item.label))
                     }
-                ) {
-                    Text(stringResource(R.string.title_apps))
-                }
-
-                NavigationDrawerItem(
-                    selected = section == HomeSection.GAMES,
-                    onClick = { section = HomeSection.GAMES },
-                    leadingContent = {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_games),
-                            contentDescription = null
-                        )
-                    }
-                ) {
-                    Text(stringResource(R.string.title_games))
-                }
-
-                NavigationDrawerItem(
-                    selected = section == HomeSection.SEARCH,
-                    onClick = { section = HomeSection.SEARCH },
-                    leadingContent = {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_search_suggestion),
-                            contentDescription = null
-                        )
-                    }
-                ) {
-                    Text(stringResource(R.string.action_search))
-                }
-
-                NavigationDrawerItem(
-                    selected = section == HomeSection.UPDATES,
-                    onClick = { section = HomeSection.UPDATES },
-                    leadingContent = {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_updates),
-                            contentDescription = null
-                        )
-                    }
-                ) {
-                    Text(stringResource(R.string.title_updates))
                 }
             }
         }
@@ -163,3 +131,31 @@ fun HomeScreen(initialSection: HomeSection, onAppClick: (String) -> Unit) {
         }
     }
 }
+
+private class DrawerEntry(
+    @param:StringRes val label: Int,
+    @param:DrawableRes val icon: Int,
+    val section: HomeSection? = null,
+    val destination: Destination? = null
+)
+
+private val DRAWER = listOf(
+    DrawerEntry(R.string.title_apps, R.drawable.ic_apps, section = HomeSection.APPS),
+    DrawerEntry(R.string.title_games, R.drawable.ic_games, section = HomeSection.GAMES),
+    DrawerEntry(
+        R.string.action_search,
+        R.drawable.ic_search_suggestion,
+        section = HomeSection.SEARCH
+    ),
+    DrawerEntry(R.string.title_updates, R.drawable.ic_updates, section = HomeSection.UPDATES),
+    DrawerEntry(
+        R.string.title_account_manager,
+        R.drawable.ic_account,
+        destination = Destination.Accounts
+    ),
+    DrawerEntry(
+        R.string.title_settings,
+        R.drawable.ic_menu_settings,
+        destination = Destination.Settings
+    )
+)

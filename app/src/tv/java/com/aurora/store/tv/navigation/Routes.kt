@@ -47,7 +47,7 @@ fun Destination.toTvKey(): NavKey? = when (this) {
 
 /** Where a phone page, as links and notifications name it, opens on TV. */
 fun Screen.toTvKey(): NavKey = when (this) {
-    is Screen.Splash -> TvScreen.Login(packageName?.let(TvScreen::AppDetails))
+    is Screen.Splash -> TvScreen.Login(packageName)
     is Screen.Main -> TvScreen.Home(homeSection(initialTab))
     Screen.Onboarding -> TvScreen.Onboarding
     is Screen.AppDetails -> TvScreen.AppDetails(packageName)
@@ -58,12 +58,6 @@ fun Screen.toTvKey(): NavKey = when (this) {
     is Screen.ExpandedStreamBrowse -> TvScreen.Browse(title, browseUrl)
     is Screen.CategoryBrowse -> TvScreen.CategoryBrowse(title, browseUrl)
     else -> this
-}
-
-fun TvScreen.Login.afterLogin(): List<TvScreen> = when (next) {
-    null -> listOf(TvScreen.Home())
-    is TvScreen.Home -> listOf(next)
-    else -> listOf(TvScreen.Home(), next)
 }
 
 private fun homeSection(tab: Int): HomeSection = when (MainTab.entries.getOrNull(tab)) {
