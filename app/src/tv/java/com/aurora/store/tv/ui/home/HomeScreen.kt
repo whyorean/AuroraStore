@@ -32,16 +32,15 @@ import com.aurora.gplayapi.model.ContentType
 import com.aurora.store.HomeStash
 import com.aurora.store.R
 import com.aurora.store.data.model.ViewState
+import com.aurora.store.tv.navigation.HomeSection
 import com.aurora.store.viewmodel.homestream.StreamViewModel
 import kotlinx.coroutines.android.awaitFrame
 
-private enum class HomeSection { APPS, GAMES, SEARCH, UPDATES }
-
 @Composable
-fun HomeScreen(onAppClick: (String) -> Unit) {
+fun HomeScreen(initialSection: HomeSection, onAppClick: (String) -> Unit) {
     // Saved so navigating into an app's details and back restores the section the user left from
     // (e.g. Search), rather than resetting to Apps.
-    var section by rememberSaveable { mutableStateOf(HomeSection.APPS) }
+    var section by rememberSaveable { mutableStateOf(initialSection) }
 
     val contentFocusRequester = remember { FocusRequester() }
 

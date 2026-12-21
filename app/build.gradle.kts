@@ -96,6 +96,7 @@ configure<ApplicationExtension> {
             "PLAY_FORM_FACTOR",
             "com.aurora.gplayapi.web.PlayFormFactor.PHONE"
         )
+        buildConfigField("String", "MAIN_ACTIVITY", "\"com.aurora.store.ComposeActivity\"")
 
         missingDimensionStrategy("device", "vanilla")
     }
@@ -183,6 +184,7 @@ configure<ApplicationExtension> {
                 "PLAY_FORM_FACTOR",
                 "com.aurora.gplayapi.web.PlayFormFactor.TV"
             )
+            buildConfigField("String", "MAIN_ACTIVITY", "\"com.aurora.store.tv.MainActivity\"")
         }
     }
 

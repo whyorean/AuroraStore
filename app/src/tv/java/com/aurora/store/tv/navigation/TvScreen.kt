@@ -6,23 +6,40 @@
 package com.aurora.store.tv.navigation
 
 import androidx.navigation3.runtime.NavKey
+import com.aurora.gplayapi.model.StreamCluster
 import kotlinx.serialization.Serializable
 
-/**
- * Destinations for TV navigation in Compose
- */
+/** Pages with a TV layout. The phone's `Screen` keys share the back stack for reused pages. */
 @Serializable
-sealed class Screen : NavKey {
+sealed class TvScreen : NavKey {
 
     @Serializable
-    data object Onboarding : Screen()
+    data object Onboarding : TvScreen()
+
+    /** Checks the saved session, then opens [afterLogin]. */
+    @Serializable
+    data class Login(val next: TvScreen? = null) : TvScreen()
 
     @Serializable
-    data object Login : Screen()
+    data class Home(val section: HomeSection = HomeSection.APPS) : TvScreen()
 
     @Serializable
-    data object Home : Screen()
+    data class AppDetails(val packageName: String) : TvScreen()
 
     @Serializable
-    data class AppDetails(val packageName: String) : Screen()
+    data class DevProfile(val developerId: String) : TvScreen()
+
+    @Serializable
+    data class PublisherProfile(val publisherId: String) : TvScreen()
+
+    @Serializable
+    data class StreamBrowse(val streamCluster: StreamCluster) : TvScreen()
+
+    @Serializable
+    data class Browse(val title: String, val browseUrl: String) : TvScreen()
+
+    @Serializable
+    data class CategoryBrowse(val title: String, val browseUrl: String) : TvScreen()
 }
+
+enum class HomeSection { APPS, GAMES, SEARCH, UPDATES }

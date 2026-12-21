@@ -30,7 +30,7 @@ import androidx.core.app.ActivityOptionsCompat
 import androidx.core.content.getSystemService
 import androidx.core.net.toUri
 import com.aurora.Constants
-import com.aurora.store.ComposeActivity
+import com.aurora.store.BuildConfig
 import com.aurora.store.R
 import com.aurora.store.compose.navigation.NavigationToken.putScreen
 import com.aurora.store.compose.navigation.Screen
@@ -185,6 +185,9 @@ fun Context.isDomainVerified(domain: String): Boolean = when {
 }
 
 fun Context.navigate(screen: Screen) {
-    val intent = Intent(this, ComposeActivity::class.java).putScreen(this, screen)
+    val intent = mainActivityIntent().putScreen(this, screen)
     startActivity(intent)
 }
+
+/** Opens this flavor's main activity: the phone app's, or the TV app's on TV builds. */
+fun Context.mainActivityIntent(): Intent = Intent().setClassName(this, BuildConfig.MAIN_ACTIVITY)
