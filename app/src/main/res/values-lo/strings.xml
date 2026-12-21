@@ -383,6 +383,7 @@
     <string name="account_exists">ເພີ່ມບັນຊີນີ້ແລ້ວ</string>
     <string name="action_buy">ຊື້ໃນລາຄາ %1$s</string>
     <string name="action_install_all">ຕິດຕັ້ງທັງໝົດ</string>
+    <string name="action_switch_account">ປ່ຽນບັນຊີ</string>
     <string name="action_retry">ລອງໃໝ່</string>
     <string name="action_update_anyway">ອັບເດດຕໍ່ໄປ</string>
     <string name="action_view_on_play">ເບິ່ງໃນ Play Store</string>

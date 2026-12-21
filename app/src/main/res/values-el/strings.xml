@@ -398,6 +398,7 @@
     <string name="account_remove_message">Να διαγραφεί το %1$s από το Aurora Store;</string>
     <string name="account_remove_last_message">Αυτός είναι ο μοναδικός σας λογαριασμός. Αν τον διαγράψετε, θα αποσυνδεθείτε και δεν θα μπορείτε να χρησιμοποιήσετε το Aurora Store μέχρι να συνδεθείτε ξανά.</string>
     <string name="action_install_all">Εγκατάσταση όλων</string>
+    <string name="action_switch_account">Εναλλαγή λογαριασμού</string>
     <string name="action_update_anyway">Ενημέρωση ούτως ή άλλως</string>
     <string name="account_refresh_done">Όλοι οι λογαριασμοί έχουν ενημερωθεί</string>
     <string name="account_switch_failed">Δεν ήταν δυνατή η ανανέωση αυτού του λογαριασμού, οπότε η προεπιλογή δεν άλλαξε.</string>

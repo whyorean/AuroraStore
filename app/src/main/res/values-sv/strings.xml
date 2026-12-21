@@ -388,6 +388,7 @@
     <string name="account_exists">Kontot har redan lagts till.</string>
     <string name="action_buy">Köp @ %1$s</string>
     <string name="action_install_all">Installera alla</string>
+    <string name="action_switch_account">Byt konto</string>
     <string name="action_update_anyway">Uppdatera ändå</string>
     <string name="details_review_comment_hint">Beskriv din upplevelse (valfritt)</string>
     <string name="details_review_edit">Ändra ditt omdömme</string>

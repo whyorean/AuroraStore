@@ -506,6 +506,7 @@
     <string name="account_refresh_done">Les comptes ont été actualisés</string>
     <string name="account_switch_failed">Impossible d’actualiser ce compte ; le compte par défaut n’a donc pas été changé.</string>
     <string name="account_add_failed">Impossible d’ajouter ce compte. Réessayez.</string>
+    <string name="action_switch_account">Changer de compte</string>
     <plurals name="account_count">
         <item quantity="one">Total %1$d compte</item>
         <item quantity="many">Total %1$d de comptes</item>

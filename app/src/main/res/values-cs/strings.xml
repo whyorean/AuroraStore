@@ -515,6 +515,7 @@
     <string name="account_refresh_done">Všechny účty byly aktualizovány</string>
     <string name="account_switch_failed">Nepodařilo se aktualizovat daný účet, výchozí hodnota nebyla změněna.</string>
     <string name="account_add_failed">Nepodařilo se přidat daný účet. Zkuste to prosím znovu.</string>
+    <string name="action_switch_account">Přepnout účet</string>
     <plurals name="account_count">
         <item quantity="one">Celkem %1$d účet</item>
         <item quantity="few">Celkem %1$d účty</item>

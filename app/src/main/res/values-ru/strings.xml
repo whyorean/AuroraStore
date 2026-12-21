@@ -515,6 +515,7 @@
     <string name="account_refresh_done">Все аккаунты обновлены</string>
     <string name="account_switch_failed">Не удалось обновить этот аккаунт, поэтому значение по умолчанию не изменилось.</string>
     <string name="account_add_failed">Не удалось добавить этот аккаунт. Пожалуйста, попробуйте еще раз.</string>
+    <string name="action_switch_account">Сменить аккаунт</string>
     <plurals name="account_count">
         <item quantity="one">Всего %1$d аккаунт</item>
         <item quantity="few">Всего %1$d аккаунта</item>

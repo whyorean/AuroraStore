@@ -13,9 +13,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
@@ -24,31 +22,23 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import coil3.compose.AsyncImage
-import coil3.request.ImageRequest
-import coil3.request.crossfade
 import com.aurora.store.R
 import com.aurora.store.compose.composable.LabelBadge
+import com.aurora.store.compose.composable.UserAvatar
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.data.providers.AuthProvider
 import com.aurora.store.data.room.account.Account
 
 val AccountAvatarSize = 40.dp
 
-/**
- * The shared anonymous account shows as "Anonymous", never the dispenser's address or
- * picture, which belong to whoever runs the dispenser.
- */
+/** The shared anonymous account shows as "Anonymous", never the dispenser's address. */
 @Immutable
 data class AccountIdentity(
     val isAnonymous: Boolean,
@@ -76,6 +66,9 @@ data class AccountIdentity(
     }
 }
 
+val AccountIdentity.avatarUrl: String?
+    get() = pictureUrl?.takeUnless { it.isBlank() }
+
 val AccountIdentity.title: String
     @Composable
     get() = when {
@@ -99,28 +92,10 @@ fun AccountAvatar(
     size: Dp = 24.dp,
     contentDescription: String? = null
 ) {
-    val pictureUrl = identity.pictureUrl?.takeUnless { identity.isAnonymous || it.isBlank() }
-    val person = painterResource(R.drawable.ic_account)
-    if (pictureUrl == null) {
-        Icon(
-            painter = person,
-            contentDescription = contentDescription,
-            modifier = modifier.requiredSize(size)
-        )
-        return
-    }
-    AsyncImage(
-        model = ImageRequest.Builder(LocalContext.current)
-            .data(pictureUrl)
-            .crossfade(true)
-            .build(),
-        contentDescription = contentDescription,
-        placeholder = person,
-        error = person,
-        contentScale = ContentScale.Crop,
-        modifier = modifier
-            .requiredSize(size)
-            .clip(CircleShape)
+    UserAvatar(
+        model = identity.avatarUrl,
+        modifier = modifier.requiredSize(size),
+        contentDescription = contentDescription
     )
 }
 

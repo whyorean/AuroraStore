@@ -492,6 +492,7 @@
     <string name="account_add_failed">Tento účet sa nepodarilo pridať. Skúste to prosím znova.</string>
     <string name="action_buy">Kúpiť @ %1$s</string>
     <string name="action_install_all">Nainštalovať všetko</string>
+    <string name="action_switch_account">Prepnúť účet</string>
     <string name="details_review_comment_hint">Opíšte svoje skúsenosti (nevyžaduje sa)</string>
     <string name="details_review_edit">Upraviť svoju recenziu</string>
     <string name="details_review_delete">Odstrániť</string>

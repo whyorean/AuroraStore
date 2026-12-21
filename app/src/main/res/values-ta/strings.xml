@@ -348,6 +348,7 @@
     <string name="action_buy">\@ %1$s இல் வாங்கவும்</string>
     <string name="action_install_all">அனைத்தையும் நிறுவவும்</string>
     <string name="action_install_microG">மைக்ரோசி தொகுப்பை நிறுவவும்</string>
+    <string name="action_switch_account">கணக்கை மாற்றவும்</string>
     <string name="action_retry">மீண்டும் முயற்சிக்கவும்</string>
     <string name="action_view_on_play">Play Store இல் பார்க்கவும்</string>
     <string name="details_data_safety_collect">இந்த ஆப்ச் சேகரிக்கக்கூடிய தரவு</string>

@@ -506,6 +506,7 @@
     <string name="account_refresh_done">Toate conturile au fost reîmprospătate</string>
     <string name="account_switch_failed">Nu s-a putut reîmprospăta contul respectiv, așa că valoarea implicită nu a fost modificată.</string>
     <string name="account_add_failed">Nu s-a putut adăuga acel cont. Încearcă din nou.</string>
+    <string name="action_switch_account">Schimbă contul</string>
     <plurals name="account_count">
         <item quantity="one">În total %1$d cont</item>
         <item quantity="few">În total %1$d conturi</item>

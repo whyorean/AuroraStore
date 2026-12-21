@@ -493,6 +493,7 @@
     <string name="account_refresh_done">刷新了所有账户</string>
     <string name="account_switch_failed">无法刷新该账户，因此未更改默认账户。</string>
     <string name="account_add_failed">无法添加该账户。请重试。</string>
+    <string name="action_switch_account">切换账户</string>
     <plurals name="account_count">
         <item quantity="other">共 %1$d 个账户</item>
     </plurals>

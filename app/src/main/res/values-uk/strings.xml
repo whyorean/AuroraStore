@@ -515,6 +515,7 @@
     <string name="account_refresh_done">Усі облікові записи оновлено</string>
     <string name="account_switch_failed">Не вдалося оновити цей обліковий запис, тому типовий не було змінено.</string>
     <string name="account_add_failed">Не вдалося додати обліковий запис. Спробуйте ще раз.</string>
+    <string name="action_switch_account">Змінити обліковий запис</string>
     <plurals name="account_count">
         <item quantity="one">Загалом %1$d обліковий запис</item>
         <item quantity="few">Загалом %1$d облікові записи</item>

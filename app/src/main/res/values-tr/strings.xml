@@ -497,6 +497,7 @@
     <string name="account_refresh_done">Tüm hesaplar yenilendi</string>
     <string name="account_switch_failed">Hesap yenilenemedi, bu nedenle öntanımlı değiştirilemedi.</string>
     <string name="account_add_failed">Hesap eklenemedi. Lütfen yeniden deneyin.</string>
+    <string name="action_switch_account">Hesap değiştir</string>
     <plurals name="account_count">
         <item quantity="one">Toplam %1$d hesap</item>
         <item quantity="other">Toplam %1$d hesap</item>

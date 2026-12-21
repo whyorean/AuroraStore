@@ -42,6 +42,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.unit.dp
 import androidx.core.content.getSystemService
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -459,6 +460,7 @@ fun MainScreen(
                     ) {
                         AccountAvatar(
                             authProvider = moreViewModel.authProvider,
+                            size = 32.dp,
                             contentDescription = stringResource(R.string.title_more)
                         )
                     }

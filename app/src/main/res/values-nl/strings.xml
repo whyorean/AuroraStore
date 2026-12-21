@@ -471,6 +471,7 @@
     <string name="account_add_failed">Kon gebruikersaccount niet toevoegen. Probeer het opnieuw.</string>
     <string name="action_buy">Bij %1$s kopen</string>
     <string name="action_install_all">Alles installeren</string>
+    <string name="action_switch_account">Account wisselen</string>
     <string name="details_review_comment_hint">Omschrijf uw ervaring (optioneel)</string>
     <string name="details_review_edit">Uw beoordeling bewerken</string>
     <string name="details_review_delete">Verwijderen</string>

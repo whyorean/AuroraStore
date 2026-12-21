@@ -533,6 +533,7 @@
     <string name="account_refresh_done">حُدثت كل الحسابات</string>
     <string name="account_switch_failed">تعذّر النظام من تحديث هذا الحساب، لذا لم يتم تغيير الإعداد الافتراضي.</string>
     <string name="account_add_failed">تعذّر إضافة هذا الحساب. يُرجى المحاولة مرة أخرى.</string>
+    <string name="action_switch_account">بدّل الحساب</string>
     <plurals name="account_count">
         <item quantity="zero">لا حسابات</item>
         <item quantity="one">إجمالي %1$d حساب</item>

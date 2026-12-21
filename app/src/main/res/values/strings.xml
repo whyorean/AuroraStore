@@ -96,6 +96,7 @@
     <string name="action_install">"Install"</string>
     <string name="action_install_all">"Install all"</string>
     <string name="action_install_microG">"Install microG Bundle"</string>
+    <string name="action_switch_account">Switch account</string>
     <string name="action_install_other_account">Install with another account</string>
     <string name="action_update_other_account">Update with another account</string>
     <string name="account_binding_note">Later updates of this app will use the account you pick too. Pick the default account to undo this.</string>

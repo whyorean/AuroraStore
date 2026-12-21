@@ -505,6 +505,7 @@
     <string name="account_refresh_done">Konta zostały odświeżone</string>
     <string name="account_switch_failed">Nie udało się odświeżyć tego konta. Ustawienia domyślne nie zostały zmienione.</string>
     <string name="account_add_failed">Nie udało się dodać tego konta. Spróbuj ponownie.</string>
+    <string name="action_switch_account">Zmień konto</string>
     <plurals name="account_count">
         <item quantity="one">Łącznie %1$d konto</item>
         <item quantity="few">Łącznie %1$d konta</item>

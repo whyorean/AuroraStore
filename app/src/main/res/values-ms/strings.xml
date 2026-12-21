@@ -488,6 +488,7 @@
     <string name="account_refresh_done">Semua akaun disegar semula</string>
     <string name="account_switch_failed">Tidak dapat menyegar semula akaun tersebut, jadi tetapan lalai tidak diganti.</string>
     <string name="account_add_failed">Tidak dapat menambah akaun tersebut. Sila cuba lagi.</string>
+    <string name="action_switch_account">Tukar akaun</string>
     <plurals name="account_count">
         <item quantity="other">Jumlah %1$d akaun</item>
     </plurals>

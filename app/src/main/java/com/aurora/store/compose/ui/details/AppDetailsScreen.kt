@@ -863,6 +863,17 @@ private fun ScreenContentApp(
                                 }
                             )
                             SetupActions()
+                            if (offersAccountSwitch(app, state)) {
+                                AccountSwitchButton(
+                                    onClick = {
+                                        if (accounts.size > 1) {
+                                            showAccountPicker = true
+                                        } else {
+                                            onNavigateTo(Destination.Accounts)
+                                        }
+                                    }
+                                )
+                            }
                             if (offersNoVersion(app.versionCode)) {
                                 NoVersionNotice(onOpenSpoof = { onNavigateTo(Destination.Spoof) })
                             }

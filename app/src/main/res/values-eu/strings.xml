@@ -474,6 +474,7 @@
     <string name="account_exists">Kontua dagoeneko gehituta dago</string>
     <string name="action_buy">Erosi (%1$s)</string>
     <string name="action_install_all">Instalatu guztiak</string>
+    <string name="action_switch_account">Aldatu kontua</string>
     <string name="action_free_up_space">Egin lekua</string>
     <string name="action_update_anyway">Eguneratu hala ere</string>
     <string name="details_review_comment_hint">Deskribatu zure esperientzia (aukerakoa)</string>

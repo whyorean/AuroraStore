@@ -445,6 +445,7 @@
     <string name="account_add_failed">Não foi possível adicionar aquela conta. Tente novamente.</string>
     <string name="action_buy">Comprar em %1$s</string>
     <string name="action_install_all">Instalar tudo</string>
+    <string name="action_switch_account">Trocar de conta</string>
     <string name="details_review_comment_hint">Descreva a sua experiência (opcional)</string>
     <string name="details_review_edit">Editar a sua avaliação</string>
     <string name="details_review_delete">Apagar</string>

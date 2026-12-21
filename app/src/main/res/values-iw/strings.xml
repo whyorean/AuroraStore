@@ -403,6 +403,7 @@
     <string name="account_add_failed">לא ניתן להוסיף את החשבון הזה. אנא נסה שנית.</string>
     <string name="action_buy">קנה @ %1$s</string>
     <string name="action_install_all">התקן הכול</string>
+    <string name="action_switch_account">החלף חשבון</string>
     <string name="details_review_comment_hint">תאר את החוויה שלך (לא חובה)</string>
     <string name="details_review_edit">ערוך את הביקורת שלך</string>
     <string name="details_review_delete">מחק</string>
