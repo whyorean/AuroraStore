@@ -12,7 +12,10 @@ import androidx.lifecycle.viewModelScope
 import com.aurora.gplayapi.PlayClient
 import com.aurora.gplayapi.PlayException
 import com.aurora.gplayapi.model.App
+import com.aurora.gplayapi.model.Country
 import com.aurora.store.AuroraApp
+import com.aurora.store.data.availability.CountryAvailability
+import com.aurora.store.data.availability.CountryLookup
 import com.aurora.store.data.event.AuthEvent
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
@@ -28,13 +31,15 @@ private const val TAG = "MoreViewModel"
 
 @HiltViewModel(assistedFactory = MoreViewModel.Factory::class)
 class MoreViewModel @AssistedInject constructor(
+    @Assisted private val packageName: String,
     @Assisted private val dependencies: List<String>,
-    private val playClient: PlayClient
+    private val playClient: PlayClient,
+    private val countryLookup: CountryLookup
 ) : ViewModel() {
 
     @AssistedFactory
     interface Factory {
-        fun create(dependencies: List<String>): MoreViewModel
+        fun create(packageName: String, dependencies: List<String>): MoreViewModel
     }
 
     // Null while loading or after a failure, not empty: empty means "No dependencies"
@@ -44,8 +49,22 @@ class MoreViewModel @AssistedInject constructor(
 
     private var fetchJob: Job? = null
 
+    private val _countries = MutableStateFlow<List<Country>?>(null)
+    val countries = _countries.asStateFlow()
+
+    private var countriesJob: Job? = null
+
     init {
         fetchDependencies()
+        fetchCountries()
+    }
+
+    fun fetchCountries() {
+        if (_countries.value != null || countriesJob?.isActive == true) return
+        countriesJob = viewModelScope.launch(Dispatchers.IO) {
+            val availability = countryLookup.lookup(packageName, withApp = false)
+            if (availability is CountryAvailability.Found) _countries.value = availability.countries
+        }
     }
 
     /**

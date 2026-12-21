@@ -45,7 +45,9 @@ import com.aurora.extensions.copyToClipBoard
 import com.aurora.extensions.isWindowCompact
 import com.aurora.gplayapi.model.App
 import com.aurora.gplayapi.model.AppFile
+import com.aurora.gplayapi.model.Country
 import com.aurora.store.R
+import com.aurora.store.compose.composable.CountryChips
 import com.aurora.store.compose.composable.Info
 import com.aurora.store.compose.composable.ScrollHint
 import com.aurora.store.compose.composable.SectionHeader
@@ -67,18 +69,26 @@ fun MoreScreen(
     moreViewModel: MoreViewModel = hiltViewModel(
         key = "$packageName/more",
         creationCallback = { factory: MoreViewModel.Factory ->
-            factory.create(appDetailsViewModel.app.value!!.dependencies.dependentPackages)
+            factory.create(
+                packageName,
+                appDetailsViewModel.app.value!!.dependencies.dependentPackages
+            )
         }
     )
 ) {
     val app by appDetailsViewModel.app.collectAsStateWithLifecycle()
     val dependencies by moreViewModel.dependentApps.collectAsStateWithLifecycle()
+    val countries by moreViewModel.countries.collectAsStateWithLifecycle()
 
-    LaunchedEffect(Unit) { moreViewModel.fetchDependencies() }
+    LaunchedEffect(Unit) {
+        moreViewModel.fetchDependencies()
+        moreViewModel.fetchCountries()
+    }
 
     ScreenContent(
         app = app!!,
         dependencies = dependencies,
+        countries = countries,
         onNavigateTo = onNavigateTo
     )
 }
@@ -87,6 +97,7 @@ fun MoreScreen(
 private fun ScreenContent(
     app: App,
     dependencies: List<App>? = null,
+    countries: List<Country>? = null,
     onNavigateTo: (Destination) -> Unit = {},
     windowAdaptiveInfo: WindowAdaptiveInfo = currentWindowAdaptiveInfoV2()
 ) {
@@ -151,6 +162,12 @@ private fun ScreenContent(
 
                 item {
                     AppInfoMore(app = app)
+                }
+
+                if (!countries.isNullOrEmpty()) {
+                    item {
+                        CountryChips(countries = countries)
+                    }
                 }
             }
             ScrollHint(

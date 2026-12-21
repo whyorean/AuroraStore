@@ -32,6 +32,8 @@ import com.aurora.store.AuroraApp
 import com.aurora.store.R
 import com.aurora.store.data.AccountRepository
 import com.aurora.store.data.ExodusRepository
+import com.aurora.store.data.availability.CountryAvailability
+import com.aurora.store.data.availability.CountryLookup
 import com.aurora.store.data.event.AuthEvent
 import com.aurora.store.data.event.InstallerEvent
 import com.aurora.store.data.helper.DownloadHelper
@@ -92,6 +94,11 @@ import okhttp3.Request
 
 private const val TAG = "AppDetailsViewModel"
 
+data class NotOnPlay(val packageName: String, val availability: CountryAvailability)
+
+internal fun notOnPlayShown(notOnPlay: NotOnPlay?, state: AppState, packageName: String) =
+    state is AppState.Error && notOnPlay?.packageName == packageName
+
 @HiltViewModel
 class AppDetailsViewModel @Inject constructor(
     val authProvider: AuthProvider,
@@ -104,7 +111,8 @@ class AppDetailsViewModel @Inject constructor(
     private val okHttpClient: OkHttpClient,
     private val json: Json,
     private val accountRepository: AccountRepository,
-    private val exodusRepository: ExodusRepository
+    private val exodusRepository: ExodusRepository,
+    private val countryLookup: CountryLookup
 ) : ViewModel() {
 
     private val _app = MutableStateFlow<App?>(null)
@@ -112,6 +120,9 @@ class AppDetailsViewModel @Inject constructor(
 
     private val _state = MutableStateFlow<AppState>(AppState.Loading)
     val state = _state.asStateFlow()
+
+    private val _notOnPlay = MutableStateFlow<NotOnPlay?>(null)
+    val notOnPlay = _notOnPlay.asStateFlow()
 
     private val _storageWarning = MutableSharedFlow<StorageRequirement>()
     val storageWarning = _storageWarning.asSharedFlow()
@@ -277,6 +288,9 @@ class AppDetailsViewModel @Inject constructor(
     fun fetchAppDetails(packageName: String, force: Boolean = false) {
         val alreadyLoaded = app.value?.packageName == packageName
         if (alreadyLoaded && !force) return
+        // A rotation or theme change recreates the screen, which asks again: Play's answer that
+        // it has no page stands until Retry, rather than costing every request again
+        if (notOnPlayShown(_notOnPlay.value, _state.value, packageName) && !force) return
 
         if (!alreadyLoaded) _state.value = AppState.Loading
 
@@ -286,6 +300,7 @@ class AppDetailsViewModel @Inject constructor(
                     isInstalled = PackageUtil.isInstalled(context, packageName)
                 )
                 _app.value = fetched
+                _notOnPlay.value = null
                 _installed.value = fetched.isInstalled
                 if (fetched.versionCode <= 0L) {
                     Log.w(TAG, "Google Play offered no version of $packageName to this device")
@@ -320,12 +335,18 @@ class AppDetailsViewModel @Inject constructor(
                 Log.w(TAG, "Google Play has no details for $packageName")
                 if (!alreadyLoaded) {
                     _app.value = null
+                    // Asked before the Error state, so the page stays Loading meanwhile
+                    _notOnPlay.value = NotOnPlay(
+                        packageName,
+                        countryLookup.lookup(packageName, withApp = true)
+                    )
                     _state.value = AppState.Error(context.getString(R.string.details_not_on_play))
                 }
             } catch (exception: Exception) {
                 Log.e(TAG, "Failed to fetch app details", exception)
                 if (!alreadyLoaded) {
                     _app.value = null
+                    _notOnPlay.value = null
                     _state.value = AppState.Error(exception.message)
                 }
             }

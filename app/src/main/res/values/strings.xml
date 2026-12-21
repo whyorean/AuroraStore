@@ -412,7 +412,13 @@
     <string name="tracker_warning_desc">This update adds trackers that weren\'t in the installed version:</string>
     <string name="asset_pack_warning_title">Some files may be missing</string>
     <string name="asset_pack_warning_desc">%1$s comes with asset packs, extra files that the Play Store can deliver after the app is installed. Aurora Store can\'t download those later deliveries, so the app may ask for Google Play or not work fully.</string>
-    <string name="details_not_on_play">Google Play has no page for this app. It may have been removed, or not be offered in this account\'s country.</string>
+    <string name="details_not_on_play">Google Play has no page for this app</string>
+    <string name="details_not_on_play_desc">It may have been removed, or not be offered in this account\'s country.</string>
+    <string name="details_not_in_country">Not offered in this account\'s country</string>
+    <plurals name="details_available_countries">
+        <item quantity="one">Available in %1$d country</item>
+        <item quantity="other">Available in %1$d countries</item>
+    </plurals>
     <string name="no_version_offered">Google Play offers no version for this device. If every app says this, Google Play may not accept this device\'s details. Try another device in the Spoof manager.</string>
     <string name="permission_warning_title">New permissions requested</string>
     <string name="permission_warning_desc">This update requests permissions the installed version doesn\'t have:</string>

@@ -35,9 +35,9 @@ import com.aurora.store.compose.preview.ThemePreviewProvider
 fun NoticeCard(
     @DrawableRes icon: Int,
     title: String,
-    actionLabel: String,
-    onAction: () -> Unit,
     modifier: Modifier = Modifier,
+    actionLabel: String? = null,
+    onAction: (() -> Unit)? = null,
     description: String? = null,
     problem: Boolean = true,
     actionBelow: Boolean = false
@@ -54,24 +54,33 @@ fun NoticeCard(
         contentColor = MaterialTheme.colorScheme.onSurface
     ) {
         val action = @Composable {
-            TextButton(onClick = onAction) {
-                Text(actionLabel)
+            if (actionLabel != null && onAction != null) {
+                TextButton(onClick = onAction) {
+                    Text(actionLabel)
+                }
             }
         }
+        val hasAction = actionLabel != null && onAction != null
         Column(
             modifier = Modifier.padding(
                 start = dimensionResource(R.dimen.margin_page),
-                end = dimensionResource(R.dimen.spacing_small),
+                end = dimensionResource(
+                    if (hasAction) R.dimen.spacing_small else R.dimen.margin_page
+                ),
                 top = dimensionResource(
-                    if (actionBelow) R.dimen.margin_page else R.dimen.spacing_small
+                    if (actionBelow || !hasAction) R.dimen.margin_page else R.dimen.spacing_small
                 ),
                 bottom = dimensionResource(
-                    if (actionBelow) R.dimen.spacing_xsmall else R.dimen.spacing_small
+                    when {
+                        !hasAction -> R.dimen.margin_page
+                        actionBelow -> R.dimen.spacing_xsmall
+                        else -> R.dimen.spacing_small
+                    }
                 )
             )
         ) {
             Row(
-                modifier = if (actionBelow) {
+                modifier = if (actionBelow && hasAction) {
                     Modifier.padding(end = dimensionResource(R.dimen.spacing_small))
                 } else {
                     Modifier
@@ -107,7 +116,7 @@ fun NoticeCard(
                 }
                 if (!actionBelow) action()
             }
-            if (actionBelow) {
+            if (actionBelow && hasAction) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.End

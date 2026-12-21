@@ -114,6 +114,7 @@ import com.aurora.store.compose.ui.details.composable.DataSafety
 import com.aurora.store.compose.ui.details.composable.Details
 import com.aurora.store.compose.ui.details.composable.DeveloperDetails
 import com.aurora.store.compose.ui.details.composable.NeedsGoogleAccount
+import com.aurora.store.compose.ui.details.composable.NotOnPlayContent
 import com.aurora.store.compose.ui.details.composable.PlayListing
 import com.aurora.store.compose.ui.details.composable.Privacy
 import com.aurora.store.compose.ui.details.composable.RatingAndReviews
@@ -167,6 +168,7 @@ fun AppDetailsScreen(
 
     val app by viewModel.app.collectAsStateWithLifecycle()
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val notOnPlay by viewModel.notOnPlay.collectAsStateWithLifecycle()
     val featuredReviews by viewModel.featuredReviews.collectAsStateWithLifecycle()
     val userReview by viewModel.userReview.collectAsStateWithLifecycle()
     val reviewBusy by viewModel.reviewBusy.collectAsStateWithLifecycle()
@@ -238,7 +240,14 @@ fun AppDetailsScreen(
         transitionSpec = { fadeIn() togetherWith fadeOut() },
         label = "AppDetailsState"
     ) { currentState ->
+        val pageless = notOnPlay?.takeIf { it.packageName == packageName }
         when {
+            currentState is AppState.Error && pageless != null ->
+                NotOnPlayContent(
+                    notOnPlay = pageless,
+                    onRetry = { viewModel.fetchAppDetails(packageName, force = true) }
+                )
+
             currentState is AppState.Error ->
                 ScreenContentError(
                     message = currentState.message,
