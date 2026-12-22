@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -39,7 +40,8 @@ fun StreamRows(
     streamBundle: StreamBundle?,
     onAppClick: (App) -> Unit,
     modifier: Modifier = Modifier,
-    onSeeAll: ((StreamCluster) -> Unit)? = null
+    onSeeAll: ((StreamCluster) -> Unit)? = null,
+    focusFirstCard: Boolean = false
 ) {
     val clusters = tvClusters(streamBundle)
     val focus = rememberFocusMemory()
@@ -51,7 +53,7 @@ fun StreamRows(
         contentPadding = PaddingValues(vertical = dimensionResource(R.dimen.spacing_xlarge)),
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.tv_row_spacing))
     ) {
-        items(items = clusters, key = { it.id }) { cluster ->
+        itemsIndexed(items = clusters, key = { _, cluster -> cluster.id }) { row, cluster ->
             Text(
                 text = cluster.title,
                 modifier = Modifier.padding(
@@ -67,13 +69,16 @@ fun StreamRows(
                     horizontal = dimensionResource(R.dimen.spacing_xlarge)
                 )
             ) {
-                items(items = cluster.apps, key = { it.packageName }) { app ->
+                itemsIndexed(items = cluster.apps, key = { _, app ->
+                    app.packageName
+                }) { column, app ->
                     AppCard(
                         app = app,
                         onClick = { onAppClick(app) },
                         modifier = Modifier.remembersFocus(
-                            focus,
-                            "${cluster.id}/${app.packageName}"
+                            memory = focus,
+                            key = "${cluster.id}/${app.packageName}",
+                            first = focusFirstCard && row == 0 && column == 0
                         )
                     )
                 }

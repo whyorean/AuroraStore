@@ -48,7 +48,11 @@ fun BrowseGrid(title: String, apps: LazyPagingItems<App>, onAppClick: (String) -
                     AppCard(
                         app = app,
                         onClick = { onAppClick(app.packageName) },
-                        modifier = Modifier.remembersFocus(focus, apps.appKey(index).toString())
+                        modifier = Modifier.remembersFocus(
+                            memory = focus,
+                            key = apps.appKey(index).toString(),
+                            first = index == 0
+                        )
                     )
                 }
             }

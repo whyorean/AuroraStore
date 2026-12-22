@@ -145,7 +145,8 @@ private fun RowsPage(
             else -> StreamRows(
                 streamBundle = bundle,
                 onAppClick = { onNavigateTo(Destination.AppDetails(it.packageName)) },
-                onSeeAll = { onNavigateTo(Destination.StreamBrowse(it)) }
+                onSeeAll = { onNavigateTo(Destination.StreamBrowse(it)) },
+                focusFirstCard = true
             )
         }
     }

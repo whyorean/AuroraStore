@@ -36,28 +36,37 @@ private val FocusMemorySaver = Saver<FocusMemory, String>(
 fun rememberFocusMemory(): FocusMemory =
     rememberSaveable(saver = FocusMemorySaver) { FocusMemory(null) }
 
-/** Notes in [memory] when this tile, known by [key], takes focus. */
-fun Modifier.remembersFocus(memory: FocusMemory, key: String): Modifier =
-    this then RemembersFocusElement(memory, key)
+/**
+ * Notes in [memory] when this tile, known by [key], takes focus. A [first] tile takes focus when
+ * its page opens.
+ */
+fun Modifier.remembersFocus(memory: FocusMemory, key: String, first: Boolean = false): Modifier =
+    this then RemembersFocusElement(memory, key, first)
 
-private data class RemembersFocusElement(val memory: FocusMemory, val key: String) :
-    ModifierNodeElement<RemembersFocusNode>() {
+private data class RemembersFocusElement(
+    val memory: FocusMemory,
+    val key: String,
+    val first: Boolean
+) : ModifierNodeElement<RemembersFocusNode>() {
 
-    override fun create() = RemembersFocusNode(memory, key)
+    override fun create() = RemembersFocusNode(memory, key, first)
 
     override fun update(node: RemembersFocusNode) {
         node.memory = memory
         node.key = key
+        node.first = first
     }
 }
 
-private class RemembersFocusNode(var memory: FocusMemory, var key: String) :
+private class RemembersFocusNode(var memory: FocusMemory, var key: String, var first: Boolean) :
     Modifier.Node(),
     FocusEventModifierNode,
     FocusRequesterModifierNode {
 
     override fun onAttach() {
-        if (!memory.returning || memory.lastFocused != key) return
+        val restoring = memory.returning && memory.lastFocused == key
+        val opening = first && memory.lastFocused == null
+        if (!restoring && !opening) return
         coroutineScope.launch {
             // The page gives focus to its first item once drawn; take it after that
             awaitFrame()
