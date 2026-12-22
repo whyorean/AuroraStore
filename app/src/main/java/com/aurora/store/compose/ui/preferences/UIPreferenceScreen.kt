@@ -39,6 +39,7 @@ import com.aurora.store.util.Preferences.PREFERENCE_DEFAULT_SELECTED_TAB
 import com.aurora.store.util.Preferences.PREFERENCE_DYNAMIC_COLORS
 import com.aurora.store.util.Preferences.PREFERENCE_FOR_YOU
 import com.aurora.store.util.Preferences.PREFERENCE_THEME_STYLE
+import com.aurora.store.util.TvSupport
 import com.aurora.store.util.save
 
 @Composable
@@ -166,6 +167,7 @@ private fun ScreenContent() {
                     )
                 }
             }
+            if (!TvSupport.hasHomeLayoutOptions()) return@LazyColumn
             item { PreferenceHeader(title = stringResource(R.string.pref_ui_layout)) }
             item {
                 ListItem(

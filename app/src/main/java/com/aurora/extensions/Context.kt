@@ -34,6 +34,7 @@ import com.aurora.store.BuildConfig
 import com.aurora.store.R
 import com.aurora.store.compose.navigation.NavigationToken.putScreen
 import com.aurora.store.compose.navigation.Screen
+import com.aurora.store.util.TvSupport
 import java.io.File
 
 private const val TAG = "Context"
@@ -157,8 +158,10 @@ fun Context.getStyledAttributeColor(id: Int): Int {
     return styledAttr
 }
 
-fun Context.isIgnoringBatteryOptimizations(): Boolean =
-    getSystemService<PowerManager>()?.isIgnoringBatteryOptimizations(packageName) ?: true
+fun Context.isIgnoringBatteryOptimizations(): Boolean = TvSupport.ignoresBatteryOptimizations(
+    exemptedBySystem = getSystemService<PowerManager>()
+        ?.isIgnoringBatteryOptimizations(packageName) ?: true
+)
 
 fun Context.areNotificationsEnabled(): Boolean = when {
     isNAndAbove -> getSystemService<NotificationManager>()!!.areNotificationsEnabled()

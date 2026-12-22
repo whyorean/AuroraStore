@@ -75,6 +75,7 @@ import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_CHECK_INTERVAL
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_EXTENDED
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_WARN_PERMISSIONS
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_WARN_TRACKERS
+import com.aurora.store.util.TvSupport
 import com.aurora.store.util.save
 import com.aurora.store.viewmodel.all.UpdatesViewModel
 import kotlin.math.abs
@@ -476,14 +477,16 @@ private fun UpdatesRestrictionsDialog(onUpdateAutomatedCheck: () -> Unit, onDism
                         save(PREFERENCES_UPDATES_RESTRICTIONS_IDLE, checked)
                     }
                 )
-                CheckboxRow(
-                    label = stringResource(R.string.pref_updates_restrictions_battery),
-                    checked = battery,
-                    onCheckedChange = { checked ->
-                        battery = checked
-                        save(PREFERENCES_UPDATES_RESTRICTIONS_BATTERY, checked)
-                    }
-                )
+                if (PREFERENCES_UPDATES_RESTRICTIONS_BATTERY in TvSupport.updateRestrictions()) {
+                    CheckboxRow(
+                        label = stringResource(R.string.pref_updates_restrictions_battery),
+                        checked = battery,
+                        onCheckedChange = { checked ->
+                            battery = checked
+                            save(PREFERENCES_UPDATES_RESTRICTIONS_BATTERY, checked)
+                        }
+                    )
+                }
             }
         },
         confirmButton = {
@@ -502,7 +505,8 @@ private fun restrictionsSummary(context: Context): List<Int> = listOfNotNull(
         Preferences.getBoolean(context, PREFERENCES_UPDATES_RESTRICTIONS_IDLE, true)
     },
     R.string.pref_updates_restrictions_battery_short.takeIf {
-        Preferences.getBoolean(context, PREFERENCES_UPDATES_RESTRICTIONS_BATTERY, true)
+        PREFERENCES_UPDATES_RESTRICTIONS_BATTERY in TvSupport.updateRestrictions() &&
+            Preferences.getBoolean(context, PREFERENCES_UPDATES_RESTRICTIONS_BATTERY, true)
     }
 )
 
