@@ -36,7 +36,6 @@ import com.aurora.store.R
 
 private val ScreenshotHeight = 180.dp
 private val CardHeight = 180.dp
-private val AboutCardHeight = 120.dp
 
 internal fun screenshotWidth(artwork: Artwork, height: Dp = ScreenshotHeight): Dp {
     val aspect = if (artwork.width > 0 && artwork.height > 0) {
@@ -176,6 +175,7 @@ internal fun LazyListScope.aboutRow(
     cards: List<AboutCard>,
     title: @Composable (AboutCard) -> String,
     status: @Composable (AboutCard) -> String?,
+    style: (AboutCard) -> AboutCardStyle,
     cardModifier: (AboutCard) -> Modifier = { Modifier },
     onOpen: (AboutCard) -> Unit
 ) {
@@ -183,33 +183,14 @@ internal fun LazyListScope.aboutRow(
     item(key = "about") {
         DetailsRow(title = stringResource(R.string.details_more_about_app)) {
             itemsIndexed(cards, key = { _, card -> card.name }) { _, card ->
-                Card(
+                AboutCardTile(
+                    card = card,
+                    title = title(card),
+                    status = status(card),
+                    style = style(card),
                     onClick = { onOpen(card) },
-                    modifier = cardModifier(card).width(280.dp).height(AboutCardHeight)
-                ) {
-                    Column(
-                        modifier = Modifier.padding(dimensionResource(R.dimen.spacing_medium)),
-                        verticalArrangement = Arrangement.spacedBy(
-                            dimensionResource(R.dimen.spacing_xsmall)
-                        )
-                    ) {
-                        Text(
-                            text = title(card),
-                            style = MaterialTheme.typography.titleMedium,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                        status(card)?.takeIf { it.isNotBlank() }?.let {
-                            Text(
-                                text = it,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
-                    }
-                }
+                    modifier = cardModifier(card)
+                )
             }
         }
     }

@@ -223,6 +223,19 @@ fun AppDetailsScreen(
                     AboutCard.MORE_INFO -> loadedApp.packageName
                 }
             },
+            style = { card ->
+                aboutCardStyle(
+                    card = card,
+                    app = loadedApp,
+                    privacyReport = exodusReport,
+                    privacyEnabled = viewModel.privacyReportsEnabled,
+                    gmsVerdict = gmsVerdict(
+                        plexusScores,
+                        plexusState,
+                        viewModel.privacyReportsEnabled
+                    ).first
+                )
+            },
             cardModifier = { card ->
                 if (card == AboutCard.DEVELOPER) {
                     Modifier.focusRequester(developerFocus)
