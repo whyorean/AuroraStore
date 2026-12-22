@@ -42,30 +42,9 @@ fun AppListRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium))
     ) {
-        val focusShape = MaterialTheme.shapes.medium
-        Surface(
+        OutlinedRow(
             onClick = onClick,
-            modifier = Modifier.weight(1f),
-            shape = ClickableSurfaceDefaults.shape(focusShape),
-            // Keep the same fill in every state: tv-material's bright focused container colour washed
-            // out the secondary text. Focus is conveyed by the outline alone.
-            colors = ClickableSurfaceDefaults.colors(
-                containerColor = MaterialTheme.colorScheme.surface,
-                focusedContainerColor = MaterialTheme.colorScheme.surface,
-                pressedContainerColor = MaterialTheme.colorScheme.surface
-            ),
-            // A wide row scaled up on focus overdraws the action button and the side nav; keep it at
-            // rest size and mark focus with a card-like outline instead.
-            scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
-            border = ClickableSurfaceDefaults.border(
-                focusedBorder = Border(
-                    border = BorderStroke(
-                        width = dimensionResource(R.dimen.tv_focus_border),
-                        color = MaterialTheme.colorScheme.border
-                    ),
-                    shape = focusShape
-                )
-            )
+            modifier = Modifier.weight(1f)
         ) {
             Row(
                 modifier = Modifier
@@ -102,5 +81,41 @@ fun AppListRow(
             }
         }
         action()
+    }
+}
+
+/** A full-width row marked on focus by an outline rather than tv-material's fill and scale. */
+@Composable
+fun OutlinedRow(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit
+) {
+    val focusShape = MaterialTheme.shapes.medium
+    Surface(
+        onClick = onClick,
+        modifier = modifier,
+        shape = ClickableSurfaceDefaults.shape(focusShape),
+        // Keep the same fill in every state: tv-material's bright focused container colour washed
+        // out the secondary text. Focus is conveyed by the outline alone.
+        colors = ClickableSurfaceDefaults.colors(
+            containerColor = MaterialTheme.colorScheme.surface,
+            focusedContainerColor = MaterialTheme.colorScheme.surface,
+            pressedContainerColor = MaterialTheme.colorScheme.surface
+        ),
+        // A wide row scaled up on focus overdraws the action button and the side nav; keep it at
+        // rest size and mark focus with a card-like outline instead.
+        scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
+        border = ClickableSurfaceDefaults.border(
+            focusedBorder = Border(
+                border = BorderStroke(
+                    width = dimensionResource(R.dimen.tv_focus_border),
+                    color = MaterialTheme.colorScheme.border
+                ),
+                shape = focusShape
+            )
+        )
+    ) {
+        content()
     }
 }

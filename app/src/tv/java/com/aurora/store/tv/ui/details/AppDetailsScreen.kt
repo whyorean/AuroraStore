@@ -6,7 +6,9 @@
 package com.aurora.store.tv.ui.details
 
 import android.content.ActivityNotFoundException
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -20,6 +22,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,10 +32,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.core.text.HtmlCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.MaterialTheme
+import androidx.tv.material3.OutlinedButton
 import androidx.tv.material3.Text
 import com.aurora.extensions.requiresGMS
 import com.aurora.extensions.toast
@@ -40,6 +46,7 @@ import com.aurora.store.R
 import com.aurora.store.compose.composable.ErrorPlaceholder
 import com.aurora.store.compose.composable.SectionHeader
 import com.aurora.store.compose.composable.app.AnimatedAppIcon
+import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.ui.details.composable.Changelog
 import com.aurora.store.compose.ui.details.composable.Compatibility
 import com.aurora.store.compose.ui.details.composable.DataSafety
@@ -48,6 +55,8 @@ import com.aurora.store.compose.ui.details.composable.Privacy
 import com.aurora.store.compose.ui.details.composable.RatingAndReviews
 import com.aurora.store.compose.ui.details.composable.Screenshots
 import com.aurora.store.compose.ui.details.composable.Tags
+import com.aurora.store.compose.ui.details.navigation.ExtraScreen
+import com.aurora.store.data.installer.AppInstaller
 import com.aurora.store.data.model.AppState
 import com.aurora.store.util.PackageUtil
 import com.aurora.store.viewmodel.details.AppDetailsViewModel
@@ -56,6 +65,7 @@ import kotlinx.coroutines.android.awaitFrame
 @Composable
 fun AppDetailsScreen(
     packageName: String,
+    onNavigateTo: (Destination) -> Unit,
     viewModel: AppDetailsViewModel = hiltViewModel(key = packageName)
 ) {
     val context = LocalContext.current
@@ -98,8 +108,11 @@ fun AppDetailsScreen(
     val focusRequester = remember { FocusRequester() }
 
     var showFullDescription by remember { mutableStateOf(false) }
-    var showPermissions by remember { mutableStateOf(false) }
     var showTrackers by remember { mutableStateOf(false) }
+    var extra by rememberSaveable { mutableStateOf<ExtraScreen?>(null) }
+    val canUninstall = remember(packageName, state) {
+        PackageUtil.canUninstall(context, packageName)
+    }
 
     LaunchedEffect(Unit) {
         awaitFrame()
@@ -117,7 +130,9 @@ fun AppDetailsScreen(
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(vertical = dimensionResource(R.dimen.tv_content_padding)),
+        contentPadding = PaddingValues(
+            vertical = dimensionResource(R.dimen.tv_content_padding)
+        ),
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_large))
     ) {
         item {
@@ -155,24 +170,43 @@ fun AppDetailsScreen(
                         text = statusText(loadedApp.versionName, loadedApp.versionCode, state),
                         style = MaterialTheme.typography.bodySmall
                     )
-                    InstallButton(
-                        state = state,
-                        onInstall = { viewModel.enqueueDownload(loadedApp) },
-                        onCancel = { viewModel.cancelDownload(loadedApp) },
-                        onOpen = {
-                            val launchIntent = PackageUtil.getLaunchIntent(context, packageName)
-                            if (launchIntent != null) {
-                                try {
-                                    context.startActivity(launchIntent)
-                                } catch (_: ActivityNotFoundException) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(
+                            dimensionResource(R.dimen.spacing_medium)
+                        )
+                    ) {
+                        InstallButton(
+                            state = state,
+                            onInstall = { viewModel.enqueueDownload(loadedApp) },
+                            onCancel = { viewModel.cancelDownload(loadedApp) },
+                            onOpen = {
+                                val launchIntent = PackageUtil.getLaunchIntent(
+                                    context,
+                                    packageName
+                                )
+                                if (launchIntent != null) {
+                                    try {
+                                        context.startActivity(launchIntent)
+                                    } catch (_: ActivityNotFoundException) {
+                                        context.toast(R.string.unable_to_open)
+                                    }
+                                } else {
                                     context.toast(R.string.unable_to_open)
                                 }
-                            } else {
-                                context.toast(R.string.unable_to_open)
+                            },
+                            modifier = Modifier.focusRequester(focusRequester)
+                        )
+                        val label = installButtonLabel(state)
+                        if (canUninstall &&
+                            (label == InstallLabel.OPEN || label == InstallLabel.UPDATE)
+                        ) {
+                            OutlinedButton(onClick = {
+                                AppInstaller.uninstall(context, packageName)
+                            }) {
+                                Text(stringResource(R.string.action_uninstall))
                             }
-                        },
-                        modifier = Modifier.focusRequester(focusRequester)
-                    )
+                        }
+                    }
                 }
             }
         }
@@ -207,18 +241,32 @@ fun AppDetailsScreen(
         }
 
         if (loadedApp.screenshots.isNotEmpty()) {
-            item { Screenshots(screenshots = loadedApp.screenshots) }
+            item {
+                Box {
+                    Screenshots(
+                        screenshots = loadedApp.screenshots,
+                        onNavigateToScreenshot = {
+                            extra = ExtraScreen.Screenshot(it)
+                        }
+                    )
+                }
+            }
         }
 
         item {
-            RatingAndReviews(rating = loadedApp.rating, featuredReviews = featuredReviews)
+            Box {
+                RatingAndReviews(
+                    rating = loadedApp.rating,
+                    featuredReviews = featuredReviews,
+                    onNavigateToDetailsReview = { extra = ExtraScreen.Review }
+                )
+            }
         }
 
         item { Compatibility(needsGms = loadedApp.requiresGMS(), plexusScores = plexusScores) }
 
-        // Permissions — clickable header expands the requested-permission list inline.
         item {
-            Column {
+            Box {
                 SectionHeader(
                     title = stringResource(R.string.details_permission),
                     subtitle = if (loadedApp.permissions.isNotEmpty()) {
@@ -231,22 +279,11 @@ fun AppDetailsScreen(
                         stringResource(R.string.details_no_permission)
                     },
                     onClick = if (loadedApp.permissions.isNotEmpty()) {
-                        { showPermissions = !showPermissions }
+                        { extra = ExtraScreen.Permission }
                     } else {
                         null
                     }
                 )
-                if (showPermissions) {
-                    Column(
-                        modifier = Modifier.padding(
-                            horizontal = dimensionResource(R.dimen.tv_content_padding)
-                        )
-                    ) {
-                        loadedApp.permissions.forEach { permission ->
-                            Text(text = permission, style = MaterialTheme.typography.bodySmall)
-                        }
-                    }
-                }
             }
         }
 
@@ -274,11 +311,22 @@ fun AppDetailsScreen(
                     ) {
                         val shown = exodusReport?.trackers.orEmpty().mapNotNull(trackers::get)
                         shown.forEach { tracker ->
-                            Text(text = tracker.name, style = MaterialTheme.typography.bodySmall)
+                            Text(
+                                text = tracker.name,
+                                style = MaterialTheme.typography.bodySmall
+                            )
                         }
                     }
                 }
             }
+        }
+
+        item {
+            SectionHeader(
+                title = stringResource(R.string.details_dev_profile),
+                subtitle = loadedApp.developerName,
+                onClick = { onNavigateTo(Destination.DevProfile(loadedApp.developerName)) }
+            )
         }
 
         item {
@@ -287,6 +335,33 @@ fun AppDetailsScreen(
                 website = loadedApp.developerWebsite,
                 email = loadedApp.developerEmail
             )
+        }
+    }
+
+    extra?.let { screen ->
+        // A window of its own: the list keeps its focused item and gets it back on close
+        Dialog(
+            onDismissRequest = { extra = null },
+            properties = DialogProperties(usePlatformDefaultWidth = false)
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(MaterialTheme.colorScheme.background)
+            ) {
+                when (screen) {
+                    is ExtraScreen.Review -> ReviewsScreen(packageName = packageName)
+                    is ExtraScreen.Permission -> PermissionsScreen(
+                        packageName = packageName,
+                        permissions = loadedApp.permissions
+                    )
+                    is ExtraScreen.Screenshot -> ScreenshotViewer(
+                        screenshots = loadedApp.screenshots,
+                        initialIndex = screen.index
+                    )
+                    else -> Unit
+                }
+            }
         }
     }
 }

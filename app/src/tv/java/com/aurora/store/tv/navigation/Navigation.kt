@@ -133,7 +133,7 @@ fun Navigation(startDestination: NavKey) {
                 )
             }
             entry<TvScreen.AppDetails> { key ->
-                AppDetailsScreen(packageName = key.packageName)
+                AppDetailsScreen(packageName = key.packageName, onNavigateTo = navigateFrom(key))
             }
             entry<TvScreen.DevProfile> { key ->
                 DevProfilePage(developerId = key.developerId, onNavigateTo = navigateFrom(key))
