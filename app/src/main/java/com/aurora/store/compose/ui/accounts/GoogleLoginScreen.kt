@@ -26,7 +26,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -56,6 +55,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.gplayapi.session.TokenType
 import com.aurora.store.AuroraApp
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraAlertDialog
 import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.navigation.Destination
@@ -220,7 +220,7 @@ fun GoogleLoginScreen(
                 if (addAccount) onClose() else onNavigateTo(Destination.Splash())
             }
         }
-        AlertDialog(
+        AuroraAlertDialog(
             onDismissRequest = leave,
             title = { Text(stringResource(R.string.login_proxy_warning_title)) },
             text = { Text(stringResource(R.string.login_proxy_warning)) },

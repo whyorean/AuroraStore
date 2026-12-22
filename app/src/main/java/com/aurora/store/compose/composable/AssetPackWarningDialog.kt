@@ -7,7 +7,6 @@ package com.aurora.store.compose.composable
 
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -17,6 +16,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import com.aurora.gplayapi.model.AppAssetPack
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraAlertDialog
 import com.aurora.store.compose.preview.ThemePreviewProvider
 
 /**
@@ -32,7 +32,7 @@ fun AssetPackWarningDialog(
     onConfirm: () -> Unit = {},
     onDismiss: () -> Unit = {}
 ) {
-    AlertDialog(
+    AuroraAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.asset_pack_warning_title)) },
         text = {

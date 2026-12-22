@@ -20,7 +20,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ContainedLoadingIndicator
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
@@ -57,6 +56,7 @@ import com.aurora.extensions.browse
 import com.aurora.extensions.isWindowCompact
 import com.aurora.gplayapi.model.App
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraAlertDialog
 import com.aurora.store.compose.composable.ErrorPlaceholder
 import com.aurora.store.compose.composable.ExternalLinkIcon
 import com.aurora.store.compose.composable.Info
@@ -340,7 +340,7 @@ private fun ExodusReportDialog(
     onViewReport: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    AlertDialog(
+    AuroraAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(report.version) },
         text = {

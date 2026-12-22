@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -41,6 +40,7 @@ import com.aurora.extensions.isTAndAbove
 import com.aurora.extensions.toast
 import com.aurora.store.BuildConfig
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraAlertDialog
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.data.model.Permission
 import com.aurora.store.data.model.PermissionType
@@ -166,7 +166,7 @@ fun PermissionList(
     }
 
     blockedPermission?.let { type ->
-        AlertDialog(
+        AuroraAlertDialog(
             onDismissRequest = {
                 blockedPermission = null
                 onResult()
@@ -202,7 +202,7 @@ fun PermissionList(
     }
 
     linkOwner?.let { owner ->
-        AlertDialog(
+        AuroraAlertDialog(
             onDismissRequest = { linkOwner = null },
             title = {
                 Text(

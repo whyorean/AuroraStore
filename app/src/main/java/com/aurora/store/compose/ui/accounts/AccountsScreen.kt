@@ -15,8 +15,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -50,7 +48,9 @@ import com.aurora.store.BuildConfig
 import com.aurora.store.R
 import com.aurora.store.compose.composable.AccountListItem
 import com.aurora.store.compose.composable.ActionItem
+import com.aurora.store.compose.composable.AuroraAlertDialog
 import com.aurora.store.compose.composable.AuroraBottomSheet
+import com.aurora.store.compose.composable.AuroraDropdownMenu
 import com.aurora.store.compose.composable.ConfirmDialog
 import com.aurora.store.compose.composable.InfoButton
 import com.aurora.store.compose.composable.InfoEntry
@@ -177,7 +177,7 @@ fun AccountsScreen(
     }
 
     accountToSetDefault?.let { account ->
-        AlertDialog(
+        AuroraAlertDialog(
             onDismissRequest = { accountToSetDefault = null },
             title = { Text(text = stringResource(R.string.account_set_default_title)) },
             text = { Text(text = stringResource(R.string.account_set_default_message)) },
@@ -412,7 +412,7 @@ private fun OverflowMenu(onRefreshAll: () -> Unit) {
             label = stringResource(R.string.menu),
             onClick = { expanded = true }
         )
-        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+        AuroraDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             DropdownMenuItem(
                 text = { Text(text = stringResource(R.string.account_refresh_all)) },
                 onClick = {

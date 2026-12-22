@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -43,6 +42,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.aurora.Constants.URL_POLICY
 import com.aurora.extensions.browse
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraAlertDialog
 import com.aurora.store.compose.composable.InfoButton
 import com.aurora.store.compose.composable.InfoEntry
 import com.aurora.store.compose.composable.PreferenceHeader
@@ -285,7 +285,7 @@ private fun ProxyURLDialog(
 ) {
     var url by remember { mutableStateOf(currentUrl) }
     var isInvalid by remember { mutableStateOf(false) }
-    AlertDialog(
+    AuroraAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.pref_network_proxy_url)) },
         text = {

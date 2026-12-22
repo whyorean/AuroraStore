@@ -34,6 +34,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import com.aurora.store.R
+import com.aurora.store.compose.composition.LocalPopupHost
 import com.aurora.store.compose.preview.ThemePreviewProvider
 
 private const val DISABLED_ALPHA = 0.38f
@@ -47,6 +48,11 @@ fun AuroraBottomSheet(
     footer: (@Composable ColumnScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
+    val host = LocalPopupHost.current
+    if (host != null) {
+        host.Sheet(onDismiss, title, footer, content)
+        return
+    }
     ModalBottomSheet(
         modifier = modifier,
         onDismissRequest = onDismiss,

@@ -19,7 +19,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ContainedLoadingIndicator
 import androidx.compose.material3.FilledTonalButton
@@ -63,6 +62,7 @@ import com.aurora.extensions.adaptiveNavigationLabel
 import com.aurora.extensions.isWindowCompact
 import com.aurora.gplayapi.model.App
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraAlertDialog
 import com.aurora.store.compose.composable.ConfirmDialog
 import com.aurora.store.compose.composable.DisclosureRow
 import com.aurora.store.compose.composable.Info
@@ -190,7 +190,7 @@ private fun ScreenContent(
         val older = installedVersionCode > 0 && entry.versionCode < installedVersionCode
         val uninstallsFirst = older && !installsOverNewer
         if (uninstallsFirst && leftByUninstall > entry.versionCode) {
-            AlertDialog(
+            AuroraAlertDialog(
                 title = { Text(stringResource(R.string.manual_download_confirm_title)) },
                 text = {
                     Text(

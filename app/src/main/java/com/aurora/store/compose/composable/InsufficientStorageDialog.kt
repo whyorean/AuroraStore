@@ -8,7 +8,6 @@ package com.aurora.store.compose.composable
 import android.text.format.Formatter
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -19,6 +18,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraAlertDialog
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.data.model.StorageRequirement
 
@@ -32,7 +32,7 @@ fun InsufficientStorageDialog(
     val required = Formatter.formatShortFileSize(context, requirement.required)
     val available = Formatter.formatShortFileSize(context, requirement.available)
 
-    AlertDialog(
+    AuroraAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(text = stringResource(R.string.insufficient_storage_title)) },
         text = {
