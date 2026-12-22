@@ -26,6 +26,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.tv.material3.DrawerValue
 import androidx.tv.material3.Icon
 import androidx.tv.material3.NavigationDrawer
 import androidx.tv.material3.NavigationDrawerItem
@@ -98,20 +99,26 @@ fun HomeScreen(
 
     NavigationDrawer(
         modifier = Modifier.fillMaxSize(),
-        drawerContent = { _ ->
-            Column(modifier = Modifier.selectableGroup()) {
-                DRAWER.forEach { item ->
-                    NavigationDrawerItem(
-                        selected = item.section != null && item.section == section,
-                        onClick = {
-                            item.section?.let { section = it }
-                            item.destination?.let(onNavigateTo)
-                        },
-                        leadingContent = {
-                            Icon(painter = painterResource(item.icon), contentDescription = null)
+        drawerContent = { drawerValue ->
+            Column {
+                DrawerHeader(open = drawerValue == DrawerValue.Open)
+                Column(modifier = Modifier.selectableGroup()) {
+                    DRAWER.forEach { item ->
+                        NavigationDrawerItem(
+                            selected = item.section != null && item.section == section,
+                            onClick = {
+                                item.section?.let { section = it }
+                                item.destination?.let(onNavigateTo)
+                            },
+                            leadingContent = {
+                                Icon(
+                                    painter = painterResource(item.icon),
+                                    contentDescription = null
+                                )
+                            }
+                        ) {
+                            Text(stringResource(item.label))
                         }
-                    ) {
-                        Text(stringResource(item.label))
                     }
                 }
             }
