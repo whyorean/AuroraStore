@@ -18,11 +18,18 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -30,6 +37,7 @@ import androidx.tv.material3.DrawerValue
 import androidx.tv.material3.Icon
 import androidx.tv.material3.NavigationDrawer
 import androidx.tv.material3.NavigationDrawerItem
+import androidx.tv.material3.NavigationDrawerScope
 import androidx.tv.material3.Text
 import com.aurora.gplayapi.model.ContentType
 import com.aurora.store.HomeStash
@@ -41,6 +49,7 @@ import com.aurora.store.tv.navigation.LibraryTab
 import com.aurora.store.tv.ui.library.LibrarySection
 import com.aurora.store.viewmodel.homestream.StreamViewModel
 import kotlinx.coroutines.android.awaitFrame
+import kotlinx.coroutines.launch
 
 @Composable
 fun HomeScreen(
@@ -97,8 +106,9 @@ fun HomeScreen(
     @Suppress("UNCHECKED_CAST")
     val gamesStash = (gamesState as? ViewState.Success<*>)?.data as? HomeStash
 
-    NavigationDrawer(
+    HomeDrawer(
         modifier = Modifier.fillMaxSize(),
+        contentFocusRequester = contentFocusRequester,
         drawerContent = { drawerValue ->
             Column {
                 DrawerHeader(open = drawerValue == DrawerValue.Open)
@@ -124,29 +134,23 @@ fun HomeScreen(
             }
         }
     ) {
-        Box(
-            modifier = Modifier
-                .focusGroup()
-                .focusRequester(contentFocusRequester)
-        ) {
-            when (section) {
-                HomeSection.APPS -> StoreTabs(
-                    type = ContentType.APPLICATION,
-                    streamBundle = appsStash?.get(ContentType.APPLICATION),
-                    onNavigateTo = onNavigateTo
-                )
-                HomeSection.GAMES -> StoreTabs(
-                    type = ContentType.GAME,
-                    streamBundle = gamesStash?.get(ContentType.GAME),
-                    onNavigateTo = onNavigateTo
-                )
-                HomeSection.SEARCH -> SearchSection(onAppClick = onAppClick)
-                HomeSection.UPDATES -> UpdatesSection(onAppClick = onAppClick)
-                HomeSection.LIBRARY -> LibrarySection(
-                    initialTab = initialLibraryTab,
-                    onNavigateTo = onNavigateTo
-                )
-            }
+        when (section) {
+            HomeSection.APPS -> StoreTabs(
+                type = ContentType.APPLICATION,
+                streamBundle = appsStash?.get(ContentType.APPLICATION),
+                onNavigateTo = onNavigateTo
+            )
+            HomeSection.GAMES -> StoreTabs(
+                type = ContentType.GAME,
+                streamBundle = gamesStash?.get(ContentType.GAME),
+                onNavigateTo = onNavigateTo
+            )
+            HomeSection.SEARCH -> SearchSection(onAppClick = onAppClick)
+            HomeSection.UPDATES -> UpdatesSection(onAppClick = onAppClick)
+            HomeSection.LIBRARY -> LibrarySection(
+                initialTab = initialLibraryTab,
+                onNavigateTo = onNavigateTo
+            )
         }
     }
 }
@@ -182,4 +186,58 @@ private val DRAWER = listOf(
         R.drawable.ic_menu_settings,
         destination = Destination.Settings
     )
+)
+
+/**
+ * The sidebar and the area beside it. Focus that lands in the sidebar without the remote moving
+ * it there, such as when the focused item beside it goes away, goes back beside it instead of
+ * opening the sidebar.
+ */
+@Composable
+internal fun HomeDrawer(
+    drawerContent: @Composable NavigationDrawerScope.(DrawerValue) -> Unit,
+    modifier: Modifier = Modifier,
+    contentFocusRequester: FocusRequester = remember { FocusRequester() },
+    content: @Composable () -> Unit
+) {
+    val scope = rememberCoroutineScope()
+    val navigating = remember { BooleanArray(1) }
+    val drawerHadFocus = remember { BooleanArray(1) }
+    NavigationDrawer(
+        modifier = modifier.onPreviewKeyEvent { event ->
+            if (event.type == KeyEventType.KeyDown && event.key in MoveKeys) {
+                // Focus moves after the key event is dispatched, so the flag outlives it
+                navigating[0] = true
+                scope.launch {
+                    awaitFrame()
+                    navigating[0] = false
+                }
+            }
+            false
+        },
+        drawerContent = { drawerValue ->
+            Box(
+                modifier = Modifier.onFocusChanged { state ->
+                    if (state.hasFocus && !drawerHadFocus[0] && !navigating[0]) {
+                        scope.launch { runCatching { contentFocusRequester.requestFocus() } }
+                    }
+                    drawerHadFocus[0] = state.hasFocus
+                }
+            ) {
+                drawerContent(drawerValue)
+            }
+        }
+    ) {
+        Box(modifier = Modifier.focusGroup().focusRequester(contentFocusRequester)) {
+            content()
+        }
+    }
+}
+
+private val MoveKeys = setOf(
+    Key.DirectionUp,
+    Key.DirectionDown,
+    Key.DirectionLeft,
+    Key.DirectionRight,
+    Key.Back
 )

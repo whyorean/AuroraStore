@@ -198,19 +198,42 @@ private fun UpdateItem(
         inProgress = inProgress,
         progress = progress
     ) {
-        when {
-            installing -> Button(onClick = {}, enabled = false) {
-                Text(stringResource(R.string.action_installing))
-            }
+        UpdateActionButton(
+            installing = installing,
+            inProgress = inProgress,
+            onUpdate = onUpdate,
+            onCancel = onCancel,
+            updateLabel = updateLabel
+        )
+    }
+}
 
-            inProgress -> Button(onClick = onCancel) {
-                Text(stringResource(R.string.action_cancel))
-            }
-
-            else -> Button(onClick = onUpdate) {
-                Text(stringResource(updateLabel))
-            }
+@Composable
+internal fun UpdateActionButton(
+    installing: Boolean,
+    inProgress: Boolean,
+    onUpdate: () -> Unit,
+    onCancel: () -> Unit,
+    updateLabel: Int = R.string.action_update
+) {
+    // One button whose label changes, so focus stays on it as an update starts and installs. A
+    // disabled or replaced button loses focus, and the sidebar takes it.
+    Button(
+        onClick = when {
+            installing -> ({})
+            inProgress -> onCancel
+            else -> onUpdate
         }
+    ) {
+        Text(
+            stringResource(
+                when {
+                    installing -> R.string.action_installing
+                    inProgress -> R.string.action_cancel
+                    else -> updateLabel
+                }
+            )
+        )
     }
 }
 
