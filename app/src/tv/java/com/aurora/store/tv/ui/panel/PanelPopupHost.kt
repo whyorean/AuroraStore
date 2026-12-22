@@ -5,7 +5,7 @@
 
 package com.aurora.store.tv.ui.panel
 
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -17,10 +17,19 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.dp
 import com.aurora.store.R
 import com.aurora.store.compose.composition.PopupHost
+import com.aurora.store.tv.theme.LocalTextButtonMargin
 
 /** Opens Aurora's dialogs, sheets and menus as the side panel's next level. */
 object PanelPopupHost : PopupHost {
@@ -48,13 +57,7 @@ object PanelPopupHost : PopupHost {
                     ProvideTextStyle(MaterialTheme.typography.bodyLarge) { it() }
                 }
             }
-            Column(
-                modifier = Modifier.fillMaxWidth().padding(padding()),
-                verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
-            ) {
-                PanelButton(confirmButton)
-                dismissButton?.let { PanelButton(it) }
-            }
+            DialogButtons(confirmButton, dismissButton)
         }
     }
 
@@ -105,10 +108,40 @@ private fun PanelTitle(title: @Composable () -> Unit) {
     }
 }
 
-/** Stretches a dialog's button across the panel, the way TV dialogs lay out their actions. */
+/** Lays a dialog's buttons side by side across the panel, the main one at the end. */
 @Composable
-private fun PanelButton(button: @Composable () -> Unit) {
-    Box(modifier = Modifier.fillMaxWidth(), propagateMinConstraints = true) {
-        button()
+private fun DialogButtons(confirm: @Composable () -> Unit, dismiss: (@Composable () -> Unit)?) {
+    val gap = dimensionResource(R.dimen.spacing_small)
+    val confirmFocus = remember { FocusRequester() }
+    val focusableConfirm: @Composable () -> Unit = {
+        Box(modifier = Modifier.focusRequester(confirmFocus), propagateMinConstraints = true) {
+            confirm()
+        }
+    }
+    CompositionLocalProvider(LocalTextButtonMargin provides 0.dp) {
+        Layout(
+            contents = listOfNotNull(focusableConfirm, dismiss),
+            // A window takes its first focus top-left first, which is the other button
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(padding())
+                .focusProperties { onEnter = { confirmFocus.requestFocus() } }
+                .focusGroup()
+        ) { slots, constraints ->
+            // Some dialogs pass an empty slot rather than none, such as a choice list's
+            val buttons = slots.filter { slot -> slot.any { it.maxIntrinsicWidth(0) > 0 } }
+            if (buttons.isEmpty()) return@Layout layout(constraints.maxWidth, 0) {}
+            val width = (constraints.maxWidth - gap.roundToPx() * (buttons.size - 1)) /
+                buttons.size
+            val placeables = buttons.map { button ->
+                button.map { it.measure(Constraints.fixedWidth(width)) }
+            }
+            val height = placeables.flatten().maxOf { it.height }
+            layout(constraints.maxWidth, height) {
+                // placeRelative puts the main button on the left in right-to-left layouts
+                placeables.first().forEach { it.placeRelative(constraints.maxWidth - width, 0) }
+                placeables.drop(1).flatten().forEach { it.placeRelative(0, 0) }
+            }
+        }
     }
 }

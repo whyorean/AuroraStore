@@ -178,13 +178,79 @@ class SidePanelTest {
     }
 
     @Test
-    fun dialogButtonsFillThePanelWidth() {
+    fun dialogButtonsShareThePanelWidth() {
         setProxyDialog()
 
         val save = composeTestRule.onNodeWithText("Save").fetchSemanticsNode().size
         val cancel = composeTestRule.onNodeWithText("Cancel").fetchSemanticsNode().size
         assertEquals(save.width, cancel.width)
-        assertTrue("Save is ${save.width}x${save.height}", save.width > save.height * 4)
+        assertTrue("Save is ${save.width}x${save.height}", save.width > save.height * 3)
+    }
+
+    private fun setDialogWithField(addEnabled: Boolean) {
+        composeTestRule.setContent {
+            Theme {
+                AuroraAlertDialog(
+                    onDismissRequest = {},
+                    title = { Text("Add dispenser") },
+                    text = { Button(onClick = {}) { Text("Dispenser URL") } },
+                    confirmButton = {
+                        AuroraTextButton(onClick = {}, enabled = addEnabled) { Text("Add") }
+                    },
+                    dismissButton = { AuroraTextButton(onClick = {}) { Text("Cancel") } }
+                )
+            }
+        }
+        composeTestRule.onNodeWithText("Dispenser URL").assertIsFocused()
+    }
+
+    @Test
+    fun downFromContentLandsOnPrimaryButton() {
+        setDialogWithField(addEnabled = true)
+
+        composeTestRule.onNodeWithText("Dispenser URL")
+            .performKeyInput { pressKey(Key.DirectionDown) }
+
+        composeTestRule.onNodeWithText("Add").assertIsFocused()
+    }
+
+    @Test
+    fun downFromContentLandsOnOtherButtonWhilePrimaryIsDisabled() {
+        setDialogWithField(addEnabled = false)
+
+        composeTestRule.onNodeWithText("Dispenser URL")
+            .performKeyInput { pressKey(Key.DirectionDown) }
+
+        composeTestRule.onNodeWithText("Cancel").assertIsFocused()
+    }
+
+    @Test
+    fun loneButtonSpansThePanel() {
+        composeTestRule.setContent {
+            Theme {
+                AuroraAlertDialog(
+                    onDismissRequest = {},
+                    title = { Text("Automatic updates") },
+                    confirmButton = {},
+                    dismissButton = { AuroraTextButton(onClick = {}) { Text("Cancel") } }
+                )
+            }
+        }
+
+        val cancel = composeTestRule.onNodeWithText("Cancel").fetchSemanticsNode().size
+        assertTrue("Cancel is ${cancel.width}x${cancel.height}", cancel.width > cancel.height * 6)
+        composeTestRule.onNodeWithText("Cancel").assertIsFocused()
+    }
+
+    @Test
+    fun primaryDialogButtonSitsOnTheRightWithFocus() {
+        setProxyDialog()
+
+        val save = composeTestRule.onNodeWithText("Save").fetchSemanticsNode().boundsInRoot
+        val cancel = composeTestRule.onNodeWithText("Cancel").fetchSemanticsNode().boundsInRoot
+        assertTrue("Save $save, Cancel $cancel", save.left > cancel.right)
+        assertEquals(save.top, cancel.top)
+        composeTestRule.onNodeWithText("Save").assertIsFocused()
     }
 
     @Test
@@ -195,7 +261,7 @@ class SidePanelTest {
         assertSameColour(scheme.onSurface, pillColour("Save"))
         assertNotEquals(scheme.onSurface, pillColour("Cancel"))
 
-        composeTestRule.onNodeWithText("Save").performKeyInput { pressKey(Key.DirectionDown) }
+        composeTestRule.onNodeWithText("Save").performKeyInput { pressKey(Key.DirectionLeft) }
 
         composeTestRule.onNodeWithText("Cancel").assertIsFocused()
         assertSameColour(scheme.onSurface, pillColour("Cancel"))
