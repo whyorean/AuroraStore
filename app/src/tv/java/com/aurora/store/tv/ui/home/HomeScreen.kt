@@ -43,10 +43,13 @@ import com.aurora.gplayapi.model.ContentType
 import com.aurora.store.HomeStash
 import com.aurora.store.R
 import com.aurora.store.compose.navigation.Destination
+import com.aurora.store.compose.ui.commons.AccountAvatar
+import com.aurora.store.compose.ui.commons.AccountIdentity
 import com.aurora.store.data.model.ViewState
 import com.aurora.store.tv.navigation.HomeSection
 import com.aurora.store.tv.navigation.LibraryTab
 import com.aurora.store.tv.ui.library.LibrarySection
+import com.aurora.store.viewmodel.commons.MoreViewModel
 import com.aurora.store.viewmodel.homestream.StreamViewModel
 import kotlinx.coroutines.android.awaitFrame
 import kotlinx.coroutines.launch
@@ -64,6 +67,7 @@ fun HomeScreen(
     var section by rememberSaveable { mutableStateOf(initialSection) }
 
     val contentFocusRequester = remember { FocusRequester() }
+    val accountViewModel: MoreViewModel = hiltViewModel()
 
     // Returning from app details rebuilds this composition; without restoring focus it defaults into
     // the nav drawer, which expands it. Push focus into the content group instead so the drawer
@@ -112,25 +116,12 @@ fun HomeScreen(
         drawerContent = { drawerValue ->
             Column {
                 DrawerHeader(open = drawerValue == DrawerValue.Open)
-                Column(modifier = Modifier.selectableGroup()) {
-                    DRAWER.forEach { item ->
-                        NavigationDrawerItem(
-                            selected = item.section != null && item.section == section,
-                            onClick = {
-                                item.section?.let { section = it }
-                                item.destination?.let(onNavigateTo)
-                            },
-                            leadingContent = {
-                                Icon(
-                                    painter = painterResource(item.icon),
-                                    contentDescription = null
-                                )
-                            }
-                        ) {
-                            Text(stringResource(item.label))
-                        }
-                    }
-                }
+                HomeDrawerItems(
+                    section = section,
+                    account = AccountIdentity.of(accountViewModel.authProvider),
+                    onSection = { section = it },
+                    onNavigateTo = onNavigateTo
+                )
             }
         }
     ) {
@@ -241,3 +232,32 @@ private val MoveKeys = setOf(
     Key.DirectionRight,
     Key.Back
 )
+
+@Composable
+internal fun NavigationDrawerScope.HomeDrawerItems(
+    section: HomeSection,
+    account: AccountIdentity,
+    onSection: (HomeSection) -> Unit,
+    onNavigateTo: (Destination) -> Unit
+) {
+    Column(modifier = Modifier.selectableGroup()) {
+        DRAWER.forEach { item ->
+            NavigationDrawerItem(
+                selected = item.section != null && item.section == section,
+                onClick = {
+                    item.section?.let(onSection)
+                    item.destination?.let(onNavigateTo)
+                },
+                leadingContent = {
+                    if (item.destination == Destination.Accounts) {
+                        AccountAvatar(identity = account)
+                    } else {
+                        Icon(painter = painterResource(item.icon), contentDescription = null)
+                    }
+                }
+            ) {
+                Text(stringResource(item.label))
+            }
+        }
+    }
+}
