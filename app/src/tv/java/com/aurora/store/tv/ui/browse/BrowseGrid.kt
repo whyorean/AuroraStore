@@ -52,9 +52,7 @@ fun BrowseGrid(title: String, apps: LazyPagingItems<App>, onAppClick: (String) -
                 stringResource(R.string.paging_load_more_failed)
             )
 
-            else -> Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator()
-            }
+            else -> CenteredProgress()
         }
     }
 }
@@ -97,5 +95,12 @@ fun PageTitle(title: String) {
 fun CenteredText(text: String) {
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Text(text)
+    }
+}
+
+@Composable
+fun CenteredProgress() {
+    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        CircularProgressIndicator()
     }
 }

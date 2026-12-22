@@ -7,7 +7,6 @@ package com.aurora.store.tv.ui.home
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,7 +15,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -48,6 +46,7 @@ import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.data.model.ViewState
 import com.aurora.store.tv.ui.browse.AppGrid
 import com.aurora.store.tv.ui.browse.CardGrid
+import com.aurora.store.tv.ui.browse.CenteredProgress
 import com.aurora.store.tv.ui.browse.CenteredText
 import com.aurora.store.tv.ui.commons.SectionTabs
 import com.aurora.store.viewmodel.category.CategoryViewModel
@@ -120,7 +119,7 @@ private fun TopCharts(
             state is ViewState.Error -> ErrorPlaceholder(
                 onRetry = { viewModel.getStreamCluster(type, chartType) }
             )
-            apps == null -> Loading()
+            apps == null -> CenteredProgress()
             apps.isEmpty() -> CenteredText(stringResource(R.string.no_apps_available))
             else -> AppGrid(apps = apps, onAppClick = onAppClick)
         }
@@ -140,7 +139,7 @@ private fun Categories(
 
     when {
         state is ViewState.Error -> ErrorPlaceholder(onRetry = { viewModel.getCategoryList(type) })
-        categories.isNullOrEmpty() -> Loading()
+        categories.isNullOrEmpty() -> CenteredProgress()
         else -> CardGrid(minWidth = 280.dp) {
             items(items = categories, key = { it.title }) { category ->
                 CategoryTile(category = category, onClick = { onCategoryClick(category) })
@@ -173,12 +172,5 @@ private fun CategoryTile(category: Category, onClick: () -> Unit) {
                 maxLines = 2
             )
         }
-    }
-}
-
-@Composable
-private fun Loading() {
-    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        CircularProgressIndicator()
     }
 }

@@ -5,15 +5,12 @@
 
 package com.aurora.store.tv.ui.browse
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -113,6 +110,11 @@ fun DevProfilePage(
     val state by viewModel.liveData.observeAsState()
     LaunchedEffect(developerId) { viewModel.getStreamBundle(developerId) }
     val devStream = (state as? ViewState.Success<*>)?.data as? DeveloperStream
+    // Play's TV store has no developer pages; list the developer's apps by searching instead
+    if (devStream != null && devStream.streamBundle.clusters.all { it.apps.isEmpty() }) {
+        PublisherPage(publisherId = developerId, onNavigateTo = onNavigateTo)
+        return
+    }
     RowsPage(
         // Play sends some device profiles the page's apps without its header
         title = devStream?.title?.takeIf { it.isNotBlank() }
@@ -136,12 +138,10 @@ private fun RowsPage(
         PageTitle(title)
         when {
             state is ViewState.Error -> ErrorPlaceholder(onRetry = onRetry)
-            bundle == null -> Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
-                CircularProgressIndicator()
-            }
+            bundle == null -> CenteredProgress()
+            bundle.clusters.none { it.apps.isNotEmpty() } -> CenteredText(
+                stringResource(R.string.no_apps_available)
+            )
             else -> StreamRows(
                 streamBundle = bundle,
                 onAppClick = { onNavigateTo(Destination.AppDetails(it.packageName)) },
