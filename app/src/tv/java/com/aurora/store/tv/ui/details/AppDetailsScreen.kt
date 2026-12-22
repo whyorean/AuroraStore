@@ -6,20 +6,14 @@
 package com.aurora.store.tv.ui.details
 
 import android.content.ActivityNotFoundException
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.BringIntoViewSpec
-import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -29,38 +23,37 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import androidx.core.text.HtmlCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
+import com.aurora.extensions.averageRating
 import com.aurora.extensions.requiresGMS
 import com.aurora.extensions.toast
+import com.aurora.gplayapi.model.App
 import com.aurora.store.R
 import com.aurora.store.compose.composable.ErrorPlaceholder
-import com.aurora.store.compose.composable.SectionHeader
 import com.aurora.store.compose.composition.LocalMessenger
 import com.aurora.store.compose.navigation.Destination
-import com.aurora.store.compose.ui.details.composable.Changelog
 import com.aurora.store.compose.ui.details.composable.Compatibility
 import com.aurora.store.compose.ui.details.composable.DataSafety
-import com.aurora.store.compose.ui.details.composable.DeveloperDetails
-import com.aurora.store.compose.ui.details.composable.Privacy
-import com.aurora.store.compose.ui.details.composable.RatingAndReviews
-import com.aurora.store.compose.ui.details.composable.Screenshots
-import com.aurora.store.compose.ui.details.navigation.ExtraScreen
+import com.aurora.store.compose.ui.details.composable.gmsVerdict
+import com.aurora.store.compose.ui.details.composable.privacyReportStatus
+import com.aurora.store.compose.ui.details.composable.reviewsLabel
 import com.aurora.store.data.installer.AppInstaller
 import com.aurora.store.data.model.AppState
 import com.aurora.store.util.PackageUtil
 import com.aurora.store.viewmodel.details.AppDetailsViewModel
+import kotlinx.coroutines.android.awaitFrame
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun AppDetailsScreen(
     packageName: String,
@@ -79,6 +72,8 @@ fun AppDetailsScreen(
     val favourite by viewModel.favourite.collectAsStateWithLifecycle()
     val accounts by viewModel.accounts.collectAsStateWithLifecycle()
     val canDownload by viewModel.canDownload.collectAsStateWithLifecycle()
+    val exodusReportMissing by viewModel.exodusReportMissing.collectAsStateWithLifecycle()
+    val plexusState by viewModel.plexusState.collectAsStateWithLifecycle()
     val messenger = LocalMessenger.current
 
     LaunchedEffect(packageName) { viewModel.fetchAppDetails(packageName) }
@@ -110,10 +105,16 @@ fun AppDetailsScreen(
     val loadedApp = app!!
     val focusRequester = remember { FocusRequester() }
 
-    var showFullDescription by remember { mutableStateOf(false) }
-    var showTrackers by remember { mutableStateOf(false) }
-    var extra by rememberSaveable { mutableStateOf<ExtraScreen?>(null) }
+    var page by rememberSaveable { mutableStateOf<DetailsPage?>(null) }
     var showActions by rememberSaveable { mutableStateOf(false) }
+    val developerFocus = remember { FocusRequester() }
+    var returningFromDeveloper by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        if (!returningFromDeveloper) return@LaunchedEffect
+        returningFromDeveloper = false
+        awaitFrame()
+        runCatching { developerFocus.requestFocus() }
+    }
     val canUninstall = remember(packageName, state) {
         PackageUtil.canUninstall(context, packageName)
     }
@@ -122,6 +123,9 @@ fun AppDetailsScreen(
         canAcquire = loadedApp.isFree || canDownload,
         accountCount = accounts.size
     )
+    val locale = LocalLocale.current.platformLocale
+    val score = remember(loadedApp, locale) { loadedApp.averageRating(locale) }
+    val reviewCount = reviewsLabel(loadedApp.rating)
 
     installError?.let { err ->
         InstallErrorDialog(
@@ -132,178 +136,114 @@ fun AppDetailsScreen(
         )
     }
 
-    // Android TV's default scrolls every focus change to a pivot a third down the screen, which
-    // would push the banner up as soon as its main action takes focus
-    CompositionLocalProvider(LocalBringIntoViewSpec provides KeepInView) {
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(bottom = dimensionResource(R.dimen.tv_content_padding)),
-            verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_large))
-        ) {
-            item {
-                DetailsHero(
-                    app = loadedApp,
-                    state = state,
-                    favourite = favourite,
-                    canUninstall = canUninstall,
-                    onInstall = { viewModel.enqueueDownload(loadedApp) },
-                    onCancel = { viewModel.cancelDownload(loadedApp) },
-                    onOpen = {
-                        val launchIntent = PackageUtil.getLaunchIntent(context, packageName)
-                        if (launchIntent != null) {
-                            try {
-                                context.startActivity(launchIntent)
-                            } catch (_: ActivityNotFoundException) {
-                                context.toast(R.string.unable_to_open)
-                            }
-                        } else {
+    DetailsLayout(
+        hero = { collapsed ->
+            DetailsHero(
+                app = loadedApp,
+                state = state,
+                favourite = favourite,
+                canUninstall = canUninstall,
+                onInstall = { viewModel.enqueueDownload(loadedApp) },
+                onCancel = { viewModel.cancelDownload(loadedApp) },
+                onOpen = {
+                    val launchIntent = PackageUtil.getLaunchIntent(context, packageName)
+                    if (launchIntent != null) {
+                        try {
+                            context.startActivity(launchIntent)
+                        } catch (_: ActivityNotFoundException) {
                             context.toast(R.string.unable_to_open)
                         }
-                    },
-                    onUninstall = { AppInstaller.uninstall(context, packageName) },
-                    onFavourite = {
-                        val add = !favourite
-                        viewModel.setFavourite(loadedApp, add)
-                        messenger.show(
-                            context.getString(
-                                if (add) R.string.favorite_added else R.string.favorite_removed,
-                                loadedApp.displayName
-                            )
-                        )
-                    },
-                    onMore = if (actions.isNotEmpty()) {
-                        { showActions = true }
                     } else {
-                        null
-                    },
-                    mainActionFocus = focusRequester,
-                    // The top of the first row peeks in below, so it's clear there's more
-                    modifier = Modifier.fillParentMaxHeight(0.86f)
-                )
-            }
-
-            if (loadedApp.changes.isNotBlank()) {
-                item { Changelog(changelog = loadedApp.changes) }
-            }
-
-            // More about app — clickable header expands the full description inline.
-            item {
-                Column {
-                    SectionHeader(
-                        title = stringResource(R.string.details_more_about_app),
-                        subtitle = loadedApp.shortDescription,
-                        onClick = { showFullDescription = !showFullDescription }
-                    )
-                    if (showFullDescription) {
-                        Text(
-                            text = HtmlCompat.fromHtml(
-                                loadedApp.description,
-                                HtmlCompat.FROM_HTML_MODE_LEGACY
-                            ).toString().trim(),
-                            style = MaterialTheme.typography.bodyMedium,
-                            modifier = Modifier.padding(
-                                horizontal = dimensionResource(R.dimen.tv_content_padding)
-                            )
+                        context.toast(R.string.unable_to_open)
+                    }
+                },
+                onUninstall = { AppInstaller.uninstall(context, packageName) },
+                onFavourite = {
+                    val add = !favourite
+                    viewModel.setFavourite(loadedApp, add)
+                    messenger.show(
+                        context.getString(
+                            if (add) R.string.favorite_added else R.string.favorite_removed,
+                            loadedApp.displayName
                         )
-                    }
-                }
-            }
-
-            if (loadedApp.screenshots.isNotEmpty()) {
-                item {
-                    Box {
-                        Screenshots(
-                            screenshots = loadedApp.screenshots,
-                            onNavigateToScreenshot = {
-                                extra = ExtraScreen.Screenshot(it)
-                            }
+                    )
+                },
+                onMore = if (actions.isNotEmpty()) {
+                    { showActions = true }
+                } else {
+                    null
+                },
+                mainActionFocus = focusRequester,
+                collapsed = collapsed
+            )
+        },
+        mainActionFocus = focusRequester
+    ) {
+        screenshotsRow(loadedApp.screenshots) { index -> page = DetailsPage.Screenshot(index) }
+        reviewsRow(
+            score = score,
+            average = loadedApp.rating.average,
+            reviewCount = reviewCount,
+            reviews = featuredReviews
+        ) { page = DetailsPage.Reviews }
+        aboutRow(
+            cards = aboutCards(loadedApp, hasDataSafety = dataSafetyReport != null),
+            title = { card -> aboutCardTitle(card) },
+            status = { card ->
+                when (card) {
+                    AboutCard.WHATS_NEW -> loadedApp.updatedOn
+                    AboutCard.DESCRIPTION -> loadedApp.shortDescription
+                    AboutCard.PERMISSIONS -> if (loadedApp.permissions.isNotEmpty()) {
+                        pluralStringResource(
+                            R.plurals.permissions_requested,
+                            loadedApp.permissions.size,
+                            loadedApp.permissions.size
                         )
+                    } else {
+                        stringResource(R.string.details_no_permission)
                     }
-                }
-            }
-
-            item {
-                Box {
-                    RatingAndReviews(
-                        rating = loadedApp.rating,
-                        featuredReviews = featuredReviews,
-                        onNavigateToDetailsReview = { extra = ExtraScreen.Review }
-                    )
-                }
-            }
-
-            item { Compatibility(needsGms = loadedApp.requiresGMS(), plexusScores = plexusScores) }
-
-            item {
-                Box {
-                    SectionHeader(
-                        title = stringResource(R.string.details_permission),
-                        subtitle = if (loadedApp.permissions.isNotEmpty()) {
-                            pluralStringResource(
-                                R.plurals.permissions_requested,
-                                loadedApp.permissions.size,
-                                loadedApp.permissions.size
-                            )
-                        } else {
-                            stringResource(R.string.details_no_permission)
-                        },
-                        onClick = if (loadedApp.permissions.isNotEmpty()) {
-                            { extra = ExtraScreen.Permission }
-                        } else {
-                            null
-                        }
-                    )
-                }
-            }
-
-            dataSafetyReport?.let { report ->
-                item { DataSafety(report = report, privacyPolicyUrl = loadedApp.privacyPolicyUrl) }
-            }
-
-            // Privacy (Exodus) — clickable header expands the resolved tracker list inline.
-            item {
-                val hasTrackers = (exodusReport?.trackers?.isNotEmpty() == true)
-                Column {
-                    Privacy(
-                        report = exodusReport,
-                        onNavigateToDetailsExodus = if (hasTrackers) {
-                            { showTrackers = !showTrackers }
-                        } else {
-                            null
-                        }
-                    )
-                    if (showTrackers) {
-                        Column(
-                            modifier = Modifier.padding(
-                                horizontal = dimensionResource(R.dimen.tv_content_padding)
-                            )
-                        ) {
-                            val shown = exodusReport?.trackers.orEmpty().mapNotNull(trackers::get)
-                            shown.forEach { tracker ->
-                                Text(
-                                    text = tracker.name,
-                                    style = MaterialTheme.typography.bodySmall
-                                )
-                            }
-                        }
+                    AboutCard.PRIVACY -> if (viewModel.privacyReportsEnabled) {
+                        privacyReportStatus(exodusReport, exodusReportMissing)
+                    } else {
+                        stringResource(R.string.privacy_reports_off)
                     }
+                    AboutCard.DATA_SAFETY -> stringResource(R.string.details_data_safety_subtitle)
+                    AboutCard.COMPATIBILITY -> stringResource(
+                        if (loadedApp.requiresGMS()) {
+                            gmsVerdict(
+                                plexusScores,
+                                plexusState,
+                                viewModel.privacyReportsEnabled
+                            ).first
+                        } else {
+                            R.string.details_compatibility_gms_not_required_title
+                        }
+                    )
+                    AboutCard.DEVELOPER -> loadedApp.developerName
+                    AboutCard.MORE_INFO -> loadedApp.packageName
+                }
+            },
+            cardModifier = { card ->
+                if (card == AboutCard.DEVELOPER) {
+                    Modifier.focusRequester(developerFocus)
+                } else {
+                    Modifier
                 }
             }
-
-            item {
-                SectionHeader(
-                    title = stringResource(R.string.details_dev_profile),
-                    subtitle = loadedApp.developerName,
-                    onClick = { onNavigateTo(Destination.DevProfile(loadedApp.developerName)) }
-                )
-            }
-
-            item {
-                DeveloperDetails(
-                    address = loadedApp.developerAddress,
-                    website = loadedApp.developerWebsite,
-                    email = loadedApp.developerEmail
-                )
+        ) { card ->
+            page = when (card) {
+                AboutCard.WHATS_NEW -> DetailsPage.WhatsNew
+                AboutCard.DESCRIPTION -> DetailsPage.Description
+                AboutCard.PERMISSIONS -> DetailsPage.Permissions
+                AboutCard.PRIVACY -> DetailsPage.Privacy
+                AboutCard.DATA_SAFETY -> DetailsPage.DataSafety
+                AboutCard.COMPATIBILITY -> DetailsPage.Compatibility
+                AboutCard.MORE_INFO -> DetailsPage.MoreInfo
+                AboutCard.DEVELOPER -> {
+                    returningFromDeveloper = true
+                    onNavigateTo(Destination.DevProfile(loadedApp.developerName))
+                    null
+                }
             }
         }
     }
@@ -320,10 +260,10 @@ fun AppDetailsScreen(
         )
     }
 
-    extra?.let { screen ->
-        // A window of its own: the list keeps its focused item and gets it back on close
+    page?.let { shown ->
+        // A window of its own: the rows keep their focused card and get it back on close
         Dialog(
-            onDismissRequest = { extra = null },
+            onDismissRequest = { page = null },
             properties = DialogProperties(usePlatformDefaultWidth = false)
         ) {
             Box(
@@ -331,30 +271,82 @@ fun AppDetailsScreen(
                     .fillMaxSize()
                     .background(MaterialTheme.colorScheme.background)
             ) {
-                when (screen) {
-                    is ExtraScreen.Review -> ReviewsScreen(packageName = packageName)
-                    is ExtraScreen.Permission -> PermissionsScreen(
-                        packageName = packageName,
-                        permissions = loadedApp.permissions
-                    )
-                    is ExtraScreen.Screenshot -> ScreenshotViewer(
-                        screenshots = loadedApp.screenshots,
-                        initialIndex = screen.index
-                    )
-                    else -> Unit
-                }
+                DetailsPageContent(
+                    page = shown,
+                    app = loadedApp,
+                    content = {
+                        when (shown) {
+                            DetailsPage.Privacy -> PrivacyPage(
+                                title = loadedApp.displayName,
+                                report = exodusReport,
+                                reportMissing = exodusReportMissing,
+                                enabled = viewModel.privacyReportsEnabled,
+                                trackers = trackers
+                            )
+                            DetailsPage.DataSafety -> dataSafetyReport?.let { report ->
+                                PageFrame(title = loadedApp.displayName) {
+                                    DataSafety(
+                                        report = report,
+                                        privacyPolicyUrl = loadedApp.privacyPolicyUrl
+                                    )
+                                }
+                            }
+                            DetailsPage.Compatibility -> PageFrame(title = loadedApp.displayName) {
+                                Compatibility(
+                                    needsGms = loadedApp.requiresGMS(),
+                                    plexusScores = plexusScores,
+                                    plexusState = plexusState,
+                                    showScores = viewModel.privacyReportsEnabled
+                                )
+                            }
+                            else -> Unit
+                        }
+                    }
+                )
             }
         }
     }
 }
 
-private object KeepInView : BringIntoViewSpec {
-    override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float): Float {
-        val end = offset + size
-        return when {
-            offset >= 0f && end <= containerSize -> 0f
-            offset < 0f || size > containerSize -> offset
-            else -> end - containerSize
-        }
+@Composable
+private fun DetailsPageContent(page: DetailsPage, app: App, content: @Composable () -> Unit) {
+    when (page) {
+        DetailsPage.Reviews -> ReviewsScreen(packageName = app.packageName)
+        DetailsPage.Permissions -> PermissionsScreen(
+            packageName = app.packageName,
+            permissions = app.permissions
+        )
+        is DetailsPage.Screenshot -> ScreenshotViewer(
+            screenshots = app.screenshots,
+            initialIndex = page.index
+        )
+        DetailsPage.WhatsNew -> TextPage(
+            title = app.displayName,
+            heading = stringResource(R.string.details_changelog),
+            text = app.changes,
+            html = true
+        )
+        DetailsPage.Description -> TextPage(
+            title = app.displayName,
+            heading = stringResource(R.string.details_description),
+            text = app.description,
+            html = true
+        )
+        DetailsPage.MoreInfo -> MoreInfoPage(app = app)
+        else -> content()
     }
 }
+
+@Composable
+private fun aboutCardTitle(card: AboutCard): String = stringResource(
+    when (card) {
+        AboutCard.WHATS_NEW -> R.string.details_changelog
+        AboutCard.DESCRIPTION -> R.string.details_description
+        AboutCard.PERMISSIONS -> R.string.details_permission
+        AboutCard.PRIVACY -> R.string.details_privacy
+        AboutCard.DATA_SAFETY -> R.string.details_data_safety_title
+        AboutCard.COMPATIBILITY -> R.string.details_compatibility_title
+        AboutCard.DEVELOPER -> R.string.details_dev_profile
+        AboutCard.MORE_INFO -> R.string.details_more_info
+    }
+)
