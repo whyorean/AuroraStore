@@ -20,7 +20,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -51,6 +50,7 @@ import com.aurora.store.compose.composable.ActionItem
 import com.aurora.store.compose.composable.AuroraAlertDialog
 import com.aurora.store.compose.composable.AuroraBottomSheet
 import com.aurora.store.compose.composable.AuroraDropdownMenu
+import com.aurora.store.compose.composable.AuroraTextButton
 import com.aurora.store.compose.composable.ConfirmDialog
 import com.aurora.store.compose.composable.InfoButton
 import com.aurora.store.compose.composable.InfoEntry
@@ -182,7 +182,7 @@ fun AccountsScreen(
             title = { Text(text = stringResource(R.string.account_set_default_title)) },
             text = { Text(text = stringResource(R.string.account_set_default_message)) },
             confirmButton = {
-                TextButton(
+                AuroraTextButton(
                     onClick = {
                         accountToSetDefault = null
                         isSwitchingDefault = true
@@ -193,7 +193,7 @@ fun AccountsScreen(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { accountToSetDefault = null }) {
+                AuroraTextButton(onClick = { accountToSetDefault = null }) {
                     Text(text = stringResource(R.string.action_cancel))
                 }
             }

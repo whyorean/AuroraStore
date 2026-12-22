@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -55,12 +54,12 @@ fun PermissionUpdateWarningDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = onConfirm) {
+            AuroraTextButton(onClick = onConfirm) {
                 Text(stringResource(R.string.action_update_anyway))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            AuroraTextButton(onClick = onDismiss) {
                 Text(stringResource(R.string.action_cancel))
             }
         }

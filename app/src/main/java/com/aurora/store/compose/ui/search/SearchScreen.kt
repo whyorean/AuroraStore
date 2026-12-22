@@ -36,7 +36,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.SearchBarValue
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.adaptive.layout.AnimatedPane
 import androidx.compose.material3.adaptive.layout.ListDetailPaneScaffoldRole
 import androidx.compose.material3.adaptive.navigation.NavigableListDetailPaneScaffold
@@ -89,6 +88,7 @@ import com.aurora.gplayapi.model.App
 import com.aurora.store.R
 import com.aurora.store.compose.composable.AuroraDropdownMenu
 import com.aurora.store.compose.composable.AuroraListItem
+import com.aurora.store.compose.composable.AuroraTextButton
 import com.aurora.store.compose.composable.ContainedLoadingIndicator
 import com.aurora.store.compose.composable.ErrorPlaceholder
 import com.aurora.store.compose.composable.Placeholder
@@ -466,7 +466,7 @@ private fun RecentSearches(
             style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
-        TextButton(onClick = onClear) {
+        AuroraTextButton(onClick = onClear) {
             Text(text = stringResource(R.string.action_clear))
         }
     }

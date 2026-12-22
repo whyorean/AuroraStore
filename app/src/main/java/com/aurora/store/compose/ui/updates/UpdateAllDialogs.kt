@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -23,6 +22,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import com.aurora.store.R
 import com.aurora.store.compose.composable.AuroraAlertDialog
+import com.aurora.store.compose.composable.AuroraTextButton
 import com.aurora.store.compose.composable.BulletList
 import com.aurora.store.compose.composable.ConfirmDialog
 import com.aurora.store.compose.preview.ThemePreviewProvider
@@ -69,16 +69,16 @@ fun BulkTrackerDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = onUpdateAll) {
+            AuroraTextButton(onClick = onUpdateAll) {
                 Text(stringResource(R.string.action_update_all))
             }
         },
         dismissButton = {
             Row {
-                TextButton(onClick = onDismiss) {
+                AuroraTextButton(onClick = onDismiss) {
                     Text(stringResource(R.string.action_cancel))
                 }
-                TextButton(onClick = onSkip) {
+                AuroraTextButton(onClick = onSkip) {
                     Text(stringResource(R.string.action_skip_these))
                 }
             }

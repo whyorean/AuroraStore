@@ -26,7 +26,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -60,6 +59,7 @@ import com.aurora.extensions.emptyPagingItems
 import com.aurora.gplayapi.model.App
 import com.aurora.store.R
 import com.aurora.store.compose.composable.AuroraDropdownMenu
+import com.aurora.store.compose.composable.AuroraTextButton
 import com.aurora.store.compose.composable.ConfirmDialog
 import com.aurora.store.compose.composable.ContainedLoadingIndicator
 import com.aurora.store.compose.composable.ErrorPlaceholder
@@ -213,7 +213,7 @@ private fun ScreenContent(
                     navigationIcon = painterResource(R.drawable.ic_close),
                     navigationLabel = stringResource(R.string.action_clear_selection),
                     actions = {
-                        TextButton(
+                        AuroraTextButton(
                             enabled = selected.size < listed.size,
                             onClick = {
                                 selected.clear()

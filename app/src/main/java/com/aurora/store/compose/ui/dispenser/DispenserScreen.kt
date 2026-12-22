@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -34,6 +33,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.extensions.copyToClipBoard
 import com.aurora.store.R
 import com.aurora.store.compose.composable.AuroraDropdownMenu
+import com.aurora.store.compose.composable.AuroraFloatingActionButton
 import com.aurora.store.compose.composable.DispenserListItem
 import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.TooltipIconButton
@@ -104,7 +104,7 @@ private fun ScreenContent(
         },
         floatingActionButton = {
             if (dispensers.isNotEmpty() || onRestoreDefaults != null) {
-                FloatingActionButton(onClick = onAddDispenser) {
+                AuroraFloatingActionButton(onClick = onAddDispenser) {
                     Icon(
                         painter = painterResource(R.drawable.ic_add),
                         contentDescription = stringResource(R.string.add_dispenser_title)

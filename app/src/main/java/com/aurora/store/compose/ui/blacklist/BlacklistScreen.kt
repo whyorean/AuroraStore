@@ -34,7 +34,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberSearchBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -66,6 +65,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.Constants
 import com.aurora.store.R
 import com.aurora.store.compose.composable.AuroraAlertDialog
+import com.aurora.store.compose.composable.AuroraTextButton
 import com.aurora.store.compose.composable.BlackListItem
 import com.aurora.store.compose.composable.ContainedLoadingIndicator
 import com.aurora.store.compose.composable.InfoButton
@@ -488,12 +488,12 @@ private fun BulkActionDialog(
         text = { Text(text = message) },
         onDismissRequest = onDismiss,
         confirmButton = {
-            TextButton(onClick = onConfirm) {
+            AuroraTextButton(onClick = onConfirm) {
                 Text(text = confirmLabel)
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            AuroraTextButton(onClick = onDismiss) {
                 Text(text = stringResource(R.string.action_cancel))
             }
         }

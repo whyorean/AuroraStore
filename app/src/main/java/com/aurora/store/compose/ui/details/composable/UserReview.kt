@@ -14,13 +14,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -40,6 +38,8 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.unit.dp
 import com.aurora.gplayapi.model.Review
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraButton
+import com.aurora.store.compose.composable.AuroraTextButton
 import com.aurora.store.compose.composable.ConfirmDialog
 import com.aurora.store.compose.composable.SectionHeader
 import com.aurora.store.compose.composable.StarRating
@@ -162,10 +162,10 @@ private fun ReviewSummary(review: Review, busy: Boolean, onEdit: () -> Unit, onD
             modifier = Modifier.align(Alignment.End),
             horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
         ) {
-            TextButton(onClick = { showDeleteDialog = true }, enabled = !busy) {
+            AuroraTextButton(onClick = { showDeleteDialog = true }, enabled = !busy) {
                 Text(text = stringResource(R.string.details_review_delete))
             }
-            TextButton(onClick = onEdit, enabled = !busy) {
+            AuroraTextButton(onClick = onEdit, enabled = !busy) {
                 Text(text = stringResource(R.string.details_review_edit))
             }
         }
@@ -226,7 +226,7 @@ private fun ReviewForm(
             )
         }
 
-        Button(
+        AuroraButton(
             modifier = Modifier.align(Alignment.End),
             onClick = { onSubmit(rating, title, comment) },
             enabled = rating > 0 && !busy

@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -50,6 +49,7 @@ import com.aurora.extensions.openPlayStore
 import com.aurora.store.R
 import com.aurora.store.compose.composable.ActionItem
 import com.aurora.store.compose.composable.AuroraBottomSheet
+import com.aurora.store.compose.composable.AuroraFilledTonalButton
 import com.aurora.store.compose.composable.DisclosureRow
 import com.aurora.store.compose.composable.InfoButton
 import com.aurora.store.compose.composable.InfoEntry
@@ -286,7 +286,7 @@ private fun AppHeader(update: Update, onShowDetails: () -> Unit) {
             )
         }
 
-        FilledTonalButton(onClick = onShowDetails) {
+        AuroraFilledTonalButton(onClick = onShowDetails) {
             Text(stringResource(R.string.updates_app_details))
         }
     }

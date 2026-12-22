@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -20,6 +19,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.aurora.gplayapi.model.App
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraTextButton
 import com.aurora.store.data.model.AppState
 
 /** A paid app the account hasn't got may have been bought with another of the user's accounts. */
@@ -31,7 +31,7 @@ internal fun offersAccountSwitch(app: App, state: AppState): Boolean {
 @Composable
 fun AccountSwitchButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     Box(modifier = modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        TextButton(
+        AuroraTextButton(
             onClick = onClick,
             contentPadding = ButtonDefaults.TextButtonWithIconContentPadding
         ) {

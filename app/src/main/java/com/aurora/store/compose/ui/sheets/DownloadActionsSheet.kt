@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -36,6 +35,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import com.aurora.store.R
 import com.aurora.store.compose.composable.ActionItem
 import com.aurora.store.compose.composable.AuroraBottomSheet
+import com.aurora.store.compose.composable.AuroraFilledTonalButton
 import com.aurora.store.compose.composable.DisclosureRow
 import com.aurora.store.compose.composable.Info
 import com.aurora.store.compose.composable.SheetDivider
@@ -238,7 +238,7 @@ private fun DownloadHeader(download: Download, onShowDetails: () -> Unit) {
                 overflow = TextOverflow.Ellipsis
             )
         }
-        FilledTonalButton(onClick = onShowDetails) {
+        AuroraFilledTonalButton(onClick = onShowDetails) {
             Text(stringResource(R.string.updates_app_details))
         }
     }

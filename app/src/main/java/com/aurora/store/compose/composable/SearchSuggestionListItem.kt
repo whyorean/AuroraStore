@@ -7,7 +7,6 @@ package com.aurora.store.compose.composable
 
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
@@ -57,7 +56,7 @@ fun SearchSuggestionListItem(
             WithTooltip(
                 label = stringResource(R.string.action_edit_suggestion, searchSuggestion.title)
             ) {
-                IconButton(onClick = { onAction(searchSuggestion.title) }) {
+                AuroraIconButton(onClick = { onAction(searchSuggestion.title) }) {
                     Icon(
                         painter = painterResource(R.drawable.ic_search_append),
                         contentDescription = stringResource(

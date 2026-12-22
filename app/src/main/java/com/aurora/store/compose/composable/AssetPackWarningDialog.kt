@@ -8,7 +8,6 @@ package com.aurora.store.compose.composable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -42,12 +41,12 @@ fun AssetPackWarningDialog(
             )
         },
         confirmButton = {
-            TextButton(onClick = onConfirm) {
+            AuroraTextButton(onClick = onConfirm) {
                 Text(stringResource(R.string.action_install_anyway))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            AuroraTextButton(onClick = onDismiss) {
                 Text(stringResource(R.string.action_cancel))
             }
         }

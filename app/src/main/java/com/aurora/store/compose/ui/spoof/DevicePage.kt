@@ -17,7 +17,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -40,6 +39,7 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraIconButton
 import com.aurora.store.compose.composable.DeviceListItem
 import com.aurora.store.compose.composable.TextDividerComposable
 import com.aurora.store.compose.composable.WithTooltip
@@ -112,7 +112,7 @@ private fun PageContent(
                 trailingIcon = {
                     if (query.isNotEmpty()) {
                         WithTooltip(label = stringResource(R.string.action_clear)) {
-                            IconButton(onClick = { query = "" }) {
+                            AuroraIconButton(onClick = { query = "" }) {
                                 Icon(
                                     painter = painterResource(R.drawable.ic_close),
                                     contentDescription = stringResource(R.string.action_clear)

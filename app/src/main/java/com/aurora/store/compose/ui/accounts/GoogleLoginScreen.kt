@@ -30,7 +30,6 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -56,6 +55,7 @@ import com.aurora.gplayapi.session.TokenType
 import com.aurora.store.AuroraApp
 import com.aurora.store.R
 import com.aurora.store.compose.composable.AuroraAlertDialog
+import com.aurora.store.compose.composable.AuroraTextButton
 import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.navigation.Destination
@@ -225,12 +225,12 @@ fun GoogleLoginScreen(
             title = { Text(stringResource(R.string.login_proxy_warning_title)) },
             text = { Text(stringResource(R.string.login_proxy_warning)) },
             confirmButton = {
-                TextButton(onClick = { proxyWarningAccepted = true }) {
+                AuroraTextButton(onClick = { proxyWarningAccepted = true }) {
                     Text(stringResource(R.string.action_continue))
                 }
             },
             dismissButton = {
-                TextButton(onClick = leave) { Text(stringResource(R.string.action_cancel)) }
+                AuroraTextButton(onClick = leave) { Text(stringResource(R.string.action_cancel)) }
             }
         )
         return

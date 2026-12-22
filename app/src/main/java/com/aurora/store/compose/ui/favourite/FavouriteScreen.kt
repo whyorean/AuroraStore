@@ -22,7 +22,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -52,6 +51,7 @@ import androidx.paging.compose.itemKey
 import com.aurora.Constants.JSON_MIME_TYPE
 import com.aurora.extensions.emptyPagingItems
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraTextButton
 import com.aurora.store.compose.composable.ContainedLoadingIndicator
 import com.aurora.store.compose.composable.ErrorPlaceholder
 import com.aurora.store.compose.composable.FavouriteListItem
@@ -298,7 +298,7 @@ private fun ScreenContent(
                                         ),
                                         trailing = if (showInstallAll) {
                                             {
-                                                TextButton(
+                                                AuroraTextButton(
                                                     onClick = onInstallAll,
                                                     enabled = !isEnqueuing
                                                 ) {

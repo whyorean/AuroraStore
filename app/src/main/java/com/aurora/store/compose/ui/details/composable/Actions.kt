@@ -18,9 +18,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.WindowAdaptiveInfo
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
@@ -36,6 +34,8 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.unit.dp
 import com.aurora.extensions.isWindowCompact
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraButton
+import com.aurora.store.compose.composable.AuroraOutlinedButton
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.data.model.AppState
 
@@ -73,7 +73,7 @@ fun Actions(
             else -> Modifier.widthIn(min = dimensionResource(R.dimen.width_button))
         }
 
-        OutlinedButton(
+        AuroraOutlinedButton(
             modifier = buttonWidth.fillMaxHeight(),
             onClick = spec.onSecondary,
             enabled = spec.isSecondaryEnabled
@@ -86,7 +86,7 @@ fun Actions(
             )
         }
 
-        Button(
+        AuroraButton(
             modifier = buttonWidth.fillMaxHeight(),
             onClick = spec.onPrimary,
             enabled = spec.isPrimaryEnabled
@@ -103,7 +103,7 @@ fun Actions(
 
 @Composable
 fun CompactPrimaryAction(spec: ActionsSpec) {
-    Button(
+    AuroraButton(
         onClick = spec.onPrimary,
         enabled = spec.isPrimaryEnabled,
         contentPadding = ButtonDefaults.SmallContentPadding,

@@ -9,7 +9,6 @@ import android.text.format.Formatter
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
@@ -68,12 +67,12 @@ fun InsufficientStorageDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = onFreeUpSpace) {
+            AuroraTextButton(onClick = onFreeUpSpace) {
                 Text(text = stringResource(R.string.action_free_up_space))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            AuroraTextButton(onClick = onDismiss) {
                 Text(text = stringResource(R.string.action_cancel))
             }
         }

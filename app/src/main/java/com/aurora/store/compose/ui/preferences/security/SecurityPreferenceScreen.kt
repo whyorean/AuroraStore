@@ -21,7 +21,6 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -43,6 +42,7 @@ import com.aurora.Constants.URL_POLICY
 import com.aurora.extensions.browse
 import com.aurora.store.R
 import com.aurora.store.compose.composable.AuroraAlertDialog
+import com.aurora.store.compose.composable.AuroraTextButton
 import com.aurora.store.compose.composable.InfoButton
 import com.aurora.store.compose.composable.InfoEntry
 import com.aurora.store.compose.composable.PreferenceHeader
@@ -315,7 +315,7 @@ private fun ProxyURLDialog(
             }
         },
         confirmButton = {
-            TextButton(
+            AuroraTextButton(
                 enabled = url.isNotBlank(),
                 onClick = { isInvalid = !onSave(url.trim()) }
             ) {
@@ -325,12 +325,12 @@ private fun ProxyURLDialog(
         dismissButton = {
             Row {
                 if (currentUrl.isNotBlank()) {
-                    TextButton(onClick = onDelete) {
+                    AuroraTextButton(onClick = onDelete) {
                         Text(stringResource(R.string.action_turn_off))
                     }
                 }
                 Spacer(Modifier.width(dimensionResource(R.dimen.spacing_small)))
-                TextButton(onClick = onDismiss) {
+                AuroraTextButton(onClick = onDismiss) {
                     Text(stringResource(R.string.action_cancel))
                 }
             }

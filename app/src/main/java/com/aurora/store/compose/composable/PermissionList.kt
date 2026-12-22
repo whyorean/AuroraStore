@@ -21,7 +21,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -174,7 +173,7 @@ fun PermissionList(
             title = { Text(stringResource(R.string.permission_blocked_title)) },
             text = { Text(stringResource(R.string.permission_blocked_desc)) },
             confirmButton = {
-                TextButton(
+                AuroraTextButton(
                     onClick = {
                         blockedPermission = null
                         try {
@@ -189,7 +188,7 @@ fun PermissionList(
                 }
             },
             dismissButton = {
-                TextButton(
+                AuroraTextButton(
                     onClick = {
                         blockedPermission = null
                         onResult()
@@ -221,7 +220,7 @@ fun PermissionList(
                 )
             },
             confirmButton = {
-                TextButton(
+                AuroraTextButton(
                     onClick = {
                         linkOwner = null
                         context.startActivity(
@@ -233,7 +232,7 @@ fun PermissionList(
                 }
             },
             dismissButton = {
-                TextButton(
+                AuroraTextButton(
                     onClick = {
                         linkOwner = null
                         intentLauncher.launch(intentMap.getValue(PermissionType.APP_LINKS))

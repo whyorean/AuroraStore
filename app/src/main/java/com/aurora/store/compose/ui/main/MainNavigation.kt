@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.FloatingActionButtonElevation
 import androidx.compose.material3.Icon
@@ -38,6 +37,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import com.aurora.extensions.isWindowCompact
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraFloatingActionButton
 import com.aurora.store.compose.composable.badgeText
 
 @Composable
@@ -120,7 +120,7 @@ private fun SearchButton(
     elevation: FloatingActionButtonElevation =
         FloatingActionButtonDefaults.elevation()
 ) {
-    FloatingActionButton(onClick = onClick, elevation = elevation) {
+    AuroraFloatingActionButton(onClick = onClick, elevation = elevation) {
         Icon(
             painter = painterResource(R.drawable.ic_round_search),
             contentDescription = stringResource(R.string.action_search)

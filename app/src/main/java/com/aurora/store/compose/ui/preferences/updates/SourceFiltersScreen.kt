@@ -17,7 +17,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -25,7 +24,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -48,6 +46,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.store.R
 import com.aurora.store.compose.composable.AuroraAlertDialog
+import com.aurora.store.compose.composable.AuroraIconButton
+import com.aurora.store.compose.composable.AuroraTextButton
 import com.aurora.store.compose.composable.ContainedLoadingIndicator
 import com.aurora.store.compose.composable.InfoButton
 import com.aurora.store.compose.composable.InfoEntry
@@ -239,7 +239,7 @@ private fun ScreenContent(
                     supportingContent = label?.let { { Text(text = name) } },
                     trailingContent = {
                         WithTooltip(label = stringResource(R.string.source_filters_remove)) {
-                            IconButton(
+                            AuroraIconButton(
                                 enabled = !auroraOnly,
                                 onClick = {
                                     installers = installers - name
@@ -354,7 +354,7 @@ private fun InstallerPickerDialog(
         },
         confirmButton = {},
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            AuroraTextButton(onClick = onDismiss) {
                 Text(stringResource(R.string.action_cancel))
             }
         }
@@ -397,12 +397,12 @@ private fun AddInstallerDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = { onAdd(trimmed) }, enabled = canAdd) {
+            AuroraTextButton(onClick = { onAdd(trimmed) }, enabled = canAdd) {
                 Text(stringResource(R.string.add))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            AuroraTextButton(onClick = onDismiss) {
                 Text(stringResource(R.string.action_cancel))
             }
         }

@@ -17,11 +17,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -36,6 +34,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import com.aurora.extensions.isQAndAbove
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraIconButton
+import com.aurora.store.compose.composable.AuroraTextButton
 import com.aurora.store.compose.composable.WithTooltip
 import com.aurora.store.compose.preview.ThemePreviewProvider
 
@@ -76,11 +76,11 @@ fun OfflineBanner(modifier: Modifier = Modifier, onDismiss: () -> Unit = {}) {
                     style = MaterialTheme.typography.bodySmall
                 )
             }
-            TextButton(onClick = { context.openConnectivitySettings() }) {
+            AuroraTextButton(onClick = { context.openConnectivitySettings() }) {
                 Text(stringResource(R.string.action_network_settings))
             }
             WithTooltip(label = stringResource(R.string.action_dismiss)) {
-                IconButton(onClick = onDismiss) {
+                AuroraIconButton(onClick = onDismiss) {
                     Icon(
                         painter = painterResource(R.drawable.ic_close),
                         contentDescription = stringResource(R.string.action_dismiss)
