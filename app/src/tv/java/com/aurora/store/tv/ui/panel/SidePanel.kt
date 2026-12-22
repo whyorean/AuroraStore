@@ -6,6 +6,7 @@
 package com.aurora.store.tv.ui.panel
 
 import android.view.Gravity
+import android.view.View
 import android.view.ViewGroup
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.MutableTransitionState
@@ -31,20 +32,29 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.max
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import com.aurora.store.compose.composition.LocalInSidePanel
 import com.aurora.store.compose.composition.LocalMessenger
 import com.aurora.store.compose.composition.MessengerHost
 import com.aurora.store.compose.composition.rememberMessenger
 import kotlinx.coroutines.android.awaitFrame
+import kotlinx.coroutines.withTimeoutOrNull
 
 private const val PANEL_FRACTION = 0.4f
 private const val DIM = 0.4f
@@ -87,16 +97,37 @@ fun SidePanel(onDismissRequest: () -> Unit, content: @Composable ColumnScope.() 
                 ) {
                     var hasFocus by remember { mutableStateOf(false) }
                     val focusManager = LocalFocusManager.current
+                    val keyboard = LocalSoftwareKeyboardController.current
+                    val view = LocalView.current
+                    var keyPressed by remember { mutableStateOf(false) }
                     LaunchedEffect(Unit) {
                         awaitFrame()
-                        // A new window starts with nothing focused, and the remote has no pointer
+                        // A new window may start with nothing focused, and the remote has no
+                        // pointer
                         if (!hasFocus) focusManager.moveFocus(FocusDirection.Next)
+                        // A text box focused on opening raises the keyboard over the panel
+                        // before anyone asked to type. Its input session starts a few frames
+                        // later, and hiding before then does nothing.
+                        withTimeoutOrNull(KEYBOARD_WAIT_MS) {
+                            while (!view.imeVisible()) awaitFrame()
+                            if (!keyPressed) keyboard?.hide()
+                        }
                     }
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
                             .background(panelColor)
                             .onFocusChanged { hasFocus = it.hasFocus }
+                            .onPreviewKeyEvent { event ->
+                                keyPressed = true
+                                // Compose text boxes raise the keyboard only on focus or touch;
+                                // once dismissed, OK on the remote is the only way back to it.
+                                // Without a focused text box there is no input session to show.
+                                if (event.type == KeyEventType.KeyUp && event.key in TypingKeys) {
+                                    keyboard?.show()
+                                }
+                                false
+                            }
                     ) {
                         Column(modifier = Modifier.fillMaxSize(), content = content)
                         MessengerHost(modifier = Modifier.align(Alignment.BottomCenter))
@@ -106,3 +137,9 @@ fun SidePanel(onDismissRequest: () -> Unit, content: @Composable ColumnScope.() 
         }
     }
 }
+
+private val TypingKeys = setOf(Key.DirectionCenter, Key.Enter, Key.NumPadEnter)
+private const val KEYBOARD_WAIT_MS = 1_000L
+
+private fun View.imeVisible(): Boolean =
+    ViewCompat.getRootWindowInsets(this)?.isVisible(WindowInsetsCompat.Type.ime()) == true
