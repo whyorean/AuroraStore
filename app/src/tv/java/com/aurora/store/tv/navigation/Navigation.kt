@@ -33,9 +33,6 @@ import com.aurora.store.compose.ui.commons.PermissionRationaleRoute
 import com.aurora.store.compose.ui.commons.StreamBrowseScreen
 import com.aurora.store.compose.ui.dev.DevProfileScreen
 import com.aurora.store.compose.ui.dispenser.DispenserScreen
-import com.aurora.store.compose.ui.downloads.DownloadsScreen
-import com.aurora.store.compose.ui.favourite.FavouriteScreen
-import com.aurora.store.compose.ui.installed.InstalledScreen
 import com.aurora.store.compose.ui.notifications.NotificationsScreen
 import com.aurora.store.compose.ui.preferences.NotificationPreferenceScreen
 import com.aurora.store.compose.ui.preferences.SettingsScreen
@@ -128,7 +125,11 @@ fun Navigation(startDestination: NavKey) {
                 )
             }
             entry<TvScreen.Home> { key ->
-                HomeScreen(initialSection = key.section, onNavigateTo = navigateFrom(key))
+                HomeScreen(
+                    initialSection = key.section,
+                    initialLibraryTab = key.libraryTab,
+                    onNavigateTo = navigateFrom(key)
+                )
             }
             entry<TvScreen.AppDetails> { key ->
                 AppDetailsScreen(packageName = key.packageName)
@@ -170,9 +171,6 @@ fun Navigation(startDestination: NavKey) {
                 )
             }
             entry<Screen.Accounts> { AccountsScreen(onNavigateTo = navigateFrom(it)) }
-            entry<Screen.Downloads> { DownloadsScreen(onNavigateTo = navigateFrom(it)) }
-            entry<Screen.Installed> { InstalledScreen(onNavigateTo = navigateFrom(it)) }
-            entry<Screen.Favourite> { FavouriteScreen(onNavigateTo = navigateFrom(it)) }
             entry<Screen.Blacklist> { BlacklistScreen(onNavigateTo = navigateFrom(it)) }
             entry<Screen.Notifications> { NotificationsScreen(onNavigateTo = navigateFrom(it)) }
             entry<Screen.Spoof> { SpoofScreen(onNavigateTo = navigateFrom(it)) }

@@ -21,7 +21,10 @@ sealed class TvScreen : NavKey {
     data class Login(val packageName: String? = null) : TvScreen()
 
     @Serializable
-    data class Home(val section: HomeSection = HomeSection.APPS) : TvScreen()
+    data class Home(
+        val section: HomeSection = HomeSection.APPS,
+        val libraryTab: LibraryTab = LibraryTab.INSTALLED
+    ) : TvScreen()
 
     @Serializable
     data class AppDetails(val packageName: String) : TvScreen()
@@ -42,4 +45,6 @@ sealed class TvScreen : NavKey {
     data class CategoryBrowse(val title: String, val browseUrl: String) : TvScreen()
 }
 
-enum class HomeSection { APPS, GAMES, SEARCH, UPDATES }
+enum class HomeSection { APPS, GAMES, SEARCH, UPDATES, LIBRARY }
+
+enum class LibraryTab { INSTALLED, DOWNLOADS, FAVOURITES }

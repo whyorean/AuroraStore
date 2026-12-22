@@ -6,7 +6,6 @@
 package com.aurora.store.tv.ui.home
 
 import android.text.format.Formatter
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -28,20 +27,16 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.tv.material3.Border
 import androidx.tv.material3.Button
-import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.MaterialTheme
-import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import com.aurora.store.R
-import com.aurora.store.compose.composable.app.AnimatedAppIcon
 import com.aurora.store.data.model.DownloadStatus
 import com.aurora.store.data.room.download.Download
 import com.aurora.store.data.room.update.Update
+import com.aurora.store.tv.ui.commons.AppListRow
 import com.aurora.store.viewmodel.all.UpdatesViewModel
 
 @Composable
@@ -207,76 +202,14 @@ private fun UpdateItem(
         0f
     }
 
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium))
+    AppListRow(
+        iconUrl = update.iconURL,
+        title = update.displayName,
+        lines = listOf(update.developerName, statusLine(update, download)),
+        onClick = onClick,
+        inProgress = inProgress,
+        progress = progress
     ) {
-        val focusShape = MaterialTheme.shapes.medium
-        Surface(
-            onClick = onClick,
-            modifier = Modifier.weight(1f),
-            shape = ClickableSurfaceDefaults.shape(focusShape),
-            // Keep the same fill in every state: tv-material's bright focused container colour washed
-            // out the secondary text. Focus is conveyed by the outline alone.
-            colors = ClickableSurfaceDefaults.colors(
-                containerColor = MaterialTheme.colorScheme.surface,
-                focusedContainerColor = MaterialTheme.colorScheme.surface,
-                pressedContainerColor = MaterialTheme.colorScheme.surface
-            ),
-            // A wide row scaled up on focus overdraws the action button and the side nav; keep it at
-            // rest size and mark focus with a card-like outline instead.
-            scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
-            border = ClickableSurfaceDefaults.border(
-                focusedBorder = Border(
-                    border = BorderStroke(
-                        width = dimensionResource(R.dimen.tv_focus_border),
-                        color = MaterialTheme.colorScheme.border
-                    ),
-                    shape = focusShape
-                )
-            )
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(dimensionResource(R.dimen.spacing_medium)),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(
-                    dimensionResource(R.dimen.spacing_medium)
-                )
-            ) {
-                AnimatedAppIcon(
-                    modifier = Modifier.size(dimensionResource(R.dimen.icon_size_medium)),
-                    iconUrl = update.iconURL,
-                    inProgress = inProgress,
-                    progress = progress
-                )
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = update.displayName,
-                        style = MaterialTheme.typography.titleSmall,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    Text(
-                        text = update.developerName,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    Text(
-                        text = statusLine(update, download),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-            }
-        }
-
         when {
             installing -> Button(onClick = {}, enabled = false) {
                 Text(stringResource(R.string.action_installing))

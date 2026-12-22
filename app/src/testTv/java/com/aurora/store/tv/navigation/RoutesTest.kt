@@ -36,10 +36,15 @@ class RoutesTest {
     }
 
     @Test
-    fun yourAppsOpenThePhoneScreens() {
-        assertThat(Destination.Downloads.toTvKey()).isEqualTo(Screen.Downloads)
-        assertThat(Destination.Installed.toTvKey()).isEqualTo(Screen.Installed)
-        assertThat(Destination.Favourite.toTvKey()).isEqualTo(Screen.Favourite)
+    fun yourAppsOpenLibraryTabs() {
+        assertThat(Destination.Downloads.toTvKey())
+            .isEqualTo(TvScreen.Home(HomeSection.LIBRARY, LibraryTab.DOWNLOADS))
+        assertThat(Destination.Installed.toTvKey())
+            .isEqualTo(TvScreen.Home(HomeSection.LIBRARY, LibraryTab.INSTALLED))
+        assertThat(Destination.Favourite.toTvKey())
+            .isEqualTo(TvScreen.Home(HomeSection.LIBRARY, LibraryTab.FAVOURITES))
+        assertThat(Screen.Downloads.toTvKey())
+            .isEqualTo(TvScreen.Home(HomeSection.LIBRARY, LibraryTab.DOWNLOADS))
     }
 
     @Test

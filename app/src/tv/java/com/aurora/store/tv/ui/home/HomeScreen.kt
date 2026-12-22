@@ -36,11 +36,17 @@ import com.aurora.store.R
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.data.model.ViewState
 import com.aurora.store.tv.navigation.HomeSection
+import com.aurora.store.tv.navigation.LibraryTab
+import com.aurora.store.tv.ui.library.LibrarySection
 import com.aurora.store.viewmodel.homestream.StreamViewModel
 import kotlinx.coroutines.android.awaitFrame
 
 @Composable
-fun HomeScreen(initialSection: HomeSection, onNavigateTo: (Destination) -> Unit) {
+fun HomeScreen(
+    initialSection: HomeSection,
+    initialLibraryTab: LibraryTab,
+    onNavigateTo: (Destination) -> Unit
+) {
     val onAppClick: (String) -> Unit = { onNavigateTo(Destination.AppDetails(it)) }
 
     // Saved so navigating into an app's details and back restores the section the user left from
@@ -127,6 +133,10 @@ fun HomeScreen(initialSection: HomeSection, onNavigateTo: (Destination) -> Unit)
                 )
                 HomeSection.SEARCH -> SearchSection(onAppClick = onAppClick)
                 HomeSection.UPDATES -> UpdatesSection(onAppClick = onAppClick)
+                HomeSection.LIBRARY -> LibrarySection(
+                    initialTab = initialLibraryTab,
+                    onNavigateTo = onNavigateTo
+                )
             }
         }
     }
@@ -148,6 +158,11 @@ private val DRAWER = listOf(
         section = HomeSection.SEARCH
     ),
     DrawerEntry(R.string.title_updates, R.drawable.ic_updates, section = HomeSection.UPDATES),
+    DrawerEntry(
+        R.string.title_apps_games,
+        R.drawable.ic_installed_apps,
+        section = HomeSection.LIBRARY
+    ),
     DrawerEntry(
         R.string.title_account_manager,
         R.drawable.ic_account,

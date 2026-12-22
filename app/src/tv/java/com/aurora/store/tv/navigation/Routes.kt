@@ -19,7 +19,7 @@ fun Destination.toTvKey(): NavKey? = when (this) {
     is Destination.DevProfile -> TvScreen.DevProfile(devId)
     is Destination.AppUpdate -> null
     Destination.Search -> TvScreen.Home(HomeSection.SEARCH)
-    Destination.Downloads -> Screen.Downloads
+    Destination.Downloads -> Screen.Downloads.toTvKey()
     Destination.Notifications -> Screen.Notifications
     is Destination.StreamBrowse -> TvScreen.StreamBrowse(cluster.slim())
     is Destination.ExpandedStreamBrowse -> TvScreen.Browse(title, browseUrl)
@@ -28,9 +28,9 @@ fun Destination.toTvKey(): NavKey? = when (this) {
     Destination.Accounts -> Screen.Accounts
     is Destination.GoogleLogin -> Screen.GoogleLogin(addAccount)
     Destination.About -> Screen.About
-    Destination.Favourite -> Screen.Favourite
+    Destination.Favourite -> Screen.Favourite.toTvKey()
     Destination.Spoof -> Screen.Spoof
-    Destination.Installed -> Screen.Installed
+    Destination.Installed -> Screen.Installed.toTvKey()
     Destination.Blacklist -> Screen.Blacklist
     Destination.Settings -> Screen.Settings
     Destination.InstallationPreference -> Screen.InstallationPreference
@@ -54,6 +54,9 @@ fun Screen.toTvKey(): NavKey = when (this) {
     is Screen.DevProfile -> TvScreen.DevProfile(developerId)
     is Screen.PublisherProfile -> TvScreen.PublisherProfile(publisherId)
     is Screen.Search -> TvScreen.Home(HomeSection.SEARCH)
+    Screen.Installed -> TvScreen.Home(HomeSection.LIBRARY, LibraryTab.INSTALLED)
+    Screen.Downloads -> TvScreen.Home(HomeSection.LIBRARY, LibraryTab.DOWNLOADS)
+    Screen.Favourite -> TvScreen.Home(HomeSection.LIBRARY, LibraryTab.FAVOURITES)
     is Screen.StreamBrowse -> TvScreen.StreamBrowse(streamCluster)
     is Screen.ExpandedStreamBrowse -> TvScreen.Browse(title, browseUrl)
     is Screen.CategoryBrowse -> TvScreen.CategoryBrowse(title, browseUrl)
