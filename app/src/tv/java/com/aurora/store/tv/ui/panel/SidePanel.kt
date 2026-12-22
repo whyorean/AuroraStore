@@ -25,6 +25,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -99,18 +100,22 @@ fun SidePanel(onDismissRequest: () -> Unit, content: @Composable ColumnScope.() 
                     val focusManager = LocalFocusManager.current
                     val keyboard = LocalSoftwareKeyboardController.current
                     val view = LocalView.current
-                    var keyPressed by remember { mutableStateOf(false) }
-                    LaunchedEffect(Unit) {
-                        awaitFrame()
-                        // A new window may start with nothing focused, and the remote has no
-                        // pointer
-                        if (!hasFocus) focusManager.moveFocus(FocusDirection.Next)
-                        // A text box focused on opening raises the keyboard over the panel
-                        // before anyone asked to type. Its input session starts a few frames
-                        // later, and hiding before then does nothing.
+                    var focusMoves by remember { mutableIntStateOf(0) }
+                    var askedToType by remember { mutableStateOf(false) }
+                    LaunchedEffect(focusMoves) {
+                        if (focusMoves == 0) {
+                            awaitFrame()
+                            // A new window may start with nothing focused, and the remote has
+                            // no pointer
+                            if (!hasFocus) focusManager.moveFocus(FocusDirection.Next)
+                        }
+                        // A text box raises the keyboard as soon as focus lands on it, and a
+                        // TV keyboard then takes the remote's arrows, so focus can't move on.
+                        // Its input session starts a few frames later, and hiding before then
+                        // does nothing.
                         withTimeoutOrNull(KEYBOARD_WAIT_MS) {
                             while (!view.imeVisible()) awaitFrame()
-                            if (!keyPressed) keyboard?.hide()
+                            if (!askedToType) keyboard?.hide()
                         }
                     }
                     Box(
@@ -119,11 +124,17 @@ fun SidePanel(onDismissRequest: () -> Unit, content: @Composable ColumnScope.() 
                             .background(panelColor)
                             .onFocusChanged { hasFocus = it.hasFocus }
                             .onPreviewKeyEvent { event ->
-                                keyPressed = true
+                                if (event.type == KeyEventType.KeyDown &&
+                                    event.key in DirectionKeys
+                                ) {
+                                    askedToType = false
+                                    focusMoves++
+                                }
                                 // Compose text boxes raise the keyboard only on focus or touch;
                                 // once dismissed, OK on the remote is the only way back to it.
                                 // Without a focused text box there is no input session to show.
                                 if (event.type == KeyEventType.KeyUp && event.key in TypingKeys) {
+                                    askedToType = true
                                     keyboard?.show()
                                 }
                                 false
@@ -139,6 +150,8 @@ fun SidePanel(onDismissRequest: () -> Unit, content: @Composable ColumnScope.() 
 }
 
 private val TypingKeys = setOf(Key.DirectionCenter, Key.Enter, Key.NumPadEnter)
+private val DirectionKeys =
+    setOf(Key.DirectionUp, Key.DirectionDown, Key.DirectionLeft, Key.DirectionRight)
 private const val KEYBOARD_WAIT_MS = 1_000L
 
 private fun View.imeVisible(): Boolean =

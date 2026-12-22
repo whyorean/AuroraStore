@@ -302,6 +302,35 @@ class SidePanelTest {
     }
 
     @Test
+    fun movingOntoTextBoxKeepsKeyboardDown() {
+        composeTestRule.setContent {
+            Theme {
+                SidePanel(onDismissRequest = {}) {
+                    var query by remember { mutableStateOf("") }
+                    Button(onClick = {}, modifier = Modifier.testTag("above")) { Text("Restart") }
+                    TextField(
+                        value = query,
+                        onValueChange = { query = it },
+                        modifier = Modifier.testTag("search")
+                    )
+                }
+            }
+        }
+        composeTestRule.waitForIdle()
+        SystemClock.sleep(1500)
+
+        composeTestRule.onNodeWithTag("above")
+            .assertIsFocused()
+            .performKeyInput { pressKey(Key.DirectionDown) }
+        composeTestRule.onNodeWithTag("search").assertIsFocused()
+        SystemClock.sleep(1500)
+
+        val shown = keyboardShown()
+        if (shown) Espresso.pressBack()
+        assertFalse(shown)
+    }
+
+    @Test
     fun centreOnTextBoxRaisesKeyboard() {
         setSearchPanel()
         SystemClock.sleep(1500)
