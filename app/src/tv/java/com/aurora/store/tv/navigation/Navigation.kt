@@ -16,6 +16,7 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
+import androidx.navigation3.scene.SinglePaneSceneStrategy
 import androidx.navigation3.ui.NavDisplay
 import com.aurora.store.AuroraApp
 import com.aurora.store.compose.navigation.Destination
@@ -80,9 +81,12 @@ fun Navigation(startDestination: NavKey) {
         if (backStack.isShowing(source)) destination.toTvKey()?.let(::open)
     }
 
+    val panel = SidePanelSceneStrategy.panel()
+
     NavDisplay(
         onBack = { backStack.removeLastOrNull() },
         backStack = backStack,
+        sceneStrategies = listOf(SidePanelSceneStrategy(), SinglePaneSceneStrategy()),
         entryDecorators = listOf(
             rememberSaveableStateHolderNavEntryDecorator(),
             rememberViewModelStoreNavEntryDecorator()
@@ -171,33 +175,43 @@ fun Navigation(startDestination: NavKey) {
                     onClose = { backStack.popIfShowing(key) }
                 )
             }
-            entry<Screen.Accounts> { AccountsScreen(onNavigateTo = navigateFrom(it)) }
-            entry<Screen.Blacklist> { BlacklistScreen(onNavigateTo = navigateFrom(it)) }
+            entry<Screen.Accounts>(metadata = panel) {
+                AccountsScreen(onNavigateTo = navigateFrom(it))
+            }
+            entry<Screen.Blacklist>(metadata = panel) {
+                BlacklistScreen(onNavigateTo = navigateFrom(it))
+            }
             entry<Screen.Notifications> { NotificationsScreen(onNavigateTo = navigateFrom(it)) }
-            entry<Screen.Spoof> { SpoofScreen(onNavigateTo = navigateFrom(it)) }
-            entry<Screen.Dispenser> { DispenserScreen() }
-            entry<Screen.About> { AboutScreen() }
-            entry<Screen.PermissionRationale> { key ->
+            entry<Screen.Spoof>(metadata = panel) { SpoofScreen(onNavigateTo = navigateFrom(it)) }
+            entry<Screen.Dispenser>(metadata = panel) { DispenserScreen() }
+            entry<Screen.About>(metadata = panel) { AboutScreen() }
+            entry<Screen.PermissionRationale>(metadata = panel) { key ->
                 PermissionRationaleRoute(requiredPermissions = key.requiredPermissions)
             }
-            entry<Screen.Settings> { SettingsScreen(onNavigateTo = navigateFrom(it)) }
-            entry<Screen.InstallationPreference> { InstallationPreferenceScreen() }
-            entry<Screen.LanguagePreference> {
+            entry<Screen.Settings>(metadata = panel) {
+                SettingsScreen(onNavigateTo = navigateFrom(it))
+            }
+            entry<Screen.InstallationPreference>(metadata = panel) {
+                InstallationPreferenceScreen()
+            }
+            entry<Screen.LanguagePreference>(metadata = panel) {
                 LanguagePreferenceScreen(onNavigateTo = navigateFrom(it))
             }
-            entry<Screen.AccountsPreference> {
+            entry<Screen.AccountsPreference>(metadata = panel) {
                 AccountsPreferenceScreen(onNavigateTo = navigateFrom(it))
             }
-            entry<Screen.CompatibilityPreference> {
+            entry<Screen.CompatibilityPreference>(metadata = panel) {
                 CompatibilityPreferenceScreen(onNavigateTo = navigateFrom(it))
             }
-            entry<Screen.UIPreference> { UIPreferenceScreen() }
-            entry<Screen.NotificationPreference> { NotificationPreferenceScreen() }
-            entry<Screen.UpdatesPreference> {
+            entry<Screen.UIPreference>(metadata = panel) { UIPreferenceScreen() }
+            entry<Screen.NotificationPreference>(metadata = panel) {
+                NotificationPreferenceScreen()
+            }
+            entry<Screen.UpdatesPreference>(metadata = panel) {
                 UpdatesPreferenceScreen(onNavigateTo = navigateFrom(it))
             }
-            entry<Screen.SourceFilters> { SourceFiltersScreen() }
-            entry<Screen.SecurityPreference> { SecurityPreferenceScreen() }
+            entry<Screen.SourceFilters>(metadata = panel) { SourceFiltersScreen() }
+            entry<Screen.SecurityPreference>(metadata = panel) { SecurityPreferenceScreen() }
         }
     )
 }

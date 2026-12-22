@@ -20,7 +20,9 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.darkColorScheme
 import androidx.tv.material3.lightColorScheme
+import com.aurora.store.compose.composition.LocalPopupHost
 import com.aurora.store.compose.theme.AuroraTheme
+import com.aurora.store.tv.ui.panel.PanelPopupHost
 
 /** The phone's theme, which reused phone pages draw with, mirrored into Compose for TV. */
 @Composable
@@ -33,7 +35,8 @@ fun Theme(content: @Composable () -> Unit) {
                     Material3LocalContentColor provides material3.onSurface,
                     LocalIndication provides remember(material3.onSurface) {
                         FocusIndication(material3.onSurface)
-                    }
+                    },
+                    LocalPopupHost provides PanelPopupHost
                 ) {
                     content()
                 }
