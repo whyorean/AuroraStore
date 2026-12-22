@@ -11,7 +11,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -38,6 +37,7 @@ import androidx.navigation3.ui.NavDisplay
 import androidx.test.espresso.Espresso
 import androidx.test.platform.app.InstrumentationRegistry
 import com.aurora.store.compose.composable.AuroraAlertDialog
+import com.aurora.store.compose.composable.AuroraTextButton
 import com.aurora.store.compose.composable.ConfirmDialog
 import com.aurora.store.compose.composition.LocalMessenger
 import com.aurora.store.tv.navigation.SidePanelSceneStrategy
@@ -136,8 +136,8 @@ class SidePanelTest {
                 AuroraAlertDialog(
                     onDismissRequest = {},
                     title = { Text("Proxy URL") },
-                    confirmButton = { TextButton(onClick = {}) { Text("Save") } },
-                    dismissButton = { TextButton(onClick = {}) { Text("Cancel") } }
+                    confirmButton = { AuroraTextButton(onClick = {}) { Text("Save") } },
+                    dismissButton = { AuroraTextButton(onClick = {}) { Text("Cancel") } }
                 )
             }
         }
@@ -154,8 +154,8 @@ class SidePanelTest {
                 AuroraAlertDialog(
                     onDismissRequest = {},
                     title = { Text("Proxy URL") },
-                    confirmButton = { TextButton(onClick = {}) { Text("Save") } },
-                    dismissButton = { TextButton(onClick = {}) { Text("Cancel") } }
+                    confirmButton = { AuroraTextButton(onClick = {}) { Text("Save") } },
+                    dismissButton = { AuroraTextButton(onClick = {}) { Text("Cancel") } }
                 )
             }
         }
