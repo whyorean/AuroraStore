@@ -87,6 +87,20 @@ class FocusIndicationTest {
     }
 
     @Test
+    fun outlineIsAThinLine() {
+        val pixels = focus { modifier ->
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Text("Updates", modifier = modifier.clickable {})
+            }
+        }
+
+        val outer = itemBounds().left - px(12.dp)
+        val y = itemBounds().center.y
+        assertTrue(pixels.isOutline(outer + px(0.75.dp), y))
+        assertFalse(pixels.isOutline(outer + px(1.75.dp), y))
+    }
+
+    @Test
     fun fullWidthRowOutlineStaysClearOfTheWindowEdge() {
         val pixels = focus { modifier ->
             ListItem(

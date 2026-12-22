@@ -57,7 +57,7 @@ private class FocusIndicationNode(
         drawContent()
         if (!focused) return
         val radius = CornerRadius(12.dp.toPx())
-        val stroke = 2.dp.toPx()
+        val stroke = 1.5.dp.toPx()
         val (left, right) = outlineSpan()
         drawRoundRect(
             color = color.copy(alpha = 0.12f),
