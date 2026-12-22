@@ -681,6 +681,7 @@
     <string name="app_links_title">App links</string>
     <string name="app_links_desc">Allow Aurora Store to open supported links</string>
     <string name="no_apps_available">No apps available</string>
+    <string name="no_categories_available">No categories available</string>
     <string name="search_no_results_desc">Check the spelling, or try fewer or different words.</string>
     <string name="app_info_downloads">"Downloads"</string>
 

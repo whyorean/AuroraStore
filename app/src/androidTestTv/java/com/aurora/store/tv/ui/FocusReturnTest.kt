@@ -36,6 +36,7 @@ import androidx.tv.material3.Button
 import androidx.tv.material3.NavigationDrawerItem
 import androidx.tv.material3.Text
 import com.aurora.gplayapi.model.App
+import com.aurora.gplayapi.model.Category
 import com.aurora.gplayapi.model.ContentType
 import com.aurora.gplayapi.model.StreamBundle
 import com.aurora.gplayapi.model.StreamCluster
@@ -46,6 +47,7 @@ import com.aurora.store.tv.ui.browse.BrowseGrid
 import com.aurora.store.tv.ui.commons.AppListRow
 import com.aurora.store.tv.ui.commons.rememberFocusMemory
 import com.aurora.store.tv.ui.commons.remembersFocus
+import com.aurora.store.tv.ui.home.CategoryGrid
 import com.aurora.store.tv.ui.home.HomeDrawer
 import com.aurora.store.tv.ui.home.SearchResults
 import com.aurora.store.tv.ui.home.StoreTabs
@@ -192,6 +194,20 @@ class FocusReturnTest {
 
         val (opened, focusedAfter) = openAndComeBack()
 
+        assertEquals(opened, focusedAfter)
+    }
+
+    @Test
+    fun comingBackToCategoriesFocusesTheTileThatWasOpened() {
+        val categories = (1..40).map { Category(title = "Topic$it", browseUrl = "browse?cat=T$it") }
+        setPage { CategoryGrid(categories = categories, onCategoryClick = { onDetails = true }) }
+        composeTestRule.onNodeWithText("Topic1").requestFocus()
+        press(Key.DirectionDown, times = 4)
+        press(Key.DirectionRight)
+
+        val (opened, focusedAfter) = openAndComeBack()
+
+        assertTrue(opened, opened.startsWith("Topic"))
         assertEquals(opened, focusedAfter)
     }
 

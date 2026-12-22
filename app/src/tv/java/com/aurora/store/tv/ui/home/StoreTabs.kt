@@ -136,23 +136,49 @@ private fun Categories(
 ) {
     LaunchedEffect(type) { viewModel.getCategoryList(type) }
     val state by viewModel.liveData.observeAsState()
-    val categories = ((state as? ViewState.Success<*>)?.data as? CategoryStash)?.get(type)
-        ?.filter { it.browseUrl.isNotBlank() }
+    if (state is ViewState.Error) {
+        ErrorPlaceholder(onRetry = { viewModel.getCategoryList(type) })
+        return
+    }
+    CategoryGrid(
+        categories = tvCategories(
+            ((state as? ViewState.Success<*>)?.data as? CategoryStash)?.get(type)
+        ),
+        onCategoryClick = onCategoryClick
+    )
+}
 
-    when {
-        state is ViewState.Error -> ErrorPlaceholder(onRetry = { viewModel.getCategoryList(type) })
-        categories.isNullOrEmpty() -> CenteredProgress()
-        else -> {
-            val focus = rememberFocusMemory()
-            CardGrid(minWidth = 280.dp) {
-                items(items = categories, key = { it.title }) { category ->
-                    CategoryTile(
-                        category = category,
-                        onClick = { onCategoryClick(category) },
-                        modifier = Modifier.remembersFocus(focus, category.title)
-                    )
-                }
-            }
+private val OTHER_DEVICE_CATEGORIES = setOf("ANDROID_AUTO_PROJECTED", "AI_GLASSES")
+
+/** The categories a TV can open, or null while they load. */
+internal fun tvCategories(categories: List<Category>?): List<Category>? = categories?.filter {
+    it.browseUrl.isNotBlank() && playCategory(it.browseUrl) !in OTHER_DEVICE_CATEGORIES
+}
+
+private fun playCategory(browseUrl: String): String? {
+    val query = browseUrl.substringAfter('?', "").split('&')
+        .associate { it.substringBefore('=') to it.substringAfter('=', "") }
+    return query["scat"] ?: query["cat"]
+}
+
+@Composable
+internal fun CategoryGrid(categories: List<Category>?, onCategoryClick: (Category) -> Unit) {
+    if (categories == null) {
+        CenteredProgress()
+        return
+    }
+    if (categories.isEmpty()) {
+        CenteredText(stringResource(R.string.no_categories_available))
+        return
+    }
+    val focus = rememberFocusMemory()
+    CardGrid(minWidth = 280.dp) {
+        items(items = categories, key = { it.title }) { category ->
+            CategoryTile(
+                category = category,
+                onClick = { onCategoryClick(category) },
+                modifier = Modifier.remembersFocus(focus, category.title)
+            )
         }
     }
 }
