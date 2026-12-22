@@ -1060,6 +1060,7 @@
     <string name="pref_network_microg_login_title">Use microG to sign in to accounts</string>
     <string name="pref_network_microg_login_desc">Authenticate using microG when signing into Google accounts for a simpler sign-in flow</string>
     <string name="action_view">View</string>
+    <string name="details_screenshots">Screenshots</string>
     <string name="details_screenshot_of">Screenshot %1$d of %2$d</string>
     <string name="details_screenshot_position">%1$d / %2$d</string>
     <string name="language_move_up">Move up</string>
