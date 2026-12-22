@@ -102,7 +102,13 @@ object PlayClientModule {
         WebPlayClient(
             engine,
             locale = { spoofProvider.locale },
-            formFactor = { BuildConfig.PLAY_FORM_FACTOR }
+            formFactor = {
+                webFormFactor(
+                    buildStore = BuildConfig.PLAY_FORM_FACTOR,
+                    spoofedDevice = spoofProvider.appliedDeviceProperties
+                        .takeIf { spoofProvider.isDeviceSpoofEnabled }
+                )
+            }
         )
 
     /** Play's TV store has nothing on a category's own page, so category pages ask for the phone store. */
