@@ -74,9 +74,19 @@ fun AppDetailsScreen(
     val canDownload by viewModel.canDownload.collectAsStateWithLifecycle()
     val exodusReportMissing by viewModel.exodusReportMissing.collectAsStateWithLifecycle()
     val plexusState by viewModel.plexusState.collectAsStateWithLifecycle()
+    val notOnPlay by viewModel.notOnPlay.collectAsStateWithLifecycle()
     val messenger = LocalMessenger.current
 
     LaunchedEffect(packageName) { viewModel.fetchAppDetails(packageName) }
+
+    val pageless = notOnPlay?.takeIf { it.packageName == packageName }
+    if (app == null && state is AppState.Error && pageless != null) {
+        NotOnPlayPage(
+            notOnPlay = pageless,
+            onRetry = { viewModel.fetchAppDetails(packageName, force = true) }
+        )
+        return
+    }
 
     if (app == null) {
         Column(

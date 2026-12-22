@@ -84,8 +84,14 @@ fun NotOnPlayContent(notOnPlay: NotOnPlay, onRetry: () -> Unit) {
     }
 }
 
+internal data class PagelessApp(val name: String?, val icon: Any?)
+
+/** Names an app with no Play page from another region's page, else from its installed copy. */
 @Composable
-private fun NotOnPlayHeader(packageName: String, availability: CountryAvailability) {
+internal fun rememberPagelessApp(
+    packageName: String,
+    availability: CountryAvailability
+): PagelessApp {
     val context = LocalContext.current
     val webApp = (availability as? CountryAvailability.Found)?.app
     val installed = remember(packageName) {
@@ -95,8 +101,15 @@ private fun NotOnPlayHeader(packageName: String, availability: CountryAvailabili
             info.loadLabel(packageManager).toString() to packageManager.getApplicationIcon(info)
         }.getOrNull()
     }
-    val name = webApp?.displayName?.takeIf { it.isNotBlank() } ?: installed?.first
-    val icon: Any? = webApp?.iconArtwork?.url?.takeIf { it.isNotBlank() } ?: installed?.second
+    return PagelessApp(
+        name = webApp?.displayName?.takeIf { it.isNotBlank() } ?: installed?.first,
+        icon = webApp?.iconArtwork?.url?.takeIf { it.isNotBlank() } ?: installed?.second
+    )
+}
+
+@Composable
+private fun NotOnPlayHeader(packageName: String, availability: CountryAvailability) {
+    val (name, icon) = rememberPagelessApp(packageName, availability)
 
     Row(
         modifier = Modifier
