@@ -8,6 +8,8 @@ package com.aurora.store.tv.ui.panel
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
 import androidx.compose.material3.Button
+import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
@@ -17,10 +19,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -37,7 +42,11 @@ import com.aurora.store.compose.composable.ConfirmDialog
 import com.aurora.store.compose.composition.LocalMessenger
 import com.aurora.store.tv.navigation.SidePanelSceneStrategy
 import com.aurora.store.tv.theme.Theme
+import kotlin.math.abs
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -135,6 +144,62 @@ class SidePanelTest {
 
         composeTestRule.onNodeWithText("Proxy URL").assertIsDisplayed()
         composeTestRule.onNodeWithText("Save").assertIsFocused()
+    }
+
+    private fun setProxyDialog(): ColorScheme {
+        lateinit var scheme: ColorScheme
+        composeTestRule.setContent {
+            Theme {
+                scheme = MaterialTheme.colorScheme
+                AuroraAlertDialog(
+                    onDismissRequest = {},
+                    title = { Text("Proxy URL") },
+                    confirmButton = { TextButton(onClick = {}) { Text("Save") } },
+                    dismissButton = { TextButton(onClick = {}) { Text("Cancel") } }
+                )
+            }
+        }
+        composeTestRule.waitForIdle()
+        return scheme
+    }
+
+    private fun pillColour(label: String): Color {
+        val pixels = composeTestRule.onNodeWithText(label).captureToImage().toPixelMap()
+        return pixels[pixels.width / 20, pixels.height / 2]
+    }
+
+    private fun assertSameColour(expected: Color, actual: Color) {
+        val close = listOf(
+            expected.red - actual.red,
+            expected.green - actual.green,
+            expected.blue - actual.blue
+        ).all { abs(it) < 0.03f }
+        assertTrue("expected $expected, was $actual", close)
+    }
+
+    @Test
+    fun dialogButtonsFillThePanelWidth() {
+        setProxyDialog()
+
+        val save = composeTestRule.onNodeWithText("Save").fetchSemanticsNode().size
+        val cancel = composeTestRule.onNodeWithText("Cancel").fetchSemanticsNode().size
+        assertEquals(save.width, cancel.width)
+        assertTrue("Save is ${save.width}x${save.height}", save.width > save.height * 4)
+    }
+
+    @Test
+    fun focusedDialogButtonFillsWithTextColour() {
+        val scheme = setProxyDialog()
+
+        composeTestRule.onNodeWithText("Save").assertIsFocused()
+        assertSameColour(scheme.onSurface, pillColour("Save"))
+        assertNotEquals(scheme.onSurface, pillColour("Cancel"))
+
+        composeTestRule.onNodeWithText("Save").performKeyInput { pressKey(Key.DirectionDown) }
+
+        composeTestRule.onNodeWithText("Cancel").assertIsFocused()
+        assertSameColour(scheme.onSurface, pillColour("Cancel"))
+        assertNotEquals(scheme.onSurface, pillColour("Save"))
     }
 
     private fun keyboardShown(): Boolean {

@@ -5,7 +5,7 @@
 
 package com.aurora.store.tv.ui.panel
 
-import androidx.compose.foundation.border
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,21 +13,23 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.LocalMinimumInteractiveComponentSize
+import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.dimensionResource
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.Dp
 import com.aurora.store.R
 import com.aurora.store.compose.composition.PopupHost
 
@@ -114,20 +116,30 @@ private fun PanelTitle(title: @Composable () -> Unit) {
     }
 }
 
-/** Material3 buttons draw their own ripple; the outline shows which one the remote is on. */
+/** Gives a Material3 text button the look of a TV button: a pill that fills when focused. */
 @Composable
 private fun PanelButton(button: @Composable () -> Unit) {
     var focused by remember { mutableStateOf(false) }
+    val colors = MaterialTheme.colorScheme
+    val container = if (focused) colors.onSurface else colors.surfaceVariant.copy(alpha = 0.8f)
+    val content = if (focused) colors.inverseOnSurface else colors.onSurface.copy(alpha = 0.8f)
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .onFocusChanged { focused = it.hasFocus }
-            .border(
-                width = 2.dp,
-                color = if (focused) MaterialTheme.colorScheme.onSurface else Color.Transparent,
-                shape = RoundedCornerShape(12.dp)
-            )
+            .background(container, CircleShape),
+        propagateMinConstraints = true
     ) {
-        button()
+        // A text button takes its label colour from primary and draws no container, so the pill
+        // behind it is the button. Dropping the touch-target padding and the ripple makes the
+        // pill its exact size and its only focus mark.
+        MaterialTheme(colorScheme = colors.copy(primary = content)) {
+            CompositionLocalProvider(
+                LocalMinimumInteractiveComponentSize provides Dp.Unspecified,
+                LocalRippleConfiguration provides null
+            ) {
+                button()
+            }
+        }
     }
 }
