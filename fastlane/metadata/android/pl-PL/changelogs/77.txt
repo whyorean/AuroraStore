@@ -1,9 +1,9 @@
-• Mniejsze aktualizacje za pomocą plików binarnych z Play
-• Aktualizacje zawierają datę wydania, zmianę wersji i rozmiar pliku aktualizacji
-• Wstrzymywanie aktualizacji wymagających nowych uprawnień
-• Opis aplikacji w Play, pogrupowane uprawnienia i odpowiedzi deweloperów w szczegółach
-• Możliwość wielokrotnego zaznaczania ulubionych i odinstalowywania zainstalowanych aplikacji
-• Ciche aktualizacje na Androidzie 17+ oraz sprawdzanie miejsca na dysku przed pobraniem
-• Sortowanie pobranych plików; wybór aplikacji i języków w Sklepie Play w jednym miejscu
-• Poprawki dotyczące pętli logowania, instalacji z uprawnieniami root/Shizuku oraz automatycznych aktualizacji
-• Aktualizacje tłumaczeń
+• Mniejsze aktualizacje dzięki łatkom binarnym
+• Dodano daty wydań, zmiany wersji i rozmiary aktualizacji
+• Wstrzymywanie aktualizacji z nowymi uprawnieniami
+• Opis, pogrupowane uprawnienia i odpowiedzi twórców w szczegółach aplikacji
+• Zbiorcze dodawanie do ulubionych i odinstalowywanie
+• Ciche aktualizacje na Androidzie 17+
+• Sortowanie pobrań i ustawienia języka w jednym miejscu
+• Poprawki logowania, instalacji przez Root/Shizuku i automatycznych aktualizacji
+• Zaktualizowano tłumaczenia

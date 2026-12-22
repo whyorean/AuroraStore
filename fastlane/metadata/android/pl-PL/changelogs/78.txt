@@ -1,8 +1,8 @@
-• Naprawiono błąd uniemożliwiający załadowanie szczegółów aplikacji i biblioteki po zmianie w Sklepie Play
-• Możliwość cichej instalacji aplikacji za pośrednictwem Dhizuku
-• Aplikacja nie prosi już o dostęp do wszystkich plików
-• Naprawiono aktualizacje gier z plikami OBB, również w tle
-• Naprawiono awarię występującą podczas zamykania aplikacji z rozwijanej listy
-• Ponownie wyświetlane są zakupy w aplikacji i data premiery w szczegółach
-• Ponownie ładowane są oceny kompatybilności Plexus na nowszych urządzeniach
-• Aktualizacje tłumaczeń
+• Naprawiono problemy z ładowaniem biblioteki i szczegółów aplikacji
+• Dodano cichą instalację przez Dhizuku
+• Usunięto wymóg dostępu do wszystkich plików
+• Naprawiono aktualizowanie gier z plikami OBB, również w tle
+• Usunięto błąd powodujący awarię przy zamykaniu aplikacji z rozwijanej listy
+• Przywrócono informacje o zakupach i dacie wydania
+• Przywrócono oceny zgodności Plexus na nowszych urządzeniach
+• Zaktualizowano tłumaczenia
