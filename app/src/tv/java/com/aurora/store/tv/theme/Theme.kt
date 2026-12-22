@@ -5,12 +5,14 @@
 
 package com.aurora.store.tv.theme
 
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.ColorScheme as Material3ColorScheme
 import androidx.compose.material3.LocalContentColor as Material3LocalContentColor
 import androidx.compose.material3.MaterialTheme as Material3Theme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.luminance
 import androidx.tv.material3.ColorScheme
@@ -28,7 +30,10 @@ fun Theme(content: @Composable () -> Unit) {
         MaterialTheme(colorScheme = material3.toTv()) {
             Surface(modifier = Modifier.fillMaxSize()) {
                 CompositionLocalProvider(
-                    Material3LocalContentColor provides material3.onSurface
+                    Material3LocalContentColor provides material3.onSurface,
+                    LocalIndication provides remember(material3.onSurface) {
+                        FocusIndication(material3.onSurface)
+                    }
                 ) {
                     content()
                 }
