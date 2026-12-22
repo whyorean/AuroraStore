@@ -5,19 +5,29 @@
 
 package com.aurora.store.tv.ui.home
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
+import androidx.tv.material3.Card
+import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.aurora.gplayapi.model.App
 import com.aurora.gplayapi.model.StreamBundle
+import com.aurora.gplayapi.model.StreamCluster
 import com.aurora.store.R
 import com.aurora.store.tv.ui.commons.AppCard
 
@@ -25,7 +35,8 @@ import com.aurora.store.tv.ui.commons.AppCard
 fun StreamRows(
     streamBundle: StreamBundle?,
     onAppClick: (App) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onSeeAll: ((StreamCluster) -> Unit)? = null
 ) {
     // Drop untitled clusters, matching the phone StreamCarousel which only shows titled rows.
     val clusters = streamBundle?.clusters
@@ -58,7 +69,31 @@ fun StreamRows(
                 items(items = cluster.apps, key = { it.packageName }) { app ->
                     AppCard(app = app, onClick = { onAppClick(app) })
                 }
+                if (onSeeAll != null && cluster.browseUrl.isNotBlank()) {
+                    item(key = "see_all") { SeeAllCard(onClick = { onSeeAll(cluster) }) }
+                }
             }
+        }
+    }
+}
+
+@Composable
+private fun SeeAllCard(onClick: () -> Unit) {
+    Card(
+        onClick = onClick,
+        modifier = Modifier.width(dimensionResource(R.dimen.tv_app_card_width))
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .aspectRatio(16f / 9f)
+                .background(MaterialTheme.colorScheme.surfaceVariant),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = stringResource(R.string.action_see_all),
+                style = MaterialTheme.typography.titleMedium
+            )
         }
     }
 }

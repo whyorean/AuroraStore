@@ -27,11 +27,7 @@ import com.aurora.store.compose.ui.about.AboutScreen
 import com.aurora.store.compose.ui.accounts.AccountsScreen
 import com.aurora.store.compose.ui.accounts.GoogleLoginScreen
 import com.aurora.store.compose.ui.blacklist.BlacklistScreen
-import com.aurora.store.compose.ui.commons.CategoryBrowseScreen
-import com.aurora.store.compose.ui.commons.ExpandedStreamBrowseScreen
 import com.aurora.store.compose.ui.commons.PermissionRationaleRoute
-import com.aurora.store.compose.ui.commons.StreamBrowseScreen
-import com.aurora.store.compose.ui.dev.DevProfileScreen
 import com.aurora.store.compose.ui.dispenser.DispenserScreen
 import com.aurora.store.compose.ui.notifications.NotificationsScreen
 import com.aurora.store.compose.ui.preferences.NotificationPreferenceScreen
@@ -47,6 +43,11 @@ import com.aurora.store.compose.ui.preferences.updates.UpdatesPreferenceScreen
 import com.aurora.store.compose.ui.splash.SplashScreen
 import com.aurora.store.compose.ui.spoof.SpoofScreen
 import com.aurora.store.data.event.AuthEvent
+import com.aurora.store.tv.ui.browse.CategoryBrowsePage
+import com.aurora.store.tv.ui.browse.DevProfilePage
+import com.aurora.store.tv.ui.browse.ExpandedBrowsePage
+import com.aurora.store.tv.ui.browse.PublisherPage
+import com.aurora.store.tv.ui.browse.StreamBrowsePage
 import com.aurora.store.tv.ui.details.AppDetailsScreen
 import com.aurora.store.tv.ui.home.HomeScreen
 import com.aurora.store.tv.ui.onboarding.OnboardingScreen
@@ -135,28 +136,28 @@ fun Navigation(startDestination: NavKey) {
                 AppDetailsScreen(packageName = key.packageName)
             }
             entry<TvScreen.DevProfile> { key ->
-                DevProfileScreen(developerId = key.developerId, onNavigateTo = navigateFrom(key))
+                DevProfilePage(developerId = key.developerId, onNavigateTo = navigateFrom(key))
             }
             entry<TvScreen.PublisherProfile> { key ->
-                DevProfileScreen(publisherId = key.publisherId, onNavigateTo = navigateFrom(key))
+                PublisherPage(publisherId = key.publisherId, onNavigateTo = navigateFrom(key))
             }
             entry<TvScreen.StreamBrowse>(
                 clazzContentKey = { "StreamBrowse/${it.streamCluster.id}" }
             ) { key ->
-                StreamBrowseScreen(
+                StreamBrowsePage(
                     streamCluster = key.streamCluster,
                     onNavigateTo = navigateFrom(key)
                 )
             }
             entry<TvScreen.Browse> { key ->
-                ExpandedStreamBrowseScreen(
+                ExpandedBrowsePage(
                     browseUrl = key.browseUrl,
                     defaultTitle = key.title,
                     onNavigateTo = navigateFrom(key)
                 )
             }
             entry<TvScreen.CategoryBrowse> { key ->
-                CategoryBrowseScreen(
+                CategoryBrowsePage(
                     title = key.title,
                     browseUrl = key.browseUrl,
                     onNavigateTo = navigateFrom(key)

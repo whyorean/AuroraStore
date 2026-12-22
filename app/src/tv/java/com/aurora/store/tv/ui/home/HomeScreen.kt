@@ -125,11 +125,13 @@ fun HomeScreen(
             when (section) {
                 HomeSection.APPS -> StreamRows(
                     streamBundle = appsStash?.get(ContentType.APPLICATION),
-                    onAppClick = { app -> onAppClick(app.packageName) }
+                    onAppClick = { app -> onAppClick(app.packageName) },
+                    onSeeAll = { onNavigateTo(Destination.StreamBrowse(it)) }
                 )
                 HomeSection.GAMES -> StreamRows(
                     streamBundle = gamesStash?.get(ContentType.GAME),
-                    onAppClick = { app -> onAppClick(app.packageName) }
+                    onAppClick = { app -> onAppClick(app.packageName) },
+                    onSeeAll = { onNavigateTo(Destination.StreamBrowse(it)) }
                 )
                 HomeSection.SEARCH -> SearchSection(onAppClick = onAppClick)
                 HomeSection.UPDATES -> UpdatesSection(onAppClick = onAppClick)
