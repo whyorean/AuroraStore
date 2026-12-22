@@ -10,6 +10,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.testTag
@@ -23,6 +24,7 @@ import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
 import com.aurora.store.IsolatedTest
+import com.aurora.store.compose.composition.LocalInSidePanel
 import org.junit.Test
 
 class TopAppBarTest : IsolatedTest() {
@@ -61,5 +63,17 @@ class TopAppBarTest : IsolatedTest() {
         }
 
         composeTestRule.onNodeWithTag("first").assertIsFocused()
+    }
+
+    @Test
+    fun inSidePanelHasNoBackButton() {
+        setContent {
+            CompositionLocalProvider(LocalInSidePanel provides true) {
+                TopAppBar(title = "Updates")
+            }
+        }
+
+        composeTestRule.onNodeWithText("Updates").assertIsDisplayed()
+        composeTestRule.onNodeWithContentDescription("Back").assertDoesNotExist()
     }
 }

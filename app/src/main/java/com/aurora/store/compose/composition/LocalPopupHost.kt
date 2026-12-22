@@ -26,6 +26,7 @@ interface PopupHost {
     fun Sheet(
         onDismissRequest: () -> Unit,
         title: String?,
+        scrollable: Boolean,
         footer: (@Composable ColumnScope.() -> Unit)?,
         content: @Composable ColumnScope.() -> Unit
     )

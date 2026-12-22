@@ -9,6 +9,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -34,6 +36,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.window.core.layout.WindowSizeClass
 import com.aurora.store.R
+import com.aurora.store.compose.composition.LocalInSidePanel
 import com.aurora.store.compose.preview.ThemePreviewProvider
 
 /**
@@ -59,6 +62,7 @@ fun TopAppBar(
 ) {
     val activity = LocalActivity.current as? ComponentActivity
     val focusManager = LocalFocusManager.current
+    val inSidePanel = LocalInSidePanel.current
     TopAppBar(
         // Pages drawing their list under the bar start it above the bar, so Down finds nothing
         // below and keyboard or remote focus would stay in the bar
@@ -75,13 +79,18 @@ fun TopAppBar(
                 Text(
                     modifier = Modifier.semantics { heading() },
                     text = title,
+                    style = if (inSidePanel) {
+                        MaterialTheme.typography.headlineSmall
+                    } else {
+                        LocalTextStyle.current
+                    },
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
             }
         },
         navigationIcon = {
-            if (showNavigationIcon) {
+            if (showNavigationIcon && !inSidePanel) {
                 TooltipIconButton(
                     painter = navigationIcon,
                     label = navigationLabel,

@@ -50,7 +50,7 @@ fun AuroraBottomSheet(
 ) {
     val host = LocalPopupHost.current
     if (host != null) {
-        host.Sheet(onDismiss, title, footer, content)
+        host.Sheet(onDismiss, title, scrollable, footer, content)
         return
     }
     ModalBottomSheet(
