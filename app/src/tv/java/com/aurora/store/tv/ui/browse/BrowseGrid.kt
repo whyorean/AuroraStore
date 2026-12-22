@@ -12,13 +12,16 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.itemKey
@@ -34,17 +37,7 @@ fun BrowseGrid(title: String, apps: LazyPagingItems<App>, onAppClick: (String) -
     Column(modifier = Modifier.fillMaxSize()) {
         PageTitle(title)
         when {
-            apps.itemCount > 0 -> LazyVerticalGrid(
-                columns = GridCells.Adaptive(dimensionResource(R.dimen.tv_app_card_width)),
-                // contentPadding (not Modifier.padding) gives focused cards room to scale up.
-                contentPadding = PaddingValues(dimensionResource(R.dimen.spacing_xlarge)),
-                horizontalArrangement = Arrangement.spacedBy(
-                    dimensionResource(R.dimen.spacing_medium)
-                ),
-                verticalArrangement = Arrangement.spacedBy(
-                    dimensionResource(R.dimen.tv_row_spacing)
-                )
-            ) {
+            apps.itemCount > 0 -> CardGrid(dimensionResource(R.dimen.tv_app_card_width)) {
                 items(count = apps.itemCount, key = apps.itemKey { it.packageName }) { index ->
                     val app = apps[index] ?: return@items
                     AppCard(app = app, onClick = { onAppClick(app.packageName) })
@@ -62,6 +55,27 @@ fun BrowseGrid(title: String, apps: LazyPagingItems<App>, onAppClick: (String) -
             else -> Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator()
             }
+        }
+    }
+}
+
+/** Cards at least [minWidth] wide, with room around them for a focused card to scale up. */
+@Composable
+fun CardGrid(minWidth: Dp, content: LazyGridScope.() -> Unit) {
+    LazyVerticalGrid(
+        columns = GridCells.Adaptive(minWidth),
+        contentPadding = PaddingValues(dimensionResource(R.dimen.spacing_xlarge)),
+        horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium)),
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.tv_row_spacing)),
+        content = content
+    )
+}
+
+@Composable
+fun AppGrid(apps: List<App>, onAppClick: (String) -> Unit) {
+    CardGrid(dimensionResource(R.dimen.tv_app_card_width)) {
+        items(items = apps, key = { it.packageName }) { app ->
+            AppCard(app = app, onClick = { onAppClick(app.packageName) })
         }
     }
 }

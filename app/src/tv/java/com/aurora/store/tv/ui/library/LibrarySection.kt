@@ -6,7 +6,6 @@
 package com.aurora.store.tv.ui.library
 
 import androidx.annotation.StringRes
-import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,14 +19,10 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusProperties
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -38,8 +33,6 @@ import androidx.paging.compose.itemKey
 import androidx.tv.material3.Button
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.OutlinedButton
-import androidx.tv.material3.Tab
-import androidx.tv.material3.TabRow
 import androidx.tv.material3.Text
 import com.aurora.store.R
 import com.aurora.store.compose.navigation.Destination
@@ -47,6 +40,7 @@ import com.aurora.store.data.model.DownloadStatus
 import com.aurora.store.data.room.download.Download
 import com.aurora.store.tv.navigation.LibraryTab
 import com.aurora.store.tv.ui.commons.AppListRow
+import com.aurora.store.tv.ui.commons.SectionTabs
 import com.aurora.store.viewmodel.all.FavouriteViewModel
 import com.aurora.store.viewmodel.all.InstalledViewModel
 import com.aurora.store.viewmodel.downloads.DownloadRow
@@ -55,7 +49,6 @@ import com.aurora.store.viewmodel.downloads.DownloadsViewModel
 @Composable
 fun LibrarySection(initialTab: LibraryTab, onNavigateTo: (Destination) -> Unit) {
     var tab by rememberSaveable { mutableStateOf(initialTab) }
-    val tabFocus = remember { LibraryTab.entries.map { FocusRequester() } }
     val onAppClick: (String) -> Unit = { onNavigateTo(Destination.AppDetails(it)) }
 
     Column(modifier = Modifier.fillMaxSize()) {
@@ -69,28 +62,11 @@ fun LibrarySection(initialTab: LibraryTab, onNavigateTo: (Destination) -> Unit) 
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            TabRow(
-                selectedTabIndex = tab.ordinal,
-                modifier = Modifier
-                    .focusProperties { onEnter = { tabFocus[tab.ordinal].requestFocus() } }
-                    .focusGroup()
-            ) {
-                LibraryTab.entries.forEach { entry ->
-                    Tab(
-                        selected = tab == entry,
-                        onFocus = { tab = entry },
-                        modifier = Modifier.focusRequester(tabFocus[entry.ordinal])
-                    ) {
-                        Text(
-                            text = stringResource(entry.label),
-                            modifier = Modifier.padding(
-                                horizontal = dimensionResource(R.dimen.spacing_medium),
-                                vertical = dimensionResource(R.dimen.spacing_small)
-                            )
-                        )
-                    }
-                }
-            }
+            SectionTabs(
+                labels = LibraryTab.entries.map { stringResource(it.label) },
+                selected = tab.ordinal,
+                onSelect = { tab = LibraryTab.entries[it] }
+            )
             OutlinedButton(onClick = { onNavigateTo(Destination.Blacklist) }) {
                 Text(stringResource(R.string.title_blacklist_manager))
             }

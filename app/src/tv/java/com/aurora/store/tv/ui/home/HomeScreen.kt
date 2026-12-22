@@ -123,15 +123,15 @@ fun HomeScreen(
                 .focusRequester(contentFocusRequester)
         ) {
             when (section) {
-                HomeSection.APPS -> StreamRows(
+                HomeSection.APPS -> StoreTabs(
+                    type = ContentType.APPLICATION,
                     streamBundle = appsStash?.get(ContentType.APPLICATION),
-                    onAppClick = { app -> onAppClick(app.packageName) },
-                    onSeeAll = { onNavigateTo(Destination.StreamBrowse(it)) }
+                    onNavigateTo = onNavigateTo
                 )
-                HomeSection.GAMES -> StreamRows(
+                HomeSection.GAMES -> StoreTabs(
+                    type = ContentType.GAME,
                     streamBundle = gamesStash?.get(ContentType.GAME),
-                    onAppClick = { app -> onAppClick(app.packageName) },
-                    onSeeAll = { onNavigateTo(Destination.StreamBrowse(it)) }
+                    onNavigateTo = onNavigateTo
                 )
                 HomeSection.SEARCH -> SearchSection(onAppClick = onAppClick)
                 HomeSection.UPDATES -> UpdatesSection(onAppClick = onAppClick)
