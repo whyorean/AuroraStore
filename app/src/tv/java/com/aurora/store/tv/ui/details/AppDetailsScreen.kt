@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -34,7 +33,6 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.MaterialTheme
-import androidx.tv.material3.Text
 import com.aurora.extensions.averageRating
 import com.aurora.extensions.requiresGMS
 import com.aurora.extensions.toast
@@ -50,6 +48,7 @@ import com.aurora.store.compose.ui.details.composable.privacyReportStatus
 import com.aurora.store.compose.ui.details.composable.reviewsLabel
 import com.aurora.store.data.installer.AppInstaller
 import com.aurora.store.data.model.AppState
+import com.aurora.store.tv.ui.browse.CenteredProgress
 import com.aurora.store.util.PackageUtil
 import com.aurora.store.viewmodel.details.AppDetailsViewModel
 import kotlinx.coroutines.android.awaitFrame
@@ -105,8 +104,7 @@ fun AppDetailsScreen(
                     viewModel.fetchAppDetails(packageName)
                 }
             } else {
-                CircularProgressIndicator()
-                Text(stringResource(R.string.loading))
+                CenteredProgress()
             }
         }
         return
