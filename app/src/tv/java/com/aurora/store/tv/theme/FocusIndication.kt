@@ -15,10 +15,13 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.layout.findRootCoordinates
 import androidx.compose.ui.node.DelegatableNode
 import androidx.compose.ui.node.DrawModifierNode
 import androidx.compose.ui.node.invalidateDraw
+import androidx.compose.ui.node.requireLayoutCoordinates
 import androidx.compose.ui.unit.dp
+import kotlin.math.min
 import kotlinx.coroutines.launch
 
 /** Marks the focused clickable with a tint and a bright outline, readable from across a room. */
@@ -55,13 +58,35 @@ private class FocusIndicationNode(
         if (!focused) return
         val radius = CornerRadius(12.dp.toPx())
         val stroke = 2.dp.toPx()
-        drawRoundRect(color = color.copy(alpha = 0.12f), cornerRadius = radius)
+        val (left, right) = outlineSpan()
+        drawRoundRect(
+            color = color.copy(alpha = 0.12f),
+            topLeft = Offset(left, 0f),
+            size = Size(right - left, size.height),
+            cornerRadius = radius
+        )
         drawRoundRect(
             color = color,
-            topLeft = Offset(stroke / 2, stroke / 2),
-            size = Size(size.width - stroke, size.height - stroke),
+            topLeft = Offset(left + stroke / 2, stroke / 2),
+            size = Size(right - left - stroke, size.height - stroke),
             cornerRadius = radius,
             style = Stroke(width = stroke)
         )
     }
+
+    /**
+     * Sits a gap outside the item so it never touches the content, shrinking for items about as
+     * wide as the window, which lists centre, so it stays clear of the window's edge. Taken from
+     * sizes, not positions: a panel sliding in moves its items without redrawing them. Horizontal
+     * only: lists clip their items top and bottom but let them draw a little past their sides.
+     */
+    private fun ContentDrawScope.outlineSpan(): Pair<Float, Float> {
+        val windowWidth = requireLayoutCoordinates().findRootCoordinates().size.width
+        val outset = min(OutlineGap.toPx(), (windowWidth - size.width) / 2 - WindowMargin.toPx())
+        val span = -outset to size.width + outset
+        return if (span.second - span.first > 4.dp.toPx()) span else 0f to size.width
+    }
 }
+
+private val OutlineGap = 12.dp
+private val WindowMargin = 8.dp
