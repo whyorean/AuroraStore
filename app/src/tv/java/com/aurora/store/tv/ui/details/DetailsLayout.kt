@@ -44,7 +44,7 @@ fun DetailsLayout(
     val listState = rememberLazyListState()
     var collapsed by rememberSaveable { mutableStateOf(false) }
 
-    BackHandler(enabled = collapsed) {
+    fun expand() {
         collapsed = false
         scope.launch {
             listState.scrollToItem(0)
@@ -54,14 +54,20 @@ fun DetailsLayout(
         }
     }
 
+    BackHandler(enabled = collapsed) { expand() }
+
     Column(modifier = modifier.fillMaxSize()) {
         Box(
-            modifier = if (collapsed) {
-                Modifier.fillMaxWidth()
-            } else {
-                // The top of the first row peeks in below, so it's clear there's more
-                Modifier.fillMaxWidth().weight(0.86f)
-            }
+            modifier = Modifier
+                .onFocusChanged { if (it.hasFocus && collapsed) expand() }
+                .then(
+                    if (collapsed) {
+                        Modifier.fillMaxWidth()
+                    } else {
+                        // The top of the first row peeks in below, so it's clear there's more
+                        Modifier.fillMaxWidth().weight(0.86f)
+                    }
+                )
         ) {
             hero(collapsed)
         }

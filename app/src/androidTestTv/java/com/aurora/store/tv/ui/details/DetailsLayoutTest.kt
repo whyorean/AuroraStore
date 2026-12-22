@@ -14,9 +14,11 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.unit.dp
@@ -100,6 +102,23 @@ class DetailsLayoutTest {
 
         composeTestRule.onNodeWithTag("main").assertIsFocused()
         assertEquals(0, outerBacks)
+    }
+
+    @Test
+    fun upFromTopRowBringsBackTheBanner() {
+        setLayout()
+        pressDown()
+        composeTestRule.onNodeWithTag("row0-card0").performKeyInput { pressKey(Key.DirectionDown) }
+        composeTestRule.waitForIdle()
+        composeTestRule.onNodeWithTag("row1-card0").assertIsFocused()
+
+        listOf("row1-card0", "row0-card0").forEach { tag ->
+            composeTestRule.onNodeWithTag(tag).performKeyInput { pressKey(Key.DirectionUp) }
+            composeTestRule.waitForIdle()
+        }
+
+        composeTestRule.onNodeWithText("About this player").assertIsDisplayed()
+        composeTestRule.onNodeWithTag("main").assertIsFocused()
     }
 
     @Test
