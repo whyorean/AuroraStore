@@ -12,12 +12,16 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 
+/** The Material3 button an Aurora button stands for. */
+enum class ButtonStyle { FILLED, TONAL, OUTLINED, TEXT }
+
 /** Draws Aurora's buttons in a form factor's own way; null draws Material3's. */
 interface ButtonHost {
 
     /** [labelColor] is unspecified unless the caller chose its own, such as for a destructive action. */
     @Composable
     fun Button(
+        style: ButtonStyle,
         onClick: () -> Unit,
         modifier: Modifier,
         enabled: Boolean,

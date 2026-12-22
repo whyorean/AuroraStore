@@ -9,6 +9,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -20,16 +21,26 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.takeOrElse
+import androidx.compose.ui.unit.dp
 import com.aurora.store.compose.composition.ButtonHost
+import com.aurora.store.compose.composition.ButtonStyle
+
+/**
+ * Room a text button keeps around its pill. Phone layouts space a text button by the padding
+ * inside it, which the pill fills, so without this it runs up to the edge beside it.
+ */
+internal val LocalTextButtonMargin = staticCompositionLocalOf { 12.dp }
 
 /** Draws Aurora's buttons the way Compose for TV draws its own: a pill that fills when focused. */
 object TvButtonHost : ButtonHost {
 
     @Composable
     override fun Button(
+        style: ButtonStyle,
         onClick: () -> Unit,
         modifier: Modifier,
         enabled: Boolean,
@@ -42,7 +53,11 @@ object TvButtonHost : ButtonHost {
         WithoutRipple {
             Button(
                 onClick = onClick,
-                modifier = modifier,
+                modifier = if (style == ButtonStyle.TEXT) {
+                    modifier.padding(horizontal = LocalTextButtonMargin.current)
+                } else {
+                    modifier
+                },
                 enabled = enabled,
                 shape = CircleShape,
                 colors = ButtonDefaults.buttonColors(

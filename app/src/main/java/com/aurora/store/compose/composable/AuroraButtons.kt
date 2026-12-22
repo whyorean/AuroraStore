@@ -20,6 +20,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import com.aurora.store.compose.composition.ButtonStyle
 import com.aurora.store.compose.composition.LocalButtonHost
 
 @Composable
@@ -32,7 +33,15 @@ fun AuroraButton(
 ) {
     val host = LocalButtonHost.current
     if (host != null) {
-        host.Button(onClick, modifier, enabled, Color.Unspecified, contentPadding, content)
+        host.Button(
+            ButtonStyle.FILLED,
+            onClick,
+            modifier,
+            enabled,
+            Color.Unspecified,
+            contentPadding,
+            content
+        )
         return
     }
     Button(
@@ -54,7 +63,15 @@ fun AuroraFilledTonalButton(
 ) {
     val host = LocalButtonHost.current
     if (host != null) {
-        host.Button(onClick, modifier, enabled, Color.Unspecified, contentPadding, content)
+        host.Button(
+            ButtonStyle.TONAL,
+            onClick,
+            modifier,
+            enabled,
+            Color.Unspecified,
+            contentPadding,
+            content
+        )
         return
     }
     FilledTonalButton(
@@ -76,7 +93,15 @@ fun AuroraOutlinedButton(
 ) {
     val host = LocalButtonHost.current
     if (host != null) {
-        host.Button(onClick, modifier, enabled, Color.Unspecified, contentPadding, content)
+        host.Button(
+            ButtonStyle.OUTLINED,
+            onClick,
+            modifier,
+            enabled,
+            Color.Unspecified,
+            contentPadding,
+            content
+        )
         return
     }
     OutlinedButton(
@@ -100,7 +125,15 @@ fun AuroraTextButton(
     val host = LocalButtonHost.current
     if (host != null) {
         val labelColor = colors?.contentColor ?: Color.Unspecified
-        host.Button(onClick, modifier, enabled, labelColor, contentPadding, content)
+        host.Button(
+            ButtonStyle.TEXT,
+            onClick,
+            modifier,
+            enabled,
+            labelColor,
+            contentPadding,
+            content
+        )
         return
     }
     TextButton(

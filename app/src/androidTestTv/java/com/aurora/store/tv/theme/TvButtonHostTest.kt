@@ -5,7 +5,10 @@
 
 package com.aurora.store.tv.theme
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.Icon
@@ -20,6 +23,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.unit.dp
 import com.aurora.store.R
@@ -129,5 +133,30 @@ class TvButtonHostTest {
             label[x, label.height / 2].near(colors.error, 0.1f)
         }
         assertTrue("no pixel of the error colour in the label", red)
+    }
+
+    @Test
+    fun textButtonAtTheEdgeKeepsAMargin() {
+        composeTestRule.setContent {
+            Theme {
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                    AuroraTextButton(onClick = {}, modifier = Modifier.testTag("edge")) {
+                        Text("Add account")
+                    }
+                }
+            }
+        }
+        composeTestRule.waitForIdle()
+
+        val pixels = composeTestRule.onRoot().captureToImage().toPixelMap()
+        val y = composeTestRule.onNodeWithTag("edge").fetchSemanticsNode().boundsInRoot.center.y
+            .toInt()
+        val background = pixels[0, y]
+        val pillEnd = (pixels.width - 1 downTo 0).first { x -> !pixels[x, y].near(background) }
+        val margin = with(composeTestRule.density) { 10.dp.toPx() }
+        assertTrue(
+            "pill ends ${pixels.width - 1 - pillEnd}px from the edge",
+            pixels.width - 1 - pillEnd >= margin
+        )
     }
 }
