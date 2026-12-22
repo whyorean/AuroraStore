@@ -6,6 +6,7 @@
 package com.aurora.store.tv.ui.home
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -28,6 +29,7 @@ import androidx.tv.material3.Button
 import androidx.tv.material3.NavigationDrawerItem
 import androidx.tv.material3.Text
 import com.aurora.store.tv.theme.Theme
+import com.aurora.store.tv.ui.commons.SectionTabs
 import org.junit.Rule
 import org.junit.Test
 
@@ -121,5 +123,36 @@ class ContentFocusTest {
         composeTestRule.waitForIdle()
 
         composeTestRule.onNodeWithTag("drawer").assertIsFocused()
+    }
+
+    @Test
+    fun clearingTheLastRowLeavesFocusOnTheOpenTab() {
+        setHome {
+            var rows by remember { mutableStateOf(true) }
+            Column {
+                SectionTabs(labels = listOf("Installed", "Downloads"), selected = 1, onSelect = {})
+                if (rows) {
+                    LazyColumn {
+                        item {
+                            Button(onClick = {
+                                rows = false
+                            }, modifier = Modifier.testTag("clear")) {
+                                Text("Clear")
+                            }
+                        }
+                    }
+                } else {
+                    Text("No downloads")
+                }
+            }
+        }
+        composeTestRule.onNodeWithTag("clear").requestFocus()
+        composeTestRule.waitForIdle()
+
+        composeTestRule.onNodeWithTag("clear").performKeyInput { pressKey(Key.DirectionCenter) }
+        composeTestRule.waitForIdle()
+
+        composeTestRule.onNodeWithTag("drawer").assertIsNotFocused()
+        composeTestRule.onNodeWithText("Downloads").assertIsFocused()
     }
 }
