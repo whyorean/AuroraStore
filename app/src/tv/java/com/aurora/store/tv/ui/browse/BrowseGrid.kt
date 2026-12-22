@@ -24,11 +24,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
-import androidx.paging.compose.itemKey
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.aurora.gplayapi.model.App
 import com.aurora.store.R
+import com.aurora.store.compose.composable.appKey
 import com.aurora.store.tv.ui.commons.AppCard
 
 /** A titled page of app cards, loading more as the remote reaches the end. */
@@ -38,7 +38,7 @@ fun BrowseGrid(title: String, apps: LazyPagingItems<App>, onAppClick: (String) -
         PageTitle(title)
         when {
             apps.itemCount > 0 -> CardGrid(dimensionResource(R.dimen.tv_app_card_width)) {
-                items(count = apps.itemCount, key = apps.itemKey { it.packageName }) { index ->
+                items(count = apps.itemCount, key = { index -> apps.appKey(index) }) { index ->
                     val app = apps[index] ?: return@items
                     AppCard(app = app, onClick = { onAppClick(app.packageName) })
                 }
@@ -72,7 +72,7 @@ fun CardGrid(minWidth: Dp, content: LazyGridScope.() -> Unit) {
 @Composable
 fun AppGrid(apps: List<App>, onAppClick: (String) -> Unit) {
     CardGrid(dimensionResource(R.dimen.tv_app_card_width)) {
-        items(items = apps, key = { it.packageName }) { app ->
+        items(items = gridApps(apps), key = { it.packageName }) { app ->
             AppCard(app = app, onClick = { onAppClick(app.packageName) })
         }
     }
@@ -104,3 +104,6 @@ fun CenteredProgress() {
         CircularProgressIndicator()
     }
 }
+
+/** Play can repeat an app in one list, and a repeated key crashes a lazy list. */
+internal fun gridApps(apps: List<App>): List<App> = apps.distinctBy { it.packageName }

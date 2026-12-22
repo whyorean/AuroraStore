@@ -29,6 +29,7 @@ import com.aurora.gplayapi.model.App
 import com.aurora.gplayapi.model.StreamBundle
 import com.aurora.gplayapi.model.StreamCluster
 import com.aurora.store.R
+import com.aurora.store.tv.ui.browse.gridApps
 import com.aurora.store.tv.ui.commons.AppCard
 
 @Composable
@@ -38,10 +39,7 @@ fun StreamRows(
     modifier: Modifier = Modifier,
     onSeeAll: ((StreamCluster) -> Unit)? = null
 ) {
-    // Drop untitled clusters, matching the phone StreamCarousel which only shows titled rows.
-    val clusters = streamBundle?.clusters
-        ?.filter { it.title.isNotBlank() }
-        .orEmpty()
+    val clusters = tvClusters(streamBundle)
     // Use contentPadding (not Modifier.padding) so a focused card's scaled-up edges grow into the
     // padding — which is inside the list's clip bounds — instead of being clipped at the edge or
     // drawn under the navigation drawer.
@@ -97,3 +95,10 @@ private fun SeeAllCard(onClick: () -> Unit) {
         }
     }
 }
+
+/** The rows to show for [bundle]: titled ones once each, with each app once, as on the phone. */
+internal fun tvClusters(bundle: StreamBundle?): List<StreamCluster> = bundle?.clusters
+    ?.filter { it.title.isNotBlank() }
+    ?.distinctBy { it.id }
+    ?.map { it.copy(apps = gridApps(it.apps)) }
+    .orEmpty()

@@ -37,11 +37,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
-import androidx.paging.compose.itemKey
 import androidx.tv.material3.Button
 import androidx.tv.material3.Text as TvText
+import com.aurora.gplayapi.model.App
 import com.aurora.store.R
+import com.aurora.store.compose.composable.appKey
 import com.aurora.store.tv.ui.commons.AppCard
 import com.aurora.store.viewmodel.search.SearchViewModel
 import kotlinx.coroutines.android.awaitFrame
@@ -125,28 +127,33 @@ fun SearchSection(
             }
         }
 
-        LazyVerticalGrid(
-            columns = GridCells.Adaptive(dimensionResource(R.dimen.tv_app_card_width)),
-            horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium)),
-            verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium)),
-            // contentPadding gives focused cards room to scale at the grid edges without clipping.
-            contentPadding = PaddingValues(
-                top = dimensionResource(R.dimen.spacing_large),
-                bottom = dimensionResource(R.dimen.spacing_medium)
-            ),
-            modifier = Modifier.fillMaxSize()
-        ) {
-            items(
-                count = results.itemCount,
-                key = results.itemKey { it.packageName }
-            ) { index ->
-                results[index]?.let { app ->
-                    AppCard(
-                        app = app,
-                        onClick = { onAppClick(app.packageName) },
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                }
+        SearchResults(results = results, onAppClick = onAppClick)
+    }
+}
+
+@Composable
+internal fun SearchResults(results: LazyPagingItems<App>, onAppClick: (String) -> Unit) {
+    LazyVerticalGrid(
+        columns = GridCells.Adaptive(dimensionResource(R.dimen.tv_app_card_width)),
+        horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium)),
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium)),
+        // contentPadding gives focused cards room to scale at the grid edges without clipping.
+        contentPadding = PaddingValues(
+            top = dimensionResource(R.dimen.spacing_large),
+            bottom = dimensionResource(R.dimen.spacing_medium)
+        ),
+        modifier = Modifier.fillMaxSize()
+    ) {
+        items(
+            count = results.itemCount,
+            key = { index -> results.appKey(index) }
+        ) { index ->
+            results[index]?.let { app ->
+                AppCard(
+                    app = app,
+                    onClick = { onAppClick(app.packageName) },
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
         }
     }
