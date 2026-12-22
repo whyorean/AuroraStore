@@ -39,13 +39,16 @@ class DetailsHeroTest {
         displayName = "Example Player",
         developerName = "Example Studio",
         shortDescription = "Plays everything",
+        versionName = "5.0",
+        versionCode = 5,
         coverArtwork = Artwork(url = "https://example.invalid/banner.png")
     )
 
     private fun setHero(
         app: App = this.app,
         onFavourite: () -> Unit = {},
-        onMore: () -> Unit = {}
+        onMore: () -> Unit = {},
+        onOpenSpoof: () -> Unit = {}
     ) {
         composeTestRule.setContent {
             Theme {
@@ -60,6 +63,7 @@ class DetailsHeroTest {
                     onUninstall = {},
                     onFavourite = onFavourite,
                     onMore = onMore,
+                    onOpenSpoof = onOpenSpoof,
                     mainActionFocus = FocusRequester()
                 )
             }
@@ -98,6 +102,38 @@ class DetailsHeroTest {
         setHero(onMore = { calls++ })
 
         button(R.string.title_more).pressCentre()
+
+        composeTestRule.runOnIdle { assertEquals(1, calls) }
+    }
+
+    @Test
+    fun appWithAVersionShowsIt() {
+        setHero()
+
+        composeTestRule.onNodeWithText(resources.getString(R.string.version, "5.0", 5L))
+            .assertIsDisplayed()
+        composeTestRule.onNodeWithText(resources.getString(R.string.toast_app_unavailable))
+            .assertDoesNotExist()
+    }
+
+    @Test
+    fun appWithNoVersionExplainsInsteadOfShowingVersionZero() {
+        setHero(app = app.copy(versionName = "", versionCode = 0))
+
+        composeTestRule.onNodeWithText(resources.getString(R.string.toast_app_unavailable))
+            .assertIsDisplayed()
+        composeTestRule.onNodeWithText("(0)", substring = true).assertDoesNotExist()
+    }
+
+    @Test
+    fun upFromMainActionReachesTheSpoofManager() {
+        var calls = 0
+        setHero(app = app.copy(versionName = "", versionCode = 0), onOpenSpoof = { calls++ })
+
+        button(R.string.action_install).performKeyInput { pressKey(Key.DirectionUp) }
+        composeTestRule.waitForIdle()
+        button(R.string.title_spoof_manager).assertIsFocused()
+        button(R.string.title_spoof_manager).performKeyInput { pressKey(Key.DirectionCenter) }
 
         composeTestRule.runOnIdle { assertEquals(1, calls) }
     }

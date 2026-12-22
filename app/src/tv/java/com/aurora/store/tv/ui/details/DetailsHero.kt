@@ -50,6 +50,8 @@ import coil3.request.crossfade
 import com.aurora.gplayapi.model.App
 import com.aurora.store.R
 import com.aurora.store.compose.composable.app.AnimatedAppIcon
+import com.aurora.store.compose.composable.offersNoVersion
+import com.aurora.store.compose.theme.warningColor
 import com.aurora.store.data.model.AppState
 import kotlinx.coroutines.android.awaitFrame
 
@@ -65,6 +67,7 @@ fun DetailsHero(
     onUninstall: () -> Unit,
     onFavourite: () -> Unit,
     onMore: (() -> Unit)?,
+    onOpenSpoof: () -> Unit,
     mainActionFocus: FocusRequester,
     modifier: Modifier = Modifier,
     collapsed: Boolean = false
@@ -170,11 +173,16 @@ fun DetailsHero(
                 )
             }
 
-            Text(
-                text = statusText(app.versionName, app.versionCode, state),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
+            val status = statusText(app.versionName, app.versionCode, state)
+            if (status != null) {
+                Text(
+                    text = status,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            } else {
+                NoVersionNotice(onOpenSpoof = onOpenSpoof)
+            }
 
             Row(
                 modifier = Modifier.padding(top = dimensionResource(R.dimen.spacing_small)),
@@ -276,8 +284,9 @@ private fun Banner(app: App, modifier: Modifier = Modifier) {
     }
 }
 
+/** Null when Play offers no version to show, which [NoVersionNotice] explains instead. */
 @Composable
-internal fun statusText(versionName: String, versionCode: Long, state: AppState): String =
+internal fun statusText(versionName: String, versionCode: Long, state: AppState): String? =
     when (state) {
         is AppState.Downloading -> "${state.progress.toInt()}%"
         is AppState.Installing -> stringResource(R.string.action_installing)
@@ -285,4 +294,38 @@ internal fun statusText(versionName: String, versionCode: Long, state: AppState)
         is AppState.Purchasing -> stringResource(R.string.preparing_to_download)
         is AppState.Verifying -> stringResource(R.string.verifying_downloads)
         else -> stringResource(R.string.version, versionName, versionCode)
+            .takeUnless { offersNoVersion(versionCode) }
     }
+
+@Composable
+private fun NoVersionNotice(onOpenSpoof: () -> Unit) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium))
+    ) {
+        Icon(
+            painter = painterResource(R.drawable.ic_disclaimer),
+            contentDescription = null,
+            tint = warningColor,
+            modifier = Modifier.size(24.dp)
+        )
+        Column(
+            verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
+        ) {
+            Text(
+                text = stringResource(R.string.toast_app_unavailable),
+                style = MaterialTheme.typography.titleMedium,
+                color = warningColor
+            )
+            Text(
+                text = stringResource(R.string.no_version_offered),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis
+            )
+            OutlinedButton(onClick = onOpenSpoof) {
+                Text(stringResource(R.string.title_spoof_manager))
+            }
+        }
+    }
+}

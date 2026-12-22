@@ -183,6 +183,7 @@ fun AppDetailsScreen(
                 } else {
                     null
                 },
+                onOpenSpoof = { onNavigateTo(Destination.Spoof) },
                 mainActionFocus = focusRequester,
                 collapsed = collapsed
             )
