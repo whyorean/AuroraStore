@@ -11,6 +11,7 @@ import com.aurora.gplayapi.engine.OkHttpEngine
 import com.aurora.gplayapi.net.HttpEngine
 import com.aurora.gplayapi.session.DefaultPlaySessions
 import com.aurora.gplayapi.session.PlaySessions
+import com.aurora.gplayapi.web.PlayFormFactor
 import com.aurora.gplayapi.web.WebPlayClient
 import com.aurora.store.BuildConfig
 import com.aurora.store.data.availability.CountryLookup
@@ -103,6 +104,20 @@ object PlayClientModule {
             locale = { spoofProvider.locale },
             formFactor = { BuildConfig.PLAY_FORM_FACTOR }
         )
+
+    /** Play's TV store has nothing on a category's own page, so category pages ask for the phone store. */
+    @PhoneStore
+    @Singleton
+    @Provides
+    fun providesPhoneStoreWebPlayClient(
+        webPlayClient: WebPlayClient,
+        engine: HttpEngine,
+        spoofProvider: SpoofProvider
+    ): WebPlayClient = if (BuildConfig.PLAY_FORM_FACTOR == PlayFormFactor.PHONE) {
+        webPlayClient
+    } else {
+        WebPlayClient(engine, locale = { spoofProvider.locale })
+    }
 
     /**
      * The user's own region first; then the US, which lists the most apps, so an app this

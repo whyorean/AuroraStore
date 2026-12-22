@@ -14,6 +14,7 @@ import com.aurora.gplayapi.model.StreamBundle
 import com.aurora.gplayapi.model.StreamCluster
 import com.aurora.gplayapi.web.WebPlayClient
 import com.aurora.store.data.model.ViewState
+import com.aurora.store.module.PhoneStore
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -29,7 +30,7 @@ private const val TAG = "CategoryStreamViewModel"
 @HiltViewModel(assistedFactory = CategoryStreamViewModel.Factory::class)
 class CategoryStreamViewModel @AssistedInject constructor(
     @Assisted val browseUrl: String,
-    private val webPlayClient: WebPlayClient
+    @param:PhoneStore private val webPlayClient: WebPlayClient
 ) : ViewModel() {
 
     @AssistedFactory
