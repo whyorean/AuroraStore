@@ -25,7 +25,10 @@ import androidx.tv.material3.Text
 import com.aurora.store.R
 import com.aurora.store.compose.composable.app.AnimatedAppIcon
 
-/** A list row for an app: icon, name and [lines], opening it on click, with one [action]. */
+/**
+ * A list row for an app: icon, name and [lines], opening it on click, with one [action].
+ * [rowModifier] goes on the part that opens the app.
+ */
 @Composable
 fun AppListRow(
     iconUrl: String,
@@ -33,6 +36,7 @@ fun AppListRow(
     lines: List<String>,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    rowModifier: Modifier = Modifier,
     inProgress: Boolean = false,
     progress: Float = 0f,
     action: @Composable () -> Unit = {}
@@ -44,7 +48,7 @@ fun AppListRow(
     ) {
         OutlinedRow(
             onClick = onClick,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f).then(rowModifier)
         ) {
             Row(
                 modifier = Modifier

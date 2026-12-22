@@ -6,6 +6,8 @@
 package com.aurora.store.tv.ui
 
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -41,6 +43,9 @@ import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.tv.theme.Theme
 import com.aurora.store.tv.ui.browse.AppGrid
 import com.aurora.store.tv.ui.browse.BrowseGrid
+import com.aurora.store.tv.ui.commons.AppListRow
+import com.aurora.store.tv.ui.commons.rememberFocusMemory
+import com.aurora.store.tv.ui.commons.remembersFocus
 import com.aurora.store.tv.ui.home.HomeDrawer
 import com.aurora.store.tv.ui.home.SearchResults
 import com.aurora.store.tv.ui.home.StoreTabs
@@ -205,6 +210,33 @@ class FocusReturnTest {
 
         val (opened, focusedAfter) = openAndComeBack()
 
+        assertEquals(opened, focusedAfter)
+    }
+
+    @Test
+    fun comingBackToAListFocusesTheRowThatWasOpened() {
+        setPage {
+            val focus = rememberFocusMemory()
+            LazyColumn {
+                items(items = (1..30).toList(), key = { it }) { n ->
+                    AppListRow(
+                        iconUrl = "",
+                        title = "Row$n",
+                        lines = emptyList(),
+                        onClick = { onDetails = true },
+                        rowModifier = Modifier.remembersFocus(focus, "$n")
+                    ) {
+                        Button(onClick = {}) { Text("Update") }
+                    }
+                }
+            }
+        }
+        composeTestRule.onNodeWithText("Row1").requestFocus()
+        press(Key.DirectionDown, times = 9)
+
+        val (opened, focusedAfter) = openAndComeBack()
+
+        assertTrue(opened, opened.startsWith("Row10"))
         assertEquals(opened, focusedAfter)
     }
 }

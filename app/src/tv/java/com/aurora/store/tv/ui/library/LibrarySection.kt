@@ -41,6 +41,8 @@ import com.aurora.store.data.room.download.Download
 import com.aurora.store.tv.navigation.LibraryTab
 import com.aurora.store.tv.ui.commons.AppListRow
 import com.aurora.store.tv.ui.commons.SectionTabs
+import com.aurora.store.tv.ui.commons.rememberFocusMemory
+import com.aurora.store.tv.ui.commons.remembersFocus
 import com.aurora.store.viewmodel.all.FavouriteViewModel
 import com.aurora.store.viewmodel.all.InstalledViewModel
 import com.aurora.store.viewmodel.downloads.DownloadRow
@@ -93,6 +95,7 @@ private fun InstalledTab(
     viewModel: InstalledViewModel = hiltViewModel()
 ) {
     val apps = viewModel.apps.collectAsLazyPagingItems()
+    val focus = rememberFocusMemory()
     PagedList(items = apps, emptyText = R.string.no_apps_available) {
         items(count = apps.itemCount, key = apps.itemKey { it.packageName }) { index ->
             val app = apps[index] ?: return@items
@@ -100,7 +103,8 @@ private fun InstalledTab(
                 iconUrl = app.iconArtwork.url,
                 title = app.displayName,
                 lines = listOf(app.developerName, app.versionName),
-                onClick = { onAppClick(app.packageName) }
+                onClick = { onAppClick(app.packageName) },
+                rowModifier = Modifier.remembersFocus(focus, app.packageName)
             )
         }
     }
@@ -112,6 +116,7 @@ private fun DownloadsTab(
     viewModel: DownloadsViewModel = hiltViewModel()
 ) {
     val rows = viewModel.downloads.collectAsLazyPagingItems()
+    val focus = rememberFocusMemory()
     PagedList(items = rows, emptyText = R.string.download_none) {
         items(count = rows.itemCount, key = rows.itemKey { it.key }) { index ->
             when (val row = rows[index]) {
@@ -124,7 +129,8 @@ private fun DownloadsTab(
                 is DownloadRow.Item -> DownloadItem(
                     download = row.download,
                     onClick = { onAppClick(row.download.packageName) },
-                    viewModel = viewModel
+                    viewModel = viewModel,
+                    rowModifier = Modifier.remembersFocus(focus, row.key)
                 )
 
                 null -> Unit
@@ -134,7 +140,12 @@ private fun DownloadsTab(
 }
 
 @Composable
-private fun DownloadItem(download: Download, onClick: () -> Unit, viewModel: DownloadsViewModel) {
+private fun DownloadItem(
+    download: Download,
+    onClick: () -> Unit,
+    viewModel: DownloadsViewModel,
+    rowModifier: Modifier = Modifier
+) {
     val status = stringResource(download.status.localized)
     AppListRow(
         iconUrl = download.iconURL,
@@ -147,6 +158,7 @@ private fun DownloadItem(download: Download, onClick: () -> Unit, viewModel: Dow
             }
         ),
         onClick = onClick,
+        rowModifier = rowModifier,
         inProgress = download.status in DownloadStatus.running,
         progress = download.progress.toFloat()
     ) {
@@ -191,6 +203,7 @@ private fun FavouritesTab(
     viewModel: FavouriteViewModel = hiltViewModel()
 ) {
     val favourites = viewModel.favourites.collectAsLazyPagingItems()
+    val focus = rememberFocusMemory()
     PagedList(items = favourites, emptyText = R.string.details_no_favourites) {
         items(count = favourites.itemCount, key = favourites.itemKey { it.packageName }) { index ->
             val favourite = favourites[index] ?: return@items
@@ -198,7 +211,8 @@ private fun FavouritesTab(
                 iconUrl = favourite.iconURL,
                 title = favourite.displayName,
                 lines = listOf(favourite.packageName),
-                onClick = { onAppClick(favourite.packageName) }
+                onClick = { onAppClick(favourite.packageName) },
+                rowModifier = Modifier.remembersFocus(focus, favourite.packageName)
             ) {
                 OutlinedButton(onClick = { viewModel.removeFavourite(favourite.packageName) }) {
                     Text(stringResource(R.string.action_unfavourite))

@@ -37,6 +37,8 @@ import com.aurora.store.data.room.download.Download
 import com.aurora.store.data.room.update.Update
 import com.aurora.store.tv.ui.browse.CenteredProgress
 import com.aurora.store.tv.ui.commons.AppListRow
+import com.aurora.store.tv.ui.commons.rememberFocusMemory
+import com.aurora.store.tv.ui.commons.remembersFocus
 import com.aurora.store.viewmodel.all.UpdatesViewModel
 
 @Composable
@@ -88,6 +90,7 @@ fun UpdatesSection(
             val entries = updateMap.entries.toList()
             val anyActive = entries.any { it.value.isActive() }
             val packageNames = entries.map { it.key.packageName }
+            val focus = rememberFocusMemory()
 
             LazyColumn(
                 modifier = modifier.fillMaxSize(),
@@ -141,7 +144,11 @@ fun UpdatesSection(
                             download = entry.value,
                             onClick = { onAppClick(entry.key.packageName) },
                             onUpdate = { viewModel.download(entry.key) },
-                            onCancel = { viewModel.cancelDownload(entry.key.packageName) }
+                            onCancel = { viewModel.cancelDownload(entry.key.packageName) },
+                            rowModifier = Modifier.remembersFocus(
+                                focus,
+                                "update-${entry.key.packageName}"
+                            )
                         )
                     }
                 }
@@ -162,7 +169,11 @@ fun UpdatesSection(
                             download = null,
                             onClick = { onAppClick(update.packageName) },
                             onUpdate = { viewModel.unignore(update.packageName) },
-                            updateLabel = R.string.action_unignore
+                            updateLabel = R.string.action_unignore,
+                            rowModifier = Modifier.remembersFocus(
+                                focus,
+                                "ignored-${update.packageName}"
+                            )
                         )
                     }
                 }
@@ -178,7 +189,8 @@ private fun UpdateItem(
     onClick: () -> Unit,
     onUpdate: () -> Unit,
     onCancel: () -> Unit = {},
-    updateLabel: Int = R.string.action_update
+    updateLabel: Int = R.string.action_update,
+    rowModifier: Modifier = Modifier
 ) {
     // Only INSTALLING shows as "Installing"; a downloaded-but-not-installed (finished) app falls
     // back to the update action, matching the phone AppUpdateItem.
@@ -195,6 +207,7 @@ private fun UpdateItem(
         title = update.displayName,
         lines = listOf(update.developerName, statusLine(update, download)),
         onClick = onClick,
+        rowModifier = rowModifier,
         inProgress = inProgress,
         progress = progress
     ) {
