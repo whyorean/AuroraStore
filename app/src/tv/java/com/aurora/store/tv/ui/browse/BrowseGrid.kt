@@ -32,17 +32,24 @@ import com.aurora.gplayapi.model.App
 import com.aurora.store.R
 import com.aurora.store.compose.composable.appKey
 import com.aurora.store.tv.ui.commons.AppCard
+import com.aurora.store.tv.ui.commons.rememberFocusMemory
+import com.aurora.store.tv.ui.commons.remembersFocus
 
 /** A titled page of app cards, loading more as the remote reaches the end. */
 @Composable
 fun BrowseGrid(title: String, apps: LazyPagingItems<App>, onAppClick: (String) -> Unit) {
+    val focus = rememberFocusMemory()
     Column(modifier = Modifier.fillMaxSize()) {
         PageTitle(title)
         when {
             apps.itemCount > 0 -> CardGrid(dimensionResource(R.dimen.tv_app_card_width)) {
                 items(count = apps.itemCount, key = { index -> apps.appKey(index) }) { index ->
                     val app = apps[index] ?: return@items
-                    AppCard(app = app, onClick = { onAppClick(app.packageName) })
+                    AppCard(
+                        app = app,
+                        onClick = { onAppClick(app.packageName) },
+                        modifier = Modifier.remembersFocus(focus, apps.appKey(index).toString())
+                    )
                 }
             }
 
@@ -73,9 +80,14 @@ fun CardGrid(minWidth: Dp, content: LazyGridScope.() -> Unit) {
 
 @Composable
 fun AppGrid(apps: List<App>, onAppClick: (String) -> Unit) {
+    val focus = rememberFocusMemory()
     CardGrid(dimensionResource(R.dimen.tv_app_card_width)) {
         items(items = gridApps(apps), key = { it.packageName }) { app ->
-            AppCard(app = app, onClick = { onAppClick(app.packageName) })
+            AppCard(
+                app = app,
+                onClick = { onAppClick(app.packageName) },
+                modifier = Modifier.remembersFocus(focus, app.packageName)
+            )
         }
     }
 }

@@ -45,6 +45,8 @@ import com.aurora.gplayapi.model.App
 import com.aurora.store.R
 import com.aurora.store.compose.composable.appKey
 import com.aurora.store.tv.ui.commons.AppCard
+import com.aurora.store.tv.ui.commons.rememberFocusMemory
+import com.aurora.store.tv.ui.commons.remembersFocus
 import com.aurora.store.viewmodel.search.SearchViewModel
 import kotlinx.coroutines.android.awaitFrame
 import kotlinx.coroutines.flow.collectLatest
@@ -133,6 +135,7 @@ fun SearchSection(
 
 @Composable
 internal fun SearchResults(results: LazyPagingItems<App>, onAppClick: (String) -> Unit) {
+    val focus = rememberFocusMemory()
     LazyVerticalGrid(
         columns = GridCells.Adaptive(dimensionResource(R.dimen.tv_app_card_width)),
         horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium)),
@@ -152,7 +155,9 @@ internal fun SearchResults(results: LazyPagingItems<App>, onAppClick: (String) -
                 AppCard(
                     app = app,
                     onClick = { onAppClick(app.packageName) },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .remembersFocus(focus, results.appKey(index).toString())
                 )
             }
         }

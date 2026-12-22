@@ -49,6 +49,8 @@ import com.aurora.store.tv.ui.browse.CardGrid
 import com.aurora.store.tv.ui.browse.CenteredProgress
 import com.aurora.store.tv.ui.browse.CenteredText
 import com.aurora.store.tv.ui.commons.SectionTabs
+import com.aurora.store.tv.ui.commons.rememberFocusMemory
+import com.aurora.store.tv.ui.commons.remembersFocus
 import com.aurora.store.viewmodel.category.CategoryViewModel
 import com.aurora.store.viewmodel.topchart.ChartKey
 import com.aurora.store.viewmodel.topchart.TopChartViewModel
@@ -140,17 +142,24 @@ private fun Categories(
     when {
         state is ViewState.Error -> ErrorPlaceholder(onRetry = { viewModel.getCategoryList(type) })
         categories.isNullOrEmpty() -> CenteredProgress()
-        else -> CardGrid(minWidth = 280.dp) {
-            items(items = categories, key = { it.title }) { category ->
-                CategoryTile(category = category, onClick = { onCategoryClick(category) })
+        else -> {
+            val focus = rememberFocusMemory()
+            CardGrid(minWidth = 280.dp) {
+                items(items = categories, key = { it.title }) { category ->
+                    CategoryTile(
+                        category = category,
+                        onClick = { onCategoryClick(category) },
+                        modifier = Modifier.remembersFocus(focus, category.title)
+                    )
+                }
             }
         }
     }
 }
 
 @Composable
-private fun CategoryTile(category: Category, onClick: () -> Unit) {
-    Card(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
+private fun CategoryTile(category: Category, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Card(onClick = onClick, modifier = modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()

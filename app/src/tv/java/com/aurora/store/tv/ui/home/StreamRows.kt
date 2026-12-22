@@ -31,6 +31,8 @@ import com.aurora.gplayapi.model.StreamCluster
 import com.aurora.store.R
 import com.aurora.store.tv.ui.browse.gridApps
 import com.aurora.store.tv.ui.commons.AppCard
+import com.aurora.store.tv.ui.commons.rememberFocusMemory
+import com.aurora.store.tv.ui.commons.remembersFocus
 
 @Composable
 fun StreamRows(
@@ -40,6 +42,7 @@ fun StreamRows(
     onSeeAll: ((StreamCluster) -> Unit)? = null
 ) {
     val clusters = tvClusters(streamBundle)
+    val focus = rememberFocusMemory()
     // Use contentPadding (not Modifier.padding) so a focused card's scaled-up edges grow into the
     // padding — which is inside the list's clip bounds — instead of being clipped at the edge or
     // drawn under the navigation drawer.
@@ -65,10 +68,22 @@ fun StreamRows(
                 )
             ) {
                 items(items = cluster.apps, key = { it.packageName }) { app ->
-                    AppCard(app = app, onClick = { onAppClick(app) })
+                    AppCard(
+                        app = app,
+                        onClick = { onAppClick(app) },
+                        modifier = Modifier.remembersFocus(
+                            focus,
+                            "${cluster.id}/${app.packageName}"
+                        )
+                    )
                 }
                 if (onSeeAll != null && cluster.browseUrl.isNotBlank()) {
-                    item(key = "see_all") { SeeAllCard(onClick = { onSeeAll(cluster) }) }
+                    item(key = "see_all") {
+                        SeeAllCard(
+                            onClick = { onSeeAll(cluster) },
+                            modifier = Modifier.remembersFocus(focus, "${cluster.id}/see_all")
+                        )
+                    }
                 }
             }
         }
@@ -76,10 +91,10 @@ fun StreamRows(
 }
 
 @Composable
-private fun SeeAllCard(onClick: () -> Unit) {
+private fun SeeAllCard(onClick: () -> Unit, modifier: Modifier = Modifier) {
     Card(
         onClick = onClick,
-        modifier = Modifier.width(dimensionResource(R.dimen.tv_app_card_width))
+        modifier = modifier.width(dimensionResource(R.dimen.tv_app_card_width))
     ) {
         Box(
             modifier = Modifier
