@@ -5,17 +5,70 @@
 
 package com.aurora.store.tv.ui.browse
 
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.pressKey
+import androidx.paging.Pager
+import androidx.paging.PagingConfig
 import androidx.paging.PagingData
+import androidx.paging.PagingSource
+import androidx.paging.PagingState
 import androidx.paging.compose.collectAsLazyPagingItems
 import com.aurora.gplayapi.model.App
 import com.aurora.store.IsolatedTest
+import com.aurora.store.tv.theme.Theme
+import java.io.IOException
 import kotlinx.coroutines.flow.flowOf
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
+@OptIn(ExperimentalTestApi::class)
 class BrowseGridTest : IsolatedTest() {
+
+    @Test
+    fun aFailedLoadFocusesRetryWhichLoadsAgain() {
+        var attempts = 0
+        val pager = Pager(PagingConfig(pageSize = 20)) {
+            object : PagingSource<Int, App>() {
+                override fun getRefreshKey(state: PagingState<Int, App>): Int? = null
+
+                override suspend fun load(params: LoadParams<Int>): LoadResult<Int, App> =
+                    if (attempts++ == 0) {
+                        LoadResult.Error(IOException("offline"))
+                    } else {
+                        LoadResult.Page(
+                            listOf(App(packageName = "org.videolan.vlc", displayName = "VLC")),
+                            prevKey = null,
+                            nextKey = null
+                        )
+                    }
+            }
+        }
+        composeTestRule.setContent {
+            Theme {
+                BrowseGrid(
+                    title = "Players",
+                    apps = pager.flow.collectAsLazyPagingItems(),
+                    onAppClick = {}
+                )
+            }
+        }
+        composeTestRule.waitForIdle()
+
+        composeTestRule.onNode(isFocused())
+            .assert(hasText("Retry"))
+            .performKeyInput { pressKey(Key.DirectionCenter) }
+
+        composeTestRule.waitUntil(5_000) {
+            composeTestRule.onAllNodesWithText("VLC").fetchSemanticsNodes().isNotEmpty()
+        }
+    }
 
     @Test
     fun anAppPlayRepeatsAcrossPagesStillShows() {

@@ -89,10 +89,14 @@ class NotOnPlayPageTest {
     }
 
     @Test
-    fun unlistedAppHasNothingToRetry() {
-        setPage(CountryAvailability.NotListed)
+    fun unlistedAppOffersRetry() {
+        var retried = false
+        setPage(CountryAvailability.NotListed) { retried = true }
 
         composeTestRule.onNodeWithText("Google Play has no page for this app").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Retry").assertDoesNotExist()
+        composeTestRule.onNode(isFocused()).assert(hasText("Retry"))
+        pressOnFocused(Key.DirectionCenter)
+
+        assertThat(retried).isTrue()
     }
 }

@@ -32,8 +32,13 @@ private class FirstFocusOnTvNode :
     override fun onAttach() {
         if (!PackageUtil.isTv(currentValueOf(LocalContext))) return
         coroutineScope.launch {
-            awaitFrame()
-            requestFocus()
+            // A page shown at once isn't laid out by the first frame, which refuses the request
+            repeat(MAX_FRAMES) {
+                awaitFrame()
+                if (requestFocus()) return@launch
+            }
         }
     }
 }
+
+private const val MAX_FRAMES = 10

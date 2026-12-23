@@ -6,6 +6,9 @@
 package com.aurora.store.tv.ui.browse
 
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -22,6 +25,7 @@ import com.google.common.truth.Truth.assertThat
 import org.junit.Rule
 import org.junit.Test
 
+@OptIn(ExperimentalTestApi::class)
 class RowsPageTest {
 
     @get:Rule
@@ -60,5 +64,29 @@ class RowsPageTest {
         }
 
         composeTestRule.runOnIdle { assertThat(asked).isAtLeast(1) }
+    }
+
+    @Test
+    fun anErrorFocusesRetry() {
+        var retried = false
+        composeTestRule.setContent {
+            Theme {
+                RowsPage(
+                    title = "Example Studio",
+                    state = ViewState.Error("offline"),
+                    bundle = null,
+                    onRetry = { retried = true },
+                    onLoadMore = {},
+                    onNavigateTo = {}
+                )
+            }
+        }
+        composeTestRule.waitForIdle()
+
+        composeTestRule.onNode(isFocused())
+            .assert(hasText("Retry"))
+            .performKeyInput { pressKey(Key.DirectionCenter) }
+
+        composeTestRule.runOnIdle { assertThat(retried).isTrue() }
     }
 }

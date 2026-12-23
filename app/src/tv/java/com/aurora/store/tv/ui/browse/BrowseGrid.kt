@@ -32,7 +32,9 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.aurora.gplayapi.model.App
 import com.aurora.store.R
+import com.aurora.store.compose.composable.ErrorPlaceholder
 import com.aurora.store.compose.composable.appKey
+import com.aurora.store.compose.composable.firstFocusOnTv
 import com.aurora.store.tv.ui.commons.AppCard
 import com.aurora.store.tv.ui.commons.rememberFocusMemory
 import com.aurora.store.tv.ui.commons.remembersFocus
@@ -63,8 +65,10 @@ fun BrowseGrid(title: String, apps: LazyPagingItems<App>, onAppClick: (String) -
                 stringResource(R.string.no_apps_available)
             )
 
-            apps.loadState.refresh is LoadState.Error -> CenteredText(
-                stringResource(R.string.paging_load_more_failed)
+            apps.loadState.refresh is LoadState.Error -> ErrorPlaceholder(
+                modifier = Modifier.firstFocusOnTv(),
+                error = (apps.loadState.refresh as LoadState.Error).error,
+                onRetry = apps::retry
             )
 
             else -> CenteredProgress()

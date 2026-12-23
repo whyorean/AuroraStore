@@ -184,7 +184,7 @@ private fun Verdict(
             }
         }
     }
-    if (availability == CountryAvailability.Failed) {
+    if (!inCountry) {
         AuroraButton(onClick = onRetry, modifier = Modifier.focusRequester(retryFocus)) {
             Text(stringResource(R.string.action_retry))
         }

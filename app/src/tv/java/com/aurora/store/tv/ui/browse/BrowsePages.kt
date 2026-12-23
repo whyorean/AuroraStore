@@ -21,6 +21,7 @@ import com.aurora.gplayapi.model.StreamBundle
 import com.aurora.gplayapi.model.StreamCluster
 import com.aurora.store.R
 import com.aurora.store.compose.composable.ErrorPlaceholder
+import com.aurora.store.compose.composable.firstFocusOnTv
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.data.model.ViewState
 import com.aurora.store.tv.ui.home.StreamRows
@@ -140,7 +141,10 @@ internal fun RowsPage(
     Column(modifier = Modifier.fillMaxSize()) {
         PageTitle(title)
         when {
-            state is ViewState.Error -> ErrorPlaceholder(onRetry = onRetry)
+            state is ViewState.Error -> ErrorPlaceholder(
+                modifier = Modifier.firstFocusOnTv(),
+                onRetry = onRetry
+            )
             bundle == null -> CenteredProgress()
             bundle.clusters.none { it.apps.isNotEmpty() } -> CenteredText(
                 stringResource(R.string.no_apps_available)
