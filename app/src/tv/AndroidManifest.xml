@@ -20,24 +20,19 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
+                <category android:name="android.intent.category.APP_MARKET" />
+                <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.LAUNCHER" />
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity>
 
-        <!--
-            Remove ComposeActivity's launcher intent-filter for the TV flavor so MainActivity
-            is the sole launcher. The filter below MUST match the launcher <intent-filter> in
-            app/src/main/AndroidManifest.xml exactly (same action + all categories) — the
-            manifest merger matches nodes by full content and tools:node="remove" silently
-            no-ops if it drifts. If you change ComposeActivity's launcher filter in main, update
-            this too. After building, confirm the merged tvDebug manifest shows MainActivity as
-            the only non-LeakCanary leanback launcher and that ComposeActivity carries no
-            launcher category.
-        -->
+        <!-- The merger drops only a filter identical to main's: keep the two in step -->
         <activity
             android:name=".ComposeActivity"
-            tools:node="merge">
+            android:exported="false"
+            tools:node="merge"
+            tools:replace="android:exported">
             <intent-filter tools:node="remove">
                 <action android:name="android.intent.action.MAIN" />
 
