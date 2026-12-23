@@ -42,7 +42,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.Constants.URL_DISCLAIMER
 import com.aurora.Constants.URL_LICENSE
 import com.aurora.Constants.URL_TOS
-import com.aurora.extensions.browse
 import com.aurora.store.BuildConfig
 import com.aurora.store.R
 import com.aurora.store.compose.composable.AccountListItem
@@ -60,6 +59,7 @@ import com.aurora.store.compose.composable.TooltipIconButton
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.bottomOnly
 import com.aurora.store.compose.composable.exceptBottom
+import com.aurora.store.compose.composable.rememberLinkOpener
 import com.aurora.store.compose.composition.LocalMessenger
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.preview.ThemePreviewProvider
@@ -398,7 +398,7 @@ private fun SectionLabel(text: String) {
 
 @Composable
 private fun OverflowMenu(onRefreshAll: () -> Unit) {
-    val context = LocalContext.current
+    val openLink = rememberLinkOpener()
     var expanded by remember { mutableStateOf(false) }
     val links = mapOf(
         R.string.menu_terms to URL_TOS,
@@ -422,11 +422,12 @@ private fun OverflowMenu(onRefreshAll: () -> Unit) {
             )
             HorizontalDivider()
             links.forEach { (label, url) ->
+                val title = stringResource(label)
                 DropdownMenuItem(
-                    text = { Text(text = stringResource(label)) },
+                    text = { Text(text = title) },
                     onClick = {
                         expanded = false
-                        context.browse(url)
+                        openLink(url, title)
                     }
                 )
             }

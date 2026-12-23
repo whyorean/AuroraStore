@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -18,7 +17,6 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewWrapper
-import com.aurora.extensions.browse
 import com.aurora.gplayapi.model.App
 import com.aurora.gplayapi.model.DataSafetyEntry
 import com.aurora.gplayapi.model.DataSafetyEntryType
@@ -27,6 +25,7 @@ import com.aurora.store.R
 import com.aurora.store.compose.composable.ExternalLinkIcon
 import com.aurora.store.compose.composable.Info
 import com.aurora.store.compose.composable.SectionHeader
+import com.aurora.store.compose.composable.rememberLinkOpener
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
 
@@ -38,7 +37,7 @@ import com.aurora.store.compose.preview.ThemePreviewProvider
  */
 @Composable
 fun DataSafety(report: DataSafetyReport, privacyPolicyUrl: String) {
-    val context = LocalContext.current
+    val openLink = rememberLinkOpener()
     val policyUrl = privacyPolicyUrl.ifBlank { report.privacyUrl }
     val shared = report.sectionFor(DataSafetyEntryType.DATA_SHARED)
     val collected = report.sectionFor(DataSafetyEntryType.DATA_COLLECTED)
@@ -61,14 +60,15 @@ fun DataSafety(report: DataSafetyReport, privacyPolicyUrl: String) {
     }
 
     if (policyUrl.isNotBlank()) {
+        val policyTitle = stringResource(R.string.privacy_policy_title)
         Info(
             painter = painterResource(R.drawable.ic_privacy),
-            title = AnnotatedString(stringResource(R.string.privacy_policy_title)),
+            title = AnnotatedString(policyTitle),
             description = AnnotatedString(text = policyUrl),
             descriptionColor = MaterialTheme.colorScheme.primary,
             trailing = { ExternalLinkIcon() },
             onClickLabel = stringResource(R.string.action_open),
-            onClick = { context.browse(policyUrl) }
+            onClick = { openLink(policyUrl, policyTitle) }
         )
     }
 }

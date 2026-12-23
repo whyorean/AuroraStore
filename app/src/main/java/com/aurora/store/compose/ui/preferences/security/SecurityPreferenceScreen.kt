@@ -39,7 +39,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.aurora.Constants.URL_POLICY
-import com.aurora.extensions.browse
 import com.aurora.store.R
 import com.aurora.store.compose.composable.AuroraAlertDialog
 import com.aurora.store.compose.composable.AuroraTextButton
@@ -48,6 +47,7 @@ import com.aurora.store.compose.composable.InfoEntry
 import com.aurora.store.compose.composable.PreferenceHeader
 import com.aurora.store.compose.composable.SwitchListItem
 import com.aurora.store.compose.composable.TopAppBar
+import com.aurora.store.compose.composable.rememberLinkOpener
 import com.aurora.store.compose.composition.LocalMessenger
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.compose.ui.commons.ForceRestartDialog
@@ -93,6 +93,7 @@ private fun ScreenContent(
     onDeleteProxyUrl: () -> Unit = {}
 ) {
     val context = LocalContext.current
+    val openLink = rememberLinkOpener()
     val resources = LocalResources.current
     val messenger = LocalMessenger.current
     var appLockEnabled by remember {
@@ -266,9 +267,10 @@ private fun ScreenContent(
                 )
             }
             item {
+                val policyTitle = stringResource(R.string.privacy_policy_title)
                 ListItem(
-                    modifier = Modifier.clickable { context.browse(URL_POLICY) },
-                    headlineContent = { Text(stringResource(R.string.privacy_policy_title)) },
+                    modifier = Modifier.clickable { openLink(URL_POLICY, policyTitle) },
+                    headlineContent = { Text(policyTitle) },
                     supportingContent = { Text(stringResource(R.string.privacy_policy_subtitle)) }
                 )
             }

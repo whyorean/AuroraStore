@@ -38,7 +38,6 @@ import com.aurora.Constants.URL_DISCLAIMER
 import com.aurora.Constants.URL_LICENSE
 import com.aurora.Constants.URL_POLICY
 import com.aurora.Constants.URL_TOS
-import com.aurora.extensions.browse
 import com.aurora.extensions.copyToClipBoard
 import com.aurora.extensions.viewExternal
 import com.aurora.store.BuildConfig.VERSION_CODE
@@ -48,6 +47,7 @@ import com.aurora.store.compose.composable.LinkListItem
 import com.aurora.store.compose.composable.PreferenceHeader
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.collapsingBar
+import com.aurora.store.compose.composable.rememberLinkOpener
 import com.aurora.store.compose.composable.rememberShortWindowBarBehavior
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.data.model.Link
@@ -78,6 +78,7 @@ fun AboutScreen() {
 @Composable
 private fun ScreenContent() {
     val context = LocalContext.current
+    val openLink = rememberLinkOpener()
 
     val community = listOf(
         Link(
@@ -226,7 +227,7 @@ private fun ScreenContent() {
 
     fun open(link: Link) {
         when {
-            link.url.startsWith("http") -> context.browse(link.url)
+            link.url.startsWith("http") -> openLink(link.url, link.title)
             // upi:// opens a payment app; if none is installed (or for crypto
             // addresses, which have no handler) copy the value to the clipboard.
             link.url.startsWith("upi") && context.viewExternal(link.url) -> Unit
