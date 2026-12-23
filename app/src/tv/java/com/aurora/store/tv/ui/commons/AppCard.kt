@@ -51,8 +51,6 @@ fun AppCard(app: App, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val hasBanner = app.coverArtwork.url.isNotBlank()
     var focused by remember { mutableStateOf(false) }
 
-    // Apply the default width first so a caller-supplied modifier can still override it. Raise the
-    // focused card above its neighbours so its scaled-up state draws over them instead of under.
     Card(
         onClick = onClick,
         modifier = Modifier
@@ -81,7 +79,6 @@ fun AppCard(app: App, onClick: () -> Unit, modifier: Modifier = Modifier) {
                 )
             }
 
-            // Scrim so the overlaid icon/name/developer stay readable over any banner.
             Box(
                 modifier = Modifier
                     .matchParentSize()

@@ -48,7 +48,6 @@ fun UpdatesSection(
     viewModel: UpdatesViewModel = hiltViewModel(),
     modifier: Modifier = Modifier
 ) {
-    // null until the first check; TV lists every installable update in one section
     val groups by viewModel.groups.collectAsStateWithLifecycle()
     val updates = groups?.let { it.self + it.main + it.approval }
     val downloads by viewModel.downloadsList.collectAsStateWithLifecycle()
@@ -57,8 +56,6 @@ fun UpdatesSection(
     LaunchedEffect(Unit) { viewModel.fetchUpdates() }
     StorageWarnings(viewModel.storageWarning)
 
-    // Pair each update with its in-flight download (matched on package + versionCode) so each row
-    // can reflect live progress/state, mirroring the phone UpdatesScreen.
     val updateMap = remember(updates, downloads) {
         updates?.associateWith { update ->
             downloads.find {
@@ -194,8 +191,7 @@ private fun UpdateItem(
     updateLabel: Int = R.string.action_update,
     rowModifier: Modifier = Modifier
 ) {
-    // Only INSTALLING shows as "Installing"; a downloaded-but-not-installed (finished) app falls
-    // back to the update action, matching the phone AppUpdateItem.
+    // A finished download that isn't installed offers the update again, as on the phone
     val inProgress = download != null && !download.isFinished
     val installing = download?.status == DownloadStatus.INSTALLING
     val progress = if (download?.status == DownloadStatus.DOWNLOADING) {

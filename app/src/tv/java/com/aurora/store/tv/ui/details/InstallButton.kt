@@ -44,7 +44,6 @@ fun InstallButton(
             when (label) {
                 InstallLabel.CANCEL -> onCancel()
                 InstallLabel.OPEN -> onOpen()
-                // In-progress and non-cancellable (installing/verifying/purchasing): ignore clicks.
                 InstallLabel.INSTALLING -> Unit
                 else -> onInstall()
             }

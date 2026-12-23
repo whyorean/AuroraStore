@@ -38,15 +38,6 @@ import com.aurora.gplayapi.model.App
 import com.aurora.store.R
 import kotlinx.coroutines.android.awaitFrame
 
-/**
- * TV-styled, remote-focusable equivalent of the phone's `InstallErrorSheet`.
- *
- * A modal bottom sheet is unusable with a D-pad, so install failures surface here as a centered
- * [Dialog] with tv-material controls. Back/outside dismisses (default [Dialog] behaviour); the OK
- * button grabs focus on first frame so the remote lands on an actionable control. Mirrors the phone
- * actions: copy the full error to the clipboard, or dismiss. The phone's "buy" shortcut is omitted
- * because TV is anonymous-login-only (a paid-app purchase can never apply here).
- */
 @Composable
 fun InstallErrorDialog(app: App, error: String?, extra: String?, onDismiss: () -> Unit) {
     val context = LocalContext.current

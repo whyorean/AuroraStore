@@ -61,25 +61,19 @@ fun HomeScreen(
 ) {
     val onAppClick: (String) -> Unit = { onNavigateTo(Destination.AppDetails(it)) }
 
-    // Saved so navigating into an app's details and back restores the section the user left from
-    // (e.g. Search), rather than resetting to Apps.
+    // Saved: opening an app's details tears Home down
     var section by rememberSaveable { mutableStateOf(initialSection) }
 
     val contentFocusRequester = remember { FocusRequester() }
     val accountViewModel: MoreViewModel = hiltViewModel()
 
-    // Returning from app details rebuilds this composition; without restoring focus it defaults into
-    // the nav drawer, which expands it. Push focus into the content group instead so the drawer
-    // stays collapsed, matching the state the user left. No-op on first launch while content is
-    // still loading (no focusable child yet).
+    // Coming back from details, focus would otherwise land in the sidebar and open it
     LaunchedEffect(Unit) {
         awaitFrame()
         runCatching { contentFocusRequester.requestFocus() }
     }
 
-    // Apps and Games each get their own StreamViewModel instance (keyed), mirroring the phone's
-    // AppsGamesScreen. A single shared VM would post ViewState.Loading on every section switch and
-    // blank the other category's content; isolated VMs keep each section's state intact.
+    // One each: a shared one would blank one section while the other loads
     val appsViewModel: StreamViewModel = hiltViewModel(key = "tv_stream_apps")
     val gamesViewModel: StreamViewModel = hiltViewModel(key = "tv_stream_games")
 

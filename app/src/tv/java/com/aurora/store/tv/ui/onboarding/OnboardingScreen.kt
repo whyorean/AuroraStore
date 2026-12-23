@@ -45,7 +45,6 @@ fun OnboardingScreen(
     var step by remember { mutableStateOf(OnboardingStep.WELCOME) }
     val focusRequester = remember { FocusRequester() }
 
-    // Focus the primary action whenever the step changes so the remote always has a starting point.
     LaunchedEffect(step) {
         awaitFrame()
         runCatching { focusRequester.requestFocus() }

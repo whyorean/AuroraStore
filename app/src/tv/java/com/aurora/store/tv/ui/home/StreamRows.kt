@@ -65,9 +65,7 @@ fun StreamRows(
             last != null && last >= listState.layoutInfo.totalItemsCount - LOAD_MORE_THRESHOLD
         }.distinctUntilChanged().collect { nearEnd -> if (nearEnd) askForMore() }
     }
-    // Use contentPadding (not Modifier.padding) so a focused card's scaled-up edges grow into the
-    // padding — which is inside the list's clip bounds — instead of being clipped at the edge or
-    // drawn under the navigation drawer.
+    // contentPadding (not Modifier.padding) keeps focused cards from clipping at the edges.
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         state = listState,

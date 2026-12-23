@@ -57,8 +57,7 @@ fun SearchSection(
     viewModel: SearchViewModel = hiltViewModel(),
     modifier: Modifier = Modifier
 ) {
-    // Saved so a round-trip to an app's details (which disposes this composition) keeps the query
-    // and result/suggestion state on return. `searched` flips to true once a query is submitted.
+    // Saved: opening an app's details tears Search down
     var query by rememberSaveable { mutableStateOf("") }
     var searched by rememberSaveable { mutableStateOf(false) }
 
@@ -68,9 +67,7 @@ fun SearchSection(
     val focusRequester = remember { FocusRequester() }
     val keyboard = LocalSoftwareKeyboardController.current
 
-    // Auto-focus the field and raise the keyboard when Search is first opened from the nav drawer.
-    // Skipped once a search has run so returning from a result's details lands on the grid, not the
-    // keyboard.
+    // After a search, coming back from details lands on the results, not the keyboard
     LaunchedEffect(Unit) {
         if (!searched) {
             awaitFrame()
@@ -79,7 +76,6 @@ fun SearchSection(
         }
     }
 
-    // Fetch suggestions as the query changes; collectLatest cancels stale in-flight lookups.
     LaunchedEffect(Unit) {
         snapshotFlow { query }.collectLatest { viewModel.fetchSuggestions(it) }
     }
@@ -97,8 +93,6 @@ fun SearchSection(
         modifier = modifier.fillMaxSize().padding(dimensionResource(R.dimen.spacing_xlarge)),
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium))
     ) {
-        // Search only on the keyboard's Search action, not per keystroke: SearchViewModel.search()
-        // builds a fresh pager and launches an uncancelled coroutine on every call.
         OutlinedTextField(
             value = query,
             onValueChange = {
@@ -114,7 +108,6 @@ fun SearchSection(
                 .focusRequester(focusRequester)
         )
 
-        // Suggestions appear while typing and disappear once a search is submitted.
         if (!searched && suggestions.isNotEmpty()) {
             LazyRow(
                 horizontalArrangement = Arrangement.spacedBy(
