@@ -37,6 +37,7 @@ import com.aurora.store.data.room.download.Download
 import com.aurora.store.data.room.update.Update
 import com.aurora.store.tv.ui.browse.CenteredProgress
 import com.aurora.store.tv.ui.commons.AppListRow
+import com.aurora.store.tv.ui.commons.StorageWarnings
 import com.aurora.store.tv.ui.commons.rememberFocusMemory
 import com.aurora.store.tv.ui.commons.remembersFocus
 import com.aurora.store.viewmodel.all.UpdatesViewModel
@@ -54,6 +55,7 @@ fun UpdatesSection(
     val ignored by viewModel.ignoredUpdates.collectAsStateWithLifecycle()
 
     LaunchedEffect(Unit) { viewModel.fetchUpdates() }
+    StorageWarnings(viewModel.storageWarning)
 
     // Pair each update with its in-flight download (matched on package + versionCode) so each row
     // can reflect live progress/state, mirroring the phone UpdatesScreen.

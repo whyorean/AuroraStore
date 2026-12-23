@@ -49,6 +49,7 @@ import com.aurora.store.compose.ui.details.composable.reviewsLabel
 import com.aurora.store.data.installer.AppInstaller
 import com.aurora.store.data.model.AppState
 import com.aurora.store.tv.ui.browse.CenteredProgress
+import com.aurora.store.tv.ui.commons.StorageWarnings
 import com.aurora.store.util.PackageUtil
 import com.aurora.store.viewmodel.details.AppDetailsViewModel
 import kotlinx.coroutines.android.awaitFrame
@@ -112,6 +113,7 @@ fun AppDetailsScreen(
 
     val loadedApp = app!!
     val focusRequester = remember { FocusRequester() }
+    StorageWarnings(viewModel.storageWarning)
 
     var page by rememberSaveable { mutableStateOf<DetailsPage?>(null) }
     var showActions by rememberSaveable { mutableStateOf(false) }
