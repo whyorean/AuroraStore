@@ -21,6 +21,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
+import com.aurora.store.BuildConfig
 import com.aurora.store.compose.composable.LocalLinkOpener
 import com.aurora.store.data.model.Permission
 import com.aurora.store.data.model.PermissionType
@@ -87,6 +88,16 @@ class OnboardingContentTest {
         listOf("Privacy policy", "Disclaimer")
             .forEach { composeTestRule.onNodeWithText(it).assertExists() }
         composeTestRule.onNodeWithText("Next").assertIsFocused()
+    }
+
+    @Test
+    fun theSideShowsTheNameAndVersionWithoutATagline() {
+        setOnboarding()
+
+        composeTestRule.onNodeWithText("Aurora Store").assertIsDisplayed()
+        composeTestRule.onNodeWithText(BuildConfig.VERSION_NAME).assertIsDisplayed()
+        composeTestRule.onNodeWithText("Download apps from Google Play", substring = true)
+            .assertDoesNotExist()
     }
 
     @Test

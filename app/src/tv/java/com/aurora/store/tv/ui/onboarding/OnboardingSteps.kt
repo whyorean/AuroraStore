@@ -51,6 +51,7 @@ import androidx.tv.material3.OutlinedButton
 import androidx.tv.material3.Surface
 import androidx.tv.material3.SurfaceDefaults
 import androidx.tv.material3.Text
+import com.aurora.store.BuildConfig
 import com.aurora.store.R
 import com.aurora.store.compose.composable.LabelBadge
 import com.aurora.store.compose.composable.RowActionDone
@@ -147,15 +148,15 @@ private fun Guidance(step: OnboardingStep, modifier: Modifier = Modifier) {
             Image(
                 painter = painterResource(R.drawable.ic_logo_alt),
                 contentDescription = null,
-                modifier = Modifier.size(64.dp)
+                modifier = Modifier.size(112.dp)
             )
             Text(
                 text = stringResource(R.string.app_name),
                 style = MaterialTheme.typography.headlineMedium
             )
             Text(
-                text = stringResource(R.string.onboarding_welcome_subtitle),
-                style = MaterialTheme.typography.bodyLarge,
+                text = BuildConfig.VERSION_NAME,
+                style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
