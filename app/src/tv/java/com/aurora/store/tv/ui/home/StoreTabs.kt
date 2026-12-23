@@ -37,9 +37,9 @@ import coil3.compose.AsyncImage
 import com.aurora.gplayapi.api.TopChartType
 import com.aurora.gplayapi.model.Category
 import com.aurora.gplayapi.model.ContentType
-import com.aurora.gplayapi.model.StreamBundle
 import com.aurora.gplayapi.model.StreamCluster
 import com.aurora.store.CategoryStash
+import com.aurora.store.HomeStash
 import com.aurora.store.R
 import com.aurora.store.compose.composable.ErrorPlaceholder
 import com.aurora.store.compose.navigation.Destination
@@ -64,7 +64,12 @@ private val CHARTS = listOf(
 
 /** Apps or Games: Play's rows for this TV, its top charts and its categories. */
 @Composable
-fun StoreTabs(type: ContentType, streamBundle: StreamBundle?, onNavigateTo: (Destination) -> Unit) {
+fun StoreTabs(
+    type: ContentType,
+    forYou: ViewState?,
+    onRetryForYou: () -> Unit,
+    onNavigateTo: (Destination) -> Unit
+) {
     var tab by rememberSaveable(type) { mutableIntStateOf(0) }
     val onAppClick: (String) -> Unit = { onNavigateTo(Destination.AppDetails(it)) }
 
@@ -83,9 +88,11 @@ fun StoreTabs(type: ContentType, streamBundle: StreamBundle?, onNavigateTo: (Des
             )
         )
         when (tab) {
-            0 -> StreamRows(
-                streamBundle = streamBundle,
-                onAppClick = { onAppClick(it.packageName) },
+            0 -> ForYou(
+                type = type,
+                state = forYou,
+                onRetry = onRetryForYou,
+                onAppClick = onAppClick,
                 onSeeAll = { onNavigateTo(Destination.StreamBrowse(it)) }
             )
             1 -> TopCharts(type = type, onAppClick = onAppClick)
@@ -94,6 +101,28 @@ fun StoreTabs(type: ContentType, streamBundle: StreamBundle?, onNavigateTo: (Des
                 onCategoryClick = { onNavigateTo(Destination.CategoryBrowse(it)) }
             )
         }
+    }
+}
+
+@Composable
+internal fun ForYou(
+    type: ContentType,
+    state: ViewState?,
+    onRetry: () -> Unit,
+    onAppClick: (String) -> Unit,
+    onSeeAll: (StreamCluster) -> Unit
+) {
+    @Suppress("UNCHECKED_CAST")
+    val bundle = ((state as? ViewState.Success<*>)?.data as? HomeStash)?.get(type)
+    when {
+        bundle?.hasClusters() == true -> StreamRows(
+            streamBundle = bundle,
+            onAppClick = { onAppClick(it.packageName) },
+            onSeeAll = onSeeAll
+        )
+        state is ViewState.Error -> ErrorPlaceholder(onRetry = onRetry)
+        state is ViewState.Success<*> -> CenteredText(stringResource(R.string.no_apps_available))
+        else -> CenteredProgress()
     }
 }
 

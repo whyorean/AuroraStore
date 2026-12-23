@@ -16,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -40,12 +41,10 @@ import androidx.tv.material3.NavigationDrawerItem
 import androidx.tv.material3.NavigationDrawerScope
 import androidx.tv.material3.Text
 import com.aurora.gplayapi.model.ContentType
-import com.aurora.store.HomeStash
 import com.aurora.store.R
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.ui.commons.AccountAvatar
 import com.aurora.store.compose.ui.commons.AccountIdentity
-import com.aurora.store.data.model.ViewState
 import com.aurora.store.tv.navigation.HomeSection
 import com.aurora.store.tv.navigation.LibraryTab
 import com.aurora.store.tv.ui.library.LibrarySection
@@ -84,31 +83,16 @@ fun HomeScreen(
     val appsViewModel: StreamViewModel = hiltViewModel(key = "tv_stream_apps")
     val gamesViewModel: StreamViewModel = hiltViewModel(key = "tv_stream_games")
 
-    // Fetch each category once, on first visit, so returning to a section never re-flashes Loading.
-    var appsLoaded by rememberSaveable { mutableStateOf(false) }
-    var gamesLoaded by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(section) {
-        when (section) {
-            HomeSection.APPS -> if (!appsLoaded) {
-                appsViewModel.getStreamBundle(ContentType.APPLICATION)
-                appsLoaded = true
-            }
-            HomeSection.GAMES -> if (!gamesLoaded) {
-                gamesViewModel.getStreamBundle(ContentType.GAME)
-                gamesLoaded = true
-            }
+    LoadOnFirstVisit(section) { visited ->
+        when (visited) {
+            HomeSection.APPS -> appsViewModel.getStreamBundle(ContentType.APPLICATION)
+            HomeSection.GAMES -> gamesViewModel.getStreamBundle(ContentType.GAME)
             else -> Unit
         }
     }
 
     val appsState by appsViewModel.liveData.observeAsState()
     val gamesState by gamesViewModel.liveData.observeAsState()
-
-    @Suppress("UNCHECKED_CAST")
-    val appsStash = (appsState as? ViewState.Success<*>)?.data as? HomeStash
-
-    @Suppress("UNCHECKED_CAST")
-    val gamesStash = (gamesState as? ViewState.Success<*>)?.data as? HomeStash
 
     HomeDrawer(
         modifier = Modifier.fillMaxSize(),
@@ -128,12 +112,14 @@ fun HomeScreen(
         when (section) {
             HomeSection.APPS -> StoreTabs(
                 type = ContentType.APPLICATION,
-                streamBundle = appsStash?.get(ContentType.APPLICATION),
+                forYou = appsState,
+                onRetryForYou = { appsViewModel.getStreamBundle(ContentType.APPLICATION) },
                 onNavigateTo = onNavigateTo
             )
             HomeSection.GAMES -> StoreTabs(
                 type = ContentType.GAME,
-                streamBundle = gamesStash?.get(ContentType.GAME),
+                forYou = gamesState,
+                onRetryForYou = { gamesViewModel.getStreamBundle(ContentType.GAME) },
                 onNavigateTo = onNavigateTo
             )
             HomeSection.SEARCH -> SearchSection(onAppClick = onAppClick)
@@ -258,6 +244,19 @@ internal fun NavigationDrawerScope.HomeDrawerItems(
             ) {
                 Text(stringResource(item.label))
             }
+        }
+    }
+}
+
+/** Calls [load] the first time each section is shown while Home is on screen. */
+@Composable
+internal fun LoadOnFirstVisit(section: HomeSection, load: (HomeSection) -> Unit) {
+    // Not saveable: the view models it loads into don't survive the process being killed
+    val visited = remember { mutableStateListOf<HomeSection>() }
+    LaunchedEffect(section) {
+        if (section !in visited) {
+            visited.add(section)
+            load(section)
         }
     }
 }

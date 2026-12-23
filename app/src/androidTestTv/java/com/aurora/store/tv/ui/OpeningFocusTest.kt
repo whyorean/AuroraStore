@@ -20,6 +20,7 @@ import com.aurora.gplayapi.model.App
 import com.aurora.gplayapi.model.ContentType
 import com.aurora.gplayapi.model.StreamBundle
 import com.aurora.gplayapi.model.StreamCluster
+import com.aurora.store.data.model.ViewState
 import com.aurora.store.tv.theme.Theme
 import com.aurora.store.tv.ui.browse.BrowseGrid
 import com.aurora.store.tv.ui.home.HomeDrawer
@@ -83,7 +84,8 @@ class OpeningFocusTest {
                 ) {
                     StoreTabs(
                         type = ContentType.APPLICATION,
-                        streamBundle = bundle,
+                        forYou = ViewState.Success(mutableMapOf(ContentType.APPLICATION to bundle)),
+                        onRetryForYou = {},
                         onNavigateTo = {}
                     )
                 }

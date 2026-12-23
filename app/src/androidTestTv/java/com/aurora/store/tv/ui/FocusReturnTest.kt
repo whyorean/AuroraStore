@@ -41,6 +41,7 @@ import com.aurora.gplayapi.model.ContentType
 import com.aurora.gplayapi.model.StreamBundle
 import com.aurora.gplayapi.model.StreamCluster
 import com.aurora.store.compose.navigation.Destination
+import com.aurora.store.data.model.ViewState
 import com.aurora.store.tv.theme.Theme
 import com.aurora.store.tv.ui.browse.AppGrid
 import com.aurora.store.tv.ui.browse.BrowseGrid
@@ -133,7 +134,8 @@ class FocusReturnTest {
         ) {
             StoreTabs(
                 type = ContentType.APPLICATION,
-                streamBundle = bundle,
+                forYou = ViewState.Success(mutableMapOf(ContentType.APPLICATION to bundle)),
+                onRetryForYou = {},
                 onNavigateTo = { if (it is Destination.AppDetails) onDetails = true }
             )
         }
