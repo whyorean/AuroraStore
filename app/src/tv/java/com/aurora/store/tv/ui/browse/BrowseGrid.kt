@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -126,3 +128,16 @@ fun CenteredProgress(modifier: Modifier = Modifier) {
 
 /** Play can repeat an app in one list, and a repeated key crashes a lazy list. */
 internal fun gridApps(apps: List<App>): List<App> = apps.distinctBy { it.packageName }
+
+/** A page's list, whose rows scroll out of sight short of the title above it. */
+@Composable
+fun PageList(modifier: Modifier = Modifier, content: LazyListScope.() -> Unit) {
+    val edge = dimensionResource(R.dimen.spacing_xlarge)
+    val gap = dimensionResource(R.dimen.spacing_large)
+    LazyColumn(
+        modifier = modifier.fillMaxSize().padding(top = gap),
+        contentPadding = PaddingValues(start = edge, top = edge - gap, end = edge, bottom = edge),
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small)),
+        content = content
+    )
+}

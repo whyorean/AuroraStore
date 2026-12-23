@@ -6,13 +6,10 @@
 package com.aurora.store.tv.ui.details
 
 import androidx.compose.foundation.focusGroup
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -30,6 +27,7 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.aurora.store.R
 import com.aurora.store.tv.ui.browse.CenteredProgress
+import com.aurora.store.tv.ui.browse.PageList
 import com.aurora.store.tv.ui.browse.PageTitle
 import com.aurora.store.tv.ui.commons.OutlinedRow
 import com.aurora.store.viewmodel.details.PermissionViewModel
@@ -65,14 +63,7 @@ fun PermissionsScreen(
             CenteredProgress()
             return@Column
         }
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .focusRequester(listFocus)
-                .focusGroup(),
-            contentPadding = PaddingValues(dimensionResource(R.dimen.spacing_xlarge)),
-            verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
-        ) {
+        PageList(modifier = Modifier.focusRequester(listFocus).focusGroup()) {
             groups.forEach { group ->
                 item(key = "group/${group.label}") {
                     Text(
