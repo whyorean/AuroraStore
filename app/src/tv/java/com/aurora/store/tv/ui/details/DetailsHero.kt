@@ -12,7 +12,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -34,6 +34,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -54,7 +55,6 @@ import com.aurora.store.compose.composable.app.AnimatedAppIcon
 import com.aurora.store.compose.composable.offersNoVersion
 import com.aurora.store.compose.theme.warningColor
 import com.aurora.store.data.model.AppState
-import kotlin.math.roundToInt
 import kotlinx.coroutines.android.awaitFrame
 
 @Composable
@@ -235,7 +235,7 @@ private fun FavouriteButton(favourite: Boolean, onClick: () -> Unit) {
     }
 }
 
-private const val BANNER_WIDTH_FRACTION = 0.7f
+private const val BANNER_ASPECT_RATIO = 1024f / 500f
 
 /** Play's image server sends half the banner's size unless the URL asks for one. */
 internal fun bannerUrl(url: String, width: Int): String = "${url.substringBefore('=')}=w$width-rw"
@@ -260,30 +260,30 @@ private fun Banner(app: App, modifier: Modifier = Modifier) {
     }
 
     BoxWithConstraints(modifier = modifier) {
-        val width = (constraints.maxWidth * BANNER_WIDTH_FRACTION).roundToInt()
         AsyncImage(
             model = ImageRequest.Builder(LocalContext.current)
-                .data(bannerUrl(app.coverArtwork.url, width))
+                .data(bannerUrl(app.coverArtwork.url, constraints.maxWidth))
                 .crossfade(true)
                 .build(),
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier
-                .align(Alignment.TopEnd)
-                .fillMaxWidth(BANNER_WIDTH_FRACTION)
-                .fillMaxHeight()
+                .testTag("heroBanner")
+                .fillMaxWidth()
+                .aspectRatio(BANNER_ASPECT_RATIO)
                 .drawWithContent {
                     drawContent()
                     drawRect(
                         Brush.horizontalGradient(
                             0f to background,
-                            0.45f to background.copy(alpha = 0.6f),
-                            1f to Color.Transparent
+                            0.3f to background.copy(alpha = 0.95f),
+                            0.55f to background.copy(alpha = 0.75f),
+                            0.85f to Color.Transparent
                         )
                     )
                     drawRect(
                         Brush.verticalGradient(
-                            0.55f to Color.Transparent,
+                            0.6f to Color.Transparent,
                             1f to background
                         )
                     )

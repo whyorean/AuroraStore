@@ -5,18 +5,26 @@
 
 package com.aurora.store.tv.ui.details
 
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.assertHeightIsEqualTo
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertLeftPositionInRootIsEqualTo
+import androidx.compose.ui.test.assertTopPositionInRootIsEqualTo
+import androidx.compose.ui.test.assertWidthIsEqualTo
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
+import androidx.compose.ui.unit.dp
 import androidx.test.platform.app.InstrumentationRegistry
 import com.aurora.gplayapi.model.App
 import com.aurora.gplayapi.model.Artwork
@@ -48,7 +56,8 @@ class DetailsHeroTest {
         app: App = this.app,
         onFavourite: () -> Unit = {},
         onMore: () -> Unit = {},
-        onOpenSpoof: () -> Unit = {}
+        onOpenSpoof: () -> Unit = {},
+        modifier: Modifier = Modifier
     ) {
         composeTestRule.setContent {
             Theme {
@@ -64,7 +73,8 @@ class DetailsHeroTest {
                     onFavourite = onFavourite,
                     onMore = onMore,
                     onOpenSpoof = onOpenSpoof,
-                    mainActionFocus = FocusRequester()
+                    mainActionFocus = FocusRequester(),
+                    modifier = modifier
                 )
             }
         }
@@ -136,6 +146,17 @@ class DetailsHeroTest {
         button(R.string.title_spoof_manager).performKeyInput { pressKey(Key.DirectionCenter) }
 
         composeTestRule.runOnIdle { assertEquals(1, calls) }
+    }
+
+    @Test
+    fun bannerIsDrawnWholeAcrossTheHero() {
+        setHero(modifier = Modifier.size(960.dp, 540.dp))
+
+        composeTestRule.onNodeWithTag("heroBanner")
+            .assertLeftPositionInRootIsEqualTo(0.dp)
+            .assertTopPositionInRootIsEqualTo(0.dp)
+            .assertWidthIsEqualTo(960.dp)
+            .assertHeightIsEqualTo(960.dp * 500 / 1024)
     }
 
     @Test
