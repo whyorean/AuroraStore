@@ -10,16 +10,24 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -27,9 +35,11 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Button
+import androidx.tv.material3.LocalContentColor
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.OutlinedButton
 import androidx.tv.material3.Text
@@ -46,6 +56,8 @@ import com.aurora.store.tv.ui.commons.rememberFocusMemory
 import com.aurora.store.tv.ui.commons.rememberUpdateCheck
 import com.aurora.store.tv.ui.commons.remembersFocus
 import com.aurora.store.viewmodel.all.UpdatesViewModel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 
 @Composable
 fun UpdatesSection(
@@ -59,6 +71,8 @@ fun UpdatesSection(
     val updates = groups?.let { it.self + it.main + it.approval }
     val downloads by viewModel.downloadsList.collectAsStateWithLifecycle()
     val ignored by viewModel.ignoredUpdates.collectAsStateWithLifecycle()
+    val fetching by viewModel.fetchingUpdates.collectAsStateWithLifecycle()
+    val checking = shownForAtLeast(fetching, minMillis = 1_000)
 
     LaunchedEffect(checkNow) {
         if (checkNow) {
@@ -95,8 +109,8 @@ fun UpdatesSection(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(stringResource(R.string.details_no_updates))
-                Button(onClick = { viewModel.fetchUpdates() }) {
-                    Text(stringResource(R.string.check_updates))
+                Button(onClick = { if (!checking) viewModel.fetchUpdates() }) {
+                    CheckUpdatesLabel(checking)
                 }
             }
         }
@@ -119,6 +133,7 @@ fun UpdatesSection(
                     UpdatesHeader(
                         count = entries.size,
                         anyActive = anyActive,
+                        checking = checking,
                         onUpdateAll = {
                             updateCheck.updateAll(entries.map { it.key }) { selected, skipped ->
                                 if (selected.isNotEmpty()) viewModel.downloadAll(selected)
@@ -274,6 +289,7 @@ private fun Download?.isActive(): Boolean {
 internal fun UpdatesHeader(
     count: Int,
     anyActive: Boolean,
+    checking: Boolean,
     onUpdateAll: () -> Unit,
     onCancelAll: () -> Unit,
     onCheck: () -> Unit
@@ -292,8 +308,8 @@ internal fun UpdatesHeader(
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.weight(1f)
         )
-        OutlinedButton(onClick = onCheck) {
-            Text(stringResource(R.string.check_updates))
+        OutlinedButton(onClick = { if (!checking) onCheck() }) {
+            CheckUpdatesLabel(checking)
         }
         if (count > 0) {
             Button(onClick = if (anyActive) onCancelAll else onUpdateAll) {
@@ -305,4 +321,34 @@ internal fun UpdatesHeader(
             }
         }
     }
+}
+
+@Composable
+private fun RowScope.CheckUpdatesLabel(checking: Boolean) {
+    if (checking) {
+        CircularProgressIndicator(
+            modifier = Modifier.size(18.dp),
+            color = LocalContentColor.current,
+            strokeWidth = 2.dp
+        )
+        Spacer(Modifier.width(dimensionResource(R.dimen.spacing_small)))
+    }
+    Text(stringResource(if (checking) R.string.checking_updates else R.string.check_updates))
+}
+
+/** [busy], held for at least [minMillis] once it starts, so a quick check doesn't just flicker. */
+@Composable
+internal fun shownForAtLeast(busy: Boolean, minMillis: Long): Boolean {
+    var held by remember { mutableStateOf(false) }
+    val current by rememberUpdatedState(busy)
+    LaunchedEffect(Unit) {
+        while (true) {
+            snapshotFlow { current }.first { it }
+            held = true
+            delay(minMillis)
+            snapshotFlow { current }.first { !it }
+            held = false
+        }
+    }
+    return busy || held
 }
