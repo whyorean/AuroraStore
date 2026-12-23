@@ -34,6 +34,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.MaterialTheme
 import com.aurora.extensions.averageRating
+import com.aurora.extensions.mainActivityIntent
 import com.aurora.extensions.requiresGMS
 import com.aurora.extensions.toast
 import com.aurora.gplayapi.model.App
@@ -41,6 +42,8 @@ import com.aurora.store.R
 import com.aurora.store.compose.composable.ErrorPlaceholder
 import com.aurora.store.compose.composition.LocalMessenger
 import com.aurora.store.compose.navigation.Destination
+import com.aurora.store.compose.navigation.NavigationToken.putScreen
+import com.aurora.store.compose.navigation.Screen
 import com.aurora.store.compose.ui.details.composable.Compatibility
 import com.aurora.store.compose.ui.details.composable.DataSafety
 import com.aurora.store.compose.ui.details.composable.gmsVerdict
@@ -52,6 +55,7 @@ import com.aurora.store.tv.ui.browse.CenteredProgress
 import com.aurora.store.tv.ui.commons.StorageWarnings
 import com.aurora.store.util.PackageUtil
 import com.aurora.store.viewmodel.details.AppDetailsViewModel
+import com.jakewharton.processphoenix.ProcessPhoenix
 import kotlinx.coroutines.android.awaitFrame
 
 @Composable
@@ -114,6 +118,15 @@ fun AppDetailsScreen(
     val loadedApp = app!!
     val focusRequester = remember { FocusRequester() }
     StorageWarnings(viewModel.storageWarning)
+    val installCheck = rememberInstallCheck(onNavigateTo)
+    InstallCheckDialogs(
+        check = installCheck,
+        onRestart = {
+            val intent = context.mainActivityIntent()
+                .putScreen(context, Screen.AppDetails(packageName))
+            ProcessPhoenix.triggerRebirth(context, intent)
+        }
+    )
 
     var page by rememberSaveable { mutableStateOf<DetailsPage?>(null) }
     var showActions by rememberSaveable { mutableStateOf(false) }
@@ -153,7 +166,9 @@ fun AppDetailsScreen(
                 state = state,
                 favourite = favourite,
                 canUninstall = canUninstall,
-                onInstall = { viewModel.enqueueDownload(loadedApp) },
+                onInstall = {
+                    installCheck.install(loadedApp) { viewModel.enqueueDownload(loadedApp) }
+                },
                 onCancel = { viewModel.cancelDownload(loadedApp) },
                 onOpen = {
                     val launchIntent = PackageUtil.getLaunchIntent(context, packageName)
@@ -278,8 +293,14 @@ fun AppDetailsScreen(
             state = state,
             actions = actions,
             accounts = accounts,
-            onManualInstall = viewModel::enqueueDownload,
-            onInstallWith = { account -> viewModel.enqueueDownloadWith(loadedApp, account.id) },
+            onManualInstall = { requested, approval ->
+                installCheck.install(requested) { viewModel.enqueueDownload(requested, approval) }
+            },
+            onInstallWith = { account ->
+                installCheck.install(loadedApp) {
+                    viewModel.enqueueDownloadWith(loadedApp, account.id)
+                }
+            },
             onDismiss = { showActions = false }
         )
     }
