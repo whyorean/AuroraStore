@@ -25,10 +25,13 @@ class SidePanelSceneStrategy<T : Any> : SceneStrategy<T> {
     override fun SceneStrategyScope<T>.calculateScene(entries: List<NavEntry<T>>): Scene<T>? {
         val last = entries.lastOrNull() ?: return null
         if (PanelKey !in last.metadata) return null
+        val below = entries.dropLast(1)
+        // NavDisplay rejects an overlay with nothing under it; a lone panel draws as a page
+        if (below.isEmpty()) return null
         return SidePanelScene(
             key = last.contentKey,
             entry = last,
-            previousEntries = entries.dropLast(1),
+            previousEntries = below,
             onBack = onBack
         )
     }

@@ -42,4 +42,9 @@ class SidePanelSceneStrategyTest {
     fun fullScreenAbovePanelGivesNoScene() {
         assertThat(sceneFor(home, settings, login)).isNull()
     }
+
+    @Test
+    fun aPanelWithNothingUnderItDrawsAsAPage() {
+        assertThat(sceneFor(settings)).isNull()
+    }
 }

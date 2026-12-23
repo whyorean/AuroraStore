@@ -94,6 +94,25 @@ class SidePanelTest {
     }
 
     @Test
+    fun aPanelPageOpenedOnItsOwnDrawsAsAPage() {
+        composeTestRule.setContent {
+            Theme {
+                val backStack = remember { mutableStateListOf("panel") }
+                NavDisplay(
+                    backStack = backStack,
+                    onBack = { backStack.removeLastOrNull() },
+                    sceneStrategies = listOf(SidePanelSceneStrategy(), SinglePaneSceneStrategy()),
+                    entryProvider = { key ->
+                        NavEntry(key, metadata = SidePanelSceneStrategy.panel()) { Text("Panel") }
+                    }
+                )
+            }
+        }
+
+        composeTestRule.onNodeWithText("Panel").assertIsDisplayed()
+    }
+
+    @Test
     fun choicePopupOpensAsNextLevelAndBackReturnsFocus() {
         composeTestRule.setContent {
             Theme {
