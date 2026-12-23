@@ -7,9 +7,13 @@ package com.aurora.store.tv.ui.panel
 
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Button
 import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.getValue
@@ -26,6 +30,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -36,9 +41,13 @@ import androidx.navigation3.scene.SinglePaneSceneStrategy
 import androidx.navigation3.ui.NavDisplay
 import androidx.test.espresso.Espresso
 import androidx.test.platform.app.InstrumentationRegistry
+import com.aurora.store.R
 import com.aurora.store.compose.composable.AuroraAlertDialog
 import com.aurora.store.compose.composable.AuroraTextButton
 import com.aurora.store.compose.composable.ConfirmDialog
+import com.aurora.store.compose.composable.InfoButton
+import com.aurora.store.compose.composable.InfoEntry
+import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composition.LocalMessenger
 import com.aurora.store.tv.navigation.SidePanelSceneStrategy
 import com.aurora.store.tv.theme.Theme
@@ -344,5 +353,46 @@ class SidePanelTest {
 
         composeTestRule.waitUntil(timeoutMillis = 5_000) { keyboardShown() }
         Espresso.pressBack()
+    }
+
+    @Test
+    fun aPageOpensOnItsFirstRowRatherThanItsBarButton() {
+        composeTestRule.setContent {
+            Theme {
+                SidePanel(onDismissRequest = {}) {
+                    Scaffold(
+                        topBar = {
+                            TopAppBar(
+                                title = "Interface",
+                                actions = {
+                                    InfoButton(
+                                        title = "Interface",
+                                        entries = listOf(InfoEntry("?"))
+                                    )
+                                }
+                            )
+                        }
+                    ) { padding ->
+                        LazyColumn(contentPadding = padding) {
+                            item {
+                                ListItem(
+                                    headlineContent = { Text("Theme") },
+                                    modifier = Modifier.testTag("theme").clickable {}
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        composeTestRule.waitForIdle()
+
+        composeTestRule.onNodeWithTag("theme")
+            .assertIsFocused()
+            .performKeyInput { pressKey(Key.DirectionUp) }
+        composeTestRule.onNodeWithContentDescription(
+            InstrumentationRegistry.getInstrumentation().targetContext
+                .getString(R.string.details_more_info)
+        ).assertIsFocused()
     }
 }
