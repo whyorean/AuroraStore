@@ -30,6 +30,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Button
 import androidx.tv.material3.MaterialTheme
+import androidx.tv.material3.OutlinedButton
 import androidx.tv.material3.Text
 import com.aurora.store.R
 import com.aurora.store.data.model.DownloadStatus
@@ -45,6 +46,8 @@ import com.aurora.store.viewmodel.all.UpdatesViewModel
 @Composable
 fun UpdatesSection(
     onAppClick: (String) -> Unit,
+    checkNow: Boolean,
+    onChecked: () -> Unit,
     viewModel: UpdatesViewModel = hiltViewModel(),
     modifier: Modifier = Modifier
 ) {
@@ -53,7 +56,12 @@ fun UpdatesSection(
     val downloads by viewModel.downloadsList.collectAsStateWithLifecycle()
     val ignored by viewModel.ignoredUpdates.collectAsStateWithLifecycle()
 
-    LaunchedEffect(Unit) { viewModel.fetchUpdates() }
+    LaunchedEffect(checkNow) {
+        if (checkNow) {
+            viewModel.fetchUpdates()
+            onChecked()
+        }
+    }
     StorageWarnings(viewModel.storageWarning)
 
     val updateMap = remember(updates, downloads) {
@@ -99,44 +107,17 @@ fun UpdatesSection(
                     dimensionResource(R.dimen.spacing_medium)
                 )
             ) {
-                if (entries.isNotEmpty()) {
-                    item(key = "header") {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            val countLabel = pluralStringResource(
-                                R.plurals.notification_updates_available,
-                                entries.size,
-                                entries.size
-                            )
-                            Text(
-                                text = countLabel,
-                                style = MaterialTheme.typography.titleMedium
-                            )
-                            Button(
-                                onClick = {
-                                    if (anyActive) {
-                                        viewModel.cancelDownloads(packageNames)
-                                    } else {
-                                        viewModel.downloadAll(entries.map { it.key })
-                                    }
-                                }
-                            ) {
-                                Text(
-                                    stringResource(
-                                        if (anyActive) {
-                                            R.string.download_cancel_all
-                                        } else {
-                                            R.string.action_update_all
-                                        }
-                                    )
-                                )
-                            }
-                        }
-                    }
+                item(key = "header") {
+                    UpdatesHeader(
+                        count = entries.size,
+                        anyActive = anyActive,
+                        onUpdateAll = { viewModel.downloadAll(entries.map { it.key }) },
+                        onCancelAll = { viewModel.cancelDownloads(packageNames) },
+                        onCheck = viewModel::fetchUpdates
+                    )
+                }
 
+                if (entries.isNotEmpty()) {
                     items(items = entries, key = { "update-${it.key.packageName}" }) { entry ->
                         UpdateItem(
                             update = entry.key,
@@ -269,4 +250,41 @@ private fun statusLine(update: Update, download: Download?): String = when {
 private fun Download?.isActive(): Boolean {
     if (this == null) return false
     return !isFinished || status == DownloadStatus.COMPLETED
+}
+
+@Composable
+internal fun UpdatesHeader(
+    count: Int,
+    anyActive: Boolean,
+    onUpdateAll: () -> Unit,
+    onCancelAll: () -> Unit,
+    onCheck: () -> Unit
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium)),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = if (count > 0) {
+                pluralStringResource(R.plurals.notification_updates_available, count, count)
+            } else {
+                ""
+            },
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.weight(1f)
+        )
+        OutlinedButton(onClick = onCheck) {
+            Text(stringResource(R.string.check_updates))
+        }
+        if (count > 0) {
+            Button(onClick = if (anyActive) onCancelAll else onUpdateAll) {
+                Text(
+                    stringResource(
+                        if (anyActive) R.string.download_cancel_all else R.string.action_update_all
+                    )
+                )
+            }
+        }
+    }
 }

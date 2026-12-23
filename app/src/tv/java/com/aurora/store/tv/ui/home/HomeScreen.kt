@@ -85,6 +85,9 @@ fun HomeScreen(
         }
     }
 
+    var checkUpdates by remember { mutableStateOf(false) }
+    CheckUpdatesOnFirstVisit(section) { checkUpdates = true }
+
     val appsState by appsViewModel.liveData.observeAsState()
     val gamesState by gamesViewModel.liveData.observeAsState()
 
@@ -119,7 +122,11 @@ fun HomeScreen(
                 onNavigateTo = onNavigateTo
             )
             HomeSection.SEARCH -> SearchSection(onAppClick = onAppClick)
-            HomeSection.UPDATES -> UpdatesSection(onAppClick = onAppClick)
+            HomeSection.UPDATES -> UpdatesSection(
+                onAppClick = onAppClick,
+                checkNow = checkUpdates,
+                onChecked = { checkUpdates = false }
+            )
             HomeSection.LIBRARY -> LibrarySection(
                 initialTab = initialLibraryTab,
                 onNavigateTo = onNavigateTo
@@ -253,6 +260,18 @@ internal fun LoadOnFirstVisit(section: HomeSection, load: (HomeSection) -> Unit)
         if (section !in visited) {
             visited.add(section)
             load(section)
+        }
+    }
+}
+
+/** Calls [check] the first time Updates opens, and not again on coming back to it. */
+@Composable
+internal fun CheckUpdatesOnFirstVisit(section: HomeSection, check: () -> Unit) {
+    var checked by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(section) {
+        if (section == HomeSection.UPDATES && !checked) {
+            checked = true
+            check()
         }
     }
 }
