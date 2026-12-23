@@ -162,38 +162,40 @@ private fun DownloadItem(
         inProgress = download.status in DownloadStatus.running,
         progress = download.progress.toFloat()
     ) {
-        when (download.status) {
-            DownloadStatus.INSTALLING -> Button(onClick = {}, enabled = false) {
-                Text(stringResource(R.string.action_installing))
+        DownloadActionButton(
+            status = download.status,
+            onCancel = { viewModel.cancel(download) },
+            onInstall = { viewModel.install(download) },
+            onRetry = { viewModel.retry(download) },
+            onClear = {
+                viewModel.clear(download)
+                viewModel.commitClear(download.key)
             }
+        )
+    }
+}
 
-            in DownloadStatus.running, DownloadStatus.VERIFYING -> Button(
-                onClick = { viewModel.cancel(download) }
-            ) {
-                Text(stringResource(R.string.action_cancel))
-            }
-
-            DownloadStatus.COMPLETED, DownloadStatus.AWAITING_INSTALL -> Button(
-                onClick = { viewModel.install(download) }
-            ) {
-                Text(stringResource(R.string.action_install))
-            }
-
-            DownloadStatus.FAILED, DownloadStatus.CANCELLED, DownloadStatus.UNAVAILABLE -> Button(
-                onClick = { viewModel.retry(download) }
-            ) {
-                Text(stringResource(R.string.action_retry))
-            }
-
-            else -> OutlinedButton(
-                onClick = {
-                    viewModel.clear(download)
-                    viewModel.commitClear(download.key)
-                }
-            ) {
-                Text(stringResource(R.string.action_clear))
-            }
-        }
+@Composable
+internal fun DownloadActionButton(
+    status: DownloadStatus,
+    onCancel: () -> Unit,
+    onInstall: () -> Unit,
+    onRetry: () -> Unit,
+    onClear: () -> Unit
+) {
+    // One button whose label changes: a disabled or replaced button loses focus to the sidebar
+    val (label, onClick) = when (status) {
+        DownloadStatus.INSTALLING -> R.string.action_installing to {}
+        in DownloadStatus.running, DownloadStatus.VERIFYING -> R.string.action_cancel to onCancel
+        DownloadStatus.COMPLETED, DownloadStatus.AWAITING_INSTALL ->
+            R.string.action_install to
+                onInstall
+        DownloadStatus.FAILED, DownloadStatus.CANCELLED, DownloadStatus.UNAVAILABLE ->
+            R.string.action_retry to onRetry
+        else -> R.string.action_clear to onClear
+    }
+    Button(onClick = onClick) {
+        Text(stringResource(label))
     }
 }
 
