@@ -35,8 +35,11 @@ class DevProfileViewModel @Inject constructor(
     var devStream: DeveloperStream = DeveloperStream.EMPTY
     var streamBundle: StreamBundle = StreamBundle.EMPTY
 
+    private var loading: Job? = null
+
     fun getStreamBundle(devId: String) {
-        viewModelScope.launch(Dispatchers.IO) {
+        if (!needsFirstPage(liveData.value, loading?.isActive == true)) return
+        loading = viewModelScope.launch(Dispatchers.IO) {
             try {
                 devStream = playClient.apps.developerStream(devId)
                 streamBundle = devStream.streamBundle
@@ -106,6 +109,10 @@ class DevProfileViewModel @Inject constructor(
         )
     }
 }
+
+/** A page already shown keeps its rows, and any loaded below them, when it opens again. */
+internal fun needsFirstPage(shown: ViewState?, loading: Boolean): Boolean =
+    !loading && shown !is ViewState.Success<*>
 
 internal fun StreamBundle.plusPage(page: StreamBundle): StreamBundle =
     copy(clusters = clusters + page.clusters, next = page.next)
