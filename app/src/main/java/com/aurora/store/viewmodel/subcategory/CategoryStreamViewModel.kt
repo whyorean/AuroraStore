@@ -67,7 +67,7 @@ class CategoryStreamViewModel @AssistedInject constructor(
                     Log.i(TAG, "End of Bundle")
                 }
             } catch (e: Exception) {
-                _viewState.value = ViewState.Error(e.message)
+                _viewState.value = pageFailureState(streamBundle, e.message)
             }
         }
     }
@@ -97,3 +97,7 @@ class CategoryStreamViewModel @AssistedInject constructor(
         }
     }
 }
+
+/** A failed fetch keeps the rows already shown; only a first page that fails is an error. */
+internal fun pageFailureState(shown: StreamBundle, message: String?): ViewState =
+    if (shown.hasClusters()) ViewState.Success(shown) else ViewState.Error(message)

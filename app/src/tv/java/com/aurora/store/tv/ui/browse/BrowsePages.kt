@@ -97,6 +97,7 @@ fun CategoryBrowsePage(
         state = state,
         bundle = (state as? ViewState.Success<*>)?.data as? StreamBundle,
         onRetry = viewModel::fetch,
+        onLoadMore = viewModel::fetch,
         onNavigateTo = onNavigateTo
     )
 }
@@ -122,16 +123,18 @@ fun DevProfilePage(
         state = state,
         bundle = devStream?.streamBundle,
         onRetry = { viewModel.getStreamBundle(developerId) },
+        onLoadMore = viewModel::loadMore,
         onNavigateTo = onNavigateTo
     )
 }
 
 @Composable
-private fun RowsPage(
+internal fun RowsPage(
     title: String,
     state: ViewState?,
     bundle: StreamBundle?,
     onRetry: () -> Unit,
+    onLoadMore: () -> Unit,
     onNavigateTo: (Destination) -> Unit
 ) {
     Column(modifier = Modifier.fillMaxSize()) {
@@ -146,7 +149,8 @@ private fun RowsPage(
                 streamBundle = bundle,
                 onAppClick = { onNavigateTo(Destination.AppDetails(it.packageName)) },
                 onSeeAll = { onNavigateTo(Destination.StreamBrowse(it)) },
-                focusFirstCard = true
+                focusFirstCard = true,
+                onScrolledToEnd = onLoadMore
             )
         }
     }
