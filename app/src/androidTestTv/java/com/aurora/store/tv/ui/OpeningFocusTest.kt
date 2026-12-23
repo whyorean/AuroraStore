@@ -86,6 +86,7 @@ class OpeningFocusTest {
                         type = ContentType.APPLICATION,
                         forYou = ViewState.Success(mutableMapOf(ContentType.APPLICATION to bundle)),
                         onRetryForYou = {},
+                        onLoadMoreForYou = {},
                         onNavigateTo = {}
                     )
                 }

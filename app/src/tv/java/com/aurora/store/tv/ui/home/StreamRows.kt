@@ -18,7 +18,12 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
@@ -34,6 +39,9 @@ import com.aurora.store.tv.ui.browse.gridApps
 import com.aurora.store.tv.ui.commons.AppCard
 import com.aurora.store.tv.ui.commons.rememberFocusMemory
 import com.aurora.store.tv.ui.commons.remembersFocus
+import kotlinx.coroutines.flow.distinctUntilChanged
+
+private const val LOAD_MORE_THRESHOLD = 2
 
 @Composable
 fun StreamRows(
@@ -41,15 +49,28 @@ fun StreamRows(
     onAppClick: (App) -> Unit,
     modifier: Modifier = Modifier,
     onSeeAll: ((StreamCluster) -> Unit)? = null,
-    focusFirstCard: Boolean = false
+    focusFirstCard: Boolean = false,
+    onScrolledToEnd: () -> Unit = {}
 ) {
     val clusters = tvClusters(streamBundle)
     val focus = rememberFocusMemory()
+    val listState = rememberLazyListState()
+    val askForMore by rememberUpdatedState(onScrolledToEnd)
+    val hasMore = streamBundle?.hasNext() == true
+    // Keyed on the cursor too: a page that adds no rows here leaves "near the end" unchanged
+    LaunchedEffect(listState, streamBundle?.next) {
+        if (!hasMore) return@LaunchedEffect
+        snapshotFlow {
+            val last = listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index
+            last != null && last >= listState.layoutInfo.totalItemsCount - LOAD_MORE_THRESHOLD
+        }.distinctUntilChanged().collect { nearEnd -> if (nearEnd) askForMore() }
+    }
     // Use contentPadding (not Modifier.padding) so a focused card's scaled-up edges grow into the
     // padding — which is inside the list's clip bounds — instead of being clipped at the edge or
     // drawn under the navigation drawer.
     LazyColumn(
         modifier = modifier.fillMaxSize(),
+        state = listState,
         contentPadding = PaddingValues(vertical = dimensionResource(R.dimen.spacing_xlarge)),
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.tv_row_spacing))
     ) {

@@ -136,6 +136,7 @@ class FocusReturnTest {
                 type = ContentType.APPLICATION,
                 forYou = ViewState.Success(mutableMapOf(ContentType.APPLICATION to bundle)),
                 onRetryForYou = {},
+                onLoadMoreForYou = {},
                 onNavigateTo = { if (it is Destination.AppDetails) onDetails = true }
             )
         }

@@ -68,6 +68,7 @@ fun StoreTabs(
     type: ContentType,
     forYou: ViewState?,
     onRetryForYou: () -> Unit,
+    onLoadMoreForYou: () -> Unit,
     onNavigateTo: (Destination) -> Unit
 ) {
     var tab by rememberSaveable(type) { mutableIntStateOf(0) }
@@ -92,6 +93,7 @@ fun StoreTabs(
                 type = type,
                 state = forYou,
                 onRetry = onRetryForYou,
+                onLoadMore = onLoadMoreForYou,
                 onAppClick = onAppClick,
                 onSeeAll = { onNavigateTo(Destination.StreamBrowse(it)) }
             )
@@ -110,7 +112,8 @@ internal fun ForYou(
     state: ViewState?,
     onRetry: () -> Unit,
     onAppClick: (String) -> Unit,
-    onSeeAll: (StreamCluster) -> Unit
+    onSeeAll: (StreamCluster) -> Unit,
+    onLoadMore: () -> Unit = {}
 ) {
     @Suppress("UNCHECKED_CAST")
     val bundle = ((state as? ViewState.Success<*>)?.data as? HomeStash)?.get(type)
@@ -118,7 +121,8 @@ internal fun ForYou(
         bundle?.hasClusters() == true -> StreamRows(
             streamBundle = bundle,
             onAppClick = { onAppClick(it.packageName) },
-            onSeeAll = onSeeAll
+            onSeeAll = onSeeAll,
+            onScrolledToEnd = onLoadMore
         )
         state is ViewState.Error -> ErrorPlaceholder(onRetry = onRetry)
         state is ViewState.Success<*> -> CenteredText(stringResource(R.string.no_apps_available))

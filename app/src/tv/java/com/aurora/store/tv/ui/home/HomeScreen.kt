@@ -114,12 +114,14 @@ fun HomeScreen(
                 type = ContentType.APPLICATION,
                 forYou = appsState,
                 onRetryForYou = { appsViewModel.getStreamBundle(ContentType.APPLICATION) },
+                onLoadMoreForYou = { appsViewModel.observe(ContentType.APPLICATION) },
                 onNavigateTo = onNavigateTo
             )
             HomeSection.GAMES -> StoreTabs(
                 type = ContentType.GAME,
                 forYou = gamesState,
                 onRetryForYou = { gamesViewModel.getStreamBundle(ContentType.GAME) },
+                onLoadMoreForYou = { gamesViewModel.observe(ContentType.GAME) },
                 onNavigateTo = onNavigateTo
             )
             HomeSection.SEARCH -> SearchSection(onAppClick = onAppClick)
