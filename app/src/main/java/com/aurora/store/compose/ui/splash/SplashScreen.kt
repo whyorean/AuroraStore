@@ -58,6 +58,7 @@ import com.aurora.store.compose.composable.AuroraTextButton
 import com.aurora.store.compose.composable.InfoButton
 import com.aurora.store.compose.composable.InfoEntry
 import com.aurora.store.compose.composable.TooltipIconButton
+import com.aurora.store.compose.composable.firstFocusOnTv
 import com.aurora.store.compose.composition.LocalNetworkStatus
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.data.model.AuthState
@@ -271,7 +272,7 @@ fun SplashScreen(
 
                         offerRetry -> {
                             AuroraButton(
-                                modifier = Modifier.fillMaxWidth(),
+                                modifier = Modifier.fillMaxWidth().firstFocusOnTv(),
                                 enabled = isOnline,
                                 onClick = { viewModel.retry() }
                             ) {
@@ -319,13 +320,17 @@ fun SplashScreen(
 }
 
 @Composable
-private fun SignInChoices(
+internal fun SignInChoices(
     enabled: Boolean,
     isPickingAccount: Boolean,
     onGoogle: () -> Unit,
     onAnonymous: () -> Unit
 ) {
-    AuroraButton(modifier = Modifier.fillMaxWidth(), enabled = enabled, onClick = onGoogle) {
+    AuroraButton(
+        modifier = Modifier.fillMaxWidth().firstFocusOnTv(),
+        enabled = enabled,
+        onClick = onGoogle
+    ) {
         Text(stringResource(R.string.account_google))
     }
     if (BuildConfig.SHOW_ANONYMOUS_LOGIN) {
