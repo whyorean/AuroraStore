@@ -8,6 +8,7 @@ package com.aurora.store.tv.ui.details
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -53,6 +54,7 @@ import com.aurora.store.compose.composable.app.AnimatedAppIcon
 import com.aurora.store.compose.composable.offersNoVersion
 import com.aurora.store.compose.theme.warningColor
 import com.aurora.store.data.model.AppState
+import kotlin.math.roundToInt
 import kotlinx.coroutines.android.awaitFrame
 
 @Composable
@@ -233,6 +235,11 @@ private fun FavouriteButton(favourite: Boolean, onClick: () -> Unit) {
     }
 }
 
+private const val BANNER_WIDTH_FRACTION = 0.7f
+
+/** Play's image server sends half the banner's size unless the URL asks for one. */
+internal fun bannerUrl(url: String, width: Int): String = "${url.substringBefore('=')}=w$width-rw"
+
 @Composable
 private fun Banner(app: App, modifier: Modifier = Modifier) {
     val background = MaterialTheme.colorScheme.background
@@ -252,17 +259,18 @@ private fun Banner(app: App, modifier: Modifier = Modifier) {
         return
     }
 
-    Box(modifier = modifier) {
+    BoxWithConstraints(modifier = modifier) {
+        val width = (constraints.maxWidth * BANNER_WIDTH_FRACTION).roundToInt()
         AsyncImage(
             model = ImageRequest.Builder(LocalContext.current)
-                .data(app.coverArtwork.url)
+                .data(bannerUrl(app.coverArtwork.url, width))
                 .crossfade(true)
                 .build(),
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier
                 .align(Alignment.TopEnd)
-                .fillMaxWidth(0.7f)
+                .fillMaxWidth(BANNER_WIDTH_FRACTION)
                 .fillMaxHeight()
                 .drawWithContent {
                     drawContent()
