@@ -5,6 +5,9 @@
 
 package com.aurora.store.tv.navigation
 
+import com.aurora.gplayapi.model.App
+import com.aurora.gplayapi.model.Artwork
+import com.aurora.gplayapi.model.StreamCluster
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.navigation.Screen
 import com.aurora.store.data.room.update.Update
@@ -89,5 +92,15 @@ class RoutesTest {
             fileList = emptyList(),
             sharedLibs = emptyList()
         )
+    }
+
+    @Test
+    fun seeAllKeepsEachAppsBanner() {
+        val app = App(packageName = "a", coverArtwork = Artwork(url = "banner.png", width = 1024))
+        val cluster = StreamCluster(id = "c", title = "Row", apps = listOf(app))
+
+        val page = Destination.StreamBrowse(cluster).toTvKey() as TvScreen.StreamBrowse
+
+        assertThat(page.streamCluster.apps.single().coverArtwork.url).isEqualTo("banner.png")
     }
 }

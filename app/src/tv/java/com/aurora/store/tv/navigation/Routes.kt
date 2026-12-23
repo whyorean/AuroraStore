@@ -6,6 +6,8 @@
 package com.aurora.store.tv.navigation
 
 import androidx.navigation3.runtime.NavKey
+import com.aurora.gplayapi.model.Artwork
+import com.aurora.gplayapi.model.StreamCluster
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.navigation.Screen
 import com.aurora.store.compose.navigation.slim
@@ -21,7 +23,7 @@ fun Destination.toTvKey(): NavKey? = when (this) {
     Destination.Search -> TvScreen.Home(HomeSection.SEARCH)
     Destination.Downloads -> Screen.Downloads.toTvKey()
     Destination.Notifications -> Screen.Notifications
-    is Destination.StreamBrowse -> TvScreen.StreamBrowse(cluster.slim())
+    is Destination.StreamBrowse -> TvScreen.StreamBrowse(cluster.slimWithBanners())
     is Destination.ExpandedStreamBrowse -> TvScreen.Browse(title, browseUrl)
     is Destination.CategoryBrowse -> TvScreen.CategoryBrowse(category.title, category.browseUrl)
     is Destination.PermissionRationale -> Screen.PermissionRationale(permissions)
@@ -67,4 +69,12 @@ private fun homeSection(tab: Int): HomeSection = when (MainTab.entries.getOrNull
     MainTab.GAMES -> HomeSection.GAMES
     MainTab.UPDATES -> HomeSection.UPDATES
     else -> HomeSection.APPS
+}
+
+private fun StreamCluster.slimWithBanners(): StreamCluster = slim().let { slim ->
+    slim.copy(
+        apps = slim.apps.zip(apps) { small, full ->
+            small.copy(coverArtwork = Artwork(url = full.coverArtwork.url))
+        }
+    )
 }
