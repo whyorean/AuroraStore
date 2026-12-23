@@ -6,7 +6,9 @@
 package com.aurora.store.tv.ui.details
 
 import androidx.compose.foundation.focusGroup
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -15,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -26,6 +29,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.aurora.store.R
+import com.aurora.store.compose.composable.LabelBadge
 import com.aurora.store.tv.ui.browse.CenteredProgress
 import com.aurora.store.tv.ui.browse.PageList
 import com.aurora.store.tv.ui.browse.PageTitle
@@ -83,27 +87,37 @@ fun PermissionsScreen(
                         else -> info.loadDescription(packageManager)?.toString()
                             ?: stringResource(R.string.no_description)
                     }
-                    OutlinedRow(onClick = {}, modifier = Modifier.fillMaxWidth()) {
-                        Column(
-                            modifier = Modifier.padding(dimensionResource(R.dimen.spacing_medium))
-                        ) {
-                            Text(
-                                text = if (permission in newPermissions) {
-                                    "$label · ${stringResource(R.string.permission_new)}"
-                                } else {
-                                    label
-                                },
-                                style = MaterialTheme.typography.titleSmall
-                            )
-                            Text(
-                                text = description,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
+                    PermissionRow(
+                        label = label,
+                        description = description,
+                        isNew = permission in newPermissions
+                    )
                 }
             }
+        }
+    }
+}
+
+@Composable
+internal fun PermissionRow(label: String, description: String, isNew: Boolean) {
+    OutlinedRow(onClick = {}, modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(dimensionResource(R.dimen.spacing_medium))) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(
+                    dimensionResource(R.dimen.spacing_small)
+                ),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(text = label, style = MaterialTheme.typography.titleSmall)
+                if (isNew) {
+                    LabelBadge(text = stringResource(R.string.permission_new), emphasized = true)
+                }
+            }
+            Text(
+                text = description,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
     }
 }

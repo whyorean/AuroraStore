@@ -85,7 +85,7 @@ fun ScreenshotViewer(screenshots: List<Artwork>, initialIndex: Int) {
             modifier = Modifier.fillMaxSize()
         )
         Text(
-            text = "${index + 1} / ${shots.size}",
+            text = stringResource(R.string.details_screenshot_position, index + 1, shots.size),
             color = Color.White,
             modifier = Modifier
                 .align(Alignment.TopEnd)
