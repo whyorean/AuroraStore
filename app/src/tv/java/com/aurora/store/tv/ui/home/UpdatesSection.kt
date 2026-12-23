@@ -23,6 +23,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -33,13 +34,16 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.OutlinedButton
 import androidx.tv.material3.Text
 import com.aurora.store.R
+import com.aurora.store.compose.composition.LocalMessenger
 import com.aurora.store.data.model.DownloadStatus
 import com.aurora.store.data.room.download.Download
 import com.aurora.store.data.room.update.Update
 import com.aurora.store.tv.ui.browse.CenteredProgress
 import com.aurora.store.tv.ui.commons.AppListRow
 import com.aurora.store.tv.ui.commons.StorageWarnings
+import com.aurora.store.tv.ui.commons.UpdateCheckDialogs
 import com.aurora.store.tv.ui.commons.rememberFocusMemory
+import com.aurora.store.tv.ui.commons.rememberUpdateCheck
 import com.aurora.store.tv.ui.commons.remembersFocus
 import com.aurora.store.viewmodel.all.UpdatesViewModel
 
@@ -63,6 +67,10 @@ fun UpdatesSection(
         }
     }
     StorageWarnings(viewModel.storageWarning)
+    val updateCheck = rememberUpdateCheck(viewModel::getNewTrackers)
+    UpdateCheckDialogs(updateCheck)
+    val messenger = LocalMessenger.current
+    val resources = LocalResources.current
 
     val updateMap = remember(updates, downloads) {
         updates?.associateWith { update ->
@@ -111,7 +119,12 @@ fun UpdatesSection(
                     UpdatesHeader(
                         count = entries.size,
                         anyActive = anyActive,
-                        onUpdateAll = { viewModel.downloadAll(entries.map { it.key }) },
+                        onUpdateAll = {
+                            updateCheck.updateAll(entries.map { it.key }) { selected, skipped ->
+                                if (selected.isNotEmpty()) viewModel.downloadAll(selected)
+                                skipped.message(resources)?.let(messenger::show)
+                            }
+                        },
                         onCancelAll = { viewModel.cancelDownloads(packageNames) },
                         onCheck = viewModel::fetchUpdates
                     )
@@ -123,7 +136,12 @@ fun UpdatesSection(
                             update = entry.key,
                             download = entry.value,
                             onClick = { onAppClick(entry.key.packageName) },
-                            onUpdate = { viewModel.download(entry.key) },
+                            onUpdate = {
+                                updateCheck.update(
+                                    entry.key.packageName,
+                                    entry.key.newPermissions
+                                ) { viewModel.download(entry.key) }
+                            },
                             onCancel = { viewModel.cancelDownload(entry.key.packageName) },
                             rowModifier = Modifier.remembersFocus(
                                 focus,

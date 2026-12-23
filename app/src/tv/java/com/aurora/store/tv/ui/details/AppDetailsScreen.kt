@@ -53,6 +53,8 @@ import com.aurora.store.data.installer.AppInstaller
 import com.aurora.store.data.model.AppState
 import com.aurora.store.tv.ui.browse.CenteredProgress
 import com.aurora.store.tv.ui.commons.StorageWarnings
+import com.aurora.store.tv.ui.commons.UpdateCheckDialogs
+import com.aurora.store.tv.ui.commons.rememberUpdateCheck
 import com.aurora.store.util.PackageUtil
 import com.aurora.store.viewmodel.details.AppDetailsViewModel
 import com.jakewharton.processphoenix.ProcessPhoenix
@@ -127,6 +129,19 @@ fun AppDetailsScreen(
             ProcessPhoenix.triggerRebirth(context, intent)
         }
     )
+    val updateCheck = rememberUpdateCheck(viewModel::getNewTrackers)
+    UpdateCheckDialogs(updateCheck)
+    fun installOrUpdate(proceed: () -> Unit) {
+        if (state is AppState.Updatable) {
+            val newPermissions =
+                PackageUtil.getNewPermissions(context, packageName, loadedApp.permissions)
+            updateCheck.update(packageName, newPermissions) {
+                installCheck.install(loadedApp, proceed)
+            }
+        } else {
+            installCheck.install(loadedApp, proceed)
+        }
+    }
 
     var page by rememberSaveable { mutableStateOf<DetailsPage?>(null) }
     var showActions by rememberSaveable { mutableStateOf(false) }
@@ -166,9 +181,7 @@ fun AppDetailsScreen(
                 state = state,
                 favourite = favourite,
                 canUninstall = canUninstall,
-                onInstall = {
-                    installCheck.install(loadedApp) { viewModel.enqueueDownload(loadedApp) }
-                },
+                onInstall = { installOrUpdate { viewModel.enqueueDownload(loadedApp) } },
                 onCancel = { viewModel.cancelDownload(loadedApp) },
                 onOpen = {
                     val launchIntent = PackageUtil.getLaunchIntent(context, packageName)
@@ -297,9 +310,7 @@ fun AppDetailsScreen(
                 installCheck.install(requested) { viewModel.enqueueDownload(requested, approval) }
             },
             onInstallWith = { account ->
-                installCheck.install(loadedApp) {
-                    viewModel.enqueueDownloadWith(loadedApp, account.id)
-                }
+                installOrUpdate { viewModel.enqueueDownloadWith(loadedApp, account.id) }
             },
             onDismiss = { showActions = false }
         )
