@@ -23,6 +23,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
+import androidx.test.platform.app.InstrumentationRegistry
 import com.aurora.store.IsolatedTest
 import com.aurora.store.compose.composition.LocalInSidePanel
 import org.junit.Test
@@ -45,6 +46,8 @@ class TopAppBarTest : IsolatedTest() {
     @OptIn(ExperimentalTestApi::class)
     @Test
     fun downFromTheBarReachesContentDrawnUnderIt() {
+        // Phones start in touch mode, where buttons take no focus until a key is pressed
+        InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
         setContent {
             Scaffold(topBar = { TopAppBar(title = "Settings") }) { paddingValues ->
                 LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = paddingValues) {
