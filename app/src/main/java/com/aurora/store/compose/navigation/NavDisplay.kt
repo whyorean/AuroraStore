@@ -19,6 +19,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -101,6 +103,7 @@ internal interface NavDisplayEntryPoint {
 @Composable
 fun NavDisplay(startDestination: NavKey) {
     val backstack = rememberNavBackStack(startDestination)
+    var screenGeneration by rememberSaveable { mutableIntStateOf(0) }
     val context = LocalContext.current
 
     val motionScheme = MaterialTheme.motionScheme
@@ -146,16 +149,14 @@ fun NavDisplay(startDestination: NavKey) {
 
     // Send the user back to Splash whenever a ViewModel reports the saved Play
     // token was rejected. SplashScreen re-validates via a live Play call and
-    // rebuilds auth on failure, then routes to AppDetails if a packageName was attached.
+    // rebuilds auth on failure, then reopens the screens that were open.
     LaunchedEffect(Unit) {
         AuroraApp.events.authEvent.collect { event ->
             if (event is AuthEvent.SessionExpired) {
                 if (backstack.lastOrNull() is Screen.Splash) return@collect
                 val authProvider = authProvider().apply { recordSessionRejection() }
-                val packageName = event.packageName
-                    .takeUnless { authProvider.isSessionRepeatedlyRejected }
-                backstack.clear()
-                backstack.add(Screen.Splash(packageName))
+                screenGeneration++
+                backstack.redirectToSplash(keepScreens = !authProvider.isSessionRepeatedlyRejected)
             }
         }
     }
@@ -251,7 +252,7 @@ fun NavDisplay(startDestination: NavKey) {
             (slideInHorizontally(navSlideSpec) { -axisOffset } + fadeIn(navFadeSpec)) togetherWith
                 (slideOutHorizontally(navSlideSpec) { axisOffset } + fadeOut(navFadeSpec))
         },
-        entryProvider = entryProvider {
+        entryProvider = entryProvider<NavKey> {
             entry<Screen.Main> { screen ->
                 MainScreen(
                     initialTab = screen.initialTab,
@@ -338,6 +339,9 @@ fun NavDisplay(startDestination: NavKey) {
                 SplashScreen(
                     deepLinkPackageName = screen.packageName,
                     onNavigateTo = { destination ->
+                        if (destination is Destination.Main && backstack.resumeAfter(screen)) {
+                            return@SplashScreen
+                        }
                         // Navigation3 hands a leftover Splash back with its finished AuthViewModel
                         if (destination is Destination.AppDetails) backstack.remove(screen)
                         navigate(destination)
@@ -377,6 +381,6 @@ fun NavDisplay(startDestination: NavKey) {
             }
             entry<Screen.SourceFilters> { SourceFiltersScreen() }
             entry<Screen.SecurityPreference> { SecurityPreferenceScreen() }
-        }
+        }.inGeneration(screenGeneration)
     )
 }
