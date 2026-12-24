@@ -6,6 +6,10 @@
 package com.aurora.store.tv.ui.details
 
 import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.input.key.Key
@@ -92,6 +96,34 @@ class DetailsHeroTest {
     @Test
     fun opensWithFocusOnMainAction() {
         setHero()
+
+        button(R.string.action_install).assertIsFocused()
+    }
+
+    @Test
+    fun uninstallGoingAwayMovesFocusToMainAction() {
+        var state: AppState by mutableStateOf(AppState.Installed("5.0", 5))
+        composeTestRule.setContent {
+            Theme {
+                DetailsHero(
+                    app = app,
+                    state = state,
+                    favourite = false,
+                    canUninstall = true,
+                    onInstall = {},
+                    onCancel = {},
+                    onOpen = {},
+                    onUninstall = {},
+                    onFavourite = {},
+                    onMore = {},
+                    onOpenSpoof = {},
+                    mainActionFocus = remember { FocusRequester() }
+                )
+            }
+        }
+        button(R.string.action_uninstall).requestFocus().assertIsFocused()
+
+        composeTestRule.runOnIdle { state = AppState.Unavailable }
 
         button(R.string.action_install).assertIsFocused()
     }
