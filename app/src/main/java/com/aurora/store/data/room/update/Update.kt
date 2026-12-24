@@ -169,3 +169,7 @@ data class Update(
         null
     }
 }
+
+/** What an update downloads: its delta when Play offers one, else the whole app. */
+val Update.shownSize: Long
+    get() = if (downloadSize > 0) downloadSize else size

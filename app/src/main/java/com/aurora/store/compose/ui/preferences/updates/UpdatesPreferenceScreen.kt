@@ -18,13 +18,11 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -50,6 +48,8 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.aurora.extensions.isIgnoringBatteryOptimizations
 import com.aurora.extensions.isTAndAbove
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraAlertDialog
+import com.aurora.store.compose.composable.AuroraTextButton
 import com.aurora.store.compose.composable.CheckboxRow
 import com.aurora.store.compose.composable.PreferenceHeader
 import com.aurora.store.compose.composable.SwitchListItem
@@ -75,6 +75,7 @@ import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_CHECK_INTERVAL
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_EXTENDED
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_WARN_PERMISSIONS
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_WARN_TRACKERS
+import com.aurora.store.util.TvSupport
 import com.aurora.store.util.save
 import com.aurora.store.viewmodel.all.UpdatesViewModel
 import kotlin.math.abs
@@ -453,7 +454,7 @@ private fun UpdatesRestrictionsDialog(onUpdateAutomatedCheck: () -> Unit, onDism
         onUpdateAutomatedCheck()
     }
 
-    AlertDialog(
+    AuroraAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.pref_updates_restrictions_title)) },
         text = {
@@ -476,18 +477,20 @@ private fun UpdatesRestrictionsDialog(onUpdateAutomatedCheck: () -> Unit, onDism
                         save(PREFERENCES_UPDATES_RESTRICTIONS_IDLE, checked)
                     }
                 )
-                CheckboxRow(
-                    label = stringResource(R.string.pref_updates_restrictions_battery),
-                    checked = battery,
-                    onCheckedChange = { checked ->
-                        battery = checked
-                        save(PREFERENCES_UPDATES_RESTRICTIONS_BATTERY, checked)
-                    }
-                )
+                if (PREFERENCES_UPDATES_RESTRICTIONS_BATTERY in TvSupport.updateRestrictions()) {
+                    CheckboxRow(
+                        label = stringResource(R.string.pref_updates_restrictions_battery),
+                        checked = battery,
+                        onCheckedChange = { checked ->
+                            battery = checked
+                            save(PREFERENCES_UPDATES_RESTRICTIONS_BATTERY, checked)
+                        }
+                    )
+                }
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) {
+            AuroraTextButton(onClick = onDismiss) {
                 Text(stringResource(R.string.action_done))
             }
         }
@@ -502,7 +505,8 @@ private fun restrictionsSummary(context: Context): List<Int> = listOfNotNull(
         Preferences.getBoolean(context, PREFERENCES_UPDATES_RESTRICTIONS_IDLE, true)
     },
     R.string.pref_updates_restrictions_battery_short.takeIf {
-        Preferences.getBoolean(context, PREFERENCES_UPDATES_RESTRICTIONS_BATTERY, true)
+        PREFERENCES_UPDATES_RESTRICTIONS_BATTERY in TvSupport.updateRestrictions() &&
+            Preferences.getBoolean(context, PREFERENCES_UPDATES_RESTRICTIONS_BATTERY, true)
     }
 )
 

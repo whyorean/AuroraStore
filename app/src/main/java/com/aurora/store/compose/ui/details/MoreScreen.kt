@@ -183,7 +183,7 @@ private fun ScreenContent(
  * Composable to show dependencies of an app
  */
 @Composable
-private fun AppDependencies(dependencies: List<App>, onNavigateTo: (Destination) -> Unit) {
+internal fun AppDependencies(dependencies: List<App>, onNavigateTo: (Destination) -> Unit) {
     SectionHeader(title = stringResource(R.string.details_dependencies))
     if (dependencies.isEmpty()) {
         Info(
@@ -207,7 +207,7 @@ private fun AppDependencies(dependencies: List<App>, onNavigateTo: (Destination)
 }
 
 @Composable
-private fun AppFiles(files: List<AppFile>) {
+internal fun AppFiles(files: List<AppFile>) {
     val context = LocalContext.current
     SectionHeader(title = stringResource(R.string.details_more_files))
     files.forEach { file ->
@@ -238,7 +238,7 @@ private fun decodeBase64UrlToHex(base64: String): String? {
  * Composable to show more information about the app that maybe advanced
  */
 @Composable
-private fun AppInfoMore(app: App) {
+internal fun AppInfoMore(app: App) {
     SectionHeader(title = stringResource(R.string.details_more_info))
     Info(
         title = AnnotatedString(

@@ -15,14 +15,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -45,12 +42,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.Constants.URL_DISCLAIMER
 import com.aurora.Constants.URL_LICENSE
 import com.aurora.Constants.URL_TOS
-import com.aurora.extensions.browse
 import com.aurora.store.BuildConfig
 import com.aurora.store.R
 import com.aurora.store.compose.composable.AccountListItem
 import com.aurora.store.compose.composable.ActionItem
+import com.aurora.store.compose.composable.AuroraAlertDialog
 import com.aurora.store.compose.composable.AuroraBottomSheet
+import com.aurora.store.compose.composable.AuroraDropdownMenu
+import com.aurora.store.compose.composable.AuroraTextButton
 import com.aurora.store.compose.composable.ConfirmDialog
 import com.aurora.store.compose.composable.InfoButton
 import com.aurora.store.compose.composable.InfoEntry
@@ -60,6 +59,7 @@ import com.aurora.store.compose.composable.TooltipIconButton
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.bottomOnly
 import com.aurora.store.compose.composable.exceptBottom
+import com.aurora.store.compose.composable.rememberLinkOpener
 import com.aurora.store.compose.composition.LocalMessenger
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.preview.ThemePreviewProvider
@@ -177,12 +177,12 @@ fun AccountsScreen(
     }
 
     accountToSetDefault?.let { account ->
-        AlertDialog(
+        AuroraAlertDialog(
             onDismissRequest = { accountToSetDefault = null },
             title = { Text(text = stringResource(R.string.account_set_default_title)) },
             text = { Text(text = stringResource(R.string.account_set_default_message)) },
             confirmButton = {
-                TextButton(
+                AuroraTextButton(
                     onClick = {
                         accountToSetDefault = null
                         isSwitchingDefault = true
@@ -193,7 +193,7 @@ fun AccountsScreen(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { accountToSetDefault = null }) {
+                AuroraTextButton(onClick = { accountToSetDefault = null }) {
                     Text(text = stringResource(R.string.action_cancel))
                 }
             }
@@ -398,7 +398,7 @@ private fun SectionLabel(text: String) {
 
 @Composable
 private fun OverflowMenu(onRefreshAll: () -> Unit) {
-    val context = LocalContext.current
+    val openLink = rememberLinkOpener()
     var expanded by remember { mutableStateOf(false) }
     val links = mapOf(
         R.string.menu_terms to URL_TOS,
@@ -412,7 +412,7 @@ private fun OverflowMenu(onRefreshAll: () -> Unit) {
             label = stringResource(R.string.menu),
             onClick = { expanded = true }
         )
-        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+        AuroraDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             DropdownMenuItem(
                 text = { Text(text = stringResource(R.string.account_refresh_all)) },
                 onClick = {
@@ -422,11 +422,12 @@ private fun OverflowMenu(onRefreshAll: () -> Unit) {
             )
             HorizontalDivider()
             links.forEach { (label, url) ->
+                val title = stringResource(label)
                 DropdownMenuItem(
-                    text = { Text(text = stringResource(label)) },
+                    text = { Text(text = title) },
                     onClick = {
                         expanded = false
-                        context.browse(url)
+                        openLink(url, title)
                     }
                 )
             }

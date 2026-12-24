@@ -6,7 +6,6 @@
 package com.aurora.store.compose.composable
 
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Text
 import androidx.compose.material3.TooltipAnchorPosition
@@ -44,7 +43,12 @@ fun TooltipIconButton(
     content: @Composable () -> Unit
 ) {
     WithTooltip(label = label) {
-        IconButton(onClick = onClick, modifier = modifier, enabled = enabled, content = content)
+        AuroraIconButton(
+            onClick = onClick,
+            modifier = modifier,
+            enabled = enabled,
+            content = content
+        )
     }
 }
 

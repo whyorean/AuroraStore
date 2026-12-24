@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -132,7 +131,7 @@ fun FavouriteListItem(
                         )
                     }
                     WithTooltip(label = stringResource(R.string.action_unfavourite)) {
-                        IconButton(
+                        AuroraIconButton(
                             onClick = {
                                 haptics.performHapticFeedback(HapticFeedbackType.ToggleOff)
                                 triggerRemove()

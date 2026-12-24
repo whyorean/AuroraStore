@@ -20,14 +20,12 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ContainedLoadingIndicator
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.adaptive.WindowAdaptiveInfo
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
@@ -57,6 +55,8 @@ import com.aurora.extensions.browse
 import com.aurora.extensions.isWindowCompact
 import com.aurora.gplayapi.model.App
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraAlertDialog
+import com.aurora.store.compose.composable.AuroraTextButton
 import com.aurora.store.compose.composable.ErrorPlaceholder
 import com.aurora.store.compose.composable.ExternalLinkIcon
 import com.aurora.store.compose.composable.Info
@@ -229,7 +229,7 @@ private fun LazyListScope.latestTrackers(
             subtitle = formatExodusDate(report.date),
             trailing = if (trackers.isNotEmpty()) {
                 {
-                    TextButton(onClick = onToggleSignatures) {
+                    AuroraTextButton(onClick = onToggleSignatures) {
                         Text(
                             text = stringResource(
                                 if (showSignatures) {
@@ -264,7 +264,7 @@ private fun LazyListScope.latestTrackers(
         }
     }
     item(key = "latest_view_report") {
-        TextButton(
+        AuroraTextButton(
             modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.spacing_xsmall)),
             onClick = onViewReport
         ) {
@@ -340,7 +340,7 @@ private fun ExodusReportDialog(
     onViewReport: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    AlertDialog(
+    AuroraAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(report.version) },
         text = {
@@ -360,12 +360,12 @@ private fun ExodusReportDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) {
+            AuroraTextButton(onClick = onDismiss) {
                 Text(stringResource(R.string.action_close))
             }
         },
         dismissButton = {
-            TextButton(onClick = onViewReport) {
+            AuroraTextButton(onClick = onViewReport) {
                 Text(stringResource(R.string.exodus_view_report))
             }
         }

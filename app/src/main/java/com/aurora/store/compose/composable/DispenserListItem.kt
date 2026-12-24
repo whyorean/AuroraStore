@@ -7,9 +7,7 @@ package com.aurora.store.compose.composable
 
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -41,7 +39,7 @@ fun DispenserListItem(
         trailing = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 WithTooltip(label = stringResource(R.string.action_copy)) {
-                    IconButton(onClick = onCopy) {
+                    AuroraIconButton(onClick = onCopy) {
                         Icon(
                             painter = painterResource(R.drawable.ic_file_copy),
                             contentDescription = stringResource(R.string.action_copy)
@@ -50,7 +48,7 @@ fun DispenserListItem(
                 }
                 val host = remember(url) { url.toHttpUrlOrNull()?.host ?: url }
                 val label = stringResource(R.string.remove_named, host)
-                TextButton(
+                AuroraTextButton(
                     modifier = Modifier.semantics { contentDescription = label },
                     onClick = onClear
                 ) {

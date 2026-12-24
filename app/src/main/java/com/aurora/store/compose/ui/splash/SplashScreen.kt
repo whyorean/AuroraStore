@@ -21,13 +21,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -55,9 +52,13 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.store.BuildConfig
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraButton
+import com.aurora.store.compose.composable.AuroraOutlinedButton
+import com.aurora.store.compose.composable.AuroraTextButton
 import com.aurora.store.compose.composable.InfoButton
 import com.aurora.store.compose.composable.InfoEntry
 import com.aurora.store.compose.composable.TooltipIconButton
+import com.aurora.store.compose.composable.firstFocusOnTv
 import com.aurora.store.compose.composition.LocalNetworkStatus
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.data.model.AuthState
@@ -270,14 +271,14 @@ fun SplashScreen(
                         )
 
                         offerRetry -> {
-                            Button(
-                                modifier = Modifier.fillMaxWidth(),
+                            AuroraButton(
+                                modifier = Modifier.fillMaxWidth().firstFocusOnTv(),
                                 enabled = isOnline,
                                 onClick = { viewModel.retry() }
                             ) {
                                 Text(stringResource(R.string.action_retry))
                             }
-                            TextButton(onClick = { wantsOtherAccount = true }) {
+                            AuroraTextButton(onClick = { wantsOtherAccount = true }) {
                                 Text(stringResource(R.string.splash_other_account))
                             }
                         }
@@ -308,7 +309,7 @@ fun SplashScreen(
                     }
 
                     if (failure?.dispenserProblem == true && !isLoading) {
-                        TextButton(onClick = { onNavigateTo(Destination.Dispenser) }) {
+                        AuroraTextButton(onClick = { onNavigateTo(Destination.Dispenser) }) {
                             Text(stringResource(R.string.pref_dispenser_title))
                         }
                     }
@@ -319,17 +320,21 @@ fun SplashScreen(
 }
 
 @Composable
-private fun SignInChoices(
+internal fun SignInChoices(
     enabled: Boolean,
     isPickingAccount: Boolean,
     onGoogle: () -> Unit,
     onAnonymous: () -> Unit
 ) {
-    Button(modifier = Modifier.fillMaxWidth(), enabled = enabled, onClick = onGoogle) {
+    AuroraButton(
+        modifier = Modifier.fillMaxWidth().firstFocusOnTv(),
+        enabled = enabled,
+        onClick = onGoogle
+    ) {
         Text(stringResource(R.string.account_google))
     }
     if (BuildConfig.SHOW_ANONYMOUS_LOGIN) {
-        OutlinedButton(
+        AuroraOutlinedButton(
             modifier = Modifier.fillMaxWidth(),
             enabled = enabled,
             onClick = onAnonymous

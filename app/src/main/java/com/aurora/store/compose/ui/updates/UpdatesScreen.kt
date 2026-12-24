@@ -12,9 +12,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.Button
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -31,6 +29,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraButton
+import com.aurora.store.compose.composable.AuroraTextButton
 import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.RetryWhenBackOnline
 import com.aurora.store.compose.composable.ScrollToTopEffect
@@ -45,6 +45,7 @@ import com.aurora.store.data.room.download.Download
 import com.aurora.store.data.room.update.Update
 import com.aurora.store.data.room.update.UpdateRefusal
 import com.aurora.store.data.room.update.refusalIn
+import com.aurora.store.data.room.update.shownSize
 import com.aurora.store.viewmodel.all.SectionAction
 import com.aurora.store.viewmodel.all.UpdateSortBy
 import com.aurora.store.viewmodel.all.UpdatesViewModel
@@ -324,17 +325,14 @@ private const val EMPTY_STATE_HEIGHT = 0.7f
 @Composable
 private fun SectionActionButton(action: SectionAction, onClick: (SectionAction) -> Unit) {
     when (action) {
-        is SectionAction.UpdateAll -> Button(onClick = { onClick(action) }) {
+        is SectionAction.UpdateAll -> AuroraButton(onClick = { onClick(action) }) {
             Text(stringResource(R.string.action_update_all))
         }
-        is SectionAction.CancelAll -> TextButton(onClick = { onClick(action) }) {
+        is SectionAction.CancelAll -> AuroraTextButton(onClick = { onClick(action) }) {
             Text(stringResource(R.string.download_cancel_all))
         }
     }
 }
-
-private val Update.shownSize: Long
-    get() = if (downloadSize > 0) downloadSize else size
 
 private fun LazyListScope.updateItems(
     entries: List<Pair<Update, Download?>>,

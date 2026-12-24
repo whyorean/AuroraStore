@@ -10,13 +10,13 @@ import com.aurora.gplayapi.device.DeviceProfile
 import com.aurora.gplayapi.device.DeviceRegistry
 import com.aurora.store.util.Preferences
 import com.aurora.store.util.Preferences.PREFERENCE_LANGUAGES
+import com.aurora.store.util.RestorePreferencesRule
 import com.google.common.truth.Truth.assertThat
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import java.util.Locale
 import java.util.Properties
 import javax.inject.Inject
-import org.junit.After
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -28,6 +28,9 @@ class AuthProviderTest {
 
     @get:Rule
     var hiltAndroidRule = HiltAndroidRule(this)
+
+    @get:Rule
+    val restorePreferences = RestorePreferencesRule()
 
     @Inject
     lateinit var authProvider: AuthProvider
@@ -46,18 +49,13 @@ class AuthProviderTest {
         assertThat(devices.size).isAtLeast(2)
     }
 
-    @After
-    fun tearDown() {
-        Preferences.remove(spoofProvider.context, PREFERENCE_LANGUAGES)
-        spoofProvider.removeSpoofDeviceProperties()
-    }
-
     private fun deviceFor(properties: Properties): DeviceProfile =
         DeviceRegistry.parse(properties.getProperty("Build.PRODUCT", "test"), properties)
 
     @Test
     fun sessionBuiltForTheActiveSpoofIsAccepted() {
         spoofProvider.setSpoofDeviceProperties(devices.first())
+        spoofProvider.applyChanges()
 
         assertThat(
             authProvider.matchesActiveSpoof(deviceFor(devices.first()), Locale.getDefault())
@@ -67,6 +65,7 @@ class AuthProviderTest {
     @Test
     fun sessionBuiltForAnotherDeviceIsRejected() {
         spoofProvider.setSpoofDeviceProperties(devices.first())
+        spoofProvider.applyChanges()
 
         assertThat(
             authProvider.matchesActiveSpoof(deviceFor(devices.last()), Locale.getDefault())
@@ -79,6 +78,7 @@ class AuthProviderTest {
         assertThat(authProvider.matchesActiveSpoof(native, Locale.getDefault())).isTrue()
 
         spoofProvider.setSpoofDeviceProperties(devices.first())
+        spoofProvider.applyChanges()
 
         assertThat(authProvider.matchesActiveSpoof(native, Locale.getDefault())).isFalse()
     }
@@ -87,6 +87,7 @@ class AuthProviderTest {
     fun sessionBuiltForAnotherLocaleIsRejected() {
         spoofProvider.setSpoofDeviceProperties(devices.first())
         spoofProvider.setLanguages(listOf(Locale.JAPAN))
+        spoofProvider.applyChanges()
 
         assertThat(
             authProvider.matchesActiveSpoof(deviceFor(devices.first()), Locale.getDefault())

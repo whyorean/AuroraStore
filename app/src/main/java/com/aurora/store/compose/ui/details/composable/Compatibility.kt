@@ -59,23 +59,7 @@ fun Compatibility(
         return
     }
 
-    val reported = showScores && plexusState == PlexusState.LOADED
-    val aosp = plexusScores?.aosp?.status.takeIf { reported }
-    val microG = plexusScores?.microG?.status.takeIf { reported }
-    val (title, subtitle) = when {
-        aosp == R.string.details_compatibility_status_compatible ->
-            R.string.details_compatibility_gms_used_title to
-                R.string.details_compatibility_gms_used_subtitle
-
-        microG == R.string.details_compatibility_status_compatible ||
-            microG == R.string.details_compatibility_status_limited ->
-            R.string.details_compatibility_microg_title to
-                R.string.details_compatibility_microg_subtitle
-
-        else ->
-            R.string.details_compatibility_gms_required_title to
-                R.string.details_compatibility_gms_required_subtitle
-    }
+    val (title, subtitle) = gmsVerdict(plexusScores, plexusState, showScores)
     val works = title == R.string.details_compatibility_gms_used_title
     val icon = if (works) R.drawable.ic_check_circle else R.drawable.ic_disclaimer
     Info(
@@ -102,6 +86,31 @@ fun Compatibility(
             title = AnnotatedString(text = stringResource(rowTitle)),
             description = AnnotatedString(text = stringResource(status))
         )
+    }
+}
+
+/** Title and subtitle string resources for how an app that needs Google services runs without them. */
+internal fun gmsVerdict(
+    plexusScores: Scores?,
+    plexusState: PlexusState,
+    showScores: Boolean
+): Pair<Int, Int> {
+    val reported = showScores && plexusState == PlexusState.LOADED
+    val aosp = plexusScores?.aosp?.status.takeIf { reported }
+    val microG = plexusScores?.microG?.status.takeIf { reported }
+    return when {
+        aosp == R.string.details_compatibility_status_compatible ->
+            R.string.details_compatibility_gms_used_title to
+                R.string.details_compatibility_gms_used_subtitle
+
+        microG == R.string.details_compatibility_status_compatible ||
+            microG == R.string.details_compatibility_status_limited ->
+            R.string.details_compatibility_microg_title to
+                R.string.details_compatibility_microg_subtitle
+
+        else ->
+            R.string.details_compatibility_gms_required_title to
+                R.string.details_compatibility_gms_required_subtitle
     }
 }
 

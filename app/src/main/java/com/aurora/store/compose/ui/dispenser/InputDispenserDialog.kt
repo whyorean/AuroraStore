@@ -10,10 +10,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -30,6 +28,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraAlertDialog
+import com.aurora.store.compose.composable.AuroraTextButton
 import com.aurora.store.viewmodel.dispenser.DispenserUrlProblem
 import com.aurora.store.viewmodel.dispenser.dispenserUrlProblem
 import kotlinx.coroutines.android.awaitFrame
@@ -64,7 +64,7 @@ fun InputDispenserDialog(
         focusRequester.requestFocus()
     }
 
-    AlertDialog(
+    AuroraAlertDialog(
         title = { Text(text = stringResource(R.string.add_dispenser_title)) },
         text = {
             Column(
@@ -96,12 +96,12 @@ fun InputDispenserDialog(
         },
         onDismissRequest = onDismiss,
         confirmButton = {
-            TextButton(onClick = { submit() }, enabled = problem == null) {
+            AuroraTextButton(onClick = { submit() }, enabled = problem == null) {
                 Text(text = stringResource(R.string.add))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            AuroraTextButton(onClick = onDismiss) {
                 Text(text = stringResource(R.string.action_cancel))
             }
         }

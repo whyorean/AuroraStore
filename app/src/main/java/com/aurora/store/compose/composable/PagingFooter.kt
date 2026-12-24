@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
@@ -54,7 +53,7 @@ fun LazyListScope.pagingFooter(items: LazyPagingItems<*>) {
                     text = stringResource(R.string.paging_load_more_failed),
                     style = MaterialTheme.typography.bodyMedium
                 )
-                TextButton(onClick = { items.retry() }) {
+                AuroraTextButton(onClick = { items.retry() }) {
                     Text(text = stringResource(R.string.action_retry))
                 }
             }

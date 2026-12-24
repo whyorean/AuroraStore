@@ -11,9 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -34,6 +32,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.extensions.copyToClipBoard
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraDropdownMenu
+import com.aurora.store.compose.composable.AuroraFloatingActionButton
 import com.aurora.store.compose.composable.DispenserListItem
 import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.TooltipIconButton
@@ -104,7 +104,7 @@ private fun ScreenContent(
         },
         floatingActionButton = {
             if (dispensers.isNotEmpty() || onRestoreDefaults != null) {
-                FloatingActionButton(onClick = onAddDispenser) {
+                AuroraFloatingActionButton(onClick = onAddDispenser) {
                     Icon(
                         painter = painterResource(R.drawable.ic_add),
                         contentDescription = stringResource(R.string.add_dispenser_title)
@@ -156,7 +156,7 @@ private fun RestoreMenu(onRestoreDefaults: () -> Unit) {
             label = stringResource(R.string.menu),
             onClick = { expanded = true }
         )
-        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+        AuroraDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             DropdownMenuItem(
                 text = { Text(text = stringResource(R.string.dispenser_restore_default)) },
                 onClick = {

@@ -28,7 +28,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
-import com.aurora.Constants
 import com.aurora.extensions.browse
 import com.aurora.store.R
 import com.aurora.store.compose.composable.LinkListItem
@@ -36,7 +35,6 @@ import com.aurora.store.compose.composable.pinnableHeader
 import com.aurora.store.compose.composable.roomForPinnedHeaders
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.compose.ui.about.AboutDialog
-import com.aurora.store.data.model.Link
 
 @Composable
 fun WelcomePage() {
@@ -53,50 +51,7 @@ fun WelcomePage() {
 private fun PageContent(onAboutAurora: () -> Unit = {}) {
     val context = LocalContext.current
 
-    val links = listOf(
-        Link(
-            id = 0,
-            title = stringResource(R.string.title_about),
-            subtitle = stringResource(R.string.about_aurora_store_subtitle),
-            icon = R.drawable.ic_menu_about,
-            url = "https://auroraoss.com/"
-        ),
-        Link(
-            id = 1,
-            title = stringResource(R.string.faqs_title),
-            subtitle = stringResource(R.string.faqs_subtitle),
-            icon = R.drawable.ic_faq,
-            url = "https://gitlab.com/AuroraOSS/AuroraStore/-/wikis/Frequently%20Asked%20Questions"
-        ),
-        Link(
-            id = 2,
-            title = stringResource(R.string.source_code_title),
-            subtitle = stringResource(R.string.source_code_subtitle),
-            icon = R.drawable.ic_code,
-            url = "https://gitlab.com/AuroraOSS/AuroraStore/"
-        ),
-        Link(
-            id = 3,
-            title = stringResource(R.string.menu_license),
-            subtitle = stringResource(R.string.license_subtitle),
-            icon = R.drawable.ic_license,
-            url = Constants.URL_LICENSE
-        ),
-        Link(
-            id = 4,
-            title = stringResource(R.string.privacy_policy_title),
-            subtitle = stringResource(R.string.privacy_policy_subtitle),
-            icon = R.drawable.ic_privacy,
-            url = Constants.URL_POLICY
-        ),
-        Link(
-            id = 5,
-            title = stringResource(R.string.menu_disclaimer),
-            subtitle = stringResource(R.string.disclaimer_subtitle),
-            icon = R.drawable.ic_gavel,
-            url = Constants.URL_DISCLAIMER
-        )
-    )
+    val links = welcomeLinks()
 
     val pinned = roomForPinnedHeaders()
     LazyColumn(

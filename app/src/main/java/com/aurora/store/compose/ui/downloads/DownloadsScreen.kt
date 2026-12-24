@@ -16,10 +16,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -50,6 +48,8 @@ import androidx.paging.compose.itemKey
 import com.aurora.extensions.emptyPagingItems
 import com.aurora.gplayapi.model.App
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraAlertDialog
+import com.aurora.store.compose.composable.AuroraTextButton
 import com.aurora.store.compose.composable.ContainedLoadingIndicator
 import com.aurora.store.compose.composable.DownloadListItem
 import com.aurora.store.compose.composable.ErrorPlaceholder
@@ -232,12 +232,12 @@ private fun ScreenContent(
                 onConfirm = onClearFinished
             )
         }
-        AlertDialog(
+        AuroraAlertDialog(
             title = { Text(text = confirm.title) },
             text = { Text(text = stringResource(confirm.message)) },
             onDismissRequest = { pendingMenuAction = null },
             confirmButton = {
-                TextButton(
+                AuroraTextButton(
                     onClick = {
                         pendingMenuAction = null
                         confirm.onConfirm()
@@ -247,7 +247,7 @@ private fun ScreenContent(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { pendingMenuAction = null }) {
+                AuroraTextButton(onClick = { pendingMenuAction = null }) {
                     Text(text = stringResource(confirm.dismissLabel))
                 }
             }

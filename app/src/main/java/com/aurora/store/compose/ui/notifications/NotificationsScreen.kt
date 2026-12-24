@@ -18,7 +18,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -38,6 +37,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.gplayapi.model.App
 import com.aurora.store.R
 import com.aurora.store.compose.composable.AuroraListItem
+import com.aurora.store.compose.composable.AuroraTextButton
 import com.aurora.store.compose.composable.ConfirmDialog
 import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.RowActionButton
@@ -141,7 +141,7 @@ private fun ScreenContent(
                         },
                         onClick = { onClick(entry) },
                         trailing = {
-                            TextButton(onClick = { onDismiss(entry) }) {
+                            AuroraTextButton(onClick = { onDismiss(entry) }) {
                                 Text(stringResource(R.string.action_dismiss))
                             }
                         }
@@ -184,7 +184,7 @@ private fun PendingInstallItem(
         },
         trailing = {
             val actions: @Composable () -> Unit = {
-                TextButton(onClick = onDiscard) {
+                AuroraTextButton(onClick = onDiscard) {
                     Text(stringResource(R.string.action_discard))
                 }
                 if (!isInstalling) {

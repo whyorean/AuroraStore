@@ -9,10 +9,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -23,6 +21,7 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraAlertDialog
 
 data class InfoEntry(val text: String, val title: String? = null)
 
@@ -39,7 +38,7 @@ fun InfoButton(title: String, entries: List<InfoEntry>) {
 
 @Composable
 fun InfoDialog(title: String, entries: List<InfoEntry>, onDismiss: () -> Unit) {
-    AlertDialog(
+    AuroraAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {
@@ -64,7 +63,7 @@ fun InfoDialog(title: String, entries: List<InfoEntry>, onDismiss: () -> Unit) {
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_close)) }
+            AuroraTextButton(onClick = onDismiss) { Text(stringResource(R.string.action_close)) }
         }
     )
 }

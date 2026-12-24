@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -30,6 +29,7 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.unit.dp
 import com.aurora.gplayapi.model.App
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraFilledTonalButton
 import com.aurora.store.compose.composable.Info
 import com.aurora.store.compose.composable.SectionHeader
 import com.aurora.store.compose.preview.AppPreviewProvider
@@ -71,7 +71,7 @@ fun Testing(
             ),
             description = AnnotatedString(text = stringResource(R.string.details_beta_description))
         )
-        FilledTonalButton(
+        AuroraFilledTonalButton(
             enabled = !isUpdating,
             onClick = { onTestingSubscriptionChange(!isSubscribed) }
         ) {

@@ -32,6 +32,7 @@ import com.aurora.store.R
 import com.aurora.store.data.model.Permission
 import com.aurora.store.data.model.PermissionType
 import com.aurora.store.util.PackageUtil
+import com.aurora.store.util.TvSupport
 
 private const val TAG = "PermissionProvider"
 
@@ -139,7 +140,7 @@ class PermissionProvider(private val fragment: Fragment) :
                 )
             }
 
-            return permissions
+            return permissions.filter { it.type in TvSupport.permissionTypes() }
         }
     }
 

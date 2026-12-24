@@ -12,10 +12,7 @@ import android.content.Intent
 import android.util.Log
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
@@ -25,6 +22,9 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import com.aurora.Constants.PACKAGE_NAME_GMS
 import com.aurora.extensions.toast
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraAlertDialog
+import com.aurora.store.compose.composable.AuroraOutlinedButton
+import com.aurora.store.compose.composable.AuroraTextButton
 import com.aurora.store.compose.preview.ThemePreviewProvider
 
 private const val TAG = "MicroGInstallerPrerequisiteDialog"
@@ -40,7 +40,7 @@ private const val MICROG_SETTINGS_ACTIVITY = "org.microg.gms.ui.SettingsActivity
 fun MicroGInstallerPrerequisiteDialog(onConfirm: () -> Unit = {}, onDismiss: () -> Unit = {}) {
     val context = LocalContext.current
 
-    AlertDialog(
+    AuroraAlertDialog(
         title = { Text(text = stringResource(R.string.microg_installer_prerequisite_title)) },
         text = {
             Column(
@@ -49,7 +49,7 @@ fun MicroGInstallerPrerequisiteDialog(onConfirm: () -> Unit = {}, onDismiss: () 
                 )
             ) {
                 Text(text = stringResource(R.string.microg_installer_prerequisite_desc))
-                OutlinedButton(
+                AuroraOutlinedButton(
                     onClick = {
                         try {
                             context.startActivity(
@@ -73,12 +73,12 @@ fun MicroGInstallerPrerequisiteDialog(onConfirm: () -> Unit = {}, onDismiss: () 
         },
         onDismissRequest = onDismiss,
         confirmButton = {
-            TextButton(onClick = onConfirm) {
+            AuroraTextButton(onClick = onConfirm) {
                 Text(text = stringResource(R.string.microg_installer_use))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            AuroraTextButton(onClick = onDismiss) {
                 Text(text = stringResource(R.string.action_cancel))
             }
         }

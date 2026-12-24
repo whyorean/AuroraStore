@@ -12,11 +12,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -28,6 +26,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraButton
+import com.aurora.store.compose.composable.AuroraTextButton
 import com.aurora.store.compose.preview.ThemePreviewProvider
 
 /**
@@ -70,11 +70,11 @@ fun AppLockScreen(
                 textAlign = TextAlign.Center
             )
             if (canAuthenticate) {
-                Button(onClick = onUnlock) {
+                AuroraButton(onClick = onUnlock) {
                     Text(stringResource(R.string.app_lock_unlock))
                 }
             } else {
-                Button(
+                AuroraButton(
                     onClick = {
                         runCatching {
                             context.startActivity(Intent(Settings.ACTION_SECURITY_SETTINGS))
@@ -83,7 +83,7 @@ fun AppLockScreen(
                 ) {
                     Text(stringResource(R.string.app_lock_set_screen_lock))
                 }
-                TextButton(onClick = onTurnOff) {
+                AuroraTextButton(onClick = onTurnOff) {
                     Text(stringResource(R.string.app_lock_turn_off))
                 }
             }

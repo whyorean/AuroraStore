@@ -15,6 +15,7 @@ import android.content.pm.PackageManager
 import android.content.pm.verify.domain.DomainVerificationManager
 import android.content.pm.verify.domain.DomainVerificationUserState
 import android.graphics.Color
+import android.net.ConnectivityManager
 import android.net.Uri
 import android.os.Bundle
 import android.os.Environment
@@ -30,10 +31,9 @@ import androidx.core.app.ActivityOptionsCompat
 import androidx.core.content.getSystemService
 import androidx.core.net.toUri
 import com.aurora.Constants
-import com.aurora.store.ComposeActivity
+import com.aurora.store.BuildConfig
 import com.aurora.store.R
-import com.aurora.store.compose.navigation.NavigationToken.putScreen
-import com.aurora.store.compose.navigation.Screen
+import com.aurora.store.util.TvSupport
 import java.io.File
 
 private const val TAG = "Context"
@@ -157,8 +157,10 @@ fun Context.getStyledAttributeColor(id: Int): Int {
     return styledAttr
 }
 
-fun Context.isIgnoringBatteryOptimizations(): Boolean =
-    getSystemService<PowerManager>()?.isIgnoringBatteryOptimizations(packageName) ?: true
+fun Context.isIgnoringBatteryOptimizations(): Boolean = TvSupport.ignoresBatteryOptimizations(
+    exemptedBySystem = getSystemService<PowerManager>()
+        ?.isIgnoringBatteryOptimizations(packageName) ?: true
+)
 
 fun Context.areNotificationsEnabled(): Boolean = when {
     isNAndAbove -> getSystemService<NotificationManager>()!!.areNotificationsEnabled()
@@ -174,6 +176,9 @@ fun Context.canWriteObbs(): Boolean = when {
     else -> checkManifestPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE)
 }
 
+fun Context.isOnMeteredNetwork(): Boolean =
+    getSystemService<ConnectivityManager>()?.isActiveNetworkMetered == true
+
 fun Context.isDomainVerified(domain: String): Boolean = when {
     isSAndAbove -> {
         val domainVerificationManager = getSystemService<DomainVerificationManager>()
@@ -184,7 +189,5 @@ fun Context.isDomainVerified(domain: String): Boolean = when {
     else -> true
 }
 
-fun Context.navigate(screen: Screen) {
-    val intent = Intent(this, ComposeActivity::class.java).putScreen(this, screen)
-    startActivity(intent)
-}
+/** Opens this flavor's main activity: the phone app's, or the TV app's on TV builds. */
+fun Context.mainActivityIntent(): Intent = Intent().setClassName(this, BuildConfig.MAIN_ACTIVITY)

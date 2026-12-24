@@ -43,6 +43,7 @@ import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.util.Preferences
 import com.aurora.store.util.Preferences.PREFERENCE_NOTIFICATION_PROGRESS
+import com.aurora.store.util.TvSupport
 import com.aurora.store.util.save
 
 @Composable
@@ -100,7 +101,7 @@ private fun ScreenContent() {
             TopAppBar(
                 title = stringResource(R.string.title_notifications),
                 actions = {
-                    if (isOAndAbove) {
+                    if (isOAndAbove && TvSupport.hasNotificationSettings()) {
                         InfoButton(
                             title = stringResource(R.string.pref_notification_categories),
                             entries = channels.map { channel ->
@@ -119,7 +120,7 @@ private fun ScreenContent() {
             modifier = Modifier.fillMaxSize(),
             contentPadding = paddingValues
         ) {
-            if (!notificationsEnabled) {
+            if (!notificationsEnabled && TvSupport.hasNotificationSettings()) {
                 item {
                     ListItem(
                         modifier = Modifier.clickable { openAppNotificationSettings(context) },
@@ -148,7 +149,7 @@ private fun ScreenContent() {
 
             // Per-channel system settings are only meaningful on Android O+ where channels
             // exist; on older versions the app-level toggle above is the only control.
-            if (isOAndAbove) {
+            if (isOAndAbove && TvSupport.hasNotificationSettings()) {
                 item { HorizontalDivider() }
                 item {
                     ListItem(

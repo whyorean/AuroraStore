@@ -13,7 +13,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -27,6 +26,7 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraTextButton
 import com.aurora.store.compose.preview.ThemePreviewProvider
 
 /**
@@ -69,7 +69,7 @@ fun LoadingDialog(message: String, onCancel: (() -> Unit)? = null) {
                     )
                 }
                 if (onCancel != null) {
-                    TextButton(
+                    AuroraTextButton(
                         modifier = Modifier.padding(top = dimensionResource(R.dimen.spacing_small)),
                         onClick = onCancel
                     ) {

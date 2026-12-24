@@ -91,6 +91,12 @@ configure<ApplicationExtension> {
         testInstrumentationRunnerArguments["disableAnalytics"] = "true"
 
         buildConfigField("long", "BUILD_TIMESTAMP", "${lastCommitTimestamp.get()}L")
+        buildConfigField(
+            "com.aurora.gplayapi.web.PlayFormFactor",
+            "PLAY_FORM_FACTOR",
+            "com.aurora.gplayapi.web.PlayFormFactor.PHONE"
+        )
+        buildConfigField("String", "MAIN_ACTIVITY", "\"com.aurora.store.ComposeActivity\"")
 
         missingDimensionStrategy("device", "vanilla")
     }
@@ -167,6 +173,25 @@ configure<ApplicationExtension> {
             versionNameSuffix = "-preload"
             buildConfigField("Boolean", "SHOW_ANONYMOUS_LOGIN", "true")
         }
+
+        create("tv") {
+            dimension = "device"
+            applicationId = "com.aurora.store.tv"
+            versionNameSuffix = "-tv"
+            buildConfigField("Boolean", "SHOW_ANONYMOUS_LOGIN", "true")
+            buildConfigField(
+                "com.aurora.gplayapi.web.PlayFormFactor",
+                "PLAY_FORM_FACTOR",
+                "com.aurora.gplayapi.web.PlayFormFactor.TV"
+            )
+            buildConfigField("String", "MAIN_ACTIVITY", "\"com.aurora.store.tv.MainActivity\"")
+        }
+    }
+
+    sourceSets {
+        getByName("tv") {
+            kotlin.directories += "src/vanilla/java"
+        }
     }
 
     buildFeatures {
@@ -197,7 +222,9 @@ configure<ApplicationExtension> {
 androidComponents {
     beforeVariants(selector().all()) { variant ->
         val flavour = variant.flavorName
-        if ((flavour == "huawei" || flavour == "preload") && variant.buildType == "nightly") {
+        if ((flavour == "huawei" || flavour == "preload" || flavour == "tv") &&
+            variant.buildType == "nightly"
+        ) {
             variant.enable = false
         }
     }
@@ -302,6 +329,8 @@ dependencies {
     implementation(libs.process.phoenix)
 
     "huaweiImplementation"(libs.huawei.hms.coreservice)
+    "tvImplementation"(libs.androidx.tv.material)
+    "tvImplementation"(libs.zxing.core)
 
     // LeakCanary
     debugImplementation(libs.squareup.leakcanary.android)

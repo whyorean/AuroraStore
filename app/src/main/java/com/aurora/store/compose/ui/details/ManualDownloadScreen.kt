@@ -19,15 +19,11 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.ContainedLoadingIndicator
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.adaptive.WindowAdaptiveInfo
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
@@ -63,6 +59,10 @@ import com.aurora.extensions.adaptiveNavigationLabel
 import com.aurora.extensions.isWindowCompact
 import com.aurora.gplayapi.model.App
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraAlertDialog
+import com.aurora.store.compose.composable.AuroraButton
+import com.aurora.store.compose.composable.AuroraFilledTonalButton
+import com.aurora.store.compose.composable.AuroraTextButton
 import com.aurora.store.compose.composable.ConfirmDialog
 import com.aurora.store.compose.composable.DisclosureRow
 import com.aurora.store.compose.composable.Info
@@ -190,7 +190,7 @@ private fun ScreenContent(
         val older = installedVersionCode > 0 && entry.versionCode < installedVersionCode
         val uninstallsFirst = older && !installsOverNewer
         if (uninstallsFirst && leftByUninstall > entry.versionCode) {
-            AlertDialog(
+            AuroraAlertDialog(
                 title = { Text(stringResource(R.string.manual_download_confirm_title)) },
                 text = {
                     Text(
@@ -203,7 +203,7 @@ private fun ScreenContent(
                 },
                 onDismissRequest = { pickedVersion = null },
                 confirmButton = {
-                    TextButton(onClick = { pickedVersion = null }) {
+                    AuroraTextButton(onClick = { pickedVersion = null }) {
                         Text(stringResource(R.string.action_close))
                     }
                 }
@@ -297,7 +297,7 @@ private fun ScreenContent(
                 }
             }
 
-            Button(
+            AuroraButton(
                 modifier = margin.fillMaxWidth(),
                 enabled = !state.inProgress(),
                 onClick = {
@@ -349,7 +349,7 @@ private fun ScreenContent(
                         onDone = { focusManager.clearFocus() }
                     )
 
-                    FilledTonalButton(
+                    AuroraFilledTonalButton(
                         modifier = Modifier.fillMaxWidth(),
                         enabled = !state.inProgress() && typedCode != null,
                         onClick = {

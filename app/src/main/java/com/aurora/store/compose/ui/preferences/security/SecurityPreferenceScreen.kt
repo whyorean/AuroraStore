@@ -17,12 +17,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -41,13 +39,15 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.aurora.Constants.URL_POLICY
-import com.aurora.extensions.browse
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraAlertDialog
+import com.aurora.store.compose.composable.AuroraTextButton
 import com.aurora.store.compose.composable.InfoButton
 import com.aurora.store.compose.composable.InfoEntry
 import com.aurora.store.compose.composable.PreferenceHeader
 import com.aurora.store.compose.composable.SwitchListItem
 import com.aurora.store.compose.composable.TopAppBar
+import com.aurora.store.compose.composable.rememberLinkOpener
 import com.aurora.store.compose.composition.LocalMessenger
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.compose.ui.commons.ForceRestartDialog
@@ -93,6 +93,7 @@ private fun ScreenContent(
     onDeleteProxyUrl: () -> Unit = {}
 ) {
     val context = LocalContext.current
+    val openLink = rememberLinkOpener()
     val resources = LocalResources.current
     val messenger = LocalMessenger.current
     var appLockEnabled by remember {
@@ -216,16 +217,18 @@ private fun ScreenContent(
             modifier = Modifier.fillMaxSize(),
             contentPadding = paddingValues
         ) {
-            item {
-                SwitchListItem(
-                    title = stringResource(R.string.app_lock_title),
-                    summary = stringResource(R.string.app_lock_summary),
-                    checked = appLockEnabled,
-                    onCheckedChange = { setAppLock(it) }
-                )
+            if (AppLockManager.isSupported) {
+                item {
+                    SwitchListItem(
+                        title = stringResource(R.string.app_lock_title),
+                        summary = stringResource(R.string.app_lock_summary),
+                        checked = appLockEnabled,
+                        onCheckedChange = { setAppLock(it) }
+                    )
+                }
             }
 
-            if (appLockEnabled) {
+            if (AppLockManager.isSupported && appLockEnabled) {
                 item {
                     ListItem(
                         modifier = Modifier.clickable { timeoutDialogVisible = true },
@@ -264,9 +267,10 @@ private fun ScreenContent(
                 )
             }
             item {
+                val policyTitle = stringResource(R.string.privacy_policy_title)
                 ListItem(
-                    modifier = Modifier.clickable { context.browse(URL_POLICY) },
-                    headlineContent = { Text(stringResource(R.string.privacy_policy_title)) },
+                    modifier = Modifier.clickable { openLink(URL_POLICY, policyTitle) },
+                    headlineContent = { Text(policyTitle) },
                     supportingContent = { Text(stringResource(R.string.privacy_policy_subtitle)) }
                 )
             }
@@ -283,7 +287,7 @@ private fun ProxyURLDialog(
 ) {
     var url by remember { mutableStateOf(currentUrl) }
     var isInvalid by remember { mutableStateOf(false) }
-    AlertDialog(
+    AuroraAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.pref_network_proxy_url)) },
         text = {
@@ -313,7 +317,7 @@ private fun ProxyURLDialog(
             }
         },
         confirmButton = {
-            TextButton(
+            AuroraTextButton(
                 enabled = url.isNotBlank(),
                 onClick = { isInvalid = !onSave(url.trim()) }
             ) {
@@ -323,12 +327,12 @@ private fun ProxyURLDialog(
         dismissButton = {
             Row {
                 if (currentUrl.isNotBlank()) {
-                    TextButton(onClick = onDelete) {
+                    AuroraTextButton(onClick = onDelete) {
                         Text(stringResource(R.string.action_turn_off))
                     }
                 }
                 Spacer(Modifier.width(dimensionResource(R.dimen.spacing_small)))
-                TextButton(onClick = onDismiss) {
+                AuroraTextButton(onClick = onDismiss) {
                     Text(stringResource(R.string.action_cancel))
                 }
             }

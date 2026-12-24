@@ -12,11 +12,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
-import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -32,6 +30,8 @@ import com.aurora.extensions.copyToClipBoard
 import com.aurora.gplayapi.model.App
 import com.aurora.store.R
 import com.aurora.store.compose.composable.AuroraBottomSheet
+import com.aurora.store.compose.composable.AuroraButton
+import com.aurora.store.compose.composable.AuroraTextButton
 
 @Composable
 fun InstallErrorSheet(
@@ -84,7 +84,7 @@ fun InstallErrorSheet(
             ),
             itemVerticalAlignment = Alignment.CenterVertically
         ) {
-            TextButton(
+            AuroraTextButton(
                 onClick = {
                     // Error text can hold a signed download URL; the copy gives its own feedback
                     context.copyToClipBoard(
@@ -96,16 +96,16 @@ fun InstallErrorSheet(
                 Text(text = stringResource(R.string.action_copy))
             }
             if (onChangeInstaller != null) {
-                TextButton(onClick = onChangeInstaller) {
+                AuroraTextButton(onClick = onChangeInstaller) {
                     Text(text = stringResource(R.string.installer_change))
                 }
             }
             if (onRetry != null) {
-                Button(onClick = onRetry) {
+                AuroraButton(onClick = onRetry) {
                     Text(text = stringResource(R.string.action_retry))
                 }
             } else {
-                Button(onClick = onDismiss) {
+                AuroraButton(onClick = onDismiss) {
                     Text(text = stringResource(R.string.action_close))
                 }
             }
@@ -151,7 +151,7 @@ private fun Header(app: App, showBuy: Boolean = false, onBuy: () -> Unit = {}) {
             )
         }
         if (showBuy) {
-            Button(onClick = onBuy) {
+            AuroraButton(onClick = onBuy) {
                 Text(
                     text = stringResource(R.string.action_buy, app.price),
                     maxLines = 1,

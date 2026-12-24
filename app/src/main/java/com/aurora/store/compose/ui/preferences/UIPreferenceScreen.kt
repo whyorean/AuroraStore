@@ -39,6 +39,7 @@ import com.aurora.store.util.Preferences.PREFERENCE_DEFAULT_SELECTED_TAB
 import com.aurora.store.util.Preferences.PREFERENCE_DYNAMIC_COLORS
 import com.aurora.store.util.Preferences.PREFERENCE_FOR_YOU
 import com.aurora.store.util.Preferences.PREFERENCE_THEME_STYLE
+import com.aurora.store.util.TvSupport
 import com.aurora.store.util.save
 
 @Composable
@@ -166,24 +167,26 @@ private fun ScreenContent() {
                     )
                 }
             }
-            item { PreferenceHeader(title = stringResource(R.string.pref_ui_layout)) }
-            item {
-                ListItem(
-                    modifier = Modifier.clickable { showTabDialog = true },
-                    headlineContent = { Text(stringResource(R.string.pref_ui_layout_tab)) },
-                    supportingContent = { Text(tabEntries.getOrElse(selectedTab) { "" }) }
-                )
-            }
-            item {
-                SwitchListItem(
-                    title = stringResource(R.string.pref_ui_no_for_you),
-                    summary = stringResource(R.string.pref_ui_no_for_you_desc),
-                    checked = forYou,
-                    onCheckedChange = { checked ->
-                        forYou = checked
-                        context.save(PREFERENCE_FOR_YOU, checked)
-                    }
-                )
+            if (TvSupport.hasHomeLayoutOptions()) {
+                item { PreferenceHeader(title = stringResource(R.string.pref_ui_layout)) }
+                item {
+                    ListItem(
+                        modifier = Modifier.clickable { showTabDialog = true },
+                        headlineContent = { Text(stringResource(R.string.pref_ui_layout_tab)) },
+                        supportingContent = { Text(tabEntries.getOrElse(selectedTab) { "" }) }
+                    )
+                }
+                item {
+                    SwitchListItem(
+                        title = stringResource(R.string.pref_ui_no_for_you),
+                        summary = stringResource(R.string.pref_ui_no_for_you_desc),
+                        checked = forYou,
+                        onCheckedChange = { checked ->
+                            forYou = checked
+                            context.save(PREFERENCE_FOR_YOU, checked)
+                        }
+                    )
+                }
             }
         }
     }

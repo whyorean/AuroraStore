@@ -9,11 +9,8 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.requiredSize
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -25,6 +22,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraAlertDialog
+import com.aurora.store.compose.composable.AuroraButton
+import com.aurora.store.compose.composable.AuroraTextButton
 import com.aurora.store.compose.preview.ThemePreviewProvider
 
 data class DeepLinkTarget(val title: String, val id: String? = null, val icon: ImageBitmap? = null)
@@ -41,7 +41,7 @@ fun DeepLinkConfirmDialog(
     onDismiss: () -> Unit,
     openEnabled: Boolean = true
 ) {
-    AlertDialog(
+    AuroraAlertDialog(
         onDismissRequest = onDismiss,
         icon = {
             val size = Modifier.requiredSize(dimensionResource(R.dimen.icon_size_medium))
@@ -91,12 +91,14 @@ fun DeepLinkConfirmDialog(
             }
         },
         confirmButton = {
-            Button(onClick = onOpen, enabled = openEnabled) {
+            AuroraButton(onClick = onOpen, enabled = openEnabled) {
                 Text(text = stringResource(R.string.action_open))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.action_cancel)) }
+            AuroraTextButton(onClick = onDismiss) {
+                Text(text = stringResource(R.string.action_cancel))
+            }
         }
     )
 }

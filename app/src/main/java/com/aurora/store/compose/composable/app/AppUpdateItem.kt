@@ -16,9 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -34,6 +32,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraButton
+import com.aurora.store.compose.composable.AuroraOutlinedButton
 import com.aurora.store.compose.composable.LabelBadge
 import com.aurora.store.compose.composable.ROW_ACTION_MIN_WIDTH
 import com.aurora.store.compose.composable.VersionChangeText
@@ -168,25 +168,25 @@ fun AppUpdateItem(
         val slot = Modifier.widthIn(min = ROW_ACTION_MIN_WIDTH)
         when {
             onUnignore != null -> {
-                OutlinedButton(modifier = slot, onClick = onUnignore) {
+                AuroraOutlinedButton(modifier = slot, onClick = onUnignore) {
                     Text(stringResource(R.string.action_unignore))
                 }
             }
 
             installing -> {
-                OutlinedButton(modifier = slot, onClick = {}, enabled = false) {
+                AuroraOutlinedButton(modifier = slot, onClick = {}, enabled = false) {
                     Text(stringResource(R.string.action_installing))
                 }
             }
 
             inProgress -> {
-                OutlinedButton(modifier = slot, onClick = onCancel) {
+                AuroraOutlinedButton(modifier = slot, onClick = onCancel) {
                     Text(stringResource(R.string.action_cancel))
                 }
             }
 
             else -> {
-                Button(modifier = slot, onClick = onUpdate) {
+                AuroraButton(modifier = slot, onClick = onUpdate) {
                     Text(stringResource(R.string.action_update))
                 }
             }

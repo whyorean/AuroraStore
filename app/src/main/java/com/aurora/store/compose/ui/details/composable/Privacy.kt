@@ -55,24 +55,7 @@ fun Privacy(
         return
     }
 
-    val reportStatus = when {
-        report == null && reportMissing -> stringResource(R.string.exodus_no_report)
-
-        report == null -> stringResource(R.string.failed_to_fetch_report)
-
-        report.id == -1 -> stringResource(R.string.exodus_progress)
-
-        else -> if (report.trackers.isEmpty()) {
-            stringResource(R.string.exodus_no_tracker)
-        } else {
-            pluralStringResource(
-                R.plurals.exodus_report_trackers,
-                report.trackers.size,
-                report.trackers.size,
-                report.version
-            )
-        }
-    }
+    val reportStatus = privacyReportStatus(report, reportMissing)
 
     Info(
         painter = painterResource(R.drawable.ic_visibility),
@@ -84,6 +67,26 @@ fun Privacy(
         title = AnnotatedString(text = reportStatus),
         description = AnnotatedString(text = stringResource(R.string.exodus_tracker_desc))
     )
+}
+
+@Composable
+internal fun privacyReportStatus(report: Report?, reportMissing: Boolean): String = when {
+    report == null && reportMissing -> stringResource(R.string.exodus_no_report)
+
+    report == null -> stringResource(R.string.failed_to_fetch_report)
+
+    report.id == -1 -> stringResource(R.string.exodus_progress)
+
+    else -> if (report.trackers.isEmpty()) {
+        stringResource(R.string.exodus_no_tracker)
+    } else {
+        pluralStringResource(
+            R.plurals.exodus_report_trackers,
+            report.trackers.size,
+            report.trackers.size,
+            report.version
+        )
+    }
 }
 
 @PreviewWrapper(ThemePreviewProvider::class)

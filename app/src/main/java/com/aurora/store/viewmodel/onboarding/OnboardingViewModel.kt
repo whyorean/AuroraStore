@@ -69,23 +69,11 @@ class OnboardingViewModel @Inject constructor(
 
     fun finishOnboarding() {
         Log.i(TAG, "Finishing onboarding with defaults")
-        DefaultSettings.write(context)
-
         if (BuildConfig.FLAVOR == FLAVOUR_HUAWEI) {
             blacklistProvider.blacklist(PACKAGE_NAME_GMS)
             blacklistProvider.blacklist(PACKAGE_NAME_PLAY_STORE)
         }
-
-        updateHelper.scheduleAutomatedCheck()
-        CacheWorker.scheduleAutomatedCacheCleanup(context)
-        // Born at the latest version, so the upgrade chain (which resets dispenser URLs) does not
-        // run on the first relaunch
-        Preferences.putInteger(
-            context,
-            PREFERENCE_MIGRATION_VERSION,
-            MigrationReceiver.PREF_VERSION
-        )
-        Preferences.putBooleanNow(context, PREFERENCE_INTRO, true)
+        completeFirstRun(context, updateHelper)
 
         // Restart the app to ensure all permissions are granted
         ProcessPhoenix.triggerRebirth(context)
@@ -96,4 +84,15 @@ class OnboardingViewModel @Inject constructor(
             uiState = uiState.copy(isMicroGBundleInstalled = true)
         }
     }
+}
+
+/** The first-run setup every onboarding ends with, the TV one included. Marks the intro done last. */
+internal fun completeFirstRun(context: Context, updateHelper: UpdateHelper) {
+    DefaultSettings.write(context)
+    updateHelper.scheduleAutomatedCheck()
+    CacheWorker.scheduleAutomatedCacheCleanup(context)
+    // Born at the latest version, so the upgrade chain (which resets dispenser URLs) does not
+    // run on the first relaunch
+    Preferences.putInteger(context, PREFERENCE_MIGRATION_VERSION, MigrationReceiver.PREF_VERSION)
+    Preferences.putBooleanNow(context, PREFERENCE_INTRO, true)
 }

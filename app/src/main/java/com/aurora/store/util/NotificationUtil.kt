@@ -22,8 +22,8 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.PendingIntentCompat
 import androidx.core.content.getSystemService
 import com.aurora.Constants
+import com.aurora.extensions.mainActivityIntent
 import com.aurora.extensions.toast
-import com.aurora.store.ComposeActivity
 import com.aurora.store.R
 import com.aurora.store.compose.navigation.NavigationToken.putScreen
 import com.aurora.store.compose.navigation.Screen
@@ -714,11 +714,11 @@ object NotificationUtil {
 
     private fun getContentIntentForDetails(context: Context, packageName: String): PendingIntent? {
         val tab = Preferences.getInteger(context, Preferences.PREFERENCE_DEFAULT_SELECTED_TAB)
-        val main = Intent(context, ComposeActivity::class.java).apply {
+        val main = context.mainActivityIntent().apply {
             putScreen(context, Screen.Main(tab))
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         }
-        val details = Intent(context, ComposeActivity::class.java)
+        val details = context.mainActivityIntent()
             .putScreen(context, Screen.AppDetails(packageName))
         return PendingIntentCompat.getActivities(
             context,
@@ -731,11 +731,11 @@ object NotificationUtil {
 
     private fun getContentIntentForInstallation(context: Context): PendingIntent? {
         val tab = Preferences.getInteger(context, Preferences.PREFERENCE_DEFAULT_SELECTED_TAB)
-        val main = Intent(context, ComposeActivity::class.java).apply {
+        val main = context.mainActivityIntent().apply {
             putScreen(context, Screen.Main(tab))
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         }
-        val installation = Intent(context, ComposeActivity::class.java)
+        val installation = context.mainActivityIntent()
             .putScreen(context, Screen.InstallationPreference)
         return PendingIntentCompat.getActivities(
             context,
@@ -747,7 +747,7 @@ object NotificationUtil {
     }
 
     private fun getContentIntentForMain(context: Context, initialTab: Int): PendingIntent? {
-        val intent = Intent(context, ComposeActivity::class.java).apply {
+        val intent = context.mainActivityIntent().apply {
             putScreen(context, Screen.Main(initialTab))
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         }

@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.core.graphics.drawable.toBitmap
 import androidx.fragment.app.FragmentActivity
 import com.aurora.extensions.getPackageName
+import com.aurora.extensions.mainActivityIntent
 import com.aurora.store.compose.navigation.NavigationToken.putScreen
 import com.aurora.store.compose.navigation.Screen
 import com.aurora.store.compose.theme.AuroraTheme
@@ -141,13 +142,13 @@ class DeepLinkConfirmActivity : FragmentActivity() {
     private fun forwardToAurora(target: Screen?) {
         // Start ComposeActivity fresh so the parcel is honoured even when Aurora is already
         // running; without this a reused instance keeps its current screen
-        val start = Intent(this, ComposeActivity::class.java).apply {
+        val start = mainActivityIntent().apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         }
         if (target == null) {
             startActivity(start)
         } else {
-            val listing = Intent(this, ComposeActivity::class.java).putScreen(this, target)
+            val listing = mainActivityIntent().putScreen(this, target)
             startActivities(arrayOf(start, listing))
         }
         finish()

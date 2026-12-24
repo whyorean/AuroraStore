@@ -18,10 +18,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.Button
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -47,6 +44,9 @@ import com.aurora.extensions.isWindowCompact
 import com.aurora.extensions.toast
 import com.aurora.gplayapi.model.App
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraButton
+import com.aurora.store.compose.composable.AuroraFilledTonalButton
+import com.aurora.store.compose.composable.AuroraOutlinedButton
 import com.aurora.store.compose.composable.MicroG
 import com.aurora.store.compose.composable.ScrollHint
 import com.aurora.store.compose.composable.TopAppBar
@@ -128,7 +128,7 @@ private fun ScreenContent(
                             dimensionResource(R.dimen.spacing_medium)
                         )
                     ) {
-                        FilledTonalButton(
+                        AuroraFilledTonalButton(
                             modifier = Modifier.weight(1F),
                             onClick = { activity?.onBackPressedDispatcher?.onBackPressed() }
                         ) {
@@ -140,7 +140,7 @@ private fun ScreenContent(
                         }
 
                         if (uiState.isInstalled) {
-                            Button(
+                            AuroraButton(
                                 modifier = Modifier.weight(1F),
                                 onClick = onProceed,
                                 enabled = !uiState.isInProgress
@@ -152,7 +152,7 @@ private fun ScreenContent(
                                 )
                             }
                         } else {
-                            OutlinedButton(
+                            AuroraOutlinedButton(
                                 modifier = Modifier.weight(1F),
                                 onClick = onProceed,
                                 enabled = !uiState.isInProgress

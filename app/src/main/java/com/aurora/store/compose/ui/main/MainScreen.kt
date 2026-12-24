@@ -5,8 +5,6 @@
 
 package com.aurora.store.compose.ui.main
 
-import android.content.Context
-import android.net.ConnectivityManager
 import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
@@ -43,10 +41,10 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
-import androidx.core.content.getSystemService
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.extensions.canWriteObbs
+import com.aurora.extensions.isOnMeteredNetwork
 import com.aurora.extensions.requiresObbDir
 import com.aurora.store.R
 import com.aurora.store.compose.composable.InsufficientStorageDialog
@@ -76,6 +74,7 @@ import com.aurora.store.data.model.PermissionType
 import com.aurora.store.data.model.StorageRequirement
 import com.aurora.store.data.room.update.Update
 import com.aurora.store.data.room.update.refusalIn
+import com.aurora.store.data.room.update.shownSize
 import com.aurora.store.util.PackageUtil
 import com.aurora.store.util.Preferences
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_WARN_PERMISSIONS
@@ -94,12 +93,6 @@ import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
-
-// The permission screen leaves out those the running Android version doesn't have
-private val obbPermissions = setOf(
-    PermissionType.INSTALL_UNKNOWN_APPS,
-    PermissionType.EXTERNAL_STORAGE
-)
 
 internal enum class MainTab(
     @StringRes val labelRes: Int,
@@ -192,7 +185,7 @@ fun MainScreen(
         if (update.fileList.requiresObbDir() && !context.canWriteObbs()) {
             checkingJobs.remove(update.packageName)
             onNavigateTo(
-                Destination.PermissionRationale(obbPermissions)
+                Destination.PermissionRationale(PermissionType.OBB_ACCESS)
             )
         } else {
             updatesViewModel.download(update, request.accountId)
@@ -260,7 +253,7 @@ fun MainScreen(
             )
         }
         if (selectedUpdates.any { it.fileList.requiresObbDir() } && !context.canWriteObbs()) {
-            onNavigateTo(Destination.PermissionRationale(obbPermissions))
+            onNavigateTo(Destination.PermissionRationale(PermissionType.OBB_ACCESS))
             if (skipped.isNotEmpty()) messenger.show(skipped.joinToString("\n"))
             return
         }
@@ -590,9 +583,3 @@ private class TrackerPrompt(
     val found: List<Pair<String, Int>>,
     val answer: CompletableDeferred<Boolean?>
 )
-
-private val Update.shownSize: Long
-    get() = if (downloadSize > 0) downloadSize else size
-
-private fun Context.isOnMeteredNetwork(): Boolean =
-    getSystemService<ConnectivityManager>()?.isActiveNetworkMetered == true

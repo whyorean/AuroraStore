@@ -7,7 +7,6 @@
 package com.aurora.store.compose.ui.details
 
 import android.content.ActivityNotFoundException
-import android.content.Intent
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -63,6 +62,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavKey
 import com.aurora.extensions.appInfo
+import com.aurora.extensions.mainActivityIntent
 import com.aurora.extensions.openPlayStore
 import com.aurora.extensions.requiresGMS
 import com.aurora.extensions.requiresObbDir
@@ -73,7 +73,6 @@ import com.aurora.gplayapi.model.Review
 import com.aurora.gplayapi.model.StreamBundle
 import com.aurora.gplayapi.model.StreamCluster
 import com.aurora.gplayapi.model.TopChart
-import com.aurora.store.ComposeActivity
 import com.aurora.store.R
 import com.aurora.store.compose.composable.AssetPackWarningDialog
 import com.aurora.store.compose.composable.ClusterRow
@@ -347,7 +346,7 @@ fun AppDetailsScreen(
                     },
                     onFetchTopChart = viewModel::topChartCluster,
                     onForceRestart = {
-                        val intent = Intent(context, ComposeActivity::class.java)
+                        val intent = context.mainActivityIntent()
                             .putScreen(context, Screen.AppDetails(packageName))
                         ProcessPhoenix.triggerRebirth(context, intent)
                     }

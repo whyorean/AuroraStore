@@ -19,11 +19,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.adaptive.WindowAdaptiveInfo
@@ -42,6 +40,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.aurora.extensions.isWindowCompact
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraButton
+import com.aurora.store.compose.composable.AuroraTextButton
 import com.aurora.store.compose.composable.Logo
 import com.aurora.store.compose.composable.PageIndicator
 import com.aurora.store.compose.preview.ThemePreviewProvider
@@ -126,7 +126,7 @@ private fun ScreenContent(
                     if (pagerState.currentPage == 0) {
                         Spacer(modifier = buttonWidthModifier)
                     } else {
-                        TextButton(
+                        AuroraTextButton(
                             modifier = buttonWidthModifier,
                             onClick = {
                                 coroutineScope.launch {
@@ -142,7 +142,7 @@ private fun ScreenContent(
                         }
                     }
 
-                    Button(
+                    AuroraButton(
                         modifier = buttonWidthModifier,
                         enabled = !isFinalPage() ||
                             (!uiState.isMicroBundleChecked || uiState.isMicroGBundleInstalled),

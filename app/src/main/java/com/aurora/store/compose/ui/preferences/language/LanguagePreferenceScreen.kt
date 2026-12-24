@@ -21,7 +21,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -51,6 +50,7 @@ import androidx.compose.ui.zIndex
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraIconButton
 import com.aurora.store.compose.composable.InfoButton
 import com.aurora.store.compose.composable.InfoEntry
 import com.aurora.store.compose.composable.PreferenceHeader
@@ -154,7 +154,7 @@ fun LanguagePreferenceScreen(
                         trailingIcon = {
                             if (query.isNotEmpty()) {
                                 WithTooltip(label = stringResource(R.string.action_clear)) {
-                                    IconButton(onClick = { viewModel.search("") }) {
+                                    AuroraIconButton(onClick = { viewModel.search("") }) {
                                         Icon(
                                             painter = painterResource(R.drawable.ic_close),
                                             contentDescription = stringResource(
@@ -253,7 +253,7 @@ fun LanguagePreferenceScreen(
                             trailingContent = if (languages.size > 1) {
                                 {
                                     WithTooltip(label = stringResource(R.string.language_remove)) {
-                                        IconButton(onClick = { viewModel.remove(locale) }) {
+                                        AuroraIconButton(onClick = { viewModel.remove(locale) }) {
                                             Icon(
                                                 painter = painterResource(R.drawable.ic_close),
                                                 contentDescription = stringResource(

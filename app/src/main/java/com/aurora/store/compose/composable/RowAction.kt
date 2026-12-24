@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -32,7 +31,10 @@ val ROW_ACTION_MIN_WIDTH = 96.dp
 
 @Composable
 fun RowActionButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    FilledTonalButton(modifier = modifier.widthIn(min = ROW_ACTION_MIN_WIDTH), onClick = onClick) {
+    AuroraFilledTonalButton(
+        modifier = modifier.widthIn(min = ROW_ACTION_MIN_WIDTH),
+        onClick = onClick
+    ) {
         Text(text = text, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
