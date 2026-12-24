@@ -251,7 +251,7 @@ class UpdateCheckTest {
                 "Skipped 2 updates that add trackers"
         )
         assertThat(Skipped(refused = 1, newPermissions = 1).message(resources)).isEqualTo(
-            "Skipped 1 update that Google Play refused before\n" +
+            "Skipped 1 update that Google Play already refused\n" +
                 "Skipped 1 update that requests new permissions"
         )
     }
