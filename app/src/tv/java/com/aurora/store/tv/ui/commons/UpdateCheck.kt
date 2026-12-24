@@ -15,12 +15,19 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import com.aurora.extensions.canWriteObbs
+import com.aurora.extensions.isOnMeteredNetwork
+import com.aurora.extensions.requiresObbDir
 import com.aurora.store.R
 import com.aurora.store.compose.composable.PermissionUpdateWarningDialog
 import com.aurora.store.compose.composable.TrackerUpdateWarningDialog
 import com.aurora.store.compose.ui.updates.BulkTrackerDialog
+import com.aurora.store.compose.ui.updates.MeteredUpdateDialog
 import com.aurora.store.data.model.ExodusTracker
 import com.aurora.store.data.room.update.Update
+import com.aurora.store.data.room.update.UpdateRefusal
+import com.aurora.store.data.room.update.refusalIn
+import com.aurora.store.data.room.update.shownSize
 import com.aurora.store.util.PackageUtil
 import com.aurora.store.util.Preferences
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_WARN_PERMISSIONS
@@ -43,9 +50,18 @@ internal class BulkTrackersPrompt(
     val skipThem: () -> Unit
 )
 
+internal class MeteredPrompt(val count: Int, val bytes: Long, val proceed: () -> Unit)
+
 /** How many updates Update all left out, and why. */
-internal data class Skipped(val newPermissions: Int = 0, val newTrackers: Int = 0) {
+internal data class Skipped(
+    val refused: Int = 0,
+    val newPermissions: Int = 0,
+    val newTrackers: Int = 0
+) {
     fun message(resources: Resources): String? = listOfNotNull(
+        refused.takeIf { it > 0 }?.let {
+            resources.getQuantityString(R.plurals.updates_skipped_refused, it, it)
+        },
         newPermissions.takeIf { it > 0 }?.let {
             resources.getQuantityString(R.plurals.updates_skipped_new_permissions, it, it)
         },
@@ -56,38 +72,74 @@ internal data class Skipped(val newPermissions: Int = 0, val newTrackers: Int = 
 }
 
 /**
- * Before an update, shows the permissions and trackers it adds, when the user asked to be told
- * in the update settings, as the phone does.
+ * Runs the phone's checks before an update: the permissions and trackers it adds, when the user
+ * asked to be told, and for Update all the updates Play refused, OBB access and a metered network.
  */
 @Stable
 internal class UpdateCheck(
     private val warnPermissions: Boolean,
     private val warnTrackers: Boolean,
     private val newTrackers: suspend (packageName: String) -> List<ExodusTracker>,
-    private val scope: CoroutineScope
+    private val scope: CoroutineScope,
+    private val refusals: () -> Map<String, UpdateRefusal> = { emptyMap() },
+    private val canWriteObbs: () -> Boolean = { true },
+    private val isMetered: () -> Boolean = { false },
+    private val askForObbAccess: () -> Unit = {}
 ) {
+    var meteredPrompt by mutableStateOf<MeteredPrompt?>(null)
     var permissionWarning by mutableStateOf<NewPermissionsWarning?>(null)
     var trackerWarning by mutableStateOf<NewTrackersWarning?>(null)
     var bulkTrackersPrompt by mutableStateOf<BulkTrackersPrompt?>(null)
 
     private val lookingUp = mutableSetOf<String>()
 
-    fun update(packageName: String, newPermissions: List<String>, proceed: () -> Unit) {
+    fun update(
+        packageName: String,
+        newPermissions: List<String>,
+        needsObbAccess: Boolean = false,
+        proceed: () -> Unit
+    ) {
+        val start = { if (needsObbAccess && !canWriteObbs()) askForObbAccess() else proceed() }
         if (warnPermissions && newPermissions.isNotEmpty()) {
             permissionWarning = NewPermissionsWarning(newPermissions) {
-                checkTrackers(packageName, proceed)
+                checkTrackers(packageName, start)
             }
         } else {
-            checkTrackers(packageName, proceed)
+            checkTrackers(packageName, start)
         }
     }
 
     fun updateAll(updates: List<Update>, proceed: (List<Update>, Skipped) -> Unit) {
-        val (heldBack, toUpdate) = updates.partition {
+        val known = refusals()
+        val (refused, selectable) = updates.partition { it.refusalIn(known) != null }
+        if (selectable.any { it.fileList.requiresObbDir() } && !canWriteObbs()) {
+            askForObbAccess()
+            proceed(emptyList(), Skipped(refused = refused.size))
+            return
+        }
+        val (heldBack, toUpdate) = selectable.partition {
             warnPermissions && it.newPermissions.isNotEmpty()
         }
-        val skipped = Skipped(newPermissions = heldBack.size)
-        if (!warnTrackers || toUpdate.isEmpty()) {
+        val skipped = Skipped(refused = refused.size, newPermissions = heldBack.size)
+        if (toUpdate.isEmpty()) {
+            proceed(toUpdate, skipped)
+            return
+        }
+        if (isMetered()) {
+            meteredPrompt = MeteredPrompt(toUpdate.size, toUpdate.sumOf { it.shownSize }) {
+                checkTrackersThenStart(toUpdate, skipped, proceed)
+            }
+        } else {
+            checkTrackersThenStart(toUpdate, skipped, proceed)
+        }
+    }
+
+    private fun checkTrackersThenStart(
+        toUpdate: List<Update>,
+        skipped: Skipped,
+        proceed: (List<Update>, Skipped) -> Unit
+    ) {
+        if (!warnTrackers) {
             proceed(toUpdate, skipped)
             return
         }
@@ -140,11 +192,15 @@ private const val LOOKUPS_AT_ONCE = 4
 
 @Composable
 internal fun rememberUpdateCheck(
-    newTrackers: suspend (packageName: String, installedVersionCode: Long) -> List<ExodusTracker>
+    newTrackers: suspend (packageName: String, installedVersionCode: Long) -> List<ExodusTracker>,
+    refusals: () -> Map<String, UpdateRefusal> = { emptyMap() },
+    askForObbAccess: () -> Unit = {}
 ): UpdateCheck {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val lookUp by rememberUpdatedState(newTrackers)
+    val refused by rememberUpdatedState(refusals)
+    val askForObbs by rememberUpdatedState(askForObbAccess)
     return remember {
         UpdateCheck(
             warnPermissions = Preferences.getBoolean(
@@ -154,13 +210,28 @@ internal fun rememberUpdateCheck(
             ),
             warnTrackers = Preferences.getBoolean(context, PREFERENCE_UPDATES_WARN_TRACKERS, false),
             newTrackers = { lookUp(it, PackageUtil.getInstalledVersionCode(context, it)) },
-            scope = scope
+            scope = scope,
+            refusals = { refused() },
+            canWriteObbs = context::canWriteObbs,
+            isMetered = context::isOnMeteredNetwork,
+            askForObbAccess = { askForObbs() }
         )
     }
 }
 
 @Composable
 internal fun UpdateCheckDialogs(check: UpdateCheck) {
+    check.meteredPrompt?.let { prompt ->
+        MeteredUpdateDialog(
+            count = prompt.count,
+            bytes = prompt.bytes,
+            onConfirm = {
+                check.meteredPrompt = null
+                prompt.proceed()
+            },
+            onDismiss = { check.meteredPrompt = null }
+        )
+    }
     check.permissionWarning?.let { warning ->
         PermissionUpdateWarningDialog(
             permissions = warning.permissions,

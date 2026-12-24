@@ -39,6 +39,7 @@ fun AppListRow(
     rowModifier: Modifier = Modifier,
     inProgress: Boolean = false,
     progress: Float = 0f,
+    error: String? = null,
     action: @Composable () -> Unit = {}
 ) {
     Row(
@@ -78,6 +79,15 @@ fun AppListRow(
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                    error?.let {
+                        Text(
+                            text = it,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.error,
+                            maxLines = 2,
                             overflow = TextOverflow.Ellipsis
                         )
                     }

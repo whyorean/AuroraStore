@@ -13,9 +13,11 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.platform.app.InstrumentationRegistry
+import com.aurora.gplayapi.model.AppFile
 import com.aurora.store.R
 import com.aurora.store.data.model.ExodusTracker
 import com.aurora.store.data.room.update.Update
+import com.aurora.store.data.room.update.UpdateRefusal
 import com.aurora.store.tv.theme.Theme
 import com.google.common.truth.Truth.assertThat
 import org.junit.Rule
@@ -34,8 +36,17 @@ class UpdateCheckTest {
     private val updated = mutableListOf<String>()
     private val started = mutableListOf<List<String>>()
     private val skipped = mutableListOf<Skipped>()
+    private val obb = listOf(AppFile(type = AppFile.Type.OBB))
+    private var askedForObb = 0
 
-    private fun update(packageName: String, newPermissions: List<String> = emptyList()) = Update(
+    private fun refused(packageName: String) =
+        UpdateRefusal(packageName, versionCode = 2, reason = UpdateRefusal.Reason.REMOVED)
+
+    private fun update(
+        packageName: String,
+        newPermissions: List<String> = emptyList(),
+        fileList: List<AppFile> = emptyList()
+    ) = Update(
         packageName = packageName,
         versionCode = 2,
         versionName = "2",
@@ -48,7 +59,7 @@ class UpdateCheckTest {
         updatedOn = "",
         hasValidCert = true,
         offerType = 0,
-        fileList = emptyList(),
+        fileList = fileList,
         sharedLibs = emptyList(),
         newPermissions = newPermissions
     )
@@ -56,7 +67,10 @@ class UpdateCheckTest {
     private fun show(
         warnPermissions: Boolean = true,
         warnTrackers: Boolean = true,
-        trackers: Map<String, List<ExodusTracker>> = emptyMap()
+        trackers: Map<String, List<ExodusTracker>> = emptyMap(),
+        refusals: Map<String, UpdateRefusal> = emptyMap(),
+        canWriteObbs: Boolean = true,
+        metered: Boolean = false
     ): UpdateCheck {
         lateinit var check: UpdateCheck
         composeTestRule.setContent {
@@ -66,7 +80,11 @@ class UpdateCheckTest {
                     warnPermissions = warnPermissions,
                     warnTrackers = warnTrackers,
                     newTrackers = { trackers[it].orEmpty() },
-                    scope = scope
+                    scope = scope,
+                    refusals = { refusals },
+                    canWriteObbs = { canWriteObbs },
+                    isMetered = { metered },
+                    askForObbAccess = { askedForObb++ }
                 )
             }
             Theme { UpdateCheckDialogs(check) }
@@ -163,6 +181,67 @@ class UpdateCheckTest {
     }
 
     @Test
+    fun refusedUpdatesAreSkippedAndCounted() {
+        val check = show(refusals = mapOf("b" to refused("b")))
+        updateAll(check, listOf(update("a"), update("b")))
+
+        composeTestRule.runOnIdle {
+            assertThat(started).containsExactly(listOf("a"))
+            assertThat(skipped).containsExactly(Skipped(refused = 1))
+        }
+    }
+
+    @Test
+    fun obbWithoutAccessAsksAndStartsNothing() {
+        val check = show(canWriteObbs = false, refusals = mapOf("b" to refused("b")))
+        updateAll(check, listOf(update("a", fileList = obb), update("b")))
+
+        composeTestRule.runOnIdle {
+            assertThat(askedForObb).isEqualTo(1)
+            assertThat(started.flatten()).isEmpty()
+            assertThat(skipped).containsExactly(Skipped(refused = 1))
+        }
+    }
+
+    @Test
+    fun meteredAsksFirstThenStarts() {
+        val check = show(metered = true)
+        updateAll(check, listOf(update("a")))
+
+        composeTestRule.onNodeWithText(string(R.string.updates_metered_title)).assertIsDisplayed()
+        assertThat(started).isEmpty()
+        composeTestRule.onNodeWithText(string(R.string.action_update)).performClick()
+
+        composeTestRule.runOnIdle { assertThat(started).containsExactly(listOf("a")) }
+    }
+
+    @Test
+    fun meteredCancelStartsNothing() {
+        val check = show(metered = true)
+        updateAll(check, listOf(update("a")))
+
+        composeTestRule.onNodeWithText(string(R.string.action_cancel)).performClick()
+
+        composeTestRule.runOnIdle {
+            assertThat(started).isEmpty()
+            assertThat(skipped).isEmpty()
+        }
+    }
+
+    @Test
+    fun singleUpdateNeedingObbAsks() {
+        val check = show(canWriteObbs = false)
+        composeTestRule.runOnIdle {
+            check.update("a", emptyList(), needsObbAccess = true) { updated += "a" }
+        }
+
+        composeTestRule.runOnIdle {
+            assertThat(askedForObb).isEqualTo(1)
+            assertThat(updated).isEmpty()
+        }
+    }
+
+    @Test
     fun whatUpdateAllLeftOutIsToldInOneMessage() {
         val resources = InstrumentationRegistry.getInstrumentation().targetContext.resources
 
@@ -170,6 +249,10 @@ class UpdateCheckTest {
         assertThat(Skipped(newPermissions = 1, newTrackers = 2).message(resources)).isEqualTo(
             "Skipped 1 update that requests new permissions\n" +
                 "Skipped 2 updates that add trackers"
+        )
+        assertThat(Skipped(refused = 1, newPermissions = 1).message(resources)).isEqualTo(
+            "Skipped 1 update that Google Play refused before\n" +
+                "Skipped 1 update that requests new permissions"
         )
     }
 }

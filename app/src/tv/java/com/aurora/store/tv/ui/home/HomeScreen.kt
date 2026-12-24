@@ -125,7 +125,8 @@ fun HomeScreen(
             HomeSection.UPDATES -> UpdatesSection(
                 onAppClick = onAppClick,
                 checkNow = checkUpdates,
-                onChecked = { checkUpdates = false }
+                onChecked = { checkUpdates = false },
+                onNavigateTo = onNavigateTo
             )
             HomeSection.LIBRARY -> LibrarySection(
                 initialTab = initialLibraryTab,

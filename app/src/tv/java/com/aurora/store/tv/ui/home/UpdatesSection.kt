@@ -43,11 +43,16 @@ import androidx.tv.material3.LocalContentColor
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.OutlinedButton
 import androidx.tv.material3.Text
+import com.aurora.extensions.requiresObbDir
 import com.aurora.store.R
 import com.aurora.store.compose.composition.LocalMessenger
+import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.data.model.DownloadStatus
+import com.aurora.store.data.model.PermissionType
 import com.aurora.store.data.room.download.Download
 import com.aurora.store.data.room.update.Update
+import com.aurora.store.data.room.update.UpdateRefusal
+import com.aurora.store.data.room.update.refusalIn
 import com.aurora.store.tv.ui.browse.CenteredProgress
 import com.aurora.store.tv.ui.commons.AppListRow
 import com.aurora.store.tv.ui.commons.StorageWarnings
@@ -64,6 +69,7 @@ fun UpdatesSection(
     onAppClick: (String) -> Unit,
     checkNow: Boolean,
     onChecked: () -> Unit,
+    onNavigateTo: (Destination) -> Unit,
     viewModel: UpdatesViewModel = hiltViewModel(),
     modifier: Modifier = Modifier
 ) {
@@ -72,6 +78,7 @@ fun UpdatesSection(
     val downloads by viewModel.downloadsList.collectAsStateWithLifecycle()
     val ignored by viewModel.ignoredUpdates.collectAsStateWithLifecycle()
     val fetching by viewModel.fetchingUpdates.collectAsStateWithLifecycle()
+    val refusals by viewModel.refusals.collectAsStateWithLifecycle()
     val checking = shownForAtLeast(fetching, minMillis = 1_000)
 
     LaunchedEffect(checkNow) {
@@ -81,7 +88,13 @@ fun UpdatesSection(
         }
     }
     StorageWarnings(viewModel.storageWarning)
-    val updateCheck = rememberUpdateCheck(viewModel::getNewTrackers)
+    val updateCheck = rememberUpdateCheck(
+        newTrackers = viewModel::getNewTrackers,
+        refusals = { viewModel.refusals.value },
+        askForObbAccess = {
+            onNavigateTo(Destination.PermissionRationale(PermissionType.OBB_ACCESS))
+        }
+    )
     UpdateCheckDialogs(updateCheck)
     val messenger = LocalMessenger.current
     val resources = LocalResources.current
@@ -150,11 +163,13 @@ fun UpdatesSection(
                         UpdateItem(
                             update = entry.key,
                             download = entry.value,
+                            refusal = entry.key.refusalIn(refusals)?.reason,
                             onClick = { onAppClick(entry.key.packageName) },
                             onUpdate = {
                                 updateCheck.update(
                                     entry.key.packageName,
-                                    entry.key.newPermissions
+                                    entry.key.newPermissions,
+                                    needsObbAccess = entry.key.fileList.requiresObbDir()
                                 ) { viewModel.download(entry.key) }
                             },
                             onCancel = { viewModel.cancelDownload(entry.key.packageName) },
@@ -201,6 +216,7 @@ private fun UpdateItem(
     download: Download?,
     onClick: () -> Unit,
     onUpdate: () -> Unit,
+    refusal: UpdateRefusal.Reason? = null,
     onCancel: () -> Unit = {},
     updateLabel: Int = R.string.action_update,
     rowModifier: Modifier = Modifier
@@ -213,6 +229,8 @@ private fun UpdateItem(
     } else {
         0f
     }
+    val failureReason = download?.failureReason
+        ?.takeIf { download.versionCode == update.versionCode && !inProgress && !installing }
 
     AppListRow(
         iconUrl = update.iconURL,
@@ -221,7 +239,10 @@ private fun UpdateItem(
         onClick = onClick,
         rowModifier = rowModifier,
         inProgress = inProgress,
-        progress = progress
+        progress = progress,
+        error = refusal?.let {
+            stringResource(R.string.update_refused, stringResource(it.label))
+        } ?: failureReason
     ) {
         UpdateActionButton(
             installing = installing,
