@@ -167,25 +167,26 @@ private fun ScreenContent() {
                     )
                 }
             }
-            if (!TvSupport.hasHomeLayoutOptions()) return@LazyColumn
-            item { PreferenceHeader(title = stringResource(R.string.pref_ui_layout)) }
-            item {
-                ListItem(
-                    modifier = Modifier.clickable { showTabDialog = true },
-                    headlineContent = { Text(stringResource(R.string.pref_ui_layout_tab)) },
-                    supportingContent = { Text(tabEntries.getOrElse(selectedTab) { "" }) }
-                )
-            }
-            item {
-                SwitchListItem(
-                    title = stringResource(R.string.pref_ui_no_for_you),
-                    summary = stringResource(R.string.pref_ui_no_for_you_desc),
-                    checked = forYou,
-                    onCheckedChange = { checked ->
-                        forYou = checked
-                        context.save(PREFERENCE_FOR_YOU, checked)
-                    }
-                )
+            if (TvSupport.hasHomeLayoutOptions()) {
+                item { PreferenceHeader(title = stringResource(R.string.pref_ui_layout)) }
+                item {
+                    ListItem(
+                        modifier = Modifier.clickable { showTabDialog = true },
+                        headlineContent = { Text(stringResource(R.string.pref_ui_layout_tab)) },
+                        supportingContent = { Text(tabEntries.getOrElse(selectedTab) { "" }) }
+                    )
+                }
+                item {
+                    SwitchListItem(
+                        title = stringResource(R.string.pref_ui_no_for_you),
+                        summary = stringResource(R.string.pref_ui_no_for_you_desc),
+                        checked = forYou,
+                        onCheckedChange = { checked ->
+                            forYou = checked
+                            context.save(PREFERENCE_FOR_YOU, checked)
+                        }
+                    )
+                }
             }
         }
     }

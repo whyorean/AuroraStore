@@ -33,8 +33,6 @@ import androidx.core.net.toUri
 import com.aurora.Constants
 import com.aurora.store.BuildConfig
 import com.aurora.store.R
-import com.aurora.store.compose.navigation.NavigationToken.putScreen
-import com.aurora.store.compose.navigation.Screen
 import com.aurora.store.util.TvSupport
 import java.io.File
 
@@ -189,11 +187,6 @@ fun Context.isDomainVerified(domain: String): Boolean = when {
     }
 
     else -> true
-}
-
-fun Context.navigate(screen: Screen) {
-    val intent = mainActivityIntent().putScreen(this, screen)
-    startActivity(intent)
 }
 
 /** Opens this flavor's main activity: the phone app's, or the TV app's on TV builds. */
