@@ -5,10 +5,12 @@
 
 package com.aurora.store.compose.composable
 
-import androidx.compose.material3.Checkbox
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.material3.RadioButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import com.aurora.store.R
 
@@ -23,14 +25,15 @@ fun DeviceListItem(
     onClick: () -> Unit = {}
 ) {
     AuroraListItem(
-        modifier = modifier,
+        modifier = modifier.selectable(
+            selected = isChecked,
+            role = Role.RadioButton,
+            onClick = { if (!isChecked) onClick() }
+        ),
         headline = userReadableName,
         supporting = stringResource(R.string.spoof_property, manufacturer, androidVersionSdk),
         tertiary = platforms.replace(",\\s*".toRegex(), ", "),
-        onClick = { if (!isChecked) onClick() },
-        trailing = {
-            Checkbox(checked = isChecked, onCheckedChange = { if (!isChecked) onClick() })
-        }
+        trailing = { RadioButton(selected = isChecked, onClick = null) }
     )
 }
 

@@ -5,32 +5,51 @@
 
 package com.aurora.store.compose.ui.updates
 
+import android.text.format.Formatter
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraButton
+import com.aurora.store.compose.composable.AuroraTextButton
 import com.aurora.store.compose.composable.Placeholder
+import com.aurora.store.compose.composable.RetryWhenBackOnline
+import com.aurora.store.compose.composable.ScrollToTopEffect
 import com.aurora.store.compose.composable.SectionHeader
+import com.aurora.store.compose.composable.ShimmerGroup
 import com.aurora.store.compose.composable.ShimmerUpdateItem
 import com.aurora.store.compose.composable.app.AppUpdateItem
 import com.aurora.store.compose.navigation.Destination
+import com.aurora.store.compose.ui.commons.SortSheet
 import com.aurora.store.data.model.DownloadStatus
 import com.aurora.store.data.room.download.Download
 import com.aurora.store.data.room.update.Update
+import com.aurora.store.data.room.update.UpdateRefusal
+import com.aurora.store.data.room.update.refusalIn
+import com.aurora.store.data.room.update.shownSize
+import com.aurora.store.viewmodel.all.SectionAction
+import com.aurora.store.viewmodel.all.UpdateSortBy
 import com.aurora.store.viewmodel.all.UpdatesViewModel
+import com.aurora.store.viewmodel.all.labelRes
 
 @Composable
 fun UpdatesScreen(
@@ -39,50 +58,90 @@ fun UpdatesScreen(
     onRequestUpdate: (Update) -> Unit = {},
     onRequestUpdateAll: (List<Update>) -> Unit = {},
     onCancelUpdate: (String) -> Unit = {},
-    onCancelAll: () -> Unit = {},
-    checkingPackages: Set<String> = emptySet()
+    onCancelAll: (List<String>) -> Unit = {},
+    checkingPackages: Set<String> = emptySet(),
+    isHeldBack: (Update) -> Boolean = { false }
 ) {
-    val context = LocalContext.current
-    val updates by viewModel.updates.collectAsStateWithLifecycle()
+    val groups by viewModel.groups.collectAsStateWithLifecycle()
     val ignoredUpdates by viewModel.ignoredUpdates.collectAsStateWithLifecycle()
     val downloads by viewModel.downloadsList.collectAsStateWithLifecycle()
     val fetchingUpdates by viewModel.fetchingUpdates.collectAsStateWithLifecycle()
     val installing by viewModel.installing.collectAsStateWithLifecycle()
+    val refusals by viewModel.refusals.collectAsStateWithLifecycle()
+    val checkStatus by viewModel.checkStatus.collectAsStateWithLifecycle()
+    val sort by viewModel.sort.collectAsStateWithLifecycle()
+    val trackerLookupFailed by viewModel.trackerLookupFailed.collectAsStateWithLifecycle()
 
-    val updateMap = remember(updates, downloads, installing) {
-        updates?.associateWith { update ->
-            downloads.find {
-                it.packageName == update.packageName &&
-                    it.versionCode == update.versionCode
-            }?.let {
-                if (it.isAwaitingInstall && it.packageName in installing) {
-                    it.copy(status = DownloadStatus.INSTALLING)
+    RetryWhenBackOnline(failed = trackerLookupFailed, retry = viewModel::retryTrackerLookups)
+    val notice = checkStatus.notice(checking = fetchingUpdates)
+    var sortSheetVisible by rememberSaveable { mutableStateOf(false) }
+
+    if (sortSheetVisible) {
+        SortSheet(
+            options = UpdateSortBy.entries,
+            sortBy = sort.sortBy,
+            sortOrder = sort.sortOrder,
+            labelRes = { it.labelRes() },
+            onSortByChange = { viewModel.setSort(sort.copy(sortBy = it)) },
+            onSortOrderChange = { viewModel.setSort(sort.copy(sortOrder = it)) },
+            onDismiss = { sortSheetVisible = false }
+        )
+    }
+
+    fun LazyListScope.statusItems(sortable: Boolean = false) {
+        item(key = "status") {
+            UpdatesStatusRow(
+                checking = fetchingUpdates,
+                lastChecked = checkStatus.lastChecked,
+                onCheckNow = { viewModel.fetchUpdates() },
+                onSort = if (sortable) {
+                    { sortSheetVisible = true }
                 } else {
-                    it
+                    null
                 }
+            )
+        }
+        notice?.let {
+            item(key = "notice") {
+                UpdatesNoticeCard(
+                    notice = it,
+                    onRetry = { viewModel.fetchUpdates() },
+                    onSignIn = { onNavigateTo(Destination.Accounts) },
+                    onOpenSettings = { onNavigateTo(Destination.UpdatesPreference) },
+                    onDismissOff = { viewModel.dismissAutoChecksOffNotice() }
+                )
             }
         }
     }
 
-    val groupedUpdates = remember(updateMap) {
-        val self = mutableListOf<Map.Entry<Update, Download?>>()
-        val main = mutableListOf<Map.Entry<Update, Download?>>()
-        val approval = mutableListOf<Map.Entry<Update, Download?>>()
-        val incompatible = mutableListOf<Map.Entry<Update, Download?>>()
-        updateMap?.entries?.forEach { entry ->
-            when {
-                entry.key.isSelfUpdate(context) -> self += entry
-                entry.key.isIncompatible -> incompatible += entry
-                entry.key.requiresOwnershipTransfer(context) -> approval += entry
-                else -> main += entry
+    val downloadByVersion = remember(downloads, installing) {
+        downloads.associate { download ->
+            val shown = if (download.isAwaitingInstall && download.packageName in installing) {
+                download.copy(status = DownloadStatus.INSTALLING)
+            } else {
+                download
             }
+            download.key to shown
         }
-        listOf(self.toList(), main.toList(), approval.toList(), incompatible.toList())
     }
-    val (selfEntries, mainEntries, approvalEntries, incompatibleEntries) = groupedUpdates
 
-    val mainAnyActive = mainEntries.any { it.value.isActive() }
-    val approvalAnyActive = approvalEntries.any { it.value.isActive() }
+    fun List<Update>.withDownloads(): List<Pair<Update, Download?>> = map { update ->
+        update to downloadByVersion["${update.packageName}/${update.versionCode}"]
+    }
+
+    val selfEntries = remember(groups, downloadByVersion) { groups?.self.orEmpty().withDownloads() }
+    val mainEntries = remember(groups, downloadByVersion) { groups?.main.orEmpty().withDownloads() }
+    val approvalEntries = remember(groups, downloadByVersion) {
+        groups?.approval.orEmpty().withDownloads()
+    }
+    val incompatibleEntries = remember(groups, downloadByVersion) {
+        groups?.incompatible.orEmpty().withDownloads()
+    }
+
+    fun onSectionAction(action: SectionAction) = when (action) {
+        is SectionAction.UpdateAll -> onRequestUpdateAll(action.updates)
+        is SectionAction.CancelAll -> onCancelAll(action.packageNames)
+    }
 
     PullToRefreshBox(
         modifier = Modifier.fillMaxSize(),
@@ -90,33 +149,52 @@ fun UpdatesScreen(
         onRefresh = { viewModel.fetchUpdates() }
     ) {
         when {
-            updateMap == null -> {
-                LazyColumn(
-                    modifier = Modifier.fillMaxSize()
-                ) {
-                    items(10) { ShimmerUpdateItem() }
+            groups == null -> {
+                ShimmerGroup(modifier = Modifier.fillMaxSize()) {
+                    LazyColumn(modifier = Modifier.fillMaxSize()) {
+                        items(10) { ShimmerUpdateItem() }
+                    }
                 }
             }
 
-            updateMap.isEmpty() && ignoredUpdates.isEmpty() -> {
+            groups?.isEmpty == true && ignoredUpdates.isEmpty() -> {
                 // PullToRefreshBox only sees a pull through a scrollable child
                 LazyColumn(modifier = Modifier.fillMaxSize()) {
-                    item {
-                        Placeholder(
-                            modifier = Modifier.fillParentMaxSize(),
-                            painter = painterResource(R.drawable.ic_updates),
-                            message = stringResource(R.string.details_no_updates),
-                            actionLabel = stringResource(R.string.check_updates),
-                            onAction = { viewModel.fetchUpdates() }
-                        )
+                    statusItems()
+                    when {
+                        checkStatus.confirmsNoUpdates -> item(key = "empty") {
+                            Placeholder(
+                                modifier = Modifier.fillParentMaxHeight(EMPTY_STATE_HEIGHT),
+                                painter = painterResource(R.drawable.ic_updates),
+                                message = stringResource(R.string.details_no_updates)
+                            )
+                        }
+
+                        notice == null && !fetchingUpdates -> item(key = "empty") {
+                            Placeholder(
+                                modifier = Modifier.fillParentMaxHeight(EMPTY_STATE_HEIGHT),
+                                painter = painterResource(R.drawable.ic_updates),
+                                message = stringResource(R.string.updates_not_checked),
+                                actionLabel = stringResource(R.string.check_updates),
+                                onAction = { viewModel.fetchUpdates() }
+                            )
+                        }
                     }
                 }
             }
 
             else -> {
+                val listState = rememberLazyListState()
+                ScrollToTopEffect(listState)
                 LazyColumn(
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier.fillMaxSize(),
+                    state = listState,
+                    contentPadding = PaddingValues(
+                        bottom = dimensionResource(R.dimen.fab_clearance)
+                    )
                 ) {
+                    statusItems(sortable = groups?.installableCount?.let { it > 1 } == true)
+
                     if (selfEntries.isNotEmpty()) {
                         item(key = "header_self") {
                             SectionHeader(
@@ -126,15 +204,15 @@ fun UpdatesScreen(
                         }
                         items(
                             items = selfEntries,
-                            key = { "self-${it.key.packageName}" }
+                            key = { "self-${it.first.packageName}" }
                         ) { (update, download) ->
                             AppUpdateItem(
+                                modifier = Modifier.animateItem(),
                                 update = update,
                                 download = download,
                                 isChecking = update.packageName in checkingPackages,
                                 // Served from the Aurora OSS feed, not Play — there is
                                 // no app details page to open.
-                                onClick = {},
                                 onUpdate = { onRequestUpdate(update) },
                                 onCancel = { onCancelUpdate(update.packageName) }
                             )
@@ -143,32 +221,24 @@ fun UpdatesScreen(
 
                     if (mainEntries.isNotEmpty()) {
                         item(key = "header_main") {
-                            val title = "${mainEntries.size} " + stringResource(
-                                if (mainEntries.size == 1) {
-                                    R.string.update_available
-                                } else {
-                                    R.string.updates_available
-                                }
+                            val title = pluralStringResource(
+                                R.plurals.notification_updates_available,
+                                mainEntries.size,
+                                mainEntries.size
                             )
-                            val actionLabel = stringResource(
-                                if (mainAnyActive) {
-                                    R.string.download_cancel_all
-                                } else {
-                                    R.string.action_update_all
-                                }
-                            )
+                            val total = mainEntries.sumOf { (update, _) -> update.shownSize }
                             SectionHeader(
                                 title = title,
+                                subtitle = total.takeIf { it > 0 }?.let {
+                                    stringResource(
+                                        R.string.updates_total_size,
+                                        Formatter.formatShortFileSize(LocalContext.current, it)
+                                    )
+                                },
                                 trailing = {
-                                    TextButton(
-                                        onClick = {
-                                            if (mainAnyActive) {
-                                                onCancelAll()
-                                            } else {
-                                                onRequestUpdateAll(mainEntries.map { it.key })
-                                            }
-                                        }
-                                    ) { Text(actionLabel) }
+                                    SectionActionButton(SectionAction.of(mainEntries)) {
+                                        onSectionAction(it)
+                                    }
                                 }
                             )
                         }
@@ -178,34 +248,21 @@ fun UpdatesScreen(
                             onNavigateTo = onNavigateTo,
                             onRequestUpdate = onRequestUpdate,
                             onCancelUpdate = onCancelUpdate,
-                            checkingPackages = checkingPackages
+                            checkingPackages = checkingPackages,
+                            refusals = refusals,
+                            isHeldBack = isHeldBack
                         )
                     }
 
                     if (approvalEntries.isNotEmpty()) {
                         item(key = "header_approval") {
-                            val actionLabel = stringResource(
-                                if (approvalAnyActive) {
-                                    R.string.download_cancel_all
-                                } else {
-                                    R.string.action_update_all
-                                }
-                            )
                             SectionHeader(
                                 title = stringResource(R.string.updates_approval_header),
                                 subtitle = stringResource(R.string.updates_approval_desc),
                                 trailing = {
-                                    TextButton(
-                                        onClick = {
-                                            if (approvalAnyActive) {
-                                                onCancelAll()
-                                            } else {
-                                                onRequestUpdateAll(
-                                                    approvalEntries.map { it.key }
-                                                )
-                                            }
-                                        }
-                                    ) { Text(actionLabel) }
+                                    SectionActionButton(SectionAction.of(approvalEntries)) {
+                                        onSectionAction(it)
+                                    }
                                 }
                             )
                         }
@@ -215,7 +272,9 @@ fun UpdatesScreen(
                             onNavigateTo = onNavigateTo,
                             onRequestUpdate = onRequestUpdate,
                             onCancelUpdate = onCancelUpdate,
-                            checkingPackages = checkingPackages
+                            checkingPackages = checkingPackages,
+                            refusals = refusals,
+                            isHeldBack = isHeldBack
                         )
                     }
 
@@ -232,7 +291,9 @@ fun UpdatesScreen(
                             onNavigateTo = onNavigateTo,
                             onRequestUpdate = onRequestUpdate,
                             onCancelUpdate = onCancelUpdate,
-                            checkingPackages = checkingPackages
+                            checkingPackages = checkingPackages,
+                            refusals = refusals,
+                            isHeldBack = isHeldBack
                         )
                     }
 
@@ -249,7 +310,6 @@ fun UpdatesScreen(
                         ) { update ->
                             AppUpdateItem(
                                 update = update,
-                                onClick = {},
                                 onUnignore = { viewModel.unignore(update.packageName) }
                             )
                         }
@@ -260,25 +320,36 @@ fun UpdatesScreen(
     }
 }
 
-private fun Download?.isActive(): Boolean {
-    if (this == null) return false
-    if (isAwaitingInstall) return false
-    return !isFinished || status == DownloadStatus.COMPLETED
+private const val EMPTY_STATE_HEIGHT = 0.7f
+
+@Composable
+private fun SectionActionButton(action: SectionAction, onClick: (SectionAction) -> Unit) {
+    when (action) {
+        is SectionAction.UpdateAll -> AuroraButton(onClick = { onClick(action) }) {
+            Text(stringResource(R.string.action_update_all))
+        }
+        is SectionAction.CancelAll -> AuroraTextButton(onClick = { onClick(action) }) {
+            Text(stringResource(R.string.download_cancel_all))
+        }
+    }
 }
 
 private fun LazyListScope.updateItems(
-    entries: List<Map.Entry<Update, Download?>>,
+    entries: List<Pair<Update, Download?>>,
     keyPrefix: String,
     onNavigateTo: (Destination) -> Unit,
     onRequestUpdate: (Update) -> Unit,
     onCancelUpdate: (String) -> Unit,
-    checkingPackages: Set<String>
+    checkingPackages: Set<String>,
+    refusals: Map<String, UpdateRefusal>,
+    isHeldBack: (Update) -> Boolean
 ) {
     items(
         items = entries,
-        key = { "$keyPrefix-${it.key.packageName}" }
+        key = { "$keyPrefix-${it.first.packageName}" }
     ) { (update, download) ->
         AppUpdateItem(
+            modifier = Modifier.animateItem(),
             update = update,
             download = download,
             isChecking = update.packageName in checkingPackages,
@@ -286,7 +357,9 @@ private fun LazyListScope.updateItems(
                 onNavigateTo(Destination.AppUpdate(update))
             },
             onUpdate = { onRequestUpdate(update) },
-            onCancel = { onCancelUpdate(update.packageName) }
+            onCancel = { onCancelUpdate(update.packageName) },
+            refusal = update.refusalIn(refusals)?.reason,
+            heldBack = isHeldBack(update)
         )
     }
 }

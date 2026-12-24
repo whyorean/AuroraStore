@@ -10,7 +10,6 @@ import android.content.Intent
 import android.net.Uri
 import android.util.Log
 import com.aurora.Constants.PACKAGE_NAME_PLAY_STORE
-import com.aurora.extensions.TAG
 import com.aurora.store.R
 import com.aurora.store.data.activity.MicroGInstallerActivity
 import com.aurora.store.data.installer.base.InstallerBase
@@ -21,6 +20,8 @@ import com.aurora.store.util.PackageUtil.hasMicroGCompanion
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
+
+private const val TAG = "MicroGInstaller"
 
 @Singleton
 class MicroGInstaller @Inject constructor(
@@ -57,8 +58,12 @@ class MicroGInstaller @Inject constructor(
             hasMicroGCompanion(context) -> {
                 Log.i(TAG, "Received microG install request for ${download.packageName}")
 
-                val files = getFiles(download.packageName, download.versionCode)
-                MicroGInstallerActivity.launch(context, download.packageName, files)
+                val files = getFiles(download)
+                startInstallActivity(
+                    download.packageName,
+                    download.displayName,
+                    MicroGInstallerActivity.intent(context, download, files)
+                )
 
                 Log.i(TAG, "Sent install request to microG installer for ${download.packageName}")
             }

@@ -6,21 +6,19 @@
 package com.aurora.store.compose.composable.app
 
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTag
@@ -28,11 +26,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.tooling.preview.PreviewWrapper
-import coil3.compose.AsyncImage
-import coil3.request.ImageRequest
-import coil3.request.crossfade
 import com.aurora.gplayapi.model.App
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AppIcon
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
 
@@ -42,25 +38,27 @@ import com.aurora.store.compose.preview.ThemePreviewProvider
  * @param iconUrl URL of the app icon
  * @param progress Progress to show, for e.g. download or install
  * @param inProgress Whether to show indeterminate or determinate progress bar
+ * @param shape [androidx.compose.material3.Shapes.medium] up to 56 dp, large from 72 dp
  */
 @Composable
 fun AnimatedAppIcon(
     modifier: Modifier = Modifier,
     iconUrl: String,
     progress: Float = 0F,
-    inProgress: Boolean = false
+    inProgress: Boolean = false,
+    shape: Shape = MaterialTheme.shapes.medium
 ) {
     val animatedProgress by animateFloatAsState(
         targetValue = progress,
-        animationSpec = tween(durationMillis = 300)
+        animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()
     )
     val animatedScale by animateFloatAsState(
         targetValue = if (inProgress) 0.75F else 1F,
-        animationSpec = tween(durationMillis = 300)
+        animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec()
     )
     val clip = when {
         inProgress -> CircleShape
-        else -> RoundedCornerShape(dimensionResource(R.dimen.radius_medium))
+        else -> shape
     }
 
     Box(modifier = modifier, contentAlignment = Alignment.Center) {
@@ -78,17 +76,12 @@ fun AnimatedAppIcon(
             }
         }
 
-        AsyncImage(
-            model = ImageRequest.Builder(LocalContext.current)
-                .data(iconUrl)
-                .crossfade(true)
-                .build(),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
+        AppIcon(
+            model = iconUrl,
             modifier = Modifier
                 .fillMaxSize()
-                .graphicsLayer(scaleX = animatedScale, scaleY = animatedScale)
-                .clip(clip)
+                .graphicsLayer(scaleX = animatedScale, scaleY = animatedScale),
+            shape = clip
         )
     }
 }

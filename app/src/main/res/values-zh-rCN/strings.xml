@@ -11,16 +11,11 @@
     <string name="filter_review_critical">差评</string>
     <string name="filter_review_all">全部</string>
     <string name="exodus_view_report">查看报告</string>
-    <string name="exodus_substring">种已知跟踪器，版本</string>
     <string name="exodus_progress">正在检查跟踪器…</string>
     <string name="exodus_powered">由 Exodus Privacy 提供支持</string>
     <string name="exodus_no_tracker">不包含已知的跟踪器</string>
-    <string name="download_speed_estimating">估算中</string>
-    <string name="download_resume_all">恢复全部</string>
     <string name="download_queued">已加入队列</string>
-    <string name="download_pause_all">全部暂停</string>
     <string name="download_none">无下载</string>
-    <string name="download_metadata">获取元数据中</string>
     <string name="download_force_clear_all">强制清除全部</string>
     <string name="download_failed">下载失败</string>
     <string name="download_eta_calculating">计算中</string>
@@ -62,31 +57,17 @@
     <string name="action_share">分享</string>
     <string name="action_search">搜索</string>
     <string name="action_post">发布</string>
-    <string name="action_ok">好的</string>
-    <string name="action_filter_downloads">已下载</string>
-    <string name="action_resume">继续</string>
     <string name="action_restart">重启</string>
-    <string name="action_installations">应用安装</string>
     <string name="action_install">安装</string>
-    <string name="action_ignore">忽略</string>
     <string name="action_granted">已允许</string>
     <string name="action_grant">允许</string>
-    <string name="action_get_local_apk">保存 App Bundle</string>
     <string name="action_finish">完成</string>
     <string name="action_filter_rating">评分</string>
-    <string name="action_filter_paid_apps">付费</string>
-    <string name="action_filter_misc">杂项</string>
-    <string name="action_filter_gsf_dependent_apps">依赖 Google 服务框架</string>
-    <string name="action_filter">筛选器</string>
-    <string name="action_filter_apps_with_ads">包含广告的应用</string>
-    <string name="action_filter_all">全部</string>
     <string name="action_export">导出</string>
     <string name="action_clear">清除</string>
     <string name="action_cancel">取消</string>
     <string name="action_blacklist_add">加入黑名单</string>
-    <string name="action_blacklist">黑名单</string>
     <string name="action_back">返回</string>
-    <string name="account_logout">登出 Aurora</string>
     <string name="account_login_using">登录方式</string>
     <string name="account_google">Google</string>
     <string name="account_anonymous">匿名</string>
@@ -101,52 +82,32 @@
     <string name="about_gitlab">GitLab</string>
     <string name="about_fdroid_summary">在 F-Droid 获取 Aurora Store。</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth_summary">通过以太坊 (ETH) 捐款</string>
     <string name="about_bitcoin_eth">以太坊</string>
-    <string name="about_bitcoin_btc_summary">通过比特币 (BTC) 捐款</string>
     <string name="about_bitcoin_btc">比特币</string>
-    <string name="about_bitcoin_bch_summary">通过比特币现金 (BCH) 捐款</string>
     <string name="about_bitcoin_bch">比特币现金</string>
     <string name="about_bhim_summary">通过 UPI 捐款</string>
     <string name="about_bhim">BHIM - UPI</string>
-    <string name="about_paypal">PayPal</string>
-    <string name="action_disable">禁用</string>
-    <string name="action_copy_link">复制链接</string>
-    <string name="action_copy">复制</string>
     <string name="action_close">关闭</string>
-    <string name="action_filter_apply">应用</string>
     <string name="action_open">打开</string>
     <string name="action_next">下一个</string>
-    <string name="action_logout">注销</string>
     <string name="action_leave">离开</string>
     <string name="action_later">稍后</string>
     <string name="action_join">加入</string>
     <string name="action_installing">正在安装</string>
     <string name="action_pending">等待中</string>
     <string name="onboarding_welcome_select">你好吗？</string>
-    <string name="toast_purchase_blocked">应用购买在匿名账户上不可用。</string>
-    <string name="toast_spoof_applied">已应用设备伪装。</string>
-    <string name="toast_permission_granted">已授予权限</string>
-    <string name="toast_developer_setting_failed">从设备设置开启开发者设置来打开它们。</string>
     <string name="toast_clipboard_copied">已复制到剪贴板</string>
-    <string name="toast_apk_whitelisted">已加入白名单</string>
-    <string name="toast_apk_blacklisted">已拉黑</string>
     <string name="toast_anonymous_restriction">对匿名帐号不可用</string>
     <string name="title_updates">更新</string>
     <string name="title_spoof_manager">伪装</string>
     <string name="title_settings">设置</string>
-    <string name="title_purchase_history">交易记录</string>
     <string name="title_no_network">无网络</string>
-    <string name="title_library">库</string>
-    <string name="title_installer">应用安装器</string>
     <string name="title_installed">已安装</string>
     <string name="title_installation">安装</string>
     <string name="title_games">游戏</string>
-    <string name="title_download_playstore">Play 商店</string>
     <string name="title_download_manager">下载</string>
     <string name="title_device">设备</string>
     <string name="title_blacklist_manager">黑名单管理</string>
-    <string name="title_apps_library">库内应用</string>
     <string name="title_apps_games">我的应用和游戏</string>
     <string name="title_apps">应用</string>
     <string name="title_account_manager">帐号</string>
@@ -157,38 +118,23 @@
     <string name="tab_top_free">热门免费</string>
     <string name="tab_top_charts">热榜</string>
     <string name="tab_for_you">为您推荐</string>
-    <string name="tab_editor_choice">编辑精选</string>
     <string name="tab_categories">类别</string>
-    <string name="spoof_apply">请确保您将重新登录以应用伪装</string>
-    <string name="purchase_session_expired">会话已过期，重新登录以获取新会话。</string>
     <string name="purchase_no_file">无法获得文件</string>
-    <string name="purchase_not_found">找不到应用</string>
-    <string name="purchase_unsupported">应用不支持</string>
-    <string name="purchase_invalid">未购买应用</string>
-    <string name="purchase_failed">下载失败</string>
     <string name="pref_ui_title">定制</string>
-    <string name="pref_install_mode_title">安装方式</string>
     <string name="pref_install_mode_session">会话安装器</string>
     <string name="pref_install_mode_services">Aurora 服务（已废弃）</string>
     <string name="pref_install_mode_root">Root 安装器</string>
     <string name="pref_install_mode_native">原生安装程序（已废弃）</string>
     <string name="pref_install_delete_title">安装后删除 APK</string>
     <string name="pref_install_delete_summary">安装后将立即删除所下载的 APK 文件</string>
-    <string name="pref_filter_fdroid_title">过滤 F-Droid 应用</string>
-    <string name="pref_filter_fdroid_summary">不检查从 F-Droid 安装的应用的更新</string>
     <string name="onboarding_permission_installer_desc">允许 Aurora 商店安装应用</string>
     <string name="onboarding_permission_installer">安装器权限</string>
     <string name="onboarding_permission_esa_desc">为了保存大型应用和游戏的 APK 扩展文件（OBBs）。</string>
     <string name="onboarding_permission_esa">访问外部存储</string>
     <string name="onboarding_title_welcome">欢迎</string>
     <string name="onboarding_title_permissions">权限</string>
-    <string name="onboarding_title_installer">安装包</string>
     <string name="onboarding_permission_select">Aurora 商店需要以下权限</string>
-    <string name="dialog_title_self_update">有新更新可用</string>
-    <string name="device_miui_extra">可选：您可选择原生安装程序 (Native)，但这将无法安装拆分 APK (Split APKs)，因此任凭君意。</string>
     <string name="device_miui_description">请禁用 MIUI 优化以允许安装，否则，您可以选择 Root 或 Services 安装程序。</string>
-    <string name="device_miui_subtitle">由于 MIUI 优化，会话安装程序 (Session) 无法安装应用。</string>
-    <string name="device_miui_title">检测到 MIUI！</string>
     <string name="menu_terms">服务条款</string>
     <string name="menu_license">许可证</string>
     <string name="menu_disclaimer">免责声明</string>
@@ -202,30 +148,21 @@
     <string name="installer_status_failure">安装失败</string>
     <string name="installer_service_misconfigured">配置 Aurora 服务并首先授予所有权限。</string>
     <string name="installer_service_unavailable">安装 Aurora 服务 1.09 或以上版本，或更改安装程序。</string>
-    <string name="insecure_anonymous_apply">确保你重新登录并重新启动应用程序以应用更改。</string>
     <string name="pref_network_title">网络</string>
-    <string name="pref_ui_similar_apps">相似及相关应用</string>
     <string name="pref_ui_no_for_you_desc">在主页展示 For You 页面</string>
     <string name="pref_ui_no_for_you">For You 页面</string>
     <string name="pref_ui_layout_tab">选择默认标签</string>
     <string name="pref_ui_layout">布局</string>
-    <string name="pref_common_extra">附加</string>
-    <string name="details_no_app_match">没找到匹配的应用</string>
-    <string name="toast_manual_available">恭喜，你请求的版本代码可用，现在下载。</string>
-    <string name="toast_manual_unavailable">你请求的版本代码不可用。</string>
     <string name="title_manual_download">手动下载</string>
-    <string name="dialog_desc_native_split">不能通过原生安装程序安装捆绑（拆分）的应用程序，请将选定的安装程序更改为会话安装器、Aurora 服务或 Root 安装器。</string>
     <string name="toast_aas_token_failed">无法生成 AAS 令牌</string>
     <string name="toast_rated_failed">提交评分失败</string>
     <string name="toast_rated_success">已打分，可能需要一会儿才显示出来</string>
-    <string name="toast_page_unavailable">浏览页不可用</string>
     <string name="toast_export_failed">无法导出设备配置</string>
     <string name="toast_export_success">设备配置已导出</string>
     <string name="app_updater_service_notif_text">启用后台应用程序下载</string>
     <string name="app_updater_service_notif_title">后台应用下载</string>
     <string name="pref_install_mode_am">应用管理器</string>
     <string name="installer_am_unavailable">安装 App Manager 或更改安装程序。</string>
-    <string name="download_paused">已暂停 • <xliff:g id="completed_downloads">%1$d</xliff:g>/<xliff:g id="all_downloads">%2$d</xliff:g></string>
     <string name="requesting_new_session">正在请求新会话</string>
     <string name="server_maintenance">服务器下线进行维护</string>
     <string name="download_progress">正在下载 • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
@@ -233,30 +170,24 @@
     <string name="onboarding_permission_notifications_desc">不论何种安装状态均发送通知</string>
     <string name="onboarding_permission_notifications">通知</string>
     <string name="session_verifying">正在验证会话</string>
-    <string name="session_verifying_google">正在验证 Google 会话</string>
-    <string name="spoof_property"><xliff:g id="manufacturer">%1$s</xliff:g> • API <xliff:g id="api">%2$s</xliff:g></string>
     <string name="permissions_denied">必需的权限被拒绝。为了继续操作请授予这些权限</string>
     <string name="download_eta_hrs">还剩 %1$d小时 %2$d分钟 %3$d秒</string>
     <string name="download_eta_min">还剩 %1$d分钟 %2$d秒</string>
-    <string name="session_enjoy">登录并享受。</string>
     <string name="session_good">一切正常。</string>
-    <string name="session_login_failed_google">通过 Google 登录失败</string>
-    <string name="session_scrapped">上次会话报废</string>
     <string name="session_init">准备中…</string>
     <string name="title_advanced">高级</string>
-    <string name="updates_available">个更新可用</string>
-    <string name="update_available">个更新可用</string>
     <string name="error">出错了！</string>
     <string name="menu">菜单</string>
-    <string name="expand">展开</string>
     <string name="search_hint">搜索应用和游戏</string>
     <string name="toast_import_success">导入了设备配置文件</string>
     <string name="action_import">导入</string>
     <string name="toast_import_failed">无法导入设备配置文件</string>
-    <string name="downloading_dep">正在下载 <xliff:g id="app">%1$s</xliff:g> 的额外文件</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> 个更新可用</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> 个更新可用</string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>、 <xliff:g id="app_two_name">%2$s</xliff:g>、 <xliff:g id="app_three_name">%3$s</xliff:g> 和 <xliff:g id="apps_count">%4$d</xliff:g> 更多</string>
+    <plurals name="notification_updates_available">
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> 个更新可用</item>
+    </plurals>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>、 <xliff:g id="app_two_name">%2$s</xliff:g>、 <xliff:g id="app_three_name">%3$s</xliff:g> 和 <xliff:g id="apps_count">%4$d</xliff:g> 更多</item>
+    </plurals>
     <string name="notification_updates_available_desc_1"><xliff:g id="app_one_name">%1$s</xliff:g> 有新版本</string>
     <string name="notification_channel_updates">更新通知</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> 和 <xliff:g id="app_two_name">%2$s</xliff:g></string>
@@ -266,8 +197,6 @@
     <string name="installer_shizuku_unavailable">未安装或正确设置 Shizuku。</string>
     <string name="installer_dhizuku_unavailable">未安装或正确设置 Dhizuku。</string>
     <string name="installer_dhizuku_outdated">Dhizuku 版本过低，请更新到 2.9 或更高版本。</string>
-    <string name="title_search_suggestion">搜索建议</string>
-    <string name="title_search_results">搜索结果</string>
     <string name="failed_to_fetch_report">获取隐私报告失败</string>
     <string name="access_denied_using_vpn">访问被拒！你在使用 VPN 或 Tor 吗？</string>
     <string name="bad_request">内部错误！请在将来某个时刻重试</string>
@@ -279,18 +208,10 @@
     <string name="verifying_new_session">正在验证新会话</string>
     <string name="app_links_title">链接</string>
     <string name="app_links_desc">允许 Aurora 商店打开支持的链接</string>
-    <string name="google_play_store_desc">Google Play，也称 Google Play 商店，之前叫 Android Market。</string>
-    <string name="android_market_desc">Android Market 是一个提供为 Android 设备设计的软件应用程序的在线商店，于 2017 年退役。</string>
     <string name="details_ratings_title_hint">评价标题</string>
-    <string name="pref_updates_check_frequency_desc">Aurora 检查应用更新的频率。</string>
-    <string name="pref_aurora_only">筛选其他来源的应用。</string>
-    <string name="pref_aurora_only_desc">不检查从 Aurora 商店以外来源安装的应用的更新</string>
-    <string name="title_app_settings">设置</string>
     <string name="pref_updates_check_frequency">自动更新频率</string>
     <string name="pref_network_proxy_url">代理 URL</string>
     <string name="toast_proxy_invalid">无效的代理 URL,请检查格式！</string>
-    <string name="toast_proxy_success">成功设置了代理</string>
-    <string name="toast_proxy_failed">设置代理失败</string>
     <string name="pref_vending_version_device">默认（来自设备配置）</string>
     <string name="pref_vending_version_title">Google Play 版本</string>
     <string name="onboarding_permission_doze">后台下载</string>
@@ -298,10 +219,8 @@
     <string name="pref_updates_auto">自动更新</string>
     <string name="pref_updates_auto_notify">检查并提示可用更新</string>
     <string name="pref_updates_auto_off">不自动更新应用</string>
-    <string name="pref_updates_auto_desc">配置自动更新行为</string>
     <string name="pref_updates_auto_install">自动检查并安装可用更新</string>
     <string name="action_request_analysis">请求新分析</string>
-    <string name="failed_apk_export">导出 APK 失败</string>
     <string name="download_clear_finished">清除已完成</string>
     <string name="pref_updates_incompatible">显示可能失败的更新</string>
     <string name="pref_updates_incompatible_desc">显示不兼容或已停用应用的更新，可能安装失败。</string>
@@ -339,7 +258,6 @@
     <string name="pref_dispenser_title">管理分发程序</string>
     <string name="pref_dispenser_summary">查看并管理匿名登录的令牌分发程序</string>
     <string name="add_dispenser_summary">添加令牌分发程序到 Aurora 商店。令牌分发程序向 Aurora 商店提供账户凭据用于匿名登录。</string>
-    <string name="add_dispenser_error">无效 URL</string>
     <string name="add_dispenser_hint">分发程序 URL</string>
     <string name="remove">删除</string>
     <string name="remove_dispenser_title">删除分发程序?</string>
@@ -353,15 +271,10 @@
     <string name="action_favourite">收藏</string>
     <string name="title_favourites_manager">收藏应用</string>
     <string name="toast_fav_export_failed">导出收藏失败！</string>
-    <string name="toast_fav_import_success">已导入收藏！</string>
-    <string name="toast_fav_export_success">导出了收藏！</string>
     <string name="details_no_favourites">未找到收藏应用</string>
     <string name="toast_fav_import_failed">导入收藏失败！</string>
     <string name="export_app_summary_success">成功导出了 app bundle</string>
     <string name="export_app_summary_fail">导出 app bundle 失败了</string>
-    <string name="action_uninstall_success">成功卸载</string>
-    <string name="action_logout_confirmation_message">你确定要注销登录吗？</string>
-    <string name="action_logout_confirmation_title">注销登录？</string>
     <string name="pref_network_proxy_url_message">输入有效的代理 URL 让所有数据都经过代理。</string>
     <string name="check_updates">检查更新</string>
     <string name="onboarding_permission_installer_legacy_desc">允许从未知来源安装应用</string>
@@ -387,12 +300,8 @@
     <string name="checking_updates">正在检查更新</string>
     <string name="made_with_love">印度制作 <xliff:g id="heart_emoji">%1$s</xliff:g></string>
     <string name="default_spoof">默认</string>
-    <string name="available_spoof">可用</string>
-    <string name="action_remove_all">全部删除</string>
-    <string name="action_select_all">全选</string>
     <string name="filter_latest">最新</string>
     <string name="toast_black_export_failed">导出黑名单失败！</string>
-    <string name="toast_black_import_success">已导入黑名单！</string>
     <string name="toast_black_export_success">已导出黑名单！</string>
     <string name="toast_black_import_failed">导入黑名单失败！</string>
     <string name="status_verifying">验证中</string>
@@ -411,32 +320,23 @@
     <string name="plexus_progress">检查兼容性中…</string>
     <string name="details_compatibility_gms_required_subtitle">你可能需要安装 Google 专有的库或像 microG 这样的 FOSS 再实现。</string>
     <string name="details_compatibility_status_compatible">兼容：没有任何问题可以工作</string>
-    <string name="installed_apps_size">安装了 <xliff:g id="installed_apps_size">%1$d</xliff:g> 应用</string>
     <string name="no_apps_available">无应用可用</string>
     <string name="pref_network_microg_login_title">使用 microG 来登录账户</string>
     <string name="pref_network_microg_login_desc">登录 Google 账户时使用 microG 验证身份简化登录流程</string>
-    <string name="set">设置</string>
-    <string name="disable">停用</string>
-    <string name="toast_proxy_disabled">成功停用了代理</string>
-    <string name="pref_network_proxy_desc">查看并管理代理配置</string>
     <string name="pref_updates_restrictions_title">自动更新限制</string>
     <string name="pref_updates_restrictions_desc">配置设备自动更新限制</string>
     <string name="pref_updates_restrictions_metered">仅在不按流量计费网络上</string>
     <string name="pref_updates_restrictions_idle">当设备闲置时</string>
     <string name="pref_updates_restrictions_battery">当电量不低时</string>
     <string name="verification_failed">验证已下载文件失败</string>
-    <string name="pref_common_advanced">高级</string>
-    <string name="pref_updates_app_source">应用来源</string>
     <string name="app_info_downloads">下载</string>
-    <string name="app_info_updated_on">上次更新</string>
-    <string name="app_info_min_android">最低 Android 版本</string>
-    <string name="app_info_target_android">目标 API 等级</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> 个权限</string>
+    <plurals name="permissions_requested">
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> 个权限</item>
+    </plurals>
     <string name="action_install_microG">安装 microG 套件</string>
     <string name="onboarding_title_gsf">应用兼容性</string>
     <string name="onboarding_title_gsf_desc">缺少依赖项</string>
     <string name="onboarding_gms_agreement">我已阅读并同意 microG 的服务条款和隐私政策</string>
-    <string name="onboarding_gms_missing">我们在设备上找不到 Google Play 服务，几款流行应用现在需要它才能正常工作！</string>
     <string name="onboarding_gms_microg">microG 是自由开源的 Google Play 服务实现，通过重新实现向安卓设备提供运行依赖 Google Play 服务的手机应用的相似功能。\n\nmicroG 允许应用访问 Google APIs，增强用户兼容性同时提供隐私益处。\n\n打开依赖 Google Mobile 服务的应用时，microG 会自动在后台运行。</string>
     <string name="microg_privacy_policy">阅读 microG 隐私政策</string>
     <string name="microg_license_agreement">阅读 microG 许可和协议</string>
@@ -446,7 +346,9 @@
     <string name="details_data_safety_shared">该应用可能分享的数据</string>
     <string name="details_data_safety_share_none">开发者称该应用不与其他公司或组织分享用户数据。</string>
     <string name="exodus_tracker_desc">应用的这个版本仍可能包括尚不在 Exodus Privacy 数据库中的更多跟踪器。</string>
-    <string name="exodus_report_trackers">在 <xliff:g id="app_version_name">%2$s</xliff:g> 中找到了 <xliff:g id="number_of_trackers">%1$d 个</xliff:g> 已知的跟踪器</string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="other">在 <xliff:g id="app_version_name">%2$s</xliff:g> 中找到了 <xliff:g id="number_of_trackers">%1$d 个</xliff:g> 已知的跟踪器</item>
+    </plurals>
     <string name="no_description">无描述可用</string>
     <string name="details_more_info">更多信息</string>
     <string name="details_more_target_api">目标 API</string>
@@ -454,7 +356,6 @@
     <string name="details_more_content_rating">内容评级</string>
     <string name="select_app_for_details">选择一个应用了解更多详情</string>
     <string name="action_filter_no_ads">无广告</string>
-    <string name="action_filter_no_gms">无 play 服务</string>
     <string name="manual_download_version_error">版本码只能包含数字</string>
     <string name="preparing_to_install">准备安装中</string>
     <string name="permission_required">需要权限</string>
@@ -464,8 +365,6 @@
     <string name="microg_installer_subtitle">需要安装 microG 助手应用</string>
     <string name="microg_installer_desc">帮助绕过应用完整性（仅安装包）检查</string>
     <string name="loading">正在加载</string>
-    <string name="page">页 <xliff:g id="number">%1$d</xliff:g></string>
-    <string name="action_skip">跳过</string>
     <string name="force_restart_snack">重启应用更改吗？</string>
     <string name="preparing_to_download">正在准备下载</string>
     <string name="verifying_downloads">正在验证下载</string>
@@ -477,10 +376,10 @@
     <string name="pref_source_filters_title">过滤来自其他来源的应用</string>
     <string name="pref_source_filters_desc_all">跳过每一个非 Aurora Store 安装的应用</string>
     <string name="pref_source_filters_desc_none">未排除安装器</string>
-    <string name="pref_source_filters_desc_count">排除了 %1$d 个安装器</string>
-    <string name="source_filters_all">过滤所有其他安装器</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="other">排除了 %1$d 个安装器</item>
+    </plurals>
     <string name="source_filters_installers_header">特定安装器</string>
-    <string name="source_filters_installers_empty">尚未添加安装器</string>
     <string name="source_filters_add">添加安装器</string>
     <string name="source_filters_add_dialog_hint">输入包名</string>
     <string name="source_filters_remove">删除安装器</string>
@@ -520,10 +419,8 @@
     <string name="installed_filter_installer">安装来源</string>
     <string name="installed_filter_all">所有</string>
     <string name="installed_updated_at">更新于 <xliff:g id="when">%1$s</xliff:g></string>
-    <string name="action_check">检查</string>
     <string name="download_failed_storage">存储空间不足以下载此应用</string>
     <string name="installer_fallback_session">所选的安装器不可用，改用默认安装器。</string>
-    <string name="title_security">安全</string>
     <string name="app_lock_title">应用锁</string>
     <string name="app_lock_summary">需要生物特征或屏幕锁身份认证来打开 Aurora 商店。</string>
     <string name="app_lock_no_credential">请先在设备上设置屏幕锁（PIN、图案、密码或生物特征）。</string>
@@ -566,12 +463,12 @@
     <string name="confirm_deeplink_sheet_title">继续前往 Aurora 商店？</string>
     <string name="confirm_deeplink_sheet_message">外部应用想打开 Aurora 商店</string>
     <string name="confirm_deeplink_sheet_source">从 %1$s 打开</string>
-    <string name="title_install_favourites">安装收藏的应用？</string>
-    <string name="install_favourites_summary">这会下载并安装 %1$d 个应用。</string>
     <string name="install_favourites_warning">你可能会看到每个应用单独的安装提示。</string>
     <string name="pref_ui_dynamic_color">动态色</string>
     <string name="pref_ui_dynamic_color_desc">使用来自壁纸的颜色。关闭使用 Aurora 的品牌调色盘。</string>
-    <string name="toast_fav_install_enqueued">正在安装 %1$d 个应用</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="other">正在安装 %1$d 个应用</item>
+    </plurals>
     <string name="toast_fav_install_none">没有可安装的</string>
     <string name="toast_fav_install_failed">未能获取应用详情</string>
     <plurals name="favourites_count">
@@ -606,8 +503,9 @@
     <string name="account_exists">已添加账户</string>
     <string name="action_update_anyway">仍要更新</string>
     <string name="exodus_report_history">版本历史</string>
-    <string name="exodus_history_version">%1$s (%2$s)</string>
-    <string name="exodus_history_subtitle">%1$s • %2$d 个跟踪器</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="other">%1$s • %2$d 个跟踪器</item>
+    </plurals>
     <string name="exodus_latest">最新</string>
     <string name="pref_updates_warn_trackers">警告应用更新中的新跟踪器</string>
     <string name="pref_updates_warn_trackers_desc">当新版本添加了已安装版本没有的跟踪器时在更新前显示警告</string>
@@ -650,7 +548,6 @@
     <string name="app_links_owned_open">打开设置</string>
     <string name="review_developer_reply">开发者的回应</string>
     <string name="permission_group_system">Android 系统</string>
-    <string name="permission_group_google">Google</string>
     <string name="permission_group_other">其他</string>
     <string name="toast_beta_failed">无法更新公测登记</string>
     <string name="toast_beta_left">你离开了公测项目</string>
@@ -658,7 +555,6 @@
     <string name="toast_spoof_import_invalid">无效的设备配置，字段缺失或畸形</string>
     <string name="toast_spoof_device_invalid">活跃的设备伪装无效，已退回到默认</string>
     <string name="session_rejected">Google Play 一直拒绝此会话。如果你正在使用 VPN，请尝试别的服务器，然后再次登录。</string>
-    <string name="pref_ui_appearance">外观</string>
     <string name="authentication_required_update_check">检查更新需要已登录的 Google Play 账户；匿名会话还无法批量检查。</string>
     <string name="action_unfavourite">从收藏中删除</string>
     <plurals name="installed_selected">

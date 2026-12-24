@@ -6,6 +6,7 @@
 package com.aurora.store.data.helper
 
 import android.content.Context
+import android.content.SharedPreferences
 import android.util.Log
 import androidx.work.Constraints
 import androidx.work.Data
@@ -18,7 +19,6 @@ import androidx.work.PeriodicWorkRequest
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
-import com.aurora.extensions.TAG
 import com.aurora.store.AuroraApp
 import com.aurora.store.BuildConfig
 import com.aurora.store.data.event.BusEvent
@@ -27,6 +27,7 @@ import com.aurora.store.data.model.BuildType
 import com.aurora.store.data.model.UpdateMode
 import com.aurora.store.data.room.update.IgnoredUpdate
 import com.aurora.store.data.room.update.IgnoredUpdateDao
+import com.aurora.store.data.room.update.Update
 import com.aurora.store.data.room.update.UpdateDao
 import com.aurora.store.data.room.update.isIgnoredBy
 import com.aurora.store.data.work.UpdateWorker
@@ -35,12 +36,16 @@ import com.aurora.store.util.Preferences
 import com.aurora.store.util.Preferences.PREFERENCES_UPDATES_RESTRICTIONS_BATTERY
 import com.aurora.store.util.Preferences.PREFERENCES_UPDATES_RESTRICTIONS_IDLE
 import com.aurora.store.util.Preferences.PREFERENCES_UPDATES_RESTRICTIONS_METERED
+import com.aurora.store.util.Preferences.PREFERENCE_INTRO
+import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_AUTO
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_CHECK_INTERVAL
+import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_OFF_NOTICE_DISMISSED
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.UUID
 import java.util.concurrent.TimeUnit.HOURS
 import java.util.concurrent.TimeUnit.MINUTES
 import javax.inject.Inject
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.firstOrNull
@@ -49,6 +54,12 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+private const val TAG = "UpdateHelper"
+
+internal fun keepsAutomatedCheck(introDone: Boolean, mode: UpdateMode?): Boolean =
+    introDone && mode != null && mode != UpdateMode.DISABLED
 
 /**
  * Helper class to work with the [UpdateWorker].
@@ -131,6 +142,17 @@ class UpdateHelper @Inject constructor(
         .map { list -> list.any { it.state == WorkInfo.State.RUNNING } }
         .stateIn(AuroraApp.scope, SharingStarted.WhileSubscribed(), false)
 
+    // SharedPreferences holds its listeners weakly: this field keeps the one registered in init()
+    private val autoModeListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (key == PREFERENCE_UPDATES_AUTO && currentMode() != UpdateMode.DISABLED) {
+            Preferences.remove(context, PREFERENCE_UPDATES_OFF_NOTICE_DISMISSED)
+        }
+    }
+
+    private fun currentMode(): UpdateMode? = UpdateMode.entries.getOrNull(
+        Preferences.getInteger(context, PREFERENCE_UPDATES_AUTO, UpdateMode.DISABLED.ordinal)
+    )
+
     /**
      * Deletes invalid updates from database and starts observing events
      */
@@ -140,6 +162,17 @@ class UpdateHelper @Inject constructor(
         }.invokeOnCompletion {
             observeUpdates()
         }
+        ensureAutomatedCheck()
+        Preferences.getPrefs(context).registerOnSharedPreferenceChangeListener(autoModeListener)
+    }
+
+    /**
+     * A backup restore brings back the preferences but not WorkManager's database.
+     * KEEP leaves an existing schedule, and its timing, as it is.
+     */
+    private fun ensureAutomatedCheck() {
+        val introDone = Preferences.getBoolean(context, PREFERENCE_INTRO)
+        if (keepsAutomatedCheck(introDone, currentMode())) scheduleAutomatedCheck()
     }
 
     private fun observeUpdates() {
@@ -166,7 +199,7 @@ class UpdateHelper @Inject constructor(
 
         val work = OneTimeWorkRequestBuilder<UpdateWorker>()
             .addTag(EXPEDITED_UPDATE_WORKER)
-            .setExpedited(OutOfQuotaPolicy.DROP_WORK_REQUEST)
+            .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
             .setInputData(inputData)
             .build()
 
@@ -183,6 +216,18 @@ class UpdateHelper @Inject constructor(
      */
     private suspend fun deleteUpdate(packageName: String) {
         updateDao.delete(packageName)
+    }
+
+    suspend fun restoreUpdate(update: Update) {
+        updateDao.insertAll(listOf(update))
+    }
+
+    /**
+     * Deletes the updates of the given apps, e.g. after blacklisting many at once: one bus
+     * event per app could overflow the event buffer and leave some updates listed.
+     */
+    suspend fun deleteUpdates(packageNames: Collection<String>) {
+        packageNames.forEach { deleteUpdate(it) }
     }
 
     /**
@@ -244,6 +289,24 @@ class UpdateHelper @Inject constructor(
                 ExistingPeriodicWorkPolicy.KEEP,
                 getAutoUpdateWork(context)
             )
+    }
+
+    /**
+     * Rebuilds the periodic check from the current settings, or removes it when [enabled] is
+     * false, and waits until WorkManager has stored that: for a caller that restarts the app next.
+     */
+    suspend fun resetAutomatedCheck(enabled: Boolean) = withContext(Dispatchers.IO) {
+        val workManager = WorkManager.getInstance(context)
+        val operation = if (enabled) {
+            workManager.enqueueUniquePeriodicWork(
+                UPDATE_WORKER,
+                ExistingPeriodicWorkPolicy.CANCEL_AND_REENQUEUE,
+                getAutoUpdateWork(context)
+            )
+        } else {
+            workManager.cancelUniqueWork(UPDATE_WORKER)
+        }
+        operation.result.get()
     }
 
     /**

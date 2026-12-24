@@ -9,13 +9,14 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.util.Log
-import com.aurora.extensions.TAG
 import com.aurora.store.AuroraApp
 import com.aurora.store.data.helper.DownloadHelper
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+
+private const val TAG = "DownloadCancelReceiver"
 
 @AndroidEntryPoint
 class DownloadCancelReceiver : BroadcastReceiver() {
@@ -28,8 +29,13 @@ class DownloadCancelReceiver : BroadcastReceiver() {
 
         if (packageName.isNotBlank()) {
             Log.d(TAG, "Received cancel download request for $packageName")
+            val pendingResult = goAsync()
             AuroraApp.scope.launch(Dispatchers.IO) {
-                downloadHelper.cancelDownload(packageName)
+                try {
+                    downloadHelper.cancelDownload(packageName)
+                } finally {
+                    pendingResult.finish()
+                }
             }
         }
     }

@@ -11,21 +11,27 @@ import android.os.ParcelFileDescriptor
 import android.os.Process
 import android.util.Log
 import androidx.annotation.RequiresApi
-import com.aurora.extensions.TAG
+import com.aurora.store.AuroraApp
 import com.aurora.store.R
 import com.aurora.store.data.installer.base.InstallerBase
+import com.aurora.store.data.installer.base.runClaimed
 import com.aurora.store.data.model.Installer
 import com.aurora.store.data.model.InstallerInfo
 import com.aurora.store.data.room.download.Download
+import com.aurora.store.data.room.download.OlderVersionApproval
 import com.aurora.store.util.PackageUtil.isSharedLibraryInstalled
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.File
 import java.io.IOException
+import java.util.concurrent.atomic.AtomicBoolean
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlin.concurrent.thread
 import moe.shizuku.server.IShizukuService
 import rikka.shizuku.Shizuku
 import rikka.shizuku.ShizukuProvider
+
+private const val TAG = "ShizukuInstaller"
 
 /**
  * Installs through `pm`, run by the Shizuku server as its own uid.
@@ -44,6 +50,8 @@ class ShizukuInstaller @Inject constructor(
         const val PLAY_PACKAGE_NAME = "com.android.vending"
 
         private const val STREAM_TIMEOUT_MS = 5_000L
+
+        private const val COMMAND_TIMEOUT_MS = 10 * 60_000L
 
         val installerInfo: InstallerInfo
             get() = InstallerInfo(
@@ -74,42 +82,40 @@ class ShizukuInstaller @Inject constructor(
 
     @RequiresApi(Build.VERSION_CODES.O)
     override fun install(download: Download) {
-        super.install(download)
-
-        if (isAlreadyQueued(download.packageName)) {
-            Log.i(TAG, "${download.packageName} already queued")
-        } else {
+        val ran = AuroraApp.enqueuedInstalls.runClaimed(download.packageName) {
+            super.install(download)
             download.sharedLibs.forEach {
                 // Shared library packages cannot be updated
                 if (!isSharedLibraryInstalled(context, it.packageName, it.versionCode)) {
-                    install(download.packageName, download.versionCode, it.packageName)
+                    installPackage(download, it.packageName)
                 }
             }
-            install(download.packageName, download.versionCode)
+            installPackage(download)
         }
+        if (!ran) Log.i(TAG, "${download.packageName} already queued")
     }
 
-    private fun install(packageName: String, versionCode: Long, sharedLibPkgName: String = "") {
+    /**
+     * Not an install() overload: with a default argument, install(download) would resolve to
+     * the override above, which finds the package claimed by itself and drops the request.
+     */
+    private fun installPackage(download: Download, sharedLibPkgName: String = "") {
+        val packageName = download.packageName
         val target = sharedLibPkgName.ifBlank { packageName }
         Log.i(TAG, "Received session install request for $target")
 
-        val files = getFiles(packageName, versionCode, sharedLibPkgName)
+        val files = getFiles(download, sharedLibPkgName)
         if (files.isEmpty()) {
             fail(packageName, context.getString(R.string.installer_status_failure_session))
             return
         }
 
         val created = exec(
-            listOf(
-                "pm",
-                "install-create",
-                "-i",
-                PLAY_PACKAGE_NAME,
-                "--user",
-                (Process.myUid() / 100_000).toString(),
-                "-r",
-                "-S",
-                files.sumOf { it.length() }.toString()
+            installCreateArgs(
+                userId = Process.myUid() / 100_000,
+                totalSize = files.sumOf { it.length() },
+                olderVersion = download.olderVersionApproval != OlderVersionApproval.NONE &&
+                    sharedLibPkgName.isBlank()
             )
         ).getOrElse { error ->
             fail(packageName, error.localizedMessage, error.stackTraceToString())
@@ -145,10 +151,11 @@ class ShizukuInstaller @Inject constructor(
         Log.i(TAG, "Committing session $sessionId for $target")
         exec(listOf("pm", "install-commit", sessionId.toString()))
             .onSuccess {
-                // Installation is not yet finished if this is a shared library
-                if (packageName == download?.packageName) {
+                // Installation is not yet finished if this is a shared library. Not decided by
+                // packageName: that is always the app's, also for a library's commit.
+                if (sharedLibPkgName.isBlank()) {
                     AppInstaller.recordPlayAttributedInstall(context, packageName)
-                    onInstallationSuccess()
+                    onInstallationSuccess(packageName)
                 }
             }
             .onFailure { error ->
@@ -165,6 +172,13 @@ class ShizukuInstaller @Inject constructor(
         )
     }
 
+    /** Uninstalls [packageName] for this user only, as the Shizuku server's own uid. */
+    fun uninstall(packageName: String): Result<Unit> = exec(
+        listOf("pm", "uninstall", "--user", (Process.myUid() / 100_000).toString(), packageName)
+    ).mapCatching { output ->
+        if (!output.contains("Success")) throw IOException(output)
+    }
+
     /**
      * Runs [command] as the Shizuku server's own uid. `newProcess` hands the argv straight to
      * `Runtime.exec`, so nothing here needs quoting.
@@ -176,32 +190,54 @@ class ShizukuInstaller @Inject constructor(
             ?: throw IOException(context.getString(R.string.installer_shizuku_unavailable))
         val process = service.newProcess(command.toTypedArray(), null, null)
 
-        // Written before stdout is drained: `pm` reads the package to its end before it answers,
-        // so waiting on its output first deadlocks against it waiting on the input.
-        if (input != null) {
-            ParcelFileDescriptor.AutoCloseOutputStream(process.outputStream).use { output ->
-                input.inputStream().use { it.copyTo(output) }
+        // A pm that hangs would hold the install, and the package's claim, for good: destroying
+        // it ends its streams, and with them every wait below
+        val timedOut = AtomicBoolean(false)
+        val watchdog = thread(isDaemon = true, name = "ShizukuWatchdog") {
+            try {
+                Thread.sleep(COMMAND_TIMEOUT_MS)
+                timedOut.set(true)
+                runCatching { process.destroy() }
+            } catch (_: InterruptedException) {
             }
         }
 
-        // On its own thread: whichever stream is read second can fill its pipe buffer first, and
-        // a subprocess blocked writing it never closes the one being read.
-        val errText = StringBuilder()
-        val reader = Thread {
-            runCatching {
-                ParcelFileDescriptor.AutoCloseInputStream(process.errorStream)
-                    .bufferedReader().use { errText.append(it.readText()) }
+        try {
+            // Written before stdout is drained: `pm` reads the package to its end before it
+            // answers, so waiting on its output first deadlocks against it waiting on the input.
+            if (input != null) {
+                ParcelFileDescriptor.AutoCloseOutputStream(process.outputStream).use { output ->
+                    input.inputStream().use { it.copyTo(output) }
+                }
             }
+
+            // On its own thread: whichever stream is read second can fill its pipe buffer first,
+            // and a subprocess blocked writing it never closes the one being read.
+            val errText = StringBuilder()
+            val reader = Thread {
+                runCatching {
+                    ParcelFileDescriptor.AutoCloseInputStream(process.errorStream)
+                        .bufferedReader().use { errText.append(it.readText()) }
+                }
+            }
+            reader.start()
+
+            val out = ParcelFileDescriptor.AutoCloseInputStream(process.inputStream)
+                .bufferedReader().use { it.readText() }.trim()
+            val exitCode = process.waitFor()
+            reader.join(STREAM_TIMEOUT_MS)
+            val err = errText.toString().trim()
+
+            if (timedOut.get()) {
+                throw IOException("pm gave no answer in ${COMMAND_TIMEOUT_MS / 60_000} min")
+            }
+            if (exitCode != 0) {
+                throw IOException(err.ifBlank { out.ifBlank { "pm exited $exitCode" } })
+            }
+            out.ifBlank { err }
+        } finally {
+            watchdog.interrupt()
+            runCatching { if (process.alive()) process.destroy() }
         }
-        reader.start()
-
-        val out = ParcelFileDescriptor.AutoCloseInputStream(process.inputStream)
-            .bufferedReader().use { it.readText() }.trim()
-        val exitCode = process.waitFor()
-        reader.join(STREAM_TIMEOUT_MS)
-        val err = errText.toString().trim()
-
-        if (exitCode != 0) throw IOException(err.ifBlank { out.ifBlank { "pm exited $exitCode" } })
-        out.ifBlank { err }
     }
 }

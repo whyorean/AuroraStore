@@ -2,25 +2,13 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="details_free">Ödənişsiz</string>
     <string name="details_gsf_dependent">GSF tələb edir</string>
-    <string name="action_filter_apply">Tətbiq et</string>
     <string name="action_join">Qoşul</string>
-    <string name="action_filter_apps_with_ads">Reklamlı tətbiqlər</string>
-    <string name="action_filter">Filtrlər</string>
-    <string name="action_filter_downloads">Endirmələr</string>
     <string name="action_filter_rating">Reytinqlər</string>
-    <string name="action_get_local_apk">Tətbiq paketini saxla</string>
     <string name="action_finish">Bitirin</string>
-    <string name="action_filter_all">Hamısı</string>
-    <string name="action_filter_gsf_dependent_apps">GSF-dən asılı</string>
-    <string name="action_filter_paid_apps">Ödənişli</string>
     <string name="action_grant">İcazə verin</string>
-    <string name="action_ignore">Məhəl qoyma</string>
     <string name="action_granted">İcazə verildi</string>
     <string name="action_install">Quraşdır</string>
     <string name="action_later">Daha sonra</string>
-    <string name="action_logout">Çıxış</string>
-    <string name="action_ok">Oldu</string>
-    <string name="action_installations">Quraşdırmalar</string>
     <string name="action_installing">Quraşdırılır</string>
     <string name="action_leave">Çıx</string>
     <string name="action_open">Aç</string>
@@ -29,7 +17,6 @@
     <string name="action_restart">Yenidən başlat</string>
     <string name="action_pending">Gözlənilən</string>
     <string name="action_post">Paylaş</string>
-    <string name="action_resume">Davam et</string>
     <string name="action_share">Paylaş</string>
     <string name="action_uninstall">Sil</string>
     <string name="action_info">Tətbiq məlumatı</string>
@@ -48,7 +35,6 @@
     <string name="details_contains_ads">Reklamlar daxildir</string>
     <string name="details_dependencies">Asılılıqlar</string>
     <string name="details_dev_email">E-poçt</string>
-    <string name="action_filter_misc">Müxtəlif</string>
     <string name="details_dev_address">Ünvan</string>
     <string name="details_dev_profile">Tərtibatçı profili</string>
     <string name="details_dev_website">Veb sayt</string>
@@ -64,31 +50,21 @@
     <string name="installer_service_available">Aurora Xidmətləri mövcuddur və quraşdırılmağa hazırdır.</string>
     <string name="pref_ui_no_for_you_desc">Əsas ekranda Sizə özəl Səhifələri göstərin</string>
     <string name="pref_ui_no_for_you">Sizin üçün səhifələr</string>
-    <string name="insecure_anonymous_apply">Dəyişiklikləri tətbiq etmək üçün yenidən daxil olduğunuza və tətbiqi yenidən başlatdığınıza əmin olun.</string>
     <string name="tab_trending">Populyar</string>
     <string name="tab_top_paid">Ən yüksək ödənişli</string>
     <string name="title_games">Oyunlar</string>
     <string name="title_no_network">Şəbəkə yoxdur</string>
-    <string name="toast_apk_whitelisted">Ağ siyahıya salındı</string>
     <string name="toast_export_success">Cihaz tənzimləmələri ixrac edildi</string>
     <string name="title_settings">Tənzimləmələr</string>
     <string name="toast_clipboard_copied">Buferə köçürüldü</string>
-    <string name="toast_permission_granted">İcazə qəbul edildi</string>
-    <string name="device_miui_extra">İstəyə görə, Yerli quraşdırıcını seçə bilərsiniz, lakin sonra birləşmiş (ayrı) APK-ları quraşdıra bilməzsiniz, beləliklə seçim sizindir.</string>
-    <string name="device_miui_subtitle">Hesab qurucu MIUI Optimizasiyasına görə tətbiqləri quraşdıra bilmir.</string>
-    <string name="onboarding_title_installer">Quraşdırıcı</string>
     <string name="onboarding_title_permissions">İcazələr</string>
     <string name="onboarding_permission_installer_desc">Aurora Store-dan tətbiqləri quraşdırmağa icazə ver</string>
-    <string name="pref_filter_fdroid_summary">F-Droid-dən quraşdırılan tətbiqlər üçün yeniləmələri yoxlama</string>
     <string name="about_bhim">BHIM - UPI</string>
-    <string name="about_paypal">PayPal</string>
     <string name="action_export">İxrac et</string>
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
-    <string name="about_bitcoin_bch_summary">Bitcoin Cash (BCH) vasitəsilə ianə edin</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
     <string name="about_fdroid_summary">Aurora Store-u F-Droid-dən əldə et.</string>
     <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_eth_summary">Ethereum (ETH) vasitəsilə ianə edin</string>
     <string name="about_fdroid">F-Droid</string>
     <string name="about_gitlab">GitLab</string>
     <string name="about_gitlab_summary">Aurora Store-un mənbə kodun GitLab-da Aurora OSS-dən əldə et.</string>
@@ -99,17 +75,11 @@
     <string name="account_anonymous">Gizli</string>
     <string name="account_google">Google</string>
     <string name="account_login_using">... ilə daxil olun</string>
-    <string name="account_logout">Aurora-dan çıxın</string>
     <string name="action_back">Geri</string>
-    <string name="action_blacklist">Qara siyahı</string>
     <string name="action_blacklist_add">Qara siyahıya əlavə et</string>
     <string name="action_cancel">Ləğv et</string>
     <string name="action_clear">Təmizlə</string>
     <string name="action_close">Bağla</string>
-    <string name="action_copy">Köçür</string>
-    <string name="action_copy_link">Linki köçür</string>
-    <string name="action_disable">Qeyri-aktiv et</string>
-    <string name="details_no_app_match">Uyğun tətbiq tapılmadı</string>
     <string name="details_no_dependencies">Asılılıq yoxdur</string>
     <string name="details_no_permission">İcazə yoxdur</string>
     <string name="details_no_updates">Yeniləmə yoxdur</string>
@@ -123,14 +93,9 @@
     <string name="download_completed">Yükləmə bitdi</string>
     <string name="download_failed">Endirmə uğursuz oldu</string>
     <string name="download_force_clear_all">Hamısın silməyə zorla</string>
-    <string name="download_metadata">Metadata əldə edilir</string>
-    <string name="download_pause_all">Hamısın dayandır</string>
     <string name="download_queued">Növbəyə salındı</string>
-    <string name="download_resume_all">Hamısın davam etdir</string>
-    <string name="download_speed_estimating">Hesablanır</string>
     <string name="exodus_no_tracker">Məlum izləyicilər ehtiva etmir</string>
     <string name="exodus_progress">İzləyicilər yoxlanılır…</string>
-    <string name="exodus_substring">məlum izləyici(lər) tapıldı</string>
     <string name="filter_review_critical">Tənqidi</string>
     <string name="filter_review_five">Beş</string>
     <string name="filter_review_four">Dörd</string>
@@ -151,18 +116,13 @@
     <string name="menu_disclaimer">İmtina etmək</string>
     <string name="menu_license">Lisenziya</string>
     <string name="menu_terms">Xidmət Şərtləri</string>
-    <string name="device_miui_title">MIUI aşkar edildi!</string>
     <string name="device_miui_description">Quraşdırmalara icazə vermək üçün MIUI optimallaşmasın bağla, əks halda Root və ya Xidmətlər quraşdırıcısın seçə bilərsiniz.</string>
-    <string name="dialog_title_self_update">Yeni yeniləmə mövcuddur</string>
-    <string name="dialog_desc_native_split">Yerli quraşdırıcı vasitəsilə birləşmiş (ayrı) tətbiqləri quraşdıra bilməzsiniz. Quraşdırıcınızı Hesab, Xidmətlər və ya Root-a dəyişdirin.</string>
     <string name="onboarding_permission_select">Aurora Store aşağıdakı icazələri tələb edir</string>
     <string name="onboarding_title_welcome">Xoş Gəldiniz</string>
     <string name="onboarding_welcome_select">Nə etmək istəyirsiz?</string>
     <string name="onboarding_permission_esa">Xarici yaddaş girişi</string>
     <string name="onboarding_permission_esa_desc">Böyük tətbiqlər &amp; oyunlar üçün APK genişlətmə faylların (OBB) saxlamaq üçün.</string>
     <string name="onboarding_permission_installer">Quraşdırıcı icazəsi</string>
-    <string name="pref_common_extra">Əlavələr</string>
-    <string name="pref_filter_fdroid_title">F-Droid tətbiqlərini filtrlə</string>
     <string name="pref_install_delete_summary">Yüklənən APK-lar quraşdırıldıqdan sonra dərhal silinəcək</string>
     <string name="pref_install_delete_title">Quraşdırıldıqdan sonra APK-nı silin</string>
     <string name="pref_install_mode_am">AM quraşdırıcısı</string>
@@ -170,21 +130,12 @@
     <string name="pref_install_mode_root">Root(kök) quraşdırıcı</string>
     <string name="pref_install_mode_services">Aurora Xidmətləri (köhnəlmişdir)</string>
     <string name="pref_install_mode_session">Hesab quraşdırıcısı</string>
-    <string name="pref_install_mode_title">Quraşdırma vasitəsi</string>
     <string name="pref_network_title">Şəbəkə yaratma</string>
     <string name="pref_ui_title">Fərdiləşdirmə</string>
     <string name="pref_ui_layout">Tərtibat</string>
     <string name="pref_ui_layout_tab">İlkin səhifəni seç</string>
-    <string name="pref_ui_similar_apps">Oxşar və əlaqəli tətbiqlər</string>
-    <string name="purchase_failed">Endirmə alınmadı</string>
-    <string name="purchase_invalid">Tətbiq satın alınmayıb</string>
-    <string name="purchase_unsupported">Tətbiq dəstəklənmir</string>
-    <string name="purchase_not_found">Tətbiq tapılmadı</string>
     <string name="purchase_no_file">Faylları əldə etmək olmadı</string>
-    <string name="purchase_session_expired">Hesab vaxtı bitdi, yeni hesab üçün yenidən daxil olun.</string>
-    <string name="spoof_apply">Hiylə tətbiq etmək üçün yenidən daxil olduğunuza əmin olun</string>
     <string name="tab_categories">Kateqoriyalar</string>
-    <string name="tab_editor_choice">Redaktorun seçimi</string>
     <string name="tab_for_you">Sizin üçün</string>
     <string name="tab_top_charts">Üst sıralar</string>
     <string name="tab_top_free">Ən yaxşı ödənişsiz</string>
@@ -192,27 +143,15 @@
     <string name="title_account_manager">Hesablar</string>
     <string name="title_apps">Tətbiqlər</string>
     <string name="title_apps_games">Tətbiqlərim və oyunlarım</string>
-    <string name="title_apps_library">Kitabxanadakı tətbiqlər</string>
     <string name="title_blacklist_manager">Qara siyahı meneceri</string>
     <string name="title_device">Cihaz</string>
     <string name="title_download_manager">Endirmələr</string>
-    <string name="title_download_playstore">Play Market</string>
     <string name="title_installation">Quraşdırma</string>
     <string name="title_installed">Quraşdırıldı</string>
-    <string name="title_installer">Tətbiq quraşdırıcısı</string>
-    <string name="title_library">Kitabxana</string>
-    <string name="title_purchase_history">Alış tarixi</string>
     <string name="title_spoof_manager">Saxtalaşdırma meneceri</string>
     <string name="title_updates">Yenilənmələr</string>
     <string name="title_manual_download">Əl ilə yükləmə</string>
     <string name="toast_anonymous_restriction">Gizli hesablarda mövcud deyil</string>
-    <string name="toast_apk_blacklisted">Qara siyahıya salındı</string>
-    <string name="toast_developer_setting_failed">Açmaq üçün cihaz tənzimləmələrindən yaradıcı seçimlərini aktiv edin.</string>
-    <string name="toast_spoof_applied">Cihaz hiyləsi tətbiq edildi.</string>
-    <string name="toast_purchase_blocked">Tətbiq alışları gizli hesablarda mövcud deyil.</string>
-    <string name="toast_manual_unavailable">İstədiyiniz versiya kodu mövcud deyil.</string>
-    <string name="toast_manual_available">Təbriklər, tələb olunan versiya kodu mövcuddur, indi endirilir.</string>
-    <string name="toast_page_unavailable">Baxış səhifəsi əlçatan deyil</string>
     <string name="toast_rated_success">Qiymətləndirildi, göstərilməsi bir az çəkə bilər</string>
     <string name="toast_rated_failed">Qiymətləndirmək mümkün olmadı</string>
     <string name="toast_aas_token_failed">AAS Tokeni yaratmaq mümkün olmadı</string>
@@ -220,13 +159,11 @@
     <string name="app_updater_service_notif_title">Arxa planda tətbiq endirmə</string>
     <string name="app_updater_service_notif_text">Arxa planda tətbiq endirilməsini aktivləşdirir</string>
     <string name="about_bhim_summary">UPI vasitəsilə ianə edin</string>
-    <string name="about_bitcoin_btc_summary">Bitcoin (BTC) vasitəsilə ianə edin</string>
     <string name="about_paypal_summary">PayPal vasitəsilə ianə edin</string>
     <string name="about_telegram">Telegram</string>
     <string name="about_telegram_summary">Müzakirələr və ya təkliflər üçün Aurora Dəstək qrupuna qoşulun.</string>
     <string name="title_about">Haqqında</string>
     <string name="download_progress">Endirilir • <xliff:g id="completed_downloads"> %1$d</xliff:g> /<xliff:g id="all_downloads"> %2$d</xliff:g> •<xliff:g id="speed"> %3$s</xliff:g></string>
-    <string name="download_paused">Dayandırıldı • <xliff:g id="completed_downloads"> %1$d</xliff:g> /<xliff:g id="all_downloads"> %2$d</xliff:g></string>
     <string name="download_eta_hrs">%1$dsa %2$ddəq %3$dsn qalıb</string>
     <string name="download_eta_sec">%1$dsan qalıb</string>
     <string name="action_import">İdxal et</string>
@@ -244,29 +181,23 @@
     <string name="pref_vending_version_device">İlkin (cihaz quruluşundan)</string>
     <string name="pref_vending_version_title">Google Play versiyası</string>
     <string name="pref_network_proxy_url">Proksi URL</string>
-    <string name="pref_aurora_only">Digər mənbələrdən tətbiqləri filtirdən keçirin.</string>
     <string name="action_favourite">Sevimli</string>
     <string name="action_request_analysis">Yeni yoxlama tələb et</string>
     <string name="details_ratings_title_hint">Rəy başlığı</string>
     <string name="download_clear_finished">Təmizləndi</string>
     <string name="onboarding_permission_installer_legacy_desc">Naməlum mənbələrdən tətbiqlər quraşdırmağa icazə ver</string>
     <string name="action_home_screen">Əsas ekrana əlavə et</string>
-    <string name="action_uninstall_success">Uğurla silindi</string>
     <string name="details_no_favourites">Sevimli tətbiqlər tapılmadı</string>
     <string name="details_data_safety_subtitle">Tərtibatçı tərəfindən bildirilən məlumatların məxfiliyi və təhlükəsizliyi təcrübələri</string>
     <string name="details_data_safety_title">Məlumat təhlükəsizliyi</string>
     <string name="pref_network_proxy_url_message">Bütün məlumatı proksidən ötürmək üçün etibarlı proksi URL daxil et.</string>
     <string name="session_init">İşlər hazırlanır. . .</string>
     <string name="session_verifying">Hesab təsdiqlənir</string>
-    <string name="session_scrapped">Son hesab ləğv edildi</string>
     <string name="session_good">Hər şey yaxşıdır.</string>
-    <string name="pref_aurora_only_desc">Aurora Mağazasından kənar mənbələrdən quraşdırılmış tətbiqlər üçün yeniləmələri yoxlamayın</string>
     <string name="session_login">Xahiş olunur, Google Play hesabınıza daxil olun</string>
-    <string name="session_login_failed_google">Google ilə daxil olmaq olmadı</string>
     <string name="notification_channel_export">Tətbiq ixracı bildirişi</string>
     <string name="notification_channel_install">Quraşdırma bildirişi</string>
     <string name="notification_channel_downloads">Yükləmə bildirişi</string>
-    <string name="session_enjoy">Daxil olun və həzz alın.</string>
     <string name="menu">Menyu</string>
     <string name="server_maintenance">Server təmir səbəbilə işləmir</string>
     <string name="pref_updates_auto">Birbaşa yeniləmələr</string>
@@ -274,61 +205,47 @@
     <string name="pref_updates_auto_notify">Mövcud yeniləmələri yoxla və bildir</string>
     <string name="notification_channel_updates">Yeniləmə bildirişləri</string>
     <string name="pref_updates_auto_off">Tətbiqləri birbaşa yeniləmir</string>
-    <string name="pref_updates_check_frequency_desc">Aurora tətbiq yeniləmələrini nə qədər tez-tez yoxlayır.</string>
     <string name="app_links_title">Tətbiq linkləri</string>
     <string name="app_links_desc">Aurora Store-un dəstəklənən linkləri açmasına icazə ver</string>
-    <string name="expand">Genişləndir</string>
-    <string name="pref_updates_auto_desc">Birbaşa yenilənmə davranışın qur</string>
-    <string name="android_market_desc">Android Market, Android cihazları üçün hazırlanan sistem tətbiqlərin təklif edən, 2017-ci ildə sıradan çıxmış onlayn mağaza idi.</string>
-    <string name="spoof_property"><xliff:g id="manufacturer">%1$s</xliff:g> • API <xliff:g id="api">%2$s</xliff:g></string>
     <string name="item_required">Tələb olunur</string>
     <string name="item_optional">Zəruri deyil</string>
-    <string name="title_search_suggestion">Axtarış təklifi</string>
     <string name="title_advanced">Qabaqcıl</string>
-    <string name="toast_proxy_failed">Proxy qurmaq olmadı</string>
     <string name="failed_to_fetch_report">Məxfilik hesabatını almaq olmadı</string>
     <string name="server_unreachable">Server əlçatmazdır</string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> and <xliff:g id="app_three_name">%3$s</xliff:g></string>
     <string name="bad_request">Daxili xəta! Xahiş olunur, az sonra təkrar sına</string>
     <string name="search_hint">Tətbiq və oyunlar axtar</string>
-    <string name="update_available">yeniləmə var</string>
     <string name="requesting_new_session">Yeni hesab tələb olunur</string>
-    <string name="updates_available">yeniləmələr var</string>
     <string name="error">Xəta baş verdi!</string>
     <string name="permissions_denied">Tələb olunan icazələr ləğv edildi. Fəaliyyəti davam etdirmək üçün onlara icazə ver</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> yeniləmə var</string>
     <string name="notification_updates_available_desc_1"><xliff:g id="app_one_name"> %1$s</xliff:g> üçün yeni versiya var</string>
-    <string name="google_play_store_desc">Google Play, eləcə də Google Play Store və keçmişdə Android Market kimi bilinir.</string>
     <string name="toast_import_failed">Cihaz quruluşun idxal etmək olmadı</string>
     <string name="toast_proxy_invalid">Yanlış proxy URL, formatı yoxla!</string>
     <string name="pref_updates_check_frequency">Birbaşa yenilənmə tezliyi</string>
     <string name="access_denied_using_vpn">Giriş ləğv edildi! VPN və ya Tor istifadə edirsiniz?</string>
     <string name="login_rate_limited">Siz qiymətlə məhdudlaşmısınız</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> yeniləmə mövcuddur</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> yeniləmə var</item>
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> yeniləmə mövcuddur</item>
+    </plurals>
     <string name="failed_generating_session">Hesab yaradılmadı, xəta kodu:<xliff:g id="status_code"> %1$d</xliff:g></string>
-    <string name="title_search_results">Axtarış nəticələri</string>
     <string name="toast_import_success">Cihaz quruluşu idxal edildi</string>
-    <string name="toast_proxy_success">Proxy qurma uğurlu</string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> and <xliff:g id="apps_count">%4$d</xliff:g> ədəd daha</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> and <xliff:g id="apps_count">%4$d</xliff:g> ədəd daha</item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> and <xliff:g id="apps_count">%4$d</xliff:g> ədəd daha</item>
+    </plurals>
     <string name="pref_updates_auto_install">Mövcud yeniləmələri birbaşa yoxla və quraşdır</string>
     <string name="verifying_new_session">Yeni hesab təsdiqlənir</string>
     <string name="check_connectivity">İnternet bağlantısın yoxla</string>
-    <string name="session_verifying_google">Google Hesabı təsdiqlənir</string>
-    <string name="title_app_settings">Tətbiq tənzimləmələri</string>
     <string name="title_favourites_manager">Sevimli tətbiqlər</string>
     <string name="toast_app_unavailable">Tətbiq cihazınız üçün qüvvədə deyil</string>
-    <string name="downloading_dep"><xliff:g id="app"> %1$s</xliff:g> üçün əlavə fayllar endirilir</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> and <xliff:g id="app_two_name">%2$s</xliff:g></string>
-    <string name="action_remove_all">Hamısın təmizlə</string>
-    <string name="action_select_all">Hamısın seç</string>
     <string name="filter_latest">Ən son</string>
     <string name="session_installer_subtitle">Paketli/bölük APK-lar üçün hesab əsaslı quraşdırıcı</string>
-    <string name="failed_apk_export">APK-ları ixrac etmək olmadı</string>
     <string name="native_installer_subtitle">Intent əsaslı quraşdırıcı, bütün cihazlarda var</string>
     <string name="add_dispenser_title">Yaradıcı əlavə edin</string>
     <string name="export_app_summary">Gözləyin, faylınız ixrac edilir</string>
     <string name="export_app_summary_success">Tətbiq paketi uğurla ixrac edildi</string>
-    <string name="toast_fav_import_success">Sevimlilər idxal edildi!</string>
     <string name="session_installer_desc">Tövsiyə olunur, qurulan və bütün Android versiyalarını dəstəkləyir</string>
     <string name="pref_clear_device_owner_desc">Bu, hesab quraşdırıcının tətbiqi səssizcə quraşdırmaq icazəsini ləğv edəcək. Cihaz imtiyazını təmizləməyə davam edilsin?</string>
     <string name="pref_dispenser_summary">Gizli girişlər üçün nişan yaradanlara baxın və idarə edin</string>
@@ -340,9 +257,7 @@
     <string name="disclaimer_subtitle">Hesabat vermə və məsuliyyət</string>
     <string name="made_with_love">Hindistanda <xliff:g id="heart_emoji"> %1$s</xliff:g> ilə hazırlanıb</string>
     <string name="force_restart_summary">Yeni dəyişdirilən tənzimləmələri tətbiq etmək üçün Aurora Store təkrar başladılmalıdır</string>
-    <string name="add_dispenser_error">Yanlış URL</string>
     <string name="toast_fav_export_failed">Sevimliləri ixrac etmək alınmadı!</string>
-    <string name="available_spoof">Mövcuddur</string>
     <string name="checking_updates">Yeniləmələr yoxlanılır</string>
     <string name="status_downloading">Endirilir</string>
     <string name="force_restart_title">Aurora Store-u Yenidən Başlat</string>
@@ -375,12 +290,9 @@
     <string name="remove_dispenser_summary">Yaradıcını çıxarmaq istəyirsiniz\"<xliff:g id="url"> %1$s</xliff:g> \"?</string>
     <string name="add">Əlavə et</string>
     <string name="remove">Sil</string>
-    <string name="toast_fav_export_success">Sevimlilər ixrac edildi!</string>
     <string name="toast_black_export_failed">Qara siyahını ixrac etmək alınmadı!</string>
-    <string name="toast_black_import_success">Qara siyahı idxal edildi!</string>
     <string name="toast_black_export_success">Qara siyahı ixrac edildi!</string>
     <string name="export_app_title">Fayl ixrac aləti</string>
-    <string name="action_logout_confirmation_message">Çıxmaq istədiyinizə əminsiniz?</string>
     <string name="check_updates">Yeniləmələri yoxlayın</string>
     <string name="status_failed">Uğursuz oldu</string>
     <string name="status_completed">Tamamlandı</string>
@@ -391,7 +303,6 @@
     <string name="unable_to_open">Tətbiqi açmaq olmur</string>
     <string name="about_aurora_store_title">Aurora Store Haqqında</string>
     <string name="shizuku_installer_desc">Shizuku və ya Sui tələb olunur, quraşdırma və icazə tələb olunur</string>
-    <string name="action_logout_confirmation_title">Çıxılsın?</string>
     <string name="about_aurora_store_summary">Aurora Store rəsmi Google Play Store-dan tətbiqləri axtarmağa və yükləməyə imkan verir. Tətbiq təsvirlərini, ekran görüntülərini, yeniləmələri, digər istifadəçilərin şərhlərini yoxlaya və APK faylını birbaşa Google Play-dən cihazınıza yükləyə bilərsiniz. Aurora Store-dan istifadə etmək üçün Aurora Store-u ilk dəfə açıb konfiqurasiya etdiyiniz zaman Google Play hesabınızdan istifadə edərək daxil olun.\n\nƏnənəvi tətbiq mağazasından fərqli olaraq, Aurora Store heç bir tətbiqə sahib deyil, lisenziyalaşdırmır və ya paylamır. Aurora Store-dakı bütün tətbiqlərə, tətbiq təsvirlərinə, ekran görüntülərinə və digər məzmuna birbaşa Google Play-dən daxil olmaq, yükləmək və/və ya göstərmək mümkündür. Aurora Store qapı və ya brauzer kimi işləyir və Google Play hesabınıza daxil olmağa və Google Play-dən tətbiqləri tapmağa imkan verir.\n\nNəzərə alın ki, Aurora Store-un Google, Google Play, Aurora Store vasitəsilə yüklənmiş heç bir tətbiq və ya heç bir tətbiq geliştiricisindən heç bir təsdiqi, sponsorluğu və ya icazəsi yoxdur; Aurora Store-un da onlarla heç bir əlaqəsi, əməkdaşlığı və ya əlaqəsi yoxdur.</string>
     <string name="action_install_microG">microG Bundle Quraşdır</string>
     <string name="details_data_safety_collect">Bu tətbiqin toplaya biləcəyi məlumat</string>
@@ -399,22 +310,24 @@
     <string name="details_data_safety_shared">Bu tətbiqin paylaşa biləcəyi məlumat</string>
     <string name="details_data_safety_share_none">Tərtibatçı deyir ki, bu tətbiq istifadəçi məlumatını digər şirkətlər və ya təşkilatlarla paylaşmır.</string>
     <string name="exodus_tracker_desc">Tətbiqin bu versiyasında hələ Exodus Privacy məlumat bazasında olmayan daha çox izləyici ola bilər.</string>
-    <string name="exodus_report_trackers">&lt;xliff:gid=\"app_version_name\"&gt;%2$s&lt;/xliff:g&gt; içində olan &lt;xliff:gid=\"number_of_trackers\"&gt;\n%1$d&lt;/xliff:g&gt; izləyici tapıldı</string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="one">&lt;xliff:gid=\"app_version_name\"&gt;%2$s&lt;/xliff:g&gt; içində olan &lt;xliff:gid=\"number_of_trackers\"&gt;\n%1$d&lt;/xliff:g&gt; izləyici tapıldı</item>
+        <item quantity="other">&lt;xliff:gid=\"app_version_name\"&gt;%2$s&lt;/xliff:g&gt; içində olan &lt;xliff:gid=\"number_of_trackers\"&gt;\n%1$d&lt;/xliff:g&gt; izləyici tapıldı</item>
+    </plurals>
     <string name="no_apps_available">Əlçatan tətbiq yoxdur</string>
     <string name="app_info_downloads">Yükləmələr</string>
-    <string name="app_info_updated_on">Son yenilənmə</string>
-    <string name="app_info_min_android">Ən Aşağı Android Versiyası</string>
-    <string name="app_info_target_android">Hədəf API Səviyyəsi</string>
     <string name="onboarding_title_gsf">Tətbiq Uyğunluğu</string>
     <string name="onboarding_title_gsf_desc">Çatışmayan asılılıqlar</string>
     <string name="onboarding_gms_agreement">Mən microG Xidmət Şərtləri və Məxfilik Siyasətini oxudum və razıyam</string>
-    <string name="onboarding_gms_missing">Cihazınızda Google Play Xidmətlərini tapa bilmədik, indi bir neçə məşhur tətbiq onun düzgün işləməsini tələb edir!</string>
     <string name="onboarding_gms_microg">microG, Android cihazları üçün Google Play Xidmətlərindən asılı olan tətbiqləri təkrar həyata keçirməklə işlətmək üçün oxşar funksionallığı təmin edən pulsuz və açıq mənbəli proqramdır. \n\nmicroG tətbiqlərə həmin Google API-lərinə daxil olmaq imkanı verir, məxfilik üstünlükləri təklif edərkən istifadəçilər üçün uyğunluğu artırır.\n\nmicroG Google Mobil Xidmətlərindən asılı olan tətbiqləri açdığınız zaman birbaşa arxa planda işləyəcək.</string>
     <string name="microg_privacy_policy">microG Məxfilik Siyasətini Oxuyun</string>
     <string name="microg_license_agreement">microG Lisenziyasını və Sazişini Oxuyun</string>
     <string name="microg_website">microG Layihə Veb Saytın Ziyarət Et</string>
     <string name="no_description">Açıqlama yoxdur</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> icazə</string>
+    <plurals name="permissions_requested">
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> icazə</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> icazə</item>
+    </plurals>
     <string name="details_more_info">Ətraflı məlumat</string>
     <string name="details_more_target_api">Hədəflər</string>
     <string name="details_more_package_name">Paket adı</string>
@@ -432,24 +345,16 @@
     <string name="details_compatibility_status_limited">Məhdud: Məhdud funksiyalarla işləyir</string>
     <string name="details_compatibility_status_unsupported">Dəstəklənmir: İşlək deyil</string>
     <string name="details_compatibility_status_unknown">Naməlum: Hələ yoxlanılmayıb</string>
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> tətbiq quruldu</string>
     <string name="pref_network_microg_login_title">Hesablara daxil olmaq üçün microG istifadə et</string>
     <string name="pref_network_microg_login_desc">Daha sadə giriş axını üçün Google hesablarına daxil olarkən microG istifadə edərək təsdiqləmə et</string>
-    <string name="set">Təyin et</string>
-    <string name="disable">Qapat</string>
-    <string name="toast_proxy_disabled">Proksi uğurla qapadıldı</string>
-    <string name="pref_network_proxy_desc">Proksi konfiqurasiyasına bax və idarə et</string>
-    <string name="pref_common_advanced">Qabaqcıl</string>
     <string name="pref_updates_restrictions_title">Birbaşa yeniləmə məhdudiyyətləri</string>
     <string name="pref_updates_restrictions_desc">Avtomatlaşdırılan yeniləmələr üçün cihaz məhdudiyyətlərini tənzimlə</string>
     <string name="pref_updates_restrictions_metered">Yalnız ölçülməyən şəbəkələrdə</string>
     <string name="pref_updates_restrictions_idle">Cihaz boş olduqda</string>
     <string name="pref_updates_restrictions_battery">Batareya zəif olmayanda</string>
-    <string name="pref_updates_app_source">Tətbiq mənbəyi</string>
     <string name="verification_failed">Endirilmiş faylları təsdiqləmək alınmadı</string>
     <string name="select_app_for_details">Ətraflı məlumat üçün tətbiq seç</string>
     <string name="action_filter_no_ads">Reklam yoxdur</string>
-    <string name="action_filter_no_gms">play xidmətləri yoxdur</string>
     <string name="account_set_default">Varsayılan olaraq təyin edin</string>
     <string name="account_default">standart</string>
     <string name="account_remove">çıxarın</string>
@@ -482,7 +387,6 @@
     <string name="details_your_review">Rəyiniz</string>
     <string name="download_failed_storage">Bu tətbiqi yükləmək üçün kifayət qədər yaddaş yeri yoxdur</string>
     <string name="installer_fallback_session">Seçilmiş quraşdırıcı mövcud deyil, əvəzinə standart quraşdırıcıdan istifadə olunur.</string>
-    <string name="title_security">Təhlükəsizlik</string>
     <string name="app_lock_title">Tətbiq kilidi</string>
     <string name="app_lock_summary">Aurora Mağazasını açmaq üçün biometrik və ya ekran kilidi identifikasiyası tələb olunur.</string>
     <string name="app_lock_no_credential">Əvvəlcə cihazınızda ekran kilidi (PIN, model, parol və ya biometrik) qurun.</string>
@@ -505,15 +409,14 @@
     <string name="pref_source_filters_title">Tətbiqləri digər mənbələrdən filtrləyin</string>
     <string name="pref_source_filters_desc_all">Aurora Store tərəfindən quraşdırılmamış bütün tətbiqləri keçin</string>
     <string name="pref_source_filters_desc_none">Quraşdırıcılar istisna edilməyib</string>
-    <string name="pref_source_filters_desc_count">%1$d quraşdırıcı(lar) xaric edilib</string>
-    <string name="source_filters_all">Bütün digər quraşdırıcıları filtrləyin</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="one">%1$d quraşdırıcı(lar) xaric edilib</item>
+        <item quantity="other">%1$d quraşdırıcı(lar) xaric edilib</item>
+    </plurals>
     <string name="source_filters_installers_header">Xüsusi quraşdırıcılar</string>
-    <string name="source_filters_installers_empty">Hələ quraşdırıcı əlavə edilməyib</string>
     <string name="source_filters_add">Quraşdırıcı əlavə edin</string>
     <string name="source_filters_add_dialog_hint">Paket adını daxil edin</string>
     <string name="source_filters_remove">Quraşdırıcını silin</string>
-    <string name="title_install_favourites">Sevimlilər quraşdırılsın?</string>
-    <string name="install_favourites_summary">Bu, %1$d tətbiqi yükləyəcək və quraşdıracaq.</string>
     <string name="install_favourites_warning">Hər bir tətbiq üçün ayrıca quraşdırma sorğusu görə bilərsiniz.</string>
     <string name="title_notifications">Bildirişlər</string>
     <string name="pref_notification_progress">Yükləmə gedişatını göstər</string>
@@ -547,15 +450,16 @@
     <string name="pref_theme_style_dark">Qaranlıq</string>
     <string name="pref_ui_dynamic_color">Dinamik rənglər</string>
     <string name="pref_ui_dynamic_color_desc">Divar kağızınızdakı rənglərdən istifadə edin. Aurora brend palitrası üçün söndürün.</string>
-    <string name="action_skip">Keçmək</string>
     <string name="microg_removed_auth_warning">microG artıq quraşdırılmayıb. İşlərin problemsiz işləməsi üçün quraşdırmanı yenidən başladın.</string>
     <string name="microg_installer_subtitle">microG müşayiətçi tətbiqinin quraşdırılması tələb olunur</string>
     <string name="microg_installer_desc">Tətbiq Bütövlüyü (yalnız quraşdırıcı) yoxlamasını keçməyə kömək edir</string>
     <string name="manual_download_version_error">Versiya kodu yalnız rəqəmlərdən ibarət ola bilər</string>
     <string name="installed_filter_installer">Quraşdırıldığı yer</string>
     <string name="installed_filter_all">Hamısı</string>
-    <string name="action_check">yoxlamaq</string>
-    <string name="toast_fav_install_enqueued">%1$d tətbiq quraşdırılır</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="one">%1$d tətbiq quraşdırılır</item>
+        <item quantity="other">%1$d tətbiq quraşdırılır</item>
+    </plurals>
     <string name="toast_fav_install_none">Quraşdırılacaq heç nə yoxdur</string>
     <string name="toast_fav_install_failed">Tətbiq detallarını əldə etmək alınmadı</string>
     <string name="force_restart_snack">Dəyişiklikləri tətbiq etmək üçün yenidən başladın?</string>
@@ -586,7 +490,6 @@
     <string name="installed_filter_system_apps">Sistem tətbiqləri</string>
     <string name="installed_updated_at"><xliff:g id="when">%1$s</xliff:g> yeniləndi</string>
     <string name="loading">Yüklənir</string>
-    <string name="page">Səhifə <xliff:g id="number">%1$d</xliff:g></string>
     <plurals name="notification_installed_summary">
         <item quantity="one">%d tətbiq quraşdırılıb</item>
         <item quantity="other">%d tətbiqlər quraşdırılıb</item>
@@ -606,8 +509,10 @@
     <string name="account_exists">Hesab artıq əlavə edilib</string>
     <string name="action_update_anyway">Yenə də yenilə</string>
     <string name="exodus_report_history">Versiya tarixçəsi</string>
-    <string name="exodus_history_version">%1$s (%2$s)</string>
-    <string name="exodus_history_subtitle">%1$s • %2$d izləyici</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="one">%1$s • %2$d izləyici</item>
+        <item quantity="other">%1$s • %2$d izləyici</item>
+    </plurals>
     <string name="exodus_latest">Ən son</string>
     <string name="pref_updates_warn_trackers">Tətbiq yeniləmələrində yeni izləyicilər barədə xəbər ver</string>
     <string name="pref_updates_warn_trackers_desc">Yeni versiya quraşdırılmış versiyada olmayan izləyiciləri əlavə etdikdə yeniləmədən əvvəl xəbərdarlıq göstər</string>

@@ -20,7 +20,7 @@ class PlaceholderTest : IsolatedTest() {
     fun testPlaceholderWithoutActionHandling() {
         setContent {
             Placeholder(
-                painter = painterResource(R.drawable.ic_apps_outage),
+                painter = painterResource(R.drawable.ic_apps),
                 message = "An error occurred!",
                 actionLabel = "Retry"
             )
@@ -38,7 +38,7 @@ class PlaceholderTest : IsolatedTest() {
         var clicked = false
         setContent {
             Placeholder(
-                painter = painterResource(R.drawable.ic_apps_outage),
+                painter = painterResource(R.drawable.ic_apps),
                 message = "An error occurred!",
                 actionLabel = "Retry",
                 onAction = { clicked = true }

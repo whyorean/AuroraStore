@@ -1,31 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="device_miui_subtitle">Saio instalatzailea ezin da erabili MIUI-ren optimizazioen erruz.</string>
     <string name="installer_service_available">Aurora zerbitzuak eskuragarri eta instalatzeko prest daude.</string>
     <string name="installer_root_unavailable">Ez dago root sarbiderik, aktibatu root sarbidea edo aldatu instatzailea.</string>
-    <string name="toast_purchase_blocked">Ezin da aplikazioak erosi kontu ezagunekin.</string>
-    <string name="toast_spoof_applied">Simulazioa egoki aplikatu da.</string>
-    <string name="toast_permission_granted">Baimendua</string>
-    <string name="toast_developer_setting_failed">Aktibatu programatzaileen doikuntzak gailuaren doikuntzetatik horiek irekitzeko.</string>
     <string name="toast_clipboard_copied">Arbelean kopiatu da</string>
-    <string name="toast_apk_whitelisted">Zerrenda zurian</string>
-    <string name="toast_apk_blacklisted">Zerrenda beltzan</string>
     <string name="toast_anonymous_restriction">Ezin da erabili kontu ezezagunekin</string>
     <string name="title_updates">Eguneratzeak</string>
     <string name="title_spoof_manager">Simulazio gestorea</string>
     <string name="title_settings">Doikuntzak</string>
-    <string name="title_purchase_history">Erosketak</string>
     <string name="title_no_network">Konexiorik gabe</string>
-    <string name="title_library">Biblioteka</string>
-    <string name="title_installer">Aplikazioen instalatzailea</string>
     <string name="title_installed">Instalatuta</string>
     <string name="title_installation">Instalazioa</string>
     <string name="title_games">Jokoak</string>
-    <string name="title_download_playstore">Play Store</string>
     <string name="title_download_manager">Deskargak</string>
     <string name="title_device">Gailua</string>
     <string name="title_blacklist_manager">Zerrenda beltzaren gestorea</string>
-    <string name="title_apps_library">Aplikazioak bibliotekan</string>
     <string name="title_apps_games">Nire aplikazioak eta jokoak</string>
     <string name="title_apps">Aplikazioak</string>
     <string name="title_account_manager">Kontuak</string>
@@ -36,25 +24,15 @@
     <string name="tab_top_free">Dohaineko onenak</string>
     <string name="tab_top_charts">Onenen zerrenda</string>
     <string name="tab_for_you">Zuretzako</string>
-    <string name="tab_editor_choice">Editoreen aukerak</string>
     <string name="tab_categories">Kategoriak</string>
-    <string name="spoof_apply">Ziurtatu saoi berria hasten duzula simulazioa aplikatzeko</string>
-    <string name="purchase_session_expired">Saioa bukatu da, hasi berriro saio berria eskuratzeko.</string>
     <string name="purchase_no_file">Ez da artxiborik aurkitu</string>
-    <string name="purchase_not_found">Ezin da aplikazioa aurkitu</string>
-    <string name="purchase_unsupported">Aplikazio bateraezina</string>
-    <string name="purchase_invalid">Ez da aplikazioa erosi</string>
-    <string name="purchase_failed">Alferrikako deskarga</string>
     <string name="pref_ui_title">Personalizazioa</string>
-    <string name="pref_install_mode_title">Instalazio modua</string>
     <string name="pref_install_mode_session">Saio instalatzailea</string>
     <string name="pref_install_mode_services">Aurora zerbitzuak (zaharkitua)</string>
     <string name="pref_install_mode_root">Root instalatzailea</string>
     <string name="pref_install_mode_native">Berezko instalatzailea (zaharkitua)</string>
     <string name="pref_install_delete_title">APK ezabatu deskargatu ondoren</string>
     <string name="pref_install_delete_summary">Besterik adierazi ezean, deskargatutako APK-ak ezabatuko dira instalazioa bukatutakoan</string>
-    <string name="pref_filter_fdroid_title">F-Droid aplikazioak kanpoan utzi</string>
-    <string name="pref_filter_fdroid_summary">Ez egiaztatu F-Droid-etik instalatutako aplikazioen eguneraketak</string>
     <string name="onboarding_permission_installer_desc">Aurora Store-ri aplikazioak instalatzeko baimena eman</string>
     <string name="onboarding_permission_installer">Instalatzailearen baimena</string>
     <string name="onboarding_permission_esa_desc">Deskargak gordetzeko (APK-k eta OBB-ak), konfigurazioa esportatu eta inportatu kanpo memoriara.</string>
@@ -62,12 +40,8 @@
     <string name="onboarding_welcome_select">Zer moduz zaude\?</string>
     <string name="onboarding_title_welcome">Ongi etorri</string>
     <string name="onboarding_title_permissions">Baimenak</string>
-    <string name="onboarding_title_installer">Instalatzailea</string>
     <string name="onboarding_permission_select">Aukera Store-k honako baimenak behar ditu</string>
-    <string name="dialog_title_self_update">Eguneratze berria aurkitu da</string>
-    <string name="device_miui_extra">Berezko instalatzailea ere aukera dezakezu, baina holan egiten baduzu, ezin izango dituzu zatitutako APK-ak instalatu. Zurea da erabakia.</string>
     <string name="device_miui_description">Mesedez desaktibatu MIUI-ren optimizazioak edo aukeratu root edo zerbitzu instalatzailea.</string>
-    <string name="device_miui_title">Miui aurkitu da!</string>
     <string name="menu_terms">Zerbitzuaren baldintzak</string>
     <string name="menu_license">Lizentzia</string>
     <string name="menu_disclaimer">Abisua</string>
@@ -90,16 +64,11 @@
     <string name="filter_review_critical">Kitrikoa</string>
     <string name="filter_review_all">Guztiak</string>
     <string name="exodus_view_report">Ikusi txostena</string>
-    <string name="exodus_substring">aztarnari ezagunak aurkitu dira hemen:</string>
     <string name="exodus_progress">Aztarnariren bila…</string>
     <string name="exodus_powered">Exodus Privacy-k egindakoa</string>
     <string name="exodus_no_tracker">Ezagunak ez diren aztarnariak ditu</string>
-    <string name="download_speed_estimating">Bailoztatzen</string>
-    <string name="download_resume_all">Guztiak jarraitu</string>
     <string name="download_queued">Itxaroten</string>
-    <string name="download_pause_all">Guztia pausatu</string>
     <string name="download_none">Ez dago deskargarik</string>
-    <string name="download_metadata">Metadatuak eskuratzen</string>
     <string name="download_force_clear_all">Guztiaren garbiketa behartu</string>
     <string name="download_failed">Alferrikako deskarga</string>
     <string name="download_eta_calculating">Kalkulatzen</string>
@@ -140,45 +109,26 @@
     <string name="action_uninstall">Desinstalatu</string>
     <string name="action_share">Konpartitu</string>
     <string name="action_search">Bilatu</string>
-    <string name="action_resume">Jarraitu</string>
     <string name="action_restart">Berrabiatu</string>
     <string name="action_post">Argitaratu</string>
     <string name="action_pending">Egiteke</string>
     <string name="action_open">Ireki</string>
-    <string name="action_ok">Ados</string>
     <string name="action_next">Hurrengoa</string>
-    <string name="action_logout">Saioa itxi</string>
     <string name="action_leave">Atera</string>
     <string name="action_later">Geroago</string>
     <string name="action_join">Bat egin</string>
     <string name="action_installing">Instalatzen</string>
-    <string name="action_installations">Instalazioak</string>
     <string name="action_install">Instalatu</string>
-    <string name="action_ignore">Ez ikusiarena egin</string>
     <string name="action_granted">Onartuta</string>
     <string name="action_grant">Onartu</string>
-    <string name="action_get_local_apk">Aplikazioaren paketea gorde</string>
     <string name="action_finish">Bukatu</string>
     <string name="action_filter_rating">Iritziak</string>
-    <string name="action_filter_paid_apps">Ordainpekoa</string>
-    <string name="action_filter_misc">Anitzak</string>
-    <string name="action_filter_gsf_dependent_apps">Google behar du</string>
-    <string name="action_filter_downloads">Deskargak</string>
-    <string name="action_filter_apps_with_ads">Iragarkidun aplikazioak</string>
-    <string name="action_filter_apply">Aplikatu</string>
-    <string name="action_filter_all">Dena</string>
-    <string name="action_filter">Iragazkiak</string>
     <string name="action_export">Esportatu</string>
-    <string name="action_disable">Desgaitu</string>
-    <string name="action_copy_link">Esteka kopiatu</string>
-    <string name="action_copy">Kopiatu</string>
     <string name="action_close">Itxi</string>
     <string name="action_clear">Garbitu</string>
     <string name="action_cancel">Bertan utzi</string>
     <string name="action_blacklist_add">Zerrenda beltzan sartu</string>
-    <string name="action_blacklist">Zerrenda beltza</string>
     <string name="action_back">Atzera</string>
-    <string name="account_logout">Auroraren saioa itxi</string>
     <string name="account_login_using">Saioa hasi hau erabiliz</string>
     <string name="account_google">Google</string>
     <string name="account_anonymous">Ezezaguna</string>
@@ -187,18 +137,14 @@
     <string name="about_telegram_summary">Sartu Aurora Support taldean eztabaidatzeko eta iradokitzeko.</string>
     <string name="about_telegram">Telegram</string>
     <string name="about_paypal_summary">Eman PayPal-en bidez</string>
-    <string name="about_paypal">PayPal</string>
     <string name="about_libera_summary">Egin mezenas Liberapay-en</string>
     <string name="about_libera">Liberapay</string>
     <string name="about_gitlab_summary">Eskuratu Aurora Store-en iturburu-kodea GitLab-en.</string>
     <string name="about_gitlab">Gitlab</string>
     <string name="about_fdroid_summary">Eskuratu Aurora Store F-Droid-en bidez.</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth_summary">Eman Ethereum (ETH)</string>
     <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_btc_summary">Eman Bitcoin (BTC)</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_bch_summary">Eman Bitcoin Cash (BCH) bitartez</string>
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
     <string name="about_bhim_summary">Egin doaintza UPI-ren bidez</string>
     <string name="about_bhim">BHIM - UPI</string>
@@ -207,89 +153,66 @@
     <string name="toast_aas_token_failed">Ezin izan da AAS tokena sortu</string>
     <string name="toast_rated_failed">Ezin izan da kalifikazioa bidali</string>
     <string name="toast_rated_success">Kalifikatuta, baliteke denbora pixka bat behar izatea erakusteko</string>
-    <string name="toast_page_unavailable">Nabigazio-orria ez dago eskuragarri</string>
-    <string name="toast_manual_available">Zorionak, eskatutako bertsio kodea erabilgarri dago, deskargatzen ari da orain.</string>
-    <string name="toast_manual_unavailable">Eskatzen ari zaren bertsio kodea ez dago erabilgarri.</string>
     <string name="title_manual_download">Eskuzko deskargatzea</string>
-    <string name="insecure_anonymous_apply">Ziurtatu berriro hasten duzula saioa eta berrabiarazi aplikazioa aldaketak aplikatzeko.</string>
-    <string name="pref_ui_similar_apps">Antzeko aplikazioak eta erlazionatuak</string>
     <string name="pref_ui_no_for_you_desc">Erakutsi zuretzako orriak hasierako pantailan</string>
     <string name="pref_ui_no_for_you">Zuretzako orrialdeak</string>
     <string name="pref_ui_layout_tab">Fitxa lehentsia hautatu</string>
     <string name="pref_ui_layout">Diseinua</string>
     <string name="pref_network_title">Sarea</string>
-    <string name="pref_common_extra">Extrak</string>
-    <string name="dialog_desc_native_split">Aplikazio elkartuak (zatituak) ezin dira instalatzaile natiboaren bidez instalatu. Aldatu instalatzailea Session, Services edo Root-era.</string>
-    <string name="details_no_app_match">Ez da aurkitu bat datorren aplikaziorik</string>
     <string name="installer_am_unavailable">Instalatu App Manager edo aldatu instalatzailea.</string>
     <string name="app_updater_service_notif_text">Aplikazioak atzeko planoan deskargatzea ahalbidetzen du</string>
     <string name="pref_install_mode_am">AM instalatzailea</string>
     <string name="app_updater_service_notif_title">Aplikazioak atzeko planoan deskargatu</string>
-    <string name="download_paused">Geldituta • <xliff:g id="osatutako_deskargak">%1$d</xliff:g> / <xliff:g id="deskarga_guztiak">%2$d</xliff:g></string>
     <string name="download_progress">Deskargatzen • <xliff:g id="osatutako_deskargak">%1$d</xliff:g> / <xliff:g id="deskarga_guztiak">%2$d</xliff:g> • <xliff:g id="abiadura">%3$s</xliff:g></string>
     <string name="onboarding_permission_notifications">Jakinarazpenak</string>
     <string name="onboarding_permission_notifications_desc">Bidali jakinarazpenak instalazioen egoerari buruz</string>
-    <string name="session_enjoy">Hasi saioa eta gozatu.</string>
     <string name="session_good">Dena ondo.</string>
     <string name="session_init">Prestatzen eta txukuntzen…</string>
-    <string name="session_login_failed_google">Ezin izan da saioa hasi Google bidez</string>
     <string name="title_advanced">Aurreratua</string>
     <string name="toast_import_success">Gailuaren konfigurazioa inportatuta</string>
     <string name="toast_import_failed">Ezin izan da gailuaren konfigurazioa inportatu</string>
     <string name="error">Errore bat gertatu da!</string>
     <string name="menu">Menua</string>
-    <string name="expand">Zabaldu</string>
     <string name="permissions_denied">Beharrezko baimenak ukatuak izan dira. Mesedez, baimendu itzazu ekintzarekin jarraitzeko</string>
     <string name="search_hint">Bilatu aplikazioak eta jokoak</string>
     <string name="requesting_new_session">Saio berria eskatzen</string>
     <string name="server_maintenance">Zerbitzaria ez dago erabilgarri mantentze-lanengatik</string>
-    <string name="downloading_dep">Fitxategi gehigarriak deskargatzen honetarako: <xliff:g id="app">%1$s</xliff:g></string>
-    <string name="session_verifying_google">Googleko saioa egiaztatzen</string>
-    <string name="update_available">eguneraketa eskuragarri</string>
-    <string name="updates_available">eguneraketak eskuragarri</string>
     <string name="download_eta_min">%1$dm %2$ds faltan</string>
     <string name="download_eta_hrs">%1$dh %2$dm %3$ds faltan</string>
     <string name="action_import">Inportatu</string>
     <string name="download_eta_sec">%1$ds faltan</string>
-    <string name="session_scrapped">Azken saioa ezabatuta</string>
     <string name="session_verifying">Saioa egiaztatzen</string>
-    <string name="spoof_property"><xliff:g id="manufacturer">%1$s</xliff:g> • API <xliff:g id="api">%2$s</xliff:g></string>
     <string name="installer_shizuku_unavailable">Shizuku ez dago instalatuta edo egoki konfiguratuta.</string>
     <string name="pref_vending_version_device">Lehenetsia (gailuko konfiguraziotik)</string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> eta <xliff:g id="apps_count">%4$d</xliff:g> gehiago</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> eta <xliff:g id="apps_count">%4$d</xliff:g> gehiago</item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> eta <xliff:g id="apps_count">%4$d</xliff:g> gehiago</item>
+    </plurals>
     <string name="pref_vending_version_title">Google Play-eko bertsioa</string>
     <string name="pref_network_proxy_url">Proxy-aren URLa</string>
-    <string name="pref_aurora_only">Iragazi aplikazioak beste iturri batzuetatik.</string>
     <string name="pref_install_mode_shizuku">Shizuku instalatzailea</string>
     <string name="notification_updates_available_desc_1"><xliff:g id="app_one_name">%1$s</xliff:g> aplikazioaren bertsio berri bat eskuragarri dago</string>
     <string name="onboarding_permission_doze">Atzeko planoko deskargak</string>
     <string name="toast_proxy_invalid">Proxy-aren URL baliogabea, egiaztatu formatua!</string>
-    <string name="title_search_suggestion">Bilaketarako iradokizuna</string>
-    <string name="pref_aurora_only_desc">Ez bilatu Aurora Store-tik kanpoko iturrietatik instalatutako aplikazioen eguneratzerik dagoen</string>
-    <string name="toast_proxy_success">Proxy-a ezarri da</string>
     <string name="onboarding_permission_doze_desc">Onartu Aurora Store-ri aplikazioak atzeko planoan deskargatzea eta eguneratzea</string>
-    <string name="title_app_settings">Aplikazioaren ezarpenak</string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> eta <xliff:g id="app_three_name">%3$s</xliff:g></string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> eguneratze eskuragarri</string>
-    <string name="toast_proxy_failed">Ezin izan da ezarri proxy-a</string>
-    <string name="title_search_results">Bilaketa-emaitzak</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> eguneratze eskuragarri</item>
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> eguneratze eskuragarri</item>
+    </plurals>
     <string name="notification_channel_updates">Eguneratzeen jakinarazpenak</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> eta <xliff:g id="app_two_name">%2$s</xliff:g></string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> eguneratze eskuragarri</string>
     <string name="about_wiki_title">Wiki</string>
     <string name="details_ratings_title_hint">Berrikusi izenburua</string>
     <string name="about_wiki_summary">Bilatu maiz egiten diren galderen erantzunak (F.A.Q.), arazoak konpontzeko urratsak eta beste batzuk</string>
     <string name="login_rate_limited">Tasa mugatua duzu</string>
     <string name="bad_request">Barne akatsa! Mesedez, saiatu berriro zertxobait beranduago</string>
-    <string name="google_play_store_desc">Google Play,gaur egun Google Play Store eta aurretik Android Market bezala ere ezaguna.</string>
     <string name="am_installer_subtitle">Iturburu irekiko paketeen kudeatzaile osatua</string>
     <string name="am_installer_desc">Aplikazio kudeatzailea behar du, adb/root modua behar da instalatzeko miui optimizazioa aktibatuta dagoenean</string>
     <string name="export_app_title">Fitxategien esportatzailea</string>
     <string name="export_app_summary">Zaude, zure fitxategoa esportatzen ari da</string>
-    <string name="android_market_desc">Android Market 2017an erretiratu zen. Denda honek Android gailuetarako diseinatutako software aplikazioak eskaintzen zituen.</string>
     <string name="session_login">Hasi saioa zure Google Play kontuan</string>
     <string name="verifying_new_session">Saio berria egiaztatzen</string>
-    <string name="failed_apk_export">Ezin izan dira APK-ak esportatu</string>
     <string name="manual_download_hint">Sartu deskargatu nahi duzun bertsio-kodea</string>
     <string name="download_clear_finished">Garbiketa bukatu da</string>
     <string name="pref_updates_auto_off">Ez eguneratu automatikoki aplikazioak</string>
@@ -301,13 +224,11 @@
     <string name="privacy_policy_subtitle">Ikasi Aurora dendak zure datuak nola erabiltzen dituen</string>
     <string name="disclaimer_subtitle">Erantzukizuna eta azalpenak</string>
     <string name="about_aurora_store_title">Aurora Store-i buruz</string>
-    <string name="add_dispenser_error">baliogabeko URL helbidea</string>
     <string name="pref_dispenser_summary">Ikusi eta kudeatu saio-hasiera anonimoetarako token-banatzaileak</string>
     <string name="server_unreachable">Zerbitzaria eskuraezina</string>
     <string name="pref_updates_check_frequency">Eguneratze automatikoen maiztasuna</string>
     <string name="failed_to_fetch_report">Ezin izan da eskuratu pribatutasun-txostena</string>
     <string name="item_required">Beharrezkoa</string>
-    <string name="pref_updates_check_frequency_desc">Zenbatetan egiaztatzen dituen Aurorak aplikazioen eguneraketak.</string>
     <string name="session_installer_subtitle">APK bildu/zatituetarako saioan oinarritutako instalatzailea</string>
     <string name="root_installer_subtitle">Shell oinarritutako instalatzailea zeinak root baimenak darabiltzan</string>
     <string name="shizuku_installer_subtitle">Sistemaren APIak zuzenean erabiltzea adb/root pribilegioekin</string>
@@ -320,7 +241,6 @@
     <string name="status_failed">Huts egin du</string>
     <string name="status_completed">Burutu da</string>
     <string name="default_spoof">Lehenetsia</string>
-    <string name="available_spoof">Eskuragarria</string>
     <string name="services_installer_desc">Aurora Zerbitzuak sistema pribilegiatuen aplikazio gisa instalatu behar du</string>
     <string name="faqs_subtitle">Galderarik? Aurkitu erantzunak</string>
     <string name="pref_clear_device_owner_desc">Horrek aplikazioa isilean instalatzeko saioaren instalatzailearen baimena kenduko du. Gailuaren jabetza garbitzen jarraitu nahi duzu?</string>
@@ -330,7 +250,6 @@
     <string name="access_denied_using_vpn">Sarbidea ukatu da! VPN edo Tor erabiltzen ari al zara?</string>
     <string name="pref_clear_device_owner_summary">Aurora Store kentzen du, gailuaren jabearen aplikazio gisa</string>
     <string name="status_cancelled">Ezeztatu egin da</string>
-    <string name="action_logout_confirmation_message">Ziur zaude saioa itxi nahi duzula?</string>
     <string name="checking_updates">Eguneraketak bilatzen</string>
     <string name="force_restart_title">Aurora Store berrabiarazi</string>
     <string name="status_queued">Ilaran ezarri da</string>
@@ -340,12 +259,9 @@
     <string name="failed_to_generate_session">Ezin izan da saioa sortu</string>
     <string name="action_favourite">Gustukoena</string>
     <string name="app_links_desc">Baimena eman Aurora Store-i onartzen diren estekak irekitzeko</string>
-    <string name="toast_fav_import_success">Gogokoenak inportatu dira!</string>
     <string name="toast_fav_import_failed">Ezin izan dira inportatu zure gogokoenak!</string>
     <string name="toast_fav_export_failed">Ezin izan dira zure gogokoenak esportatu!</string>
-    <string name="toast_fav_export_success">Gogokoenak esportatu dira!</string>
     <string name="pref_updates_incompatible">Erakutsi huts egin dezaketen eguneraketak</string>
-    <string name="pref_updates_auto_desc">Konfiguratu eguneratze automatikoen portaera</string>
     <string name="app_links_title">Aplikazioaren estekak</string>
     <string name="action_request_analysis">Eskatu azterketa berria</string>
     <string name="details_data_safety_subtitle">Garatzaileak deklaratutako datuen pribatutasun eta segurtasun praktikak</string>
@@ -363,10 +279,8 @@
     <string name="remove_dispenser_summary">Nahi duzu banagailua ezabatu \"<xliff:g id="url">%1$s</xliff:g>\"?</string>
     <string name="add">Gehitu</string>
     <string name="remove">Ezabatu</string>
-    <string name="action_logout_confirmation_title">Saioa itxi nahi duzu?</string>
     <string name="action_home_screen">Gehitu hasierako pantailara</string>
     <string name="export_app_summary_success">Esportatu da aplikazio sorta</string>
-    <string name="action_uninstall_success">Behar bezala desinstalatu da</string>
     <string name="details_no_favourites">Ez da gogoko aplikaziorik aurkitu</string>
     <string name="title_favourites_manager">Aplikazio gustukoenak</string>
     <string name="toast_app_unavailable">Aplikazioa ez dago erabilgarri zure gailurako</string>
@@ -383,12 +297,9 @@
     <string name="manage_account">Zure kontua kudeatu</string>
     <string name="pref_clear_device_owner_title">Garbitu gailuaren jabea</string>
     <string name="add_dispenser_summary">Gehitu token-banatzailea Aurora dendan. Token banatzaileek kontu-kredentzialak ematen dizkiote Aurora dendari, modu anonimoan saioa hasteko.</string>
-    <string name="action_remove_all">Kendu denak</string>
-    <string name="action_select_all">Denak hautatu</string>
     <string name="filter_latest">Azkenak</string>
     <string name="toast_black_import_failed">Zerrenda beltzaren inportazioak huts egin du!</string>
     <string name="toast_black_export_failed">Zerrenda beltzaren esportazioak huts egin du!</string>
-    <string name="toast_black_import_success">Zerrenda beltza inportatu da!</string>
     <string name="toast_black_export_success">Zerrenda beltza esportatu da!</string>
     <string name="status_verifying">Berifikatzen</string>
     <string name="action_unarchive">Fitxategitik kendu</string>
@@ -401,7 +312,6 @@
     <string name="details_compatibility_status_limited">Mugatua: ezaugarri mugatuekin funtzionatzen du</string>
     <string name="details_compatibility_status_unsupported">Bateraezina: ez du funztionatzen</string>
     <string name="details_compatibility_status_unknown">Ezezaguna: berifikatu gabe oraindik</string>
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> instalatutako aplikazioak</string>
     <string name="details_compatibility_gms_not_required_subtitle">Aplikazio honek Google-ren jabedun liburutegirik gabe funtzionatzen du. Hala ere, baliteke hirugarrenen beste liburutegi batzuk beharrezkoak izatea ongi funtzionatzeko.</string>
     <string name="details_compatibility_gms_not_required_title">Google Play-ren zerbitzuak gabe funtzionatzen du</string>
     <string name="details_compatibility_gms_required_title">Google Play-ren zerbitzuak behar ditu</string>
@@ -410,28 +320,21 @@
     <string name="no_apps_available">Aplikazio eskuragarririk ez</string>
     <string name="pref_network_microg_login_title">Erabili microG kontuetara sartzeko</string>
     <string name="pref_network_microg_login_desc">Autentifikatu microG erabiliz Google-ko kontuetan saioa hasteko, saioa hasteko fluxu errazagoa izateko</string>
-    <string name="set">Ezarri</string>
-    <string name="disable">Desgaitu</string>
-    <string name="toast_proxy_disabled">Proxya desgaitu da</string>
-    <string name="pref_network_proxy_desc">Ikusi eta kudeatu proxy konfigurazioa</string>
     <string name="pref_updates_restrictions_title">Eguneratze automatikoen murrizketak</string>
     <string name="pref_updates_restrictions_desc">Konfiguratu gailuaren murrizketak eguneratze automatizatuetarako</string>
     <string name="pref_updates_restrictions_battery">Bateria gutxi dagoenean</string>
     <string name="pref_updates_restrictions_idle">Gailua inaktibo dagoenean</string>
     <string name="pref_updates_restrictions_metered">Neurririk gabeko sareetan bakarrik</string>
     <string name="verification_failed">Deskargatutako fitxategiak ezin izan dira egiaztatu</string>
-    <string name="pref_common_advanced">Aurreratua</string>
-    <string name="pref_updates_app_source">Aplikazioaren iturria</string>
     <string name="app_info_downloads">Deskargak</string>
-    <string name="app_info_updated_on">Azken eguneraketa</string>
-    <string name="app_info_min_android">Gutxieneko Android bertsioa</string>
-    <string name="app_info_target_android">Helburuko API maila</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> baimenak</string>
+    <plurals name="permissions_requested">
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> baimenak</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> baimenak</item>
+    </plurals>
     <string name="action_install_microG">Instalatu microG paketea</string>
     <string name="onboarding_title_gsf">Aplikazioen bateragarritasuna</string>
     <string name="onboarding_title_gsf_desc">Falta diren mendekotasunak</string>
     <string name="onboarding_gms_agreement">microG Zerbitzu Baldintzak eta Pribatutasun Politika irakurri eta onartzen ditut</string>
-    <string name="onboarding_gms_missing">Ezin izan ditugu Google Play zerbitzuak aurkitu zure gailuan, hainbat aplikazio ezagunek behar bezala funtzionatzeko behar dute orain!</string>
     <string name="onboarding_gms_microg">microG doako eta kode irekiko inplementazio bat da, Google Play Zerbitzuen menpeko aplikazioak Android gailuetarako berriro inplementatuz exekutatzeko antzeko funtzionalitatea eskaintzen duena.\n\nmicroG-k aplikazioei Google API horietara sartzeko aukera ematen die, erabiltzaileen bateragarritasuna hobetuz eta pribatutasun onurak eskainiz.\n\nmicroG automatikoki exekutatuko da atzeko planoan Google Mobile Zerbitzuen menpeko aplikazioak irekitzen dituzunean.</string>
     <string name="microg_privacy_policy">Irakurri microG-ren pribatutasun politika</string>
     <string name="microg_license_agreement">Irakurri microG Lizentzia eta Hitzarmena</string>
@@ -441,7 +344,10 @@
     <string name="details_data_safety_shared">Aplikazio honek hurrengo datuak parteka ditzake</string>
     <string name="details_data_safety_share_none">Garatzaileak dio aplikazio honek ez dituela erabiltzaileen datuak beste enpresa edo erakundeekin partekatzen.</string>
     <string name="exodus_tracker_desc">Aplikazioaren bertsio honek Exodus Privacy-ren datu-basean oraindik ez dauden jarraitzaile gehiago izan ditzake oraindik.</string>
-    <string name="exodus_report_trackers"><xliff:g id="aztarnari_kopurua">%1$d</xliff:g> aztarnari ezagunak hemen aurkituta <xliff:g id="aplikazioaren_bertsioaren_izena">%2$s</xliff:g></string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="one"><xliff:g id="aztarnari_kopurua">%1$d</xliff:g> aztarnari ezagunak hemen aurkituta <xliff:g id="aplikazioaren_bertsioaren_izena">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="aztarnari_kopurua">%1$d</xliff:g> aztarnari ezagunak hemen aurkituta <xliff:g id="aplikazioaren_bertsioaren_izena">%2$s</xliff:g></item>
+    </plurals>
     <string name="no_description">Aplikazioaren xehetasunen zatia</string>
     <string name="details_more_info">Informazio gehiago</string>
     <string name="details_more_target_api">Helburuak</string>
@@ -449,7 +355,6 @@
     <string name="details_more_content_rating">Edukiaren balorazioa</string>
     <string name="select_app_for_details">PantailaBilatu</string>
     <string name="action_filter_no_ads">Iragarkirik ez</string>
-    <string name="action_filter_no_gms">Play zerbitzurik ez</string>
     <string name="manual_download_version_error">Bertsio-kodeak digituak bakarrik izan ditzake</string>
     <string name="preparing_to_install">Instalatzeko prestatzen</string>
     <string name="permission_required">Baimena beharrezkoa da</string>
@@ -459,8 +364,6 @@
     <string name="microg_installer_subtitle">microG aplikazio osagarria instalatuta edukitzea eskatzen du</string>
     <string name="microg_installer_desc">Aplikazioaren Osotasun egiaztapena (instalatzailearentzat bakarrik) saihesten laguntzen dizu</string>
     <string name="loading">Kargatzen ari da</string>
-    <string name="page"><xliff:g id="zenbakia">%1$d</xliff:g> orrialdea</string>
-    <string name="action_skip">Saltatu</string>
     <string name="force_restart_snack">Aldaketak aplikatzeko berrabiarazi?</string>
     <string name="action_retry">Berriro saiatu</string>
     <string name="action_view_on_play">Play Store aplikazioan ikusi</string>
@@ -471,7 +374,6 @@
     <string name="verifying_downloads">Deskargak berifikatzen</string>
     <string name="download_failed_storage">Ez dago aplikazio hau deskargatzeko biltegiratze leku nahikorik</string>
     <string name="installer_fallback_session">Aukeratutako instalatzailea ez dago erabilgarri, lehenetsitako instalatzailea erabiltzen ari da.</string>
-    <string name="title_security">Segurtasuna</string>
     <string name="app_lock_title">Aplikazioen blokeoa</string>
     <string name="app_lock_summary">Beharrezkoa da autentifikazio biometrikoa edo pantaila blokeatzearen bidezko identifikazioa Aurora denda irekitzeko.</string>
     <string name="app_lock_no_credential">Lehenik eta behin, konfiguratu pantaila-blokeo bat (PINa, eredua, pasahitza edo datu biometrikoak) zure gailuan.</string>
@@ -487,10 +389,11 @@
     <string name="pref_source_filters_title">Iragazi aplikazioak beste iturri batzuetatik</string>
     <string name="pref_source_filters_desc_all">Saltatu Aurora Store-k instalatu ez dituen aplikazio guztiak</string>
     <string name="pref_source_filters_desc_none">Ez da instalatzailerik baztertuta</string>
-    <string name="pref_source_filters_desc_count">%1$d instalatzaile baztertuta</string>
-    <string name="source_filters_all">Iragazi beste instalatzaile guztiak</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="one">%1$d instalatzaile baztertuta</item>
+        <item quantity="other">%1$d instalatzaile baztertuta</item>
+    </plurals>
     <string name="source_filters_installers_header">Instalatzaile espezifikoak</string>
-    <string name="source_filters_installers_empty">Ez da instalatzailerik gehitu oraindik</string>
     <string name="source_filters_add">Gehitu instalatzailea</string>
     <string name="source_filters_add_dialog_hint">Sartu paketearen izena</string>
     <string name="source_filters_remove">Kendu instalatzailea</string>
@@ -549,7 +452,6 @@
     <string name="installed_filter_installer">Hemendik instalatuta</string>
     <string name="installed_filter_all">Denak</string>
     <string name="installed_updated_at">Eguneratua <xliff:g id="when">%1$s</xliff:g></string>
-    <string name="action_check">Egiaztatu</string>
     <string name="account_set_default">Ezarri lehenetsi gisa</string>
     <string name="account_default">Lehenetsia</string>
     <string name="account_remove">Kendu</string>
@@ -582,8 +484,10 @@
     <string name="details_review_delete_message">Zure balorazioa eta iritzia Google Playtik kenduko dira.</string>
     <string name="details_your_review">Zure iritzia</string>
     <string name="exodus_report_history">Bertsioen historia</string>
-    <string name="exodus_history_version">%1$s (%2$s)</string>
-    <string name="exodus_history_subtitle">%1$s • %2$d aztarnari</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="one">%1$s • %2$d aztarnari</item>
+        <item quantity="other">%1$s • %2$d aztarnari</item>
+    </plurals>
     <string name="exodus_latest">Azkena</string>
     <string name="installer_provider">%1$s · Hornitzailea: %2$s</string>
     <string name="confirm_deeplink_title">Berretsi kanpoko estekak</string>
@@ -598,8 +502,6 @@
     <string name="insufficient_storage_title">Ez dago leku nahikorik</string>
     <string name="insufficient_storage_desc">%1$s aplikazioak %2$s behar ditu, baina %3$s bakarrik dago erabilgarri.</string>
     <string name="insufficient_storage_hint">Egin %1$s-ko lekua eta saiatu berriz.</string>
-    <string name="title_install_favourites">Gogokoak instalatu?</string>
-    <string name="install_favourites_summary">Honek %1$d aplikazio deskargatu eta instalatuko ditu.</string>
     <string name="install_favourites_warning">Baliteke aplikazio bakoitzerako instalazio-eskaera bat ikustea.</string>
     <string name="pref_ui_dynamic_color">Kolore dinamikoak</string>
     <string name="pref_ui_dynamic_color_desc">Erabili horma-paperaren koloreak. Desaktibatu Auroraren marka-paleta erabiltzeko.</string>
@@ -607,7 +509,10 @@
     <string name="manual_download_select_version">Hautatu bertsio bat</string>
     <string name="manual_download_no_versions">Ez da bertsio ezagunik aurkitu</string>
     <string name="manual_download_availability_warning">Baliteke bertsio batzuk deskargatzeko erabilgarri ez egotea edo zure gailuarekin bateragarriak ez izatea.</string>
-    <string name="toast_fav_install_enqueued">%1$d aplikazio instalatzen</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="one">%1$d aplikazio instalatzen</item>
+        <item quantity="other">%1$d aplikazio instalatzen</item>
+    </plurals>
     <string name="toast_fav_install_none">Ez dago instalatzeko ezer</string>
     <string name="toast_fav_install_failed">Ezin izan dira aplikazioaren xehetasunak eskuratu</string>
     <string name="status_awaiting_install">Berrespenaren zain</string>
@@ -648,7 +553,6 @@
     <string name="app_links_owned_open">Ireki ezarpenak</string>
     <string name="review_developer_reply">Garatzailearen erantzuna</string>
     <string name="permission_group_system">Android sistema</string>
-    <string name="permission_group_google">Google</string>
     <string name="permission_group_other">Bestelakoa</string>
     <string name="toast_beta_failed">Ezin izan da beta-programako izen-ematea eguneratu</string>
     <string name="toast_beta_left">Beta programatik irten zara</string>
@@ -656,7 +560,6 @@
     <string name="toast_spoof_import_invalid">Gailu-konfigurazio baliogabea: eremuak falta dira edo gaizki eratuta daude</string>
     <string name="toast_spoof_device_invalid">Gailu-faltsutze aktiboa baliogabea da; balio lehenetsira itzuli da</string>
     <string name="session_rejected">Google Play-k saio hau baztertzen jarraitzen du. VPN bat erabiltzen ari bazara, probatu beste zerbitzari bat eta hasi saioa berriro.</string>
-    <string name="pref_ui_appearance">Itxura</string>
     <string name="authentication_required_update_check">Eguneratzeak egiaztatzeko, Google Play kontu batekin saioa hasita egon behar da; saio anonimoek ezin dituzte oraindik eguneratzeak multzoka egiaztatu.</string>
     <plurals name="updates_skipped_new_permissions">
         <item quantity="one">Baimen berriak eskatzen dituen eguneratze %1$d saltatu da</item>

@@ -7,21 +7,6 @@ package com.aurora.store.data.room
 
 import android.content.Context
 import androidx.room.Room
-import com.aurora.store.data.room.MigrationHelper.MIGRATION_10_11
-import com.aurora.store.data.room.MigrationHelper.MIGRATION_11_12
-import com.aurora.store.data.room.MigrationHelper.MIGRATION_12_13
-import com.aurora.store.data.room.MigrationHelper.MIGRATION_13_14
-import com.aurora.store.data.room.MigrationHelper.MIGRATION_14_15
-import com.aurora.store.data.room.MigrationHelper.MIGRATION_15_16
-import com.aurora.store.data.room.MigrationHelper.MIGRATION_1_2
-import com.aurora.store.data.room.MigrationHelper.MIGRATION_2_3
-import com.aurora.store.data.room.MigrationHelper.MIGRATION_3_4
-import com.aurora.store.data.room.MigrationHelper.MIGRATION_4_5
-import com.aurora.store.data.room.MigrationHelper.MIGRATION_5_6
-import com.aurora.store.data.room.MigrationHelper.MIGRATION_6_7
-import com.aurora.store.data.room.MigrationHelper.MIGRATION_7_8
-import com.aurora.store.data.room.MigrationHelper.MIGRATION_8_9
-import com.aurora.store.data.room.MigrationHelper.MIGRATION_9_10
 import com.aurora.store.data.room.account.AccountConverter
 import com.aurora.store.data.room.account.AccountDao
 import com.aurora.store.data.room.account.AppAccountBindingDao
@@ -43,7 +28,7 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 object RoomModule {
 
-    private const val DATABASE = "aurora_database"
+    const val DATABASE = "aurora_database"
 
     @Singleton
     @Provides
@@ -52,23 +37,10 @@ object RoomModule {
         downloadConverter: DownloadConverter,
         accountConverter: AccountConverter
     ): AuroraDatabase = Room.databaseBuilder(context, AuroraDatabase::class.java, DATABASE)
-        .addMigrations(
-            MIGRATION_1_2,
-            MIGRATION_2_3,
-            MIGRATION_3_4,
-            MIGRATION_4_5,
-            MIGRATION_5_6,
-            MIGRATION_6_7,
-            MIGRATION_7_8,
-            MIGRATION_8_9,
-            MIGRATION_9_10,
-            MIGRATION_10_11,
-            MIGRATION_11_12,
-            MIGRATION_12_13,
-            MIGRATION_13_14,
-            MIGRATION_14_15,
-            MIGRATION_15_16
-        )
+        .addMigrations(*MigrationHelper.ALL_MIGRATIONS)
+        // An older build installed over a newer one (a backup restore, a switch from nightly)
+        // can't read the newer schema: start empty rather than crash on every launch
+        .fallbackToDestructiveMigrationOnDowngrade(dropAllTables = true)
         .addTypeConverter(downloadConverter)
         .addTypeConverter(accountConverter)
         .build()

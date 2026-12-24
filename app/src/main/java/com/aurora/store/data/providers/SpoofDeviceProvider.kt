@@ -7,7 +7,6 @@ package com.aurora.store.data.providers
 
 import android.content.Context
 import android.util.Log
-import com.aurora.extensions.TAG
 import com.aurora.gplayapi.device.DeviceRegistry
 import com.aurora.store.util.PathUtil
 import java.io.BufferedInputStream
@@ -16,6 +15,8 @@ import java.io.FileInputStream
 import java.io.IOException
 import java.util.Properties
 import javax.inject.Singleton
+
+private const val TAG = "SpoofDeviceProvider"
 
 /**
  * Provider class to work with device spoof configs imported by users & shipped by GPlayAPI library

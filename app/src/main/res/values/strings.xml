@@ -7,26 +7,29 @@
   -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="app_name" translatable="false">"Aurora Store"</string>
-    <string name="download_speed_bytes" translatable="false">%1$d B/s</string>
-    <string name="download_speed_kb" translatable="false">%1$s KB/s</string>
-    <string name="download_speed_mb" translatable="false">%1$s MB/s</string>
+    <string name="about_group_community">Support and community</string>
+    <string name="about_group_legal">Legal</string>
+    <string name="about_group_donate">Support the project</string>
+    <string name="about_website_summary" translatable="false">auroraoss.com</string>
+    <string name="about_whats_new_summary">Release notes for each version</string>
+    <string name="about_report_problem">Report a problem</string>
+    <string name="about_report_problem_summary">Tell the developers on GitLab</string>
+    <string name="about_copy_address">Copy address • <xliff:g id="address">%1$s</xliff:g></string>
+    <string name="about_terms_summary">The terms you agree to when you use Google Play</string>
     <string name="about_wiki_title">Wiki</string>
     <string name="about_wiki_summary">Find answers to frequently asked questions (F.A.Q.), troubleshooting steps and more</string>
     <string name="about_bhim">"BHIM - UPI"</string>
     <string name="about_bhim_summary">"Donate via UPI"</string>
     <string name="about_bitcoin_bch">"Bitcoin Cash"</string>
-    <string name="about_bitcoin_bch_summary">"Donate via Bitcoin Cash (BCH)"</string>
     <string name="about_bitcoin_btc">"Bitcoin"</string>
-    <string name="about_bitcoin_btc_summary">"Donate via Bitcoin (BTC)"</string>
     <string name="about_bitcoin_eth">"Ethereum"</string>
-    <string name="about_bitcoin_eth_summary">"Donate via Ethereum (ETH)"</string>
     <string name="about_fdroid">"F-Droid"</string>
     <string name="about_fdroid_summary">"Get the Aurora Store via F-Droid."</string>
     <string name="about_gitlab">"GitLab"</string>
     <string name="about_gitlab_summary">"Get the Aurora Store source code from Aurora OSS on GitLab."</string>
     <string name="about_libera">"Liberapay"</string>
     <string name="about_libera_summary">"Become a patron on Liberapay"</string>
-    <string name="about_paypal">PayPal</string>
+    <string name="about_paypal" translatable="false">PayPal</string>
     <string name="about_paypal_summary">"Donate via PayPal"</string>
     <string name="about_telegram">"Telegram"</string>
     <string name="about_telegram_summary">"Join the Aurora Support group for discussions or suggestions."</string>
@@ -35,17 +38,21 @@
     <string name="account_anonymous">"Anonymous"</string>
     <string name="account_google">"Google"</string>
     <string name="account_login_using">Log in using</string>
-    <string name="account_logout">Log out from Aurora</string>
+    <string name="account_anonymous_summary">Shared account • free apps only</string>
     <string name="account_set_default">Set as default</string>
     <string name="account_default">Default</string>
     <string name="account_remove">Remove</string>
     <string name="account_remove_title">Remove account?</string>
     <string name="account_remove_message">Remove %1$s from Aurora Store?</string>
+    <string name="account_remove_default_message">%1$s is your default account. Removing it restarts Aurora Store and switches to another account.</string>
+    <string name="account_remove_restart">Remove and restart</string>
     <string name="account_remove_last_message">This is your only account. Removing it will log you out, and you won\'t be able to use Aurora Store until you sign in again.</string>
     <string name="account_add">Add account</string>
     <string name="account_add_device">Device accounts</string>
     <string name="account_add_google">Sign in with Google</string>
     <string name="account_add_anonymous">Add anonymous account</string>
+    <string name="account_add_anonymous_exists">You already have an anonymous account. You can only have one.</string>
+    <string name="account_default_explainer">Aurora Store uses the default account to browse and check for updates. To install an app with another account, use the menu on the app\'s page.</string>
     <string name="account_set_default_title">Switch default account?</string>
     <string name="account_set_default_message">Aurora Store will restart to use the new default account.</string>
     <string name="account_switching">Switching account…</string>
@@ -57,66 +64,66 @@
     <string name="account_add_failed">Couldn\'t add that account. Please try again.</string>
     <string name="account_exists">Account already added</string>
     <string name="action_back">"Back"</string>
-    <string name="action_blacklist">"Blacklist"</string>
-    <string name="action_blacklist_add">"Add to blacklist"</string>
+    <string name="action_blacklist_add">"Hide this app"</string>
     <string name="action_buy">"Buy @ %1$s"</string>
     <string name="action_cancel">"Cancel"</string>
     <string name="action_clear">"Clear"</string>
+    <string name="action_reset">Reset</string>
+    <string name="action_discard">Discard</string>
     <string name="action_close">"Close"</string>
-    <string name="action_copy">"Copy"</string>
-    <string name="action_copy_link">"Copy link"</string>
-    <string name="action_disable">"Disable"</string>
+    <string name="action_done">Done</string>
+    <string name="action_save">Save</string>
+    <string name="action_turn_off">Turn off</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_select">Select</string>
+    <string name="action_deselect">Deselect</string>
+    <string name="action_select_all">Select all</string>
+    <string name="action_more_options">More options</string>
+    <string name="action_clear_selection">Clear selection</string>
     <string name="action_export">"Export"</string>
     <string name="action_import">"Import"</string>
-    <string name="action_favourite">"Favourite"</string>
-    <string name="action_unfavourite">Remove from favourites</string>
-    <string name="action_filter">"Filters"</string>
-    <string name="action_filter_all">"All"</string>
-    <string name="action_filter_apply">"Apply"</string>
-    <string name="action_filter_apps_with_ads">"Apps with ads"</string>
-    <string name="action_filter_downloads">"Downloads"</string>
-    <string name="action_filter_gsf_dependent_apps">"GSF dependent"</string>
-    <string name="action_filter_misc">"Misc"</string>
-    <string name="action_filter_paid_apps">"Paid"</string>
+    <string name="action_favourite">Favorite</string>
+    <string name="favorite_added">%1$s added to favorites</string>
+    <string name="favorite_removed">%1$s removed from favorites</string>
+    <string name="favorite_state_on">In favorites</string>
+    <string name="favorite_state_off">Not in favorites</string>
+    <string name="action_unfavourite">Remove from favorites</string>
+    <string name="action_edit_suggestion">Put “%1$s” in the search box</string>
     <string name="action_filter_rating">"Ratings"</string>
     <string name="action_finish">"Finish"</string>
-    <string name="action_get_local_apk">"Save app bundle"</string>
     <string name="action_grant">"Grant"</string>
     <string name="action_granted">"Granted"</string>
-    <string name="action_ignore">"Ignore"</string>
     <string name="action_install">"Install"</string>
     <string name="action_install_all">"Install all"</string>
     <string name="action_install_microG">"Install microG Bundle"</string>
     <string name="action_switch_account">Switch account</string>
-    <string name="action_installations">"Installations"</string>
+    <string name="action_install_other_account">Install with another account</string>
+    <string name="action_update_other_account">Update with another account</string>
+    <string name="account_binding_note">Future updates of this app will also use the account you pick. To undo this, pick the default account.</string>
     <string name="action_installing">"Installing"</string>
     <string name="action_join">"Join"</string>
     <string name="action_later">"Later"</string>
     <string name="action_leave">"Leave"</string>
-    <string name="action_logout">Log out</string>
     <string name="action_next">"Next"</string>
-    <string name="action_ok">"Okay"</string>
     <string name="action_open">"Open"</string>
     <string name="action_pending">"Pending"</string>
     <string name="action_post">"Post"</string>
-    <string name="action_remove_all">"Remove all"</string>
     <string name="action_request_analysis">Request new analysis</string>
     <string name="action_restart">"Restart"</string>
-    <string name="action_resume">"Resume"</string>
     <string name="action_retry">"Retry"</string>
     <string name="action_search">"Search"</string>
-    <string name="action_select_all">"Select all"</string>
     <string name="action_share">"Share"</string>
     <string name="action_uninstall">"Uninstall"</string>
-    <string name="action_uninstall_success">"Successfully uninstalled"</string>
+    <string name="action_uninstall_and_install">Uninstall and install</string>
     <string name="action_free_up_space">Free up space</string>
     <string name="action_home_screen">Add to home screen</string>
     <string name="action_info">"App info"</string>
     <string name="action_update">"Update"</string>
     <string name="action_update_all">"Update all"</string>
     <string name="action_update_anyway">Update anyway</string>
+    <string name="action_install_anyway">Install anyway</string>
     <string name="action_view_on_play">"View on Play Store"</string>
-    <string name="action_whitelist">"Whitelist"</string>
+    <string name="action_whitelist">"Show this app again"</string>
     <string name="details_beta">"Beta program"</string>
     <string name="details_beta_subscribed">"You're a beta tester"</string>
     <string name="details_beta_available">"Join beta program?"</string>
@@ -133,11 +140,12 @@
     <string name="details_dev_profile">"Developer profile"</string>
     <string name="details_dev_website">"Website"</string>
     <string name="details_free">"Free"</string>
+    <string name="details_downloads"><xliff:g id="count">%1$s</xliff:g>+ downloads</string>
+    <string name="details_size_description">Download size: %1$s</string>
     <string name="details_gsf_dependent">"Requires GSF"</string>
     <string name="details_more_about_app">"More about app"</string>
     <string name="details_no_ads">"No ads"</string>
-    <string name="details_no_app_match">"No app match found"</string>
-    <string name="details_no_favourites">"No favourite apps found"</string>
+    <string name="details_no_favourites">No favorite apps found</string>
     <string name="details_no_dependencies">"No dependencies"</string>
     <string name="details_no_permission">"No permissions"</string>
     <string name="details_no_updates">"No updates available"</string>
@@ -149,8 +157,13 @@
     <string name="details_data_safety_share_none">The developer says this app doesn\'t share user data with other companies or organizations.</string>
     <string name="details_data_safety_title">Data safety</string>
     <string name="details_data_safety_subtitle">Data privacy and security practices declared by developer</string>
+    <string name="details_data_safety_unavailable">No information available</string>
+    <string name="details_data_safety_unavailable_desc">The developer hasn\'t declared what data this app collects or shares.</string>
     <string name="details_privacy">"Privacy"</string>
     <string name="details_ratings">"Rating and reviews"</string>
+    <string name="details_reviews_empty">No reviews to show</string>
+    <string name="details_reviews_empty_filter">None of the reviews match this filter. Try another one.</string>
+    <string name="details_reviews_read_all">Read all reviews</string>
     <string name="details_ratings_title_hint">"Review title"</string>
     <string name="details_review_comment_hint">"Describe your experience (optional)"</string>
     <string name="details_review_edit">"Edit your review"</string>
@@ -160,37 +173,61 @@
     <string name="details_your_review">"Your review"</string>
     <string name="details_think_this_app">"What do you think about this app?"</string>
     <string name="download_cancel_all">"Cancel all"</string>
-    <string name="download_canceled">"Cancelled"</string>
+    <plurals name="download_cancel_all_title">
+        <item quantity="one">Cancel %d download?</item>
+        <item quantity="other">Cancel %d downloads?</item>
+    </plurals>
+    <string name="download_cancel_all_confirm">Downloads in progress stop and the rest won\'t start. You can retry each one from this list.</string>
+    <string name="download_keep">Keep downloading</string>
+    <string name="download_cleared">%1$s removed from downloads</string>
+    <string name="download_group_waiting">Waiting to install</string>
+    <string name="download_canceled">Canceled</string>
     <string name="download_clear_finished">Clear finished</string>
+    <plurals name="download_clear_finished_title">
+        <item quantity="one">Clear %d finished download?</item>
+        <item quantity="other">Clear %d finished downloads?</item>
+    </plurals>
+    <string name="download_clear_finished_confirm">Finished, failed and canceled downloads are removed from the list, and their files are deleted.</string>
     <string name="download_completed">"Download completed"</string>
     <string name="download_eta_calculating">"Calculating"</string>
     <string name="download_eta_hrs">%1$dh %2$dm %3$ds left</string>
     <string name="download_eta_min">%1$dm %2$ds left</string>
     <string name="download_eta_sec">%1$ds left</string>
     <string name="download_failed">"Download failed"</string>
+    <string name="details_download_canceled">Download canceled</string>
     <string name="download_version_unavailable">Version %1$d isn\'t available for this device</string>
     <string name="download_failed_storage">Not enough storage space to download this app</string>
     <string name="download_signing_key_rotated">Sign in with a Google account to update this app: its signing key has changed, and anonymous downloads can\'t handle that</string>
     <string name="download_force_clear_all">"Force clear all"</string>
-    <string name="download_metadata">"Getting metadata"</string>
+    <plurals name="download_force_clear_all_title">
+        <item quantity="one">Clear %d download?</item>
+        <item quantity="other">Clear all %d downloads?</item>
+    </plurals>
+    <string name="download_force_clear_all_confirm">Downloads in progress stop, and every downloaded file is deleted. Installed apps aren\'t affected.</string>
     <string name="download_none">"No downloads"</string>
-    <string name="download_pause_all">"Pause all"</string>
-    <string name="download_paused">"Paused • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g>"</string>
+    <string name="download_none_desc">Apps you download appear here.</string>
     <string name="download_progress">"Downloading • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g>"</string>
     <string name="download_queued">"Queued"</string>
-    <string name="download_resume_all">"Resume all"</string>
-    <string name="download_speed_estimating">"Estimating"</string>
     <string name="exodus_no_tracker">"Contains no known trackers"</string>
     <string name="exodus_tracker_desc">This version of the app may still contain more trackers not present yet in the Exodus Privacy\'s database.</string>
     <string name="exodus_powered">"Powered by Exodus Privacy"</string>
     <string name="exodus_progress">"Checking for trackers…"</string>
-    <string name="exodus_substring">known trackers(s) found in</string>
-    <string name="exodus_report_trackers"><xliff:g id="number_of_trackers">%1$d</xliff:g> known trackers(s) found in <xliff:g id="app_version_name">%2$s</xliff:g></string>
+    <string name="exodus_no_report">Exodus Privacy has no report for this app yet</string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="one"><xliff:g id="number_of_trackers">%1$d</xliff:g> known tracker found in <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="number_of_trackers">%1$d</xliff:g> known trackers found in <xliff:g id="app_version_name">%2$s</xliff:g></item>
+    </plurals>
     <string name="exodus_view_report">"View report"</string>
     <string name="exodus_report_history">Version history</string>
-    <string name="exodus_history_version">%1$s (%2$s)</string>
-    <string name="exodus_history_subtitle">%1$s • %2$d trackers</string>
+    <string name="exodus_history_version" translatable="false">%1$s (%2$s)</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="one">%1$s • %2$d tracker</item>
+        <item quantity="other">%1$s • %2$d trackers</item>
+    </plurals>
     <string name="exodus_latest">Latest</string>
+    <string name="exodus_latest_trackers">Trackers in %1$s</string>
+    <string name="exodus_show_details">Show details</string>
+    <string name="exodus_hide_details">Hide details</string>
     <string name="filter_review_all">"All"</string>
     <string name="filter_latest">"Latest"</string>
     <string name="filter_review_critical">"Critical"</string>
@@ -201,16 +238,49 @@
     <string name="filter_review_three">"Three"</string>
     <string name="filter_review_two">"Two"</string>
     <string name="installer_am_unavailable">Install App Manager or change the installer.</string>
-    <string name="installer_root_unavailable">No root access. Grant it or change the installer.</string>
-    <string name="installer_shizuku_unavailable">Shizuku is not installed or set up properly.</string>
-    <string name="installer_dhizuku_unavailable">Dhizuku is not installed or set up properly.</string>
+    <string name="installer_root_unavailable">Aurora Store doesn\'t have root access. Allow it in your root manager, then try again.</string>
+    <string name="installer_shizuku_unavailable">Shizuku isn\'t running, or Aurora Store doesn\'t have permission. Open Shizuku, start it, then try again.</string>
+    <string name="installer_dhizuku_unavailable">Dhizuku isn\'t installed or isn\'t set up as device owner. Set it up in Dhizuku, then try again.</string>
     <string name="installer_dhizuku_outdated">Dhizuku is too old. Update Dhizuku to version 2.9 or newer.</string>
     <string name="installer_fallback_session">Chosen installer is unavailable, using the default installer instead.</string>
+    <string name="installer_intro">Choose how Aurora Store installs apps. The session installer works for most people.</string>
+    <string name="installer_group_recommended">Recommended</string>
+    <string name="installer_group_legacy">Legacy</string>
+    <string name="installer_not_set_up">Not set up</string>
+    <string name="installer_change">Change installer</string>
+    <string name="installer_microg_unavailable">Install the microG Companion app, or choose another installer.</string>
     <!-- Installer description, then the app providing it, e.g. "… · Served by Shevery" -->
     <string name="installer_provider">%1$s · Served by %2$s</string>
 
     <!-- Security -->
-    <string name="title_security">Security</string>
+    <string name="title_privacy_security">Privacy and security</string>
+    <string name="title_accounts_sign_in">Accounts and sign-in</string>
+    <string name="pref_accounts_summary">Switch, add or remove the accounts Aurora Store signs in with</string>
+    <string name="pref_group_which_apps">Which apps to update</string>
+    <string name="pref_group_before_updating">Before updating</string>
+    <string name="pref_group_after_installing">After installing</string>
+    <string name="pref_group_your_data">Your data</string>
+    <!-- Two facts on one line, e.g. "Install automatically • Every 3 hours", or an app's average rating and its review count -->
+    <string name="pref_summary_joined"><xliff:g id="first">%1$s</xliff:g> • <xliff:g id="second">%2$s</xliff:g></string>
+    <string name="pref_notifications_off_summary">Off for Aurora Store</string>
+    <!-- The first two languages, then how many more, e.g. "English, Hindi +1" -->
+    <string name="pref_language_summary_more"><xliff:g id="languages">%1$s</xliff:g> +<xliff:g id="count">%2$d</xliff:g></string>
+    <string name="pref_accounts_summary_anonymous">Anonymous account</string>
+    <string name="pref_accounts_summary_google">Google account</string>
+    <string name="pref_privacy_summary_lock">App lock is on</string>
+    <string name="pref_privacy_summary_proxy">Proxy is on</string>
+    <!-- %1$s is the device Google Play is shown, e.g. Google Pixel 9a -->
+    <string name="pref_compatibility_summary_device">Shown to Google Play as <xliff:g id="device">%1$s</xliff:g></string>
+    <plurals name="pref_permissions_summary_required">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> required permission missing</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> required permissions missing</item>
+    </plurals>
+    <plurals name="pref_permissions_summary_optional">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> optional permission not allowed</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> optional permissions not allowed</item>
+    </plurals>
+    <string name="pref_permissions_summary_all">All permissions allowed</string>
+    <string name="pref_device_profile_summary">Google Play decides which apps to offer based on your device. Choose another device to see the apps it gets.</string>
     <string name="app_lock_title">App lock</string>
     <string name="app_lock_summary">Require biometric or screen-lock authentication to open Aurora Store.</string>
     <string name="app_lock_no_credential">Set up a screen lock (PIN, pattern, password or biometric) on your device first.</string>
@@ -218,43 +288,57 @@
     <string name="app_lock_unlock">Unlock</string>
     <string name="app_lock_prompt_title">Unlock Aurora Store</string>
     <string name="app_lock_prompt_subtitle">Enter phone screen lock pattern, PIN, password or fingerprint</string>
+    <string name="app_lock_no_screen_lock_message">This device no longer has a screen lock, so Aurora Store cannot confirm it is you. Set one up to keep using app lock, or turn app lock off.</string>
+    <string name="app_lock_set_screen_lock">Set up screen lock</string>
+    <string name="app_lock_turn_off">Turn off app lock</string>
+    <string name="app_lock_timeout_title">Lock after</string>
+    <string name="app_lock_timeout_immediately">Immediately</string>
+    <plurals name="app_lock_timeout_seconds">
+        <item quantity="one">%d second in the background</item>
+        <item quantity="other">%d seconds in the background</item>
+    </plurals>
+    <plurals name="app_lock_timeout_minutes">
+        <item quantity="one">%d minute in the background</item>
+        <item quantity="other">%d minutes in the background</item>
+    </plurals>
     <string name="confirm_deeplink_title">Confirm external links</string>
     <string name="confirm_deeplink_summary">Ask before opening an app listing from a link, preventing ads from launching Aurora Store without your consent.</string>
+    <string name="privacy_reports_title">Privacy reports</string>
+    <string name="privacy_reports_summary">Shows the trackers found in each app (from Exodus Privacy) and how well apps work without Google Play services (from Plexus). While this is on, opening an app\'s page sends its package name to Aurora\'s server and to Plexus.</string>
+    <string name="privacy_reports_off">Privacy reports are off in Settings</string>
     <string name="confirm_deeplink_sheet_title">Continue to Aurora Store?</string>
     <string name="confirm_deeplink_sheet_message">An external app wants to open Aurora Store</string>
     <string name="confirm_deeplink_sheet_source">Opened from %1$s</string>
+    <string name="confirm_deeplink_developer">Developer page: %1$s</string>
     <string name="installer_service_available">"Aurora Services is available and ready to install."</string>
     <string name="installer_service_unavailable">Install Aurora Services 1.0.9 or above, or change the installer.</string>
     <string name="installer_service_misconfigured">Set up Aurora Services and grant all permissions first.</string>
-    <string name="installer_microg_misconfigured">MicroG installer failed to install app, likely due to misconfiguration.</string>
-    <string name="installer_status_failure">"Installer failed"</string>
-    <string name="installer_status_aborted">"Installation cancelled"</string>
-    <string name="installer_status_failure_blocked">"Installation was blocked"</string>
-    <string name="installer_status_failure_session">"Could not create session"</string>
-    <string name="installer_status_failure_conflict">"Conflicting package exists"</string>
-    <string name="installer_status_failure_incompatible">"Incompatible app"</string>
-    <string name="installer_status_failure_invalid">"Invalid or corrupted APK"</string>
-    <string name="installer_status_failure_storage">"Insufficient memory space"</string>
+    <string name="installer_service_disconnected">Aurora Services stopped during the install.</string>
+    <string name="installer_service_timeout">Aurora Services did not answer. Try again, or change the installer.</string>
+    <string name="installer_microg_misconfigured">microG couldn\'t install the app. Allow app installs in microG\'s Play Store services settings, then try again.</string>
+    <string name="installer_status_failure">Couldn\'t install the app</string>
+    <string name="install_error_title">Couldn\'t install</string>
+    <string name="installer_status_aborted">Installation canceled</string>
+    <string name="installer_status_failure_blocked">Android blocked the install</string>
+    <string name="installer_status_failure_session">Couldn\'t start the install. Try again, or choose another installer in Settings.</string>
+    <string name="installer_status_failure_conflict">A version signed with a different key is already installed. Uninstall it first.</string>
+    <string name="installer_status_failure_older">An older version can\'t be installed over the newer one</string>
+    <string name="installer_status_failure_incompatible">This app isn\'t compatible with this device</string>
+    <string name="installer_status_failure_invalid">The downloaded files are damaged. Download the app again.</string>
+    <string name="installer_status_failure_storage">Not enough storage space. Free up space and try again.</string>
     <string name="installer_status_success">"Successfully installed"</string>
     <string name="menu_disclaimer">"Disclaimer"</string>
     <string name="menu_license">"License"</string>
     <string name="menu_terms">"Terms of service"</string>
-    <string name="device_miui_title">"MIUI detected!"</string>
-    <string name="device_miui_subtitle">"Session installer can not install apps due to MIUI Optimizations."</string>
     <string name="device_miui_description">"Please, disable MIUI optimizations to allow installations, otherwise you can choose Root or Services installer."</string>
-    <string name="device_miui_extra">"Optionally you can choose Native installer, but then you can not install bundled (split) APKs, so choice is yours."</string>
-    <string name="dialog_title_self_update">"New update available"</string>
-    <string name="dialog_desc_native_split">"You can not install bundled (split) apps via Native Installer. Change your installer to Session, Services or Root."</string>
     <string name="notification_channel_alerts">Errors &amp; alerts</string>
     <string name="notification_group_activity">Downloads &amp; updates</string>
     <string name="notification_group_alerts">Alerts</string>
     <string name="notification_channel_export">App export notification</string>
     <string name="notification_channel_install">Install notification</string>
     <string name="notification_channel_downloads">Downloads notification</string>
-    <string name="pref_common_extra">"Extras"</string>
-    <string name="pref_filter_fdroid_summary">"Don't check updates for apps installed from F-Droid"</string>
-    <string name="pref_filter_fdroid_title">"Filter F-Droid apps"</string>
     <string name="pref_install_delete_summary">Downloaded APKs will be deleted immediately after installation</string>
+    <string name="pref_install_delete_summary_off">Downloaded files are kept after installing</string>
     <string name="pref_install_delete_title">"Delete APK post-install"</string>
     <string name="pref_install_mode_am">AM installer</string>
     <string name="pref_install_mode_shizuku">Shizuku installer</string>
@@ -264,16 +348,19 @@
     <string name="pref_install_mode_services">"Aurora Services (Deprecated)"</string>
     <string name="pref_install_mode_session">"Session installer"</string>
     <string name="pref_install_mode_microg">"MicroG installer"</string>
-    <string name="pref_install_mode_title">"Installation method"</string>
     <string name="pref_vending_version_title">Google Play version</string>
+    <string name="pref_reset_all">Reset all settings</string>
+    <string name="pref_reset_all_message">Every setting goes back to how it was when you installed Aurora Store, including language, device spoof, proxy and app lock. Your accounts, favorites and hidden apps stay. Aurora Store then restarts.</string>
     <string name="pref_vending_version_device">Default (from device config)</string>
     <string name="pref_network_title">"Networking"</string>
+    <string name="pref_vending_version_named">Google Play <xliff:g id="version">%1$s</xliff:g></string>
+    <string name="pref_vending_version_default_desc">The version your spoofed device reports. Leave it on Default unless an app needs a specific version.</string>
     <string name="pref_network_proxy_url">"Proxy URL"</string>
-    <string name="pref_network_proxy_url_message">Enter a valid proxy URL to pass all data through the proxy.</string>
+    <string name="pref_network_proxy_url_message">Enter an http:// or socks5:// proxy URL to send the app\'s traffic through it. Google\'s sign-in page does not use the proxy. Aurora Store restarts to apply a change.</string>
+    <string name="pref_network_proxy_off">Off</string>
     <string name="pref_ui_title">"Customization"</string>
     <string name="pref_ui_no_for_you">"For you pages"</string>
     <string name="pref_ui_no_for_you_desc">"Display For you pages on home screen"</string>
-    <string name="pref_ui_similar_apps">"Similar and related apps"</string>
     <string name="pref_updates_incompatible">"Show updates that may fail"</string>
     <string name="pref_updates_incompatible_desc">"Display updates for incompatible or disabled apps that may fail to install."</string>
     <string name="pref_updates_warn_trackers">"Warn about new trackers in app updates"</string>
@@ -282,36 +369,40 @@
     <string name="pref_updates_warn_permissions_desc">"Show a warning before updating when the new version requests permissions that were not in the installed version"</string>
     <string name="pref_self_update">"Self-update"</string>
     <string name="pref_self_update_desc">"Offer new Aurora Store builds in the Updates tab."</string>
-    <string name="pref_aurora_only">"Filter apps from other sources."</string>
-    <string name="pref_aurora_only_desc">"Do not check for updates for apps installed from sources outside Aurora Store"</string>
     <string name="pref_source_filters_title">"Filter apps from other sources"</string>
     <string name="pref_source_filters_desc_all">"Skip every app not installed by Aurora Store"</string>
     <string name="pref_source_filters_desc_none">"No installers excluded"</string>
-    <string name="pref_source_filters_desc_count">"%1$d installer(s) excluded"</string>
-    <string name="source_filters_all">"Filter all other installers"</string>
+    <string name="pref_source_filters_desc_fdroid">Apps from F-Droid are skipped</string>
+    <plurals name="pref_source_filters_desc_fdroid_count">
+        <item quantity="one">"Apps from F-Droid and %1$d other installer are skipped"</item>
+        <item quantity="other">"Apps from F-Droid and %1$d other installers are skipped"</item>
+    </plurals>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="one">"Apps from %1$d installer are skipped"</item>
+        <item quantity="other">"Apps from %1$d installers are skipped"</item>
+    </plurals>
+    <string name="source_filters_from_header">Update apps installed by</string>
+    <string name="source_filters_any">Any source</string>
+    <string name="source_filters_any_desc">Except the installers you skip below</string>
+    <string name="source_filters_aurora_only">Aurora Store only</string>
+    <string name="source_filters_aurora_only_desc">Apps installed by another store or by hand aren\'t checked</string>
     <string name="source_filters_installers_header">"Specific installers"</string>
-    <string name="source_filters_installers_empty">"No installers added yet"</string>
+    <string name="source_filters_fdroid_desc">Installed by F-Droid or signed with its key</string>
+    <string name="source_filters_pick_title">Skip an installer</string>
+    <string name="source_filters_pick_empty">No other installers on this device</string>
+    <string name="source_filters_pick_manual">Type a package name</string>
     <string name="source_filters_add">"Add installer"</string>
     <string name="source_filters_add_dialog_hint">"Enter package name"</string>
     <string name="source_filters_remove">"Remove installer"</string>
-    <string name="purchase_failed">"Download failed"</string>
-    <string name="purchase_invalid">"App not purchased"</string>
-    <string name="purchase_unsupported">"App not supported"</string>
-    <string name="purchase_not_found">"App not found"</string>
+    <string name="source_filters_installers_overridden">Not used while only apps installed by Aurora Store are checked</string>
+    <string name="source_filters_add_invalid">"Enter a package name, such as org.fdroid.fdroid"</string>
+    <string name="source_filters_add_duplicate">"This installer is already in the list"</string>
     <string name="purchase_no_file">"Could not get files"</string>
-    <string name="purchase_session_expired">"Session expired, re-login to obtain new session."</string>
-    <string name="session_enjoy">"Log in and enjoy."</string>
     <string name="session_good">"All good."</string>
     <string name="session_init">"Getting things ready…"</string>
     <string name="session_login">"Please log in to your Google Play account"</string>
-    <string name="session_login_failed_google">"Could not log in via Google"</string>
-    <string name="session_scrapped">"Last session scrapped"</string>
     <string name="session_verifying">"Verifying session"</string>
-    <string name="session_verifying_google">"Verifying Google session"</string>
-    <string name="spoof_apply">"Make sure you re-login to apply the spoof"</string>
-    <string name="insecure_anonymous_apply">"Make sure you re-login and restart app to apply changes."</string>
     <string name="tab_categories">"Categories"</string>
-    <string name="tab_editor_choice">"Editor's choice"</string>
     <string name="tab_for_you">"For you"</string>
     <string name="tab_top_charts">"Top charts"</string>
     <string name="tab_top_free">"Top free"</string>
@@ -320,38 +411,89 @@
     <string name="tab_trending">"Trending"</string>
     <string name="tracker_warning_title">New trackers detected</string>
     <string name="tracker_warning_desc">This update adds trackers that weren\'t in the installed version:</string>
+    <string name="asset_pack_warning_title">Some files will be missing</string>
+    <string name="asset_pack_warning_desc">%1$s needs asset packs, extra files that only the Play Store can deliver after the app is installed. Aurora Store can\'t download them, so the app will ask for Google Play or not work fully.</string>
+    <string name="details_not_on_play">Google Play has no page for this app</string>
+    <string name="details_not_on_play_desc">It may have been removed, or not be offered in this account\'s country.</string>
+    <string name="details_not_in_country">Not offered in this account\'s country</string>
+    <plurals name="details_available_countries">
+        <item quantity="one">Available in %1$d country</item>
+        <item quantity="other">Available in %1$d countries</item>
+    </plurals>
+    <string name="no_version_offered">Google Play offers no version for this device. If every app says this, Google Play may not accept this device\'s details. Try another device in the Spoof manager.</string>
     <string name="permission_warning_title">New permissions requested</string>
     <string name="permission_warning_desc">This update requests permissions the installed version doesn\'t have:</string>
     <plurals name="updates_skipped_new_permissions">
         <item quantity="one">Skipped %1$d update that requests new permissions</item>
         <item quantity="other">Skipped %1$d updates that request new permissions</item>
     </plurals>
+    <plurals name="updates_skipped_new_trackers">
+        <item quantity="one">Skipped %1$d update that adds trackers</item>
+        <item quantity="other">Skipped %1$d updates that add trackers</item>
+    </plurals>
+    <string name="updates_total_size">About <xliff:g id="size">%1$s</xliff:g> to download</string>
+    <string name="updates_new_permissions_badge">New permissions</string>
+    <string name="updates_metered_title">Update on a metered connection?</string>
+    <plurals name="updates_metered_message">
+        <item quantity="one">You\'re on a metered connection, such as mobile data. Updating %1$d app downloads about %2$s.</item>
+        <item quantity="other">You\'re on a metered connection, such as mobile data. Updating %1$d apps downloads about %2$s.</item>
+    </plurals>
+    <plurals name="updates_trackers_title">
+        <item quantity="one">%1$d update adds trackers</item>
+        <item quantity="other">%1$d updates add trackers</item>
+    </plurals>
+    <string name="updates_trackers_desc">Exodus Privacy lists trackers in these updates that the installed versions don\'t have:</string>
+    <plurals name="updates_trackers_row">
+        <item quantity="one">%1$s: %2$d new tracker</item>
+        <item quantity="other">%1$s: %2$d new trackers</item>
+    </plurals>
+    <string name="action_skip_these">Skip these</string>
+    <plurals name="updates_skipped_refused">
+        <item quantity="one">Skipped %1$d update that Google Play already refused</item>
+        <item quantity="other">Skipped %1$d updates that Google Play already refused</item>
+    </plurals>
+    <!-- %1$s is one of the update_refused_* reasons. “Update all” is the button of that name (action_update_all) -->
+    <string name="update_refused">Google Play refused this version: %1$s. “Update all” will skip it.</string>
+    <string name="update_refused_not_available">not available to this account</string>
+    <string name="update_refused_country">not offered in this account\'s country</string>
+    <string name="update_refused_incompatible">not compatible with this device</string>
+    <string name="update_refused_removed">removed from Google Play</string>
+    <string name="update_refused_needs_account">needs a signed-in Google account</string>
     <string name="title_about">About</string>
     <string name="title_account_manager">"Accounts"</string>
     <string name="title_apps">"Apps"</string>
-    <string name="title_app_settings">"App settings"</string>
     <string name="title_apps_games">"My apps &amp; games"</string>
-    <string name="title_apps_library">"Apps in library"</string>
-    <string name="title_blacklist_manager">"Blacklist manager"</string>
-    <string name="title_favourites_manager">"Favourite apps"</string>
+    <string name="title_blacklist_manager">"Hidden apps"</string>
+    <string name="title_favourites_manager">Favorite apps</string>
     <string name="title_device">"Device"</string>
     <string name="title_download_manager">"Downloads"</string>
-    <string name="title_download_playstore">"Play Store"</string>
     <string name="title_games">"Games"</string>
     <string name="title_installation">"Installation"</string>
     <string name="title_installed">"Installed"</string>
-    <string name="title_installer">"App installer"</string>
+    <!-- On a list row, beside an installed app that has an update waiting -->
+    <string name="app_marker_update">"Update available"</string>
     <string name="insufficient_storage_title">Not enough space</string>
     <string name="insufficient_storage_desc">%1$s needs %2$s, but only %3$s is available.</string>
     <string name="insufficient_storage_hint">Free up %1$s and try again.</string>
-    <string name="title_install_favourites">"Install favourites?"</string>
-    <string name="install_favourites_summary">"This will download and install %1$d apps."</string>
+    <plurals name="install_favourites_title">
+        <item quantity="one">Install %d app?</item>
+        <item quantity="other">Install %d apps?</item>
+    </plurals>
+    <plurals name="install_favourites_needed">
+        <item quantity="one">%1$d of your %2$d favorites isn\'t installed yet.</item>
+        <item quantity="other">%1$d of your %2$d favorites aren\'t installed yet.</item>
+    </plurals>
+    <string name="install_favourites_size">%1$s to download.</string>
     <string name="install_favourites_warning">"You may see a separate installation prompt for each app."</string>
-    <string name="title_library">"Library"</string>
     <string name="title_no_network">"No network"</string>
-    <string name="title_purchase_history">"Purchase history"</string>
     <string name="title_settings">"Settings"</string>
     <string name="title_notifications">"Notifications"</string>
+    <string name="notification_channel_downloads_desc">Shows progress while apps download</string>
+    <string name="notification_channel_install_desc">Tells you when an app has installed or updated</string>
+    <string name="notification_channel_updates_desc">Tells you when updates are ready</string>
+    <string name="notification_channel_export_desc">Shows progress and the result when you export an app</string>
+    <string name="notification_channel_alerts_desc">Tells you about failed downloads and installs, and anything that needs you, such as signing in again</string>
+    <string name="install_permission_needed">Allow Aurora Store to install apps first</string>
     <string name="pref_notification_progress">Show download progress</string>
     <string name="pref_notification_progress_desc">Show detailed progress while downloading and updating apps. When off, a single quiet notification keeps downloads running in the background.</string>
     <string name="pref_notification_categories">Categories</string>
@@ -359,25 +501,17 @@
     <string name="pref_notification_disabled">Notifications are turned off</string>
     <string name="pref_notification_disabled_desc">Tap to enable notifications for Aurora Store</string>
     <string name="title_spoof_manager">"Spoof manager"</string>
-    <string name="title_search_suggestion">"Search suggestion"</string>
-    <string name="title_search_results">"Search results"</string>
     <string name="title_updates">"Updates"</string>
     <string name="title_advanced">"Advanced"</string>
     <string name="title_manual_download">"Manual download"</string>
     <string name="toast_anonymous_restriction">"Not available on anonymous accounts"</string>
-    <string name="toast_apk_blacklisted">"Blacklisted"</string>
-    <string name="toast_apk_whitelisted">"Whitelisted"</string>
     <string name="toast_app_unavailable">"App not available for your device"</string>
     <string name="toast_clipboard_copied">"Copied to clipboard"</string>
-    <string name="toast_developer_setting_failed">Turn on developer settings from the device settings to open them.</string>
-    <string name="toast_permission_granted">"Permission granted"</string>
-    <string name="toast_spoof_applied">Device spoof applied.</string>
-    <string name="toast_purchase_blocked">"App purchases not available on anonymous accounts."</string>
-    <string name="toast_manual_unavailable">"The version code you are requesting is unavailable."</string>
-    <string name="toast_manual_available">"Congrats, requested version code is available, downloading now."</string>
-    <string name="toast_page_unavailable">Browse page unavailable</string>
+    <string name="toast_no_settings_page">This device doesn\'t have this settings page</string>
+    <string name="dispenser_restore_default">Restore default dispenser</string>
     <string name="toast_rated_success">Rated, it may take a while to show</string>
     <string name="toast_rated_failed">Could not submit rating</string>
+    <string name="toast_review_delete_failed">Could not delete your review</string>
     <string name="permission_new">New</string>
     <plurals name="installed_selected">
         <item quantity="one">%1$d selected</item>
@@ -389,6 +523,8 @@
     <string name="language_secondary">Extra language files</string>
     <string name="language_add">Add a language</string>
     <string name="language_remove">Remove language</string>
+    <string name="language_use_system">Use system language</string>
+    <string name="language_use_system_desc">Same as your device: <xliff:g id="language">%1$s</xliff:g></string>
     <string name="language_search_hint">Search language or region</string>
     <string name="language_no_results">No matching language or region found</string>
     <string name="details_play_listing">On Google Play</string>
@@ -399,25 +535,37 @@
     <string name="app_links_owned_open">Open settings</string>
     <string name="review_developer_reply">Response from the developer</string>
     <string name="permission_group_system">Android system</string>
-    <string name="permission_group_google">Google</string>
+    <string name="permission_group_google" translatable="false">Google</string>
     <string name="permission_group_other">Other</string>
+    <string name="permission_group_unknown">Not defined on this device</string>
+    <string name="permission_group_sensitive">Needs your approval</string>
+    <string name="permission_sensitive_title">Sensitive: %1$s</string>
+    <plurals name="permission_sensitive_count">
+        <item quantity="one">%1$d of %2$d permissions needs your approval before the app can use it.</item>
+        <item quantity="other">%1$d of %2$d permissions need your approval before the app can use them.</item>
+    </plurals>
+    <string name="permission_sensitive_none">No sensitive permissions</string>
+    <string name="permission_sensitive_none_desc">Android won\'t ask you about any of these while the app runs.</string>
+    <string name="permission_unknown_desc">Nothing installed on this device defines this permission, so Android has no description for it. Apps often define their own.</string>
     <string name="toast_beta_failed">Could not update beta enrollment</string>
     <string name="toast_beta_left">You left the beta program</string>
-    <string name="toast_aas_token_failed">Could not generate AAS Token</string>
+    <string name="toast_aas_token_failed">Couldn\'t finish signing in with Google. Try again.</string>
+    <string name="webview_unavailable">Signing in with Google needs Android System WebView, which this device doesn\'t have</string>
+    <string name="google_login_signing_in">Signing in…</string>
+    <string name="google_login_load_failed">Couldn\'t load Google\'s sign-in page. Check your connection, then try again.</string>
     <string name="google_login_timeout">Google didn\'t respond in time. Please sign in again.</string>
     <string name="toast_export_success">Device config exported</string>
     <string name="toast_export_failed">Could not export device config</string>
     <string name="toast_import_success">Device config imported</string>
+    <string name="toast_spoof_imported">Imported <xliff:g id="device">%1$s</xliff:g></string>
+    <string name="spoof_menu_import">Import a device config</string>
+    <string name="spoof_menu_export">Export your device\'s real config</string>
     <string name="toast_import_failed">"Could not import device config"</string>
     <string name="toast_spoof_import_invalid">"Invalid device config, missing or malformed fields"</string>
     <string name="toast_spoof_device_invalid">"Active device spoof is invalid, reverted to default"</string>
-    <string name="toast_proxy_invalid">"Invalid proxy URL, check format!"</string>
-    <string name="toast_proxy_success">"Proxy set successfully"</string>
-    <string name="toast_proxy_failed">"Failed to set proxy"</string>
+    <string name="toast_proxy_invalid">Use scheme://host:port, such as socks5://127.0.0.1:9050</string>
     <string name="app_updater_service_notif_title">Background app download</string>
     <string name="app_updater_service_notif_text">Enables background app download</string>
-    <string name="update_available">update available</string>
-    <string name="updates_available">updates available</string>
     <string name="updates_self_header">Self-update</string>
     <string name="updates_self_desc">A newer build of Aurora Store is available</string>
     <string name="updates_incompatible_header">Incompatible updates</string>
@@ -425,36 +573,78 @@
     <string name="updates_approval_header">Updates requiring approval</string>
     <string name="updates_approval_desc">These apps were not installed by Aurora. Updating them prompts to transfer app update ownership.</string>
     <string name="updates_app_details">Details</string>
+    <string name="updates_more_options">More options for %1$s</string>
     <string name="updates_ignored_header">Ignored</string>
     <string name="updates_ignored_desc">These updates are hidden until you unignore them</string>
+    <string name="updates_last_checked">Last checked <xliff:g id="time" example="3 hours ago">%1$s</xliff:g></string>
+    <string name="updates_checked_just_now">Last checked just now</string>
+    <string name="updates_not_checked">Not checked yet</string>
+    <string name="updates_notice_failed_title">Couldn\'t check for updates</string>
+    <string name="updates_notice_failed_desc">Check your connection, then try again.</string>
+    <string name="updates_notice_account_title">Update checks need a Google account</string>
+    <string name="updates_notice_account_desc">Sign in with Google to check for updates.</string>
+    <string name="updates_notice_off_title">Automatic update checks are off</string>
+    <string name="updates_notice_off_desc">Aurora Store checks only when you ask.</string>
+    <string name="splash_other_account">Use a different account</string>
+    <string name="splash_google_desc">Your own Google account: apps you bought, reviews and beta programs. Aurora Store never stores your password.</string>
+    <string name="splash_anonymous_desc">No account needed. A shared account gets you free apps; you can\'t buy apps, write reviews or join beta programs.</string>
     <string name="action_ignore_all">Ignore all updates</string>
     <string name="action_ignore_version">Skip version <xliff:g id="version_name">%1$s</xliff:g></string>
     <string name="action_unignore">Unignore</string>
-    <string name="error">An error occurred!</string>
+    <string name="update_sheet_stop_header">Don\'t want this update?</string>
+    <string name="action_ignore_version_desc">You\'ll be offered the next version when it comes out</string>
+    <string name="action_ignore_all_desc">It stays in Updates, under Ignored, without update prompts</string>
+    <string name="action_hide_desc">Leaves it out of Updates and My apps &amp; games. Find it again in More → Hidden apps.</string>
+    <string name="ignored_version_snackbar">Version <xliff:g id="version_name">%2$s</xliff:g> of <xliff:g id="app_name">%1$s</xliff:g> skipped</string>
+    <string name="ignored_all_snackbar">Updates for <xliff:g id="app_name">%1$s</xliff:g> ignored</string>
+    <string name="error">Something went wrong</string>
+    <string name="error_connection">Couldn\'t connect</string>
+    <string name="error_connection_desc">Check your internet connection and try again.</string>
+    <string name="paging_load_more_failed">Couldn\'t load more</string>
     <string name="menu">Menu</string>
-    <string name="expand">Expand</string>
-    <string name="spoof_property"><xliff:g id="manufacturer">%1$s</xliff:g> • API <xliff:g id="api">%2$s</xliff:g></string>
+    <string name="spoof_property" translatable="false"><xliff:g id="manufacturer">%1$s</xliff:g> • API <xliff:g id="api">%2$s</xliff:g></string>
     <string name="item_required">Required</string>
     <string name="item_optional">Optional</string>
-    <string name="permissions_denied">Required permissions were denied. Please grant them in order to continue the action</string>
+    <string name="permissions_denied">Permission not granted</string>
+    <string name="permission_blocked_title">Allow it in settings</string>
+    <string name="permission_blocked_desc">Android won\'t ask for this permission again. You can still allow it in Aurora Store\'s settings.</string>
     <string name="search_hint">Search for apps &amp; games</string>
+    <string name="search_empty_hint">Search by app name, developer or package name</string>
+    <!-- The only row under the field when nothing is suggested for what was typed; %1$s is the typed text -->
+    <string name="search_for">Search for “<xliff:g id="query">%1$s</xliff:g>”</string>
+    <string name="search_recent_title">Recent searches</string>
+    <!-- Removes one past search from the list; %1$s is what was searched -->
+    <!-- A rating filter step and a chip set to it; %1$s is the lowest rating, e.g. 4.5 -->
+    <string name="search_filter_min_rating"><xliff:g id="rating">%1$s</xliff:g>+ ★</string>
+    <!-- Clears one filter; %1$s is the filter's name, e.g. Ratings -->
+    <string name="search_filter_clear">Clear <xliff:g id="filter">%1$s</xliff:g> filter</string>
+    <string name="search_clear_filters">Clear filters</string>
+    <plurals name="search_filtered_empty">
+        <item quantity="one">No results with these filters. <xliff:g id="count">%1$d</xliff:g> result is hidden.</item>
+        <item quantity="other">No results with these filters. <xliff:g id="count">%1$d</xliff:g> results are hidden.</item>
+    </plurals>
     <string name="requesting_new_session">Requesting new session</string>
-    <string name="server_maintenance">Server down for maintenance</string>
-    <string name="downloading_dep">Downloading additional files for <xliff:g id="app">%1$s</xliff:g></string>
+    <string name="server_maintenance">The server is down for maintenance. Try again later.</string>
     <string name="notification_channel_updates">Update notifications</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> updates available</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> update available</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> update available</item>
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> updates available</item>
+    </plurals>
     <string name="notification_updates_available_desc_1">A new version of <xliff:g id="app_one_name">%1$s</xliff:g> is available</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> and <xliff:g id="app_two_name">%2$s</xliff:g></string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> and <xliff:g id="app_three_name">%3$s</xliff:g></string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> and <xliff:g id="apps_count">%4$d</xliff:g> more</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> and <xliff:g id="apps_count">%4$d</xliff:g> more</item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> and <xliff:g id="apps_count">%4$d</xliff:g> more</item>
+    </plurals>
     <string name="pref_updates_auto">Automatic updates</string>
-    <string name="pref_updates_auto_desc">Configure automatic updates behaviour</string>
     <string name="pref_updates_auto_off">Do not auto-update apps</string>
     <string name="pref_updates_auto_notify">Check &amp; notify for available updates</string>
     <string name="pref_updates_auto_install">Check &amp; install available updates automatically</string>
+    <string name="pref_updates_auto_off_desc">Aurora Store doesn\'t check on its own. You can still check in the Updates tab.</string>
+    <string name="pref_updates_auto_notify_desc">Checks in the background and tells you when updates are ready. Android may ask you to allow notifications.</string>
+    <string name="pref_updates_auto_install_desc">Installs updates in the background where Android allows it, and tells you about the ones that need your confirmation. Android may ask you to let Aurora Store run in the background.</string>
     <string name="pref_updates_check_frequency">Automatic updates frequency</string>
-    <string name="pref_updates_check_frequency_desc">How often Aurora checks for app updates.</string>
     <string name="pref_updates_check_frequency_3h">Every 3 hours</string>
     <string name="pref_updates_check_frequency_6h">Every 6 hours</string>
     <string name="pref_updates_check_frequency_12h">Every 12 hours</string>
@@ -462,42 +652,41 @@
     <string name="pref_updates_check_frequency_3d">Every 3 days</string>
     <string name="pref_updates_check_frequency_7d">Every 7 days</string>
     <string name="pref_updates_check_frequency_15d">Every 15 days</string>
-    <string name="failed_to_fetch_report">Failed to fetch privacy report</string>
-    <string name="access_denied_using_vpn">Access denied! Are you using VPN or Tor?</string>
-    <string name="bad_request">Internal error! Please retry after sometime</string>
-    <string name="login_rate_limited">You are rate limited</string>
-    <string name="server_unreachable">Server unreachable</string>
-    <string name="failed_to_generate_session">Could not generate session</string>
-    <string name="session_rejected">Google Play keeps rejecting this session. If you are using a VPN, try another server, then sign in again.</string>
+    <string name="failed_to_fetch_report">Couldn\'t load the privacy report</string>
+    <string name="access_denied_using_vpn">The server refused the request. If you use a VPN or Tor, turn it off or try another dispenser, then try again.</string>
+    <string name="bad_request">Something went wrong. Try again in a few minutes.</string>
+    <string name="login_rate_limited">Too many attempts. Wait a few minutes, then try again.</string>
+    <string name="server_unreachable">Can\'t reach the server. Check your connection, then try again.</string>
+    <string name="failed_to_generate_session">Couldn\'t sign you in. Check your connection and try again.</string>
+    <string name="session_rejected">Google Play keeps rejecting this sign-in. If you use a VPN, try another server, then sign in again.</string>
     <string name="verifying_new_session">Verifying new session</string>
-    <string name="failed_generating_session">Failed to generate session, error code: <xliff:g id="status_code">%1$d</xliff:g></string>
+    <string name="failed_generating_session">Couldn\'t sign you in (error <xliff:g id="status_code">%1$d</xliff:g>). Try again later.</string>
     <string name="check_connectivity">Check internet connectivity</string>
+    <string name="offline_banner_title">You\'re offline</string>
+    <string name="offline_banner_desc">Downloads, favorites and settings still work</string>
+    <string name="action_network_settings">Network settings</string>
+    <string name="action_dismiss">Dismiss</string>
+    <string name="dispenser_bad_response">The dispenser\'s response couldn\'t be read. If this network has a sign-in page, sign in there first.</string>
     <string name="pref_ui_theme">Theme</string>
-    <string name="pref_ui_appearance">Appearance</string>
     <string name="pref_theme_style_system">Follow system</string>
     <string name="pref_theme_style_light">Light</string>
     <string name="pref_theme_style_dark">Dark</string>
     <string name="pref_ui_dynamic_color">Dynamic colors</string>
     <string name="pref_ui_dynamic_color_desc">Use colors from your wallpaper. Turn off for Aurora\'s brand palette.</string>
     <string name="pref_ui_layout">Layout</string>
+    <string name="pref_ui_black_theme">Pure black</string>
+    <string name="pref_ui_black_theme_desc">Black backgrounds when the theme is dark. Saves power on OLED screens.</string>
+    <string name="pref_ui_black_theme_light">Applies to the dark theme only</string>
     <string name="pref_ui_layout_tab">Select default tab</string>
     <string name="app_links_title">App links</string>
     <string name="app_links_desc">Allow Aurora Store to open supported links</string>
-    <string name="app_link_play_store" translatable="false">play.google.com</string>
-    <string name="google_play_store_desc">Google Play, also known as the Google Play Store and formerly Android Market.</string>
-    <string name="app_link_android_market" translatable="false">market.android.com</string>
-    <string name="android_market_desc">Android Market was an online store offering software applications designed for Android devices, retired in 2017.</string>
-    <string name="failed_apk_export">Failed to export APKs</string>
     <string name="no_apps_available">No apps available</string>
+    <string name="no_categories_available">No categories available</string>
+    <string name="search_no_results_desc">Check the spelling, or try fewer or different words.</string>
     <string name="app_info_downloads">"Downloads"</string>
-    <string name="app_info_updated_on">"Last updated"</string>
-    <string name="app_info_min_android">"Minimum Android Version"</string>
-    <string name="app_info_target_android">"Target API Level"</string>
 
     <!-- OnBoarding Fragment -->
-    <string name="action_skip">Skip</string>
-    <string name="onboarding_title_installer">"Installer"</string>
-    <string name="onboarding_title_gsf">"App Compatibility"</string>
+    <string name="onboarding_title_gsf">App compatibility</string>
     <string name="onboarding_title_gsf_desc">"Missing dependencies"</string>
     <string name="onboarding_title_permissions">"Permissions"</string>
     <string name="onboarding_title_welcome">"Welcome"</string>
@@ -512,9 +701,9 @@
     <string name="onboarding_permission_doze">"Background downloads"</string>
     <string name="onboarding_permission_doze_desc">"Allow Aurora Store to download and update apps in background"</string>
     <string name="onboarding_permission_select">"Aurora Store requires following permissions"</string>
+    <string name="action_see_all">See all</string>
     <string name="onboarding_gms_agreement">"I have read and agree to the microG Terms of Service and Privacy Policy"</string>
-    <string name="onboarding_gms_missing">"We couldn't find Google Play Services on your device, several popular apps now require it to function properly!"</string>
-    <string name="onboarding_gms_microg">"microG is a free and open-source implementation that provides similar functionality to run apps dependent on Google Play Services for Android devices through re-implementation.\n\nmicroG enables apps to access those Google APIs, enhancing compatibility for users while offering privacy benefits. \n\nmicroG will run automatically in the background when you open applications dependent on Google Mobile Services."</string>
+    <string name="onboarding_gms_microg">"microG is a free and open-source replacement for Google Play services. Apps that need Google Play services can use microG instead, which keeps them working while protecting your privacy.\n\nmicroG runs in the background when you open an app that needs Google Play services."</string>
     <string name="microg_privacy_policy">Read microG Privacy Policy</string>
     <string name="microg_license_agreement">Read microG License and Agreement</string>
     <string name="microg_website">Visit microG Project Website</string>
@@ -525,15 +714,20 @@
     <string name="root_installer_subtitle">Shell based installer using root permissions</string>
     <string name="root_installer_desc">Requires root/superuser privileges, supports all Android versions.</string>
     <string name="native_installer_subtitle">Intent based installer, available on all devices</string>
-    <string name="native_installer_desc">Best suited for devices running below Android 4.4</string>
+    <string name="native_installer_desc">Use it only if the session installer doesn\'t work on this device</string>
     <string name="services_installer_subtitle">Installer for background installations</string>
     <string name="services_installer_desc">Requires Aurora Services to be installed as a privileged-system app</string>
-    <string name="microg_removed_auth_warning">microG is no longer installed. Run setup again to keep things working smoothly.</string>
+    <string name="microg_removed_auth_warning">microG was removed, so Aurora Store signed you out. Sign in again.</string>
+    <string name="microg_finish_hint">You can finish once microG is installed. To skip microG, clear the checkbox above.</string>
     <string name="microg_installer_subtitle">Requires microG companion app to be installed</string>
     <string name="microg_installer_desc">Helps you bypass App Integrity (installer only) check</string>
-    <string name="microg_installer_prerequisite_title" translatable="false">Enable microG installer</string>
-    <string name="microg_installer_prerequisite_desc" translatable="false">Before using the microG installer, please ensure you have enabled it.\n\nPlay Store services → ⋮ → App Installer Settings → Allow App Installation</string>
-    <string name="microg_installer_open_settings" translatable="false">Open microG settings</string>
+    <string name="microg_installer_prerequisite_title">Allow microG to install apps</string>
+    <string name="microg_installer_prerequisite_desc">Before choosing microG, allow it to install apps:\n\nPlay Store services → ⋮ → App Installer Settings → Allow App Installation</string>
+    <string name="microg_installer_open_settings">Open microG settings</string>
+    <string name="microg_settings_unavailable">Couldn\'t open microG settings. Open microG from your app list instead.</string>
+    <string name="microg_installer_use">Use microG</string>
+    <string name="microg_install_anyway">Install app anyway</string>
+    <string name="microg_install_anyway_warning">Without microG, this app may not work or may keep asking for Google Play services.</string>
     <string name="am_installer_subtitle">Full-featured open source package manager</string>
     <string name="am_installer_desc">Requires App Manager, need adb/root mode to install when miui optimization is on</string>
     <string name="shizuku_installer_subtitle">Using system APIs directly with adb/root privileges</string>
@@ -543,17 +737,26 @@
 
     <!-- ManualDownloadSheet -->
     <string name="manual_download_hint">Enter version code you wish to download</string>
+    <string name="manual_download_version_label">Version code</string>
     <string name="manual_download_version_error">Version code can only contain digits</string>
     <string name="manual_download_lookup">Look up versions</string>
+    <string name="manual_download_advanced_desc">Install by version code</string>
     <string name="manual_download_select_version">Select a version</string>
     <string name="manual_download_no_versions">No known versions found</string>
+    <string name="manual_download_versions_failed">Couldn\'t load versions</string>
+    <string name="manual_download_confirm_title">Install this version?</string>
+    <string name="manual_download_confirm_text">%1$s\n\nDownloads it from Google Play and installs it.</string>
+    <string name="manual_download_confirm_downgrade">%1$s\n\nThis is older than the version installed (%2$s). Android can\'t install it over a newer version, so the app will be uninstalled first and its data deleted.</string>
+    <string name="manual_download_confirm_keep_data">%1$s\n\nThis is older than the version installed (%2$s). It will be installed over it, keeping the app\'s data.</string>
+    <string name="manual_download_older_than_kept">%1$s\n\nThis can\'t be installed. Uninstalling the app would still leave version %2$s, because it came with the device or is installed in another profile.</string>
+    <string name="manual_download_older">Older than the version installed (%1$s)</string>
     <string name="manual_download_availability_warning">Some versions may be unavailable to download or incompatible with your device.</string>
-
-    <!-- WelcomeFragment -->
     <string name="faqs_title" translatable="false">FAQs</string>
     <string name="faqs_subtitle">Have questions? Find out the answers</string>
     <string name="source_code_title">Source code</string>
     <string name="source_code_subtitle">Find out what\'s inside</string>
+
+    <!-- WelcomeFragment -->
     <string name="license_subtitle" translatable="false">The GNU General Public License v3.0</string>
     <string name="privacy_policy_title">Privacy policy</string>
     <string name="privacy_policy_subtitle">Learn how Aurora Store uses your data</string>
@@ -565,15 +768,16 @@
     <string name="about_aurora_store_title">About Aurora Store</string>
     <string name="about_aurora_store_subtitle">Learn more about Aurora Store</string>
     <string name="about_aurora_store_summary">Aurora Store enables you to search and download apps from the official Google Play Store. You can check app descriptions, screenshots, updates, other users\' comments, and download the APK directly from Google Play to your device. To use Aurora Store, log in using Google Play account, when you first open and configure Aurora Store.\n\nUnlike a traditional app store, Aurora Store does not own, license or distribute any apps. All apps, app descriptions, screenshots and other content in Aurora Store are directly accessed, downloaded and/or displayed from Google Play. Aurora Store works exactly like a door or a browser, allowing you to log in to your Google Play account and find the apps from Google Play.\n\nPlease note that Aurora Store does not have any approval, sponsorship or authorization from Google, Google Play, any apps downloaded through Aurora Store or any app developers; neither does Aurora Store have any affiliation, cooperation or connection with them.</string>
+    <string name="title_more">More</string>
 
     <!-- MoreDialogFragment -->
-    <string name="title_more">More</string>
     <string name="manage_account">Manage your account</string>
-    <string name="account_anonymous_email" translatable="false">anonymous@gmail.com</string>
 
     <!-- InstallationPreference -->
     <string name="pref_clear_device_owner_title">Clear device owner</string>
     <string name="pref_clear_device_owner_summary">Removes Aurora Store as the device owner app</string>
+    <string name="pref_clear_device_owner_confirm">Remove Aurora Store as device owner?</string>
+    <string name="pref_clear_device_owner_done">Aurora Store is no longer the device owner</string>
     <string name="pref_clear_device_owner_desc">This will revoke session installer\'s permission to silently install app. Proceed with clearing device ownership?</string>
 
     <!-- DispenserFragment -->
@@ -581,30 +785,81 @@
     <string name="pref_dispenser_summary">View and manage token dispensers for anonymous logins</string>
 
     <!-- DialogDispenserInput-->
-    <string name="no_dispensers_available">No dispensers available</string>
+    <string name="no_dispensers_available">No dispensers set up. Anonymous sign-in won\'t work until you add one.</string>
     <string name="add_dispenser_title">Add dispenser</string>
     <string name="add_dispenser_summary">Add a token dispenser to Aurora Store. Token dispensers provide account credentials to Aurora Store for logging in anonymously.</string>
-    <string name="add_dispenser_error">Invalid URL</string>
     <string name="add_dispenser_hint">Dispenser URL</string>
+    <string name="add_dispenser_example" translatable="false">https://example.com/api/auth</string>
+    <string name="add_dispenser_format">Starts with https:// or http://</string>
+    <string name="add_dispenser_error_url">Enter a full address that starts with https:// or http://</string>
+    <string name="add_dispenser_error_duplicate">This dispenser is already in the list</string>
     <string name="remove_dispenser_title">Remove dispenser?</string>
     <string name="remove_dispenser_summary">Do you wish to remove the dispenser \"<xliff:g id="url">%1$s</xliff:g>\"?</string>
+    <string name="remove_dispenser_last"><xliff:g id="url">%1$s</xliff:g> is your only dispenser. If you remove it, anonymous sign-in won\'t work until you add another.</string>
+    <string name="dispenser_built_in">Built in</string>
     <string name="add">Add</string>
     <string name="remove">Remove</string>
 
     <!-- FavouriteFragment-->
-    <string name="toast_fav_import_failed">Failed to import favourites!</string>
-    <string name="toast_fav_export_failed">Failed to export favourites!</string>
-    <string name="toast_fav_import_success">Favourites imported!</string>
-    <string name="toast_fav_export_success">Favourites exported!</string>
-    <string name="toast_fav_install_enqueued">"Installing %1$d apps"</string>
+    <string name="toast_fav_import_failed">Couldn\'t import favorites from that file</string>
+    <string name="toast_fav_export_failed">Couldn\'t export favorites</string>
+    <plurals name="fav_imported">
+        <item quantity="one">Added %d favorite</item>
+        <item quantity="other">Added %d favorites</item>
+    </plurals>
+    <string name="fav_import_none">No new favorites in that file</string>
+    <plurals name="fav_exported">
+        <item quantity="one">Exported %d favorite</item>
+        <item quantity="other">Exported %d favorites</item>
+    </plurals>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="one">"Installing %1$d app"</item>
+        <item quantity="other">"Installing %1$d apps"</item>
+    </plurals>
     <string name="toast_fav_install_none">"Nothing to install"</string>
-    <string name="toast_fav_install_failed">"Failed to fetch app details"</string>
+    <string name="toast_fav_install_failed">Couldn\'t check your favorites. Try again.</string>
 
     <!-- BlacklistFragment-->
-    <string name="toast_black_import_failed">Failed to import blacklist!</string>
-    <string name="toast_black_export_failed">Failed to export blacklist!</string>
-    <string name="toast_black_import_success">Blacklist imported!</string>
-    <string name="toast_black_export_success">Blacklist exported!</string>
+    <string name="toast_black_import_failed">Couldn\'t import that file. Use a hidden apps list exported from Aurora Store.</string>
+    <string name="toast_black_export_failed">Couldn\'t save your hidden apps list</string>
+    <string name="notification_discard_title">Discard download?</string>
+    <string name="notification_discard_message">The downloaded files for %1$s will be deleted. To install it later, Aurora Store will download it again.</string>
+    <string name="toast_blacklist_unreadable">Your hidden apps list couldn\'t be read, so nothing was changed</string>
+    <plurals name="blacklist_confirm_select_all">
+        <item quantity="one">Hide the %d app listed? It will be left out of Updates and My apps &amp; games.</item>
+        <item quantity="other">Hide the %d apps listed? They will be left out of Updates and My apps &amp; games.</item>
+    </plurals>
+    <plurals name="blacklist_confirm_remove_all">
+        <item quantity="one">Show the %d hidden app listed again?</item>
+        <item quantity="other">Show the %d hidden apps listed again?</item>
+    </plurals>
+    <plurals name="hidden_import_added">
+        <item quantity="one">Added %d app to your hidden apps</item>
+        <item quantity="other">Added %d apps to your hidden apps</item>
+    </plurals>
+    <string name="hidden_import_none">All the apps in that file were already hidden</string>
+    <string name="toast_black_export_success">Hidden apps list saved</string>
+    <string name="hidden_apps_desc">Apps you hide are left out of Updates and My apps &amp; games.</string>
+    <plurals name="hidden_apps_count">
+        <item quantity="one">%d app hidden</item>
+        <item quantity="other">%d apps hidden</item>
+    </plurals>
+    <string name="hidden_apps_none">No apps hidden</string>
+    <string name="hidden_hide_all">Hide all listed apps</string>
+    <string name="hidden_show_all">Show all listed apps again</string>
+    <string name="action_hide">Hide</string>
+    <string name="action_show_again">Show again</string>
+    <string name="action_undo">Undo</string>
+    <string name="hidden_snackbar"><xliff:g id="app_name">%1$s</xliff:g> hidden</string>
+    <string name="shown_again_snackbar"><xliff:g id="app_name">%1$s</xliff:g> shown again</string>
+    <string name="header_hidden_skipped">Skipped by your update settings</string>
+    <!-- Verb. Button beside "Skipped by your update settings" that opens the update settings -->
+    <string name="action_change">Change</string>
+    <string name="header_hidden_skipped_desc">Aurora Store doesn\'t check these apps for updates</string>
+    <string name="hidden_reason_disabled">Disabled on this device</string>
+    <string name="hidden_reason_not_aurora">Not installed by Aurora Store</string>
+    <string name="hidden_reason_fdroid">Installed from F-Droid</string>
+    <string name="hidden_reason_installer">Installed by <xliff:g id="installer">%1$s</xliff:g></string>
 
     <!-- ExportWorker -->
     <string name="export_app_title">File exporter</string>
@@ -613,33 +868,34 @@
     <string name="export_app_summary_fail">Failed to export app bundle</string>
 
     <!-- LogoutDialog -->
-    <string name="action_logout_confirmation_title">Log out?</string>
-    <string name="action_logout_confirmation_message">Are you sure you want to log out?</string>
 
     <!-- UpdatesFragment -->
     <string name="check_updates">Check for updates</string>
     <string name="checking_updates">Checking for updates</string>
+    <string name="force_restart_snack">Restart to apply changes?</string>
 
     <!-- ForceRestartDialog -->
-    <string name="force_restart_snack">Restart to apply changes?</string>
     <string name="force_restart_title">Restart Aurora Store</string>
     <string name="force_restart_summary">Aurora Store needs to be restarted to apply the newly changed settings</string>
 
     <!-- DownloadFragment -->
     <string name="status_downloading">Downloading</string>
+    <string name="details_downloading_percent">Downloading, <xliff:g id="percent">%1$s</xliff:g></string>
     <string name="status_failed">Failed</string>
-    <string name="status_cancelled">Cancelled</string>
+    <string name="status_cancelled">Canceled</string>
     <string name="status_completed">Completed</string>
     <string name="status_queued">Queued</string>
     <string name="status_unavailable">Unavailable</string>
     <string name="status_verifying">Verifying</string>
     <string name="status_installing">Installing</string>
     <string name="status_installed">Installed</string>
+    <string name="download_uninstalled">No longer installed</string>
     <string name="status_awaiting_install">Waiting for confirmation</string>
 
     <!-- Notifications -->
     <string name="notification_install_prompt_pending">Tap to finish installing</string>
     <string name="notification_none">Nothing to see here</string>
+    <string name="notification_none_desc">Downloaded apps waiting to be installed show up here.</string>
 
     <!-- UnarchivePackageReceiver -->
     <string name="authentication_required_title">Authentication required</string>
@@ -650,21 +906,56 @@
 
     <!-- SpoofFragment -->
     <string name="default_spoof">Default</string>
-    <string name="available_spoof">Available</string>
+    <string name="device_no_results">No device matches</string>
+    <string name="device_group_phones">Phones</string>
+    <string name="device_group_tablets">Tablets</string>
+    <string name="device_group_computers">Chromebooks and PCs</string>
+    <string name="device_group_tvs">TVs</string>
+    <string name="device_group_watches">Watches</string>
+    <string name="device_group_cars">Cars</string>
 
     <!-- BlacklistFragment -->
-    <string name="header_blacklist_selected">Blacklisted</string>
+    <string name="header_blacklist_selected">Hidden by you</string>
     <string name="header_blacklist_others">Others</string>
 
     <!-- AppDetailsFragment -->
     <string name="no_description">No description available</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> permissions</string>
+    <!-- TalkBack for the Notifications button when its badge shows a count -->
+    <plurals name="notifications_unread">
+        <item quantity="one">Notifications, <xliff:g id="count">%1$d</xliff:g> unread</item>
+        <item quantity="other">Notifications, <xliff:g id="count">%1$d</xliff:g> unread</item>
+    </plurals>
+    <!-- TalkBack for the Downloads button when its badge shows a count -->
+    <plurals name="downloads_in_progress">
+        <item quantity="one">Downloads, <xliff:g id="count">%1$d</xliff:g> in progress</item>
+        <item quantity="other">Downloads, <xliff:g id="count">%1$d</xliff:g> in progress</item>
+    </plurals>
+    <string name="details_rating_out_of_5">Rated %1$s out of 5</string>
+    <string name="details_rating_row">%1$s, %2$s</string>
+    <string name="details_review_rating_needed">Choose a star rating before posting</string>
+    <string name="details_review_next">Next review</string>
+    <string name="details_review_previous">Previous review</string>
+    <string name="carousel_scroll_back">Scroll back</string>
+    <string name="carousel_scroll_forward">Scroll forward</string>
+    <plurals name="details_stars">
+        <item quantity="one">%1$d star</item>
+        <item quantity="other">%1$d stars</item>
+    </plurals>
+    <plurals name="details_reviews_count">
+        <item quantity="one"><xliff:g id="count">%1$s</xliff:g> review</item>
+        <item quantity="other"><xliff:g id="count">%1$s</xliff:g> reviews</item>
+    </plurals>
+    <plurals name="permissions_requested">
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> permission</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> permissions</item>
+    </plurals>
     <string name="details_more_info">More info</string>
     <string name="details_more_files">Files</string>
     <string name="details_more_target_api">Targets</string>
     <string name="details_more_package_name">Package name</string>
     <string name="details_more_content_rating">Content rating</string>
     <string name="details_more_certificate_hash">Certificate hash</string>
+    <string name="details_more_certificate_hash_numbered">Certificate hash %1$d</string>
     <string name="details_more_in_app_purchases">In-app purchases</string>
     <string name="details_more_released_on">Released on</string>
     <string name="action_unarchive">Unarchive</string>
@@ -674,26 +965,37 @@
     <string name="details_compatibility_title">Compatibility</string>
     <string name="details_compatibility_gms_required_title">Requires Google Play Services</string>
     <string name="details_compatibility_gms_required_subtitle">You may need to install Google’s proprietary library or a FOSS reimplementation such as microG.</string>
-    <string name="details_compatibility_gms_not_required_title">Works without Google Play Services</string>
+    <string name="details_compatibility_gms_not_required_title">Works without Google Play services</string>
     <string name="details_compatibility_gms_not_required_subtitle">This app works without Google’s proprietary library. However, it may still require other third-party libraries to work properly.</string>
     <string name="details_compatibility_microg">With microG Project</string>
-    <string name="details_compatibility_no_gms">Without Google Play Services</string>
+    <string name="details_compatibility_no_gms">Without Google Play services</string>
     <string name="details_compatibility_status_compatible">Compatible: Works without any issues</string>
     <string name="details_compatibility_status_limited">Limited: Works with limited features</string>
     <string name="details_compatibility_status_unsupported">Unsupported: Not functional</string>
     <string name="details_compatibility_status_unknown">Unknown: Not checked yet</string>
+    <string name="details_compatibility_status_no_reports">No reports yet</string>
+    <string name="details_compatibility_reports_failed">Couldn\'t load community reports</string>
+    <string name="details_compatibility_gms_used_title">Uses Google Play services</string>
+    <string name="details_compatibility_gms_used_subtitle">People report that it works without them.</string>
+    <string name="details_compatibility_microg_title">Needs Google Play services or microG</string>
+    <string name="details_compatibility_microg_subtitle">People report that it works with microG, a free replacement for Google Play services.</string>
     <string name="preparing_to_install">Preparing to install</string>
     <string name="preparing_to_download">Preparing to download</string>
     <string name="verifying_downloads">Verifying downloads</string>
     <string name="permission_required">Permission required</string>
     <string name="permissions_required">Permissions required</string>
+    <plurals name="permission_gate_desc">
+        <item quantity="one">To continue, Aurora Store needs the permission below. The Grant button opens Android\'s settings. Allow the permission there, then come back.</item>
+        <item quantity="other">To continue, Aurora Store needs the permissions below. Each Grant button opens Android\'s settings. Allow the permission there, then come back.</item>
+    </plurals>
+    <string name="permission_gate_resumes">Your download starts by itself once everything is allowed.</string>
     <plurals name="insufficient_storage_desc_multiple">
         <item quantity="one">%1$d app needs %2$s, but only %3$s is available.</item>
         <item quantity="other">%1$d apps need %2$s, but only %3$s is available.</item>
     </plurals>
     <plurals name="favourites_count">
-        <item quantity="one">%1$d favourite</item>
-        <item quantity="other">%1$d favourites</item>
+        <item quantity="one">%1$d favorite</item>
+        <item quantity="other">%1$d favorites</item>
     </plurals>
     <plurals name="account_count">
         <item quantity="one">Total %1$d account</item>
@@ -713,15 +1015,37 @@
     </plurals>
 
     <!-- AppsGamesFragment -->
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> apps installed</string>
 
     <!-- InstalledScreen sort / filter / group sheet -->
     <string name="installed_sort_filter">Sort and filter</string>
+    <string name="installed_sort_filter_on">Sort and filter, filters applied</string>
+    <plurals name="installed_count">
+        <item quantity="one">%1$d app</item>
+        <item quantity="other">%1$d apps</item>
+    </plurals>
+    <string name="installed_no_match">No apps match</string>
+    <plurals name="installed_uninstall_title">
+        <item quantity="one">Uninstall %1$d app?</item>
+        <item quantity="other">Uninstall %1$d apps?</item>
+    </plurals>
+    <plurals name="installed_uninstall_more">
+        <item quantity="one">and %1$d more</item>
+        <item quantity="other">and %1$d more</item>
+    </plurals>
+    <plurals name="installed_uninstall_skipped">
+        <item quantity="one">%1$d selected app is part of the system and can\'t be uninstalled.</item>
+        <item quantity="other">%1$d selected apps are part of the system and can\'t be uninstalled.</item>
+    </plurals>
+    <string name="installed_uninstall_each">Android asks you to confirm each one.</string>
+    <string name="installed_uninstall_none">Nothing to uninstall</string>
+    <string name="installed_no_match_desc">Try another search, or reset the search and filters.</string>
     <string name="installed_sort_by">Sort by</string>
     <string name="installed_sort_name">Name</string>
     <string name="installed_sort_date_installed">Date installed</string>
     <string name="installed_sort_date_updated">Date updated</string>
     <string name="installed_sort_package_name">Package name</string>
+    <!-- Updates sort: updates that bring no new permission or tracker first -->
+    <string name="updates_sort_relevance">Relevance</string>
     <string name="installed_sort_size">Size</string>
     <string name="installed_sort_ascending">Ascending</string>
     <string name="installed_sort_descending">Descending</string>
@@ -736,20 +1060,33 @@
     <!-- NetworkPreference -->
     <string name="pref_network_microg_login_title">Use microG to sign in to accounts</string>
     <string name="pref_network_microg_login_desc">Authenticate using microG when signing into Google accounts for a simpler sign-in flow</string>
-    <string name="set">Set</string>
-    <string name="disable">Disable</string>
-    <string name="toast_proxy_disabled">Proxy disabled successfully</string>
-    <string name="pref_network_proxy_desc">View and manage proxy configuration</string>
+    <string name="action_view">View full screen</string>
+    <string name="details_screenshots">Screenshots</string>
+    <string name="details_screenshot_of">Screenshot %1$d of %2$d</string>
+    <string name="details_screenshot_position">%1$d / %2$d</string>
+    <string name="link_qr_hint">Scan with your phone to open</string>
+    <string name="language_move_up">Move up</string>
+    <string name="language_move_down">Move down</string>
+    <string name="language_reorder_hint">Touch and hold to drag a language. The first one is used for the app and Google Play.</string>
+    <string name="login_proxy_warning_title">Sign-in skips your proxy</string>
+    <string name="login_proxy_warning">Google\'s sign-in page can\'t use Aurora Store\'s proxy, so Google will see your IP address. Anonymous sign-in goes through the proxy.</string>
     <string name="pref_network_proxy_url_hint" translatable="false">protocol://user:password@host:port</string>
 
     <!-- UpdatesPreferences -->
-    <string name="pref_common_advanced">Advanced</string>
     <string name="pref_updates_restrictions_title">Automatic updates restrictions</string>
     <string name="pref_updates_restrictions_desc">Configure device restrictions for automated updates</string>
     <string name="pref_updates_restrictions_metered">Only on unmetered networks</string>
     <string name="pref_updates_restrictions_idle">When device is idle</string>
     <string name="pref_updates_restrictions_battery">When battery is not low</string>
-    <string name="pref_updates_app_source">App source</string>
+    <string name="pref_updates_restrictions_metered_short">Unmetered network</string>
+    <string name="pref_updates_restrictions_idle_short">Device idle</string>
+    <string name="pref_updates_restrictions_battery_short">Battery not low</string>
+    <string name="pref_updates_restrictions_none">Any time</string>
+    <string name="pref_updates_limit_battery">Battery optimization is on, so Aurora Store can only notify you about updates. Tap to let it run in the background.</string>
+    <string name="pref_updates_limit_installer">The selected installer asks before every install, so Aurora Store notifies you about updates instead.</string>
+    <string name="pref_updates_limit_owned">Apps installed or last updated by another store still ask before updating. Aurora Store notifies you about those.</string>
+    <string name="pref_updates_notifications_denied">Notifications are off, so Aurora Store can\'t tell you about updates.</string>
+    <string name="pref_updates_background_denied">Aurora Store can\'t install updates on its own unless it may run in the background.</string>
 
     <!-- DownloadWorker -->
     <string name="verification_failed">Failed to verify downloaded files</string>
@@ -757,12 +1094,14 @@
     <!-- SearchScreen -->
     <string name="select_app_for_details">Select an app for more details</string>
     <string name="action_filter_no_ads">No advertisements</string>
-    <string name="action_filter_no_gms">No play services</string>
 
     <!-- Misc -->
     <string name="loading">Loading in progress</string>
-    <string name="page">Page <xliff:g id="number">%1$d</xliff:g></string>
+    <string name="page_of">Page <xliff:g id="number">%1$d</xliff:g> of <xliff:g id="total">%2$d</xliff:g></string>
+    <string name="action_grant_named">Grant <xliff:g id="permission">%1$s</xliff:g></string>
+    <string name="remove_named">Remove <xliff:g id="name">%1$s</xliff:g></string>
+    <!-- Read aloud by TalkBack in place of the arrow between two versions, as in "1.0 to 2.0" -->
+    <string name="version_change_to">to</string>
 
     <!-- Network Dialog -->
-    <string name="action_check">"Check"</string>
 </resources>

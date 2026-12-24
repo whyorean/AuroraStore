@@ -6,33 +6,32 @@
 package com.aurora.store.compose.composable.details
 
 import android.text.format.DateUtils
-import android.widget.RatingBar
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewWrapper
-import androidx.compose.ui.viewinterop.AndroidView
-import coil3.compose.AsyncImage
-import coil3.request.ImageRequest
-import coil3.request.crossfade
 import com.aurora.gplayapi.model.Review
 import com.aurora.store.R
+import com.aurora.store.compose.composable.StarRating
+import com.aurora.store.compose.composable.UserAvatar
 import com.aurora.store.compose.preview.ReviewPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
 
@@ -40,30 +39,34 @@ import com.aurora.store.compose.preview.ThemePreviewProvider
  * Composable for viewing a review about an app
  * @param modifier The modifier to be applied to the composable
  * @param review [Review] about an app
+ * @param fitToHeight Fill the height the caller fixes, the comment ending in an ellipsis where
+ * the space runs out (a card of fixed height); otherwise as tall as the review
  */
 @Composable
-fun ReviewListItem(modifier: Modifier = Modifier, review: Review, showReply: Boolean = false) {
+fun ReviewListItem(
+    modifier: Modifier = Modifier,
+    review: Review,
+    showReply: Boolean = false,
+    fitToHeight: Boolean = false
+) {
     Row(
         modifier = modifier
             .fillMaxWidth()
+            .then(if (fitToHeight) Modifier.fillMaxHeight() else Modifier)
+            .semantics(mergeDescendants = true) {}
             .padding(
-                horizontal = dimensionResource(R.dimen.spacing_medium),
+                horizontal = dimensionResource(R.dimen.margin_page),
                 vertical = dimensionResource(R.dimen.spacing_small)
             )
     ) {
-        AsyncImage(
-            model = ImageRequest.Builder(LocalContext.current)
-                .data(review.userPhotoUrl)
-                .crossfade(true)
-                .build(),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier
-                .requiredSize(dimensionResource(R.dimen.icon_size_small))
-                .clip(RoundedCornerShape(dimensionResource(R.dimen.radius_medium)))
+        UserAvatar(
+            model = review.userPhotoUrl.takeIf { it.isNotBlank() },
+            modifier = Modifier.requiredSize(dimensionResource(R.dimen.icon_size_small))
         )
         Column(
-            modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.spacing_small))
+            modifier = Modifier
+                .padding(start = dimensionResource(R.dimen.spacing_large))
+                .then(if (fitToHeight) Modifier.fillMaxHeight() else Modifier)
         ) {
             Text(
                 text = review.userName,
@@ -71,23 +74,25 @@ fun ReviewListItem(modifier: Modifier = Modifier, review: Review, showReply: Boo
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(
+                    dimensionResource(R.dimen.spacing_small)
+                )
+            ) {
+                StarRating(rating = review.rating)
+                Text(
+                    text = DateUtils.formatDateTime(
+                        LocalContext.current,
+                        review.timeStamp,
+                        DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_YEAR
+                    ),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
             Text(
-                text = DateUtils.formatDateTime(
-                    LocalContext.current,
-                    review.timeStamp,
-                    DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_YEAR
-                ),
-                style = MaterialTheme.typography.bodySmall
-            )
-            AndroidView(
-                factory = { context ->
-                    RatingBar(context, null, android.R.attr.ratingBarStyleSmall)
-                },
-                update = { view ->
-                    view.rating = review.rating.toFloat()
-                }
-            )
-            Text(
+                modifier = if (fitToHeight) Modifier.weight(1F, fill = false) else Modifier,
                 text = review.comment,
                 style = MaterialTheme.typography.bodySmall,
                 overflow = TextOverflow.Ellipsis
@@ -108,7 +113,7 @@ private fun DeveloperReply(modifier: Modifier = Modifier, text: String, timeStam
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(dimensionResource(R.dimen.radius_small)))
+            .clip(MaterialTheme.shapes.small)
             .background(MaterialTheme.colorScheme.surfaceContainer)
             .padding(dimensionResource(R.dimen.spacing_small))
     ) {

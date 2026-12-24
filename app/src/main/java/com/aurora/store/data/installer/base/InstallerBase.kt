@@ -5,23 +5,29 @@
 
 package com.aurora.store.data.installer.base
 
+import android.content.ActivityNotFoundException
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageInstaller
 import android.net.Uri
 import android.util.Log
 import androidx.core.content.FileProvider
-import com.aurora.extensions.TAG
+import com.aurora.extensions.runOnUiThread
 import com.aurora.store.AuroraApp
 import com.aurora.store.BuildConfig
 import com.aurora.store.R
 import com.aurora.store.data.event.InstallerEvent
 import com.aurora.store.data.room.download.Download
+import com.aurora.store.data.room.download.listedApks
 import com.aurora.store.util.NotificationUtil
 import com.aurora.store.util.PathUtil
 import com.aurora.store.util.Preferences
 import com.aurora.store.util.Preferences.PREFERENCE_AUTO_DELETE
 import java.io.File
 import java.util.Collections
+import java.util.concurrent.ConcurrentHashMap
+
+private const val TAG = "InstallerBase"
 
 abstract class InstallerBase(private val context: Context) : IInstaller {
 
@@ -30,6 +36,26 @@ abstract class InstallerBase(private val context: Context) : IInstaller {
             Collections.synchronizedSet(mutableSetOf())
 
         fun isSessionCancelled(sessionId: Int): Boolean = sessionId in cancelledSessions
+
+        private val pendingConfirmations: MutableMap<Int, Intent> = ConcurrentHashMap()
+
+        fun awaitConfirmation(sessionId: Int, confirmIntent: Intent) {
+            pendingConfirmations[sessionId] = confirmIntent
+        }
+
+        fun confirmationFor(sessionId: Int): Intent? = pendingConfirmations[sessionId]
+
+        fun confirmationDone(sessionId: Int) {
+            pendingConfirmations.remove(sessionId)
+        }
+
+        private val installingVersions: MutableMap<String, Long> = ConcurrentHashMap()
+
+        fun recordInstalling(download: Download) {
+            installingVersions[download.packageName] = download.versionCode
+        }
+
+        fun installingVersion(packageName: String): Long? = installingVersions[packageName]
 
         fun notifyInstallation(context: Context, displayName: String, packageName: String) {
             NotificationUtil.notifyInstalled(context, displayName, packageName)
@@ -64,15 +90,14 @@ abstract class InstallerBase(private val context: Context) : IInstaller {
         }
     }
 
-    var download: Download? = null
-        private set
+    // Installs run concurrently ("update all"), so the download being installed is kept per
+    // package. A single field would hand one app's success, and file deletion, to whichever
+    // app called install() last.
+    private val pendingDownloads = ConcurrentHashMap<String, Download>()
 
     override fun install(download: Download) {
-        this.download = download
-    }
-
-    override fun clearQueue() {
-        AuroraApp.enqueuedInstalls.clear()
+        recordInstalling(download)
+        pendingDownloads[download.packageName] = download
     }
 
     override fun isAlreadyQueued(packageName: String): Boolean =
@@ -80,18 +105,18 @@ abstract class InstallerBase(private val context: Context) : IInstaller {
 
     override fun removeFromInstallQueue(packageName: String) {
         AuroraApp.enqueuedInstalls.remove(packageName)
+        pendingDownloads.remove(packageName)
     }
 
     protected fun markSessionCancelled(sessionId: Int) {
         cancelledSessions.add(sessionId)
     }
 
-    fun onInstallationSuccess() {
-        download?.let {
+    fun onInstallationSuccess(packageName: String) {
+        pendingDownloads.remove(packageName)?.let {
             notifyInstallation(context, it.displayName, it.packageName)
-            if (Preferences.getBoolean(context, PREFERENCE_AUTO_DELETE)) {
-                PathUtil.getAppDownloadDir(context, it.packageName, it.versionCode)
-                    .deleteRecursively()
+            if (Preferences.getBoolean(context, PREFERENCE_AUTO_DELETE, true)) {
+                PathUtil.deleteAppDownload(context, it.packageName, it.versionCode)
             }
         }
     }
@@ -107,17 +132,53 @@ abstract class InstallerBase(private val context: Context) : IInstaller {
         )
     }
 
-    fun getFiles(
-        packageName: String,
-        versionCode: Long,
-        sharedLibPackageName: String = ""
-    ): List<File> {
-        val downloadDir = if (sharedLibPackageName.isNotBlank()) {
-            PathUtil.getLibDownloadDir(context, packageName, versionCode, sharedLibPackageName)
-        } else {
-            PathUtil.getAppDownloadDir(context, packageName, versionCode)
+    /**
+     * Opens [intent], an install screen for [packageName]. With Aurora in the background, where
+     * Android blocks starting activities, posts a notification that opens it instead.
+     */
+    protected fun startInstallActivity(packageName: String, displayName: String, intent: Intent) {
+        runOnUiThread {
+            if (!AuroraApp.isForeground) {
+                Log.i(TAG, "Aurora is backgrounded, notifying instead of prompting")
+                NotificationUtil.notifyInstallPrompt(context, packageName, displayName, intent)
+                return@runOnUiThread
+            }
+
+            try {
+                context.startActivity(intent)
+            } catch (exception: ActivityNotFoundException) {
+                Log.e(TAG, "No install screen for $packageName", exception)
+                AuroraApp.enqueuedInstalls.remove(packageName)
+                postError(
+                    packageName,
+                    context.getString(R.string.installer_status_failure),
+                    exception.message
+                )
+            }
         }
-        return downloadDir.listFiles()!!.filter { it.path.endsWith(".apk") }
+    }
+
+    /** The APKs listed for [download] or its shared library; empty if one is missing. */
+    fun getFiles(download: Download, sharedLibPackageName: String = ""): List<File> {
+        val downloadDir = if (sharedLibPackageName.isNotBlank()) {
+            PathUtil.getLibDownloadDir(
+                context,
+                download.packageName,
+                download.versionCode,
+                sharedLibPackageName
+            )
+        } else {
+            PathUtil.getAppDownloadDir(context, download.packageName, download.versionCode)
+        }
+        val fileList = if (sharedLibPackageName.isNotBlank()) {
+            download.sharedLibs.firstOrNull { it.packageName == sharedLibPackageName }
+                ?.fileList
+                .orEmpty()
+        } else {
+            download.fileList
+        }
+        return listedApks(fileList, downloadDir)
+            ?: downloadDir.listFiles().orEmpty().filter { it.path.endsWith(".apk") }
     }
 
     fun getUri(file: File): Uri = FileProvider.getUriForFile(

@@ -13,11 +13,12 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewWrapper
@@ -41,16 +42,24 @@ fun Screenshots(screenshots: List<Artwork>, onNavigateToScreenshot: (index: Int)
     // pager which displays the same deduped list.
     val distinctScreenshots = screenshots.distinctBy { it.url }
     LazyRow(
-        contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.spacing_medium)),
+        contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.margin_page)),
         horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
     ) {
         items(items = distinctScreenshots, key = { artwork -> artwork.url }) { artwork ->
+            val index = distinctScreenshots.indexOf(artwork)
             ScreenshotListItem(
                 modifier = Modifier
                     .height(dimensionResource(R.dimen.screenshot_height))
-                    .clip(RoundedCornerShape(dimensionResource(R.dimen.radius_small)))
-                    .clickable { onNavigateToScreenshot(distinctScreenshots.indexOf(artwork)) },
-                url = "${artwork.url}=rw-w480-v1-e15"
+                    .clip(MaterialTheme.shapes.small)
+                    .clickable(onClickLabel = stringResource(R.string.action_view)) {
+                        onNavigateToScreenshot(index)
+                    },
+                url = "${artwork.url}=rw-w480-v1-e15",
+                contentDescription = stringResource(
+                    R.string.details_screenshot_of,
+                    index + 1,
+                    distinctScreenshots.size
+                )
             )
         }
     }

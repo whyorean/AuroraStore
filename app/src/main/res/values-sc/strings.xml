@@ -5,18 +5,14 @@
     <string name="about_bhim">BHIM - UPI</string>
     <string name="about_bhim_summary">Dona pro mèdiu de UPI</string>
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
-    <string name="about_bitcoin_bch_summary">Dona pro mèdiu de Bitcoin Cash (BCH)</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_btc_summary">Dona pro mèdiu de Bitcoin (BTC)</string>
     <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_eth_summary">Dona pro mèdiu de Ethereum (ETH)</string>
     <string name="about_fdroid">F-Droid</string>
     <string name="about_fdroid_summary">Otene Aurora Store pro mèdiu de F-Droid.</string>
     <string name="about_gitlab">GitLab</string>
     <string name="about_gitlab_summary">Otene su còdighe mitza de Aurora Store dae Aurora OSS in GitLab.</string>
     <string name="about_libera">Liberapay</string>
     <string name="about_libera_summary">Diveni unu sustenidore in Liberapay</string>
-    <string name="about_paypal">PayPal</string>
     <string name="about_paypal_summary">Faghe·mi una donatzione in Paypal</string>
     <string name="about_telegram">Telegram</string>
     <string name="about_telegram_summary">Auni·ti a su grupu de suportu de Aurora Store pro arresonos e impòsitos.</string>
@@ -25,7 +21,6 @@
     <string name="account_anonymous">Anònimu</string>
     <string name="account_google">Google</string>
     <string name="account_login_using">Intra impreende</string>
-    <string name="account_logout">Essi dae Aurora</string>
     <string name="account_set_default">Imposta comente predefinidu</string>
     <string name="account_default">Predefinidu</string>
     <string name="account_remove">Boga</string>
@@ -47,57 +42,36 @@
     <string name="account_add_failed">No est istadu possìbile annànghere cussu contu. Torra a proare.</string>
     <string name="account_exists">Su contu est giai annantu</string>
     <string name="action_back">In segus</string>
-    <string name="action_blacklist">Lista niedda</string>
     <string name="action_blacklist_add">Annanghe a sa lista niedda</string>
     <string name="action_buy">Còmpora @ %1$s</string>
     <string name="action_cancel">Annulla</string>
     <string name="action_clear">Isbòida</string>
     <string name="action_close">Serra</string>
-    <string name="action_copy">Còpia</string>
-    <string name="action_copy_link">Còpia ligàmene</string>
-    <string name="action_disable">Disabìlita</string>
     <string name="action_export">Esporta</string>
     <string name="action_import">Importa</string>
     <string name="action_favourite">Preferida</string>
-    <string name="action_filter">Filtros</string>
-    <string name="action_filter_all">Totu</string>
-    <string name="action_filter_apply">Àplica</string>
-    <string name="action_filter_apps_with_ads">Aplicatziones cun publitzidade</string>
-    <string name="action_filter_downloads">Iscarrigamentos</string>
-    <string name="action_filter_gsf_dependent_apps">Dipendente dae GSF</string>
-    <string name="action_filter_misc">Vàrias</string>
-    <string name="action_filter_paid_apps">A pagamentu</string>
     <string name="action_filter_rating">Valutatziones</string>
     <string name="action_finish">Acabba</string>
-    <string name="action_get_local_apk">Sarva su pachete de aplicatziones</string>
     <string name="action_grant">Fruni</string>
     <string name="action_granted">Frunidu</string>
-    <string name="action_ignore">Ignora</string>
     <string name="action_install">Installa</string>
     <string name="action_install_all">Installa totu</string>
     <string name="action_install_microG">Installa su pachete de microG</string>
     <string name="action_switch_account">Muda contu</string>
-    <string name="action_installations">Installatziones</string>
     <string name="action_installing">Installende</string>
     <string name="action_join">Auni·ti</string>
     <string name="action_later">Prus a tardu</string>
     <string name="action_leave">Abbandona</string>
-    <string name="action_logout">Essi</string>
     <string name="action_next">Imbeniente</string>
-    <string name="action_ok">AB</string>
     <string name="action_open">Aberi</string>
     <string name="action_pending">In suspesu</string>
     <string name="action_post">Pùblica</string>
-    <string name="action_remove_all">Boga totu</string>
     <string name="action_request_analysis">Pedi un\'anàlisi noa</string>
     <string name="action_restart">Torra a allùghere</string>
-    <string name="action_resume">Sighi</string>
     <string name="action_retry">Torra a proare</string>
     <string name="action_search">Chirca</string>
-    <string name="action_select_all">Seletziona totu</string>
     <string name="action_share">Cumpartzi</string>
     <string name="action_uninstall">Disinstalla</string>
-    <string name="action_uninstall_success">Disinstallatzione resèssida</string>
     <string name="action_free_up_space">Lìbera ispàtziu</string>
     <string name="action_home_screen">Annanghe a s\'ischermada printzipale</string>
     <string name="action_info">Informatziones apl.</string>
@@ -125,7 +99,6 @@
     <string name="details_gsf_dependent">Tenet bisòngiu de GSF</string>
     <string name="details_more_about_app">Àteras informatziones subra de s\'aplicatzione</string>
     <string name="details_no_ads">Peruna publitzidade</string>
-    <string name="details_no_app_match">Peruna aplicatzione currispondente agatada</string>
     <string name="details_no_favourites">Peruna aplicatzione preferida agatada</string>
     <string name="details_no_dependencies">Peruna dipendèntzia</string>
     <string name="details_no_permission">Perunu permissu</string>
@@ -159,24 +132,23 @@
     <string name="download_failed">Iscarrigamentu fallidu</string>
     <string name="download_failed_storage">Non b\'at bastante ispàtziu in memòria pro iscarrigare custa aplicatzione</string>
     <string name="download_force_clear_all">Fortza Iscantzella totu</string>
-    <string name="download_metadata">Retzende meta-datos</string>
     <string name="download_none">Perunu iscarrigamentu</string>
-    <string name="download_pause_all">Pone totu in pàusa</string>
-    <string name="download_paused">In pàusa • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g></string>
     <string name="download_progress">Iscarrighende • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
     <string name="download_queued">In isetu</string>
-    <string name="download_resume_all">Sighi cun totu</string>
-    <string name="download_speed_estimating">Stima in cursu</string>
     <string name="exodus_no_tracker">Non cuntenet arrastadores connotos</string>
     <string name="exodus_tracker_desc">Custa versione de s\'aplicatzione podet cuntènnere fintzas àteros arrastadores chi non sunt ancora in sa base de datos de Exodus Privacy.</string>
     <string name="exodus_powered">Alimentadu dae Exodus Privacy</string>
     <string name="exodus_progress">Chirchende arrastadores…</string>
-    <string name="exodus_substring">arrastadore(s) connotu(os) agatadu(os) in</string>
-    <string name="exodus_report_trackers"><xliff:g id="number_of_trackers">%1$d</xliff:g> arrastadore(s) connotu(os) agatadu(os) in <xliff:g id="app_version_name">%2$s</xliff:g></string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="one"><xliff:g id="number_of_trackers">%1$d</xliff:g> arrastadore(s) connotu(os) agatadu(os) in <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="number_of_trackers">%1$d</xliff:g> arrastadore(s) connotu(os) agatadu(os) in <xliff:g id="app_version_name">%2$s</xliff:g></item>
+    </plurals>
     <string name="exodus_view_report">Abbàida su raportu</string>
     <string name="exodus_report_history">Cronologia de sas versiones</string>
-    <string name="exodus_history_version">%1$s (%2$s)</string>
-    <string name="exodus_history_subtitle">%1$s • %2$d arrastadores</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="one">%1$s • %2$d arrastadores</item>
+        <item quantity="other">%1$s • %2$d arrastadores</item>
+    </plurals>
     <string name="exodus_latest">Ùrtima</string>
     <string name="filter_review_all">Totus</string>
     <string name="filter_latest">Prus reghentes</string>
@@ -192,7 +164,6 @@
     <string name="installer_shizuku_unavailable">Shizuku no est installadu o no est impostadu bene.</string>
     <string name="installer_fallback_session">S\'installadore ischertadu no est a disponimentu, si imprea s\'installadore predefinidu.</string>
     <string name="installer_provider">%1$s · Frunidu dae %2$s</string>
-    <string name="title_security">Seguresa</string>
     <string name="app_lock_title">Blocu de s\'aplicatzione</string>
     <string name="app_lock_summary">Pedi s\'autenticatzione biomètrica o cun su blocu de s\'ischermu pro abèrrere Aurora Store.</string>
     <string name="app_lock_no_credential">A primu imposta unu blocu de s\'ischermu (PIN, sèrie, crae o biomètricu) in su dispositivu.</string>
@@ -220,21 +191,13 @@
     <string name="menu_disclaimer">Avisu</string>
     <string name="menu_license">Lissèntzia</string>
     <string name="menu_terms">Tèrmines de impreu</string>
-    <string name="device_miui_title">MIUI agatadu!</string>
-    <string name="device_miui_subtitle">S\'installadore de sessione non podet installare aplicatziones pro neghe de sas otimizatziones de MIUI.</string>
     <string name="device_miui_description">Inabìlita sas otimizatziones pro permìtere s\'installatzione, si nono podet isseberare s\'installadore de raighina o de sos servìtzios.</string>
-    <string name="device_miui_extra">Si cheres podes isseberare s\'installadore nativu, ma tando no as a pòdere installare sos APK agrupados (partzidos).</string>
-    <string name="dialog_title_self_update">B\'at un\'agiornamentu nou disponìbile</string>
-    <string name="dialog_desc_native_split">Non podes installare sas aplicatziones agrupadas (partzidas) cun s\'installadore nativu. Muda s\'installadore tuo a su de sessione, servìtzios o raighina.</string>
     <string name="notification_channel_alerts">Faddinas e avisos</string>
     <string name="notification_group_activity">Iscarrigamentos e agiornamentos</string>
     <string name="notification_group_alerts">Avisos</string>
     <string name="notification_channel_export">Notìfica de esportatzione de sas aplicatziones</string>
     <string name="notification_channel_install">Notìfica de installatzione</string>
     <string name="notification_channel_downloads">Notìfica de iscarrigamentu</string>
-    <string name="pref_common_extra">Extras</string>
-    <string name="pref_filter_fdroid_summary">Non chirches agiornamentos pro sas aplicatziones installadas dae F-Droid</string>
-    <string name="pref_filter_fdroid_title">Filtra sas aplicatziones de F-Droid</string>
     <string name="pref_install_delete_summary">Sos APK iscarrigados ant a èssere iscantzellados deretu a pustis de s\'installatzione</string>
     <string name="pref_install_delete_title">Iscantzella sos apk a pustis de s\'installatzione</string>
     <string name="pref_install_mode_am">Installadore AM.</string>
@@ -244,7 +207,6 @@
     <string name="pref_install_mode_services">Servìtzios de Aurora (non prus suportados)</string>
     <string name="pref_install_mode_session">Installadore de sessione</string>
     <string name="pref_install_mode_microg">Installadore MicroG</string>
-    <string name="pref_install_mode_title">Manera de installatzione</string>
     <string name="pref_vending_version_title">Versione de Google Play</string>
     <string name="pref_vending_version_device">Predefinida (dae sa configuratzione de su dispositivu)</string>
     <string name="pref_network_title">Retze</string>
@@ -253,43 +215,29 @@
     <string name="pref_ui_title">Personalizatzione</string>
     <string name="pref_ui_no_for_you">Pàginas pro tene</string>
     <string name="pref_ui_no_for_you_desc">Ammustra sas pàginas pro tene in s\'ischermada printzipale</string>
-    <string name="pref_ui_similar_apps">Aplicatziones simigiantes e ligadas</string>
     <string name="pref_updates_incompatible">Ammustra sos agiornamentos chi podent fallire</string>
     <string name="pref_updates_incompatible_desc">Ammustra sos agiornamentos pro sas aplicatziones non cumpatìbiles o disabilitadas chi diant pòdere non s\'installare.</string>
     <string name="pref_updates_warn_trackers">Avisa de sos arrastadores noos in sos agiornamentos de sas aplicatziones</string>
     <string name="pref_updates_warn_trackers_desc">Ammustra un\'avisu in antis de agiornare cando sa versione noa annanghet arrastadores chi non bi fiant in sa versione installada</string>
     <string name="pref_self_update">Agiornamentu de Aurora Store</string>
     <string name="pref_self_update_desc">Propone sas versiones noas de Aurora Store in s\'ischeda Agiornamentos.</string>
-    <string name="pref_aurora_only">Filtra sas aplicatziones dae àteras fontes.</string>
-    <string name="pref_aurora_only_desc">Non chirches agiornamentos pro sas aplicatziones installadas dae fontes chi non sunt Aurora Store</string>
     <string name="pref_source_filters_title">Filtra sas aplicatziones dae àteras fontes</string>
     <string name="pref_source_filters_desc_all">Brinca totu sas aplicatziones no installadas dae Aurora Store</string>
     <string name="pref_source_filters_desc_none">Perunu installadore escluidu</string>
-    <string name="pref_source_filters_desc_count">%1$d installadore(s) escluidu(os)</string>
-    <string name="source_filters_all">Filtra totu sos àteros installadores</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="one">%1$d installadore(s) escluidu(os)</item>
+        <item quantity="other">%1$d installadore(s) escluidu(os)</item>
+    </plurals>
     <string name="source_filters_installers_header">Installadores ispetzìficos</string>
-    <string name="source_filters_installers_empty">Perunu installadore annantu ancora</string>
     <string name="source_filters_add">Annanghe un\'installadore</string>
     <string name="source_filters_add_dialog_hint">Inserta su nùmene de su pachete</string>
     <string name="source_filters_remove">Boga s\'installadore</string>
-    <string name="purchase_failed">Iscarrigamentu fallidu</string>
-    <string name="purchase_invalid">Aplicatzione non comporada</string>
-    <string name="purchase_unsupported">Aplicatzione non suportada</string>
-    <string name="purchase_not_found">Aplicatzione no agatada</string>
     <string name="purchase_no_file">No est istadu possìbile otènnere sos archìvios</string>
-    <string name="purchase_session_expired">Sessione iscadida, torra a intrare pro nde otènnere una noa.</string>
-    <string name="session_enjoy">Intra e godi·ti·la.</string>
     <string name="session_good">Totu bene.</string>
     <string name="session_init">Aprontende totu…</string>
     <string name="session_login">Intra in su contu tuo de Google Play</string>
-    <string name="session_login_failed_google">No est istadu possìbile intrare cun Google</string>
-    <string name="session_scrapped">Sessione ùrtima iscartada</string>
     <string name="session_verifying">Verifichende sa sessione</string>
-    <string name="session_verifying_google">Verifichende sa sessione de Google</string>
-    <string name="spoof_apply">Assegura·ti de torrare a intrare pro aplicare sa simulatzione</string>
-    <string name="insecure_anonymous_apply">Assegura·ti de torrare a intrare e de torrare a allùghere s\'aplicatzione pro aplicare sas modìficas.</string>
     <string name="tab_categories">Categorias</string>
-    <string name="tab_editor_choice">Seletzione de sos editores</string>
     <string name="tab_for_you">Pro tene</string>
     <string name="tab_top_charts">Classìficas</string>
     <string name="tab_top_free">De badas prus populares</string>
@@ -301,27 +249,19 @@
     <string name="title_about">Informatziones</string>
     <string name="title_account_manager">Contos</string>
     <string name="title_apps">Aplicatziones</string>
-    <string name="title_app_settings">Impostatziones de s\'aplicatzione</string>
     <string name="title_apps_games">Aplicatziones e giogos meos</string>
-    <string name="title_apps_library">Aplicatziones in sa biblioteca</string>
     <string name="title_blacklist_manager">Gestore de sa lista niedda</string>
     <string name="title_favourites_manager">Aplicatziones preferidas</string>
     <string name="title_device">Dispositivu</string>
     <string name="title_download_manager">Iscarrigamentos</string>
-    <string name="title_download_playstore">Play Store</string>
     <string name="title_games">Giogos</string>
     <string name="title_installation">Installatzione</string>
     <string name="title_installed">Installadas</string>
-    <string name="title_installer">Installadore de aplicatziones</string>
     <string name="insufficient_storage_title">Non b\'at bastante ispàtziu</string>
     <string name="insufficient_storage_desc">%1$s tenet bisòngiu de %2$s, ma b\'at a disponimentu petzi %3$s.</string>
     <string name="insufficient_storage_hint">Lìbera %1$s e torra a proare.</string>
-    <string name="title_install_favourites">Installare sas preferidas?</string>
-    <string name="install_favourites_summary">Custu at a iscarrigare e installare %1$d aplicatziones.</string>
     <string name="install_favourites_warning">Podes bìdere una rechesta de installatzione separada pro cada aplicatzione.</string>
-    <string name="title_library">Biblioteca</string>
     <string name="title_no_network">Peruna connessione</string>
-    <string name="title_purchase_history">Cronologia de sas còmporas</string>
     <string name="title_settings">Impostatziones</string>
     <string name="title_notifications">Notìficas</string>
     <string name="pref_notification_progress">Ammustra s\'avantzamentu de sos iscarrigamentos</string>
@@ -331,23 +271,12 @@
     <string name="pref_notification_disabled">Sas notìficas sunt istudadas</string>
     <string name="pref_notification_disabled_desc">Toca pro abilitare sas notìficas de Aurora Store</string>
     <string name="title_spoof_manager">Gestore de simulatzione</string>
-    <string name="title_search_suggestion">Cussìgiu de chirca</string>
-    <string name="title_search_results">Resurtados de sa chirca</string>
     <string name="title_updates">Agiornamentos</string>
     <string name="title_advanced">Avantzadu</string>
     <string name="title_manual_download">Iscarrigamentu manuale</string>
     <string name="toast_anonymous_restriction">No a disponimentu in sos contos anònimos</string>
-    <string name="toast_apk_blacklisted">In sa lista niedda</string>
-    <string name="toast_apk_whitelisted">In sa lista bianca</string>
     <string name="toast_app_unavailable">Aplicatzione no a disponimentu pro su dispositivu tuo</string>
     <string name="toast_clipboard_copied">Copiadu in punta de billete</string>
-    <string name="toast_developer_setting_failed">Allughe sas impostatziones de isvilupu dae sas impostatziones de su dispositivu pro las abèrrere.</string>
-    <string name="toast_permission_granted">Permissu frunidu</string>
-    <string name="toast_spoof_applied">Simulatzione de su dispositivu aplicada.</string>
-    <string name="toast_purchase_blocked">Sas còmporas de aplicatziones non sunt a disponimentu in sos contos anònimos.</string>
-    <string name="toast_manual_unavailable">Su còdighe de sa versione chi ses pedende no est a disponimentu.</string>
-    <string name="toast_manual_available">Bene meda, su còdighe de sa versione est a disponimentu. Iscarrigamentu in cursu.</string>
-    <string name="toast_page_unavailable">Pàgina de navigatzione no a disponimentu</string>
     <string name="toast_rated_success">Votadu, podet bisongiare unu pagu de tempus pro chi si bidat</string>
     <string name="toast_rated_failed">Imbiu de sa valutatzione fallidu</string>
     <string name="toast_aas_token_failed">Generatzione de su getone AAS fallidu</string>
@@ -356,12 +285,8 @@
     <string name="toast_import_success">Configuratzione de su dispositivu importada</string>
     <string name="toast_import_failed">No est istadu possìbile importare sa configuratzione de su dispositivu</string>
     <string name="toast_proxy_invalid">URL de su serbidore intermediàriu non vàlida, verìfica su formadu!</string>
-    <string name="toast_proxy_success">Serbidore intermediàriu impostadu</string>
-    <string name="toast_proxy_failed">No est istadu possìbile impostare su serbidore intermediàriu</string>
     <string name="app_updater_service_notif_title">Iscarrigamentu de sas aplicatziones in s\'isfundu</string>
     <string name="app_updater_service_notif_text">Abìlita s\'iscarrigamentu de sas aplicatziones in s\'isfundu</string>
-    <string name="update_available">agiornamentu disponìbile</string>
-    <string name="updates_available">agiornamentos disponìbiles</string>
     <string name="updates_self_header">Agiornamentu de Aurora Store</string>
     <string name="updates_self_desc">B\'at una versione prus noa de Aurora Store a disponimentu</string>
     <string name="updates_incompatible_header">Agiornamentos non cumpatìbiles</string>
@@ -376,29 +301,29 @@
     <string name="action_unignore">Torra a ammustrare</string>
     <string name="error">B\'at àpidu una faddina!</string>
     <string name="menu">Menù</string>
-    <string name="expand">Allarga</string>
-    <string name="spoof_property"><xliff:g id="manufacturer">%1$s</xliff:g> • API <xliff:g id="api">%2$s</xliff:g></string>
     <string name="item_required">Netzessàriu</string>
     <string name="item_optional">A issèberu</string>
     <string name="permissions_denied">Sos permissos netzessàrios sunt istados dennegados. Fruni·los pro sighire s\'atzione</string>
     <string name="search_hint">Chirca aplicatziones e giogos</string>
     <string name="requesting_new_session">Pedende una sessione noa</string>
     <string name="server_maintenance">Su serbidore no est a disponimentu pro manutentzione</string>
-    <string name="downloading_dep">Iscarrighende àteros archìvios pro <xliff:g id="app">%1$s</xliff:g></string>
     <string name="notification_channel_updates">Notìficas de sos agiornamentos</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> agiornamentos disponìbiles</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> agiornamentu disponìbile</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> agiornamentu disponìbile</item>
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> agiornamentos disponìbiles</item>
+    </plurals>
     <string name="notification_updates_available_desc_1">B\'at una versione noa de <xliff:g id="app_one_name">%1$s</xliff:g> a disponimentu</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> e <xliff:g id="app_two_name">%2$s</xliff:g></string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> e <xliff:g id="app_three_name">%3$s</xliff:g></string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> e àteras <xliff:g id="apps_count">%4$d</xliff:g></string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> e àteras <xliff:g id="apps_count">%4$d</xliff:g></item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> e àteras <xliff:g id="apps_count">%4$d</xliff:g></item>
+    </plurals>
     <string name="pref_updates_auto">Agiornamentos automàticos</string>
-    <string name="pref_updates_auto_desc">Cunfigura su cumportamentu de sos agiornamentos automàticos</string>
     <string name="pref_updates_auto_off">No agiornes sas aplicatziones in automàticu</string>
     <string name="pref_updates_auto_notify">Verìfica e notìfica sos agiornamentos disponìbiles</string>
     <string name="pref_updates_auto_install">Verìfica e installa in automàticu sos agiornamentos disponìbiles</string>
     <string name="pref_updates_check_frequency">Frecuèntzia de sos agiornamentos automàticos</string>
-    <string name="pref_updates_check_frequency_desc">Cada cantu Aurora chircat agiornamentos de sas aplicatziones.</string>
     <string name="pref_updates_check_frequency_3h">Cada 3 oras</string>
     <string name="pref_updates_check_frequency_6h">Cada 6 oras</string>
     <string name="pref_updates_check_frequency_12h">Cada 12 oras</string>
@@ -425,16 +350,8 @@
     <string name="pref_ui_layout_tab">Ischerta s\'ischeda predefinida</string>
     <string name="app_links_title">Ligàmenes de sas aplicatziones</string>
     <string name="app_links_desc">Permite a Aurora Store de abèrrere sos ligàmenes suportados</string>
-    <string name="google_play_store_desc">Google Play, connotu fintzas comente Google Play Store e in antis Android Market.</string>
-    <string name="android_market_desc">Android Market fiat una butega in lìnia chi fruniat aplicatziones pensadas pro sos dispositivos Android, serrada in su 2017.</string>
-    <string name="failed_apk_export">Esportatzione de sos APK fallida</string>
     <string name="no_apps_available">Peruna aplicatzione a disponimentu</string>
     <string name="app_info_downloads">Iscarrigamentos</string>
-    <string name="app_info_updated_on">Ùrtimu agiornamentu</string>
-    <string name="app_info_min_android">Versione mìnima de Android</string>
-    <string name="app_info_target_android">Livellu API de destinatzione</string>
-    <string name="action_skip">Brinca</string>
-    <string name="onboarding_title_installer">Installadore</string>
     <string name="onboarding_title_gsf">Cumpatibilidade de sas aplicatziones</string>
     <string name="onboarding_title_gsf_desc">Dipendèntzias chi mancant</string>
     <string name="onboarding_title_permissions">Permissos</string>
@@ -451,7 +368,6 @@
     <string name="onboarding_permission_doze_desc">Permite a Aurora Store de iscarrigare e agiornare aplicatziones in s\'isfundu</string>
     <string name="onboarding_permission_select">Aurora Store tenet bisòngiu de sos permissos chi sighint</string>
     <string name="onboarding_gms_agreement">Apo lèghidu e atzeto sos Tèrmines de impreu e sa Polìtica de riservadesa de microG</string>
-    <string name="onboarding_gms_missing">No amus agatadu sos Servìtzios de Google Play in su dispositivu tuo, e como medas aplicatziones connotas tenent bisòngiu de issos pro funtzionare bene!</string>
     <string name="onboarding_gms_microg">microG est una realizatzione lìbera e a còdighe abertu chi frunit funtzionalidades simigiantes pro fàghere funtzionare in sos dispositivos Android sas aplicatziones chi dipendent dae sos Servìtzios de Google Play, torrende·los a fàghere.\n\nmicroG permitit a sas aplicatziones de atzèdere a cussas API de Google, megiorende sa cumpatibilidade pro sos impreadores e donende vantàgios pro sa riservadesa. \n\nmicroG at a funtzionare in automàticu in s\'isfundu cando aberis aplicatziones chi dipendent dae sos Google Mobile Services.</string>
     <string name="microg_privacy_policy">Leghe sa Polìtica de riservadesa de microG</string>
     <string name="microg_license_agreement">Leghe sa Lissèntzia e s\'Acordu de microG</string>
@@ -497,7 +413,6 @@
     <string name="no_dispensers_available">Perunu distribudore a disponimentu</string>
     <string name="add_dispenser_title">Annanghe unu distribudore</string>
     <string name="add_dispenser_summary">Annanghe unu distribudore de getones a Aurora Store. Sos distribudores de getones frunint a Aurora Store sas credentziales de unu contu pro intrare in manera anònima.</string>
-    <string name="add_dispenser_error">URL non vàlida</string>
     <string name="add_dispenser_hint">URL de su distribudore</string>
     <string name="remove_dispenser_title">Bogare su distribudore?</string>
     <string name="remove_dispenser_summary">Cheres bogare su distribudore \"<xliff:g id="url">%1$s</xliff:g>\"?</string>
@@ -505,21 +420,19 @@
     <string name="remove">Boga</string>
     <string name="toast_fav_import_failed">Importatzione de sas preferidas fallida!</string>
     <string name="toast_fav_export_failed">Esportatzione de sas preferidas fallida!</string>
-    <string name="toast_fav_import_success">Preferidas importadas!</string>
-    <string name="toast_fav_export_success">Preferidas esportadas!</string>
-    <string name="toast_fav_install_enqueued">Installende %1$d aplicatziones</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="one">Installende %1$d aplicatziones</item>
+        <item quantity="other">Installende %1$d aplicatziones</item>
+    </plurals>
     <string name="toast_fav_install_none">Nudda de installare</string>
     <string name="toast_fav_install_failed">No est istadu possìbile otènnere sos detàllios de s\'aplicatzione</string>
     <string name="toast_black_import_failed">Importatzione de sa lista niedda fallida!</string>
     <string name="toast_black_export_failed">Esportatzione de sa lista niedda fallida!</string>
-    <string name="toast_black_import_success">Lista niedda importada!</string>
     <string name="toast_black_export_success">Lista niedda esportada!</string>
     <string name="export_app_title">Esportadore de archìvios</string>
     <string name="export_app_summary">Iseta, so esportende s\'archìviu tuo</string>
     <string name="export_app_summary_success">Pachete de s\'aplicatzione esportadu</string>
     <string name="export_app_summary_fail">No est istadu possìbile esportare su pachete de s\'aplicatzione</string>
-    <string name="action_logout_confirmation_title">Essire?</string>
-    <string name="action_logout_confirmation_message">Ses seguru de chèrrere essire?</string>
     <string name="check_updates">Chirca agiornamentos</string>
     <string name="checking_updates">Chirchende agiornamentos</string>
     <string name="force_restart_snack">Torrare a allùghere pro aplicare sas modìficas?</string>
@@ -540,11 +453,13 @@
     <string name="authentication_required_title">Autenticatzione rechesta</string>
     <string name="authentication_required_unarchive">Intra in su contu tuo de Google Play pro bogare s\'aplicatzione dae s\'archìviu!</string>
     <string name="default_spoof">Predefinida</string>
-    <string name="available_spoof">A disponimentu</string>
     <string name="header_blacklist_selected">In sa lista niedda</string>
     <string name="header_blacklist_others">Àteras</string>
     <string name="no_description">Peruna descritzione a disponimentu</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> permissos</string>
+    <plurals name="permissions_requested">
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> permissos</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> permissos</item>
+    </plurals>
     <string name="details_more_info">Àteras informatziones</string>
     <string name="details_more_files">Archìvios</string>
     <string name="details_more_target_api">Destinatzione</string>
@@ -595,7 +510,6 @@
         <item quantity="one">%d aplicatzione fallida</item>
         <item quantity="other">%d aplicatziones fallidas</item>
     </plurals>
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> aplicatziones installadas</string>
     <string name="installed_sort_filter">Òrdina e filtra</string>
     <string name="installed_sort_by">Òrdina pro</string>
     <string name="installed_sort_name">Nùmene</string>
@@ -614,22 +528,13 @@
     <string name="installed_updated_at">Agiornada <xliff:g id="when">%1$s</xliff:g></string>
     <string name="pref_network_microg_login_title">Imprea microG pro intrare in sos contos</string>
     <string name="pref_network_microg_login_desc">Autèntica·ti cun microG cando intras in sos contos de Google, pro un\'atzessu prus fàtzile</string>
-    <string name="set">Imposta</string>
-    <string name="disable">Disabìlita</string>
-    <string name="toast_proxy_disabled">Serbidore intermediàriu disabilitadu</string>
-    <string name="pref_network_proxy_desc">Abbàida e gesti sa configuratzione de su serbidore intermediàriu (proxy)</string>
-    <string name="pref_common_advanced">Avantzadas</string>
     <string name="pref_updates_restrictions_title">Restritziones de sos agiornamentos automàticos</string>
     <string name="pref_updates_restrictions_desc">Cunfigura sas restritziones de su dispositivu pro sos agiornamentos automàticos</string>
     <string name="pref_updates_restrictions_metered">Petzi in retzes chene lìmite de datos</string>
     <string name="pref_updates_restrictions_idle">Cando su dispositivu no est impreadu</string>
     <string name="pref_updates_restrictions_battery">Cando sa bateria no est bassa</string>
-    <string name="pref_updates_app_source">Fonte de sas aplicatziones</string>
     <string name="verification_failed">Verìfica de sos archìvios iscarrigados fallida</string>
     <string name="select_app_for_details">Seletziona un\'aplicatzione pro àteros detàllios</string>
     <string name="action_filter_no_ads">Peruna publitzidade</string>
-    <string name="action_filter_no_gms">Chene servìtzios de Play</string>
     <string name="loading">Carrighende</string>
-    <string name="page">Pàgina <xliff:g id="number">%1$d</xliff:g></string>
-    <string name="action_check">Verìfica</string>
 </resources>

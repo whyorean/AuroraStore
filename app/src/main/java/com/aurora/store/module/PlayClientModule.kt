@@ -11,13 +11,19 @@ import com.aurora.gplayapi.engine.OkHttpEngine
 import com.aurora.gplayapi.net.HttpEngine
 import com.aurora.gplayapi.session.DefaultPlaySessions
 import com.aurora.gplayapi.session.PlaySessions
+import com.aurora.gplayapi.web.PlayFormFactor
 import com.aurora.gplayapi.web.WebPlayClient
+import com.aurora.store.BuildConfig
+import com.aurora.store.data.availability.CountryLookup
+import com.aurora.store.data.availability.WebRegionLookup
+import com.aurora.store.data.availability.needsUsFallback
 import com.aurora.store.data.providers.AuroraAuthSessionSource
 import com.aurora.store.data.providers.SpoofProvider
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import java.util.Locale
 import javax.inject.Singleton
 import okhttp3.OkHttpClient
 
@@ -93,5 +99,51 @@ object PlayClientModule {
     @Singleton
     @Provides
     fun providesWebPlayClient(engine: HttpEngine, spoofProvider: SpoofProvider): WebPlayClient =
+        WebPlayClient(
+            engine,
+            locale = { spoofProvider.locale },
+            formFactor = {
+                webFormFactor(
+                    buildStore = BuildConfig.PLAY_FORM_FACTOR,
+                    spoofedDevice = spoofProvider.appliedDeviceProperties
+                        .takeIf { spoofProvider.isDeviceSpoofEnabled }
+                )
+            }
+        )
+
+    /** Play's TV store has nothing on a category's own page, so category pages ask for the phone store. */
+    @PhoneStore
+    @Singleton
+    @Provides
+    fun providesPhoneStoreWebPlayClient(
+        webPlayClient: WebPlayClient,
+        engine: HttpEngine,
+        spoofProvider: SpoofProvider
+    ): WebPlayClient = if (BuildConfig.PLAY_FORM_FACTOR == PlayFormFactor.PHONE) {
+        webPlayClient
+    } else {
         WebPlayClient(engine, locale = { spoofProvider.locale })
+    }
+
+    /**
+     * The user's own region first; then the US, which lists the most apps, so an app this
+     * region doesn't offer can still say where it is offered. Regions are rebuilt per lookup
+     * because the spoofed locale can change at runtime.
+     */
+    @Singleton
+    @Provides
+    fun providesCountryLookup(
+        engine: HttpEngine,
+        spoofProvider: SpoofProvider,
+        webPlayClient: WebPlayClient
+    ): CountryLookup = CountryLookup {
+        val locale = spoofProvider.locale
+        buildList {
+            add(WebRegionLookup(webPlayClient))
+            if (needsUsFallback(locale.country)) {
+                val us = Locale.Builder().setLanguage(locale.language).setRegion("US").build()
+                add(WebRegionLookup(WebPlayClient(engine, us)))
+            }
+        }
+    }
 }

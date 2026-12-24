@@ -17,8 +17,12 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
 
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
@@ -28,14 +32,6 @@
     <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
 
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-
-    <uses-permission
-        android:name="android.permission.USE_CREDENTIALS"
-        android:maxSdkVersion="22" />
-
-    <uses-feature
-        android:name="android.software.leanback"
-        android:required="false" />
 
     <uses-feature
         android:name="android.hardware.touchscreen"
@@ -49,13 +45,16 @@
         android:name="android.software.device_admin"
         android:required="false" />
 
+    <!-- requestLegacyExternalStorage still applies on Android 10 devices whatever the
+         targetSdk: without it the app can't write other apps' OBB folders there -->
     <application
         android:name=".AuroraApp"
         android:allowBackup="true"
-        android:banner="@drawable/ic_tv_banner"
+        android:backupAgent=".data.backup.AuroraBackupAgent"
         android:dataExtractionRules="@xml/backup_rules"
         android:enableOnBackInvokedCallback="true"
         android:fullBackupContent="@xml/backup_rules_legacy"
+        android:fullBackupOnly="true"
         android:hardwareAccelerated="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
@@ -77,20 +76,11 @@
                 <category android:name="android.intent.category.DEFAULT" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
-                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.SEND" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <data android:mimeType="text/plain" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.SHOW_APP_INFO" />
             </intent-filter>
         </activity>
 
-        <!-- Confirmation gate for external app-listing deep links (market:// & play.google.com) -->
+        <!-- Confirmation gate for every external way into a listing: market:// & play.google.com
+             links, shared links and SHOW_APP_INFO -->
         <activity
             android:name=".DeepLinkConfirmActivity"
             android:excludeFromRecents="true"
@@ -117,11 +107,29 @@
                 <data android:host="market.android.com" />
                 <data android:host="play.google.com" />
             </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <!-- DEFAULT, or an implicit startActivity of SHOW_APP_INFO can't find Aurora -->
+            <intent-filter>
+                <action android:name="android.intent.action.SHOW_APP_INFO" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
         </activity>
 
         <!-- Notification Action (Download Complete) -->
         <activity
             android:name=".data.activity.InstallActivity"
+            android:exported="false"
+            android:theme="@style/AppTheme.Translucent" />
+
+        <activity
+            android:name=".data.activity.ExternalInstallActivity"
+            android:excludeFromRecents="true"
             android:exported="false"
             android:theme="@style/AppTheme.Translucent" />
 
@@ -175,6 +183,11 @@
         <!-- Installation Status Receiver (Session Installer) -->
         <receiver
             android:name=".data.receiver.InstallerStatusReceiver"
+            android:exported="false" />
+
+        <!-- Uninstall Status Receiver (making way for an older version) -->
+        <receiver
+            android:name=".data.receiver.UninstallStatusReceiver"
             android:exported="false" />
 
         <!-- Cancel Download Receiver-->

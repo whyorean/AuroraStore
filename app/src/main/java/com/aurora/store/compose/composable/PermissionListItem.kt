@@ -5,12 +5,11 @@
 
 package com.aurora.store.compose.composable
 
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import com.aurora.store.R
@@ -29,15 +28,14 @@ fun PermissionListItem(
         headline = permission.title,
         supporting = permission.subtitle,
         trailing = {
-            TextButton(onClick = onAction, enabled = !permission.isGranted) {
-                Text(
-                    text = if (permission.isGranted) {
-                        stringResource(R.string.action_granted)
-                    } else {
-                        stringResource(R.string.action_grant)
-                    },
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+            if (permission.isGranted) {
+                RowActionDone(text = stringResource(R.string.action_granted))
+            } else {
+                val label = stringResource(R.string.action_grant_named, permission.title)
+                RowActionButton(
+                    modifier = Modifier.semantics { contentDescription = label },
+                    text = stringResource(R.string.action_grant),
+                    onClick = onAction
                 )
             }
         }

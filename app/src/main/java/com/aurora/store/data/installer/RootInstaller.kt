@@ -8,20 +8,22 @@ package com.aurora.store.data.installer
 import android.content.Context
 import android.os.Process
 import android.util.Log
-import com.aurora.extensions.TAG
 import com.aurora.store.AuroraApp
 import com.aurora.store.R
 import com.aurora.store.data.event.InstallerEvent
 import com.aurora.store.data.installer.base.InstallerBase
+import com.aurora.store.data.installer.base.runClaimed
 import com.aurora.store.data.model.Installer
 import com.aurora.store.data.model.InstallerInfo
 import com.aurora.store.data.room.download.Download
+import com.aurora.store.data.room.download.OlderVersionApproval
 import com.aurora.store.util.PackageUtil.isSharedLibraryInstalled
 import com.topjohnwu.superuser.Shell
 import dagger.hilt.android.qualifiers.ApplicationContext
-import java.util.regex.Pattern
 import javax.inject.Inject
 import javax.inject.Singleton
+
+private const val TAG = "RootInstaller"
 
 @Singleton
 class RootInstaller @Inject constructor(
@@ -42,69 +44,118 @@ class RootInstaller @Inject constructor(
             )
     }
 
+    private val cancels = InstallCancels()
+
     override fun install(download: Download) {
-        super.install(download)
-        if (isAlreadyQueued(download.packageName)) {
-            Log.i(TAG, "${download.packageName} already queued")
-        } else {
-            if (Shell.getShell().isRoot) {
-                download.sharedLibs.forEach {
-                    // Shared library packages cannot be updated
-                    if (!isSharedLibraryInstalled(context, it.packageName, it.versionCode)) {
-                        xInstall(download.packageName, download.versionCode, it.packageName)
-                    }
-                }
-                xInstall(download.packageName, download.versionCode)
-            } else {
-                postError(
-                    download.packageName,
-                    context.getString(R.string.installer_status_failure),
-                    context.getString(R.string.installer_root_unavailable)
-                )
-                Log.e(
-                    TAG,
-                    " >>>>>>>>>>>>>>>>>>>>>>>>>> NO ROOT ACCESS <<<<<<<<<<<<<<<<<<<<<<<<<<<<<"
-                )
+        val ran = AuroraApp.enqueuedInstalls.runClaimed(download.packageName) {
+            cancels.begin(download.packageName)
+            try {
+                installClaimed(download)
+            } finally {
+                cancels.finish(download.packageName)
             }
+        }
+        if (!ran) Log.i(TAG, "${download.packageName} already queued")
+    }
+
+    override fun cancelInstall(packageName: String) {
+        Log.i(TAG, "Cancelling the install of $packageName")
+        cancels.cancel(packageName)
+    }
+
+    private fun installClaimed(download: Download) {
+        super.install(download)
+        if (Shell.getShell().isRoot) {
+            download.sharedLibs.forEach {
+                // Shared library packages cannot be updated
+                if (!isSharedLibraryInstalled(context, it.packageName, it.versionCode)) {
+                    xInstall(download, it.packageName)
+                }
+            }
+            xInstall(download)
+        } else {
+            postError(
+                download.packageName,
+                context.getString(R.string.installer_status_failure),
+                context.getString(R.string.installer_root_unavailable)
+            )
+            Log.e(
+                TAG,
+                " >>>>>>>>>>>>>>>>>>>>>>>>>> NO ROOT ACCESS <<<<<<<<<<<<<<<<<<<<<<<<<<<<<"
+            )
         }
     }
 
-    private fun xInstall(packageName: String, versionCode: Long, sharedLibPkgName: String = "") {
-        var totalSize = 0
+    private fun xInstall(download: Download, sharedLibPkgName: String = "") {
+        val packageName = download.packageName
+        if (cancels.isCancelled(packageName)) {
+            removeFromInstallQueue(packageName)
+            return
+        }
+        val files = getFiles(download, sharedLibPkgName)
+        if (files.isEmpty()) {
+            // A missing file: an incomplete set must not be installed
+            removeFromInstallQueue(packageName)
+            postError(
+                packageName,
+                context.getString(R.string.installer_status_failure),
+                context.getString(R.string.installer_status_failure_session)
+            )
+            return
+        }
 
-        for (file in getFiles(packageName, versionCode, sharedLibPkgName)) {
-            totalSize += file.length().toInt()
+        var totalSize = 0L
+        for (file in files) {
+            totalSize += file.length()
         }
 
         val userId = Process.myUid() / 100_000
         val result: Shell.Result =
-            Shell.cmd("pm install-create -i $PLAY_PACKAGE_NAME --user $userId -r -S $totalSize")
-                .exec()
+            Shell.cmd(
+                installCreateArgs(
+                    userId = userId,
+                    totalSize = totalSize,
+                    olderVersion = download.olderVersionApproval != OlderVersionApproval.NONE &&
+                        sharedLibPkgName.isBlank()
+                ).joinToString(" ")
+            ).exec()
 
-        val response = result.out
+        val sessionId = parseSessionId(result.out)
 
-        val sessionIdPattern = Pattern.compile("(\\d+)")
-        val sessionIdMatcher = sessionIdPattern.matcher(response[0])
-        val found = sessionIdMatcher.find()
+        if (sessionId != null) {
+            fun abandonIfCancelled(): Boolean {
+                if (!cancels.isCancelled(packageName)) return false
+                Log.i(TAG, "Install of $packageName cancelled, abandoning session $sessionId")
+                Shell.cmd("pm install-abandon $sessionId").exec()
+                removeFromInstallQueue(packageName)
+                return true
+            }
 
-        if (found) {
-            val sessionId = sessionIdMatcher.group(1)?.toInt()
-            if (Shell.getShell().isRoot && sessionId != null) {
-                for (file in getFiles(packageName, versionCode, sharedLibPkgName)) {
+            if (Shell.getShell().isRoot) {
+                for (file in files) {
+                    if (abandonIfCancelled()) return
                     Shell.cmd(
-                        "cat \"${file.absoluteFile}\" | pm install-write -S ${file.length()} $sessionId \"${file.name}\""
+                        "cat ${shellQuote(file.absolutePath)} | " +
+                            "pm install-write -S ${file.length()} $sessionId ${shellQuote(
+                                file.name
+                            )}"
                     )
                         .exec()
                 }
 
+                if (abandonIfCancelled()) return
                 val shellResult = Shell.cmd("pm install-commit $sessionId").exec()
 
                 if (shellResult.isSuccess) {
-                    // Installation is not yet finished if this is a shared library
-                    if (packageName == download?.packageName) {
+                    // Installation is not yet finished if this is a shared library. Not decided by
+                    // packageName: that is always the app's, also for a library's commit.
+                    if (sharedLibPkgName.isBlank()) {
                         AppInstaller.recordPlayAttributedInstall(context, packageName)
-                        onInstallationSuccess()
+                        onInstallationSuccess(packageName)
                     }
+                } else if (cancels.isCancelled(packageName)) {
+                    // Cancelled while the commit ran: not an error to report
+                    removeFromInstallQueue(packageName)
                 } else {
                     removeFromInstallQueue(packageName)
                     AuroraApp.events.send(
@@ -132,5 +183,5 @@ class RootInstaller @Inject constructor(
         }
     }
 
-    private fun parseError(result: Shell.Result): String = result.err.joinToString(separator = "\n")
+    private fun parseError(result: Shell.Result): String = failureText(result.err, result.out)
 }

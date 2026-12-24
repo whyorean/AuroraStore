@@ -41,7 +41,7 @@ sealed class Screen : NavKey, Parcelable {
     data class AppDetails(val packageName: String) : Screen()
 
     @Serializable
-    data object Search : Screen()
+    data class Search(val query: String = "") : Screen()
 
     @Serializable
     data class PermissionRationale(val requiredPermissions: Set<PermissionType>) : Screen()
@@ -74,9 +74,6 @@ sealed class Screen : NavKey, Parcelable {
     data object Dispenser : Screen()
 
     @Serializable
-    data object Installer : Screen()
-
-    @Serializable
     data object Installed : Screen()
 
     @Serializable
@@ -99,7 +96,10 @@ sealed class Screen : NavKey, Parcelable {
     data object LanguagePreference : Screen()
 
     @Serializable
-    data object NetworkPreference : Screen()
+    data object AccountsPreference : Screen()
+
+    @Serializable
+    data object CompatibilityPreference : Screen()
 
     @Serializable
     data object UIPreference : Screen()

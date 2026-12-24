@@ -6,20 +6,19 @@
 package com.aurora.store.compose.ui.details.composable
 
 import android.text.format.DateUtils
-import android.widget.RatingBar
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -28,21 +27,23 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
-import androidx.compose.ui.viewinterop.AndroidView
-import coil3.compose.AsyncImage
-import coil3.request.ImageRequest
-import coil3.request.crossfade
+import androidx.compose.ui.unit.dp
 import com.aurora.gplayapi.model.Review
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraButton
+import com.aurora.store.compose.composable.AuroraTextButton
+import com.aurora.store.compose.composable.ConfirmDialog
 import com.aurora.store.compose.composable.SectionHeader
+import com.aurora.store.compose.composable.StarRating
+import com.aurora.store.compose.composable.UserAvatar
 import com.aurora.store.compose.preview.ThemePreviewProvider
 
 /**
@@ -52,29 +53,34 @@ import com.aurora.store.compose.preview.ThemePreviewProvider
  * in the AppDetailsScreen. Callers are responsible for only showing this to non-anonymous accounts
  * for installed apps.
  * @param review The user's existing review, used to pre-fill the form and drive the summary
+ * @param busy Whether a post or delete is in flight; the actions are disabled meanwhile
+ * @param posted Count of successful posts: the form closes when it changes, and stays open
+ *  with what was typed when a post fails
  * @param onSubmit Callback invoked with the rating, title and comment when the user posts
  * @param onDelete Callback invoked when the user confirms deletion of their review
  */
 @Composable
 fun UserReview(
     review: Review? = null,
+    busy: Boolean = false,
+    posted: Int = 0,
     onSubmit: (rating: Int, title: String, comment: String) -> Unit = { _, _, _ -> },
     onDelete: () -> Unit = {}
 ) {
-    // Default to editing only when there is no review yet. Keying on whether a review exists flips
-    // back to the summary once one is posted, while still letting "Edit" toggle within that state.
-    var isEditing by rememberSaveable(review == null) { mutableStateOf(review == null) }
+    // Default to editing only when there is no review yet. Keying on whether a review exists and
+    // on successful posts flips back to the summary once one is posted, while still letting
+    // "Edit" toggle within that state.
+    var isEditing by rememberSaveable(review == null, posted) { mutableStateOf(review == null) }
 
     if (review != null && !isEditing) {
-        ReviewSummary(review = review, onEdit = { isEditing = true }, onDelete = onDelete)
-    } else {
-        ReviewForm(
+        ReviewSummary(
             review = review,
-            onSubmit = { rating, title, comment ->
-                onSubmit(rating, title, comment)
-                isEditing = false
-            }
+            busy = busy,
+            onEdit = { isEditing = true },
+            onDelete = onDelete
         )
+    } else {
+        ReviewForm(review = review, busy = busy, onSubmit = onSubmit)
     }
 }
 
@@ -82,29 +88,20 @@ fun UserReview(
  * Read-only view of the user's posted review with actions to edit or delete it.
  */
 @Composable
-private fun ReviewSummary(review: Review, onEdit: () -> Unit, onDelete: () -> Unit) {
+private fun ReviewSummary(review: Review, busy: Boolean, onEdit: () -> Unit, onDelete: () -> Unit) {
     var showDeleteDialog by rememberSaveable { mutableStateOf(false) }
 
     if (showDeleteDialog) {
-        AlertDialog(
-            title = { Text(text = stringResource(R.string.details_review_delete_title)) },
-            text = { Text(text = stringResource(R.string.details_review_delete_message)) },
-            onDismissRequest = { showDeleteDialog = false },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        showDeleteDialog = false
-                        onDelete()
-                    }
-                ) {
-                    Text(text = stringResource(R.string.details_review_delete))
-                }
+        ConfirmDialog(
+            title = stringResource(R.string.details_review_delete_title),
+            text = stringResource(R.string.details_review_delete_message),
+            confirmLabel = stringResource(R.string.details_review_delete),
+            onConfirm = {
+                showDeleteDialog = false
+                onDelete()
             },
-            dismissButton = {
-                TextButton(onClick = { showDeleteDialog = false }) {
-                    Text(text = stringResource(android.R.string.cancel))
-                }
-            }
+            onDismiss = { showDeleteDialog = false },
+            destructive = true
         )
     }
 
@@ -113,23 +110,16 @@ private fun ReviewSummary(review: Review, onEdit: () -> Unit, onDelete: () -> Un
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = dimensionResource(R.dimen.spacing_medium)),
+            .padding(horizontal = dimensionResource(R.dimen.margin_page)),
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
     ) {
         Row(
             horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small)),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            AsyncImage(
-                model = ImageRequest.Builder(LocalContext.current)
-                    .data(review.userPhotoUrl)
-                    .crossfade(true)
-                    .build(),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .requiredSize(dimensionResource(R.dimen.icon_size_small))
-                    .clip(RoundedCornerShape(dimensionResource(R.dimen.radius_medium)))
+            UserAvatar(
+                model = review.userPhotoUrl.takeIf { it.isNotBlank() },
+                modifier = Modifier.requiredSize(dimensionResource(R.dimen.icon_size_small))
             )
             Column {
                 Text(
@@ -144,22 +134,9 @@ private fun ReviewSummary(review: Review, onEdit: () -> Unit, onDelete: () -> Un
                     ),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    AndroidView(
-                        factory = { context ->
-                            RatingBar(
-                                context,
-                                null,
-                                android.R.attr.ratingBarStyleIndicator
-                            ).apply {
-                                numStars = 5
-                                stepSize = 1F
-                                setIsIndicator(true)
-                            }
-                        },
-                        update = { it.rating = review.rating.toFloat() }
-                    )
+                    StarRating(rating = review.rating, starSize = 20.dp)
                     if (review.timeStamp > 0L) {
-                        Text(text = "·", style = MaterialTheme.typography.bodySmall)
+                        Text(text = "•", style = MaterialTheme.typography.bodySmall)
                         Text(
                             text = DateUtils.formatDateTime(
                                 LocalContext.current,
@@ -185,10 +162,10 @@ private fun ReviewSummary(review: Review, onEdit: () -> Unit, onDelete: () -> Un
             modifier = Modifier.align(Alignment.End),
             horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
         ) {
-            TextButton(onClick = { showDeleteDialog = true }) {
+            AuroraTextButton(onClick = { showDeleteDialog = true }, enabled = !busy) {
                 Text(text = stringResource(R.string.details_review_delete))
             }
-            TextButton(onClick = onEdit) {
+            AuroraTextButton(onClick = onEdit, enabled = !busy) {
                 Text(text = stringResource(R.string.details_review_edit))
             }
         }
@@ -201,6 +178,7 @@ private fun ReviewSummary(review: Review, onEdit: () -> Unit, onDelete: () -> Un
 @Composable
 private fun ReviewForm(
     review: Review?,
+    busy: Boolean,
     onSubmit: (rating: Int, title: String, comment: String) -> Unit
 ) {
     // Key on the field values rather than the Review instance: Review.equals only compares
@@ -214,46 +192,53 @@ private fun ReviewForm(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = dimensionResource(R.dimen.spacing_medium)),
+            .padding(horizontal = dimensionResource(R.dimen.margin_page)),
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
     ) {
-        AndroidView(
-            factory = { context ->
-                RatingBar(context, null, android.R.attr.ratingBarStyle).apply {
-                    numStars = 5
-                    stepSize = 1F
-                    setOnRatingBarChangeListener { _, value, fromUser ->
-                        if (fromUser) rating = value.toInt()
-                    }
-                }
-            },
-            update = { it.rating = rating.toFloat() }
-        )
+        StarRating(rating = rating, starSize = 32.dp, onRatingChange = { rating = it })
 
         OutlinedTextField(
             modifier = Modifier.fillMaxWidth(),
             value = title,
             onValueChange = { title = it },
-            placeholder = { Text(text = stringResource(R.string.details_ratings_title_hint)) },
+            label = { Text(text = stringResource(R.string.details_ratings_title_hint)) },
             singleLine = true,
-            shape = RoundedCornerShape(dimensionResource(R.dimen.radius_medium))
+            keyboardOptions = KeyboardOptions(
+                capitalization = KeyboardCapitalization.Sentences,
+                imeAction = ImeAction.Next
+            )
         )
 
         OutlinedTextField(
             modifier = Modifier.fillMaxWidth(),
             value = comment,
             onValueChange = { comment = it },
-            placeholder = { Text(text = stringResource(R.string.details_review_comment_hint)) },
+            label = { Text(text = stringResource(R.string.details_review_comment_hint)) },
             minLines = 3,
-            shape = RoundedCornerShape(dimensionResource(R.dimen.radius_medium))
+            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences)
         )
 
-        Button(
+        if (rating == 0) {
+            Text(
+                text = stringResource(R.string.details_review_rating_needed),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+
+        AuroraButton(
             modifier = Modifier.align(Alignment.End),
             onClick = { onSubmit(rating, title, comment) },
-            enabled = rating > 0
+            enabled = rating > 0 && !busy
         ) {
-            Text(text = stringResource(R.string.action_post))
+            if (busy) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(ButtonDefaults.IconSize),
+                    strokeWidth = ButtonDefaults.IconSize / 8
+                )
+            } else {
+                Text(text = stringResource(R.string.action_post))
+            }
         }
     }
 }

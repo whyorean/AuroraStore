@@ -18,7 +18,6 @@ import android.content.pm.PackageManager
 import android.os.Process
 import android.util.Log
 import androidx.core.app.PendingIntentCompat
-import com.aurora.extensions.TAG
 import com.aurora.extensions.isNAndAbove
 import com.aurora.extensions.isOAndAbove
 import com.aurora.extensions.isSAndAbove
@@ -30,6 +29,7 @@ import com.aurora.store.R
 import com.aurora.store.data.event.InstallerEvent
 import com.aurora.store.data.installer.AppInstaller.Companion.ACTION_INSTALL_STATUS
 import com.aurora.store.data.installer.AppInstaller.Companion.EXTRA_DISPLAY_NAME
+import com.aurora.store.data.installer.AppInstaller.Companion.EXTRA_MAIN_PACKAGE_NAME
 import com.aurora.store.data.installer.AppInstaller.Companion.EXTRA_PACKAGE_NAME
 import com.aurora.store.data.installer.AppInstaller.Companion.EXTRA_VERSION_CODE
 import com.aurora.store.data.installer.base.InstallerBase
@@ -47,15 +47,22 @@ import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
 
+private const val TAG = "SessionInstaller"
+
 @Singleton
 class SessionInstaller @Inject constructor(
     @ApplicationContext private val context: Context
 ) : InstallerBase(context) {
 
     val currentSessionId: Int?
-        get() = enqueuedSessions.firstOrNull()?.last()?.sessionId
+        get() = synchronized(queueLock) { enqueuedSessions.firstOrNull()?.lastOrNull()?.sessionId }
 
     private val packageInstaller = context.packageManager.packageInstaller
+
+    // The queue is touched from install() on worker/IO threads, from the PackageInstaller
+    // callback on the main thread and from cancelInstall(): every access goes through this lock.
+    // Never hold it while staging, which copies the APKs.
+    private val queueLock = Any()
     private val enqueuedSessions = mutableListOf<MutableSet<SessionInfo>>()
     private val committedSessions: MutableSet<Int> =
         Collections.newSetFromMap(ConcurrentHashMap())
@@ -68,10 +75,12 @@ class SessionInstaller @Inject constructor(
         override fun onActiveChanged(sessionId: Int, active: Boolean) {}
 
         override fun onProgressChanged(sessionId: Int, progress: Float) {
-            val packageName = enqueuedSessions
-                .find { set -> set.any { it.sessionId == sessionId } }
-                ?.first()
-                ?.packageName
+            val packageName = synchronized(queueLock) {
+                enqueuedSessions
+                    .find { set -> set.any { it.sessionId == sessionId } }
+                    ?.first()
+                    ?.packageName
+            }
 
             if (packageName != null && progress > 0.0) {
                 AuroraApp.events.send(
@@ -85,31 +94,35 @@ class SessionInstaller @Inject constructor(
 
         override fun onFinished(sessionId: Int, success: Boolean) {
             committedSessions.remove(sessionId)
+            InstallerBase.confirmationDone(sessionId)
 
-            val sessionSet =
-                enqueuedSessions.find { it.any { session -> session.sessionId == sessionId } }
-                    ?: return
+            val abandoned = synchronized(queueLock) {
+                val sessionSet =
+                    enqueuedSessions.find { it.any { session -> session.sessionId == sessionId } }
+                        ?: return
+                val settled = sessionSet.settle(sessionId, success) ?: return
 
-            // Find session safely, if not found return
-            val sessionToRemove = sessionSet.firstOrNull { it.sessionId == sessionId } ?: return
-
-            // Remove the session safely
-            sessionSet.remove(sessionToRemove)
-
-            if (success && sessionSet.isNotEmpty()) {
-                commitInstall(sessionSet.first()) // Proceed with next session (shared lib), if any
-                return
-            }
-
-            // Manually remove empty sets using iterator (for API 21 support)
-            val iterator = enqueuedSessions.iterator()
-            while (iterator.hasNext()) {
-                if (iterator.next().isEmpty()) {
-                    iterator.remove()
+                settled.next?.let {
+                    commitInstall(it)
+                    return
                 }
+
+                enqueuedSessions.removeAll { it.isEmpty() }
+                commitNextPending()
+                settled.abandoned
             }
 
-            commitNextPending()
+            // A shared library failed or was declined: the app it is for goes with it, rather
+            // than its own prompt coming up next, for an install that can't work
+            abandoned.forEach {
+                Log.i(
+                    TAG,
+                    "Abandoning ${it.packageName}, a shared library it needs wasn't installed"
+                )
+                markSessionCancelled(it.sessionId)
+                runCatching { packageInstaller.abandonSession(it.sessionId) }
+                removeFromInstallQueue(it.packageName)
+            }
         }
     }
 
@@ -133,37 +146,72 @@ class SessionInstaller @Inject constructor(
     override fun install(download: Download) {
         super.install(download)
 
-        val sessionSet =
-            enqueuedSessions.find { set -> set.any { it.packageName == download.packageName } }
-        if (sessionSet != null) {
-            Log.i(TAG, "${download.packageName} already queued")
-            commitInstall(sessionSet.first())
-        } else {
-            Log.i(TAG, "Received session install request for ${download.packageName}")
-            val sessionInfoSet = mutableSetOf<SessionInfo>()
-
-            download.sharedLibs.forEach {
-                // Shared library packages cannot be updated
-                if (!isSharedLibraryInstalled(context, it.packageName, it.versionCode)) {
-                    stageInstall(
-                        download.packageName,
-                        download.versionCode,
-                        it.packageName
-                    )?.let { sessionID ->
-                        sessionInfoSet.add(SessionInfo(sessionID, it.packageName, it.versionCode))
-                    }
+        val repeat = synchronized(queueLock) {
+            findQueued(download.packageName)?.first()?.let { head ->
+                val action = repeatInstallAction(
+                    headCommitted = head.sessionId in committedSessions,
+                    awaitsConfirmation = InstallerBase.confirmationFor(head.sessionId) != null
+                )
+                if (action == RepeatInstallAction.COMMIT) commitInstall(head)
+                head to action
+            }
+        }
+        if (repeat != null) {
+            val (head, action) = repeat
+            Log.i(TAG, "${download.packageName} already queued ($action)")
+            if (action != RepeatInstallAction.COMMIT) removeFromInstallQueue(head.packageName)
+            if (action == RepeatInstallAction.SHOW_CONFIRMATION) {
+                InstallerBase.confirmationFor(head.sessionId)?.let { confirm ->
+                    startInstallActivity(head.packageName, download.displayName, confirm)
                 }
             }
+            return
+        }
 
-            stageInstall(download.packageName, download.versionCode)?.let { sessionID ->
-                sessionInfoSet.add(
-                    SessionInfo(
-                        sessionID,
-                        download.packageName,
-                        download.versionCode,
-                        download.displayName
-                    )
+        Log.i(TAG, "Received session install request for ${download.packageName}")
+        val sessionInfoSet = linkedSetOf<SessionInfo>()
+
+        // All or nothing: the app can't be installed without the libraries it needs. A failed
+        // staging has already reported the error and left the queue (see stageInstall).
+        fun abandonStaged() = sessionInfoSet.forEach {
+            runCatching { packageInstaller.abandonSession(it.sessionId) }
+        }
+
+        // Staging copies every APK: do it without holding the queue lock
+        for (lib in download.sharedLibs) {
+            // Shared library packages cannot be updated
+            if (isSharedLibraryInstalled(context, lib.packageName, lib.versionCode)) continue
+
+            val sessionId =
+                stageInstall(download, lib.packageName)
+            if (sessionId == null) return abandonStaged()
+
+            sessionInfoSet.add(
+                SessionInfo(
+                    sessionId,
+                    lib.packageName,
+                    lib.versionCode,
+                    mainPackageName = download.packageName
                 )
+            )
+        }
+
+        val sessionId = stageInstall(download)
+            ?: return abandonStaged()
+        sessionInfoSet.add(
+            SessionInfo(sessionId, download.packageName, download.versionCode, download.displayName)
+        )
+
+        synchronized(queueLock) {
+            // Another call may have queued this app while this one was staging
+            val queuedMeanwhile = findQueued(download.packageName)
+            if (queuedMeanwhile != null) {
+                Log.i(TAG, "${download.packageName} was queued meanwhile, dropping this staging")
+                sessionInfoSet.forEach {
+                    runCatching { packageInstaller.abandonSession(it.sessionId) }
+                }
+                commitInstall(queuedMeanwhile.first())
+                return
             }
 
             // Enqueue and trigger installation
@@ -172,17 +220,23 @@ class SessionInstaller @Inject constructor(
         }
     }
 
-    override fun cancelInstall(packageName: String) {
-        val sessionSet = enqueuedSessions
-            .find { set -> set.any { it.packageName == packageName } } ?: return
+    /** The queued set holding [packageName]; call with [queueLock] held. */
+    private fun findQueued(packageName: String): MutableSet<SessionInfo>? =
+        enqueuedSessions.find { set -> set.any { it.packageName == packageName } }
 
-        Log.i(TAG, "Abandoning staged session(s) for $packageName")
-        sessionSet.forEach {
-            markSessionCancelled(it.sessionId)
-            runCatching { packageInstaller.abandonSession(it.sessionId) }
-            committedSessions.remove(it.sessionId)
+    override fun cancelInstall(packageName: String) {
+        synchronized(queueLock) {
+            val sessionSet = findQueued(packageName) ?: return
+
+            Log.i(TAG, "Abandoning staged session(s) for $packageName")
+            sessionSet.forEach {
+                markSessionCancelled(it.sessionId)
+                runCatching { packageInstaller.abandonSession(it.sessionId) }
+                committedSessions.remove(it.sessionId)
+                InstallerBase.confirmationDone(it.sessionId)
+            }
+            enqueuedSessions.remove(sessionSet)
         }
-        enqueuedSessions.remove(sessionSet)
         removeFromInstallQueue(packageName)
     }
 
@@ -196,45 +250,54 @@ class SessionInstaller @Inject constructor(
      * and lands the user on the system's "Can't install app" screen.
      */
     private fun commitNextPending() {
-        enqueuedSessions
-            .mapNotNull { it.firstOrNull() }
-            .firstOrNull { it.sessionId !in committedSessions }
-            ?.let(::commitInstall)
+        synchronized(queueLock) {
+            enqueuedSessions
+                .mapNotNull { it.firstOrNull() }
+                .firstOrNull { it.sessionId !in committedSessions }
+                ?.let(::commitInstall)
+        }
     }
 
-    private fun stageInstall(
-        packageName: String,
-        versionCode: Long,
-        sharedLibPkgName: String = ""
-    ): Int? {
+    private fun stageInstall(download: Download, sharedLibPkgName: String = ""): Int? {
+        val packageName = download.packageName
         val resolvedPackageName = sharedLibPkgName.ifBlank { packageName }
+        val files = getFiles(download, sharedLibPkgName)
 
         // Size hint lets the system reserve space (and evict its cache) for the staged copy.
-        val totalSize = runCatching {
-            getFiles(packageName, versionCode, sharedLibPkgName).sumOf { it.length() }
-        }.getOrDefault(0L)
+        val totalSize = runCatching { files.sumOf { it.length() } }.getOrDefault(0L)
 
-        val sessionParams = buildSessionParams(resolvedPackageName, totalSize)
-        val sessionId = packageInstaller.createSession(sessionParams)
-        val session = packageInstaller.openSession(sessionId)
-
+        // Anything thrown here, not only an IOException (a full disk, a session the system
+        // refuses), abandons the session: a staged copy left behind holds its space until the
+        // next cold start
+        var sessionId: Int? = null
         return try {
-            Log.i(TAG, "Writing splits to session for $packageName")
-            getFiles(packageName, versionCode, sharedLibPkgName).forEach { file ->
-                file.inputStream().use { input ->
-                    session.openWrite(
-                        "${resolvedPackageName}_${file.name}",
-                        0,
-                        file.length()
-                    ).use { output ->
-                        input.copyTo(output)
-                        session.fsync(output)
+            // A missing file: an incomplete set must not be installed
+            if (files.isEmpty()) {
+                throw IOException(context.getString(R.string.installer_status_failure_session))
+            }
+            val id = packageInstaller.createSession(
+                buildSessionParams(resolvedPackageName, totalSize)
+            )
+            sessionId = id
+            packageInstaller.openSession(id).use { session ->
+                Log.i(TAG, "Writing splits to session for $packageName")
+                files.forEach { file ->
+                    file.inputStream().use { input ->
+                        session.openWrite(
+                            "${resolvedPackageName}_${file.name}",
+                            0,
+                            file.length()
+                        ).use { output ->
+                            input.copyTo(output)
+                            session.fsync(output)
+                        }
                     }
                 }
             }
-            sessionId
-        } catch (exception: IOException) {
-            session.abandon()
+            id
+        } catch (exception: Exception) {
+            Log.e(TAG, "Failed to stage $resolvedPackageName", exception)
+            sessionId?.let { runCatching { packageInstaller.abandonSession(it) } }
             removeFromInstallQueue(packageName)
             postError(packageName, exception.localizedMessage, exception.stackTraceToString())
             null
@@ -272,7 +335,12 @@ class SessionInstaller @Inject constructor(
             val existingSessionInfo = packageInstaller.getSessionInfo(sessionInfo.sessionId)
             if (existingSessionInfo == null) {
                 Log.e(TAG, "Session ${sessionInfo.sessionId} is no longer valid.")
-                return removeFromInstallQueue(sessionInfo.packageName)
+                removeFromInstallQueue(sessionInfo.packageName)
+                return postError(
+                    sessionInfo.packageName,
+                    context.getString(R.string.installer_status_failure),
+                    "Session ${sessionInfo.sessionId} is no longer valid"
+                )
             }
 
             commitSession(sessionInfo)
@@ -292,6 +360,7 @@ class SessionInstaller @Inject constructor(
         } catch (e: Exception) {
             committedSessions.remove(sessionInfo.sessionId)
             Log.e(TAG, "Error committing session: ${e.message}")
+            postError(sessionInfo.packageName, e.localizedMessage, e.stackTraceToString())
         } finally {
             removeFromInstallQueue(sessionInfo.packageName)
         }
@@ -305,6 +374,7 @@ class SessionInstaller @Inject constructor(
             putExtra(EXTRA_PACKAGE_NAME, sessionInfo.packageName)
             putExtra(EXTRA_VERSION_CODE, sessionInfo.versionCode)
             putExtra(EXTRA_DISPLAY_NAME, sessionInfo.displayName)
+            sessionInfo.mainPackageName?.let { putExtra(EXTRA_MAIN_PACKAGE_NAME, it) }
             addFlags(Intent.FLAG_RECEIVER_FOREGROUND)
         }
 
@@ -316,22 +386,19 @@ class SessionInstaller @Inject constructor(
             true
         )
     }
+}
 
-    enum class ServiceResultCode(val code: Int, val reason: String) {
-        SUCCESS(0, "Request successful"),
-        SERVICE_VERSION_UPDATE_REQUIRED(2, "Interface depends on a higher version"),
-        SERVICE_INVALID(4, "Service is invalid"),
-        METHOD_UNSUPPORTED(5, "Interface is not supported"),
-        RESOLUTION_REQUIRED(6, "Needs to be resolved by opening PendingIntent"),
-        NETWORK_ERROR(7, "Network exception, unable to complete interface request"),
-        INTERNAL_ERROR(8, "Internal code error, incorrect parameter transmission in scenario"),
-        TIMEOUT(10, "Interface access timeout return"),
-        DEAD_CLIENT(12, "Current client is unavailable"),
-        RESPONSE_ERROR(13, "Server returns abnormal response"),
-        PROTOCOL_ERROR(15, "Not signed Huawei App Market agreement");
+internal enum class RepeatInstallAction { COMMIT, SHOW_CONFIRMATION, NOTHING }
 
-        companion object {
-            fun fromCode(code: Int): ServiceResultCode? = entries.find { it.code == code }
-        }
-    }
+/**
+ * Committing a queued session again makes the system dispatch it twice (a second
+ * confirmation, or "Can't install app" for the loser): reshow or leave it instead.
+ */
+internal fun repeatInstallAction(
+    headCommitted: Boolean,
+    awaitsConfirmation: Boolean
+): RepeatInstallAction = when {
+    !headCommitted -> RepeatInstallAction.COMMIT
+    awaitsConfirmation -> RepeatInstallAction.SHOW_CONFIRMATION
+    else -> RepeatInstallAction.NOTHING
 }

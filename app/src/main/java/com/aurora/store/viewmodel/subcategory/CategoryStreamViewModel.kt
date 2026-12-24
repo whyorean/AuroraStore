@@ -10,11 +10,11 @@ package com.aurora.store.viewmodel.subcategory
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.aurora.extensions.TAG
 import com.aurora.gplayapi.model.StreamBundle
 import com.aurora.gplayapi.model.StreamCluster
 import com.aurora.gplayapi.web.WebPlayClient
 import com.aurora.store.data.model.ViewState
+import com.aurora.store.module.PhoneStore
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -25,10 +25,12 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
+private const val TAG = "CategoryStreamViewModel"
+
 @HiltViewModel(assistedFactory = CategoryStreamViewModel.Factory::class)
 class CategoryStreamViewModel @AssistedInject constructor(
     @Assisted val browseUrl: String,
-    private val webPlayClient: WebPlayClient
+    @param:PhoneStore private val webPlayClient: WebPlayClient
 ) : ViewModel() {
 
     @AssistedFactory
@@ -65,7 +67,7 @@ class CategoryStreamViewModel @AssistedInject constructor(
                     Log.i(TAG, "End of Bundle")
                 }
             } catch (e: Exception) {
-                _viewState.value = ViewState.Error(e.message)
+                _viewState.value = pageFailureState(streamBundle, e.message)
             }
         }
     }
@@ -95,3 +97,7 @@ class CategoryStreamViewModel @AssistedInject constructor(
         }
     }
 }
+
+/** A failed fetch keeps the rows already shown; only a first page that fails is an error. */
+internal fun pageFailureState(shown: StreamBundle, message: String?): ViewState =
+    if (shown.hasClusters()) ViewState.Success(shown) else ViewState.Error(message)

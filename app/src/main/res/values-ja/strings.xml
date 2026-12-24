@@ -10,18 +10,14 @@
     <string name="about_telegram_summary">Aurora のサポートグループに参加して、議論や提案をしましょう</string>
     <string name="about_telegram">Telegram</string>
     <string name="about_paypal_summary">PayPal で寄付する</string>
-    <string name="about_paypal">PayPal</string>
     <string name="about_libera_summary">Liberapay でパートナーになる</string>
     <string name="about_libera">Liberapay</string>
     <string name="about_gitlab_summary">Aurora Store のソースコードは GitLab の Aurora OSS から取得できます</string>
     <string name="about_gitlab">GitLab</string>
     <string name="about_fdroid_summary">Aurora Store は F-Droid で入手できます</string>
     <string name="about_fdroid">F-Droid</string>
-    <string name="about_bitcoin_eth_summary">Ethereum (ETH) で寄付する</string>
     <string name="about_bitcoin_eth">Ethereum</string>
-    <string name="about_bitcoin_btc_summary">Bitcoin (BTC) で寄付する</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_bch_summary">Bitcoin Cash (BCH) で寄付する</string>
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
     <string name="about_bhim_summary">UPI で寄付する</string>
     <string name="about_bhim">BHIM - UPI</string>
@@ -29,13 +25,8 @@
     <string name="onboarding_welcome_select">ようこそ</string>
     <string name="onboarding_title_welcome">ようこそ</string>
     <string name="onboarding_title_permissions">権限</string>
-    <string name="onboarding_title_installer">インストーラー</string>
     <string name="onboarding_permission_select">Aurora Store は以下の権限が必要です</string>
-    <string name="dialog_title_self_update">更新が利用できます</string>
-    <string name="device_miui_extra">ネイティブインストーラーを選択することもできますが、その場合バンドル(分割された) APK をインストールできません。</string>
     <string name="device_miui_description">インストールするには MIUI の最適化を無効化するか、Root あるいは Service インストーラーを選択してください。</string>
-    <string name="device_miui_subtitle">MIUI の最適化のためセッションインストーラーでアプリをインストールできません。</string>
-    <string name="device_miui_title">MIUI 検出！</string>
     <string name="menu_terms">利用規約</string>
     <string name="menu_license">ライセンス</string>
     <string name="menu_disclaimer">免責</string>
@@ -60,16 +51,11 @@
     <string name="filter_review_critical">低評価</string>
     <string name="filter_review_all">すべて</string>
     <string name="exodus_view_report">レポートを見る</string>
-    <string name="exodus_substring">個の既知のトラッカーが見つかりました:</string>
     <string name="exodus_progress">トラッカーを確認中…</string>
     <string name="exodus_powered">Exodus Privacy により提供</string>
     <string name="exodus_no_tracker">既知のトラッカーを含んでいません</string>
-    <string name="download_speed_estimating">計算中</string>
-    <string name="download_resume_all">すべて再開</string>
     <string name="download_queued">待機中</string>
-    <string name="download_pause_all">すべて一時停止</string>
     <string name="download_none">ダウンロードなし</string>
-    <string name="download_metadata">メタデータ取得中</string>
     <string name="download_force_clear_all">すべて強制クリア</string>
     <string name="download_failed">ダウンロードに失敗しました</string>
     <string name="download_eta_calculating">計算中</string>
@@ -109,70 +95,39 @@
     <string name="action_share">共有</string>
     <string name="action_search">検索</string>
     <string name="action_restart">再スタート</string>
-    <string name="action_resume">再開</string>
     <string name="action_post">投稿</string>
     <string name="action_pending">待機中</string>
     <string name="action_open">開く</string>
-    <string name="action_ok">OK</string>
     <string name="action_next">次へ</string>
-    <string name="action_logout">ログアウト</string>
     <string name="action_leave">退出する</string>
     <string name="action_later">後で</string>
     <string name="action_join">参加する</string>
     <string name="action_installing">インストール中</string>
-    <string name="action_installations">インストール</string>
     <string name="action_install">インストール</string>
-    <string name="action_ignore">無視</string>
     <string name="action_granted">付与済み</string>
     <string name="action_grant">付与</string>
-    <string name="action_get_local_apk">アプリバンドルを保存</string>
     <string name="action_finish">完了</string>
     <string name="action_filter_rating">レーティング</string>
-    <string name="action_filter_paid_apps">購入済み</string>
-    <string name="action_filter_misc">その他</string>
-    <string name="action_filter_gsf_dependent_apps">GSF に依存</string>
-    <string name="action_filter_downloads">ダウンロード</string>
-    <string name="action_filter_apps_with_ads">広告を含む</string>
-    <string name="action_filter_apply">適用</string>
-    <string name="action_filter_all">すべて</string>
-    <string name="action_filter">フィルター</string>
     <string name="action_export">エクスポート</string>
-    <string name="action_disable">無効化</string>
-    <string name="action_copy_link">リンクをコピー</string>
-    <string name="action_copy">コピー</string>
     <string name="action_close">閉じる</string>
     <string name="action_clear">クリア</string>
     <string name="action_cancel">キャンセル</string>
     <string name="action_blacklist_add">ブラックリストに追加</string>
-    <string name="action_blacklist">ブラックリスト</string>
     <string name="action_back">戻る</string>
-    <string name="account_logout">Aurora からログアウトする</string>
     <string name="title_device">デバイス</string>
     <string name="onboarding_permission_esa_desc">大容量アプリやゲームの APK 拡張ファイル (OBB) を保存します。</string>
-    <string name="toast_purchase_blocked">匿名アカウントではアプリ購入ができません。</string>
-    <string name="toast_spoof_applied">デバイス偽装を適用しました。</string>
-    <string name="toast_permission_granted">承認済み</string>
-    <string name="toast_developer_setting_failed">デバイス設定で開発者設定を有効化してください。</string>
     <string name="toast_clipboard_copied">クリップボードにコピーしました</string>
-    <string name="toast_apk_whitelisted">ホワイトリスト</string>
-    <string name="toast_apk_blacklisted">ブラックリスト</string>
     <string name="toast_anonymous_restriction">匿名アカウントでは使用できません</string>
     <string name="title_updates">更新</string>
     <string name="title_spoof_manager">偽装マネージャー</string>
     <string name="title_settings">設定</string>
-    <string name="title_purchase_history">購入履歴</string>
     <string name="title_no_network">ネットワーク接続がありません</string>
-    <string name="title_library">ライブラリ</string>
-    <string name="title_installer">アプリインストーラー</string>
     <string name="title_installed">インストール済み</string>
     <string name="title_installation">インストール</string>
     <string name="title_games">ゲーム</string>
-    <string name="title_download_playstore">Play ストア</string>
     <string name="title_download_manager">ダウンロード</string>
     <string name="title_blacklist_manager">ブラックリストマネージャー</string>
-    <string name="title_apps_library">ライブラリのアプリ</string>
     <string name="tab_categories">カテゴリ</string>
-    <string name="tab_editor_choice">エディターのおすすめ</string>
     <string name="title_apps_games">マイアプリ＆ゲーム</string>
     <string name="title_apps">アプリ</string>
     <string name="title_account_manager">アカウント</string>
@@ -183,42 +138,25 @@
     <string name="tab_top_free">無料</string>
     <string name="tab_top_charts">ランキング</string>
     <string name="tab_for_you">おすすめ</string>
-    <string name="spoof_apply">偽装を有効化するため再ログインしてください</string>
-    <string name="purchase_session_expired">セッションが失効しました。新しいセッションを取得するため再ログインしてください。</string>
-    <string name="purchase_unsupported">アプリがサポートされていません</string>
     <string name="purchase_no_file">ファイルを取得できません</string>
-    <string name="purchase_not_found">アプリが見つかりません</string>
-    <string name="purchase_invalid">アプリが購入されていません</string>
-    <string name="purchase_failed">ダウンロード失敗</string>
     <string name="pref_ui_title">カスタマイズ</string>
-    <string name="pref_install_mode_title">インストール方法</string>
     <string name="pref_install_mode_session">セッションインストーラー</string>
     <string name="pref_install_mode_services">Aurora Services (非推奨)</string>
     <string name="pref_install_mode_root">Root インストーラー</string>
     <string name="pref_install_mode_native">ネイティブインストーラー (非推奨)</string>
     <string name="pref_install_delete_title">インストール後に APK を削除</string>
     <string name="pref_install_delete_summary">ダウンロードしたAPKをインストール後すぐに削除</string>
-    <string name="pref_filter_fdroid_title">F-Droid アプリを除外</string>
-    <string name="pref_filter_fdroid_summary">F-Droidからインストールしたアプリのアップデートを無視する</string>
     <string name="onboarding_permission_installer_desc">Aurora Store からのアプリのインストールを許可</string>
     <string name="onboarding_permission_installer">インストーラー権限</string>
-    <string name="insecure_anonymous_apply">変更を反映するにはアプリを再起動し、ログインし直してください。</string>
     <string name="pref_network_title">ネットワーク</string>
-    <string name="pref_common_extra">その他</string>
-    <string name="toast_manual_unavailable">要求したバージョン番号は利用できません。</string>
-    <string name="toast_manual_available">おめでとう！要求したバージョンコードが利用できます。ダウンロード中。</string>
     <string name="title_manual_download">手動ダウンロード</string>
-    <string name="pref_ui_similar_apps">類似のアプリ</string>
     <string name="pref_ui_no_for_you_desc">ホーム画面におすすめページを表示する</string>
     <string name="pref_ui_no_for_you">おすすめページ</string>
     <string name="pref_ui_layout_tab">デフォルトタブを設定</string>
     <string name="pref_ui_layout">レイアウト</string>
-    <string name="details_no_app_match">アプリが見つかりませんでした</string>
-    <string name="dialog_desc_native_split">ネイティブインストーラーではバンドル(分割された)アプリをインストールできません。インストーラーをセッション、Service、Root のいずれかに変更してください。</string>
     <string name="toast_aas_token_failed">AASトークンを生成できませんでした</string>
     <string name="toast_rated_failed">評価に失敗しました</string>
     <string name="toast_rated_success">評価完了、表示まで時間がかかる場合があります</string>
-    <string name="toast_page_unavailable">閲覧ページがありません</string>
     <string name="app_updater_service_notif_text">バックグラウンドアプリダウンロードを有効化する</string>
     <string name="app_updater_service_notif_title">バックグラウンドアプリダウンロード</string>
     <string name="toast_export_failed">デバイス設定をエクスポートできませんでした</string>
@@ -226,48 +164,39 @@
     <string name="installer_am_unavailable">App Manager をインストールするかインストーラーを変更してください。</string>
     <string name="pref_install_mode_am">AM インストーラー:</string>
     <string name="download_progress">ダウンロード中 • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
-    <string name="download_paused">一時停止 • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g></string>
     <string name="server_maintenance">サーバーがメンテナンスのため停止しています</string>
     <string name="download_eta_hrs">残り%1$d時間%2$d分%3$d秒</string>
     <string name="download_eta_min">残り%1$d分%2$d秒</string>
     <string name="download_eta_sec">残り%1$d秒</string>
-    <string name="session_enjoy">ログインしてお楽しみください。</string>
-    <string name="update_available">更新があります</string>
-    <string name="session_verifying_google">Google セッションを認証中</string>
-    <string name="updates_available">個の更新があります</string>
-    <string name="spoof_property"><xliff:g id="manufacturer">%1$s</xliff:g> • API <xliff:g id="api">%2$s</xliff:g></string>
     <string name="search_hint">アプリ・ゲームを検索</string>
     <string name="requesting_new_session">新しいセッションを要求中</string>
     <string name="onboarding_permission_notifications">通知</string>
     <string name="onboarding_permission_notifications_desc">インストール状況の通知を送る</string>
     <string name="session_init">準備中…</string>
-    <string name="session_login_failed_google">Google でログインできませんでした</string>
-    <string name="session_scrapped">セッションを破棄しました</string>
     <string name="session_verifying">セッションを認証中</string>
     <string name="title_advanced">高度な設定</string>
     <string name="session_good">すべて順調。</string>
     <string name="error">エラーが発生しました！</string>
     <string name="menu">メニュー</string>
-    <string name="expand">展開する</string>
     <string name="permissions_denied">必要な権限が拒否されました。続けるためには許可してください</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g>個の更新があります</string>
+    <plurals name="notification_updates_available">
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g>個の更新があります</item>
+    </plurals>
     <string name="pref_install_mode_shizuku">Shizuku インストーラー</string>
     <string name="pref_install_mode_dhizuku">Dhizuku インストーラー</string>
     <string name="installer_shizuku_unavailable">Shizuku がインストールされていないか、正常に動作していません。</string>
     <string name="installer_dhizuku_unavailable">Dhizuku がインストールされていないか、正常に動作していません。</string>
     <string name="installer_dhizuku_outdated">Dhizuku のバージョンが古すぎます。2.9 以降に更新してください。</string>
-    <string name="downloading_dep">追加ファイルをダウンロードしています：<xliff:g id="app">%1$s</xliff:g></string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g> と <xliff:g id="app_two_name">%2$s</xliff:g> 及び <xliff:g id="app_three_name">%3$s</xliff:g></string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g> と <xliff:g id="app_two_name">%2$s</xliff:g> ､ <xliff:g id="app_three_name">%3$s</xliff:g> 及び <xliff:g id="apps_count">%4$d</xliff:g> 個のアプリ</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g> と <xliff:g id="app_two_name">%2$s</xliff:g> ､ <xliff:g id="app_three_name">%3$s</xliff:g> 及び <xliff:g id="apps_count">%4$d</xliff:g> 個のアプリ</item>
+    </plurals>
     <string name="action_import">インポート</string>
     <string name="notification_channel_updates">更新の通知</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g>個の更新があります</string>
     <string name="notification_updates_available_desc_1">新しいバージョンがあります: <xliff:g id="app_one_name">%1$s</xliff:g></string>
     <string name="toast_import_success">デバイス設定をインポートしました</string>
     <string name="toast_import_failed">デバイス設定をインポートできませんでした</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> と <xliff:g id="app_two_name">%2$s</xliff:g></string>
-    <string name="title_search_suggestion">検索候補</string>
-    <string name="title_search_results">検索結果</string>
     <string name="bad_request">内部エラーが発生しました。しばらくしてからもう一度お試しください</string>
     <string name="server_unreachable">サーバーに接続できませんでした</string>
     <string name="login_rate_limited">ログイン試行の回数が上限を超えました</string>
@@ -278,22 +207,13 @@
     <string name="failed_to_generate_session">セッションを作成できませんでした</string>
     <string name="app_links_desc">Aurora Store に対応リンクを開くことを許可してください</string>
     <string name="app_links_title">アプリのリンク</string>
-    <string name="google_play_store_desc">Google Play は Google Play ストアとしても知られ、以前は Android マーケットと呼ばれていました。</string>
     <string name="verifying_new_session">新しいセッションを検証中</string>
-    <string name="title_app_settings">アプリ設定</string>
-    <string name="android_market_desc">Android マーケットは、Android デバイス用にデザインされたソフトウェアアプリケーションを提供するオンラインストアでしたが、2017年に廃止されました。</string>
     <string name="details_ratings_title_hint">評価タイトル</string>
     <string name="pref_network_proxy_url">プロキシ URL</string>
-    <string name="pref_updates_check_frequency_desc">アプリ更新の確認周期</string>
-    <string name="pref_aurora_only">Aurora Store アプリのみ</string>
     <string name="toast_proxy_invalid">プロキシ URL が無効です。形式を確認してください！</string>
-    <string name="pref_aurora_only_desc">Aurora Store でインストールしたアプリのみを更新とインストール済みアプリに表示</string>
-    <string name="toast_proxy_success">プロキシの設定に成功しました</string>
     <string name="pref_updates_check_frequency">自動更新周期</string>
-    <string name="toast_proxy_failed">プロキシの設定に失敗しました</string>
     <string name="pref_updates_auto">自動更新</string>
     <string name="onboarding_permission_doze">バックグラウンドダウンロード</string>
-    <string name="pref_updates_auto_desc">自動更新の動作を設定する</string>
     <string name="action_request_analysis">分析を要求</string>
     <string name="pref_vending_version_title">Google Playのバージョン</string>
     <string name="pref_vending_version_device">デフォルト (端末設定による)</string>
@@ -301,7 +221,6 @@
     <string name="pref_updates_auto_notify">更新を確認して通知する</string>
     <string name="pref_updates_auto_off">自動更新しない</string>
     <string name="onboarding_permission_doze_desc">Aurora Storeがバックグラウンドでダウンロード、更新することを許可する</string>
-    <string name="failed_apk_export">APKのエクスポートに失敗しました</string>
     <string name="pref_updates_incompatible">互換性のない更新を表示する</string>
     <string name="pref_updates_incompatible_desc">インストールに失敗する可能性がある非互換、や無効化したアプリの更新を表示する</string>
     <string name="pref_clear_device_owner_title">端末所有者を解除</string>
@@ -338,7 +257,6 @@
     <string name="no_dispensers_available">ディスペンサーは存在しません</string>
     <string name="add_dispenser_title">ディスペンサーを追加</string>
     <string name="add_dispenser_summary">トークンディスペンサーを Aurora Store に追加します。トークンディスペンサーは、匿名アカウントでログインするための認証情報を Aurora Store に提供します。</string>
-    <string name="add_dispenser_error">不正な URL です</string>
     <string name="add_dispenser_hint">ディスペンサーの URL</string>
     <string name="remove_dispenser_title">ディスペンサーを削除しますか?</string>
     <string name="remove_dispenser_summary">ディスペンサー「<xliff:g id="url">%1$s</xliff:g>」を削除しますか？</string>
@@ -350,7 +268,6 @@
     <string name="about_aurora_store_subtitle">Aurora Store の詳細を知る</string>
     <string name="about_aurora_store_summary">Aurora Store を使用すると、公式の Google Playストア からアプリの検索やダウンロードができます。アプリの詳細、スクリーンショット、更新、レビューを確認したり、Google Play からデバイスに直接 APK をダウンロードしたりできます。Aurora Store を使用するには、Google Play アカウントが必要であり、Aurora Store を初めて開いたときに Google アカウントでログインする必要があります。 \n \n従来のアプリ ストアとは異なり、Aurora Store はアプリを所有、ライセンス供与、配布しません。Aurora Store のすべてのアプリ、アプリの説明、スクリーンショット、その他のコンテンツは、Google Playストアから直接アクセス、ダウンロード、表示されます。Aurora Store は架け橋やブラウザのように機能し、Google Play アカウントにログインして Google Play からアプリを見つけることができます。 \n \nAurora Store は、Google、Playストア、Aurora Store を通じてダウンロードされたアプリは、アプリ開発者から承認、広告、または許可を受けておらず、また、Aurora Store はそれらと提携、協力、及び関係も一切ありませんのでご了承ください。</string>
     <string name="toast_app_unavailable">このアプリはこの端末で使用できません</string>
-    <string name="action_logout_confirmation_message">本当にログアウトしますか？</string>
     <string name="check_updates">更新を確認</string>
     <string name="force_restart_title">Aurora Store を再起動</string>
     <string name="force_restart_summary">設定を適用するには、Aurora Store を再起動する必要があります</string>
@@ -360,19 +277,15 @@
     <string name="details_no_favourites">お気に入りのアプリがありません</string>
     <string name="title_favourites_manager">お気に入りアプリ</string>
     <string name="toast_fav_export_failed">お気に入りのエクスポートに失敗しました！</string>
-    <string name="toast_fav_import_success">お気に入りをインポートしました！</string>
-    <string name="toast_fav_export_success">お気に入りをエクスポートしました！</string>
     <string name="details_data_safety_title">データの安全性</string>
     <string name="details_data_safety_subtitle">開発者が宣言したデータのプライバシーと安全対策</string>
     <string name="onboarding_permission_installer_legacy_desc">不明なソースからのアプリのインストールを許可</string>
-    <string name="action_uninstall_success">アンインストールに成功しました</string>
     <string name="pref_network_proxy_url_message">すべてのデータを Proxy 経由で渡すには、有効な Proxy の URL を入力します。</string>
     <string name="item_required">必須</string>
     <string name="item_optional">任意</string>
     <string name="export_app_title">ファイルのエクスポート</string>
     <string name="export_app_summary_success">App bundle のエクスポートに成功しました</string>
     <string name="export_app_summary_fail">App bundle のエクスポートに失敗しました</string>
-    <string name="action_logout_confirmation_title">ログアウトしますか？</string>
     <string name="status_downloading">ダウンロード中</string>
     <string name="status_failed">失敗</string>
     <string name="status_cancelled">キャンセル</string>
@@ -383,40 +296,31 @@
     <string name="notification_channel_install">インストール通知</string>
     <string name="notification_channel_downloads">ダウンロード通知</string>
     <string name="action_install_microG">microG バンドルのインストール</string>
-    <string name="action_remove_all">すべて削除</string>
-    <string name="action_select_all">すべて選択</string>
     <string name="details_data_safety_collect">このアプリが収集する可能性のあるデータ</string>
     <string name="details_data_safety_collect_none">開発者は、このアプリがユーザーデータを収集しないと表明しています。</string>
     <string name="details_data_safety_shared">このアプリが共有する可能性のあるデータ</string>
     <string name="details_data_safety_share_none">デベロッパーによると、このアプリはユーザーデータを他の企業や組織と共有しません。</string>
     <string name="exodus_tracker_desc">このバージョンのアプリには、Exodus Privacyのデータベースにまだ存在しないトラッカーがまだ含まれている可能性があります。</string>
-    <string name="pref_common_advanced">もっと</string>
     <string name="onboarding_title_gsf">アプリ互換性</string>
-    <string name="pref_updates_app_source">アプリソース</string>
     <string name="pref_network_microg_login_desc">Googleアカウントへのサインイン時にmicroGを使用した認証を行い、よりシンプルなサインインフローを実現します</string>
     <string name="authentication_required_title">認証する必要があります</string>
     <string name="pref_updates_restrictions_title">自動更新の制限</string>
-    <string name="available_spoof">利用可能</string>
     <string name="toast_black_export_success">ブラックリストをエクスポートしました！</string>
-    <string name="toast_black_import_success">ブラックリストをインポートしました！</string>
     <string name="plexus_progress">互換性をチェックしています…</string>
     <string name="checking_updates">更新の確認</string>
     <string name="loading">読み込み中</string>
     <string name="made_with_love">インド製造<xliff:g id="heart_emoji">%1$s</xliff:g></string>
     <string name="pref_install_mode_microg">MicroG インストーラー</string>
-    <string name="app_info_min_android">最低限Androidバージョン</string>
     <string name="onboarding_title_gsf_desc">依存関係が不足しています</string>
     <string name="details_more_info">もっとみる</string>
-    <string name="exodus_report_trackers"><xliff:g id="number_of_trackers">%1$d</xliff:g> 個のトラッカーが <xliff:g id="app_version_name">%2$s</xliff:g> で見つかりました</string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="other"><xliff:g id="number_of_trackers">%1$d</xliff:g> 個のトラッカーが <xliff:g id="app_version_name">%2$s</xliff:g> で見つかりました</item>
+    </plurals>
     <string name="filter_latest">最新</string>
     <string name="installer_microg_misconfigured">MicroG installer は誤った構成が原因でアプリのインストールに失敗しました。</string>
     <string name="no_apps_available">利用可能なアプリはありません</string>
     <string name="app_info_downloads">ダウンロード</string>
-    <string name="app_info_updated_on">最終更新</string>
-    <string name="app_info_target_android">ターゲット API レベル</string>
-    <string name="action_skip">スキップ</string>
     <string name="onboarding_gms_agreement">microGサービスの利用規約とプライバシーポリシーを読み、同意します</string>
-    <string name="onboarding_gms_missing">Google Play 開発者サービスがお使いのデバイス上で見つかりませんでした。現在、いくつかの人気アプリが正常に動作するには開発者サービスが必要です!</string>
     <string name="microg_privacy_policy">microG のプライバシーポリシーを読む</string>
     <string name="microg_license_agreement">microG のライセンスと利用規約を読む</string>
     <string name="microg_website">microG プロジェクトのウェブサイトを閲覧する</string>
@@ -430,7 +334,9 @@
     <string name="authentication_required_unarchive">アプリのアーカイブを解除するためにはGoogle Play アカウントにログインしてください!</string>
     <string name="default_spoof">デフォルト</string>
     <string name="no_description">説明が利用できません</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> 個の権限</string>
+    <plurals name="permissions_requested">
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> 個の権限</item>
+    </plurals>
     <string name="details_more_target_api">ターゲット</string>
     <string name="details_more_package_name">パッケージ名</string>
     <string name="details_more_content_rating">コンテンツの評価</string>
@@ -451,12 +357,7 @@
     <string name="preparing_to_install">インストール準備中</string>
     <string name="permission_required">権限が必要です</string>
     <string name="permissions_required">権限が必要です</string>
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> 個のアプリがインストールされています</string>
     <string name="pref_network_microg_login_title">アカウントのログインにmicroGを使用する</string>
-    <string name="set">設定</string>
-    <string name="disable">無効</string>
-    <string name="toast_proxy_disabled">プロキシを無効にしました</string>
-    <string name="pref_network_proxy_desc">プロキシ構成の表示と管理</string>
     <string name="pref_updates_restrictions_desc">自動アップデートのためにデバイス制限を設定する</string>
     <string name="pref_updates_restrictions_metered">定額制ネットワークのみ</string>
     <string name="pref_updates_restrictions_idle">デバイスがアイドル時の場合のみ</string>
@@ -464,8 +365,6 @@
     <string name="verification_failed">ダウンロードしたファイルの検証に失敗しました</string>
     <string name="select_app_for_details">詳細を確認するアプリを選択</string>
     <string name="action_filter_no_ads">広告なし</string>
-    <string name="action_filter_no_gms">Google Play 開発者サービスなし</string>
-    <string name="page"><xliff:g id="number">%1$d</xliff:g> ページ</string>
     <string name="onboarding_gms_microg">microGは、Androidデバイス向けにGoogle Play Servicesに依存するアプリを再実装によって動作させる、同様の機能を提供する無料のオープンソース実装です。\n\nmicroGはアプリがこれらのGoogle APIにアクセスすることを可能にし、ユーザーの互換性を高めつつプライバシー上の利点を提供します。\n\nGoogle Mobile Servicesに依存するアプリケーションを開くと、microGはバックグラウンドで自動的に動作します。</string>
     <string name="account_default">デフォルト</string>
     <string name="account_remove">削除</string>
@@ -497,7 +396,6 @@
     <string name="action_free_up_space">空き容量を増してください</string>
     <string name="download_failed_storage">アプリをダウンロードするには、十分な空き容量がありません</string>
     <string name="exodus_report_history">バージョン履歴</string>
-    <string name="exodus_history_version">%1$s (%2$s)</string>
     <string name="exodus_latest">最新</string>
     <string name="insufficient_storage_title">空き容量が足りていません</string>
     <string name="pref_updates_check_frequency_3h">3時間毎</string>
@@ -513,7 +411,9 @@
     <string name="pref_ui_theme">テーマ</string>
     <string name="pref_ui_dynamic_color">ダイナミックカラー</string>
     <string name="manual_download_select_version">バージョンを選択してください</string>
-    <string name="toast_fav_install_enqueued">%1$dつのアプリをインストールしています</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="other">%1$dつのアプリをインストールしています</item>
+    </plurals>
     <string name="status_installing">インストール中</string>
     <string name="status_installed">インストール済</string>
     <string name="installed_sort_size">サイズ</string>

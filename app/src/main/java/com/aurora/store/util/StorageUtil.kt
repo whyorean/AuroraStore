@@ -11,12 +11,13 @@ import android.os.storage.StorageManager
 import android.provider.Settings
 import android.util.Log
 import androidx.core.content.getSystemService
-import com.aurora.extensions.TAG
 import com.aurora.extensions.isNMR1AndAbove
 import com.aurora.extensions.isOAndAbove
 import com.aurora.store.data.model.StorageRequirement
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+
+private const val TAG = "StorageUtil"
 
 object StorageUtil {
 
@@ -24,11 +25,17 @@ object StorageUtil {
 
     /**
      * Play reports only the download size, so the install copy is approximated as the same
-     * again. Returns 0 for an unknown size, so a 0-byte app is never blocked on a guess.
+     * again. Downloads run one at a time, each followed by its install, so only one install
+     * copy exists at once. With [autoDelete] each download is also gone once installed, and
+     * the largest one is what must fit; without, every download stays.
+     *
+     * Returns 0 for an unknown size, so a 0-byte app is never blocked on a guess.
      */
-    fun requiredBytes(downloadSizes: List<Long>): Long {
-        val total = downloadSizes.filter { it > 0 }.sumOf { it * 2 }
-        return if (total > 0) total + BUFFER_BYTES else 0
+    fun requiredBytes(downloadSizes: List<Long>, autoDelete: Boolean): Long {
+        val sizes = downloadSizes.filter { it > 0 }
+        val largest = sizes.maxOrNull() ?: return 0
+        val downloads = if (autoDelete) largest else sizes.sum()
+        return downloads + largest + BUFFER_BYTES
     }
 
     /**
@@ -52,7 +59,10 @@ object StorageUtil {
         downloadSizes: List<Long>,
         appName: String? = null
     ): StorageRequirement = StorageRequirement(
-        required = requiredBytes(downloadSizes),
+        required = requiredBytes(
+            downloadSizes,
+            Preferences.getBoolean(context, Preferences.PREFERENCE_AUTO_DELETE, true)
+        ),
         available = availableBytes(context),
         appName = appName,
         appCount = downloadSizes.size

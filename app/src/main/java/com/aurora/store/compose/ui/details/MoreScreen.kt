@@ -23,7 +23,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.WindowAdaptiveInfo
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -38,17 +40,21 @@ import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.extensions.adaptiveNavigationIcon
+import com.aurora.extensions.adaptiveNavigationLabel
 import com.aurora.extensions.copyToClipBoard
 import com.aurora.extensions.isWindowCompact
-import com.aurora.extensions.toast
 import com.aurora.gplayapi.model.App
 import com.aurora.gplayapi.model.AppFile
+import com.aurora.gplayapi.model.Country
 import com.aurora.store.R
+import com.aurora.store.compose.composable.CountryChips
 import com.aurora.store.compose.composable.Info
 import com.aurora.store.compose.composable.ScrollHint
 import com.aurora.store.compose.composable.SectionHeader
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.app.AppListItem
+import com.aurora.store.compose.composable.bottomOnly
+import com.aurora.store.compose.composable.exceptBottom
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
@@ -63,16 +69,26 @@ fun MoreScreen(
     moreViewModel: MoreViewModel = hiltViewModel(
         key = "$packageName/more",
         creationCallback = { factory: MoreViewModel.Factory ->
-            factory.create(appDetailsViewModel.app.value!!.dependencies.dependentPackages)
+            factory.create(
+                packageName,
+                appDetailsViewModel.app.value!!.dependencies.dependentPackages
+            )
         }
     )
 ) {
     val app by appDetailsViewModel.app.collectAsStateWithLifecycle()
     val dependencies by moreViewModel.dependentApps.collectAsStateWithLifecycle()
+    val countries by moreViewModel.countries.collectAsStateWithLifecycle()
+
+    LaunchedEffect(Unit) {
+        moreViewModel.fetchDependencies()
+        moreViewModel.fetchCountries()
+    }
 
     ScreenContent(
         app = app!!,
         dependencies = dependencies,
+        countries = countries,
         onNavigateTo = onNavigateTo
     )
 }
@@ -81,6 +97,7 @@ fun MoreScreen(
 private fun ScreenContent(
     app: App,
     dependencies: List<App>? = null,
+    countries: List<Country>? = null,
     onNavigateTo: (Destination) -> Unit = {},
     windowAdaptiveInfo: WindowAdaptiveInfo = currentWindowAdaptiveInfoV2()
 ) {
@@ -93,7 +110,8 @@ private fun ScreenContent(
         topBar = {
             TopAppBar(
                 title = topAppBarTitle,
-                navigationIcon = windowAdaptiveInfo.adaptiveNavigationIcon
+                navigationIcon = windowAdaptiveInfo.adaptiveNavigationIcon,
+                navigationLabel = windowAdaptiveInfo.adaptiveNavigationLabel
             )
         }
     ) { paddingValues ->
@@ -101,14 +119,15 @@ private fun ScreenContent(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(paddingValues)
+                .padding(paddingValues.exceptBottom())
         ) {
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
                 state = listState,
                 verticalArrangement = Arrangement.spacedBy(
                     dimensionResource(R.dimen.spacing_medium)
-                )
+                ),
+                contentPadding = paddingValues.bottomOnly()
             ) {
                 item {
                     SectionHeader(title = stringResource(R.string.details_description))
@@ -117,7 +136,7 @@ private fun ScreenContent(
                 item {
                     Text(
                         modifier = Modifier.padding(
-                            horizontal = dimensionResource(R.dimen.spacing_medium)
+                            horizontal = dimensionResource(R.dimen.margin_page)
                         ),
                         text = AnnotatedString.fromHtml(
                             htmlString = app.description
@@ -144,10 +163,17 @@ private fun ScreenContent(
                 item {
                     AppInfoMore(app = app)
                 }
+
+                if (!countries.isNullOrEmpty()) {
+                    item {
+                        CountryChips(countries = countries)
+                    }
+                }
             }
             ScrollHint(
                 listState = listState,
-                modifier = Modifier.align(Alignment.BottomCenter)
+                modifier = Modifier.align(Alignment.BottomCenter),
+                bottomPadding = paddingValues.calculateBottomPadding()
             )
         }
     }
@@ -157,7 +183,7 @@ private fun ScreenContent(
  * Composable to show dependencies of an app
  */
 @Composable
-private fun AppDependencies(dependencies: List<App>, onNavigateTo: (Destination) -> Unit) {
+internal fun AppDependencies(dependencies: List<App>, onNavigateTo: (Destination) -> Unit) {
     SectionHeader(title = stringResource(R.string.details_dependencies))
     if (dependencies.isEmpty()) {
         Info(
@@ -165,7 +191,12 @@ private fun AppDependencies(dependencies: List<App>, onNavigateTo: (Destination)
         )
     } else {
         LazyRow(modifier = Modifier.fillMaxWidth()) {
-            items(items = dependencies, key = { item -> item.id }) { app ->
+            // Play can list a package twice, and the id is only a hash: either repeats a key,
+            // which crashes the list
+            items(
+                items = dependencies.distinctBy { it.packageName },
+                key = { item -> item.packageName }
+            ) { app ->
                 AppListItem(
                     app = app,
                     onClick = { onNavigateTo(Destination.AppDetails(app.packageName)) }
@@ -176,7 +207,7 @@ private fun AppDependencies(dependencies: List<App>, onNavigateTo: (Destination)
 }
 
 @Composable
-private fun AppFiles(files: List<AppFile>) {
+internal fun AppFiles(files: List<AppFile>) {
     val context = LocalContext.current
     SectionHeader(title = stringResource(R.string.details_more_files))
     files.forEach { file ->
@@ -189,15 +220,25 @@ private fun AppFiles(files: List<AppFile>) {
     }
 }
 
+/**
+ * Play sends the certificate hash as base64url, sometimes plain base64; null when it
+ * doesn't decode, so one odd hash can't crash the page.
+ */
 @OptIn(ExperimentalStdlibApi::class)
-private fun decodeBase64UrlToHex(base64Url: String) =
-    Base64.decode(base64Url, Base64.URL_SAFE).toHexString()
+private fun decodeBase64UrlToHex(base64: String): String? {
+    val flags = if (base64.any { it == '+' || it == '/' }) Base64.DEFAULT else Base64.URL_SAFE
+    return try {
+        Base64.decode(base64, flags).toHexString()
+    } catch (exception: IllegalArgumentException) {
+        null
+    }
+}
 
 /**
  * Composable to show more information about the app that maybe advanced
  */
 @Composable
-private fun AppInfoMore(app: App) {
+internal fun AppInfoMore(app: App) {
     SectionHeader(title = stringResource(R.string.details_more_info))
     Info(
         title = AnnotatedString(
@@ -238,23 +279,23 @@ private fun AppInfoMore(app: App) {
         )
     }
 
-    val certHashes = app.certificateSetList.mapNotNull { it.sha256.takeIf { s -> s.isNotBlank() } }
-        .map { decodeBase64UrlToHex(it) }
+    val certHashes = remember(app.certificateSetList) {
+        app.certificateSetList.mapNotNull { it.sha256.takeIf { s -> s.isNotBlank() } }
+            .mapNotNull { decodeBase64UrlToHex(it) }
+    }
     if (certHashes.isNotEmpty()) {
         val context = LocalContext.current
         certHashes.forEachIndexed { index, certHash ->
             val title = if (certHashes.size == 1) {
                 stringResource(R.string.details_more_certificate_hash)
             } else {
-                "${stringResource(R.string.details_more_certificate_hash)} ${index + 1}"
+                stringResource(R.string.details_more_certificate_hash_numbered, index + 1)
             }
             Info(
                 title = AnnotatedString(text = title),
                 description = AnnotatedString(text = certHash),
-                onClick = {
-                    context.copyToClipBoard(certHash)
-                    context.toast(R.string.toast_clipboard_copied)
-                }
+                onClickLabel = stringResource(R.string.action_copy),
+                onClick = { context.copyToClipBoard(certHash) }
             )
         }
     }

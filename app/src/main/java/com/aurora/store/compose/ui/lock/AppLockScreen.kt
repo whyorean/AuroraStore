@@ -5,25 +5,29 @@
 
 package com.aurora.store.compose.ui.lock
 
+import android.content.Intent
+import android.provider.Settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
-import androidx.compose.ui.unit.dp
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraButton
+import com.aurora.store.compose.composable.AuroraTextButton
 import com.aurora.store.compose.preview.ThemePreviewProvider
 
 /**
@@ -32,13 +36,18 @@ import com.aurora.store.compose.preview.ThemePreviewProvider
  * it, e.g. after the user dismissed the prompt.
  */
 @Composable
-fun AppLockScreen(onUnlock: () -> Unit) {
+fun AppLockScreen(
+    canAuthenticate: Boolean = true,
+    onUnlock: () -> Unit = {},
+    onTurnOff: () -> Unit = {}
+) {
+    val context = LocalContext.current
     Scaffold { paddingValues ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
-                .padding(24.dp),
+                .padding(dimensionResource(R.dimen.spacing_xlarge)),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -46,16 +55,37 @@ fun AppLockScreen(onUnlock: () -> Unit) {
                 painter = painterResource(R.drawable.ic_lock),
                 contentDescription = null,
                 modifier = Modifier
-                    .size(64.dp)
-                    .padding(bottom = 16.dp)
+                    .size(dimensionResource(R.dimen.icon_size))
+                    .padding(bottom = dimensionResource(R.dimen.spacing_large))
             )
             Text(
-                text = stringResource(R.string.app_lock_locked_message),
-                modifier = Modifier.padding(bottom = 24.dp),
+                text = stringResource(
+                    if (canAuthenticate) {
+                        R.string.app_lock_locked_message
+                    } else {
+                        R.string.app_lock_no_screen_lock_message
+                    }
+                ),
+                modifier = Modifier.padding(bottom = dimensionResource(R.dimen.spacing_xlarge)),
                 textAlign = TextAlign.Center
             )
-            Button(onClick = onUnlock) {
-                Text(stringResource(R.string.app_lock_unlock))
+            if (canAuthenticate) {
+                AuroraButton(onClick = onUnlock) {
+                    Text(stringResource(R.string.app_lock_unlock))
+                }
+            } else {
+                AuroraButton(
+                    onClick = {
+                        runCatching {
+                            context.startActivity(Intent(Settings.ACTION_SECURITY_SETTINGS))
+                        }
+                    }
+                ) {
+                    Text(stringResource(R.string.app_lock_set_screen_lock))
+                }
+                AuroraTextButton(onClick = onTurnOff) {
+                    Text(stringResource(R.string.app_lock_turn_off))
+                }
             }
         }
     }
@@ -65,5 +95,12 @@ fun AppLockScreen(onUnlock: () -> Unit) {
 @Preview
 @Composable
 private fun AppLockScreenPreview() {
-    AppLockScreen(onUnlock = {})
+    AppLockScreen()
+}
+
+@PreviewWrapper(ThemePreviewProvider::class)
+@Preview
+@Composable
+private fun AppLockScreenNoScreenLockPreview() {
+    AppLockScreen(canAuthenticate = false)
 }

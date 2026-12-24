@@ -20,7 +20,6 @@ import androidx.work.ForegroundInfo
 import androidx.work.WorkInfo.Companion.STOP_REASON_CANCELLED_BY_APP
 import androidx.work.WorkInfo.Companion.STOP_REASON_USER
 import androidx.work.WorkerParameters
-import com.aurora.extensions.TAG
 import com.aurora.extensions.copyTo
 import com.aurora.extensions.isOAndAbove
 import com.aurora.extensions.isPAndAbove
@@ -43,12 +42,14 @@ import com.aurora.store.data.helper.DownloadHelper
 import com.aurora.store.data.installer.AppInstaller
 import com.aurora.store.data.model.Algorithm
 import com.aurora.store.data.model.DownloadInfo
+import com.aurora.store.data.model.DownloadMath
 import com.aurora.store.data.model.DownloadStatus
 import com.aurora.store.data.model.DownloadStatus.Companion.installerStates
 import com.aurora.store.data.providers.AuthProvider
 import com.aurora.store.data.providers.GoogleAccountTokenProvider
 import com.aurora.store.data.room.download.Download
 import com.aurora.store.data.room.download.DownloadDao
+import com.aurora.store.data.room.update.UpdateRefusal
 import com.aurora.store.module.NoAuth
 import com.aurora.store.util.BsPatch
 import com.aurora.store.util.CertUtil
@@ -76,11 +77,21 @@ import kotlin.properties.Delegates
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
-import okhttp3.Headers.Companion.toHeaders
-import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.OkHttpClient
-import okhttp3.Request
 import okhttp3.Response
+
+internal fun fullDownloadUrl(file: AppFile, unpatched: List<AppFile>): String? = unpatched
+    .firstOrNull { it.name == file.name && it.type == file.type }
+    ?.url
+    ?.takeIf { it.isNotBlank() }
+
+/**
+ * Whether a file Play sent no hash for is complete, by size alone. That counts only for a
+ * file this run fetched from its first byte, never a copy already on disk (OBBs are in
+ * shared storage).
+ */
+internal fun hashlessFileComplete(fetchedNow: Boolean, expectedSize: Long, actualSize: Long) =
+    fetchedNow && expectedSize > 0 && actualSize == expectedSize
 
 /**
  * An expedited long-running worker to download and trigger installation for given apps.
@@ -103,11 +114,20 @@ class DownloadWorker @AssistedInject constructor(
 ) : AuthWorker(authProvider, tokenProvider, context, workerParams) {
 
     companion object {
+        // Not the reified extension: inside withContext {} it resolves against the lambda's
+        // CoroutineScope receiver and logs as "CoroutineScope"
+        private const val TAG = "DownloadWorker"
+
         private const val NOTIFICATION_ID: Int = 200
 
-        // Upper bound on automatic WorkManager retries for transient (network) failures
-        // before the download is marked as failed and left for the user to retry.
+        // Failures in a row that fetched nothing before the download is marked as failed and
+        // left for the user to retry. System stops don't count.
         private const val MAX_DOWNLOAD_RETRIES = 5
+
+        // Backstop on WorkManager's own count, which also grows on every system stop
+        private const val MAX_RUN_ATTEMPTS = 50
+
+        private val retryBudget = RetryBudget(MAX_DOWNLOAD_RETRIES)
     }
 
     private lateinit var download: Download
@@ -126,13 +146,20 @@ class DownloadWorker @AssistedInject constructor(
     private var totalProgress = 0
     private var downloadedBytes = 0L
 
+    // Bytes fetched from the network by this run, resumed partials not included
+    private var fetchedBytes = 0L
+
     // Absolute paths of files already verified during the download pass, so the final
     // verification gate doesn't hash large APKs a second time.
     private val verifiedFiles = mutableSetOf<String>()
 
+    private val freshHashlessFiles = mutableSetOf<String>()
+
     // The installed copy this run asked Play for patches against, whose base APK hashes
     // planPatches reuses instead of hashing that file a second time.
     private var patchBase: InstalledPatchBase? = null
+
+    private var unpatchedFiles: List<AppFile>? = null
 
     inner class NoNetworkException : Exception(context.getString(R.string.title_no_network))
     inner class NothingToDownloadException : Exception(context.getString(R.string.purchase_no_file))
@@ -153,11 +180,25 @@ class DownloadWorker @AssistedInject constructor(
         Exception(context.getString(R.string.download_failed_storage))
 
     override suspend fun doWork(): Result {
-        super.doWork()
+        // No up-front check of the default session: most downloads use no account
+        // (playClientFor), and checking it on each spends its Play quota. It is checked where
+        // it is used: in resolveFiles, and in AuthProvider.sessionFor.
 
         // Fetch required data for download
+        val packageName = inputData.getString(DownloadHelper.PACKAGE_NAME).orEmpty()
+        val versionCode = inputData.getLong(DownloadHelper.VERSION_CODE, -1)
+        download = runCatching {
+            if (versionCode > 0) {
+                downloadDao.getDownload(packageName, versionCode)
+            } else {
+                // Queued before downloads were kept per version, when an app had one at most
+                downloadDao.getDownloads(packageName).firstOrNull()
+            }
+        }.getOrNull() ?: run {
+            Log.i(TAG, "No download row for $packageName, nothing to do")
+            return Result.success()
+        }
         try {
-            download = downloadDao.getDownload(inputData.getString(DownloadHelper.PACKAGE_NAME)!!)
             deliveryClient = playClientFor(download.packageName)
         } catch (exception: Exception) {
             return onFailure(exception)
@@ -171,21 +212,33 @@ class DownloadWorker @AssistedInject constructor(
             return Result.success()
         }
 
+        // Set work/service to foreground on < Android 12.0. From the background (out of
+        // expedited quota) Android 12+ refuses a foreground service: the download goes on
+        // without one. Before the icon fetch, whose timeouts held the notification back. Any
+        // failure is caught: one escaping here left the download QUEUED with no worker
+        try {
+            setForeground(getForegroundInfo())
+        } catch (exception: CancellationException) {
+            throw exception
+        } catch (exception: Exception) {
+            Log.w(TAG, "Downloading without a foreground service", exception)
+        }
+
         // The icon only decorates the progress notification. Fetching it is best-effort: a
         // failure (unreachable/pinned host, non-HTTP url, undecodable image) must never abort
         // the download itself.
         try {
-            val response = get(download.iconURL).body
-            val bitmap = BitmapFactory.decodeStream(
-                withContext(Dispatchers.IO) { response.byteStream() }
-            )
+            val bitmap = get(download.iconURL).use { response ->
+                BitmapFactory.decodeStream(
+                    withContext(Dispatchers.IO) { response.body.byteStream() }
+                )
+            }
             icon = bitmap?.scale(96, 96)
+        } catch (exception: CancellationException) {
+            throw exception
         } catch (exception: Exception) {
             Log.w(TAG, "Failed to fetch icon for ${download.packageName}", exception)
         }
-
-        // Set work/service to foreground on < Android 12.0
-        setForeground(getForegroundInfo())
 
         // Resolve download URLs if the file list is empty. Surface any gplayapi error
         // (e.g. AppNotPurchased, AppNotSupported, AppRemoved) as the failure cause so
@@ -196,11 +249,20 @@ class DownloadWorker @AssistedInject constructor(
                 resolveFiles(download.packageName, download.versionCode, download.offerType)
             }
         } catch (exception: Exception) {
+            UpdateRefusal.reasonOf(exception)?.takeIf {
+                PackageUtil.isInstalled(context, download.packageName)
+            }?.let { reason ->
+                UpdateRefusal.record(
+                    context,
+                    UpdateRefusal(download.packageName, download.versionCode, reason)
+                )
+            }
             return onFailure(exception)
         }
 
         // Bail out if file list is empty after purchase
         if (download.fileList.isEmpty()) return onFailure(NothingToDownloadException())
+        UpdateRefusal.clear(context, download.packageName)
 
         // Create dirs & generate download request for files and shared libs (if any)
         PathUtil.getAppDownloadDir(context, download.packageName, download.versionCode).mkdirs()
@@ -263,8 +325,16 @@ class DownloadWorker @AssistedInject constructor(
         totalBytes = files.sumOf { if (it in patchSources) patchEstimate(it) else it.size }
 
         // Update database with all latest purchases
-        downloadDao.updateFiles(download.packageName, download.fileList)
-        downloadDao.updateSharedLibs(download.packageName, download.sharedLibs)
+        downloadDao.updateFiles(download.packageName, download.versionCode, download.fileList)
+        // The size Play listed is the latest version's; another version's files say their own
+        download.fileList.sumOf { it.size }.takeIf { it > 0 }?.let {
+            downloadDao.updateSize(download.packageName, download.versionCode, it)
+        }
+        downloadDao.updateSharedLibs(
+            download.packageName,
+            download.versionCode,
+            download.sharedLibs
+        )
 
         // Fail fast (and let the system free its cache) if there isn't room for the download,
         // instead of dying mid-write with a partial file. Only the not-yet-downloaded bytes
@@ -336,6 +406,8 @@ class DownloadWorker @AssistedInject constructor(
                 require(result != FrostingVerifier.Result.INVALID)
             }
         } catch (exception: Exception) {
+            if (!isCorruption(exception)) return onFailure(DownloadCancelledException())
+
             Log.e(TAG, "Failed to verify ${download.packageName}", exception)
             // Drop the corrupt files so the next attempt re-downloads them clean instead
             // of resuming from a poisoned offset.
@@ -350,13 +422,14 @@ class DownloadWorker @AssistedInject constructor(
     }
 
     private suspend fun onSuccess(): Result {
+        retryBudget.reset("${download.packageName}/${download.versionCode}")
         return withContext(NonCancellable) {
             return@withContext try {
                 // Update the ongoing foreground notification to reflect the install phase,
                 // so the user sees a clean "Downloading -> Installing" progression instead of
                 // a stale download bar lingering at 100%.
                 notifyStatus(DownloadStatus.INSTALLING, isProgress = true)
-                appInstaller.getPreferredInstaller(notifyOnFallback = true).install(download)
+                appInstaller.install(download)
                 Result.success()
             } catch (exception: Exception) {
                 Log.e(TAG, "Failed to install ${download.packageName}", exception)
@@ -376,7 +449,8 @@ class DownloadWorker @AssistedInject constructor(
         val cancelReasons = listOf(STOP_REASON_USER, STOP_REASON_CANCELLED_BY_APP)
         if (isSAndAbove && stopReason in cancelReasons) return true
         return runCatching {
-            downloadDao.getDownload(download.packageName).status == DownloadStatus.CANCELLED
+            downloadDao.getDownload(download.packageName, download.versionCode)
+                ?.status == DownloadStatus.CANCELLED
         }.getOrDefault(false)
     }
 
@@ -393,30 +467,59 @@ class DownloadWorker @AssistedInject constructor(
         // Expired URLs were re-purchased by clearing the file list; retrying re-fetches them.
         is ExpiredUrlException -> true
 
-        else -> isRetryable(throwable.cause)
+        else -> isTransientFailure(throwable) || isRetryable(throwable.cause)
     }
 
     private suspend fun onFailure(exception: Exception): Result {
         return withContext(NonCancellable) {
             Log.i(TAG, "Job failed: ${download.packageName}", exception)
 
+            val row = runCatching {
+                downloadDao.getDownload(download.packageName, download.versionCode)
+            }.getOrNull()
+            if (row == null) {
+                notificationManager.cancel(NOTIFICATION_ID)
+                return@withContext Result.success()
+            }
+
             val cancelledByUser = isCancelledByUser()
 
-            // Retry transient failures (lost connectivity, system-initiated stops) with
-            // backoff, keeping any partial download for resume. The network constraint on
-            // the work request means the retry only runs once connectivity is back.
-            val isSystemStop = exception is DownloadCancelledException && !cancelledByUser
+            // Stopped by the system (connectivity, quota, device state): WorkManager runs it
+            // again whatever this returns, so the row must not turn CANCELLED or FAILED, and
+            // the partial download is kept for the resume
+            if (isStopped && !cancelledByUser) {
+                Log.i(TAG, "${download.packageName} stopped by the system, resuming later")
+                // An automatic update may wait for Wi-Fi a long time: back in the queue, it no
+                // longer holds the download slot, and its work still resumes it
+                if (download.isAutomatic) {
+                    runCatching {
+                        downloadDao.updateStatus(
+                            download.packageName,
+                            download.versionCode,
+                            DownloadStatus.QUEUED
+                        )
+                    }
+                }
+                return@withContext Result.retry()
+            }
+
+            // Retry transient failures with backoff, keeping any partial download for resume.
+            // The network constraint on the work request means the retry only runs once
+            // connectivity is back.
+            val budgetKey = "${download.packageName}/${download.versionCode}"
             if (!cancelledByUser &&
-                (isRetryable(exception) || isSystemStop) &&
-                runAttemptCount < MAX_DOWNLOAD_RETRIES
+                (isRetryable(exception) || exception is DownloadCancelledException) &&
+                retryBudget.onFailure(budgetKey, madeProgress = fetchedBytes > 0) &&
+                runAttemptCount < MAX_RUN_ATTEMPTS
             ) {
                 Log.w(
                     TAG,
                     "Transient failure for ${download.packageName}, " +
-                        "retrying (attempt $runAttemptCount)"
+                        "retrying (attempt $runAttemptCount, fetched $fetchedBytes bytes)"
                 )
                 return@withContext Result.retry()
             }
+            retryBudget.reset(budgetKey)
 
             if (cancelledByUser) {
                 notifyStatus(DownloadStatus.CANCELLED)
@@ -513,7 +616,8 @@ class DownloadWorker @AssistedInject constructor(
     private suspend fun resolveFiles(
         packageName: String,
         versionCode: Long,
-        offerType: Int
+        offerType: Int,
+        withPatch: Boolean = true
     ): List<AppFile> {
         val updatingInstalled =
             isPAndAbove && PackageUtil.isInstalled(context, download.packageName)
@@ -523,7 +627,7 @@ class DownloadWorker @AssistedInject constructor(
             null
         }
 
-        val base = if (packageName == download.packageName) readPatchBase() else null
+        val base = if (withPatch && packageName == download.packageName) readPatchBase() else null
         if (base != null) {
             patchBase = base
             Log.i(
@@ -551,23 +655,27 @@ class DownloadWorker @AssistedInject constructor(
             return resolveWith(deliveryClient)
         }
 
-        // Two things the account-less endpoint cannot serve: a paid app, and anything Play
-        // scopes to a library. Each is a refusal, not a transport error, and each is exactly
-        // what the signed-in account is still here for - so retry once on it and pin the rest
-        // of this download to it.
+        // Things the account-less endpoint cannot serve: a paid app, anything Play scopes to a
+        // library, and apps it calls restricted to another country (code 2), which the
+        // account's own country may still allow. Each is a refusal, not a transport error, and
+        // each is exactly what the signed-in account is still here for - so retry once on it
+        // and pin the rest of this download to it.
         return try {
             resolveWith(noAuthPlayClient)
         } catch (exception: PlayException) {
-            when (exception) {
+            val accountMayHelp = when (exception) {
                 is PlayException.RequiresAccount,
                 is PlayException.AppNotPurchased,
-                is PlayException.Unauthorized -> {
-                    Log.i(TAG, "Account-less delivery refused $packageName, using the account")
-                    deliveryClient = playClient
-                    resolveWith(playClient)
-                }
-                else -> throw exception
+                is PlayException.Unauthorized -> true
+                is PlayException.AppNotSupported -> exception.code == 2
+                else -> false
             }
+            if (!accountMayHelp) throw exception
+            Log.i(TAG, "Account-less delivery refused $packageName ($exception), using the account")
+            // AuthWorker's check: re-mints the default session if Play no longer accepts it
+            super.doWork()
+            deliveryClient = playClient
+            resolveWith(playClient)
         }
     }
 
@@ -690,7 +798,7 @@ class DownloadWorker @AssistedInject constructor(
      * resolution and file transfer are separate concerns using separate tools on purpose.
      */
     private fun get(url: String, headers: Map<String, String> = emptyMap()): Response {
-        val request = Request(url = url.toHttpUrl(), headers = headers.toHeaders())
+        val request = noStoreGet(url, headers)
         return okHttpClient.newCall(request).execute()
     }
 
@@ -713,9 +821,31 @@ class DownloadWorker @AssistedInject constructor(
                 return@withContext true
             }
 
-            transfer(gFile.url, file, gFile.size)
+            val hashless = gFile.sha256.isBlank() && gFile.sha1.isBlank()
+            // Nothing to check an earlier partial against, so it is not resumed
+            if (hashless) File(file.absolutePath + ".tmp").delete()
+            transfer(fullUrlOf(packageName, gFile), file, gFile.size)
+            if (hashless) freshHashlessFiles.add(file.absolutePath)
             return@withContext true
         }
+    }
+
+    /**
+     * [gFile]'s URL for a full download. Play leaves it blank for a file it serves only as a
+     * patch, so when the patch can't be used the files are asked for again without one.
+     */
+    private suspend fun fullUrlOf(packageName: String, gFile: AppFile): String {
+        if (gFile.url.isNotBlank()) return gFile.url
+        if (packageName != download.packageName) throw NothingToDownloadException()
+
+        Log.i(TAG, "No full download URL for ${gFile.name}, asking Play without a patch")
+        val unpatched = unpatchedFiles ?: resolveFiles(
+            download.packageName,
+            download.versionCode,
+            download.offerType,
+            withPatch = false
+        ).also { unpatchedFiles = it }
+        return fullDownloadUrl(gFile, unpatched) ?: throw NothingToDownloadException()
     }
 
     /**
@@ -832,18 +962,30 @@ class DownloadWorker @AssistedInject constructor(
                 if (!response.isSuccessful) {
                     val code = response.code
                     response.close()
+                    if (restartsFromZero(code, existingBytes)) {
+                        Log.w(TAG, "$tmpFile can't be resumed (code=$code), restarting")
+                        if (!tmpFile.delete()) throw IOException("Failed to delete $tmpFile")
+                        // No Range header on the second request: a 416 there fails like any other
+                        return@withContext transfer(url, file, expectedSize, maxSize, onLength)
+                    }
                     // Play download URLs are short-lived; a 403/410 means ours expired while
                     // the download sat queued. Drop the stale file lists so the retry
                     // re-purchases fresh URLs instead of hammering the dead one.
                     if (code == HTTP_FORBIDDEN || code == HTTP_GONE) {
                         Log.w(TAG, "Download URL for ${download.packageName} expired (code=$code)")
-                        downloadDao.updateFiles(download.packageName, emptyList())
+                        downloadDao.updateFiles(
+                            download.packageName,
+                            download.versionCode,
+                            emptyList()
+                        )
                         downloadDao.updateSharedLibs(
                             download.packageName,
+                            download.versionCode,
                             download.sharedLibs.map { it.copy(fileList = emptyList()) }
                         )
                         throw ExpiredUrlException()
                     }
+                    if (isTransientHttpStatus(code)) throw TransientHttpException(code)
                     throw DownloadFailedException()
                 }
 
@@ -872,6 +1014,7 @@ class DownloadWorker @AssistedInject constructor(
                             // between files (a single split can be hundreds of MB).
                             if (isStopped) throw CancellationException("Download stopped")
                             written += info.bytesCopied
+                            fetchedBytes += info.bytesCopied
                             if (maxSize > 0 && written > maxSize) {
                                 throw PatchTooLargeException()
                             }
@@ -909,9 +1052,9 @@ class DownloadWorker @AssistedInject constructor(
         if (!isStopped && !download.isFinished) {
             downloadedBytes += downloadInfo.bytesCopied
 
-            val progress = ((downloadedBytes * 100L) / totalBytes).toInt()
+            val progress = DownloadMath.percent(downloadedBytes, totalBytes)
             val bytesRemaining = totalBytes - downloadedBytes
-            val speed = if (downloadInfo.speed == 0L) 1L else downloadInfo.speed
+            val speed = downloadInfo.speed
 
             // Consider a 10% change in speed
             val speedChanged = if (download.speed > 0) {
@@ -928,11 +1071,12 @@ class DownloadWorker @AssistedInject constructor(
                 download.apply {
                     this.progress = progress
                     this.speed = speed
-                    this.timeRemaining = (bytesRemaining / speed) * 1000
+                    this.timeRemaining = DownloadMath.etaMillis(bytesRemaining, speed)
                 }
 
                 downloadDao.updateProgress(
                     download.packageName,
+                    download.versionCode,
                     download.progress,
                     download.speed,
                     download.timeRemaining
@@ -969,7 +1113,16 @@ class DownloadWorker @AssistedInject constructor(
     ) {
         // Update status in database
         download.status = status
-        downloadDao.updateStatus(download.packageName, status)
+        if (status == DownloadStatus.FAILED) {
+            downloadDao.updateStatusFailed(
+                download.packageName,
+                download.versionCode,
+                status,
+                message
+            )
+        } else {
+            downloadDao.updateStatus(download.packageName, download.versionCode, status)
+        }
 
         when (status) {
             // Internal phases the user doesn't need a separate notification for: the ongoing
@@ -986,7 +1139,7 @@ class DownloadWorker @AssistedInject constructor(
             DownloadStatus.COMPLETED -> {
                 // Mark progress as 100 manually to avoid race conditions
                 download.progress = 100
-                downloadDao.updateProgress(download.packageName, 100, 0, 0)
+                downloadDao.updateProgress(download.packageName, download.versionCode, 100, 0, 0)
 
                 // Silently-installable apps install automatically and get a single
                 // "installed" notification afterwards, so a separate "download complete"
@@ -1024,7 +1177,10 @@ class DownloadWorker @AssistedInject constructor(
         // A failed download is a grouped child; reconcile the failure summary so a bulk
         // update collapses into a single "N apps failed" entry.
         if (status == DownloadStatus.FAILED) {
-            NotificationUtil.refreshGroupSummaries(context)
+            NotificationUtil.refreshGroupSummaries(
+                context,
+                newChildIn = NotificationUtil.SummaryGroup.FAILED
+            )
         }
     }
 
@@ -1047,7 +1203,19 @@ class DownloadWorker @AssistedInject constructor(
             Log.w(TAG, "No SHA-256 for ${gFile.name}, falling back to SHA-1")
         }
 
-        if (expectedSha.isBlank()) return false
+        if (expectedSha.isBlank()) {
+            // Play sends no hash for some expansion files, and the self-update feed may lack
+            // one: the size still catches a cut-off file
+            val complete = withContext(Dispatchers.IO) {
+                hashlessFileComplete(
+                    fetchedNow = file.absolutePath in freshHashlessFiles,
+                    expectedSize = gFile.size,
+                    actualSize = file.length()
+                )
+            }
+            Log.w(TAG, "No hash for ${gFile.name}, checked by size: $complete")
+            return complete
+        }
 
         return withContext(Dispatchers.IO) {
             try {
@@ -1065,6 +1233,7 @@ class DownloadWorker @AssistedInject constructor(
 
                 messageDigest.digest().toHexString() == expectedSha
             } catch (e: Exception) {
+                if (!isCorruption(e)) throw e
                 Log.e(TAG, "Failed to verify $file", e)
                 false
             }

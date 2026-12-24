@@ -19,6 +19,8 @@ object PathUtil {
     private const val DOWNLOADS = "Downloads"
     private const val SPOOF = "SpoofConfigs"
 
+    private val OBB_PARTIAL_SUFFIXES = listOf(".tmp", ".patch", ".patched")
+
     fun getOldDownloadDirectories(context: Context): List<File> = listOf(
         File(context.filesDir, DOWNLOADS), // till 4.4.2
         File(context.getExternalFilesDir(null), DOWNLOADS) // till 4.4.2
@@ -31,6 +33,14 @@ object PathUtil {
 
     fun getAppDownloadDir(context: Context, packageName: String, versionCode: Long): File =
         File(getPackageDirectory(context, packageName), versionCode.toString())
+
+    fun deleteAppDownload(context: Context, packageName: String, versionCode: Long) =
+        deleteVersionDir(getAppDownloadDir(context, packageName, versionCode))
+
+    internal fun deleteVersionDir(versionDir: File) {
+        versionDir.deleteRecursively()
+        versionDir.parentFile?.takeIf { it.list().isNullOrEmpty() }?.delete()
+    }
 
     fun getLibDownloadDir(
         context: Context,
@@ -71,6 +81,39 @@ object PathUtil {
         }
     }
 
+    fun getDownloadFiles(context: Context, download: Download): List<DownloadFile> = downloadFiles(
+        appDir = getAppDownloadDir(context, download.packageName, download.versionCode),
+        obbDir = getObbDownloadDir(download.packageName),
+        download = download
+    )
+
+    internal fun downloadFiles(appDir: File, obbDir: File, download: Download): List<DownloadFile> {
+        fun isObb(file: AppFile) = file.type == AppFile.Type.OBB || file.type == AppFile.Type.PATCH
+        fun apksIn(files: List<AppFile>, dir: File, prefix: String) = files.filterNot(::isObb)
+            .sortedWith(compareBy({ it.type != AppFile.Type.BASE }, { it.name }))
+            .map { DownloadFile("$prefix${it.name}", File(dir, it.name), it.size) }
+
+        val own = apksIn(download.fileList, appDir, "")
+        val libraries = download.sharedLibs.flatMap { lib ->
+            val prefix = "$LIBRARIES/${lib.packageName}/"
+            apksIn(lib.fileList, File(appDir, prefix), prefix)
+        }
+        val obbs = (download.fileList + download.sharedLibs.flatMap { it.fileList })
+            .filter(::isObb)
+            .sortedBy { it.name }
+            .map {
+                DownloadFile(
+                    "Android/obb/${download.packageName}/${it.name}",
+                    File(obbDir, it.name),
+                    it.size
+                )
+            }
+        return own + libraries + obbs
+    }
+
+    internal fun <K> allPresent(expected: Map<K, File>): Map<K, File>? =
+        expected.takeIf { it.isNotEmpty() && it.values.all(File::exists) }
+
     /**
      * Resolves every on-disk file belonging to a finished [Download] (base/split APKs,
      * shared-library APKs and OBB/patch files), mapped to the relative path it should
@@ -92,11 +135,12 @@ object PathUtil {
             it.type == AppFile.Type.OBB || it.type == AppFile.Type.PATCH
         }
 
-        val apkFiles = apkPlayFiles.associate { playFile ->
+        val cachedApks = apkPlayFiles.associate { playFile ->
             val file = getLocalFile(context, playFile, download)
             file.relativeTo(appDir).invariantSeparatorsPath to file
-        }.filterValues { it.exists() }
-            .ifEmpty { getInstalledApkFiles(context, download.packageName, download.versionCode) }
+        }
+        val apkFiles = allPresent(cachedApks)
+            ?: getInstalledApkFiles(context, download.packageName, download.versionCode)
 
         val obbFiles = obbPlayFiles.associate { playFile ->
             val file = getLocalFile(context, playFile, download)
@@ -146,6 +190,17 @@ object PathUtil {
     fun getObbDownloadDir(packageName: String): File =
         File(Environment.getExternalStorageDirectory(), "/Android/obb/$packageName")
 
+    /**
+     * Partial downloads left in [packageName]'s OBB folder: shared storage, out of the cache
+     * cleanup's reach. Whole OBBs there are the app's data and are never listed.
+     */
+    fun getObbPartials(packageName: String): List<File> =
+        obbPartials(getObbDownloadDir(packageName))
+
+    internal fun obbPartials(dir: File): List<File> = dir.listFiles().orEmpty().filter { file ->
+        file.isFile && OBB_PARTIAL_SUFFIXES.any { file.name.endsWith(it) }
+    }
+
     fun getSpoofDirectory(context: Context): File = File(context.filesDir, SPOOF)
 
     fun getNewEmptySpoofConfig(context: Context): File {
@@ -155,3 +210,5 @@ object PathUtil {
         return file
     }
 }
+
+data class DownloadFile(val path: String, val file: File, val expectedSize: Long)

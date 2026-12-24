@@ -30,7 +30,10 @@ import com.aurora.store.util.NotificationUtil
 import com.aurora.store.util.PackageUtil
 import com.aurora.store.util.Preferences
 import com.google.android.material.color.DynamicColors
+import com.jakewharton.processphoenix.ProcessPhoenix
 import dagger.hilt.android.HiltAndroidApp
+import java.util.Collections
+import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import kotlinx.coroutines.MainScope
 import okhttp3.OkHttpClient
@@ -54,13 +57,19 @@ class AuroraApp : Application(), Configuration.Provider, SingletonImageLoader.Fa
         get() = Configuration.Builder()
             .setMinimumLoggingLevel(if (BuildConfig.DEBUG) DEBUG else INFO)
             .setWorkerFactory(workerFactory)
+            // Only the main process reschedules unfinished work at start, not the short-lived
+            // restart process (ProcessPhoenix)
+            .setDefaultProcessName(packageName)
             .build()
 
     companion object {
         var scope = MainScope()
             private set
 
-        val enqueuedInstalls: MutableSet<String> = mutableSetOf()
+        // Packages with an install running. Thread safe: installs start from several workers.
+        // Not ConcurrentHashMap.newKeySet(): API 24, and this runs at start on minSdk 23
+        val enqueuedInstalls: MutableSet<String> =
+            Collections.newSetFromMap(ConcurrentHashMap<String, Boolean>())
         val events = EventFlow()
 
         private var startedActivities = 0
@@ -71,9 +80,13 @@ class AuroraApp : Application(), Configuration.Provider, SingletonImageLoader.Fa
     override fun onCreate() {
         ComposeMaterial3Flags.isCheckboxStylingFixEnabled = true
         super.onCreate()
+        // The short-lived restart process must not run the init below next to the process it is
+        // killing: download and update watchers, WorkManager, abandoning install sessions
+        if (ProcessPhoenix.isPhoenixProcess(this)) return
+
         // Set the app theme
         val themeStyle = Preferences.getInteger(this, Preferences.PREFERENCE_THEME_STYLE)
-        setAppTheme(themeStyle)
+        setAppTheme(this, themeStyle)
 
         // Apply dynamic colors to activities, unless disabled (opt-out, off by default on One UI)
         val dynamicColors = Preferences.getBoolean(

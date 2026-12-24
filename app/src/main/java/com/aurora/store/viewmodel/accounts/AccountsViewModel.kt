@@ -5,7 +5,6 @@
 
 package com.aurora.store.viewmodel.accounts
 
-import android.app.Activity
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.aurora.gplayapi.session.TokenType
@@ -17,6 +16,8 @@ import com.aurora.store.data.room.account.Account
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asSharedFlow
@@ -51,14 +52,21 @@ class AccountsViewModel @Inject constructor(
     private val _refreshResult = MutableSharedFlow<Int>()
     val refreshResult = _refreshResult.asSharedFlow()
 
+    private var pendingJob: Job? = null
+
     /** Refreshes the session/token for every account; the default's prefs mirror is re-synced. */
-    fun refreshAll(activity: Activity?) {
-        viewModelScope.launch(Dispatchers.IO) {
+    fun refreshAll() {
+        pendingJob = viewModelScope.launch(Dispatchers.IO) {
             val all = accountRepository.getAll()
-            val failures = all.count { authProvider.refresh(it.id, activity).isFailure }
+            val failures = all.count { authProvider.refresh(it.id, interactive = true).isFailure }
             authProvider.syncDefaultToPrefs()
             _refreshResult.emit(failures)
         }
+    }
+
+    fun cancelPending() {
+        pendingJob?.cancel()
+        pendingJob = null
     }
 
     fun setDefault(account: Account) {
@@ -87,9 +95,11 @@ class AccountsViewModel @Inject constructor(
 
     /** Adds an anonymous account (non-default) so it can be used without making it active. */
     fun addAnonymousAccount() {
-        viewModelScope.launch(Dispatchers.IO) {
+        pendingJob = viewModelScope.launch(Dispatchers.IO) {
             val added = runCatching {
                 val authData = authProvider.buildAnonymousAuthData().getOrThrow()
+                // runCatching also catches a cancel: check before saving, not only at the end
+                ensureActive()
                 authProvider.persistAccount(
                     authData = authData,
                     accountType = AccountType.ANONYMOUS,
@@ -97,6 +107,7 @@ class AccountsViewModel @Inject constructor(
                     makeDefault = false
                 )
             }.isSuccess
+            ensureActive()
             _addResult.emit(added)
         }
     }
@@ -108,13 +119,14 @@ class AccountsViewModel @Inject constructor(
     }
 
     /** Adds a device (microG) Google account by minting an AUTH token and building AuthData. */
-    fun addSystemAccount(email: String, activity: Activity?) {
-        viewModelScope.launch(Dispatchers.IO) {
+    fun addSystemAccount(email: String) {
+        pendingJob = viewModelScope.launch(Dispatchers.IO) {
             val added = runCatching {
-                val token = tokenProvider.fetchAuthToken(email = email, activity = activity)
+                val token = tokenProvider.fetchAuthToken(email = email, interactive = true)
                 val authData = authProvider
                     .buildGoogleAuthData(email, token, TokenType.AUTH)
                     .getOrThrow()
+                ensureActive()
                 authProvider.persistAccount(
                     authData = authData,
                     accountType = AccountType.GOOGLE,
@@ -122,6 +134,7 @@ class AccountsViewModel @Inject constructor(
                     makeDefault = false
                 )
             }.isSuccess
+            ensureActive()
             _addResult.emit(added)
         }
     }

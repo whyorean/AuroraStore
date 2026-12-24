@@ -5,38 +5,59 @@
 
 package com.aurora.store.compose.composable
 
+import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import com.aurora.store.R
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
 @Composable
 fun DispenserListItem(
     modifier: Modifier = Modifier,
     url: String,
-    onClick: () -> Unit = {},
+    isBuiltIn: Boolean = false,
+    onCopy: () -> Unit = {},
     onClear: () -> Unit = {}
 ) {
     AuroraListItem(
         modifier = modifier,
         headline = url,
-        onClick = onClick,
+        supporting = if (isBuiltIn) stringResource(R.string.dispenser_built_in) else null,
         leading = {
             Icon(painter = painterResource(R.drawable.ic_server), contentDescription = null)
         },
         trailing = {
-            TextButton(onClick = onClear) {
-                Text(
-                    text = stringResource(R.string.remove),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                WithTooltip(label = stringResource(R.string.action_copy)) {
+                    AuroraIconButton(onClick = onCopy) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_file_copy),
+                            contentDescription = stringResource(R.string.action_copy)
+                        )
+                    }
+                }
+                val host = remember(url) { url.toHttpUrlOrNull()?.host ?: url }
+                val label = stringResource(R.string.remove_named, host)
+                AuroraTextButton(
+                    modifier = Modifier.semantics { contentDescription = label },
+                    onClick = onClear
+                ) {
+                    Text(
+                        text = stringResource(R.string.remove),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
             }
         }
     )
@@ -45,5 +66,5 @@ fun DispenserListItem(
 @Preview(showBackground = true)
 @Composable
 private fun DispenserListItemPreview() {
-    DispenserListItem(url = "https://auroraoss.com/api/auth")
+    DispenserListItem(url = "https://auroraoss.com/api/auth", isBuiltIn = true)
 }

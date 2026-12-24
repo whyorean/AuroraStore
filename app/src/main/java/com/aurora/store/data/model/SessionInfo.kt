@@ -9,5 +9,6 @@ data class SessionInfo(
     val sessionId: Int,
     val packageName: String,
     val versionCode: Long,
-    val displayName: String = String()
+    val displayName: String = String(),
+    val mainPackageName: String? = null
 )

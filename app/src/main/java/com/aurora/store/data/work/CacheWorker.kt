@@ -71,12 +71,22 @@ class CacheWorker @AssistedInject constructor(
         // must be protected from the age-based purge, otherwise a download the user hasn't
         // installed yet (e.g. they missed the system prompt) would lose its files and have
         // to be re-downloaded. Keyed by packageName -> versionCode.
-        val protectedVersions = runCatching {
-            downloadDao.downloads().first()
-                .filter { it.isActive || it.status == DownloadStatus.COMPLETED }
-                .map { it.packageName to it.versionCode }
-                .toSet()
-        }.getOrDefault(emptySet())
+        val downloads = runCatching { downloadDao.downloads().first() }.getOrElse {
+            // Not knowing what is in flight, nothing may be purged: failing open would delete the
+            // directories of running downloads older than the cache duration
+            Log.e(TAG, "Failed to read downloads, skipping this cleanup", it)
+            return Result.retry()
+        }
+        val (pending, settled) = downloads.partition {
+            it.isActive ||
+                it.status in DownloadStatus.installable ||
+                it.status == DownloadStatus.INSTALLING
+        }
+        val protectedVersions = pending.map { it.packageName to it.versionCode }.toSet()
+
+        settled.forEach { download ->
+            PathUtil.getObbPartials(download.packageName).forEach { it.deleteIfOld() }
+        }
 
         PathUtil.getOldDownloadDirectories(context).filter { it.exists() }.forEach { dir ->
             // Downloads
@@ -93,7 +103,7 @@ class CacheWorker @AssistedInject constructor(
                 return@forEach
             }
 
-            download.listFiles()!!.forEach { versionCode ->
+            download.listFiles().orEmpty().forEach { versionCode ->
                 // 20240325
                 val isProtected = (download.name to versionCode.name.toLongOrNull()) in
                     protectedVersions
@@ -117,7 +127,7 @@ class CacheWorker @AssistedInject constructor(
      */
     private fun File.deleteIfOld() {
         val elapsedTime = Calendar.getInstance().timeInMillis - this.lastModified()
-        if (elapsedTime.toDuration(DurationUnit.HOURS) > cacheDuration) {
+        if (elapsedTime.toDuration(DurationUnit.MILLISECONDS) > cacheDuration) {
             Log.i(TAG, "Removing $this older than ${cacheDuration.inWholeHours} hours")
             this.deleteRecursively()
         }

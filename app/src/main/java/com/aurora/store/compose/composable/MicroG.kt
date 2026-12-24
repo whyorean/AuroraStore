@@ -14,8 +14,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -32,6 +31,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
@@ -80,9 +80,9 @@ fun MicroG(
         ),
         Link(
             id = 5,
-            title = stringResource(R.string.menu_disclaimer),
+            title = stringResource(R.string.menu_license),
             subtitle = stringResource(R.string.microg_license_agreement),
-            icon = R.drawable.ic_disclaimer,
+            icon = R.drawable.ic_license,
             url = "https://raw.githubusercontent.com/microg/GmsCore/refs/heads/master/LICENSE"
         )
     )
@@ -90,16 +90,14 @@ fun MicroG(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(
-                horizontal = dimensionResource(R.dimen.spacing_small),
-                vertical = dimensionResource(R.dimen.spacing_xsmall)
-            ),
+            .padding(vertical = dimensionResource(R.dimen.spacing_xsmall)),
         verticalArrangement = Arrangement.SpaceBetween
     ) {
         Column(
             verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_xsmall))
         ) {
             Text(
+                modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.margin_page)),
                 text = stringResource(R.string.onboarding_gms_microg),
                 style = MaterialTheme.typography.bodyMedium
             )
@@ -116,7 +114,10 @@ fun MicroG(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(vertical = dimensionResource(R.dimen.spacing_large)),
+                .padding(
+                    horizontal = dimensionResource(R.dimen.margin_page),
+                    vertical = dimensionResource(R.dimen.spacing_large)
+                ),
             verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
         ) {
             uiState.items.fastForEach { item ->
@@ -125,23 +126,25 @@ fun MicroG(
 
             if (!uiState.isInProgress && !uiState.isInstalled && !uiState.hasFailed) {
                 Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .toggleable(
+                            value = isChecked,
+                            role = Role.Checkbox,
+                            onValueChange = {
+                                isChecked = it
+                                onTOSChecked(it)
+                            }
+                        ),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(
                         dimensionResource(R.dimen.spacing_small)
                     )
                 ) {
-                    Checkbox(
-                        checked = isChecked,
-                        onCheckedChange = {
-                            isChecked = it
-                            onTOSChecked(it)
-                        }
-                    )
+                    Checkbox(checked = isChecked, onCheckedChange = null)
                     Text(
                         text = stringResource(R.string.onboarding_gms_agreement),
-                        style = MaterialTheme.typography.bodyMedium,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
+                        style = MaterialTheme.typography.bodyMedium
                     )
                 }
             }
@@ -156,17 +159,9 @@ fun MicroG(
 
             if (!uiState.isInProgress && !uiState.isInstalled) {
                 val isRetry = uiState.hasFailed
-                Button(
+                AuroraButton(
                     onClick = if (isRetry) onRetry else onInstall,
                     enabled = uiState.isOnline && (isRetry || isChecked),
-                    colors = if (isRetry) {
-                        ButtonDefaults.buttonColors(
-                            containerColor = MaterialTheme.colorScheme.error,
-                            contentColor = MaterialTheme.colorScheme.onError
-                        )
-                    } else {
-                        ButtonDefaults.buttonColors()
-                    },
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
@@ -210,17 +205,14 @@ private fun MicroGItemRow(item: ExternalItem) {
     }
     val trailingIcon = when (item.status) {
         InstallStatus.INSTALLED -> R.drawable.ic_check
-        InstallStatus.FAILED -> R.drawable.ic_menu_about
+        InstallStatus.FAILED -> R.drawable.ic_disclaimer
         else -> null
     }
 
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(
-                horizontal = dimensionResource(R.dimen.spacing_small),
-                vertical = dimensionResource(R.dimen.spacing_xsmall)
-            ),
+            .padding(vertical = dimensionResource(R.dimen.spacing_xsmall)),
         verticalAlignment = Alignment.CenterVertically
     ) {
         AnimatedAppIcon(
@@ -232,7 +224,10 @@ private fun MicroGItemRow(item: ExternalItem) {
         Column(
             modifier = Modifier
                 .weight(1F)
-                .padding(horizontal = dimensionResource(R.dimen.spacing_small))
+                .padding(
+                    start = dimensionResource(R.dimen.spacing_large),
+                    end = dimensionResource(R.dimen.spacing_small)
+                )
         ) {
             Text(
                 text = item.displayName,

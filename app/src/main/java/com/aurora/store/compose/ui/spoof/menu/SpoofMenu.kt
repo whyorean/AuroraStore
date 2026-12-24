@@ -6,10 +6,7 @@
 package com.aurora.store.compose.ui.spoof.menu
 
 import androidx.compose.foundation.layout.Box
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -22,6 +19,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraDropdownMenu
+import com.aurora.store.compose.composable.TooltipIconButton
 import com.aurora.store.compose.preview.ThemePreviewProvider
 
 /**
@@ -43,19 +42,18 @@ fun SpoofMenu(
     }
 
     Box(modifier = modifier) {
-        IconButton(onClick = { expanded = true }) {
-            Icon(
-                painter = painterResource(R.drawable.ic_more_vert),
-                contentDescription = stringResource(R.string.menu)
-            )
-        }
-        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+        TooltipIconButton(
+            painter = painterResource(R.drawable.ic_more_vert),
+            label = stringResource(R.string.menu),
+            onClick = { expanded = true }
+        )
+        AuroraDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             DropdownMenuItem(
-                text = { Text(text = stringResource(R.string.action_import)) },
+                text = { Text(text = stringResource(R.string.spoof_menu_import)) },
                 onClick = { onClick(MenuItem.IMPORT) }
             )
             DropdownMenuItem(
-                text = { Text(text = stringResource(R.string.action_export)) },
+                text = { Text(text = stringResource(R.string.spoof_menu_export)) },
                 onClick = { onClick(MenuItem.EXPORT) }
             )
         }

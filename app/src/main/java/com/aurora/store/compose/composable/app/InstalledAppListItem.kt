@@ -6,28 +6,28 @@
 package com.aurora.store.compose.composable.app
 
 import android.text.format.DateUtils
+import android.text.format.Formatter
 import androidx.compose.foundation.layout.requiredSize
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewWrapper
-import coil3.compose.AsyncImage
-import coil3.request.ImageRequest
-import coil3.request.crossfade
 import com.aurora.gplayapi.model.App
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AppIcon
 import com.aurora.store.compose.composable.AuroraListItem
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
-import com.aurora.store.util.CommonUtil
 
 /**
  * List item for the installed-apps screen. Mirrors [LargeAppListItem] but the tertiary
@@ -46,29 +46,46 @@ fun InstalledAppListItem(
     installerLabel: String? = null,
     selected: Boolean = false,
     onClick: () -> Unit = {},
-    onLongClick: (() -> Unit)? = null
+    onLongClick: (() -> Unit)? = null,
+    onClickLabel: String? = null,
+    onLongClickLabel: String? = null
 ) {
     AuroraListItem(
-        modifier = modifier,
+        modifier = if (selected) modifier.semantics { this.selected = true } else modifier,
         headline = app.displayName,
         supporting = app.packageName,
         tertiary = buildInstalledExtras(sizeBytes, lastUpdateTime, installerLabel),
         headlineStyle = MaterialTheme.typography.bodyMedium,
+        supportingMaxLines = 1,
+        tertiaryMaxLines = 2,
         onClick = onClick,
         onLongClick = onLongClick,
+        onClickLabel = onClickLabel,
+        onLongClickLabel = onLongClickLabel,
         selected = selected,
         verticalPadding = dimensionResource(R.dimen.spacing_small),
+        trailing = if (selected) {
+            {
+                Icon(
+                    painter = painterResource(R.drawable.ic_check),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary
+                )
+            }
+        } else {
+            null
+        },
         leading = {
-            AsyncImage(
-                modifier = Modifier
-                    .requiredSize(dimensionResource(R.dimen.icon_size_medium))
-                    .clip(RoundedCornerShape(dimensionResource(R.dimen.radius_medium))),
-                model = ImageRequest.Builder(LocalContext.current)
-                    .data(app.iconArtwork.url)
-                    .crossfade(true)
-                    .build(),
-                contentDescription = null,
-                contentScale = ContentScale.Crop
+            val context = LocalContext.current
+            val icon = remember(app.packageName, app.iconArtwork.url) {
+                app.iconArtwork.url.takeIf { it.isNotBlank() }
+                    ?: runCatching {
+                        context.packageManager.getApplicationIcon(app.packageName)
+                    }.getOrNull()
+            }
+            AppIcon(
+                model = icon,
+                modifier = Modifier.requiredSize(dimensionResource(R.dimen.icon_size_medium))
             )
         }
     )
@@ -80,7 +97,7 @@ private fun buildInstalledExtras(
     lastUpdateTime: Long,
     installerLabel: String?
 ): String = buildList {
-    if (sizeBytes > 0) add(CommonUtil.addSiPrefix(sizeBytes))
+    if (sizeBytes > 0) add(Formatter.formatShortFileSize(LocalContext.current, sizeBytes))
     if (lastUpdateTime > 0) {
         val relative = DateUtils.getRelativeTimeSpanString(
             lastUpdateTime,
@@ -90,7 +107,7 @@ private fun buildInstalledExtras(
         add(stringResource(R.string.installed_updated_at, relative))
     }
     if (!installerLabel.isNullOrBlank()) add(installerLabel)
-}.joinToString(separator = "  •  ")
+}.joinToString(separator = " • ")
 
 @PreviewWrapper(ThemePreviewProvider::class)
 @Preview(showBackground = true)

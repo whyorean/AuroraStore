@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
@@ -25,14 +26,17 @@ import androidx.compose.material3.adaptive.WindowAdaptiveInfo
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewWrapper
@@ -42,17 +46,21 @@ import androidx.paging.LoadState
 import androidx.paging.PagingData
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
-import androidx.paging.compose.itemKey
 import com.aurora.extensions.adaptiveNavigationIcon
+import com.aurora.extensions.adaptiveNavigationLabel
 import com.aurora.extensions.emptyPagingItems
 import com.aurora.extensions.isWindowCompact
 import com.aurora.gplayapi.model.Review
 import com.aurora.store.R
 import com.aurora.store.compose.composable.ContainedLoadingIndicator
+import com.aurora.store.compose.composable.ErrorPlaceholder
 import com.aurora.store.compose.composable.Placeholder
 import com.aurora.store.compose.composable.ScrollHint
 import com.aurora.store.compose.composable.TopAppBar
+import com.aurora.store.compose.composable.bottomOnly
 import com.aurora.store.compose.composable.details.ReviewListItem
+import com.aurora.store.compose.composable.exceptBottom
+import com.aurora.store.compose.composable.pagingFooter
 import com.aurora.store.compose.preview.ReviewPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.viewmodel.details.AppDetailsViewModel
@@ -74,6 +82,7 @@ fun ReviewScreen(
 ) {
     val app by appDetailsViewModel.app.collectAsStateWithLifecycle()
     val reviews = reviewViewModel.reviews.collectAsLazyPagingItems()
+    val filter by reviewViewModel.filter.collectAsStateWithLifecycle()
 
     val topAppBarTitle = when {
         windowAdaptiveInfo.isWindowCompact -> app!!.displayName
@@ -83,7 +92,8 @@ fun ReviewScreen(
     ScreenContent(
         topAppBarTitle = topAppBarTitle,
         reviews = reviews,
-        onFilter = { filter -> reviewViewModel.fetchReviews(filter) }
+        filter = filter,
+        onFilter = reviewViewModel::selectFilter
     )
 }
 
@@ -91,6 +101,7 @@ fun ReviewScreen(
 private fun ScreenContent(
     topAppBarTitle: String? = null,
     reviews: LazyPagingItems<Review> = emptyPagingItems(),
+    filter: Review.Filter = Review.Filter.ALL,
     onFilter: (filter: Review.Filter) -> Unit = {},
     windowAdaptiveInfo: WindowAdaptiveInfo = currentWindowAdaptiveInfoV2()
 ) {
@@ -99,49 +110,61 @@ private fun ScreenContent(
             Column {
                 TopAppBar(
                     title = topAppBarTitle,
-                    navigationIcon = windowAdaptiveInfo.adaptiveNavigationIcon
+                    navigationIcon = windowAdaptiveInfo.adaptiveNavigationIcon,
+                    navigationLabel = windowAdaptiveInfo.adaptiveNavigationLabel
                 )
-                FilterHeader { filter -> onFilter(filter) }
+                FilterHeader(selected = filter, onClick = onFilter)
             }
         }
     ) { paddingValues ->
         Column(
             modifier = Modifier
-                .padding(paddingValues)
+                .padding(paddingValues.exceptBottom())
                 .fillMaxSize()
         ) {
             when (reviews.loadState.refresh) {
                 is LoadState.Loading -> ContainedLoadingIndicator()
 
                 is LoadState.Error -> {
-                    Placeholder(
-                        modifier = Modifier.padding(paddingValues),
-                        painter = painterResource(R.drawable.ic_refresh),
-                        message = stringResource(R.string.error),
-                        actionLabel = stringResource(R.string.action_retry),
-                        onAction = { reviews.retry() }
+                    ErrorPlaceholder(
+                        modifier = Modifier.padding(paddingValues.bottomOnly()),
+                        error = (reviews.loadState.refresh as? LoadState.Error)?.error,
+                        onRetry = { reviews.retry() }
                     )
                 }
 
-                else -> {
+                else -> if (reviews.itemCount == 0) {
+                    Placeholder(
+                        modifier = Modifier.padding(paddingValues.bottomOnly()),
+                        painter = painterResource(R.drawable.ic_star),
+                        message = stringResource(R.string.details_reviews_empty),
+                        description = if (filter != Review.Filter.ALL) {
+                            stringResource(R.string.details_reviews_empty_filter)
+                        } else {
+                            null
+                        }
+                    )
+                } else {
                     val listState = rememberLazyListState()
                     Box(modifier = Modifier.fillMaxSize()) {
                         LazyColumn(
                             modifier = Modifier.fillMaxSize(),
-                            state = listState
+                            state = listState,
+                            contentPadding = paddingValues.bottomOnly()
                         ) {
-                            items(
-                                count = reviews.itemCount,
-                                key = reviews.itemKey { it.commentId }
-                            ) { index ->
+                            // By position: pages can overlap and ids can be blank, and a
+                            // repeated key crashes the list
+                            items(count = reviews.itemCount) { index ->
                                 reviews[index]?.let { review ->
                                     ReviewListItem(review = review, showReply = true)
                                 }
                             }
+                            pagingFooter(reviews)
                         }
                         ScrollHint(
                             listState = listState,
-                            modifier = Modifier.align(Alignment.BottomCenter)
+                            modifier = Modifier.align(Alignment.BottomCenter),
+                            bottomPadding = paddingValues.calculateBottomPadding()
                         )
                     }
                 }
@@ -154,9 +177,7 @@ private fun ScreenContent(
  * Composable to hold sticky header for filtering through the reviews
  */
 @Composable
-private fun FilterHeader(onClick: (filter: Review.Filter) -> Unit) {
-    var activeFilter by rememberSaveable { mutableStateOf(Review.Filter.ALL) }
-
+private fun FilterHeader(selected: Review.Filter, onClick: (filter: Review.Filter) -> Unit) {
     val filters = mapOf(
         Review.Filter.ALL to R.string.filter_review_all,
         Review.Filter.NEWEST to R.string.filter_latest,
@@ -170,24 +191,33 @@ private fun FilterHeader(onClick: (filter: Review.Filter) -> Unit) {
     )
 
     LazyRow(
-        modifier = Modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.spacing_medium)),
+        modifier = Modifier
+            .fillMaxWidth()
+            .selectableGroup(),
+        contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.margin_page)),
         horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium))
     ) {
         items(items = filters.keys.toList(), key = { item -> item }) { filter ->
-            val selected = activeFilter == filter
+            val isSelected = selected == filter
+            val label = stringResource(filters.getValue(filter))
             FilterChip(
-                onClick = {
-                    activeFilter = filter
-                    onClick(filter)
+                modifier = Modifier.clearAndSetSemantics {
+                    contentDescription = label
+                    role = Role.RadioButton
+                    this.selected = isSelected
+                    onClick {
+                        onClick(filter)
+                        true
+                    }
                 },
+                onClick = { onClick(filter) },
                 label = { Text(text = stringResource(filters.getValue(filter))) },
-                selected = selected,
+                selected = isSelected,
                 leadingIcon = {
-                    if (selected) {
+                    if (isSelected) {
                         Icon(
                             painter = painterResource(R.drawable.ic_check),
-                            contentDescription = stringResource(filters.getValue(filter))
+                            contentDescription = null
                         )
                     }
                 }

@@ -6,9 +6,8 @@
 package com.aurora.store.compose.composable
 
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.test.assertHasClickAction
+import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.text.AnnotatedString
 import com.aurora.store.IsolatedTest
@@ -25,7 +24,6 @@ class InfoTest : IsolatedTest() {
 
         composeTestRule.onNodeWithText("Aurora Store")
             .assertIsDisplayed()
-            .assertHasClickAction()
-            .assertIsNotEnabled()
+            .assertHasNoClickAction()
     }
 }

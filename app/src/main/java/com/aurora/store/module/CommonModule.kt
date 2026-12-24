@@ -29,7 +29,6 @@ object CommonModule {
         }
 
         return Json {
-            prettyPrint = true
             ignoreUnknownKeys = true
             coerceInputValues = true
             serializersModule = module

@@ -9,9 +9,7 @@
     <string name="about_bhim">BHIM - UPI</string>
     <string name="about_bhim_summary">UPI로 후원</string>
     <string name="about_bitcoin_bch">비트코인 캐시</string>
-    <string name="about_bitcoin_bch_summary">비트코인 캐시(BCH)로 후원</string>
     <string name="about_bitcoin_btc">비트코인</string>
-    <string name="about_bitcoin_btc_summary">비트코인(BTC)으로 후원</string>
     <string name="about_bitcoin_eth">이더리움</string>
     <string name="about_fdroid">F-Droid</string>
     <string name="about_fdroid_summary">F-Droid에서 Aurora Store를 가져옵니다.</string>
@@ -19,56 +17,34 @@
     <string name="about_gitlab_summary">GitLab의 Aurora OSS에서 Aurora Store의 소스 코드를 가져옵니다.</string>
     <string name="about_libera">리베라페이</string>
     <string name="about_libera_summary">Liberapay에서 후원자가 되세요</string>
-    <string name="about_paypal">페이팔</string>
     <string name="about_paypal_summary">PayPal로 후원</string>
     <string name="about_telegram_summary">Aurora 지원 그룹에 가입해 토의 및 제안하세요.</string>
     <string name="account_anonymous">익명</string>
     <string name="account_google">구글</string>
     <string name="action_blacklist_add">블랙리스트에 추가</string>
-    <string name="action_blacklist">블랙리스트</string>
     <string name="action_open">열기</string>
-    <string name="action_ok">확인</string>
     <string name="action_whitelist">화이트리스트</string>
-    <string name="details_no_app_match">일치하는 앱 없음</string>
     <string name="details_no_dependencies">종속성 없음</string>
-    <string name="action_filter_apply">적용</string>
-    <string name="about_bitcoin_eth_summary">이더리움(ETH)으로 후원</string>
     <string name="about_xda_summary">토의나 제안 사항은 Aurora Store XDA 스레드를 참조하세요.</string>
     <string name="about_xda">XDA 포럼</string>
     <string name="action_cancel">취소</string>
-    <string name="action_copy">복사</string>
-    <string name="action_copy_link">링크 복사</string>
     <string name="account_login_using">로그인 방식</string>
-    <string name="account_logout">Aurora에서 로그아웃</string>
     <string name="action_clear">지우기</string>
     <string name="action_close">닫기</string>
-    <string name="action_disable">사용 안 함</string>
     <string name="action_export">내보내기</string>
-    <string name="action_filter">필터</string>
-    <string name="action_filter_all">모두</string>
-    <string name="action_filter_apps_with_ads">광고 포함</string>
-    <string name="action_filter_downloads">다운로드</string>
-    <string name="action_filter_gsf_dependent_apps">GSF 종속</string>
-    <string name="action_filter_paid_apps">유료</string>
     <string name="action_filter_rating">평점</string>
     <string name="action_finish">마침</string>
-    <string name="action_get_local_apk">앱 번들 저장</string>
     <string name="action_grant">승인</string>
     <string name="action_granted">승인함</string>
-    <string name="action_ignore">무시</string>
     <string name="action_install">설치</string>
-    <string name="action_installations">설치</string>
-    <string name="action_filter_misc">기타</string>
     <string name="action_installing">설치 중</string>
     <string name="action_join">가입</string>
     <string name="action_later">나중에</string>
     <string name="action_leave">취소</string>
-    <string name="action_logout">로그아웃</string>
     <string name="action_next">다음</string>
     <string name="action_pending">보류 중</string>
     <string name="action_post">게시</string>
     <string name="action_restart">재시작</string>
-    <string name="action_resume">재개</string>
     <string name="action_search">검색</string>
     <string name="action_share">공유</string>
     <string name="action_uninstall">제거</string>
@@ -103,12 +79,8 @@
     <string name="download_eta_calculating">계산 중</string>
     <string name="download_failed">다운로드 실패</string>
     <string name="download_force_clear_all">강제로 모두 지우기</string>
-    <string name="download_metadata">메타데이터 가져오기</string>
     <string name="download_none">다운로드 없음</string>
-    <string name="download_pause_all">모두 일시 중지</string>
     <string name="download_queued">대기 중</string>
-    <string name="download_resume_all">모두 재개</string>
-    <string name="download_speed_estimating">예상 중</string>
     <string name="exodus_no_tracker">알려진 트래커 없음</string>
     <string name="exodus_progress">트래커 확인 중…</string>
     <string name="filter_review_positive">긍정적</string>
@@ -117,7 +89,6 @@
     <string name="filter_review_all">모두</string>
     <string name="exodus_powered">Exodus Privacy에서 제공</string>
     <string name="filter_review_four">4점</string>
-    <string name="exodus_substring">알려진 트래커 발견</string>
     <string name="filter_review_critical">부정적</string>
     <string name="filter_review_five">5점</string>
     <string name="filter_review_one">1점</string>
@@ -127,7 +98,6 @@
     <string name="installer_service_misconfigured">먼저 Aurora 서비스를 설정하고 모든 권한을 부여하세요.</string>
     <string name="installer_service_unavailable">1.0.9 이상의 Aurora 서비스를 설치하거나, 설치 프로그램을 변경하세요.</string>
     <string name="onboarding_permission_esa_desc">대형 앱 및 게임용 APK 확장 파일(OBB)을 저장합니다.</string>
-    <string name="download_paused">일시 중지됨 • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g></string>
     <string name="download_progress">다운로드 중 • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
     <string name="installer_am_unavailable">앱 관리자를 설치하거나 설치 프로그램을 변경하세요.</string>
     <string name="installer_root_unavailable">루트 접근 권한이 없습니다. 권한을 부여하거나 설치 프로그램을 변경하세요.</string>
@@ -135,13 +105,7 @@
     <string name="installer_status_failure_session">세션을 생성할 수 없습니다</string>
     <string name="installer_status_failure_conflict">패키지 충돌</string>
     <string name="menu_license">라이선스</string>
-    <string name="device_miui_title">MIUI 감지됨!</string>
-    <string name="device_miui_subtitle">MIUI 최적화로 인해 세션 설치 프로그램이 앱을 설치할 수 없습니다.</string>
-    <string name="dialog_title_self_update">새 업데이트 있음</string>
-    <string name="device_miui_extra">혹은 기본 설치 프로그램을 선택할 수 있지만 번들(분할) APK를 설치할 수 없으며, 선택은 귀하의 몫입니다.</string>
-    <string name="dialog_desc_native_split">번들(분할) 앱은 기본 설치 프로그램을 통해 설치할 수 없습니다. 설치 프로그램을 세션, 서비스 또는 루트로 변경하세요.</string>
     <string name="onboarding_permission_select">Aurora Store는 다음 권한을 필요로 합니다</string>
-    <string name="onboarding_title_installer">설치 프로그램</string>
     <string name="onboarding_title_permissions">권한</string>
     <string name="onboarding_title_welcome">환영합니다</string>
     <string name="onboarding_welcome_select">같이 알아볼까요?</string>
@@ -150,9 +114,6 @@
     <string name="onboarding_permission_installer_desc">Aurora Store에서 앱 설치 허용하기</string>
     <string name="onboarding_permission_notifications">알림</string>
     <string name="onboarding_permission_notifications_desc">설치 상태에 대한 알림 보내기</string>
-    <string name="pref_common_extra">추가 기능</string>
-    <string name="pref_filter_fdroid_summary">업데이트 및 설치된 앱에서 F-Droid 앱 무시</string>
-    <string name="pref_filter_fdroid_title">F-Droid 앱 필터링</string>
     <string name="installer_status_failure">설치 실패</string>
     <string name="installer_status_failure_storage">저장 공간이 충분하지 않음</string>
     <string name="installer_status_failure_incompatible">미호환 앱</string>
@@ -175,25 +136,17 @@
     <string name="pref_install_mode_root">루트 설치 프로그램</string>
     <string name="pref_install_mode_services">Aurora 서비스 (비권장)</string>
     <string name="pref_install_mode_session">세션 설치 프로그램</string>
-    <string name="pref_install_mode_title">설치 방식</string>
     <string name="pref_vending_version_title">Google Play 버전</string>
     <string name="pref_network_proxy_url">프록시 URL</string>
     <string name="pref_network_title">네트워킹</string>
     <string name="pref_ui_title">사용자화</string>
     <string name="pref_ui_no_for_you">맞춤 추천 페이지</string>
     <string name="pref_vending_version_device">기본값(장치 구성에서)</string>
-    <string name="pref_ui_similar_apps">유사 및 관련 앱</string>
     <string name="title_about">정보</string>
     <string name="pref_ui_no_for_you_desc">홈 화면에 맞춤 추천 페이지 표시</string>
     <string name="pref_updates_incompatible">실패 예상 업데이트 보기</string>
-    <string name="pref_aurora_only">다른 출처의 앱을 필터링합니다.</string>
-    <string name="purchase_unsupported">앱 지원되지 않음</string>
-    <string name="purchase_not_found">앱을 찾을 수 없음</string>
     <string name="purchase_no_file">파일을 얻을 수 없음</string>
-    <string name="purchase_session_expired">세션이 만료되면, 다시 로그인하여 새 세션을 가져옵니다.</string>
-    <string name="session_enjoy">로그인하고 즐기세요.</string>
     <string name="title_apps_games">내 앱 및 게임</string>
-    <string name="title_apps_library">라이브러리 앱</string>
     <string name="title_device">기기</string>
     <string name="session_good">좋습니다.</string>
     <string name="title_blacklist_manager">블랙리스트 관리자</string>
@@ -202,76 +155,51 @@
     <string name="session_init">준비하는 중입니다…</string>
     <string name="title_account_manager">계정</string>
     <string name="title_apps">앱</string>
-    <string name="title_app_settings">앱 설정</string>
-    <string name="purchase_failed">다운로드 실패됨</string>
     <string name="action_request_analysis">새 분석 요청</string>
     <string name="action_home_screen">홈 화면에 추가</string>
     <string name="download_clear_finished">완료한 항목 지우기</string>
-    <string name="purchase_invalid">구매하지 않은 앱</string>
     <string name="title_no_network">네트워크 없음</string>
     <string name="pref_updates_check_frequency">자동 업데이트 주기</string>
     <string name="tab_top_free">인기 무료</string>
-    <string name="expand">확장됨</string>
-    <string name="tab_editor_choice">에디터 추천</string>
     <string name="tab_for_you">맞춤 추천</string>
-    <string name="title_download_playstore">Play Store</string>
     <string name="title_games">게임</string>
-    <string name="spoof_apply">스푸핑을 적용하려면 다시 로그인하세요</string>
     <string name="title_installation">설치</string>
-    <string name="title_purchase_history">구매 내역</string>
-    <string name="title_search_results">검색 결과</string>
     <string name="title_updates">업데이트</string>
     <string name="title_manual_download">수동 다운로드</string>
     <string name="toast_anonymous_restriction">익명 계정에서 사용 불가</string>
-    <string name="toast_apk_whitelisted">화이트리스트에 등재함</string>
     <string name="toast_clipboard_copied">클립보드에 복사</string>
-    <string name="toast_proxy_success">프록시 설정 성공</string>
-    <string name="toast_proxy_failed">프록시 설정 실패</string>
     <string name="app_updater_service_notif_text">백그라운드 앱 다운로드 활성화</string>
-    <string name="update_available">업데이트 있음</string>
-    <string name="updates_available">업데이트 있음</string>
     <string name="error">오류가 발생했습니다!</string>
     <string name="pref_updates_auto_off">자동 업데이트 안 함</string>
-    <string name="pref_updates_check_frequency_desc">Aurora가 앱 업데이트를 얼마나 자주 확인할지 설정합니다.</string>
     <string name="search_hint">앱 및 게임 검색</string>
     <string name="permissions_denied">필수 권한이 거부되었습니다. 행동을 계속하기 위해 권한을 부여하십시오</string>
     <string name="app_links_desc">지원되는 링크를 Aurora Store에서 열도록 허용</string>
-    <string name="google_play_store_desc">Google Play는, Google Play 스토어와 구 Android 마켓으로도 알려져 있습니다.</string>
     <string name="check_connectivity">인터넷 연결 확인</string>
     <string name="login_rate_limited">로그인 속도 제한됨</string>
     <string name="server_unreachable">서버 접속 불가</string>
-    <string name="android_market_desc">Android 마켓은 Android 기기용으로 설계된 소프트웨어 응용 프로그램을 제공하는 온라인 상점이었으며, 2017년에 중단했습니다.</string>
-    <string name="failed_apk_export">APK 내보내기 실패</string>
     <string name="access_denied_using_vpn">접근 거부됨! VPN 또는 Tor를 사용하고 있습니까?</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> 와 <xliff:g id="app_two_name">%2$s</xliff:g></string>
     <string name="failed_to_fetch_report">개인정보 보호 보고서를 가져오지 못함</string>
     <string name="bad_request">내부 오류! 잠시 후 다시 시도하십시오</string>
     <string name="tab_top_grossing">최고 매출</string>
     <string name="app_links_title">앱 링크</string>
-    <string name="session_scrapped">마지막 세션이 폐기됨</string>
     <string name="session_verifying">세션 검증 중</string>
-    <string name="session_login_failed_google">Google로 로그인할 수 없음</string>
-    <string name="session_verifying_google">Google 세션 검증 중</string>
     <string name="tab_top_charts">인기 차트</string>
     <string name="tab_top_paid">인기 유료</string>
     <string name="tab_trending">인기 급상승</string>
     <string name="title_settings">설정</string>
-    <string name="title_installer">앱 설치 프로그램</string>
-    <string name="toast_apk_blacklisted">블랙리스트에 등재함</string>
     <string name="notification_channel_updates">업데이트 알림</string>
     <string name="server_maintenance">유지보수를 위해 서버 점검 중</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> 업데이트 대기 중</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> 개 업데이트 대기 중</string>
+    <plurals name="notification_updates_available">
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> 개 업데이트 대기 중</item>
+    </plurals>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> 과 <xliff:g id="app_three_name">%3$s</xliff:g></string>
     <string name="pref_updates_auto">자동 업데이트</string>
-    <string name="pref_updates_auto_desc">자동 업데이트 동작 구성</string>
     <string name="verifying_new_session">새 세션 검증 중</string>
     <string name="menu">메뉴</string>
     <string name="failed_to_generate_session">세션 생성 불가</string>
     <string name="title_installed">설치됨</string>
-    <string name="title_library">라이브러리</string>
     <string name="title_spoof_manager">스푸핑 관리자</string>
-    <string name="title_search_suggestion">검색 제안</string>
     <string name="title_advanced">고급</string>
     <string name="pref_ui_layout">레이아웃</string>
     <string name="pref_ui_layout_tab">기본 탭 선택</string>
@@ -279,31 +207,22 @@
     <string name="notification_updates_available_desc_1">새로운 버전의 <xliff:g id="app_one_name">%1$s</xliff:g> 가 대기 중</string>
     <string name="pref_updates_auto_notify">업데이트 확인 및 알림</string>
     <string name="requesting_new_session">새 세션 요청</string>
-    <string name="insecure_anonymous_apply">변경 사항을 적용하려면 다시 로그인하고 앱을 다시 시작하세요.</string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> 와 <xliff:g id="apps_count">%4$d</xliff:g> 더보기</string>
-    <string name="toast_purchase_blocked">익명 계정에서는 앱 구매가 불가능합니다.</string>
-    <string name="toast_manual_available">축하합니다. 요청하신 버전 코드가 지금 다운로드 중입니다.</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> 와 <xliff:g id="apps_count">%4$d</xliff:g> 더보기</item>
+    </plurals>
     <string name="toast_rated_failed">평가 제출 불가</string>
     <string name="toast_export_success">장치 구성 내보내기</string>
     <string name="toast_export_failed">장치 구성을 내보낼 수 없습니다</string>
     <string name="pref_updates_auto_install">업데이트 자동 확인 및 설치</string>
     <string name="failed_generating_session">세션을 생성하지 못했습니다. 오류 코드: &lt;xliff:gid=\"status_code\"&gt;%1$d&lt;/xliff:g&gt;</string>
     <string name="pref_updates_incompatible_desc">설치에 실패할 수 있는 미호환 앱이나 사용 중지된 앱의 업데이트를 표시합니다.</string>
-    <string name="toast_developer_setting_failed">기기 설정에서 개발자 옵션을 활성화하여 엽니다.</string>
-    <string name="toast_spoof_applied">기기 스푸핑이 적용되었습니다.</string>
-    <string name="toast_permission_granted">권한 부여</string>
-    <string name="toast_manual_unavailable">요청하신 버전 코드를 사용할 수 없습니다.</string>
-    <string name="toast_page_unavailable">페이지 탐색 불가</string>
     <string name="toast_rated_success">평가 제출 완료 (표시에는 시간이 걸릴 수 있음)</string>
     <string name="toast_import_success">장치 구성 가져오기</string>
     <string name="toast_proxy_invalid">프록시 URL이 잘못되었습니다. 형식을 확인하세요!</string>
-    <string name="spoof_property"><xliff:g id="manufacturer">%1$s</xliff:g> • API <xliff:g id="api">%2$s</xliff:g></string>
-    <string name="downloading_dep">&lt;xliff:gid=\"app\"&gt;%1$s&lt;/xliff:g&gt;에 대한 추가 파일 다운로드 중</string>
     <string name="faqs_subtitle">문제가 있습니까? 답을 찾으십시오</string>
     <string name="source_code_title">소스 코드</string>
     <string name="source_code_subtitle">내부 구조 알아보기</string>
     <string name="disclaimer_subtitle">책임과 의무</string>
-    <string name="pref_aurora_only_desc">Aurora Store 외의 경로로 설치된 앱은 업데이트를 확인하지 않음</string>
     <string name="app_updater_service_notif_title">백그라운드 앱 다운로드</string>
     <string name="toast_import_failed">장치 구성을 가져올 수 없습니다</string>
     <string name="toast_aas_token_failed">AAS 토큰 생성 불가</string>
@@ -331,7 +250,6 @@
     <string name="toast_app_unavailable">이 기기에 호환되지 않는 앱입니다</string>
     <string name="session_login">Google Play 계정으로 로그인해주세요</string>
     <string name="action_favourite">즐겨찾기</string>
-    <string name="action_uninstall_success">제거 완료</string>
     <string name="notification_channel_install">설치 알림</string>
     <string name="onboarding_permission_installer_legacy_desc">알 수 없는 출처로부터 앱 설치 허용</string>
     <string name="about_aurora_store_title">Aurora Store 정보</string>
@@ -341,25 +259,19 @@
     <string name="toast_fav_import_failed">즐겨찾기 가져오기 실패!</string>
     <string name="details_data_safety_subtitle">개발자가 밝힌 개인정보 보호 및 보안 정책</string>
     <string name="filter_latest">최신</string>
-    <string name="toast_fav_export_success">즐겨찾기 내보내기 완료!</string>
     <string name="toast_black_export_failed">블랙리스트 내보내기 실패!</string>
-    <string name="available_spoof">사용 가능</string>
     <string name="details_no_favourites">즐겨찾는 앱을 찾을 수 없음</string>
     <string name="pref_network_proxy_url_message">모든 데이터를 프록시를 거쳐 전달하려면 올바른 프록시 URL을 입력하세요.</string>
     <string name="title_favourites_manager">즐겨찾는 앱</string>
     <string name="status_downloading">다운로드 중</string>
-    <string name="toast_black_import_success">블랙리스트 가져오기 완료!</string>
     <string name="toast_fav_export_failed">즐겨찾기 내보내기 실패!</string>
     <string name="toast_black_export_success">블랙리스트 내보내기 완료!</string>
     <string name="details_data_safety_title">데이터 안전</string>
-    <string name="action_remove_all">모두 제거</string>
-    <string name="action_select_all">모두 선택</string>
     <string name="pref_dispenser_summary">익명 로그인을 위한 토큰 디스펜서 확인 및 관리</string>
     <string name="toast_black_import_failed">블랙리스트 가져오기 실패!</string>
     <string name="status_queued">대기 중</string>
     <string name="status_failed">실패함</string>
     <string name="authentication_required_unarchive">앱 아카이브를 해제하려면 Google Play 계정으로 로그인하세요!</string>
-    <string name="add_dispenser_error">잘못된 URL</string>
     <string name="add_dispenser_title">디스펜서 추가</string>
     <string name="default_spoof">기본</string>
     <string name="status_completed">완료됨</string>
@@ -370,12 +282,10 @@
     <string name="remove_dispenser_title">디스펜서를 제거할까요?</string>
     <string name="add">추가</string>
     <string name="about_aurora_store_subtitle">Aurora Store에 대해 자세히 알아보기</string>
-    <string name="toast_fav_import_success">즐겨찾기 가져오기 완료!</string>
     <string name="notification_channel_downloads">다운로드 알림</string>
     <string name="notification_channel_export">앱 내보내기 알림</string>
     <string name="item_optional">선택</string>
     <string name="item_required">필수</string>
-    <string name="action_logout_confirmation_message">정말로 로그아웃할까요?</string>
     <string name="export_app_summary_success">앱 번들 내보내기 성공</string>
     <string name="made_with_love">인도에서 <xliff:g id="heart_emoji">%1$s</xliff:g>을 담아 제작</string>
     <string name="export_app_title">파일 내보내기</string>
@@ -385,7 +295,6 @@
     <string name="check_updates">업데이트 확인</string>
     <string name="force_restart_summary">새 설정을 적용하려면 Aurora Store를 다시 시작해야 합니다</string>
     <string name="checking_updates">업데이트 확인 중</string>
-    <string name="action_logout_confirmation_title">로그아웃할까요?</string>
     <string name="add_dispenser_summary">토큰 디스펜서를 Aurora Store에 추가하십시오. 토큰 디스펜서는 익명으로 로그인하는 Aurora Store에 계정 자격 증명을 제공합니다.</string>
     <string name="export_app_summary">잠시만요, 파일을 내보내고 있어요</string>
     <string name="action_unarchive">아카이브 해제</string>
@@ -398,15 +307,13 @@
     <string name="details_data_safety_shared">이 앱이 공유할 수 있는 데이터</string>
     <string name="details_data_safety_share_none">개발자에 따르면 이 앱은 사용자 데이터를 외부 업체나 단체에 공유하지 않습니다.</string>
     <string name="exodus_tracker_desc">이 버전의 앱에는 아직 Exodus Privacy 데이터베이스에 등록되지 않은 추가 트래커가 포함되어 있을 수 있습니다.</string>
-    <string name="exodus_report_trackers"><xliff:g id="app_version_name">%2$s</xliff:g>에서 트래커 <xliff:g id="number_of_trackers">%1$d</xliff:g>개 확인됨</string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="other"><xliff:g id="app_version_name">%2$s</xliff:g>에서 트래커 <xliff:g id="number_of_trackers">%1$d</xliff:g>개 확인됨</item>
+    </plurals>
     <string name="installer_microg_misconfigured">설정 오류로 인해 MicroG 인스톨러가 앱 설치에 실패한 것으로 보입니다.</string>
     <string name="pref_install_mode_microg">MicroG 설치 프로그램</string>
     <string name="no_apps_available">사용 가능한 앱 없음</string>
     <string name="app_info_downloads">다운로드</string>
-    <string name="app_info_updated_on">최근 업데이트</string>
-    <string name="app_info_min_android">최소 안드로이드 버전</string>
-    <string name="app_info_target_android">대상 API 레벨</string>
-    <string name="action_skip">건너뛰기</string>
     <string name="onboarding_title_gsf">앱 호환성</string>
     <string name="onboarding_title_gsf_desc">의존성 누락</string>
     <string name="microg_website">microG 프로젝트 웹사이트 방문</string>
@@ -415,7 +322,9 @@
     <string name="manual_download_version_error">버전 코드에는 숫자만 입력 가능</string>
     <string name="force_restart_snack">변경 사항을 적용하기 위해 재시작 할까요?</string>
     <string name="no_description">설명 없음</string>
-    <string name="permissions_requested">권한 <xliff:g id="number_of_permissions">%1$d</xliff:g>개</string>
+    <plurals name="permissions_requested">
+        <item quantity="other">권한 <xliff:g id="number_of_permissions">%1$d</xliff:g>개</item>
+    </plurals>
     <string name="details_more_info">더보기</string>
     <string name="details_more_target_api">타겟</string>
     <string name="details_more_package_name">패키지명</string>
@@ -437,28 +346,18 @@
     <string name="preparing_to_install">설치 준비 중</string>
     <string name="permission_required">필요한 권한</string>
     <string name="permissions_required">필요한 권한</string>
-    <string name="installed_apps_size">앱 <xliff:g id="installed_apps_size">%1$d</xliff:g>개 설치됨</string>
     <string name="pref_network_microg_login_title">microG를 사용하여 계정에 로그인하기</string>
     <string name="pref_network_microg_login_desc">Google 계정에 로그인 시 microG를 사용하여 인증하면 로그인이 더 간편함</string>
-    <string name="disable">비활성화</string>
-    <string name="set">설정</string>
-    <string name="toast_proxy_disabled">프록시 비활성화 성공</string>
-    <string name="pref_network_proxy_desc">프록시 구성 보기 및 관리</string>
-    <string name="pref_common_advanced">고급</string>
     <string name="pref_updates_restrictions_title">자동 업데이트 제한 사항</string>
     <string name="pref_updates_restrictions_desc">자동 업데이트를 위한 장치 제한 설정</string>
     <string name="pref_updates_restrictions_metered">(Wi-Fi 등의)비종량제 네트워크에서만</string>
     <string name="pref_updates_restrictions_idle">기기가 대기 상태일 때</string>
     <string name="pref_updates_restrictions_battery">배터리 부족 상태가 아닐 때</string>
-    <string name="pref_updates_app_source">앱 소스</string>
     <string name="verification_failed">파일 검증 실패</string>
     <string name="select_app_for_details">앱을 선택하여 상세 정보 확인</string>
     <string name="action_filter_no_ads">광고 없음</string>
-    <string name="action_filter_no_gms">플레이 서비스 없음</string>
     <string name="loading">불러오는 중</string>
-    <string name="page"><xliff:g id="number">%1$d</xliff:g>페이지</string>
     <string name="onboarding_gms_agreement">본인은 microG의 서비스 약관과 개인정보 보호정책을 확인하였으며 이에 동의함</string>
-    <string name="onboarding_gms_missing">기기에서 Google Play 서비스를 찾을 수 없습니다. 현재 여러 인기 앱이 정상적으로 작동하려면 Google Play 서비스가 필요합니다!</string>
     <string name="onboarding_gms_microg">microG는 Google Play Services에 의존하는 앱을 안드로이드 기기에서 실행할 수 있도록 재구현 방식으로 제공되는 무료 오픈소스 구현체입니다.\n\nmicroG는 앱이 Google API에 접근할 수 있도록 하여 사용자 호환성을 높이고 개인정보 보호 측면에서도 이점을 제공합니다.\n\nGoogle Mobile Services에 의존하는 앱을 실행하면 microG는 백그라운드에서 자동으로 동작합니다.</string>
     <string name="microg_privacy_policy">microG 개인정보보호 정책 읽기</string>
     <string name="microg_license_agreement">microG 라이선스 및 계약 읽기</string>
@@ -486,7 +385,6 @@
     <string name="details_your_review">내 리뷰</string>
     <string name="details_review_delete_title">리뷰를 삭제할까요?</string>
     <string name="details_review_delete_message">내 평가와 리뷰가 Google Play에서 삭제됩니다.</string>
-    <string name="title_security">보안</string>
     <string name="app_lock_title">앱 잠금</string>
     <string name="app_lock_summary">Aurora Store를 열 때 생체 인증이나 잠금화면 인증을 요구합니다.</string>
     <string name="app_lock_no_credential">먼저 기기에 잠금화면(PIN, 패턴, 비밀번호, 생체 인증)을 설정하세요.</string>
@@ -520,7 +418,9 @@
     <string name="pref_theme_style_dark">어둡게</string>
     <string name="pref_ui_dynamic_color">동적 색상</string>
     <string name="pref_ui_dynamic_color_desc">배경화면의 색상을 사용합니다. Aurora의 브랜드 색상을 사용하려면 끄세요.</string>
-    <string name="toast_fav_install_enqueued">앱 %1$d개 설치 중</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="other">앱 %1$d개 설치 중</item>
+    </plurals>
     <string name="toast_fav_install_none">설치할 앱 없음</string>
     <string name="status_installing">설치 중</string>
     <string name="status_installed">설치 완료</string>
@@ -554,18 +454,16 @@
     <string name="pref_source_filters_title">다른 출처의 앱 필터링</string>
     <string name="pref_source_filters_desc_all">Aurora Store에서 설치하지 않은 앱은 모두 건너뛰기</string>
     <string name="pref_source_filters_desc_none">제외한 설치 프로그램 없음</string>
-    <string name="pref_source_filters_desc_count">설치 프로그램 %1$d개 제외함</string>
-    <string name="source_filters_all">다른 설치 프로그램 모두 필터링</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="other">설치 프로그램 %1$d개 제외함</item>
+    </plurals>
     <string name="source_filters_installers_header">특정 설치 프로그램</string>
-    <string name="source_filters_installers_empty">추가한 설치 프로그램 없음</string>
     <string name="source_filters_add">설치 프로그램 추가</string>
     <string name="source_filters_add_dialog_hint">패키지 이름 입력</string>
     <string name="source_filters_remove">설치 프로그램 제거</string>
     <string name="installer_fallback_session">선택한 설치 프로그램을 사용할 수 없어, 대신 기본 설치 프로그램을 사용합니다.</string>
     <string name="updates_approval_header">업데이트에 승인 필요</string>
     <string name="updates_approval_desc">Aurora에서 설치한 앱이 아닙니다. 업데이트하면 앱 업데이트 권한을 이전하는 알림을 받게 됩니다.</string>
-    <string name="title_install_favourites">즐겨찾는 앱을 설치할까요?</string>
-    <string name="install_favourites_summary">앱 %1$d개를 다운로드하고 설치합니다.</string>
     <string name="install_favourites_warning">각 앱마다 별도의 설치 화면이 표시될 수 있습니다.</string>
     <string name="updates_ignored_header">무시</string>
     <string name="action_ignore_all">모든 업데이트 무시</string>
@@ -595,14 +493,14 @@
     <string name="header_blacklist_others">기타</string>
     <string name="toast_fav_install_failed">앱 세부정보 가져오기 실패</string>
     <string name="microg_removed_auth_warning">microG가 제거되었습니다. 원활한 동작을 위해 다시 설치해 주세요.</string>
-    <string name="action_check">확인</string>
     <string name="installed_updated_at"><xliff:g id="when">%1$s</xliff:g> 업데이트함</string>
     <string name="action_buy">구매 %1$s</string>
     <string name="account_exists">계정 이미 추가됨</string>
     <string name="action_update_anyway">그래도 업데이트</string>
     <string name="exodus_report_history">버전 내역</string>
-    <string name="exodus_history_version">%1$s (%2$s)</string>
-    <string name="exodus_history_subtitle">%1$s • 추적기 %2$d개</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="other">%1$s • 추적기 %2$d개</item>
+    </plurals>
     <string name="exodus_latest">최신</string>
     <string name="pref_updates_warn_trackers">앱 업데이트 시 새 추적기 경고</string>
     <string name="pref_updates_warn_trackers_desc">설치한 버전에서는 없었던 추적기가 신규 버전에서 추가되었으면 업데이트하기 전에 경고 표시</string>
@@ -638,12 +536,10 @@
     </plurals>
     <string name="permission_group_system">Android 시스템</string>
     <string name="permission_group_other">기타</string>
-    <string name="permission_group_google">Google</string>
     <string name="toast_beta_failed">베타 참여 현황을 업데이트하지 못했습니다</string>
     <string name="toast_beta_left">베타 프로그램을 떠났습니다</string>
     <string name="google_login_timeout">Google이 제시간에 응답하지 않습니다. 다시 로그인해주세요.</string>
     <string name="authentication_required_update_check">여러 업데이트를 확인하려면 Google Play 계정에 로그인해야 합니다. 익명 세션에서는 한번에 확인할 수 없습니다.</string>
-    <string name="pref_ui_appearance">외관</string>
     <string name="app_links_owned_open">설정 열기</string>
     <string name="review_developer_reply">개발자 답변</string>
     <string name="session_rejected">Google Play가 이 세션을 계속 거부하고 있습니다. VPN을 사용한다면, 다른 서버에 연결한 뒤 다시 로그인을 시도하세요.</string>

@@ -7,7 +7,6 @@ package com.aurora.store.compose.composable
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -23,10 +22,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
+import androidx.compose.ui.unit.dp
 import com.aurora.store.R
 import com.aurora.store.compose.preview.ThemePreviewProvider
 
@@ -39,8 +39,11 @@ import com.aurora.store.compose.preview.ThemePreviewProvider
  */
 @Composable
 fun PageIndicator(modifier: Modifier = Modifier, totalPages: Int, currentPage: Int = 0) {
+    val position = stringResource(R.string.page_of, currentPage + 1, totalPages)
     Row(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier
+            .fillMaxWidth()
+            .clearAndSetSemantics { contentDescription = position },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(
             dimensionResource(R.dimen.spacing_xsmall),
@@ -48,29 +51,27 @@ fun PageIndicator(modifier: Modifier = Modifier, totalPages: Int, currentPage: I
         )
     ) {
         val selectedColor = MaterialTheme.colorScheme.primary
-        val unselectedColor = MaterialTheme.colorScheme.outlineVariant
+        val unselectedColor = MaterialTheme.colorScheme.outline
         repeat(totalPages) { iteration ->
-            val page = stringResource(R.string.page, iteration)
             val isSelected = currentPage == iteration
             val color by animateColorAsState(
                 targetValue = if (isSelected) selectedColor else unselectedColor,
-                animationSpec = tween()
+                animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()
             )
             val size by animateDpAsState(
                 targetValue = if (isSelected) {
-                    dimensionResource(R.dimen.radius_medium)
+                    SELECTED_DOT_SIZE
                 } else {
-                    dimensionResource(R.dimen.radius_small)
+                    DOT_SIZE
                 },
-                animationSpec = tween()
+                animationSpec = MaterialTheme.motionScheme.fastSpatialSpec()
             )
 
             Box(
-                modifier = modifier
+                modifier = Modifier
                     .size(size)
                     .clip(CircleShape)
                     .background(color = color)
-                    .semantics { stateDescription = page }
             )
         }
     }
@@ -82,3 +83,6 @@ fun PageIndicator(modifier: Modifier = Modifier, totalPages: Int, currentPage: I
 private fun PageIndicatorPreview() {
     PageIndicator(totalPages = 5)
 }
+
+private val SELECTED_DOT_SIZE = 12.dp
+private val DOT_SIZE = 8.dp

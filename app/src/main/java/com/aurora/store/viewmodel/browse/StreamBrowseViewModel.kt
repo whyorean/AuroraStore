@@ -11,7 +11,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
-import com.aurora.extensions.TAG
 import com.aurora.gplayapi.PlayException
 import com.aurora.gplayapi.model.App
 import com.aurora.gplayapi.model.ClusterCursor
@@ -30,6 +29,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
+
+private const val TAG = "StreamBrowseViewModel"
 
 /**
  * Pages a cluster whose header was clicked, always over the web lane

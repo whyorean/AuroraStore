@@ -5,16 +5,20 @@
 
 package com.aurora.store.compose.ui.dispenser
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -28,9 +32,13 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.extensions.copyToClipBoard
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraDropdownMenu
+import com.aurora.store.compose.composable.AuroraFloatingActionButton
 import com.aurora.store.compose.composable.DispenserListItem
 import com.aurora.store.compose.composable.Placeholder
+import com.aurora.store.compose.composable.TooltipIconButton
 import com.aurora.store.compose.composable.TopAppBar
+import com.aurora.store.compose.composable.plus
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.viewmodel.dispenser.DispenserViewModel
 
@@ -41,6 +49,7 @@ fun DispenserScreen(viewModel: DispenserViewModel = hiltViewModel()) {
     var shouldShowInputDialog by rememberSaveable { mutableStateOf(false) }
     if (shouldShowInputDialog) {
         InputDispenserDialog(
+            existing = dispensers,
             onAdd = { url ->
                 viewModel.addDispenser(url)
                 shouldShowInputDialog = false
@@ -53,6 +62,7 @@ fun DispenserScreen(viewModel: DispenserViewModel = hiltViewModel()) {
     shouldRemoveDispenser?.let { url ->
         RemoveDispenserDialog(
             url = url,
+            isLast = dispensers.size == 1 && url in dispensers,
             onRemove = {
                 viewModel.removeDispenser(url)
                 shouldRemoveDispenser = null
@@ -63,28 +73,38 @@ fun DispenserScreen(viewModel: DispenserViewModel = hiltViewModel()) {
 
     ScreenContent(
         dispensers = dispensers,
+        builtIn = viewModel.defaults,
         onAddDispenser = { shouldShowInputDialog = true },
-        onRemoveDispenser = { url -> shouldRemoveDispenser = url }
+        onRemoveDispenser = { url -> shouldRemoveDispenser = url },
+        onRestoreDefaults = if (viewModel.canRestoreDefaults) viewModel::restoreDefaults else null
     )
 }
 
 @Composable
 private fun ScreenContent(
     dispensers: Set<String> = emptySet(),
+    builtIn: Set<String> = emptySet(),
     onAddDispenser: () -> Unit = {},
-    onRemoveDispenser: (url: String) -> Unit = {}
+    onRemoveDispenser: (url: String) -> Unit = {},
+    onRestoreDefaults: (() -> Unit)? = null
 ) {
     val context = LocalContext.current
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = stringResource(R.string.pref_dispenser_title)
+                title = stringResource(R.string.pref_dispenser_title),
+                actions = {
+                    val missingBuiltIn = !dispensers.containsAll(builtIn)
+                    if (onRestoreDefaults != null && dispensers.isNotEmpty() && missingBuiltIn) {
+                        RestoreMenu(onRestoreDefaults)
+                    }
+                }
             )
         },
         floatingActionButton = {
-            if (dispensers.isNotEmpty()) {
-                FloatingActionButton(onClick = onAddDispenser) {
+            if (dispensers.isNotEmpty() || onRestoreDefaults != null) {
+                AuroraFloatingActionButton(onClick = onAddDispenser) {
                     Icon(
                         painter = painterResource(R.drawable.ic_add),
                         contentDescription = stringResource(R.string.add_dispenser_title)
@@ -98,24 +118,52 @@ private fun ScreenContent(
                 modifier = Modifier.padding(paddingValues),
                 painter = painterResource(R.drawable.ic_server),
                 message = stringResource(R.string.no_dispensers_available),
-                actionLabel = stringResource(R.string.add_dispenser_title),
-                onAction = onAddDispenser
+                actionLabel = stringResource(
+                    if (onRestoreDefaults != null) {
+                        R.string.dispenser_restore_default
+                    } else {
+                        R.string.add_dispenser_title
+                    }
+                ),
+                onAction = onRestoreDefaults ?: onAddDispenser
             )
         } else {
             LazyColumn(
                 modifier = Modifier
-                    .padding(paddingValues)
-                    .fillMaxSize()
-                    .padding(vertical = dimensionResource(R.dimen.spacing_medium))
+                    .fillMaxSize(),
+                contentPadding = paddingValues +
+                    PaddingValues(vertical = dimensionResource(R.dimen.spacing_medium))
             ) {
                 items(items = dispensers.toList(), key = { url -> url }) { url ->
                     DispenserListItem(
                         url = url,
-                        onClick = { context.copyToClipBoard(url) },
+                        isBuiltIn = url in builtIn,
+                        onCopy = { context.copyToClipBoard(url) },
                         onClear = { onRemoveDispenser(url) }
                     )
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun RestoreMenu(onRestoreDefaults: () -> Unit) {
+    var expanded by remember { mutableStateOf(false) }
+    Box {
+        TooltipIconButton(
+            painter = painterResource(R.drawable.ic_more_vert),
+            label = stringResource(R.string.menu),
+            onClick = { expanded = true }
+        )
+        AuroraDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            DropdownMenuItem(
+                text = { Text(text = stringResource(R.string.dispenser_restore_default)) },
+                onClick = {
+                    expanded = false
+                    onRestoreDefaults()
+                }
+            )
         }
     }
 }

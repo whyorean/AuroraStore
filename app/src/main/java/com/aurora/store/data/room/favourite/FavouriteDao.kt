@@ -30,6 +30,9 @@ interface FavouriteDao {
     @Query("SELECT EXISTS(SELECT 1 FROM favourite WHERE packageName = :packageName)")
     suspend fun isFavourite(packageName: String): Boolean
 
+    @Query("SELECT EXISTS(SELECT 1 FROM favourite WHERE packageName = :packageName)")
+    fun observeFavourite(packageName: String): Flow<Boolean>
+
     @Query("DELETE FROM favourite WHERE packageName = :packageName")
     suspend fun delete(packageName: String)
 

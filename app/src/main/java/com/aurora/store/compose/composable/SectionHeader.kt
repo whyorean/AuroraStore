@@ -11,17 +11,20 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
@@ -44,9 +47,15 @@ fun SectionHeader(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
+            .then(
+                if (onClick != null) {
+                    Modifier.minimumInteractiveComponentSize().clickable(onClick = onClick)
+                } else {
+                    Modifier
+                }
+            )
             .padding(
-                horizontal = dimensionResource(R.dimen.spacing_medium),
+                horizontal = dimensionResource(R.dimen.margin_page),
                 vertical = dimensionResource(R.dimen.spacing_xsmall)
             ),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -54,9 +63,10 @@ fun SectionHeader(
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
+                modifier = Modifier.semantics { heading() },
                 text = title,
                 style = MaterialTheme.typography.titleMedium,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
             if (!subtitle.isNullOrBlank()) {
@@ -81,6 +91,16 @@ fun SectionHeader(
     }
 }
 
+@Composable
+fun SectionHeaderTextButton(text: String, onClick: () -> Unit) {
+    AuroraTextButton(
+        modifier = Modifier.offset(x = dimensionResource(R.dimen.spacing_medium)),
+        onClick = onClick
+    ) {
+        Text(text = text)
+    }
+}
+
 @PreviewWrapper(ThemePreviewProvider::class)
 @Preview(showBackground = true)
 @Composable
@@ -101,6 +121,6 @@ private fun SectionHeaderWithSubtitlePreview() {
 private fun SectionHeaderWithActionPreview() {
     SectionHeader(
         title = "3 updates available",
-        trailing = { TextButton(onClick = {}) { Text("Update all") } }
+        trailing = { SectionHeaderTextButton(text = "Update all", onClick = {}) }
     )
 }

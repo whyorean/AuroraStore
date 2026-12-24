@@ -10,6 +10,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,8 +18,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.Button
-import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -39,13 +39,19 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.extensions.adaptiveNavigationIcon
+import com.aurora.extensions.adaptiveNavigationLabel
 import com.aurora.extensions.isWindowCompact
 import com.aurora.extensions.toast
 import com.aurora.gplayapi.model.App
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraButton
+import com.aurora.store.compose.composable.AuroraFilledTonalButton
+import com.aurora.store.compose.composable.AuroraOutlinedButton
 import com.aurora.store.compose.composable.MicroG
 import com.aurora.store.compose.composable.ScrollHint
 import com.aurora.store.compose.composable.TopAppBar
+import com.aurora.store.compose.composable.bottomOnly
+import com.aurora.store.compose.composable.exceptBottom
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.data.model.PermissionType
@@ -94,46 +100,70 @@ private fun ScreenContent(
         topBar = {
             TopAppBar(
                 title = topAppBarTitle,
-                navigationIcon = windowAdaptiveInfo.adaptiveNavigationIcon
+                navigationIcon = windowAdaptiveInfo.adaptiveNavigationIcon,
+                navigationLabel = windowAdaptiveInfo.adaptiveNavigationLabel
             )
         },
         bottomBar = {
             Surface(shadowElevation = 4.dp) {
-                Row(
+                Column(
                     modifier = Modifier
                         .fillMaxWidth()
                         .navigationBarsPadding()
-                        .padding(horizontal = dimensionResource(R.dimen.spacing_medium))
+                        .padding(horizontal = dimensionResource(R.dimen.margin_page))
                         .padding(vertical = dimensionResource(R.dimen.spacing_small)),
-                    horizontalArrangement = Arrangement.spacedBy(
-                        dimensionResource(R.dimen.spacing_medium)
+                    verticalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.spacing_small)
                     )
                 ) {
-                    FilledTonalButton(
-                        modifier = Modifier.weight(1F),
-                        onClick = { activity?.onBackPressedDispatcher?.onBackPressed() }
-                    ) {
+                    if (!uiState.isInstalled) {
                         Text(
-                            text = stringResource(R.string.action_cancel),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
+                            text = stringResource(R.string.microg_install_anyway_warning),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
-
-                    Button(
-                        modifier = Modifier.weight(1F),
-                        onClick = onProceed,
-                        enabled = !uiState.isInProgress
-                    ) {
-                        Text(
-                            text = if (uiState.isInstalled) {
-                                stringResource(R.string.action_install)
-                            } else {
-                                stringResource(R.string.action_ignore)
-                            },
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(
+                            dimensionResource(R.dimen.spacing_medium)
                         )
+                    ) {
+                        AuroraFilledTonalButton(
+                            modifier = Modifier.weight(1F),
+                            onClick = { activity?.onBackPressedDispatcher?.onBackPressed() }
+                        ) {
+                            Text(
+                                text = stringResource(R.string.action_cancel),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+
+                        if (uiState.isInstalled) {
+                            AuroraButton(
+                                modifier = Modifier.weight(1F),
+                                onClick = onProceed,
+                                enabled = !uiState.isInProgress
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.action_install),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                        } else {
+                            AuroraOutlinedButton(
+                                modifier = Modifier.weight(1F),
+                                onClick = onProceed,
+                                enabled = !uiState.isInProgress
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.microg_install_anyway),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                        }
                     }
                 }
             }
@@ -142,13 +172,12 @@ private fun ScreenContent(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(paddingValues)
+                .padding(paddingValues.exceptBottom())
         ) {
             LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(horizontal = dimensionResource(R.dimen.spacing_medium)),
-                state = listState
+                modifier = Modifier.fillMaxSize(),
+                state = listState,
+                contentPadding = paddingValues.bottomOnly()
             ) {
                 item {
                     MicroG(
@@ -162,7 +191,7 @@ private fun ScreenContent(
                                     onInstall()
                                 }
 
-                                else -> context.toast(R.string.permissions_denied)
+                                else -> context.toast(R.string.install_permission_needed)
                             }
                         },
                         onRetry = onRetry,
@@ -173,7 +202,8 @@ private fun ScreenContent(
 
             ScrollHint(
                 listState = listState,
-                modifier = Modifier.align(Alignment.BottomCenter)
+                modifier = Modifier.align(Alignment.BottomCenter),
+                bottomPadding = paddingValues.calculateBottomPadding()
             )
         }
     }

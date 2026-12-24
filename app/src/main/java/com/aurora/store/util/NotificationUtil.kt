@@ -16,12 +16,16 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import android.net.Uri
 import android.os.Build
+import androidx.annotation.StringRes
 import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.PendingIntentCompat
 import androidx.core.content.getSystemService
 import com.aurora.Constants
-import com.aurora.store.ComposeActivity
+import com.aurora.extensions.mainActivityIntent
+import com.aurora.extensions.toast
 import com.aurora.store.R
+import com.aurora.store.compose.navigation.NavigationToken.putScreen
 import com.aurora.store.compose.navigation.Screen
 import com.aurora.store.data.activity.InstallActivity
 import com.aurora.store.data.helper.DownloadHelper
@@ -44,13 +48,16 @@ object NotificationUtil {
 
     // Terminal install/failure notifications are bundled under a group so a bulk update
     // shows a single collapsible summary instead of one notification per app.
-    private const val GROUP_INSTALLED = "com.aurora.store.INSTALLED"
-    private const val GROUP_FAILED = "com.aurora.store.FAILED"
+    enum class SummaryGroup(val key: String) {
+        INSTALLED("com.aurora.store.INSTALLED"),
+        FAILED("com.aurora.store.FAILED")
+    }
 
     // Fixed IDs for the two group summaries. Kept well clear of the per-app IDs
     // (packageName.hashCode()) and the worker IDs (100/200/500/501).
     private const val SUMMARY_ID_INSTALLED = 1_000_001
     private const val SUMMARY_ID_FAILED = 1_000_002
+    private const val ID_INSTALLER_FALLBACK = 1_000_003
 
     // Successful installs are informational, so they expire on their own rather than
     // lingering. Failures are actionable and persist until handled.
@@ -91,6 +98,7 @@ object NotificationUtil {
                     context.getString(R.string.notification_channel_downloads),
                     NotificationManager.IMPORTANCE_MIN
                 ).apply {
+                    description = context.getString(R.string.notification_channel_downloads_desc)
                     group = GROUP_CHANNELS_ACTIVITY
                     setSound(null, null)
                     setShowBadge(false)
@@ -105,6 +113,7 @@ object NotificationUtil {
                     context.getString(R.string.notification_channel_install),
                     NotificationManager.IMPORTANCE_LOW
                 ).apply {
+                    description = context.getString(R.string.notification_channel_install_desc)
                     group = GROUP_CHANNELS_ACTIVITY
                     setSound(null, null)
                 }
@@ -117,6 +126,7 @@ object NotificationUtil {
                     context.getString(R.string.notification_channel_updates),
                     NotificationManager.IMPORTANCE_DEFAULT
                 ).apply {
+                    description = context.getString(R.string.notification_channel_updates_desc)
                     group = GROUP_CHANNELS_ACTIVITY
                     setSound(null, null)
                 }
@@ -129,6 +139,7 @@ object NotificationUtil {
                     context.getString(R.string.notification_channel_export),
                     NotificationManager.IMPORTANCE_LOW
                 ).apply {
+                    description = context.getString(R.string.notification_channel_export_desc)
                     group = GROUP_CHANNELS_ACTIVITY
                     setSound(null, null)
                 }
@@ -142,6 +153,7 @@ object NotificationUtil {
                     context.getString(R.string.notification_channel_alerts),
                     NotificationManager.IMPORTANCE_HIGH
                 ).apply {
+                    description = context.getString(R.string.notification_channel_alerts_desc)
                     group = GROUP_CHANNELS_ALERTS
                 }
             )
@@ -202,17 +214,15 @@ object NotificationUtil {
                 builder.setContentText(message ?: context.getString(R.string.download_failed))
                 builder.color = Color.RED
                 builder.setCategory(Notification.CATEGORY_ERROR)
-                builder.setGroup(GROUP_FAILED)
+                builder.setGroup(SummaryGroup.FAILED.key)
                 builder.setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_SUMMARY)
                 builder.addAction(getRetryAction(context, download.packageName))
             }
 
             DownloadStatus.COMPLETED -> {
                 builder.setSmallIcon(android.R.drawable.stat_sys_download_done)
-                builder.setContentText(context.getString(R.string.download_completed))
                 builder.setAutoCancel(true)
                 builder.setCategory(Notification.CATEGORY_STATUS)
-                builder.setContentIntent(getContentIntentForDetails(context, download.packageName))
 
                 // Show install action if app cannot be silently installed
                 if (!AppInstaller.canInstallSilently(
@@ -221,12 +231,22 @@ object NotificationUtil {
                         download.targetSdk
                     )
                 ) {
+                    val installIntent = getInstallIntent(context, download)
+                    builder.setContentText(
+                        context.getString(R.string.notification_install_prompt_pending)
+                    )
+                    builder.setContentIntent(installIntent)
                     builder.addAction(
                         NotificationCompat.Action.Builder(
                             R.drawable.ic_install,
                             context.getString(R.string.action_install),
-                            getInstallIntent(context, download)
+                            installIntent
                         ).build()
+                    )
+                } else {
+                    builder.setContentText(context.getString(R.string.download_completed))
+                    builder.setContentIntent(
+                        getContentIntentForDetails(context, download.packageName)
                     )
                 }
             }
@@ -283,7 +303,7 @@ object NotificationUtil {
         .setContentText(context.getString(R.string.installer_status_success))
         .setContentIntent(getContentIntentForDetails(context, packageName))
         .setCategory(Notification.CATEGORY_STATUS)
-        .setGroup(GROUP_INSTALLED)
+        .setGroup(SummaryGroup.INSTALLED.key)
         .setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_SUMMARY)
         .setAutoCancel(true)
         .setTimeoutAfter(INSTALLED_TIMEOUT_MS)
@@ -300,7 +320,7 @@ object NotificationUtil {
         .setContentText(content)
         .setContentIntent(getContentIntentForDetails(context, packageName))
         .setCategory(Notification.CATEGORY_ERROR)
-        .setGroup(GROUP_FAILED)
+        .setGroup(SummaryGroup.FAILED.key)
         .setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_SUMMARY)
         .addAction(getRetryAction(context, packageName))
         .build()
@@ -311,18 +331,21 @@ object NotificationUtil {
      */
     fun notifyInstalled(context: Context, displayName: String, packageName: String) {
         val notificationManager = context.getSystemService<NotificationManager>()!!
+        // With the installed channel turned off, notify() leaves an install prompt in place
+        notificationManager.cancel(packageName.hashCode())
         notificationManager.notify(
             packageName.hashCode(),
             getInstallNotification(context, displayName, packageName)
         )
-        refreshGroupSummaries(context)
+        refreshGroupSummaries(context, newChildIn = SummaryGroup.INSTALLED)
     }
 
     fun notifyInstallPrompt(
         context: Context,
         packageName: String,
         displayName: String,
-        confirmIntent: Intent
+        confirmIntent: Intent,
+        @StringRes actionLabel: Int = R.string.action_install
     ) {
         val pendingIntent = PendingIntentCompat.getActivity(
             context,
@@ -346,7 +369,7 @@ object NotificationUtil {
             .addAction(
                 NotificationCompat.Action.Builder(
                     R.drawable.ic_install,
-                    context.getString(R.string.action_install),
+                    context.getString(actionLabel),
                     pendingIntent
                 ).build()
             )
@@ -371,7 +394,39 @@ object NotificationUtil {
             packageName.hashCode(),
             getInstallerStatusNotification(context, packageName, displayName, content)
         )
-        refreshGroupSummaries(context)
+        refreshGroupSummaries(context, newChildIn = SummaryGroup.FAILED)
+    }
+
+    fun notifyInstallerFallback(context: Context) {
+        val text = context.getString(R.string.installer_fallback_session)
+        if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) {
+            context.toast(text)
+            return
+        }
+
+        val contentIntent = getContentIntentForInstallation(context)
+        val notification = NotificationCompat.Builder(
+            context,
+            Constants.NOTIFICATION_CHANNEL_ALERTS
+        )
+            .setSmallIcon(R.drawable.ic_installation)
+            .setContentTitle(context.getString(R.string.pref_install_mode_session))
+            .setContentText(text)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+            .setContentIntent(contentIntent)
+            .addAction(
+                NotificationCompat.Action.Builder(
+                    null,
+                    context.getString(R.string.installer_change),
+                    contentIntent
+                ).build()
+            )
+            .setCategory(NotificationCompat.CATEGORY_STATUS)
+            .setOnlyAlertOnce(true)
+            .setAutoCancel(true)
+            .build()
+        context.getSystemService<NotificationManager>()!!
+            .notify(ID_INSTALLER_FALLBACK, notification)
     }
 
     /**
@@ -406,8 +461,11 @@ object NotificationUtil {
      * summary lists its apps via [NotificationCompat.InboxStyle] and is removed once no
      * children remain. Reading the live notifications (rather than tracking state ourselves)
      * keeps the summaries correct across retries, dismissals and process restarts.
+     *
+     * Only the summary of [newChildIn] may sound: re-posting the others, e.g. the failure
+     * summary after another app installed, would ring again for failures already seen.
      */
-    fun refreshGroupSummaries(context: Context) {
+    fun refreshGroupSummaries(context: Context, newChildIn: SummaryGroup? = null) {
         // Grouping/summaries are only rendered from Android N onwards; on older versions a
         // summary would just show as an extra standalone notification, so leave the children
         // to display individually.
@@ -418,7 +476,8 @@ object NotificationUtil {
         refreshSummary(
             notificationManager = notificationManager,
             context = context,
-            group = GROUP_INSTALLED,
+            group = SummaryGroup.INSTALLED,
+            alert = summaryAlerts(SummaryGroup.INSTALLED, newChildIn),
             summaryId = SUMMARY_ID_INSTALLED,
             channelId = Constants.NOTIFICATION_CHANNEL_INSTALL,
             smallIcon = R.drawable.ic_aurora,
@@ -429,7 +488,8 @@ object NotificationUtil {
         refreshSummary(
             notificationManager = notificationManager,
             context = context,
-            group = GROUP_FAILED,
+            group = SummaryGroup.FAILED,
+            alert = summaryAlerts(SummaryGroup.FAILED, newChildIn),
             summaryId = SUMMARY_ID_FAILED,
             channelId = Constants.NOTIFICATION_CHANNEL_ALERTS,
             smallIcon = R.drawable.ic_download_fail,
@@ -443,7 +503,8 @@ object NotificationUtil {
     private fun refreshSummary(
         notificationManager: NotificationManager,
         context: Context,
-        group: String,
+        group: SummaryGroup,
+        alert: Boolean,
         summaryId: Int,
         channelId: String,
         smallIcon: Int,
@@ -452,7 +513,7 @@ object NotificationUtil {
         contentIntent: PendingIntent?
     ) {
         val children = notificationManager.activeNotifications.filter {
-            it.notification.group == group && it.id != summaryId
+            it.notification.group == group.key && it.id != summaryId
         }
 
         if (children.isEmpty()) {
@@ -473,8 +534,9 @@ object NotificationUtil {
             .setContentTitle(title)
             .setContentText(titles.joinToString(", "))
             .setStyle(inboxStyle)
-            .setGroup(group)
+            .setGroup(group.key)
             .setGroupSummary(true)
+            .setOnlyAlertOnce(!alert)
             .setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_SUMMARY)
             .setAutoCancel(true)
             .setContentIntent(contentIntent)
@@ -483,6 +545,9 @@ object NotificationUtil {
 
         notificationManager.notify(summaryId, summary)
     }
+
+    internal fun summaryAlerts(group: SummaryGroup, newChildIn: SummaryGroup?): Boolean =
+        group == newChildIn
 
     fun getUpdateNotification(context: Context): Notification =
         NotificationCompat.Builder(context, Constants.NOTIFICATION_CHANNEL_UPDATES)
@@ -497,17 +562,11 @@ object NotificationUtil {
         return NotificationCompat.Builder(context, Constants.NOTIFICATION_CHANNEL_UPDATES)
             .setSmallIcon(R.drawable.ic_updates)
             .setContentTitle(
-                if (updatesList.size == 1) {
-                    context.getString(
-                        R.string.notification_updates_available_1,
-                        updatesList.size
-                    )
-                } else {
-                    context.getString(
-                        R.string.notification_updates_available,
-                        updatesList.size
-                    )
-                }
+                context.resources.getQuantityString(
+                    R.plurals.notification_updates_available,
+                    updatesList.size,
+                    updatesList.size
+                )
             )
             .setContentText(
                 when (updatesList.size) {
@@ -536,8 +595,9 @@ object NotificationUtil {
                     }
 
                     else -> {
-                        context.getString(
-                            R.string.notification_updates_available_desc_4,
+                        context.resources.getQuantityString(
+                            R.plurals.notification_updates_available_desc_4,
+                            updatesList.size - 3,
                             updatesList[0].displayName,
                             updatesList[1].displayName,
                             updatesList[2].displayName,
@@ -558,7 +618,7 @@ object NotificationUtil {
         displayName: String? = null,
         progress: Int = -1
     ): Notification = NotificationCompat.Builder(context, Constants.NOTIFICATION_CHANNEL_EXPORT)
-        .setSmallIcon(R.drawable.ic_file_copy)
+        .setSmallIcon(R.drawable.ic_file_export)
         .setContentTitle(displayName ?: context.getString(R.string.export_app_title))
         .setContentText(context.getString(R.string.export_app_summary))
         .setProgress(100, progress.coerceAtLeast(0), progress < 0)
@@ -621,7 +681,7 @@ object NotificationUtil {
         }
 
         val builder = NotificationCompat.Builder(context, Constants.NOTIFICATION_CHANNEL_EXPORT)
-            .setSmallIcon(R.drawable.ic_file_copy)
+            .setSmallIcon(R.drawable.ic_file_export)
             .setContentTitle(displayName).setContentText(content)
             .setContentIntent(getContentIntentForExport(context, uri))
             .setAutoCancel(true)
@@ -653,22 +713,42 @@ object NotificationUtil {
     }
 
     private fun getContentIntentForDetails(context: Context, packageName: String): PendingIntent? {
-        val intent = Intent(context, ComposeActivity::class.java).apply {
-            putExtra(Screen.PARCEL_KEY, Screen.AppDetails(packageName) as android.os.Parcelable)
+        val tab = Preferences.getInteger(context, Preferences.PREFERENCE_DEFAULT_SELECTED_TAB)
+        val main = context.mainActivityIntent().apply {
+            putScreen(context, Screen.Main(tab))
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         }
-        return PendingIntentCompat.getActivity(
+        val details = context.mainActivityIntent()
+            .putScreen(context, Screen.AppDetails(packageName))
+        return PendingIntentCompat.getActivities(
             context,
             packageName.hashCode().absoluteValue,
-            intent,
+            arrayOf(main, details),
+            PendingIntent.FLAG_UPDATE_CURRENT,
+            false
+        )
+    }
+
+    private fun getContentIntentForInstallation(context: Context): PendingIntent? {
+        val tab = Preferences.getInteger(context, Preferences.PREFERENCE_DEFAULT_SELECTED_TAB)
+        val main = context.mainActivityIntent().apply {
+            putScreen(context, Screen.Main(tab))
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        }
+        val installation = context.mainActivityIntent()
+            .putScreen(context, Screen.InstallationPreference)
+        return PendingIntentCompat.getActivities(
+            context,
+            ID_INSTALLER_FALLBACK,
+            arrayOf(main, installation),
             PendingIntent.FLAG_UPDATE_CURRENT,
             false
         )
     }
 
     private fun getContentIntentForMain(context: Context, initialTab: Int): PendingIntent? {
-        val intent = Intent(context, ComposeActivity::class.java).apply {
-            putExtra(Screen.PARCEL_KEY, Screen.Main(initialTab) as android.os.Parcelable)
+        val intent = context.mainActivityIntent().apply {
+            putScreen(context, Screen.Main(initialTab))
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         }
         return PendingIntentCompat.getActivity(
@@ -681,9 +761,7 @@ object NotificationUtil {
     }
 
     private fun getInstallIntent(context: Context, download: Download): PendingIntent? {
-        val intent = Intent(context, InstallActivity::class.java).apply {
-            putExtra(Constants.PARCEL_DOWNLOAD, download)
-        }
+        val intent = InstallActivity.intent(context, download)
         return PendingIntentCompat.getActivity(
             context,
             download.packageName.hashCode(),

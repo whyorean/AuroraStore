@@ -12,6 +12,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.toArgb
+import com.google.android.material.color.MaterialColors
 
 /**
  * Whether the active [MaterialTheme] is dark.
@@ -23,35 +25,29 @@ import androidx.compose.ui.graphics.luminance
 @ReadOnlyComposable
 private fun isAppInDarkTheme(): Boolean = MaterialTheme.colorScheme.surface.luminance() < 0.5f
 
+@Composable
+@ReadOnlyComposable
+private fun harmonized(light: Long, dark: Long): Color {
+    val base = Color(if (isAppInDarkTheme()) dark else light).toArgb()
+    return Color(MaterialColors.harmonize(base, MaterialTheme.colorScheme.primary.toArgb()))
+}
+
 /**
  * Amber used to flag warnings/caveats. Lightened in dark theme for adequate contrast.
  */
 val warningColor: Color
     @Composable @ReadOnlyComposable
-    get() = if (isAppInDarkTheme()) Color(0xFFFFB74D) else Color(0xFFFF7600)
+    get() = harmonized(light = 0xFFB85000, dark = 0xFFFFB74D)
 
 /**
  * Green used to flag positive/success states. Lightened in dark theme for adequate contrast.
  */
 val successColor: Color
     @Composable @ReadOnlyComposable
-    get() = if (isAppInDarkTheme()) Color(0xFF5BD27A) else Color(0xFF1B8738)
+    get() = harmonized(light = 0xFF177A32, dark = 0xFF5BD27A)
 
-val colorGreen: Color
-    @Composable @ReadOnlyComposable
-    get() = if (isAppInDarkTheme()) Color(0xFF81C784) else Color(0xFF388E3C)
-
-val colorRed: Color
-    @Composable @ReadOnlyComposable
-    get() = if (isAppInDarkTheme()) Color(0xFFE57373) else Color(0xFFD32F2F)
-
-/**
- * Brand color schemes seeded from Aurora's accent (#6C63FF), used on devices that don't support
- * dynamic color (Android 11 and below) so the full palette stays on-brand instead of falling back
- * to Material's default purple baseline.
- */
 val BrandLightColorScheme = lightColorScheme(
-    primary = Color(0xFF6C63FF),
+    primary = Color(0xFF5B52EE),
     onPrimary = Color(0xFFFFFFFF),
     primaryContainer = Color(0xFFE4DFFF),
     onPrimaryContainer = Color(0xFF1A0066),
@@ -74,7 +70,29 @@ val BrandLightColorScheme = lightColorScheme(
     error = Color(0xFFBA1A1A),
     onError = Color(0xFFFFFFFF),
     errorContainer = Color(0xFFFFDAD6),
-    onErrorContainer = Color(0xFF410002)
+    onErrorContainer = Color(0xFF410002),
+    inversePrimary = Color(0xFFC4C0FF),
+    inverseSurface = Color(0xFF313034),
+    inverseOnSurface = Color(0xFFF3EFF4),
+    surfaceDim = Color(0xFFDCD8E3),
+    surfaceBright = Color(0xFFFCF8FF),
+    surfaceContainerLowest = Color(0xFFFFFFFF),
+    surfaceContainerLow = Color(0xFFF6F2FD),
+    surfaceContainer = Color(0xFFF0ECF7),
+    surfaceContainerHigh = Color(0xFFEAE6F2),
+    surfaceContainerHighest = Color(0xFFE4E1EC),
+    primaryFixed = Color(0xFFE3DFFF),
+    primaryFixedDim = Color(0xFFC4C0FF),
+    onPrimaryFixed = Color(0xFF100069),
+    onPrimaryFixedVariant = Color(0xFF3622CA),
+    secondaryFixed = Color(0xFFE3E0F9),
+    secondaryFixedDim = Color(0xFFC7C4DD),
+    onSecondaryFixed = Color(0xFF1A1A2C),
+    onSecondaryFixedVariant = Color(0xFF464559),
+    tertiaryFixed = Color(0xFFFFD8EA),
+    tertiaryFixedDim = Color(0xFFEAB9D1),
+    onTertiaryFixed = Color(0xFF2F1123),
+    onTertiaryFixedVariant = Color(0xFF603B4F)
 )
 
 val BrandDarkColorScheme = darkColorScheme(
@@ -101,5 +119,28 @@ val BrandDarkColorScheme = darkColorScheme(
     error = Color(0xFFFFB4AB),
     onError = Color(0xFF690005),
     errorContainer = Color(0xFF93000A),
-    onErrorContainer = Color(0xFFFFDAD6)
+    onErrorContainer = Color(0xFFFFDAD6),
+    // The light scheme's primary, for actions on the light inverse surface (snackbars)
+    inversePrimary = Color(0xFF5B52EE),
+    inverseSurface = Color(0xFFE5E1E6),
+    inverseOnSurface = Color(0xFF313034),
+    surfaceDim = Color(0xFF13131A),
+    surfaceBright = Color(0xFF393841),
+    surfaceContainerLowest = Color(0xFF0E0D15),
+    surfaceContainerLow = Color(0xFF1B1B23),
+    surfaceContainer = Color(0xFF1F1F27),
+    surfaceContainerHigh = Color(0xFF2A2931),
+    surfaceContainerHighest = Color(0xFF35343C),
+    primaryFixed = Color(0xFFE3DFFF),
+    primaryFixedDim = Color(0xFFC4C0FF),
+    onPrimaryFixed = Color(0xFF100069),
+    onPrimaryFixedVariant = Color(0xFF3622CA),
+    secondaryFixed = Color(0xFFE3E0F9),
+    secondaryFixedDim = Color(0xFFC7C4DD),
+    onSecondaryFixed = Color(0xFF1A1A2C),
+    onSecondaryFixedVariant = Color(0xFF464559),
+    tertiaryFixed = Color(0xFFFFD8EA),
+    tertiaryFixedDim = Color(0xFFEAB9D1),
+    onTertiaryFixed = Color(0xFF2F1123),
+    onTertiaryFixedVariant = Color(0xFF603B4F)
 )

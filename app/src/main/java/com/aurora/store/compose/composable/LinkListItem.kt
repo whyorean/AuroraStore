@@ -30,6 +30,7 @@ fun LinkListItem(
     modifier: Modifier = Modifier,
     link: Link,
     onClick: () -> Unit = {},
+    onClickLabel: String? = null,
     iconTint: Color? = null
 ) {
     AuroraListItem(
@@ -37,6 +38,7 @@ fun LinkListItem(
         headline = link.title,
         supporting = link.subtitle,
         onClick = onClick,
+        onClickLabel = onClickLabel,
         leading = {
             AsyncImage(
                 model = ImageRequest.Builder(LocalContext.current)
@@ -47,7 +49,11 @@ fun LinkListItem(
                 modifier = Modifier
                     .requiredSize(dimensionResource(R.dimen.icon_size_default))
                     .clip(CircleShape),
-                colorFilter = if (iconTint != null) ColorFilter.tint(color = iconTint) else null
+                colorFilter = if (iconTint != null && !link.brand) {
+                    ColorFilter.tint(color = iconTint)
+                } else {
+                    null
+                }
             )
         }
     )

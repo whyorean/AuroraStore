@@ -12,9 +12,8 @@ import android.util.Log
 import androidx.core.content.getSystemService
 import androidx.hilt.work.HiltWorker
 import androidx.work.ForegroundInfo
+import androidx.work.ListenableWorker.Result
 import androidx.work.WorkerParameters
-import com.aurora.Constants
-import com.aurora.extensions.TAG
 import com.aurora.extensions.canWriteObbs
 import com.aurora.extensions.isGrapheneOS
 import com.aurora.extensions.isHyperOS
@@ -31,6 +30,7 @@ import com.aurora.store.data.helper.UpdateHelper
 import com.aurora.store.data.installer.AppInstaller
 import com.aurora.store.data.model.BuildType
 import com.aurora.store.data.model.SelfUpdate
+import com.aurora.store.data.model.UpdateCheckResult
 import com.aurora.store.data.model.UpdateMode
 import com.aurora.store.data.providers.AccountProvider
 import com.aurora.store.data.providers.AuthProvider
@@ -39,7 +39,9 @@ import com.aurora.store.data.providers.GoogleAccountTokenProvider
 import com.aurora.store.data.room.update.IgnoredUpdateDao
 import com.aurora.store.data.room.update.Update
 import com.aurora.store.data.room.update.UpdateDao
+import com.aurora.store.data.room.update.UpdateRefusal
 import com.aurora.store.data.room.update.isIgnoredBy
+import com.aurora.store.data.room.update.refusalIn
 import com.aurora.store.util.CertUtil
 import com.aurora.store.util.NotificationUtil
 import com.aurora.store.util.PackageUtil
@@ -47,9 +49,12 @@ import com.aurora.store.util.Preferences
 import com.aurora.store.util.Preferences.PREFERENCE_SELF_UPDATE_ENABLED
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_AUTO
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_LAST_CHECKED
+import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_LAST_RESULT
+import com.aurora.store.util.StorageUtil
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import java.util.Locale
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
@@ -57,6 +62,18 @@ import kotlinx.serialization.json.Json
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.OkHttpClient
 import okhttp3.Request
+
+private const val TAG = "UpdateWorker"
+
+internal const val MAX_AUTH_RETRIES = 3
+
+internal fun authFailureResult(outcome: AuthOutcome, runAttemptCount: Int): Result? =
+    when (outcome) {
+        AuthOutcome.VALID -> null
+        AuthOutcome.RETRY ->
+            if (runAttemptCount < MAX_AUTH_RETRIES) Result.retry() else Result.failure()
+        AuthOutcome.FAILED -> Result.failure()
+    }
 
 /**
  * A worker that drives periodic app-update checks. The repeat interval is configurable
@@ -109,16 +126,18 @@ class UpdateWorker @AssistedInject constructor(
         )
 
     private val isFDroidFilterEnabled: Boolean
-        get() = Preferences.getBoolean(context, Preferences.PREFERENCE_FILTER_FDROID)
+        get() = Preferences.getBoolean(
+            context,
+            Preferences.PREFERENCE_FILTER_FDROID,
+            Preferences.DEFAULT_FILTER_FDROID
+        )
 
     private val isExtendedUpdateEnabled: Boolean
         get() = Preferences.getBoolean(context, Preferences.PREFERENCE_UPDATES_EXTENDED)
 
     override suspend fun doWork(): Result {
-        val authResult = super.doWork()
-
         Log.i(TAG, "Checking for app updates")
-        val updateMode = UpdateMode.entries[
+        val updateMode = UpdateMode.fromOrdinal(
             inputData.getInt(
                 UpdateHelper.UPDATE_MODE,
                 Preferences.getInteger(
@@ -127,18 +146,19 @@ class UpdateWorker @AssistedInject constructor(
                     UpdateMode.CHECK_AND_INSTALL.ordinal
                 )
             )
-        ]
+        )
 
         if (updateMode == UpdateMode.DISABLED || !AccountProvider.isLoggedIn(context)) {
             Log.i(TAG, "Updates are disabled, bailing out!")
             return Result.failure()
         }
 
-        // Result.Success is restricted to androidx.work; Result compares by type and output
-        // data, and AuthWorker only ever succeeds with an empty Result.success().
-        if (authResult != Result.success()) {
-            Log.i(TAG, "AuthData is not valid, retrying later!")
-            return Result.retry()
+        // After the mode check, so disabled updates don't refresh a session
+        val authOutcome = refreshAuth()
+        authFailureResult(authOutcome, runAttemptCount)?.let {
+            Log.i(TAG, "AuthData is not valid ($authOutcome), attempt $runAttemptCount")
+            recordResult(UpdateCheckResult.FAILED)
+            return it
         }
 
         try {
@@ -157,13 +177,20 @@ class UpdateWorker @AssistedInject constructor(
                         PREFERENCE_UPDATES_LAST_CHECKED,
                         System.currentTimeMillis()
                     )
+                    recordResult(UpdateCheckResult.SUCCESS)
                 }
                 .filter { if (!isExtendedUpdateEnabled) it.hasValidCert else true }
                 .filterNot { it.isIgnoredBy(ignoreRules) }
 
-            // Incompatible updates (e.g. system app updates on HyperOS / GrapheneOS) are
-            // surfaced in the UI but excluded from notifications and auto-install.
-            val updates = allUpdates.filterNot { it.isIncompatible }
+            // Incompatible updates (e.g. system app updates on HyperOS / GrapheneOS) and versions
+            // Play refused before are surfaced in the UI but excluded from notifications and
+            // auto-install: asking again would only fail the same way.
+            val refusals = UpdateRefusal.all(context)
+            val refused = allUpdates.count { it.refusalIn(refusals) != null }
+            if (refused > 0) Log.i(TAG, "Skipping $refused updates Google Play refused before")
+            val updates = allUpdates.filterNot {
+                it.isIncompatible || it.refusalIn(refusals) != null
+            }
 
             if (updates.isEmpty() || updateMode == UpdateMode.CHECK_ONLY) {
                 Log.i(TAG, "Found ${updates.size} updates")
@@ -202,7 +229,21 @@ class UpdateWorker @AssistedInject constructor(
             }
 
             // Trigger download for apps if they can be auto-updated
-            filteredUpdates.first.forEach { downloadHelper.enqueueUpdate(it) }
+            val autoUpdates = filteredUpdates.first
+            val pendingSizes = autoUpdates
+                .filter { downloadHelper.needsDownload(it.packageName, it.versionCode) }
+                .map { it.size }
+            val storage = StorageUtil.check(context, pendingSizes)
+            if (!storage.isSufficient) {
+                Log.w(
+                    TAG,
+                    "Not enough storage for ${autoUpdates.size} updates " +
+                        "(${storage.required} needed, ${storage.available} available)"
+                )
+                notifyUpdates(autoUpdates)
+                return Result.success()
+            }
+            autoUpdates.forEach { downloadHelper.enqueueUpdate(it, automatic = true) }
 
             return Result.success()
         } catch (exception: PlayException.RequiresAccount) {
@@ -211,14 +252,22 @@ class UpdateWorker @AssistedInject constructor(
             // session that failed its device/locale check) can't check for updates at all.
             // Told to the user rather than left to look like updates silently stopped.
             Log.i(TAG, "Update check needs a signed-in account; session is anonymous", exception)
+            recordResult(UpdateCheckResult.NEEDS_ACCOUNT)
             with(context.getSystemService<NotificationManager>()!!) {
                 notify(NOTIFICATION_ID, NotificationUtil.getUpdateCheckAuthNotification(context))
             }
             return Result.failure()
+        } catch (exception: CancellationException) {
+            throw exception
         } catch (exception: Exception) {
             Log.e(TAG, "Failed to fetch updates", exception)
+            recordResult(UpdateCheckResult.FAILED)
             return Result.failure()
         }
+    }
+
+    private fun recordResult(result: UpdateCheckResult) {
+        Preferences.putString(context, PREFERENCE_UPDATES_LAST_RESULT, result.name)
     }
 
     override suspend fun getForegroundInfo(): ForegroundInfo = ForegroundInfo(
@@ -241,7 +290,8 @@ class UpdateWorker @AssistedInject constructor(
                 Preferences.PREFERENCE_FILTER_INSTALLERS
             )
             val filteredPackages = if (isAuroraOnlyFilterEnabled) {
-                packages.filter { CertUtil.isAuroraStoreApp(context, it.packageName) }
+                val isAuroraStoreApp = CertUtil.auroraStoreAppFilter(context)
+                packages.filter { isAuroraStoreApp(it.packageName) }
             } else {
                 packages.filterNot { pkg ->
                     if (isFDroidFilterEnabled && CertUtil.isFDroidApp(context, pkg.packageName)) {
@@ -324,13 +374,9 @@ class UpdateWorker @AssistedInject constructor(
      * code. Best-effort: any failure logs and yields no update.
      */
     private suspend fun getSelfUpdate(): App? = withContext(Dispatchers.IO) {
-        val updateUrl = when (BuildType.CURRENT) {
-            BuildType.RELEASE -> Constants.UPDATE_URL_VANILLA
-            BuildType.NIGHTLY -> Constants.UPDATE_URL_NIGHTLY
-            else -> {
-                Log.i(TAG, "Self-updates are not available for this build!")
-                return@withContext null
-            }
+        val updateUrl = BuildType.CURRENT.selfUpdateFeedUrl(BuildConfig.FLAVOR) ?: run {
+            Log.i(TAG, "Self-updates are not available for this build!")
+            return@withContext null
         }
 
         try {

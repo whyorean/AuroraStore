@@ -62,6 +62,10 @@ sealed interface ReportsResult {
     data object Failed : ReportsResult
 }
 
+val ReportsResult.hasNoReport: Boolean
+    get() = this is ReportsResult.NotFound ||
+        (this is ReportsResult.Reports && reports.isEmpty())
+
 /**
  * Resolves the tracker ids of this report against [catalogue], best-effort: ids missing from it
  * resolve to a `Tracker #<id>` placeholder.

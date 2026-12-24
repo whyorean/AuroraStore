@@ -33,6 +33,7 @@ import java.io.File
 import java.util.zip.Deflater
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
+import kotlin.coroutines.cancellation.CancellationException
 
 /**
  * An expedited worker to export downloaded apps to a user-chosen URI as a zip bundle.
@@ -52,8 +53,8 @@ class ExportWorker @AssistedInject constructor(
         private const val VERSION_CODE = "VERSION_CODE"
         private const val DISPLAY_NAME = "DISPLAY_NAME"
 
-        private const val NOTIFICATION_ID = 500
-        private const val NOTIFICATION_ID_FGS = 501
+        private const val NOTIFICATION_ID_BASE = 500_000
+        private const val NOTIFICATION_ID_FGS_BASE = 600_000
 
         // Large copy buffer to keep throughput high when bundling multi-GB exports
         private const val BUFFER_SIZE = 1024 * 1024
@@ -73,13 +74,13 @@ class ExportWorker @AssistedInject constructor(
 
             val oneTimeWorkRequest = OneTimeWorkRequestBuilder<ExportWorker>()
                 .setInputData(inputData)
-                .setExpedited(OutOfQuotaPolicy.DROP_WORK_REQUEST)
+                .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
                 .build()
 
             Log.i(TAG, "Exporting download for ${download.packageName}/${download.versionCode}")
-            // Keep any in-progress export for the same app so re-tapping does not queue duplicates
+            // Keyed by document, not app: an export of the same app to another document is its own work
             WorkManager.getInstance(context).enqueueUniqueWork(
-                "$TAG/${download.packageName}",
+                "$TAG/${download.packageName}/$uri",
                 ExistingWorkPolicy.KEEP,
                 oneTimeWorkRequest
             )
@@ -87,6 +88,12 @@ class ExportWorker @AssistedInject constructor(
     }
 
     private lateinit var notificationManager: NotificationManager
+
+    private val notificationId: Int
+        get() = NOTIFICATION_ID_BASE + (id.hashCode() and 0xFFFF)
+
+    private val foregroundNotificationId: Int
+        get() = NOTIFICATION_ID_FGS_BASE + (id.hashCode() and 0xFFFF)
 
     override suspend fun doWork(): Result {
         val uri = inputData.getString(URI)!!.toUri()
@@ -102,13 +109,8 @@ class ExportWorker @AssistedInject constructor(
         }
 
         try {
-            val download = downloadDao.getDownload(packageName)
-
-            // The download row is keyed by package name only, so guard against it having
-            // been replaced by a manual download of a different version between enqueue and
-            // execution; the old version's file list is no longer available to export.
-            if (download.versionCode != versionCode) {
-                Log.e(TAG, "Download for $packageName is no longer version $versionCode, bailing!")
+            val download = downloadDao.getDownload(packageName, versionCode) ?: run {
+                Log.e(TAG, "No download of $packageName $versionCode any more, bailing!")
                 return fail(displayName ?: packageName, uri)
             }
 
@@ -121,6 +123,10 @@ class ExportWorker @AssistedInject constructor(
 
             bundleFiles(displayName ?: packageName, entries, uri)
             notifyStatus(displayName ?: packageName, uri)
+        } catch (exception: CancellationException) {
+            // Only the system stops an export, and it runs it again, rewriting the document
+            // from its start: the document must stay
+            throw exception
         } catch (exception: Exception) {
             Log.e(TAG, "Failed to export $packageName", exception)
             return fail(displayName ?: packageName, uri)
@@ -135,9 +141,13 @@ class ExportWorker @AssistedInject constructor(
     private fun exportForegroundInfo(displayName: String?, progress: Int = -1): ForegroundInfo {
         val notification = NotificationUtil.getExportNotification(context, displayName, progress)
         return if (isQAndAbove) {
-            ForegroundInfo(NOTIFICATION_ID_FGS, notification, FOREGROUND_SERVICE_TYPE_DATA_SYNC)
+            ForegroundInfo(
+                foregroundNotificationId,
+                notification,
+                FOREGROUND_SERVICE_TYPE_DATA_SYNC
+            )
         } else {
-            ForegroundInfo(NOTIFICATION_ID_FGS, notification)
+            ForegroundInfo(foregroundNotificationId, notification)
         }
     }
 
@@ -146,15 +156,19 @@ class ExportWorker @AssistedInject constructor(
      * failed export does not leave a corrupt zip behind at the user-chosen location.
      */
     private fun fail(packageName: String, uri: Uri): Result {
-        runCatching { DocumentsContract.deleteDocument(context.contentResolver, uri) }
-            .onFailure { Log.w(TAG, "Failed to delete incomplete export at $uri", it) }
+        deleteDocument(uri)
         notifyStatus(packageName, uri, false)
         return Result.failure()
     }
 
+    private fun deleteDocument(uri: Uri) {
+        runCatching { DocumentsContract.deleteDocument(context.contentResolver, uri) }
+            .onFailure { Log.w(TAG, "Failed to delete incomplete export at $uri", it) }
+    }
+
     private fun notifyStatus(packageName: String, uri: Uri, success: Boolean = true) {
         notificationManager.notify(
-            NOTIFICATION_ID,
+            notificationId,
             NotificationUtil.getExportStatusNotification(
                 context,
                 packageName,
@@ -168,7 +182,12 @@ class ExportWorker @AssistedInject constructor(
      * Updates the ongoing foreground notification to reflect export [progress] (0-100).
      */
     private suspend fun notifyProgress(displayName: String, progress: Int) {
-        setForeground(exportForegroundInfo(displayName, progress))
+        // Run as regular work from the background, Android 12+ refuses a foreground service
+        try {
+            setForeground(exportForegroundInfo(displayName, progress))
+        } catch (exception: IllegalStateException) {
+            Log.w(TAG, "Exporting without a foreground notification", exception)
+        }
     }
 
     /**
@@ -178,6 +197,9 @@ class ExportWorker @AssistedInject constructor(
      *
      * Entries are stored without compression: APKs and OBBs are already compressed, so
      * deflating them wastes CPU for no size gain and makes large bundles needlessly slow.
+     * Deflate at level 0 rather than STORED: a STORED entry needs its CRC before its data,
+     * which means reading every file twice, multi-gigabyte OBBs included, to save a few
+     * bytes of framing per 64 KB.
      * @param displayName App name shown in the progress notification
      * @param entries Map of zip entry name to the file to write
      * @param uri [Uri] of the file to write the bundle to
@@ -187,7 +209,8 @@ class ExportWorker @AssistedInject constructor(
         var writtenBytes = 0L
         var lastProgress = -1
 
-        val output = context.contentResolver.openOutputStream(uri)!!.buffered(BUFFER_SIZE)
+        // Truncated: a run after a system stop finds the document part-written
+        val output = context.contentResolver.openOutputStream(uri, "wt")!!.buffered(BUFFER_SIZE)
         ZipOutputStream(output).use { zipOutput ->
             zipOutput.setLevel(Deflater.NO_COMPRESSION)
             val buffer = ByteArray(BUFFER_SIZE)

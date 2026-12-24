@@ -12,10 +12,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.dimensionResource
@@ -38,28 +38,40 @@ import com.aurora.store.compose.preview.ThemePreviewProvider
  */
 @Composable
 fun Changelog(changelog: String) {
+    if (changelog.isBlank()) {
+        SectionHeader(
+            title = stringResource(R.string.details_changelog),
+            subtitle = stringResource(R.string.details_changelog_unavailable)
+        )
+        return
+    }
     SectionHeader(title = stringResource(R.string.details_changelog))
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(dimensionResource(R.dimen.spacing_medium))
+            .padding(
+                horizontal = dimensionResource(R.dimen.margin_page),
+                vertical = dimensionResource(R.dimen.spacing_medium)
+            )
     ) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(dimensionResource(R.dimen.radius_small)))
+                .clip(MaterialTheme.shapes.small)
                 .background(color = MaterialTheme.colorScheme.secondaryContainer)
                 .padding(
                     horizontal = dimensionResource(R.dimen.spacing_medium),
                     vertical = dimensionResource(R.dimen.spacing_small)
                 )
         ) {
+            // Play ends most changelogs with <br>s, which would leave blank lines at the card's foot
+            val text = remember(changelog) {
+                AnnotatedString.fromHtml(htmlString = changelog).let { html ->
+                    html.subSequence(0, html.text.trimEnd().length)
+                }
+            }
             Text(
-                text = if (changelog.isBlank()) {
-                    AnnotatedString(text = stringResource(R.string.details_changelog_unavailable))
-                } else {
-                    AnnotatedString.fromHtml(htmlString = changelog)
-                },
+                text = text,
                 style = MaterialTheme.typography.bodyMedium
             )
         }

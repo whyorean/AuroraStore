@@ -12,7 +12,6 @@ import android.content.pm.PackageInstaller
 import android.content.pm.PackageInstaller.EXTRA_SESSION_ID
 import android.util.Log
 import androidx.core.content.IntentCompat
-import com.aurora.extensions.TAG
 import com.aurora.extensions.runOnUiThread
 import com.aurora.store.AuroraApp
 import com.aurora.store.data.event.InstallerEvent
@@ -26,6 +25,7 @@ import com.aurora.store.data.installer.AppInstaller.Companion.EXTRA_VERSION_CODE
 import com.aurora.store.data.installer.base.InstallerBase
 import com.aurora.store.data.model.DownloadStatus
 import com.aurora.store.data.room.download.DownloadDao
+import com.aurora.store.data.room.download.installTarget
 import com.aurora.store.util.NotificationUtil
 import com.aurora.store.util.PackageUtil
 import com.aurora.store.util.PathUtil
@@ -36,6 +36,8 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.launch
+
+private const val TAG = "BaseInstallerStatusReceiver"
 
 @EntryPoint
 @InstallIn(SingletonComponent::class)
@@ -48,7 +50,9 @@ abstract class BaseInstallerStatusReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context?, intent: Intent?) {
         if (context != null && intent?.action == ACTION_INSTALL_STATUS) {
             val packageName = intent.getStringExtra(EXTRA_PACKAGE_NAME) ?: return
-            val displayName = intent.getStringExtra(EXTRA_DISPLAY_NAME) ?: packageName
+            // A shared library has no display name of its own: blank, not missing
+            val displayName =
+                intent.getStringExtra(EXTRA_DISPLAY_NAME)?.ifBlank { null } ?: packageName
 
             val versionCode = intent.getLongExtra(EXTRA_VERSION_CODE, -1)
             val sessionId = intent.getIntExtra(EXTRA_SESSION_ID, -1)
@@ -68,6 +72,9 @@ abstract class BaseInstallerStatusReceiver : BroadcastReceiver() {
             } else {
                 reportedStatus
             }
+            if (status != PackageInstaller.STATUS_PENDING_USER_ACTION) {
+                InstallerBase.confirmationDone(sessionId)
+            }
 
             // If package was successfully installed, exit after notifying user and doing cleanup
             if (status == PackageInstaller.STATUS_SUCCESS) {
@@ -81,16 +88,15 @@ abstract class BaseInstallerStatusReceiver : BroadcastReceiver() {
                 AuroraApp.enqueuedInstalls.remove(packageName)
                 InstallerBase.notifyInstallation(context, displayName, packageName)
 
-                if (Preferences.getBoolean(context, PREFERENCE_AUTO_DELETE)) {
-                    PathUtil.getAppDownloadDir(context, packageName, versionCode)
-                        .deleteRecursively()
+                if (Preferences.getBoolean(context, PREFERENCE_AUTO_DELETE, true)) {
+                    PathUtil.deleteAppDownload(context, packageName, versionCode)
                 }
 
                 return postStatus(status, packageName, extra, context)
             }
 
             if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
-                parkAwaitingInstall(context, packageName)
+                parkAwaitingInstall(context, packageName, versionCode)
                 AuroraApp.events.send(InstallerEvent.PendingUserAction(packageName))
                 doAppropriatePrompt(context, intent, sessionId)
             } else {
@@ -111,18 +117,28 @@ abstract class BaseInstallerStatusReceiver : BroadcastReceiver() {
         }
     }
 
-    private fun parkAwaitingInstall(context: Context, packageName: String) {
+    private fun parkAwaitingInstall(context: Context, packageName: String, versionCode: Long) {
         val downloadDao = EntryPointAccessors
             .fromApplication(context, InstallerStatusEntryPoint::class.java)
             .downloadDao()
 
         AuroraApp.scope.launch {
             runCatching {
-                val existing = downloadDao.getDownload(packageName)
+                val existing = downloadDao.getDownloads(packageName)
+                    .installTarget(
+                        packageName,
+                        versionCode.takeIf { it > 0 }
+                            ?: InstallerBase.installingVersion(packageName)
+                    )
+                    ?: return@runCatching
                 // A stale session can report back while a newer version is mid-download; parking
                 // the row then would clobber that download and free the serialization slot.
                 if (existing.status != DownloadStatus.INSTALLED && !existing.isActive) {
-                    downloadDao.updateStatus(packageName, DownloadStatus.AWAITING_INSTALL)
+                    downloadDao.updateStatus(
+                        packageName,
+                        existing.versionCode,
+                        DownloadStatus.AWAITING_INSTALL
+                    )
                 }
             }.onFailure { Log.e(TAG, "Failed to park $packageName", it) }
         }
@@ -142,7 +158,7 @@ abstract class BaseInstallerStatusReceiver : BroadcastReceiver() {
         )
     }
 
-    internal fun promptUser(context: Context, intent: Intent) {
+    internal fun promptUser(context: Context, intent: Intent, sessionId: Int = -1) {
         runOnUiThread {
             val launchIntent = IntentCompat.getParcelableExtra(
                 intent,
@@ -158,6 +174,8 @@ abstract class BaseInstallerStatusReceiver : BroadcastReceiver() {
             launchIntent.putExtra(Intent.EXTRA_NOT_UNKNOWN_SOURCE, true)
             launchIntent.putExtra(Intent.EXTRA_INSTALLER_PACKAGE_NAME, context.packageName)
             launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            // Kept for a repeat request, which shows it again instead of committing again
+            if (sessionId != -1) InstallerBase.awaitConfirmation(sessionId, launchIntent)
 
             if (!AuroraApp.isForeground) {
                 Log.i(TAG, "Aurora is backgrounded, notifying instead of prompting")
@@ -180,7 +198,7 @@ abstract class BaseInstallerStatusReceiver : BroadcastReceiver() {
     }
 
     open fun doAppropriatePrompt(context: Context, intent: Intent, sessionId: Int) {
-        promptUser(context, intent)
+        promptUser(context, intent, sessionId)
     }
 
     open fun postStatus(status: Int, packageName: String, extra: String?, context: Context) {

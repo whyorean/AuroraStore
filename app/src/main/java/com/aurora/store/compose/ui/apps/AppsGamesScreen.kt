@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
@@ -25,6 +26,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.aurora.gplayapi.api.TopChartType
 import com.aurora.gplayapi.model.ContentType
 import com.aurora.store.R
+import com.aurora.store.compose.composable.pagerSwipes
+import com.aurora.store.compose.composable.rememberPagerSwipes
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.util.Preferences
 import com.aurora.store.viewmodel.category.CategoryViewModel
@@ -55,7 +58,11 @@ fun AppsGamesScreen(
         topChartViewModel.getStreamCluster(category(pageType), TopChartType.TOP_SELLING_FREE)
     }
 
-    val isForYouEnabled = Preferences.getBoolean(context, Preferences.PREFERENCE_FOR_YOU)
+    val isForYouEnabled = Preferences.getBoolean(
+        context,
+        Preferences.PREFERENCE_FOR_YOU,
+        Preferences.DEFAULT_FOR_YOU
+    )
     val tabs = buildList {
         if (isForYouEnabled) add(AppsTab.FOR_YOU)
         add(AppsTab.TOP_CHARTS)
@@ -72,6 +79,8 @@ fun AppsGamesScreen(
             tabs.forEachIndexed { index, tab ->
                 Tab(
                     selected = pagerState.currentPage == index,
+                    selectedContentColor = MaterialTheme.colorScheme.primary,
+                    unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                     onClick = {
                         coroutineScope.launch {
                             pagerState.animateScrollToPage(index)
@@ -82,8 +91,12 @@ fun AppsGamesScreen(
             }
         }
 
+        // The pager's own swipe is off: it would carry a swipe past a carousel's end onto the next
+        // tab. Swipes that start off a carousel move between tabs.
         HorizontalPager(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .fillMaxSize()
+                .pagerSwipes(rememberPagerSwipes(pagerState)),
             state = pagerState,
             verticalAlignment = Alignment.Top,
             userScrollEnabled = false

@@ -22,10 +22,18 @@ fun <T> SharedPreferences.observeAsStateFlow(
     started: SharingStarted = SharingStarted.Eagerly,
     initial: T,
     valueProvider: () -> T
+): StateFlow<T> = observeAsStateFlow(setOf(key), scope, started, initial, valueProvider)
+
+fun <T> SharedPreferences.observeAsStateFlow(
+    keys: Set<String>,
+    scope: CoroutineScope,
+    started: SharingStarted = SharingStarted.Eagerly,
+    initial: T,
+    valueProvider: () -> T
 ): StateFlow<T> = callbackFlow {
     val listener =
         SharedPreferences.OnSharedPreferenceChangeListener { _, changedKey ->
-            if (changedKey == key) {
+            if (changedKey in keys) {
                 trySend(valueProvider())
             }
         }

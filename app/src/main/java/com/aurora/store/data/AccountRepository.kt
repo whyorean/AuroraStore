@@ -9,31 +9,71 @@ import com.aurora.store.data.room.account.Account
 import com.aurora.store.data.room.account.AccountDao
 import com.aurora.store.data.room.account.AppAccountBinding
 import com.aurora.store.data.room.account.AppAccountBindingDao
+import com.aurora.store.data.security.SecretCodec
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 
 @Singleton
 class AccountRepository @Inject constructor(
     private val accountDao: AccountDao,
-    private val bindingDao: AppAccountBindingDao
+    private val bindingDao: AppAccountBindingDao,
+    private val secrets: SecretCodec
 ) {
-    val accounts: Flow<List<Account>> = accountDao.accounts()
-    val defaultAccount: Flow<Account?> = accountDao.observeDefault()
+    // The tokens and the session JSON are stored sealed (see SecretCodec) and opened on the way
+    // out, so callers only ever see plain values.
+    val accounts: Flow<List<Account>> =
+        accountDao.accounts().map { list -> list.map { it.opened() } }
+    val defaultAccount: Flow<Account?> = accountDao.observeDefault().map { it?.opened() }
 
-    suspend fun getAll(): List<Account> = accountDao.getAll()
+    suspend fun getAll(): List<Account> = accountDao.getAll().map { it.opened() }
 
-    suspend fun getDefault(): Account? = accountDao.getDefault()
+    suspend fun getDefault(): Account? = accountDao.getDefault()?.opened()
 
-    suspend fun getById(id: String): Account? = accountDao.getById(id)
+    suspend fun getById(id: String): Account? = accountDao.getById(id)?.opened()
 
-    /** Inserts/updates an account. Enforces the single-anonymous invariant. */
+    private fun Account.sealed() = copy(
+        aasToken = aasToken?.let(secrets::seal),
+        authToken = authToken?.let(secrets::seal),
+        authDataJson = authDataJson?.let(secrets::seal)
+    )
+
+    private fun Account.opened() = copy(
+        aasToken = aasToken?.let(secrets::open),
+        authToken = authToken?.let(secrets::open),
+        authDataJson = authDataJson?.let(secrets::open)
+    )
+
+    /**
+     * Seals credentials stored in plain text; cheap once done, so it runs at every start.
+     * @return false when the Keystore couldn't encrypt (the value is kept): try again later.
+     */
+    suspend fun sealStoredCredentials(): Boolean {
+        accountDao.getAll().filter { it.hasUnsealed() }.forEach { accountDao.upsert(it.sealed()) }
+        return accountDao.getAll().none { it.hasUnsealed() }
+    }
+
+    private fun Account.hasUnsealed(): Boolean = listOfNotNull(aasToken, authToken, authDataJson)
+        .any { it.isNotEmpty() && !secrets.isSealed(it) }
+
+    /**
+     * Inserts/updates an account. Enforces the single-anonymous invariant. An existing row keeps
+     * its default flag and position; use [setDefault] to change the default.
+     */
     suspend fun upsertAccount(account: Account) {
-        if (account.isAnonymous) {
-            accountDao.upsert(account.copy(id = Account.ANONYMOUS_ID))
+        val normalized = if (account.isAnonymous) {
+            account.copy(id = Account.ANONYMOUS_ID)
         } else {
-            accountDao.upsert(account)
+            account
         }
+        val existing = accountDao.getById(normalized.id)
+        accountDao.upsert(
+            (
+                existing?.let { normalized.copy(isDefault = it.isDefault, addedAt = it.addedAt) }
+                    ?: normalized
+                ).sealed()
+        )
     }
 
     suspend fun setDefault(id: String) = accountDao.replaceDefault(id)

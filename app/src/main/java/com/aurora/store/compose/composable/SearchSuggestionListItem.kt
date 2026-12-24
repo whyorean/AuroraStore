@@ -7,13 +7,13 @@ package com.aurora.store.compose.composable
 
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import coil3.compose.AsyncImage
@@ -53,11 +53,18 @@ fun SearchSuggestionListItem(
             )
         },
         trailing = {
-            IconButton(onClick = { onAction(searchSuggestion.title) }) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_search_append),
-                    contentDescription = null
-                )
+            WithTooltip(
+                label = stringResource(R.string.action_edit_suggestion, searchSuggestion.title)
+            ) {
+                AuroraIconButton(onClick = { onAction(searchSuggestion.title) }) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_search_append),
+                        contentDescription = stringResource(
+                            R.string.action_edit_suggestion,
+                            searchSuggestion.title
+                        )
+                    )
+                }
             }
         }
     )

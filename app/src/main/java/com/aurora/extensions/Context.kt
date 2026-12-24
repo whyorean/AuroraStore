@@ -15,8 +15,11 @@ import android.content.pm.PackageManager
 import android.content.pm.verify.domain.DomainVerificationManager
 import android.content.pm.verify.domain.DomainVerificationUserState
 import android.graphics.Color
+import android.net.ConnectivityManager
+import android.net.Uri
 import android.os.Bundle
 import android.os.Environment
+import android.os.PersistableBundle
 import android.os.PowerManager
 import android.provider.Settings
 import android.util.Log
@@ -28,9 +31,9 @@ import androidx.core.app.ActivityOptionsCompat
 import androidx.core.content.getSystemService
 import androidx.core.net.toUri
 import com.aurora.Constants
-import com.aurora.store.ComposeActivity
+import com.aurora.store.BuildConfig
 import com.aurora.store.R
-import com.aurora.store.compose.navigation.Screen
+import com.aurora.store.util.TvSupport
 import java.io.File
 
 private const val TAG = "Context"
@@ -94,11 +97,7 @@ fun Context.share(displayName: String, packageName: String) {
 
 fun Context.mailTo(email: String) {
     try {
-        val sendIntent = Intent().apply {
-            action = Intent.ACTION_SENDTO
-            data = "mailto:".toUri()
-            putExtra(Intent.EXTRA_EMAIL, email)
-        }
+        val sendIntent = Intent(Intent.ACTION_SENDTO, Uri.fromParts("mailto", email, null))
         startActivity(Intent.createChooser(sendIntent, getString(R.string.details_dev_email)))
     } catch (exception: Exception) {
         Log.e(TAG, "Failed to email", exception)
@@ -134,10 +133,21 @@ fun Context.getEmptyActivityBundle(): Bundle? = ActivityOptionsCompat.makeCustom
     android.R.anim.fade_out
 ).toBundle()
 
-fun Context.copyToClipBoard(data: String?) {
+private const val EXTRA_IS_SENSITIVE = "android.content.extra.IS_SENSITIVE"
+
+fun Context.copyToClipBoard(data: String?, sensitive: Boolean = false) {
     val clipboard = getSystemService<ClipboardManager>()
-    val clip = ClipData.newPlainText("Download Url", data)
+    val clip = ClipData.newPlainText(getString(R.string.app_name), data)
+    // Android 13's clipboard preview masks it, and keyboards may keep it out of their clipboard
+    // history before that. setExtras is API 24 (minSdk 23); the key is the constant's value,
+    // which only exists from API 33
+    if (sensitive && isNAndAbove) {
+        clip.description.extras = PersistableBundle().apply {
+            putBoolean(EXTRA_IS_SENSITIVE, true)
+        }
+    }
     clipboard?.setPrimaryClip(clip)
+    if (!isTAndAbove) toast(R.string.toast_clipboard_copied)
 }
 
 fun Context.getStyledAttributeColor(id: Int): Int {
@@ -147,8 +157,10 @@ fun Context.getStyledAttributeColor(id: Int): Int {
     return styledAttr
 }
 
-fun Context.isIgnoringBatteryOptimizations(): Boolean =
-    getSystemService<PowerManager>()?.isIgnoringBatteryOptimizations(packageName) ?: true
+fun Context.isIgnoringBatteryOptimizations(): Boolean = TvSupport.ignoresBatteryOptimizations(
+    exemptedBySystem = getSystemService<PowerManager>()
+        ?.isIgnoringBatteryOptimizations(packageName) ?: true
+)
 
 fun Context.areNotificationsEnabled(): Boolean = when {
     isNAndAbove -> getSystemService<NotificationManager>()!!.areNotificationsEnabled()
@@ -164,20 +176,18 @@ fun Context.canWriteObbs(): Boolean = when {
     else -> checkManifestPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE)
 }
 
+fun Context.isOnMeteredNetwork(): Boolean =
+    getSystemService<ConnectivityManager>()?.isActiveNetworkMetered == true
+
 fun Context.isDomainVerified(domain: String): Boolean = when {
     isSAndAbove -> {
         val domainVerificationManager = getSystemService<DomainVerificationManager>()
         val userState = domainVerificationManager!!.getDomainVerificationUserState(packageName)
-        val domainMap = userState?.hostToStateMap?.filterKeys { it == domain }
-        domainMap?.values?.first() == DomainVerificationUserState.DOMAIN_STATE_SELECTED
+        userState?.hostToStateMap?.get(domain) == DomainVerificationUserState.DOMAIN_STATE_SELECTED
     }
 
     else -> true
 }
 
-fun Context.navigate(screen: Screen) {
-    val intent = Intent(this, ComposeActivity::class.java).apply {
-        putExtra(Screen.PARCEL_KEY, screen)
-    }
-    startActivity(intent)
-}
+/** Opens this flavor's main activity: the phone app's, or the TV app's on TV builds. */
+fun Context.mainActivityIntent(): Intent = Intent().setClassName(this, BuildConfig.MAIN_ACTIVITY)

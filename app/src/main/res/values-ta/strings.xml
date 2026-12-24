@@ -2,54 +2,33 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="action_pending">நிலுவையில் உள்ளது</string>
     <string name="action_open">திற</string>
-    <string name="action_ok">சரி</string>
     <string name="action_next">அடுத்த</string>
-    <string name="action_logout">வெளியேறு</string>
     <string name="action_leave">வெளியேறுகள்</string>
     <string name="action_later">பின்னர்</string>
     <string name="action_join">சேர்</string>
     <string name="action_installing">நிறுவுகிறது</string>
-    <string name="action_installations">நிறுவல்கள்</string>
     <string name="action_install">நிறுவு</string>
-    <string name="action_ignore">புறக்கணி</string>
-    <string name="action_get_local_apk">பயன்பாட்டு மூட்டைச் சேமி</string>
     <string name="action_finish">முடிந்தது</string>
     <string name="action_filter_rating">மதிப்பீடுகள்</string>
-    <string name="action_filter_paid_apps">கட்டணம்</string>
-    <string name="action_filter_misc">மற்றவை</string>
-    <string name="action_filter_gsf_dependent_apps">ஜி.எஸ்.எஃப் சார்ந்தது</string>
-    <string name="action_filter_downloads">தரவிறக்கங்கள்</string>
-    <string name="action_filter_apps_with_ads">விளம்பரங்களுடன் பயன்பாடுகள்</string>
-    <string name="action_disable">முடக்கு</string>
-    <string name="action_copy_link">இணைப்பை நகலெடு</string>
-    <string name="action_copy">நகல்</string>
     <string name="account_anonymous">பெயர் அறியப்படாத</string>
-    <string name="about_bitcoin_bch_summary">பிட்காயின் பணம் (பி.சி.எச்) வழியாக நன்கொடை</string>
     <string name="action_close">மூடுக</string>
     <string name="action_clear">நீக்கு</string>
     <string name="action_cancel">ரத்துசெய்</string>
     <string name="action_blacklist_add">தடுப்புப்பட்டியலில் சேர்</string>
-    <string name="action_blacklist">தடுப்புப்பட்டியல்</string>
     <string name="about_fdroid">எஃப்-டிரயோடு</string>
     <string name="about_bhim_summary">யுபிஐ வழியாக கொடையளி</string>
-    <string name="action_filter_apply">செயல்படுத்து</string>
-    <string name="action_filter_all">அனைத்தும்</string>
-    <string name="action_filter">வடிகட்டிகள்</string>
     <string name="action_export">ஏற்றுமதி</string>
     <string name="action_back">பின்செல்க</string>
-    <string name="account_logout">அரோராவிலிருந்து வெளியேறவும்</string>
     <string name="account_login_using">பயன்படுத்தி உள்நுழையவும்</string>
     <string name="account_google">கூகிள்</string>
     <string name="about_xda_summary">விவாதங்கள் அல்லது பரிந்துரைகளுக்கு அரோரா ஸ்டோர் எக்ஸ்.டி.ஏ நூலைப் பார்க்கவும்.</string>
     <string name="about_xda">எக்ச்.டி.ஏ மன்றங்கள்</string>
     <string name="about_telegram_summary">விவாதங்கள் அல்லது பரிந்துரைகளுக்கு அரோரா ஆதரவு குழுவில் சேரவும்.</string>
     <string name="about_paypal_summary">பேபால் வழியாக நன்கொடை</string>
-    <string name="about_paypal">பேபால்</string>
     <string name="about_libera">லிபராபே</string>
     <string name="about_gitlab_summary">கிட்லாப்பில் அரோரா ஓஎஸ்எஸ்ஸிலிருந்து அரோரா ஸ்டோர் மூலக் குறியீட்டைப் பெறுங்கள்.</string>
     <string name="about_gitlab">கிட்லாப்</string>
     <string name="about_fdroid_summary">அரோரா ஸ்டோரை எஃப்-டிரயோடு வழியாகப் பெறுங்கள்.</string>
-    <string name="about_bitcoin_btc_summary">பிட்காயின் (பி.டி.சி) வழியாக நன்கொடை</string>
     <string name="about_bitcoin_btc">பிட்காயின்</string>
     <string name="about_bitcoin_bch">பிட்காயின் ரொக்கம்</string>
     <string name="about_bhim">பீம் - யுபிஐ</string>
@@ -57,7 +36,6 @@
     <string name="details_dev_email">மின்னஞ்சல்</string>
     <string name="about_telegram">தந்தி</string>
     <string name="about_libera_summary">லிபரபேயில் ஒரு புரவலர் ஆக</string>
-    <string name="about_bitcoin_eth_summary">Ethereum (ETH) வழியாக நன்கொடை அளிக்கவும்</string>
     <string name="about_bitcoin_eth">ஈத்யூரம்</string>
     <string name="action_whitelist">வெண்பட்டியல்</string>
     <string name="action_uninstall">நிறுவல் நீக்கு</string>
@@ -70,7 +48,6 @@
     <string name="download_failed">பதிவிறக்கம் தோல்வியடைந்தது</string>
     <string name="details_beta_delay">பதிவுசெய்ய சிறிது நேரம் ஆகலாம், பின்னர் நிலையைச் சரிபார்க்கலாம்.</string>
     <string name="details_no_permission">அனுமதிகள் இல்லை</string>
-    <string name="download_metadata">மேனிலைத்தரவைப் பெறுகிறது</string>
     <string name="installer_root_unavailable">ரூட் அணுகல் இல்லை. அதை வழங்கவும் அல்லது நிறுவியை மாற்றவும்.</string>
     <string name="download_canceled">ரத்து செய்யப்பட்டது</string>
     <string name="exodus_no_tracker">அறியப்பட்ட டிராக்கர்கள் எதுவும் இல்லை</string>
@@ -84,27 +61,16 @@
     <string name="filter_review_one">ஒன்று</string>
     <string name="device_miui_description">நிறுவல்களை அனுமதிக்க, MIUI மேம்படுத்தல்களை முடக்கவும், இல்லையெனில் நீங்கள் ரூட் அல்லது சேவைகள் நிறுவியை தேர்வு செய்யலாம்.</string>
     <string name="menu_disclaimer">பொறுப்புத்துறப்பு</string>
-    <string name="device_miui_extra">விருப்பமாக நீங்கள் நேட்டிவ் இன்ஸ்டாலரைத் தேர்வு செய்யலாம், ஆனால் நீங்கள் தொகுக்கப்பட்ட (பிளவு) APKகளை நிறுவ முடியாது, எனவே தேர்வு உங்களுடையது.</string>
     <string name="onboarding_permission_esa_desc">பெரிய பயன்பாடுகள் மற்றும் கேம்களுக்கான APK விரிவாக்க கோப்புகளை (OBBS) சேமிக்க.</string>
-    <string name="pref_filter_fdroid_title">F-Droid செயலிகளை வடிகட்டு</string>
     <string name="pref_install_mode_services">அரோரா சேவைகள் (நீக்கப்பட்டது)</string>
     <string name="purchase_no_file">கோப்புகளைப் பெற முடியவில்லை</string>
     <string name="pref_ui_title">தனிப்பயனாக்கம்</string>
-    <string name="purchase_unsupported">பயன்பாடு ஆதரிக்கப்படவில்லை</string>
-    <string name="purchase_session_expired">அமர்வு காலாவதியானது, புதிய அமர்வைப் பெற மீண்டும் உள்நுழைக.</string>
-    <string name="spoof_apply">ஸ்பூப்பைப் பயன்படுத்த நீங்கள் மீண்டும் உள்நுழைந்திருப்பதை உறுதிசெய்யவும்</string>
     <string name="pref_ui_layout">தளவமைப்பு</string>
     <string name="pref_ui_layout_tab">இயல்புநிலை தாவலைத் தேர்ந்தெடுக்கவும்</string>
-    <string name="pref_ui_similar_apps">ஒத்த மற்றும் தொடர்புடைய பயன்பாடுகள்</string>
-    <string name="purchase_not_found">பயன்பாடு கிடைக்கவில்லை</string>
     <string name="title_device">சாதனம்</string>
     <string name="title_installed">நிறவப்பட்டவை</string>
-    <string name="title_installer">செயலி நிறுவி</string>
-    <string name="title_library">நூலகம்</string>
     <string name="title_blacklist_manager">கரும்பட்டியல் நிர்வாகி</string>
     <string name="toast_rated_failed">மதிப்பீட்டைச் சமர்ப்பிக்க முடியவில்லை</string>
-    <string name="toast_apk_blacklisted">கரும்பட்டியலிடப்பட்டது</string>
-    <string name="toast_manual_unavailable">நீங்கள் கோரும் பதிப்புக் குறியீடு கிடைக்கவில்லை.</string>
     <string name="toast_rated_success">மதிப்பிடப்பட்டது, காட்ட சிறிது நேரம் ஆகலாம்</string>
     <string name="app_updater_service_notif_title">பின்னணி பயன்பாடு பதிவிறக்கம்</string>
     <string name="action_search">தேடு</string>
@@ -128,7 +94,6 @@
     <string name="details_free">இலவசம்</string>
     <string name="details_gsf_dependent">GSF தேவை</string>
     <string name="details_no_ads">விளம்பரங்கள் இல்லை</string>
-    <string name="details_no_app_match">பயன்பாட்டு பொருத்தம் எதுவும் இல்லை</string>
     <string name="details_no_dependencies">சார்புகளில்லை</string>
     <string name="details_paid">செலுத்தப்பட்டது</string>
     <string name="details_permission">அனுமதி</string>
@@ -140,12 +105,8 @@
     <string name="download_eta_calculating">கணக்கிடுகிறது</string>
     <string name="download_force_clear_all">அனைத்தையும் அழிக்கவும்</string>
     <string name="download_none">பதிவிறக்கங்கள் இல்லை</string>
-    <string name="download_pause_all">அனைத்தையும் இடைநிறுத்து</string>
     <string name="download_queued">வரிசையில் நிற்கிறது</string>
-    <string name="download_resume_all">அனைத்தையும் மீண்டும் தொடரவும்</string>
-    <string name="download_speed_estimating">மதிப்பிடுகிறது</string>
     <string name="exodus_progress">டிராக்கர்களை சரிபார்க்கிறது…</string>
-    <string name="exodus_substring">அறியப்பட்ட டிராக்கர்கள் (கள்) காணப்படுகின்றன</string>
     <string name="filter_review_all">எல்லாம்</string>
     <string name="filter_review_critical">இக்கட்டானது</string>
     <string name="filter_review_five">ஐந்து</string>
@@ -161,34 +122,22 @@
     <string name="installer_status_failure_storage">போதிய நினைவக இடம் இல்லை</string>
     <string name="menu_license">உரிமம்</string>
     <string name="menu_terms">சேவை விதிமுறைகள்</string>
-    <string name="device_miui_title">MIUI கண்டறியப்பட்டது!</string>
-    <string name="device_miui_subtitle">MIUI மேம்படுத்தல்கள் காரணமாக அமர்வு நிறுவி பயன்பாடுகளை நிறுவ முடியாது.</string>
-    <string name="dialog_title_self_update">புதிய புதுப்பிப்பு கிடைக்கிறது</string>
-    <string name="dialog_desc_native_split">நேட்டிவ் இன்ச்டாலர் மூலம் தொகுக்கப்பட்ட (பிரிக்கப்பட்ட) பயன்பாடுகளை நிறுவ முடியாது. உங்கள் நிறுவியை அமர்வு, சேவைகள் அல்லது ரூட்டிற்கு மாற்றவும்.</string>
     <string name="onboarding_permission_select">அரோரா ஸ்டோருக்கு பின்வரும் அனுமதிகள் தேவை</string>
-    <string name="onboarding_title_installer">நிறுவி</string>
     <string name="onboarding_title_permissions">அனுமதிகள்</string>
     <string name="onboarding_title_welcome">வருக</string>
     <string name="onboarding_welcome_select">எப்படி உள்ளீர்கள்\?</string>
     <string name="onboarding_permission_esa">வெளிப்புற சேமிப்பிட அணுகல்</string>
     <string name="onboarding_permission_installer">நிறுவி அனுமதி</string>
     <string name="onboarding_permission_installer_desc">அரோரா ஸ்டோரிலிருந்து செயலிகள் நிறுவ அனுமதி</string>
-    <string name="pref_common_extra">கூடுதல்</string>
-    <string name="pref_filter_fdroid_summary">F-Droid இலிருந்து நிறுவப்பட்ட பயன்பாடுகளுக்கான புதுப்பிப்புகளைச் சரிபார்க்க வேண்டாம்</string>
     <string name="pref_install_delete_summary">பதிவிறக்கம் செய்யப்பட்ட APK கள் நிறுவிய உடனேயே நீக்கப்படும்</string>
     <string name="pref_install_delete_title">APK நிறுவலுக்குப் பின் அழி</string>
     <string name="pref_install_mode_native">சொந்த நிறுவி (நீக்கப்பட்டது)</string>
     <string name="pref_install_mode_root">ரூட் நிறுவி</string>
     <string name="pref_install_mode_session">அமர்வு நிறுவி</string>
-    <string name="pref_install_mode_title">நிறுவல் பயன்முறை</string>
     <string name="pref_network_title">பிணையமாக்கம்</string>
     <string name="pref_ui_no_for_you">உங்களுக்கான பக்கங்கள்</string>
     <string name="pref_ui_no_for_you_desc">முகப்புத் திரையில் உங்களுக்கான பக்கங்களைக் காட்டு</string>
-    <string name="purchase_failed">பதிவிறக்கம் தோல்வியடைந்தது</string>
-    <string name="purchase_invalid">பயன்பாடு வாங்கப்படவில்லை</string>
-    <string name="insecure_anonymous_apply">மாற்றங்களைப் பயன்படுத்த, நீங்கள் மீண்டும் உள்நுழைந்து பயன்பாட்டை மறுதொடக்கம் செய்வதை உறுதிசெய்து கொள்ளவும்.</string>
     <string name="tab_categories">வகைகள்</string>
-    <string name="tab_editor_choice">தொகுப்பானின் விருப்பம்</string>
     <string name="tab_for_you">உனக்காக</string>
     <string name="tab_top_charts">உச்ச விளக்கப்படங்கள்</string>
     <string name="tab_top_free">உச்ச இலவசம்</string>
@@ -196,32 +145,21 @@
     <string name="title_account_manager">கணக்குகள்</string>
     <string name="title_apps">பயன்பாடுகள்</string>
     <string name="title_apps_games">எனது பயன்பாடுகள் &amp; விளையாட்டுகள்</string>
-    <string name="title_apps_library">நூலகத்தில் உள்ள பயன்பாடுகள்</string>
     <string name="title_download_manager">பதிவிறக்கங்கள்</string>
-    <string name="title_download_playstore">ப்ளே ஸ்டோர்</string>
     <string name="title_games">விளையாட்டுகள்</string>
     <string name="title_no_network">பிணையம் இல்லை</string>
-    <string name="title_purchase_history">கொள்முதல் வரலாறு</string>
     <string name="title_settings">அமைப்புகள்</string>
     <string name="title_spoof_manager">ஏமாற்ற நிர்வாகி</string>
     <string name="title_updates">புதுப்பிப்புகள்</string>
     <string name="title_manual_download">கைமுறையாக பதிவிறக்கம்</string>
     <string name="toast_anonymous_restriction">அநாமதேய கணக்குகளில் கிடைக்காது</string>
-    <string name="toast_apk_whitelisted">வெண்பட்டியலிடப்பட்டது</string>
     <string name="toast_clipboard_copied">நகலகத்திற்கு நகலெடுக்கப்பட்டது</string>
-    <string name="toast_developer_setting_failed">அவற்றைத் திறக்க, சாதன அமைப்புகளில் இருந்து டெவலப்பர் அமைப்புகளை இயக்கவும்.</string>
-    <string name="toast_permission_granted">அனுமதி வழங்கப்பட்டது</string>
-    <string name="toast_spoof_applied">சாதன ஸ்பூஃப் பயன்படுத்தப்பட்டது.</string>
-    <string name="toast_purchase_blocked">பெயரிலி கணக்குகளில் பயன்பாடுகள் வாங்குதல்கள் கிடைக்காது.</string>
-    <string name="toast_manual_available">வாழ்த்துகள், கோரப்பட்ட பதிப்புக் குறியீடு உள்ளது, இப்போது பதிவிறக்குகிறது.</string>
-    <string name="toast_page_unavailable">உலாவல் பக்கம் கிடைக்கவில்லை</string>
     <string name="toast_aas_token_failed">AAS கிள்ளாக்குகளைப் உருவாக்க முடியவில்லை</string>
     <string name="toast_export_success">சாதன கட்டமைப்பு ஏற்றுமதியானது</string>
     <string name="toast_export_failed">சாதன கட்டமைப்பை ஏற்றுமதி செய்ய முடியவில்லை</string>
     <string name="app_updater_service_notif_text">பின்னணி பயன்பாடு பதிவிறக்கத்தை இயக்குகிறது</string>
     <string name="installer_am_unavailable">செயலி நிர்வகியை நிறுவு அ நிறுவியை மாற்று.</string>
     <string name="title_installation">நிறுவல்</string>
-    <string name="action_resume">மீண்டுந்தொடர்</string>
     <string name="action_grant">வழங்கு</string>
     <string name="pref_install_mode_am">நான் நிறுவி</string>
     <string name="app_links_title">பயன்பாட்டு இணைப்புகள்</string>
@@ -231,7 +169,6 @@
     <string name="status_cancelled">ரத்து செய்யப்பட்டது</string>
     <string name="menu">பட்டியல்</string>
     <string name="pref_vending_version_title">கூகிள் இயக்கு பதிப்பு</string>
-    <string name="expand">விரிவாக்கு</string>
     <string name="download_eta_sec">%1$ds இடது</string>
     <string name="about_wiki_summary">அடிக்கடி கேட்கப்படும் கேள்விகள் (F.A.Q.), சரிசெய்தல் படிகள் மற்றும் பலவற்றிற்கான பதில்களைக் கண்டறியவும்</string>
     <string name="details_data_safety_subtitle">டெவலப்பரால் அறிவிக்கப்பட்ட தரவு தனியுரிமை மற்றும் பாதுகாப்பு நடைமுறைகள்</string>
@@ -239,31 +176,21 @@
     <string name="onboarding_permission_doze_desc">பயன்பாடுகளை பின்னணியில் பதிவிறக்கம் செய்து புதுப்பிக்க அரோரா கடையை அனுமதிக்கவும்</string>
     <string name="pref_install_mode_shizuku">சிசுகு உறுப்பினர்கள் கோ</string>
     <string name="pref_updates_incompatible_desc">பொருத்தமற்ற அல்லது முடக்கப்பட்ட பயன்பாடுகளுக்கான புதுப்பிப்புகளை நிறுவுவதில் தோல்வியடையும்.</string>
-    <string name="pref_aurora_only">வடிப்பி apps இருந்து மற்றொன்று sources.</string>
-    <string name="pref_aurora_only_desc">Do not சரிபார் க்கு updates க்கு apps installed இருந்து மூலங்கள் outside அரோரா Store</string>
     <string name="session_login">உங்கள் Google Play கணக்கில் உள்நுழைக</string>
     <string name="title_about">பற்றி</string>
     <string name="title_favourites_manager">பிடித்த பயன்பாடுகள்</string>
     <string name="toast_app_unavailable">உங்கள் சாதனத்திற்கு பயன்பாடு கிடைக்கவில்லை</string>
     <string name="toast_proxy_invalid">தவறான பதிலாள் முகவரி, வடிவத்தை சரிபார்க்கவும்!</string>
-    <string name="toast_proxy_success">பதிலாள் வெற்றிகரமாக அமைக்கப்படுகிறது</string>
     <string name="item_optional">விரும்பினால்</string>
     <string name="permissions_denied">தேவையான அனுமதிகள் மறுக்கப்பட்டன. நடவடிக்கையைத் தொடர தயவுசெய்து அவற்றை வழங்கவும்</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> மற்றும் <xliff:g id="app_two_name">%2$s</xliff:g></string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> மற்றும் <xliff:g id="app_three_name">%3$s</xliff:g></string>
-    <string name="downloading_dep"><xliff:g id="app">%1$s</xliff:g> க்கான கூடுதல் கோப்புகளைப் பதிவிறக்குகிறது</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> புதுப்பிப்பு கிடைக்கிறது</string>
     <string name="notification_updates_available_desc_1"><xliff:g id="app_one_name">%1$s</xliff:g> இன் புதிய பதிப்பு கிடைக்கிறது</string>
     <string name="pref_updates_auto_notify">கிடைக்கக்கூடிய புதுப்பிப்புகளுக்கு சரிபார்த்து அறிவிக்கவும்</string>
-    <string name="pref_updates_check_frequency_desc">ஆப்ச் புதுப்பிப்புகளை அரோரா எவ்வளவு அடிக்கடி சரிபார்க்கிறது.</string>
-    <string name="pref_updates_auto_desc">தானி புதுப்பிப்புகளின் நடத்தை உள்ளமை</string>
     <string name="failed_to_fetch_report">தனியுரிமை அறிக்கையைப் பெறுவதில் தோல்வி</string>
     <string name="login_rate_limited">நீங்கள் விகிதம் வரையறுக்கப்பட்டவர்</string>
     <string name="failed_to_generate_session">அமர்வை உருவாக்க முடியவில்லை</string>
     <string name="check_connectivity">இணைய இணைப்பை சரிபார்க்கவும்</string>
-    <string name="google_play_store_desc">கூகிள் பிளே கடை மற்றும் முன்னர் ஆண்ட்ராய்டு சந்தை என்றும் அழைக்கப்படுகிறது.</string>
-    <string name="android_market_desc">ஆண்ட்ராய்டு சந்தை என்பது ஆண்ட்ராய்டு சாதனங்களுக்காக வடிவமைக்கப்பட்ட மென்பொருள் பயன்பாடுகளை வழங்கும் நிகழ்நிலை கடை ஆகும், இது 2017 இல் ஓய்வு பெற்றது.</string>
-    <string name="failed_apk_export">APKS ஐ ஏற்றுமதி செய்யத் தவறிவிட்டது</string>
     <string name="session_installer_subtitle">தொகுக்கப்பட்ட/பிளவு APKS க்கான அமர்வு அடிப்படையிலான நிறுவி</string>
     <string name="session_installer_desc">பரிந்துரைக்கப்படுகிறது, உள்ளமைக்கப்பட்ட மற்றும் அனைத்து ஆண்ட்ராய்டு பதிப்புகளையும் ஆதரிக்கிறது</string>
     <string name="services_installer_subtitle">பின்னணி நிறுவல்களுக்கான நிறுவி</string>
@@ -282,7 +209,6 @@
     <string name="status_queued">வரிசையில்</string>
     <string name="status_unavailable">கிடைக்கவில்லை</string>
     <string name="authentication_required_title">ஏற்பு தேவை</string>
-    <string name="available_spoof">கிடைக்கிறது</string>
     <string name="about_aurora_store_summary">அரோரா கடை அதிகாரப்பூர்வ கூகுள் ப்ளே ச்டோரிலிருந்து பயன்பாடுகளைத் தேடவும் பதிவிறக்கவும் உதவுகிறது. ஆப்ச் விளக்கங்கள், ச்கிரீன்சாட்கள், புதுப்பிப்புகள், பிற பயனர்களின் கருத்துகள் ஆகியவற்றைச் சரிபார்த்து, Google Play இலிருந்து நேரடியாக உங்கள் சாதனத்தில் APKஐப் பதிவிறக்கலாம். அரோரா ச்டோரைப் பயன்படுத்த, நீங்கள் முதலில் அரோரா ச்டோரைத் திறந்து உள்ளமைக்கும்போது, Google Play கணக்கைப் பயன்படுத்தி உள்நுழையவும். \n\nபாரம்பரிய ஆப் கடை போலல்லாமல், அரோரா கடை எந்த ஆப்சையும் சொந்தமாகவோ, உரிமம் பெறவோ அல்லது விநியோகிக்கவோ இல்லை. அரோரா ச்டோரில் உள்ள அனைத்து ஆப்ச், ஆப்ச் விளக்கங்கள், ச்கிரீன்சாட்கள் மற்றும் பிற உள்ளடக்கம் நேரடியாக அணுகப்பட்டு, பதிவிறக்கம் செய்யப்படுகின்றன மற்றும்/அல்லது Google Play இலிருந்து காட்டப்படும். அரோரா கடை ஒரு கதவு அல்லது உலாவியைப் போலவே செயல்படுகிறது, இது உங்கள் Google Play கணக்கில் உள்நுழைந்து Google Play இலிருந்து பயன்பாடுகளைக் கண்டறிய அனுமதிக்கிறது. \n\nஅரோரா ச்டோருக்கு கூகுள், கூகுள் பிளே, அரோரா கடை மூலம் பதிவிறக்கம் செய்யப்பட்ட ஆப்ச் அல்லது எந்த ஆப் டெவலப்பர்களிடமிருந்தும் எந்த ஒப்புதல், ச்பான்சர்சிப் அல்லது ஏற்பு இல்லை என்பதை நினைவில் கொள்ளவும். அரோரா ச்டோருக்கு அவர்களுடன் எந்த தொடர்பும், ஒத்துழைப்பு அல்லது தொடர்பும் இல்லை.</string>
     <string name="title_more">மேலும்</string>
     <string name="pref_clear_device_owner_desc">பயன்பாட்டை அமைதியாக நிறுவ அமர்வு நிறுவியின் அனுமதியை இது ரத்து செய்யும். சாதன உரிமையை அழிக்க வேண்டுமா?</string>
@@ -292,9 +218,7 @@
     <string name="remove_dispenser_summary">டிச்பென்சரை அகற்ற விரும்புகிறீர்களா \"<xliff:g id="url">%1$s</xliff:g>\"?</string>
     <string name="add">கூட்டு</string>
     <string name="toast_fav_import_failed">பிடித்தவைகளை இறக்குமதி செய்யத் தவறிவிட்டது!</string>
-    <string name="toast_fav_import_success">பிடித்தவை இறக்குமதி!</string>
     <string name="export_app_summary_fail">பயன்பாட்டுத் தொகுப்பை ஏற்றுமதி செய்ய முடியவில்லை</string>
-    <string name="action_logout_confirmation_message">நீங்கள் நிச்சயமாக வெளியேற விரும்புகிறீர்களா?</string>
     <string name="check_updates">புதுப்பிப்புகளை சரிபார்க்கவும்</string>
     <string name="source_code_title">மூலக் குறியீடு</string>
     <string name="privacy_policy_subtitle">அரோரா கடை உங்கள் தரவை எவ்வாறு பயன்படுத்துகிறது என்பதை அறிக</string>
@@ -307,9 +231,11 @@
     <string name="onboarding_permission_installer_legacy_desc">அறியப்படாத மூலங்களிலிருந்து பயன்பாடுகளை நிறுவ அனுமதிக்கவும்</string>
     <string name="pref_network_proxy_url_message">எல்லா தரவையும் பதிலாள் மூலம் அனுப்ப செல்லுபடியாகும் பதிலாள் முகவரி ஐ உள்ளிடவும்.</string>
     <string name="session_init">விசயங்களை ஆயத்தம் செய்வது…</string>
-    <string name="title_app_settings">பயன்பாட்டு அமைப்புகள்</string>
     <string name="server_maintenance">பராமரிப்புக்காக சேவையகம் கீழே</string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> and <xliff:g id="apps_count">%4$d</xliff:g> மேலும்</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> and <xliff:g id="apps_count">%4$d</xliff:g> மேலும்</item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> and <xliff:g id="apps_count">%4$d</xliff:g> மேலும்</item>
+    </plurals>
     <string name="access_denied_using_vpn">அணுகல் மறுக்கப்பட்டது! நீங்கள் VPN அல்லது TOR ஐப் பயன்படுத்துகிறீர்களா?</string>
     <string name="server_unreachable">சேவையகம் அணுக முடியாதது</string>
     <string name="root_installer_desc">ரூட்/சூப்பர் யூசர் சலுகைகள் தேவை, அனைத்து ஆண்ட்ராய்டு பதிப்புகளையும் ஆதரிக்கிறது.</string>
@@ -323,16 +249,12 @@
     <string name="pref_network_proxy_url">பதிலாள் முகவரி</string>
     <string name="session_good">அனைத்தும் good.</string>
     <string name="session_verifying">அமர்வு சரிபார்க்கிறது</string>
-    <string name="session_verifying_google">கூகிள் அமர்வைச் சரிபார்க்கிறது</string>
-    <string name="title_search_results">தேடல் முடிவுகள்</string>
     <string name="title_advanced">மேம்பட்ட</string>
     <string name="pref_updates_check_frequency">தானியங்கி புதுப்பிப்புகள் அதிர்வெண்</string>
     <string name="pref_updates_auto">தானியங்கு புதுப்பிப்புகள்</string>
     <string name="pref_updates_auto_install">கிடைக்கக்கூடிய புதுப்பிப்புகளை சரிபார்த்து நிறுவவும்</string>
     <string name="failed_generating_session">அமர்வை உருவாக்குவதில் தோல்வி, பிழைக் குறியீடு: <xliff:g id="status_code">%1$d</xliff:g></string>
     <string name="status_downloading">பதிவிறக்குகிறது</string>
-    <string name="session_login_failed_google">கூகிள் வழியாக உள்நுழைய முடியவில்லை</string>
-    <string name="session_scrapped">கடைசி அமர்வு அகற்றப்பட்டது</string>
     <string name="pref_updates_incompatible">தோல்வியடையக்கூடிய புதுப்பிப்புகளைக் காட்டு</string>
     <string name="pref_dispenser_summary">அநாமதேய உள்நுழைவுகளுக்கு கிள்ளாக்கு விநியோகிப்பாளர்களைக் காணவும் நிர்வகிக்கவும்</string>
     <string name="add_dispenser_title">டிச்பென்சரைச் சேர்க்கவும்</string>
@@ -344,15 +266,14 @@
     <string name="app_links_desc">உதவி இணைப்புகளைத் திறக்க அரோரா கடையை அனுமதிக்கவும்</string>
     <string name="action_favourite">பிடித்த</string>
     <string name="search_hint">பயன்பாடுகள் மற்றும் விளையாட்டுகளைத் தேடு</string>
-    <string name="spoof_property"><xliff:g id="manufacturer">%1$s</xliff:g> • பநிஇ <xliff:g id="api">%2$s</xliff:g></string>
     <string name="pref_updates_auto_off">பயன்பாடுகளை தானாக புதுப்பிக்க வேண்டாம்</string>
     <string name="about_aurora_store_title">அரோரா கடை பற்றி</string>
-    <string name="title_search_suggestion">ஆலோசனையைத் தேடுங்கள்</string>
     <string name="toast_import_failed">சாதன கட்டமைப்பை இறக்குமதி செய்ய முடியவில்லை</string>
-    <string name="update_available">புதுப்பிப்பு கிடைக்கிறது</string>
-    <string name="updates_available">புதுப்பிப்புகள் கிடைக்கின்றன</string>
     <string name="notification_channel_updates">அறிவிப்புகளைப் புதுப்பி</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> புதுப்பிப்புகள் கிடைக்கின்றன</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> புதுப்பிப்பு கிடைக்கிறது</item>
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> புதுப்பிப்புகள் கிடைக்கின்றன</item>
+    </plurals>
     <string name="root_installer_subtitle">ரூட் அனுமதிகளைப் பயன்படுத்தி செல் அடிப்படையிலான நிறுவி</string>
     <string name="native_installer_desc">ஆண்ட்ராய்டு 4.4 க்கு கீழே இயங்கும் சாதனங்களுக்கு மிகவும் பொருத்தமானது</string>
     <string name="shizuku_installer_subtitle">கணினி பநிஇ களை நேரடியாக ADB/ROOT சலுகைகளுடன் பயன்படுத்துதல்</string>
@@ -361,10 +282,8 @@
     <string name="details_data_safety_title">தரவு பாதுகாப்பு</string>
     <string name="item_required">தேவை</string>
     <string name="verifying_new_session">புதிய அமர்வை சரிபார்க்கிறது</string>
-    <string name="add_dispenser_error">தவறான முகவரி</string>
     <string name="bad_request">உள் பிழை! சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்</string>
     <string name="export_app_summary_success">பயன்பாட்டு மூட்டை வெற்றிகரமாக ஏற்றுமதி செய்தது</string>
-    <string name="action_uninstall_success">வெற்றிகரமாக நிறுவல் நீக்கப்பட்டது</string>
     <string name="about_aurora_store_subtitle">அரோரா கடை பற்றி மேலும் அறிக</string>
     <string name="action_home_screen">முகப்புத் திரையில் சேர்</string>
     <string name="remove">அகற்று</string>
@@ -373,22 +292,14 @@
     <string name="details_no_favourites">பிடித்த பயன்பாடுகள் எதுவும் கிடைக்கவில்லை</string>
     <string name="download_eta_hrs">%1$dh %2$dm %3$ds மீதமுள்ளது</string>
     <string name="download_eta_min">%1$dm %2$ds மீதமுள்ளது</string>
-    <string name="download_paused">இடைநிறுத்தப்பட்டது • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g></string>
     <string name="installer_shizuku_unavailable">சிசுகு நிறுவப்படவில்லை அல்லது சரியாக அமைக்கப்படவில்லை.</string>
-    <string name="session_enjoy">உள்நுழைந்து மகிழுங்கள்.</string>
     <string name="toast_import_success">சாதன கட்டமைப்பு இறக்குமதி செய்யப்பட்டது</string>
-    <string name="toast_proxy_failed">ப்ராக்சியை அமைப்பதில் தோல்வி</string>
-    <string name="toast_fav_export_success">பிடித்தவை ஏற்றுமதி!</string>
-    <string name="action_logout_confirmation_title">வெளியேறு?</string>
     <string name="notification_channel_export">பயன்பாட்டு ஏற்றுமதி அறிவிப்பு</string>
     <string name="notification_channel_install">அறிவிப்பை நிறுவவும்</string>
     <string name="notification_channel_downloads">பதிவிறக்க அறிவிப்பு</string>
     <string name="pref_network_microg_login_title">கணக்குகளில் உள்நுழைய மைக்ரோசியைப் பயன்படுத்தவும்</string>
     <string name="pref_updates_restrictions_metered">அளவிடப்படாத நெட்வொர்க்குகளில் மட்டுமே</string>
-    <string name="action_remove_all">அனைத்தையும் அகற்று</string>
-    <string name="action_select_all">அனைத்தையும் தேர்ந்தெடு</string>
     <string name="toast_black_export_failed">தடுப்புப்பட்டியலை ஏற்றுமதி செய்வதில் தோல்வி!</string>
-    <string name="toast_black_import_success">பிளாக்லிச்ட் இறக்குமதி செய்யப்பட்டது!</string>
     <string name="verification_failed">பதிவிறக்கம் செய்யப்பட்ட கோப்புகளை சரிபார்க்கத் தவறிவிட்டது</string>
     <string name="no_apps_available">பயன்பாடுகள் எதுவும் கிடைக்கவில்லை</string>
     <string name="status_verifying">சரிபார்க்கும்</string>
@@ -411,11 +322,6 @@
     <string name="details_compatibility_gms_not_required_subtitle">இந்த பயன்பாடு கூகிளின் தனியுரிம நூலகம் இல்லாமல் செயல்படுகிறது. இருப்பினும், மற்ற மூன்றாம் தரப்பு நூலகங்கள் சரியாக வேலை செய்ய வேண்டும்.</string>
     <string name="details_compatibility_status_unknown">தெரியவில்லை: இன்னும் சரிபார்க்கப்படவில்லை</string>
     <string name="pref_network_microg_login_desc">எளிமையான உள்நுழைவு ஓட்டத்திற்காக Google கணக்குகளில் உள்நுழையும்போது microGஐப் பயன்படுத்தி அங்கீகரிக்கவும்</string>
-    <string name="set">கணம்</string>
-    <string name="disable">முடக்கு</string>
-    <string name="toast_proxy_disabled">பதிலாள் வெற்றிகரமாக முடக்கப்பட்டது</string>
-    <string name="pref_network_proxy_desc">பதிலாள் உள்ளமைவைக் காணவும் நிர்வகிக்கவும்</string>
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> பயன்பாடுகள் நிறுவப்பட்டுள்ளன</string>
     <string name="pref_updates_restrictions_title">தானியங்கி புதுப்பிப்புகள் கட்டுப்பாடுகள்</string>
     <string name="pref_updates_restrictions_desc">தானியங்கு புதுப்பிப்புகளுக்கான சாதனக் கட்டுப்பாடுகளை உள்ளமைக்கவும்</string>
     <string name="pref_updates_restrictions_idle">சாதனம் சும்மா இருக்கும்போது</string>
@@ -457,9 +363,11 @@
     <string name="details_your_review">உங்கள் விமர்சனம்</string>
     <string name="download_failed_storage">இந்தப் பயன்பாட்டைப் பதிவிறக்க போதுமான சேமிப்பிடம் இல்லை</string>
     <string name="exodus_tracker_desc">பயன்பாட்டின் இந்தப் பதிப்பில் எக்சோடச் தனியுரிமையின் தரவுத்தளத்தில் இதுவரை இல்லாத அதிகமான டிராக்கர்கள் இருக்கலாம்.</string>
-    <string name="exodus_report_trackers"><xliff:g id="number_of_trackers">%1$d</xliff:g> அறியப்பட்ட டிராக்கர்கள்(கள்) <xliff:g id="app_version_name">%2$s</xliff:g> இல் காணப்படுகின்றன</string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="one"><xliff:g id="number_of_trackers">%1$d</xliff:g> அறியப்பட்ட டிராக்கர்கள்(கள்) <xliff:g id="app_version_name">%2$s</xliff:g> இல் காணப்படுகின்றன</item>
+        <item quantity="other"><xliff:g id="number_of_trackers">%1$d</xliff:g> அறியப்பட்ட டிராக்கர்கள்(கள்) <xliff:g id="app_version_name">%2$s</xliff:g> இல் காணப்படுகின்றன</item>
+    </plurals>
     <string name="installer_fallback_session">தேர்ந்தெடுக்கப்பட்ட நிறுவி கிடைக்கவில்லை, அதற்குப் பதிலாக இயல்புநிலை நிறுவியைப் பயன்படுத்தவும்.</string>
-    <string name="title_security">பாதுகாப்பு</string>
     <string name="app_lock_title">பயன்பாட்டு பூட்டு</string>
     <string name="app_lock_summary">அரோரா ச்டோரைத் திறக்க பயோமெட்ரிக் அல்லது ச்கிரீன்-லாக் ஏற்பு தேவை.</string>
     <string name="app_lock_no_credential">முதலில் உங்கள் சாதனத்தில் திரைப் பூட்டை (PIN, பேட்டர்ன், கடவுச்சொல் அல்லது பயோமெட்ரிக்) அமைக்கவும்.</string>
@@ -482,15 +390,14 @@
     <string name="pref_source_filters_title">வடிப்பி apps இருந்து மற்றொன்று மூலங்கள்</string>
     <string name="pref_source_filters_desc_all">தவிர் every பயன்பாடு not installed by அரோரா Store</string>
     <string name="pref_source_filters_desc_none">நிறுவிகள் விலக்கப்படவில்லை</string>
-    <string name="pref_source_filters_desc_count">%1$d நிறுவி(கள்) விலக்கப்பட்டுள்ளன</string>
-    <string name="source_filters_all">மற்ற அனைத்து நிறுவிகளையும் வடிகட்டவும்</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="one">%1$d நிறுவி(கள்) விலக்கப்பட்டுள்ளன</item>
+        <item quantity="other">%1$d நிறுவி(கள்) விலக்கப்பட்டுள்ளன</item>
+    </plurals>
     <string name="source_filters_installers_header">குறிப்பிட்ட நிறுவிகள்</string>
-    <string name="source_filters_installers_empty">இன்னும் நிறுவிகள் சேர்க்கப்படவில்லை</string>
     <string name="source_filters_add">கூட்டு installer</string>
     <string name="source_filters_add_dialog_hint">Enter தொகுப்பு பெயர்</string>
     <string name="source_filters_remove">நிறுவியை அகற்று</string>
-    <string name="title_install_favourites">பிடித்தவற்றை நிறுவவா?</string>
-    <string name="install_favourites_summary">This will பதிவிறக்கம் and install %1$d apps.</string>
     <string name="install_favourites_warning">You சி-வைகாசி see a separate நிறுவல் prompt க்கு each app.</string>
     <string name="title_notifications">அறிவிப்புகள்</string>
     <string name="pref_notification_progress">காட்டு பதிவிறக்கம் progress</string>
@@ -525,14 +432,9 @@
     <string name="pref_ui_dynamic_color">மாறும் நிறங்கள்</string>
     <string name="pref_ui_dynamic_color_desc">உங்கள் வால்பேப்பரிலிருந்து வண்ணங்களைப் பயன்படுத்தவும். அரோராவின் சூட்டுக்குறி தட்டுக்கு அணைக்கவும்.</string>
     <string name="app_info_downloads">பதிவிறக்கங்கள்</string>
-    <string name="app_info_updated_on">கடைசியாக புதுப்பிக்கப்பட்டது</string>
-    <string name="app_info_min_android">குறைந்தபட்ச ஆண்ட்ராய்டு பதிப்பு</string>
-    <string name="app_info_target_android">இலக்கு பநிஇ நிலை</string>
-    <string name="action_skip">தவிர்</string>
     <string name="onboarding_title_gsf">பயன்பாட்டு இணக்கத்தன்மை</string>
     <string name="onboarding_title_gsf_desc">சார்புகளைக் காணவில்லை</string>
     <string name="onboarding_gms_agreement">மைக்ரோசி பணி விதிமுறைகள் மற்றும் தனியுரிமைக் கொள்கையைப் படித்து ஒப்புக்கொண்டேன்</string>
-    <string name="onboarding_gms_missing">உங்கள் சாதனத்தில் Google Play சேவைகளை எங்களால் கண்டுபிடிக்க முடியவில்லை, பல பிரபலமான பயன்பாடுகளுக்கு இப்போது அது சரியாகச் செயல்பட வேண்டும்!</string>
     <string name="onboarding_gms_microg">microG என்பது ஒரு இலவச மற்றும் திறந்த-மூல செயலாக்கமாகும், இது மீண்டும் செயல்படுத்துவதன் மூலம் ஆண்ட்ராய்டு சாதனங்களுக்கான Google Play சேவைகள் சார்ந்த பயன்பாடுகளை இயக்குவதற்கு ஒத்த செயல்பாட்டை வழங்குகிறது. \n\nmicroG ஆனது அந்த Google APIகளை அணுகுவதற்கு பயன்பாடுகளை செயல்படுத்துகிறது, தனியுரிமை நன்மைகளை வழங்கும் போது பயனர்களுக்கு இணக்கத்தன்மையை அதிகரிக்கிறது. \n\nகூகுள் மொபைல் சேவைகள் சார்ந்த பயன்பாடுகளைத் திறக்கும்போது மைக்ரோசி பின்னணியில் தானாகவே இயங்கும்.</string>
     <string name="microg_privacy_policy">மைக்ரோசி தனியுரிமைக் கொள்கையைப் படிக்கவும்</string>
     <string name="microg_license_agreement">மைக்ரோசி உரிமம் மற்றும் ஒப்பந்தத்தைப் படிக்கவும்</string>
@@ -541,7 +443,10 @@
     <string name="microg_installer_subtitle">மைக்ரோசி துணை ஆப்ச் நிறுவப்பட வேண்டும்</string>
     <string name="microg_installer_desc">ஆப் ஒருமைப்பாடு (நிறுவுபவர் மட்டும்) சரிபார்ப்பைத் தவிர்க்க உதவுகிறது</string>
     <string name="manual_download_version_error">பதிப்புக் குறியீட்டில் இலக்கங்கள் மட்டுமே இருக்க வேண்டும்</string>
-    <string name="toast_fav_install_enqueued">%1$d பயன்பாடுகளை நிறுவுகிறது</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="one">%1$d பயன்பாடுகளை நிறுவுகிறது</item>
+        <item quantity="other">%1$d பயன்பாடுகளை நிறுவுகிறது</item>
+    </plurals>
     <string name="toast_fav_install_none">நிறுவ எதுவும் இல்லை</string>
     <string name="toast_fav_install_failed">பயன்பாட்டு விவரங்களைப் பெறுவதில் தோல்வி</string>
     <string name="force_restart_snack">மாற்றங்களைப் பயன்படுத்த மீண்டும் தொடங்கவா?</string>
@@ -550,7 +455,10 @@
     <string name="header_blacklist_selected">பிளாக்லிச்ட்</string>
     <string name="header_blacklist_others">மற்றவை</string>
     <string name="no_description">விளக்கம் இல்லை</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> அனுமதிகள்</string>
+    <plurals name="permissions_requested">
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> அனுமதிகள்</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> அனுமதிகள்</item>
+    </plurals>
     <string name="details_more_info">மேலும் செய்தி</string>
     <string name="details_more_target_api">இலக்குகள்</string>
     <string name="details_more_package_name">தொகுப்பு பெயர்</string>
@@ -595,12 +503,7 @@
     <string name="installed_filter_installer">இருந்து நிறுவப்பட்டது</string>
     <string name="installed_filter_all">அனைத்தும்</string>
     <string name="installed_updated_at"><xliff:g id="when">%1$s</xliff:g> புதுப்பிக்கப்பட்டது</string>
-    <string name="pref_common_advanced">மேம்பட்ட</string>
-    <string name="pref_updates_app_source">பயன்பாட்டு சான்று</string>
     <string name="select_app_for_details">மேலும் விவரங்களுக்கு பயன்பாட்டைத் தேர்ந்தெடுக்கவும்</string>
     <string name="action_filter_no_ads">விளம்பரங்கள் இல்லை</string>
-    <string name="action_filter_no_gms">விளையாட்டு சேவைகள் இல்லை</string>
     <string name="loading">ஏற்றப்படுகிறது</string>
-    <string name="page">பக்கம் <xliff:g id="number">%1$d</xliff:g></string>
-    <string name="action_check">சரிபார்</string>
 </resources>

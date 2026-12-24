@@ -27,6 +27,7 @@ import com.aurora.gplayapi.model.Category
 import com.aurora.gplayapi.model.TopChart
 import com.aurora.store.R
 import com.aurora.store.compose.composable.SectionHeader
+import com.aurora.store.compose.composable.StaticChip
 
 @Composable
 fun PlayListing(
@@ -39,13 +40,13 @@ fun PlayListing(
 ) {
     val categoryUrl = app.categoryStreamUrl.orEmpty()
     val topChart = app.topChart?.takeIf { it.title.isNotBlank() }
-    if (app.categoryName.isBlank() && topChart == null && app.deviceSurfaces.isEmpty()) return
+    if (!hasPlayListing(app)) return
 
     SectionHeader(title = stringResource(R.string.details_play_listing))
     FlowRow(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = dimensionResource(R.dimen.spacing_medium)),
+            .padding(horizontal = dimensionResource(R.dimen.margin_page)),
         horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
     ) {
         if (app.categoryName.isNotBlank()) {
@@ -108,10 +109,14 @@ private fun ListingChip(
     leadingIcon: (@Composable () -> Unit)? = null,
     onClick: (() -> Unit)?
 ) {
+    if (onClick == null) return StaticChip(label = label, leadingIcon = leadingIcon)
     AssistChip(
-        onClick = { onClick?.invoke() },
-        enabled = true,
+        onClick = onClick,
         label = { Text(text = label, style = MaterialTheme.typography.bodySmall) },
         leadingIcon = leadingIcon
     )
 }
+
+internal fun hasPlayListing(app: App): Boolean = app.categoryName.isNotBlank() ||
+    app.topChart?.title?.isNotBlank() == true ||
+    app.deviceSurfaces.isNotEmpty()

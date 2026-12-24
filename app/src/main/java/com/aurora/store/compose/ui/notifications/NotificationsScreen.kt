@@ -7,6 +7,7 @@ package com.aurora.store.compose.ui.notifications
 
 import android.text.format.DateUtils
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,17 +15,20 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewWrapper
@@ -33,9 +37,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.gplayapi.model.App
 import com.aurora.store.R
 import com.aurora.store.compose.composable.AuroraListItem
+import com.aurora.store.compose.composable.AuroraTextButton
+import com.aurora.store.compose.composable.ConfirmDialog
 import com.aurora.store.compose.composable.Placeholder
+import com.aurora.store.compose.composable.RowActionButton
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.composable.app.AnimatedAppIcon
+import com.aurora.store.compose.composable.isLargeFontScale
+import com.aurora.store.compose.composable.plus
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
@@ -55,7 +64,7 @@ fun NotificationsScreen(
     ScreenContent(
         entries = entries,
         installing = installing,
-        onInstall = { viewModel.install(it.download.packageName) },
+        onInstall = { viewModel.install(it.download) },
         onDismiss = { viewModel.dismiss(it) },
         onClick = { entry ->
             viewModel.markRead(entry)
@@ -76,6 +85,19 @@ private fun ScreenContent(
     onDismiss: (NotificationEntry) -> Unit = {},
     onClick: (NotificationEntry) -> Unit = {}
 ) {
+    var pendingDiscard by remember { mutableStateOf<NotificationEntry.PendingInstall?>(null) }
+
+    pendingDiscard?.let { entry ->
+        DiscardDownloadDialog(
+            displayName = entry.download.displayName,
+            onConfirm = {
+                pendingDiscard = null
+                onDismiss(entry)
+            },
+            onDismiss = { pendingDiscard = null }
+        )
+    }
+
     Scaffold(
         topBar = { TopAppBar(title = stringResource(R.string.title_notifications)) }
     ) { paddingValues ->
@@ -83,16 +105,16 @@ private fun ScreenContent(
             Placeholder(
                 modifier = Modifier.padding(paddingValues),
                 painter = painterResource(R.drawable.ic_notifications),
-                message = stringResource(R.string.notification_none)
+                message = stringResource(R.string.notification_none),
+                description = stringResource(R.string.notification_none_desc)
             )
             return@Scaffold
         }
 
         LazyColumn(
             modifier = Modifier
-                .padding(paddingValues)
                 .fillMaxSize(),
-            contentPadding = PaddingValues(
+            contentPadding = paddingValues + PaddingValues(
                 vertical = dimensionResource(R.dimen.spacing_small)
             )
         ) {
@@ -103,7 +125,7 @@ private fun ScreenContent(
                         download = entry.download,
                         isInstalling = entry.download.packageName in installing,
                         onInstall = { onInstall(entry) },
-                        onDismiss = { onDismiss(entry) },
+                        onDiscard = { pendingDiscard = entry },
                         onClick = { onClick(entry) }
                     )
 
@@ -112,10 +134,15 @@ private fun ScreenContent(
                         headline = entry.notification.title,
                         supporting = entry.notification.body,
                         tertiary = relativeTime(entry.timestamp),
+                        headlineStyle = if (entry.notification.isRead) {
+                            MaterialTheme.typography.bodyLarge
+                        } else {
+                            MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold)
+                        },
                         onClick = { onClick(entry) },
                         trailing = {
-                            TextButton(onClick = { onDismiss(entry) }) {
-                                Text(stringResource(R.string.action_clear))
+                            AuroraTextButton(onClick = { onDismiss(entry) }) {
+                                Text(stringResource(R.string.action_dismiss))
                             }
                         }
                     )
@@ -131,7 +158,7 @@ private fun PendingInstallItem(
     download: Download,
     isInstalling: Boolean,
     onInstall: () -> Unit,
-    onDismiss: () -> Unit,
+    onDiscard: () -> Unit,
     onClick: () -> Unit
 ) {
     AuroraListItem(
@@ -144,6 +171,9 @@ private fun PendingInstallItem(
         },
         tertiary = relativeTime(download.downloadedAt),
         headlineStyle = MaterialTheme.typography.bodyMedium,
+        supportingMaxLines = 1,
+        tertiaryMaxLines = 1,
+        verticalPadding = dimensionResource(R.dimen.spacing_small),
         onClick = onClick,
         leading = {
             AnimatedAppIcon(
@@ -153,21 +183,43 @@ private fun PendingInstallItem(
             )
         },
         trailing = {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(
-                    dimensionResource(R.dimen.spacing_xsmall)
-                )
-            ) {
-                TextButton(onClick = onDismiss) {
-                    Text(stringResource(R.string.action_clear))
+            val actions: @Composable () -> Unit = {
+                AuroraTextButton(onClick = onDiscard) {
+                    Text(stringResource(R.string.action_discard))
                 }
                 if (!isInstalling) {
-                    FilledTonalButton(onClick = onInstall) {
-                        Text(stringResource(R.string.action_install))
-                    }
+                    RowActionButton(
+                        text = stringResource(R.string.action_install),
+                        onClick = onInstall
+                    )
                 }
             }
+            if (isLargeFontScale()) {
+                Column(horizontalAlignment = Alignment.End) { actions() }
+            } else {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(
+                        dimensionResource(R.dimen.spacing_xsmall)
+                    )
+                ) { actions() }
+            }
         }
+    )
+}
+
+@Composable
+private fun DiscardDownloadDialog(
+    displayName: String,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    ConfirmDialog(
+        title = stringResource(R.string.notification_discard_title),
+        text = stringResource(R.string.notification_discard_message, displayName),
+        confirmLabel = stringResource(R.string.action_discard),
+        onConfirm = onConfirm,
+        onDismiss = onDismiss,
+        destructive = true
     )
 }
 

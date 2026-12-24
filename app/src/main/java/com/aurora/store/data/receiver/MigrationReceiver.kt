@@ -33,13 +33,16 @@ class MigrationReceiver : BroadcastReceiver() {
     companion object {
         private const val TAG = "MigrationReceiver"
 
-        private const val PREF_VERSION = 3 // BUMP THIS MANUALLY ON ADDING NEW MIGRATION STEP
+        const val PREF_VERSION = 4 // BUMP THIS MANUALLY ON ADDING NEW MIGRATION STEP
+
+        internal fun needsMigration(introDone: Boolean, oldVersion: Int) =
+            introDone && oldVersion != PREF_VERSION
 
         fun runMigrationsIfRequired(context: Context) {
             val oldVersion = Preferences.getInteger(context, PREFERENCE_MIGRATION_VERSION)
 
             // Run required migrations on version upgrade for existing installs
-            if (Preferences.getBoolean(context, PREFERENCE_INTRO) && oldVersion != PREF_VERSION) {
+            if (needsMigration(Preferences.getBoolean(context, PREFERENCE_INTRO), oldVersion)) {
                 val newVersion = upgradeIfNeeded(context, oldVersion)
                 Preferences.putInteger(context, PREFERENCE_MIGRATION_VERSION, newVersion)
             } else {
@@ -91,13 +94,13 @@ class MigrationReceiver : BroadcastReceiver() {
 
             // 68 -> 69
             if (currentVersion == 3) {
-                val updateMode = UpdateMode.entries[
+                val updateMode = UpdateMode.fromOrdinal(
                     Preferences.getInteger(
                         context,
                         PREFERENCE_UPDATES_AUTO,
                         UpdateMode.DISABLED.ordinal
                     )
-                ]
+                )
 
                 if (updateMode != UpdateMode.DISABLED) {
                     runCatching {

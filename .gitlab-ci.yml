@@ -13,6 +13,7 @@ variables:
 stages:
 - build
 - lint
+- test
 - upload
 
 assembleVanillaDebug:
@@ -30,6 +31,18 @@ lintChecks:
   image: theimpulson/gitlab-ci-android:latest
   script:
     - './gradlew ktlintCheck'
+
+unitTests:
+  stage: test
+  image: theimpulson/gitlab-ci-android:latest
+  script:
+    - './gradlew testVanillaDebugUnitTest'
+  artifacts:
+    when: always
+    paths:
+    - 'app/build/reports/tests/testVanillaDebugUnitTest/'
+    reports:
+      junit: 'app/build/test-results/testVanillaDebugUnitTest/*.xml'
 
 uploadDebug:
   stage: upload

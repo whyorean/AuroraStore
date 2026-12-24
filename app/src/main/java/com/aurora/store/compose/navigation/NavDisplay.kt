@@ -8,23 +8,25 @@ package com.aurora.store.compose.navigation
 
 import android.content.Intent
 import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.VisibilityThreshold
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
@@ -35,12 +37,9 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.aurora.Constants.PACKAGE_NAME_GMS
-import com.aurora.extensions.canWriteObbs
+import com.aurora.extensions.mainActivityIntent
 import com.aurora.extensions.toast
-import com.aurora.gplayapi.model.App
-import com.aurora.gplayapi.model.StreamCluster
 import com.aurora.store.AuroraApp
-import com.aurora.store.ComposeActivity
 import com.aurora.store.R
 import com.aurora.store.compose.ui.about.AboutScreen
 import com.aurora.store.compose.ui.accounts.AccountsScreen
@@ -48,8 +47,7 @@ import com.aurora.store.compose.ui.accounts.GoogleLoginScreen
 import com.aurora.store.compose.ui.blacklist.BlacklistScreen
 import com.aurora.store.compose.ui.commons.CategoryBrowseScreen
 import com.aurora.store.compose.ui.commons.ExpandedStreamBrowseScreen
-import com.aurora.store.compose.ui.commons.ForceRestartDialog
-import com.aurora.store.compose.ui.commons.PermissionRationaleScreen
+import com.aurora.store.compose.ui.commons.PermissionRationaleRoute
 import com.aurora.store.compose.ui.commons.StreamBrowseScreen
 import com.aurora.store.compose.ui.details.AppDetailsScreen
 import com.aurora.store.compose.ui.dev.DevProfileScreen
@@ -63,10 +61,10 @@ import com.aurora.store.compose.ui.onboarding.OnboardingScreen
 import com.aurora.store.compose.ui.preferences.NotificationPreferenceScreen
 import com.aurora.store.compose.ui.preferences.SettingsScreen
 import com.aurora.store.compose.ui.preferences.UIPreferenceScreen
+import com.aurora.store.compose.ui.preferences.accounts.AccountsPreferenceScreen
+import com.aurora.store.compose.ui.preferences.compatibility.CompatibilityPreferenceScreen
 import com.aurora.store.compose.ui.preferences.installation.InstallationPreferenceScreen
-import com.aurora.store.compose.ui.preferences.installation.InstallerScreen
 import com.aurora.store.compose.ui.preferences.language.LanguagePreferenceScreen
-import com.aurora.store.compose.ui.preferences.network.NetworkPreferenceScreen
 import com.aurora.store.compose.ui.preferences.security.SecurityPreferenceScreen
 import com.aurora.store.compose.ui.preferences.updates.SourceFiltersScreen
 import com.aurora.store.compose.ui.preferences.updates.UpdatesPreferenceScreen
@@ -78,32 +76,14 @@ import com.aurora.store.data.event.InstallerEvent
 import com.aurora.store.data.model.AccountType
 import com.aurora.store.data.providers.AccountProvider
 import com.aurora.store.data.providers.AuthProvider
-import com.aurora.store.data.providers.PermissionProvider.Companion.isGranted
 import com.aurora.store.util.PackageUtil
 import com.aurora.store.util.Preferences
-import com.aurora.store.util.RestartUtil
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.components.SingletonComponent
 
-/**
- * Shared spring for the horizontal slide of both the entering and leaving screen. Using a single
- * critically-damped ([Spring.DampingRatioNoBouncy]) spec for both panels keeps them traveling in
- * lock-step and removes the end-of-slide overshoot, which is what made the earlier mismatched
- * enter/exit springs feel choppy.
- */
-private val navSlideSpec = spring<IntOffset>(
-    dampingRatio = Spring.DampingRatioNoBouncy,
-    stiffness = 380f,
-    visibilityThreshold = IntOffset.VisibilityThreshold
-)
-
-/**
- * Gentle cross-fade layered on top of the slide, matched in duration to [navSlideSpec] so the
- * fade and the movement finish together (Material shared-axis motion).
- */
-private val navFadeSpec = spring<Float>(stiffness = 380f)
+private val SharedAxisOffset = 30.dp
 
 /**
  * Lets this VM-less navigation host reach the [AuthProvider] singleton for full sign-out.
@@ -123,6 +103,12 @@ fun NavDisplay(startDestination: NavKey) {
     val backstack = rememberNavBackStack(startDestination)
     val context = LocalContext.current
 
+    val motionScheme = MaterialTheme.motionScheme
+    val navSlideSpec = motionScheme.defaultSpatialSpec<IntOffset>()
+    val navFadeSpec = motionScheme.defaultEffectsSpec<Float>()
+    val axisOffset = with(LocalDensity.current) { SharedAxisOffset.roundToPx() } *
+        if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1 else 1
+
     fun isMicroGAuthInvalidated(): Boolean =
         Preferences.getBoolean(context, Preferences.PREFERENCE_AUTH_VIA_MICROG, false) &&
             AccountProvider.getAccountType(context) == AccountType.GOOGLE &&
@@ -138,7 +124,7 @@ fun NavDisplay(startDestination: NavKey) {
         // well as the legacy prefs, so the stale account can't linger as the DB is the source
         // of truth.
         authProvider().logout()
-        val intent = Intent(context, ComposeActivity::class.java).apply {
+        val intent = context.mainActivityIntent().apply {
             addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK)
         }
         context.startActivity(intent)
@@ -189,117 +175,113 @@ fun NavDisplay(startDestination: NavKey) {
                 backstack.add(Screen.Main(destination.initialTab))
             }
 
-            is Destination.ExpandedStreamBrowse -> backstack.add(
+            is Destination.ExpandedStreamBrowse -> backstack.pushIfNew(
                 Screen.ExpandedStreamBrowse(destination.title, destination.browseUrl)
             )
 
-            is Destination.CategoryBrowse -> backstack.add(
+            is Destination.CategoryBrowse -> backstack.pushIfNew(
                 Screen.CategoryBrowse(destination.category.title, destination.category.browseUrl)
             )
 
-            is Destination.PermissionRationale -> backstack.add(
+            is Destination.PermissionRationale -> backstack.pushIfNew(
                 Screen.PermissionRationale(destination.permissions)
             )
 
-            is Destination.AppDetails -> backstack.add(Screen.AppDetails(destination.packageName))
-            is Destination.DevProfile -> backstack.add(Screen.DevProfile(destination.devId))
+            is Destination.AppDetails -> backstack.pushIfNew(
+                Screen.AppDetails(destination.packageName)
+            )
+            is Destination.DevProfile -> backstack.pushIfNew(Screen.DevProfile(destination.devId))
             is Destination.AppUpdate -> Unit
-            is Destination.StreamBrowse -> backstack.add(
+            is Destination.StreamBrowse -> backstack.pushIfNew(
                 Screen.StreamBrowse(destination.cluster.slim())
             )
 
             is Destination.GoogleLogin -> {
                 authProvider().clearSessionRejections()
-                backstack.add(Screen.GoogleLogin(destination.addAccount))
+                backstack.pushIfNew(Screen.GoogleLogin(destination.addAccount))
             }
 
-            Destination.Search -> backstack.add(Screen.Search)
-            Destination.Downloads -> backstack.add(Screen.Downloads)
-            Destination.Notifications -> backstack.add(Screen.Notifications)
-            Destination.Accounts -> backstack.add(Screen.Accounts)
-            Destination.About -> backstack.add(Screen.About)
-            Destination.Favourite -> backstack.add(Screen.Favourite)
-            Destination.Spoof -> backstack.add(Screen.Spoof)
-            Destination.Installed -> backstack.add(Screen.Installed)
-            Destination.Blacklist -> backstack.add(Screen.Blacklist)
-            Destination.Settings -> backstack.add(Screen.Settings)
-            Destination.InstallationPreference -> backstack.add(Screen.InstallationPreference)
-            Destination.LanguagePreference -> backstack.add(Screen.LanguagePreference)
-            Destination.Installer -> backstack.add(Screen.Installer)
-            Destination.NetworkPreference -> backstack.add(Screen.NetworkPreference)
-            Destination.Dispenser -> backstack.add(Screen.Dispenser)
-            Destination.UIPreference -> backstack.add(Screen.UIPreference)
-            Destination.NotificationPreference -> backstack.add(Screen.NotificationPreference)
-            Destination.UpdatesPreference -> backstack.add(Screen.UpdatesPreference)
-            Destination.SourceFilters -> backstack.add(Screen.SourceFilters)
-            Destination.SecurityPreference -> backstack.add(Screen.SecurityPreference)
+            Destination.Search -> backstack.pushIfNew(Screen.Search())
+            Destination.Downloads -> backstack.pushIfNew(Screen.Downloads)
+            Destination.Notifications -> backstack.pushIfNew(Screen.Notifications)
+            Destination.Accounts -> backstack.pushIfNew(Screen.Accounts)
+            Destination.About -> backstack.pushIfNew(Screen.About)
+            Destination.Favourite -> backstack.pushIfNew(Screen.Favourite)
+            Destination.Spoof -> backstack.pushIfNew(Screen.Spoof)
+            Destination.Installed -> backstack.pushIfNew(Screen.Installed)
+            Destination.Blacklist -> backstack.pushIfNew(Screen.Blacklist)
+            Destination.Settings -> backstack.pushIfNew(Screen.Settings)
+            Destination.InstallationPreference -> backstack.pushIfNew(Screen.InstallationPreference)
+            Destination.LanguagePreference -> backstack.pushIfNew(Screen.LanguagePreference)
+            Destination.AccountsPreference -> backstack.pushIfNew(Screen.AccountsPreference)
+            Destination.CompatibilityPreference ->
+                backstack.pushIfNew(Screen.CompatibilityPreference)
+            Destination.Dispenser -> backstack.pushIfNew(Screen.Dispenser)
+            Destination.UIPreference -> backstack.pushIfNew(Screen.UIPreference)
+            Destination.NotificationPreference -> backstack.pushIfNew(Screen.NotificationPreference)
+            Destination.UpdatesPreference -> backstack.pushIfNew(Screen.UpdatesPreference)
+            Destination.SourceFilters -> backstack.pushIfNew(Screen.SourceFilters)
+            Destination.SecurityPreference -> backstack.pushIfNew(Screen.SecurityPreference)
         }
+    }
+
+    fun navigateFrom(source: Screen): (Destination) -> Unit = { destination ->
+        if (backstack.isShowing(source)) navigate(destination)
     }
 
     NavDisplay(
         onBack = { backstack.removeLastOrNull() },
         backStack = backstack,
+        // Screens fade during transitions; without this the window's background shows through,
+        // and it follows the system's theme rather than Aurora's
+        modifier = Modifier.background(MaterialTheme.colorScheme.background),
         entryDecorators = listOf(
             rememberSaveableStateHolderNavEntryDecorator(),
             rememberViewModelStoreNavEntryDecorator()
         ),
         transitionSpec = {
-            (slideInHorizontally(navSlideSpec) { it } + fadeIn(navFadeSpec)) togetherWith
-                (slideOutHorizontally(navSlideSpec) { -it } + fadeOut(navFadeSpec))
+            (slideInHorizontally(navSlideSpec) { axisOffset } + fadeIn(navFadeSpec)) togetherWith
+                (slideOutHorizontally(navSlideSpec) { -axisOffset } + fadeOut(navFadeSpec))
         },
         popTransitionSpec = {
-            (slideInHorizontally(navSlideSpec) { -it } + fadeIn(navFadeSpec)) togetherWith
-                (slideOutHorizontally(navSlideSpec) { it } + fadeOut(navFadeSpec))
+            (slideInHorizontally(navSlideSpec) { -axisOffset } + fadeIn(navFadeSpec)) togetherWith
+                (slideOutHorizontally(navSlideSpec) { axisOffset } + fadeOut(navFadeSpec))
         },
         predictivePopTransitionSpec = {
-            (slideInHorizontally(navSlideSpec) { -it } + fadeIn(navFadeSpec)) togetherWith
-                (slideOutHorizontally(navSlideSpec) { it } + fadeOut(navFadeSpec))
+            (slideInHorizontally(navSlideSpec) { -axisOffset } + fadeIn(navFadeSpec)) togetherWith
+                (slideOutHorizontally(navSlideSpec) { axisOffset } + fadeOut(navFadeSpec))
         },
         entryProvider = entryProvider {
             entry<Screen.Main> { screen ->
                 MainScreen(
                     initialTab = screen.initialTab,
-                    onNavigateTo = ::navigate
+                    onNavigateTo = navigateFrom(screen)
                 )
             }
 
             entry<Screen.AppDetails> { screen ->
                 AppDetailsScreen(
                     packageName = screen.packageName,
-                    onNavigateTo = ::navigate
+                    onNavigateTo = navigateFrom(screen)
                 )
             }
 
             entry<Screen.DevProfile> { screen ->
                 DevProfileScreen(
                     developerId = screen.developerId,
-                    onNavigateTo = ::navigate
+                    onNavigateTo = navigateFrom(screen)
                 )
             }
 
             entry<Screen.PublisherProfile> { screen ->
                 DevProfileScreen(
                     publisherId = screen.publisherId,
-                    onNavigateTo = ::navigate
+                    onNavigateTo = navigateFrom(screen)
                 )
             }
 
             entry<Screen.PermissionRationale> { screen ->
-                fun needsRestart() = !context.canWriteObbs() &&
-                    screen.requiredPermissions.all { isGranted(context, it) }
-
-                var showRestartDialog by remember { mutableStateOf(needsRestart()) }
-                if (showRestartDialog) {
-                    ForceRestartDialog(
-                        onConfirm = { RestartUtil.restart(context) },
-                        onDismiss = { showRestartDialog = false }
-                    )
-                }
-
-                PermissionRationaleScreen(
-                    requiredPermissions = screen.requiredPermissions,
-                    onPermissionCallback = { showRestartDialog = needsRestart() }
-                )
+                PermissionRationaleRoute(requiredPermissions = screen.requiredPermissions)
             }
 
             entry<Screen.StreamBrowse>(
@@ -307,7 +289,7 @@ fun NavDisplay(startDestination: NavKey) {
             ) { screen ->
                 StreamBrowseScreen(
                     streamCluster = screen.streamCluster,
-                    onNavigateTo = ::navigate
+                    onNavigateTo = navigateFrom(screen)
                 )
             }
 
@@ -315,7 +297,7 @@ fun NavDisplay(startDestination: NavKey) {
                 ExpandedStreamBrowseScreen(
                     browseUrl = screen.browseUrl,
                     defaultTitle = screen.title,
-                    onNavigateTo = ::navigate
+                    onNavigateTo = navigateFrom(screen)
                 )
             }
 
@@ -323,16 +305,14 @@ fun NavDisplay(startDestination: NavKey) {
                 CategoryBrowseScreen(
                     title = screen.title,
                     browseUrl = screen.browseUrl,
-                    onNavigateTo = ::navigate
+                    onNavigateTo = navigateFrom(screen)
                 )
             }
 
-            entry<Screen.InstallationPreference> {
-                InstallationPreferenceScreen(onNavigateTo = ::navigate)
-            }
+            entry<Screen.InstallationPreference> { InstallationPreferenceScreen() }
 
             entry<Screen.LanguagePreference> {
-                LanguagePreferenceScreen(onNavigateTo = ::navigate)
+                LanguagePreferenceScreen(onNavigateTo = navigateFrom(it))
             }
 
             entry<Screen.Search>(
@@ -350,7 +330,9 @@ fun NavDisplay(startDestination: NavKey) {
                             slideOutVertically(navSlideSpec) { it }
                     }
                 }
-            ) { SearchScreen(onNavigateTo = ::navigate) }
+            ) { screen ->
+                SearchScreen(initialQuery = screen.query, onNavigateTo = navigateFrom(screen))
+            }
 
             entry<Screen.Splash> { screen ->
                 SplashScreen(
@@ -366,48 +348,35 @@ fun NavDisplay(startDestination: NavKey) {
             entry<Screen.GoogleLogin> { screen ->
                 GoogleLoginScreen(
                     addAccount = screen.addAccount,
-                    onNavigateTo = ::navigate
+                    onNavigateTo = navigateFrom(screen),
+                    onClose = { backstack.popIfShowing(screen) }
                 )
             }
 
             entry<Screen.Onboarding> { OnboardingScreen() }
-            entry<Screen.Blacklist> { BlacklistScreen() }
-            entry<Screen.Downloads> { DownloadsScreen(onNavigateTo = ::navigate) }
-            entry<Screen.Notifications> { NotificationsScreen(onNavigateTo = ::navigate) }
-            entry<Screen.Accounts> { AccountsScreen(onNavigateTo = ::navigate) }
+            entry<Screen.Blacklist> { BlacklistScreen(onNavigateTo = navigateFrom(it)) }
+            entry<Screen.Downloads> { DownloadsScreen(onNavigateTo = navigateFrom(it)) }
+            entry<Screen.Notifications> { NotificationsScreen(onNavigateTo = navigateFrom(it)) }
+            entry<Screen.Accounts> { AccountsScreen(onNavigateTo = navigateFrom(it)) }
             entry<Screen.About> { AboutScreen() }
-            entry<Screen.Favourite> { FavouriteScreen(onNavigateTo = ::navigate) }
-            entry<Screen.Spoof> { SpoofScreen(onNavigateTo = ::navigate) }
+            entry<Screen.Favourite> { FavouriteScreen(onNavigateTo = navigateFrom(it)) }
+            entry<Screen.Spoof> { SpoofScreen(onNavigateTo = navigateFrom(it)) }
             entry<Screen.Dispenser> { DispenserScreen() }
-            entry<Screen.Installer> { InstallerScreen() }
-            entry<Screen.Installed> { InstalledScreen(onNavigateTo = ::navigate) }
-            entry<Screen.Settings> { SettingsScreen(onNavigateTo = ::navigate) }
-            entry<Screen.NetworkPreference> { NetworkPreferenceScreen(onNavigateTo = ::navigate) }
+            entry<Screen.Installed> { InstalledScreen(onNavigateTo = navigateFrom(it)) }
+            entry<Screen.Settings> { SettingsScreen(onNavigateTo = navigateFrom(it)) }
+            entry<Screen.AccountsPreference> {
+                AccountsPreferenceScreen(onNavigateTo = navigateFrom(it))
+            }
+            entry<Screen.CompatibilityPreference> {
+                CompatibilityPreferenceScreen(onNavigateTo = navigateFrom(it))
+            }
             entry<Screen.UIPreference> { UIPreferenceScreen() }
             entry<Screen.NotificationPreference> { NotificationPreferenceScreen() }
-            entry<Screen.UpdatesPreference> { UpdatesPreferenceScreen(onNavigateTo = ::navigate) }
+            entry<Screen.UpdatesPreference> {
+                UpdatesPreferenceScreen(onNavigateTo = navigateFrom(it))
+            }
             entry<Screen.SourceFilters> { SourceFiltersScreen() }
             entry<Screen.SecurityPreference> { SecurityPreferenceScreen() }
         }
     )
 }
-
-// The backstack is written to saved state, where full apps exceed the binder transaction limit
-private fun StreamCluster.slim(): StreamCluster = copy(
-    apps = apps.map { app ->
-        App(
-            packageName = app.packageName,
-            id = app.id,
-            displayName = app.displayName,
-            developerName = app.developerName,
-            iconArtwork = app.iconArtwork,
-            size = app.size,
-            downloadString = app.downloadString,
-            labeledRating = app.labeledRating,
-            isFree = app.isFree,
-            containsAds = app.containsAds,
-            dependencies = app.dependencies,
-            source = app.source
-        )
-    }
-)

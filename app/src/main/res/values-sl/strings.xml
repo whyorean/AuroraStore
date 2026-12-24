@@ -1,48 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="about_bhim_summary">UPI donacija</string>
-    <string name="action_filter_all">Vse</string>
     <string name="action_share">Deli</string>
-    <string name="about_bitcoin_bch_summary">Bitcoin Cash (BCH) donacija</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
-    <string name="about_bitcoin_btc_summary">Bitcoin (BTC) donacija</string>
-    <string name="about_bitcoin_eth_summary">Ethereum (ETH) donacija</string>
     <string name="about_fdroid">F-Droid</string>
     <string name="about_fdroid_summary">Namestite Aurora Store iz F-Droid.</string>
     <string name="about_gitlab">GitLab</string>
     <string name="about_gitlab_summary">Pridobite izvorno kodo Aurora Store iz Aurora OSS projekta na GitLab-u.</string>
     <string name="about_libera">Liberapay</string>
     <string name="about_libera_summary">Postanite pokrovitelj na Liberapay</string>
-    <string name="about_paypal">PayPal</string>
     <string name="about_paypal_summary">PayPal donacija</string>
     <string name="about_telegram">Telegram</string>
     <string name="about_telegram_summary">Za razpravo in predloge se pridružite skupini Aurora Support.</string>
     <string name="about_xda">XDA forumi</string>
     <string name="about_xda_summary">Za razpravo in predloge obiščite Aurora Store XDA forum.</string>
     <string name="account_anonymous">Anonimno</string>
-    <string name="account_logout">Odjavite se iz Aurora</string>
     <string name="action_back">Nazaj</string>
-    <string name="action_blacklist">Črni seznam</string>
     <string name="action_blacklist_add">Dodaj na črni seznam</string>
-    <string name="action_copy_link">Kopiraj povezavo</string>
-    <string name="action_disable">Onemogoči</string>
-    <string name="action_filter_gsf_dependent_apps">Zahteva GSF</string>
-    <string name="action_filter_misc">Razno</string>
-    <string name="action_filter_paid_apps">Plačljivo</string>
-    <string name="action_get_local_apk">Shrani aplikacijski sveženj</string>
     <string name="action_grant">Dodeli</string>
     <string name="action_granted">Dodeljeno</string>
-    <string name="action_ignore">Ignoriraj</string>
     <string name="action_install">Namesti</string>
     <string name="action_join">Pridruži</string>
     <string name="action_later">Kasneje</string>
-    <string name="action_logout">Odjavi se</string>
     <string name="action_next">Naslednji</string>
-    <string name="action_ok">V redu</string>
     <string name="action_open">Odpri</string>
     <string name="action_pending">V teku</string>
     <string name="action_post">Objavi</string>
-    <string name="action_resume">Nadaljuj</string>
     <string name="action_uninstall">Odstrani</string>
     <string name="action_info">Informacije</string>
     <string name="action_update">Posodobi</string>
@@ -64,7 +47,6 @@
     <string name="details_gsf_dependent">Zahteva GSF</string>
     <string name="details_more_about_app">Več o aplikaciji</string>
     <string name="details_no_ads">Brez oglasov</string>
-    <string name="details_no_app_match">Nobena aplikacija se ne ujema</string>
     <string name="details_no_dependencies">Ni odvisnosti</string>
     <string name="details_no_permission">Ne zahteva dovoljenj</string>
     <string name="details_paid">Plačljivo</string>
@@ -76,14 +58,10 @@
     <string name="download_completed">Prenos končan</string>
     <string name="download_eta_calculating">Preračunavanje</string>
     <string name="download_force_clear_all">Prisilno počisti vse</string>
-    <string name="download_metadata">Pridobivanje podatkov</string>
-    <string name="download_pause_all">Pavza za vse</string>
     <string name="download_queued">V čakalni vrsti</string>
-    <string name="download_resume_all">Nadaljuj vse</string>
     <string name="exodus_no_tracker">Ne vsebuje znanih sledilnikov</string>
     <string name="exodus_powered">Omogoča Exodus Privacy</string>
     <string name="exodus_progress">Preverjanje sledilnikov .…</string>
-    <string name="exodus_substring">zaznani sledilniki v</string>
     <string name="exodus_view_report">Prikaži poročilo</string>
     <string name="filter_review_all">Vse</string>
     <string name="filter_review_five">Petka</string>
@@ -105,10 +83,6 @@
     <string name="menu_disclaimer">Zavrnitev odgovornosti</string>
     <string name="menu_license">Licenca</string>
     <string name="menu_terms">Pogoji storitve</string>
-    <string name="device_miui_title">Zaznan je MIUI!</string>
-    <string name="device_miui_subtitle">Nameščanje s sejo ne more namestiti aplikacij zaradi optimizacij MIUI.</string>
-    <string name="device_miui_extra">Izberete lahko izvorni namestitveni program, vendar s tem ne morete namestiti svežnjev (razdeljenih) APK-jev. Izbira je vaša.</string>
-    <string name="dialog_title_self_update">Nove posodobitve so na voljo</string>
     <string name="action_export">Izvozi</string>
     <string name="about_bhim">BHIM - UPI</string>
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
@@ -118,15 +92,9 @@
     <string name="account_login_using">Prijavite se</string>
     <string name="action_cancel">Prekliči</string>
     <string name="action_clear">Počisti</string>
-    <string name="action_copy">Kopiraj</string>
-    <string name="action_filter">Filtri</string>
     <string name="action_installing">Nameščanje</string>
-    <string name="action_filter_apply">Uporabi</string>
-    <string name="action_filter_apps_with_ads">Aplikacije z oglasi</string>
-    <string name="action_filter_downloads">Prenosi</string>
     <string name="action_filter_rating">Ocene</string>
     <string name="action_finish">Zaključi</string>
-    <string name="action_installations">Namestitve</string>
     <string name="action_leave">Zapusti</string>
     <string name="action_search">Išči</string>
     <string name="action_restart">Zaženi znova</string>
@@ -138,12 +106,10 @@
     <string name="installer_root_unavailable">Brez korenskega dostopa. Odobrite ga ali menjajte namestitev.</string>
     <string name="details_no_updates">Posodobitve niso na voljo</string>
     <string name="download_none">Ni prenosov</string>
-    <string name="download_speed_estimating">Ocenjevanje</string>
     <string name="filter_review_critical">Kritično</string>
     <string name="filter_review_three">Trojka</string>
     <string name="installer_status_failure_blocked">Namestitev je bila blokirana</string>
     <string name="device_miui_description">Prosimo, izključite optimizacije MIUI, da omogočite nameščanje ali uporabite nameščanje s servisom ali korensko nameščanje.</string>
-    <string name="download_paused">Zaustavljeno • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g></string>
     <string name="pref_install_mode_shizuku">Shizuku namestitveni program</string>
     <string name="pref_install_mode_am">AM namestitveni program</string>
     <string name="pref_install_delete_summary">Prenešeni APK-ji bodo izbrisani takoj po namestitvi</string>
@@ -151,19 +117,18 @@
     <string name="pref_install_mode_native">Izvorni namestitveni program (zastarelo)</string>
     <string name="pref_install_mode_root">Korenski namestitveni program</string>
     <string name="pref_install_mode_services">Aurora storitve (zastarelo)</string>
-    <string name="pref_install_mode_title">Način namestitve</string>
-    <string name="downloading_dep">Prenašanje dodatnih datotek za <xliff:g id="app">%1$s</xliff:g></string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> in <xliff:g id="app_three_name">%3$s</xliff:g></string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> in <xliff:g id="apps_count">%4$d</xliff:g> še</string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> in <xliff:g id="apps_count">%4$d</xliff:g> še</item>
+        <item quantity="two"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> in <xliff:g id="apps_count">%4$d</xliff:g> še</item>
+        <item quantity="few"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> in <xliff:g id="apps_count">%4$d</xliff:g> še</item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> in <xliff:g id="apps_count">%4$d</xliff:g> še</item>
+    </plurals>
     <string name="bad_request">Notranja napaka! Poskusite znova čez nekaj časa</string>
     <string name="login_rate_limited">Ups, vaša stopnja je omejena</string>
     <string name="purchase_no_file">Datotek ni bilo mogoče dobiti</string>
-    <string name="onboarding_title_installer">Namestitveni program</string>
     <string name="onboarding_permission_select">Trgovina Aurora zahteva naslednja dovoljenja</string>
     <string name="onboarding_title_permissions">Dovoljenja</string>
-    <string name="pref_ui_similar_apps">Podobne in sorodne aplikacije</string>
-    <string name="pref_common_extra">Dodatki</string>
-    <string name="dialog_desc_native_split">Ne morete namestiti združenih (razdeljenih) aplikacij prek izvornega namestitvenega programa. Spremenite namestitveni program v sejo, storitve ali koren.</string>
     <string name="action_import">Uvozi</string>
     <string name="download_eta_hrs">še %1$dh %2$dm %3$ds</string>
     <string name="download_eta_min">še %1$dm %2$ds</string>
@@ -173,11 +138,9 @@
     <string name="pref_network_title">Omreženje</string>
     <string name="tab_top_grossing">Najboljše dobičkonosne</string>
     <string name="tab_top_paid">Najboljše plačane</string>
-    <string name="title_apps_library">Aplikacije v knjižnici</string>
     <string name="title_blacklist_manager">Upravitelj črnega seznama</string>
     <string name="toast_import_success">Konfiguracija naprave je uvožena</string>
     <string name="toast_import_failed">Ni bilo mogoče uvoziti konfiguracije naprave</string>
-    <string name="spoof_property"><xliff:g id="manufacturer">%1$s</xliff:g> • API <xliff:g id="api">%2$s</xliff:g></string>
     <string name="permissions_denied">Zahtevana dovoljenja so bila zavrnjena. Prosimo, odobrite jih, da lahko nadaljujete z akcijo</string>
     <string name="search_hint">Poiščite aplikacije in igre</string>
     <string name="requesting_new_session">Zahtevaj novo sejo</string>
@@ -185,41 +148,22 @@
     <string name="onboarding_welcome_select">Kako si kaj\?</string>
     <string name="onboarding_permission_esa">Dostop do zunanjega pomnilnika</string>
     <string name="pref_ui_no_for_you_desc">Prikaži strani za vas na domačem zaslonu</string>
-    <string name="session_scrapped">Zadnja seja je odpadla</string>
     <string name="title_download_manager">Prenosi</string>
-    <string name="title_download_playstore">Play Store</string>
     <string name="title_manual_download">Ročni prenos</string>
     <string name="title_spoof_manager">Upravitelj prevare</string>
     <string name="title_updates">Posodobitve</string>
     <string name="title_advanced">Napredno</string>
     <string name="toast_anonymous_restriction">Ni na voljo za anonimne račune</string>
-    <string name="toast_apk_blacklisted">Na črnem seznamu</string>
-    <string name="toast_spoof_applied">Uporabljena je prevara naprave.</string>
-    <string name="toast_developer_setting_failed">Vklopite nastavitve razvijalca v nastavitvah naprave, da jih odprete.</string>
-    <string name="toast_permission_granted">Dovoljenje izdano</string>
-    <string name="toast_page_unavailable">Stran za brskanje ni na voljo</string>
     <string name="toast_rated_success">Ocenjeno, lahko traja nekaj časa, da se prikaže</string>
     <string name="toast_rated_failed">Ocene ni bilo mogoče poslati</string>
     <string name="toast_aas_token_failed">Žetona AAS ni bilo mogoče ustvariti</string>
     <string name="app_updater_service_notif_title">Prenos aplikacije v ozadju</string>
     <string name="toast_export_failed">Ni bilo mogoče izvoziti konfiguracije naprave</string>
     <string name="app_updater_service_notif_text">Omogoča prenos aplikacije v ozadju</string>
-    <string name="updates_available">na voljo posodobitve</string>
-    <string name="purchase_failed">Prenos ni uspel</string>
-    <string name="purchase_invalid">Aplikacija ni bila kupljena</string>
-    <string name="purchase_unsupported">Aplikacija ni podprta</string>
-    <string name="purchase_not_found">Aplikacije ni bilo mogoče najti</string>
-    <string name="purchase_session_expired">Seja je potekla, znova se prijavite za pridobitev nove seje.</string>
-    <string name="session_enjoy">Prijavite se in uživajte.</string>
     <string name="session_good">Vau! Vse v redu.</string>
     <string name="session_init">Priprava stvari …</string>
-    <string name="session_login_failed_google">Prijava prek Googla ni uspela</string>
     <string name="session_verifying">Preverjanje seje</string>
-    <string name="session_verifying_google">Preverjanje Googlove seje</string>
-    <string name="spoof_apply">Prepričajte se, da se znova prijavite, da uporabite prevaro</string>
-    <string name="insecure_anonymous_apply">Prepričajte se, da se znova prijavite in znova zaženete aplikacijo, da uveljavite spremembe.</string>
     <string name="tab_categories">Kategorije</string>
-    <string name="tab_editor_choice">Po izbiri urednika</string>
     <string name="tab_for_you">Zate</string>
     <string name="tab_top_charts">Najboljše lestvice</string>
     <string name="tab_top_free">Najboljše brezplačno</string>
@@ -232,25 +176,18 @@
     <string name="title_games">Igre</string>
     <string name="title_installation">Namestitev</string>
     <string name="title_installed">Nameščeno</string>
-    <string name="title_installer">Namestitveni program aplikacije</string>
-    <string name="title_library">Knjižnica</string>
     <string name="title_no_network">Brez omrežja</string>
-    <string name="title_purchase_history">Zgodovina nakupov</string>
     <string name="title_settings">Nastavitve</string>
-    <string name="title_search_suggestion">Predlog za iskanje</string>
-    <string name="title_search_results">Rezultati iskanja</string>
-    <string name="toast_apk_whitelisted">Na belem seznamu</string>
     <string name="toast_clipboard_copied">Kopirano v odložišče</string>
-    <string name="toast_purchase_blocked">Nakupi aplikacij niso na voljo za anonimne računih.</string>
-    <string name="toast_manual_unavailable">Koda različice, ki jo zahtevate, ni na voljo.</string>
-    <string name="toast_manual_available">Čestitamo, zahtevana koda različice je na voljo, zdaj se prenaša.</string>
     <string name="toast_export_success">Konfiguracija naprave je izvožena</string>
-    <string name="update_available">posodobitev na voljo</string>
     <string name="error">Pojavila se je napaka!</string>
-    <string name="expand">Razširi</string>
     <string name="server_maintenance">Strežnik ne deluje zaradi vzdrževanja</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> posodobitve na voljo</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> posodobitev na voljo</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> posodobitev na voljo</item>
+        <item quantity="two"><xliff:g id="apps_count">%1$d</xliff:g> posodobitve na voljo</item>
+        <item quantity="few"><xliff:g id="apps_count">%1$d</xliff:g> posodobitve na voljo</item>
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> posodobitve na voljo</item>
+    </plurals>
     <string name="notification_updates_available_desc_1">Nova različica <xliff:g id="app_one_name">%1$s</xliff:g> je na voljo</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> in <xliff:g id="app_two_name">%2$s</xliff:g></string>
     <string name="failed_to_fetch_report">Poročila o zasebnosti ni bilo mogoče pridobiti</string>
@@ -264,8 +201,6 @@
     <string name="onboarding_permission_installer_desc">Dovoli namestitev aplikacij iz trgovine Aurora</string>
     <string name="onboarding_permission_notifications">Obvestila</string>
     <string name="onboarding_permission_notifications_desc">Pošiljanje obvestil o statusu namestitve</string>
-    <string name="pref_filter_fdroid_summary">Ne preveri posodobitev za aplikacije, prenešene ali nameščene iz F-Droid</string>
-    <string name="pref_filter_fdroid_title">Filtrirajte F-Droid aplikacije</string>
     <string name="pref_ui_title">Prilagajanje</string>
     <string name="pref_ui_no_for_you">Strani za vas</string>
     <string name="menu">Meni</string>
@@ -277,19 +212,12 @@
     <string name="details_data_safety_title">Varnost podatkov</string>
     <string name="details_data_safety_subtitle">Zasebnost podatkov in varnostne prakse deklarirane iz strani razvijalca</string>
     <string name="action_home_screen">Dodaj na Domači zaslon</string>
-    <string name="action_uninstall_success">Uspešno odstranjeno</string>
     <string name="toast_proxy_invalid">Neveljaven URL posrednika, preverite obliko!</string>
     <string name="app_links_desc">Dovoli Aurora Store odpiranje podprtih povezav</string>
     <string name="details_ratings_title_hint">Oceni naslov</string>
     <string name="pref_updates_incompatible_desc">Pokaži posodobitve za nezdružljive ali onemogočene aplikacije, katerih namestitev lahko spodleti</string>
     <string name="pref_updates_auto">Samodejne posodobitve</string>
-    <string name="google_play_store_desc">Google Play, znan tudi kot Google Play Store in prej znan kot Android Market.</string>
-    <string name="failed_apk_export">Izvoz APKjev ni uspel</string>
     <string name="title_favourites_manager">Priljubljene aplikacije</string>
-    <string name="title_app_settings">Nastavitve aplikacije</string>
-    <string name="toast_proxy_success">Posrednik uspešno nastavljen</string>
-    <string name="toast_proxy_failed">Nastavitev posrednika ni uspela</string>
-    <string name="pref_updates_auto_desc">Nastavi obnašanje samodejnih posodobitev</string>
     <string name="item_required">Zahtevano</string>
     <string name="onboarding_permission_doze">Prenosi v ozadju</string>
     <string name="pref_vending_version_title">Različica Google Play</string>
@@ -300,9 +228,7 @@
     <string name="app_links_title">Povezave aplikacij</string>
     <string name="pref_ui_layout">Razporeditev</string>
     <string name="pref_network_proxy_url">URL posrednika</string>
-    <string name="pref_aurora_only_desc">Preveri posodobitve samo za aplikacije nameščene od Aurora Store</string>
     <string name="session_login">Prijavite se v vaš Google Play račun</string>
-    <string name="pref_aurora_only">Samo Aurora Store aplikacije</string>
     <string name="pref_updates_auto_notify">Preveri in obvesti za razpoložljivimi posodobitvami</string>
     <string name="pref_updates_check_frequency">Pogostost samodejnih posodobitev</string>
     <string name="onboarding_permission_installer_legacy_desc">Dovoli namestitev aplikacij iz neznanih virov</string>
@@ -318,13 +244,10 @@
     <string name="verifying_new_session">Preverjanje nove seje</string>
     <string name="check_connectivity">Preverite povezavo z internetom</string>
     <string name="failed_to_generate_session">Seje ni mogoče ustvariti</string>
-    <string name="android_market_desc">Android Market je bila spletna trgovina, ki je ponujala programske aplikacije, ustvarjene za Android naprave, zaprta v 2017.</string>
-    <string name="add_dispenser_error">Neveljaven URL</string>
     <string name="add_dispenser_hint">URL dozirnika</string>
     <string name="force_restart_title">Vnovično zaženi Aurora Store</string>
     <string name="add_dispenser_summary">Dodaj dozirnik žetona v Aurora Store. Dozirnik žetona priskrbi podatke računa v Aurora Store, za anonimno prijavljanje.</string>
     <string name="remove_dispenser_summary">Ali želite odstraniti dozirnik \"<xliff:g id="url">%1$s</xliff:g>\"?</string>
-    <string name="pref_updates_check_frequency_desc">Nastavite časovni interval za samodejne posodobitve, v uri.</string>
     <string name="manual_download_hint">Vnesite kodo različice, ki jo želite prenesti</string>
     <string name="source_code_title">Izvorna koda</string>
     <string name="source_code_subtitle">Odkrijte, kaj se skriva znotraj</string>
@@ -372,28 +295,19 @@
     <string name="about_aurora_store_subtitle">Izvedite več o Aurora Store</string>
     <string name="add_dispenser_title">Dodaj dozirnik</string>
     <string name="remove">Odstrani</string>
-    <string name="action_logout_confirmation_title">Odjava?</string>
-    <string name="action_logout_confirmation_message">Ali ste prepričani, da se želite odjaviti?</string>
     <string name="toast_fav_import_failed">Uvoz priljubljenih ni uspel!</string>
     <string name="toast_fav_export_failed">Izvoz priljubljenih ni uspel!</string>
-    <string name="toast_fav_import_success">Priljubljene uvožene!</string>
-    <string name="toast_fav_export_success">Priljubljene izvožene!</string>
     <string name="pref_dispenser_title">Upravljaj dozirnike</string>
     <string name="pref_dispenser_summary">Pokaži in upravljaj dozirnike žetonov za anonimne prijave</string>
     <string name="no_dispensers_available">Na voljo ni dozirnikov</string>
-    <string name="available_spoof">Na voljo</string>
     <string name="default_spoof">Privzeto</string>
-    <string name="action_remove_all">Odstrani vse</string>
-    <string name="action_select_all">Izberi vse</string>
     <string name="filter_latest">Zadnje</string>
     <string name="toast_black_import_failed">Uvoz črne liste ni uspel!</string>
     <string name="toast_black_export_failed">Izvoz črne liste ni uspel!</string>
-    <string name="toast_black_import_success">Črna lista uvožena!</string>
     <string name="toast_black_export_success">Črna lista izvožena!</string>
     <string name="action_unarchive">Razširi</string>
     <string name="status_verifying">Preverjanje</string>
     <string name="unable_to_open">Ni mogoče odpreti aplikacije</string>
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> aplikacij nameščenih</string>
     <string name="details_compatibility_gms_not_required_subtitle">Ta aplikacija deluje brez Googlove lastniške knjižnice. Kakor koli, morda bo še vedno zahtevala knjižnice tretje osebe za pravilno delovanje.</string>
     <string name="details_compatibility_no_gms">Brez storitev Google Play</string>
     <string name="details_compatibility_status_compatible">Združljiva: Deluje brez težav</string>
@@ -410,10 +324,6 @@
     <string name="details_compatibility_gms_required_subtitle">Morda boste morali namestiti Googlovo lastniško knjižnico ali FOSS izvedbo, kot je microG.</string>
     <string name="details_compatibility_gms_not_required_title">Deluje brez storitev Google Play</string>
     <string name="details_compatibility_microg">S projektom microG</string>
-    <string name="set">Nastavi</string>
-    <string name="disable">Onemogoči</string>
-    <string name="toast_proxy_disabled">Posrednik uspešno onemogočen</string>
-    <string name="pref_network_proxy_desc">Preglej in upravljaj nastavitev posrednika</string>
     <string name="pref_updates_restrictions_title">Omejitve samodejnih posodobitev</string>
     <string name="pref_updates_restrictions_desc">Nastavi omejitve naprave za samodejne posodobitve.</string>
     <string name="pref_updates_restrictions_metered">Samo na nemerjenih omrežjih</string>

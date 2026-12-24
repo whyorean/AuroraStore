@@ -5,17 +5,20 @@
 
 package com.aurora.store.compose.ui.commons
 
+import android.text.format.Formatter
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraAlertDialog
+import com.aurora.store.compose.composable.AuroraTextButton
 import com.aurora.store.compose.preview.ThemePreviewProvider
 
 /**
@@ -27,29 +30,47 @@ import com.aurora.store.compose.preview.ThemePreviewProvider
 @Composable
 fun InstallFavouritesDialog(
     count: Int = 0,
+    favourites: Int = count,
+    downloadBytes: Long = 0,
     onConfirm: () -> Unit = {},
     onDismiss: () -> Unit = {}
 ) {
-    AlertDialog(
-        title = { Text(text = stringResource(R.string.title_install_favourites)) },
+    AuroraAlertDialog(
+        title = {
+            Text(text = pluralStringResource(R.plurals.install_favourites_title, count, count))
+        },
         text = {
             Column(
                 verticalArrangement = Arrangement.spacedBy(
                     dimensionResource(R.dimen.spacing_small)
                 )
             ) {
-                Text(text = stringResource(R.string.install_favourites_summary, count))
+                val needed = pluralStringResource(
+                    R.plurals.install_favourites_needed,
+                    count,
+                    count,
+                    favourites
+                )
+                val size = if (downloadBytes > 0) {
+                    stringResource(
+                        R.string.install_favourites_size,
+                        Formatter.formatShortFileSize(LocalContext.current, downloadBytes)
+                    )
+                } else {
+                    null
+                }
+                Text(text = listOfNotNull(needed, size).joinToString(" "))
                 Text(text = stringResource(R.string.install_favourites_warning))
             }
         },
         onDismissRequest = onDismiss,
         confirmButton = {
-            TextButton(onClick = onConfirm) {
+            AuroraTextButton(onClick = onConfirm) {
                 Text(text = stringResource(R.string.action_install))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            AuroraTextButton(onClick = onDismiss) {
                 Text(text = stringResource(R.string.action_cancel))
             }
         }
@@ -60,5 +81,5 @@ fun InstallFavouritesDialog(
 @Preview
 @Composable
 private fun InstallFavouritesDialogPreview() {
-    InstallFavouritesDialog(count = 5)
+    InstallFavouritesDialog(count = 3, favourites = 30, downloadBytes = 120_000_000)
 }

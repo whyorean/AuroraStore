@@ -9,7 +9,6 @@ import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.aurora.extensions.TAG
 import com.aurora.gplayapi.PlayClient
 import com.aurora.gplayapi.PlayException
 import com.aurora.gplayapi.model.DeveloperStream
@@ -20,8 +19,12 @@ import com.aurora.store.data.event.AuthEvent
 import com.aurora.store.data.model.ViewState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+
+private const val TAG = "DevProfileViewModel"
 
 @HiltViewModel
 class DevProfileViewModel @Inject constructor(
@@ -32,8 +35,11 @@ class DevProfileViewModel @Inject constructor(
     var devStream: DeveloperStream = DeveloperStream.EMPTY
     var streamBundle: StreamBundle = StreamBundle.EMPTY
 
+    private var loading: Job? = null
+
     fun getStreamBundle(devId: String) {
-        viewModelScope.launch(Dispatchers.IO) {
+        if (!needsFirstPage(liveData.value, loading?.isActive == true)) return
+        loading = viewModelScope.launch(Dispatchers.IO) {
             try {
                 devStream = playClient.apps.developerStream(devId)
                 streamBundle = devStream.streamBundle
@@ -43,6 +49,24 @@ class DevProfileViewModel @Inject constructor(
                 AuroraApp.events.send(AuthEvent.SessionExpired())
             } catch (e: Exception) {
                 liveData.postValue(ViewState.Error(e.message))
+            }
+        }
+    }
+
+    private var loadingMore: Job? = null
+
+    fun loadMore() {
+        val cursor = streamBundle.next ?: return
+        if (loadingMore?.isActive == true) return
+        loadingMore = viewModelScope.launch(Dispatchers.IO) {
+            try {
+                streamBundle = streamBundle.plusPage(playClient.streams.next(cursor))
+                devStream = devStream.copy(streamBundle = streamBundle)
+                liveData.postValue(ViewState.Success(devStream))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e(TAG, "Failed to load more rows", e)
             }
         }
     }
@@ -85,3 +109,10 @@ class DevProfileViewModel @Inject constructor(
         )
     }
 }
+
+/** A page already shown keeps its rows, and any loaded below them, when it opens again. */
+internal fun needsFirstPage(shown: ViewState?, loading: Boolean): Boolean =
+    !loading && shown !is ViewState.Success<*>
+
+internal fun StreamBundle.plusPage(page: StreamBundle): StreamBundle =
+    copy(clusters = clusters + page.clusters, next = page.next)

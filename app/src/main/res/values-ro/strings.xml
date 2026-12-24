@@ -2,24 +2,18 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="about_gitlab_summary">Obține codul sursă Aurora Store de la Aurora OSS pe GitLab.</string>
     <string name="about_libera_summary">Devino patron pe Liberapay</string>
-    <string name="about_bitcoin_btc_summary">Donează prin Bitcoin (BTC)</string>
     <string name="about_bhim_summary">Donează prin UPI</string>
     <string name="about_bitcoin_bch">Numerar Bitcoin</string>
     <string name="about_fdroid_summary">Obține Aurora Store prin intermediul F-Droid.</string>
     <string name="about_bhim">BHIM - UPI</string>
-    <string name="about_bitcoin_bch_summary">Donează prin Bitcoin Cash (BCH)</string>
-    <string name="about_bitcoin_eth_summary">Donează prin Ethereum (ETH)</string>
     <string name="about_paypal_summary">Donează prin PayPal</string>
     <string name="about_telegram_summary">Alătură-te grupului de suport Aurora pentru discuții sau sugestii.</string>
     <string name="about_xda_summary">Consultă forumul XDA Aurora Store pentru discuții sau sugestii.</string>
     <string name="account_anonymous">Anonim</string>
     <string name="about_xda">Forumuri XDA</string>
-    <string name="action_get_local_apk">Salvează pachetul de aplicații</string>
     <string name="details_changelog">Jurnalul modificărilor</string>
     <string name="exodus_powered">Susținut de Exodus Privacy</string>
-    <string name="action_disable">Dezactivează</string>
     <string name="action_restart">Repornește</string>
-    <string name="action_resume">Reia</string>
     <string name="action_search">Căutare</string>
     <string name="action_share">Distribuie</string>
     <string name="action_uninstall">Dezinstalează</string>
@@ -36,40 +30,24 @@
     <string name="download_eta_min">%1$dm %2$ds rămas</string>
     <string name="download_eta_sec">%1$d s rămas</string>
     <string name="download_failed">Descărcare eșuată</string>
-    <string name="download_metadata">Obținere meta-date</string>
     <string name="download_none">Nu există descărcări</string>
-    <string name="download_pause_all">Întrerupe tot</string>
-    <string name="download_paused">Întrerupt • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g></string>
     <string name="download_queued">În așteptare</string>
-    <string name="download_resume_all">Reia totul</string>
-    <string name="download_speed_estimating">Estimare</string>
     <string name="exodus_progress">Verificăm dacă există urmăritori…</string>
     <string name="filter_review_positive">Pozitiv</string>
     <string name="filter_review_three">Trei</string>
     <string name="installer_status_failure">Instalare eșuată</string>
-    <string name="device_miui_title">MIUI detectat!</string>
-    <string name="device_miui_subtitle">Programul de instalare a sesiunii nu poate instala aplicații din cauza optimizărilor MIUI.</string>
     <string name="device_miui_description">Dezactivează optimizările MIUI pentru a permite instalările, altfel poți alege programul de instalare Root sau Servicii.</string>
-    <string name="device_miui_extra">Opțional, poți alege programul de instalare nativ, dar apoi nu vei putea instala APK-uri incluse (împărțite), astfel alegerea este a ta.</string>
-    <string name="dialog_title_self_update">Nouă actualizare disponibilă</string>
-    <string name="dialog_desc_native_split">Nu poți instala aplicații incluse (divizate) prin intermediul programului de instalare nativ. Schimbă programul de instalare la Sesiune, Servicii sau Root.</string>
     <string name="onboarding_welcome_select">Ce mai faci\?</string>
     <string name="onboarding_permission_esa">Acces la stocare</string>
-    <string name="action_copy_link">Copiază link-ul</string>
     <string name="action_blacklist_add">Adaugă la lista neagră</string>
     <string name="action_grant">Acordă</string>
     <string name="action_export">Exportă</string>
-    <string name="action_filter_downloads">Descărcări</string>
-    <string name="action_filter_paid_apps">Cu plată</string>
     <string name="action_filter_rating">Evaluări</string>
     <string name="action_finish">Finalizare</string>
     <string name="account_login_using">Conectează-te utilizând</string>
     <string name="download_force_clear_all">Șterge forțat totul</string>
-    <string name="account_logout">Deconectează-te de la Aurora</string>
     <string name="action_back">Înapoi</string>
-    <string name="action_blacklist">Lista neagră</string>
     <string name="details_no_ads">Fără reclame</string>
-    <string name="details_no_app_match">Nu a fost găsită nicio aplicație corespunzătoare</string>
     <string name="installer_am_unavailable">Instalează App Manager sau modifică programul de instalare.</string>
     <string name="action_cancel">Anulează</string>
     <string name="action_open">Deschide</string>
@@ -77,30 +55,18 @@
     <string name="details_no_permission">Fără permisiuni</string>
     <string name="action_clear">Elimină</string>
     <string name="action_close">Închide</string>
-    <string name="action_copy">Copiază</string>
-    <string name="action_filter">Filtre</string>
-    <string name="action_filter_all">Toate</string>
-    <string name="action_filter_apply">Aplică</string>
     <string name="action_installing">Se instalează</string>
     <string name="action_later">Mai târziu</string>
-    <string name="action_filter_apps_with_ads">Aplicații cu anunțuri</string>
     <string name="action_join">Alătură-te</string>
     <string name="filter_review_critical">Critic</string>
-    <string name="action_filter_gsf_dependent_apps">Dependent de GSF</string>
     <string name="action_post">Trimite</string>
     <string name="details_free">Gratuit</string>
-    <string name="exodus_substring">urmăritori cunoscuți găsiți în</string>
     <string name="exodus_view_report">Vizualizează raportul</string>
-    <string name="action_filter_misc">Diverse</string>
     <string name="action_granted">Acordat</string>
-    <string name="action_ignore">Ignoră</string>
     <string name="action_install">Instalează</string>
-    <string name="action_installations">Instalări</string>
     <string name="action_leave">Ieși</string>
     <string name="action_next">Următorul</string>
     <string name="details_no_updates">Nu sunt disponibile actualizări</string>
-    <string name="action_logout">Deconectează-te</string>
-    <string name="action_ok">Bine</string>
     <string name="action_pending">În așteptare</string>
     <string name="download_completed">Descărcare finalizată</string>
     <string name="details_beta_description">Vei vedea noi caracteristici și bug-uri înainte ca publicul să o facă. Oferă feedback dezvoltatorilor pentru a-i ajuta să devină mai buni.</string>
@@ -144,7 +110,6 @@
     <string name="installer_status_failure_conflict">Există un pachet conflictual</string>
     <string name="menu_license">Licență</string>
     <string name="onboarding_permission_select">Aurora Store necesită următoarele permisiuni</string>
-    <string name="onboarding_title_installer">Instalator</string>
     <string name="onboarding_title_permissions">Permisiuni</string>
     <string name="onboarding_title_welcome">Bine ai venit</string>
     <string name="onboarding_permission_installer_desc">Permite instalarea aplicațiilor din Aurora Store</string>
@@ -152,30 +117,20 @@
     <string name="onboarding_permission_installer">Permisiune de instalare</string>
     <string name="onboarding_permission_notifications">Notificări</string>
     <string name="onboarding_permission_notifications_desc">Trimite notificări cu privire la starea instalărilor</string>
-    <string name="pref_common_extra">Extra</string>
     <string name="about_bitcoin_btc">Bitcoin</string>
     <string name="about_bitcoin_eth">Ethereum</string>
     <string name="about_fdroid">F-Droid</string>
     <string name="about_gitlab">GitLab</string>
     <string name="about_libera">Liberapay</string>
-    <string name="about_paypal">PayPal</string>
     <string name="about_telegram">Telegram</string>
     <string name="account_google">Google</string>
-    <string name="pref_filter_fdroid_summary">Nu se verifică actualizările pentru aplicațiile instalate de pe F-Droid</string>
-    <string name="pref_filter_fdroid_title">Filtrează aplicațiile F-Droid</string>
     <string name="pref_install_delete_summary">APK-urile descărcate vor fi șterse imediat după instalare</string>
     <string name="pref_install_delete_title">Șterge fișierul APK după instalare</string>
     <string name="pref_install_mode_am">Instalator AM</string>
     <string name="pref_install_mode_native">Instalator nativ (învechit)</string>
     <string name="pref_install_mode_root">Instalator root</string>
     <string name="pref_install_mode_services">Servicii Aurora (învechit)</string>
-    <string name="purchase_session_expired">Sesiunea a expirat, autentifică-te din nou pentru a obține o nouă sesiune.</string>
-    <string name="session_login_failed_google">Nu s-a putut conecta prin Google</string>
-    <string name="session_scrapped">Ultima sesiune a fost eliminată</string>
-    <string name="spoof_apply">Asigură-te că te-ai reconectat pentru a aplica falsificarea</string>
-    <string name="insecure_anonymous_apply">Asigură-te că te-ai reconectat și ai repornit aplicația pentru a aplica modificările.</string>
     <string name="tab_categories">Categorii</string>
-    <string name="tab_editor_choice">Alegerea editorului</string>
     <string name="tab_for_you">Recomandări</string>
     <string name="tab_top_charts">Topuri</string>
     <string name="tab_top_free">Top gratuit</string>
@@ -186,53 +141,31 @@
     <string name="title_account_manager">Conturi</string>
     <string name="title_apps">Aplicații</string>
     <string name="title_apps_games">Aplicațiile și jocurile mele</string>
-    <string name="title_apps_library">Aplicații în bibliotecă</string>
     <string name="title_blacklist_manager">Managerul listei negre</string>
     <string name="title_device">Dispozitiv</string>
-    <string name="toast_developer_setting_failed">Activează setările pentru dezvoltatori în setările dispozitivului pentru a le deschide.</string>
-    <string name="toast_permission_granted">Permisiune acordată</string>
-    <string name="toast_spoof_applied">S-a aplicat o falsificare a dispozitivului.</string>
-    <string name="toast_purchase_blocked">Achiziții de aplicații nu sunt disponibile în conturile anonime.</string>
-    <string name="toast_manual_unavailable">Codul de versiune pe care îl soliciți nu este disponibil.</string>
-    <string name="toast_manual_available">Felicitări, codul versiunii solicitate este disponibil, se descarcă acum.</string>
-    <string name="toast_page_unavailable">Pagina de navigare nu este disponibilă</string>
     <string name="toast_rated_success">Evaluat, poate dura ceva timp pentru a se afișa</string>
     <string name="toast_rated_failed">Evaluarea nu a putut fi trimisă</string>
     <string name="toast_aas_token_failed">Nu s-a putut genera Token-ul AAS</string>
     <string name="app_updater_service_notif_title">Descărcare aplicațiilor în fundal</string>
-    <string name="toast_apk_whitelisted">În lista albă</string>
     <string name="toast_clipboard_copied">Copiat în clipboard</string>
     <string name="pref_install_mode_session">Instalator sesiune</string>
-    <string name="pref_install_mode_title">Metoda de instalare</string>
     <string name="pref_network_title">Rețea</string>
     <string name="session_good">Toate bune.</string>
-    <string name="title_purchase_history">Istoricul achizițiilor</string>
     <string name="pref_ui_title">Personalizare</string>
     <string name="purchase_no_file">Nu s-au putut obține fișiere</string>
-    <string name="session_enjoy">Autentifică-te și savurează.</string>
     <string name="pref_ui_layout">Aspect</string>
     <string name="pref_ui_layout_tab">Selectează fila implicită</string>
     <string name="pref_ui_no_for_you_desc">Afișare Recomandări pe ecranul de pornire</string>
     <string name="pref_ui_no_for_you">Pagina de recomandări</string>
-    <string name="purchase_failed">Descărcare eșuată</string>
-    <string name="pref_ui_similar_apps">Aplicații similare și asociate</string>
     <string name="title_updates">Actualizări</string>
     <string name="title_advanced">Avansat</string>
-    <string name="purchase_invalid">Aplicație neachiziționată</string>
-    <string name="purchase_unsupported">Aplicație neacceptată</string>
-    <string name="purchase_not_found">Aplicația nu a fost găsită</string>
     <string name="session_init">Se pregătesc lucrurile…</string>
     <string name="session_verifying">Verificare sesiune</string>
     <string name="title_settings">Setări</string>
-    <string name="session_verifying_google">Se verifică sesiunea Google</string>
-    <string name="title_installer">Instalator de aplicații</string>
     <string name="title_installed">Instalat</string>
-    <string name="toast_apk_blacklisted">În lista neagră</string>
     <string name="title_download_manager">Descărcări</string>
-    <string name="title_download_playstore">Magazin Play</string>
     <string name="title_games">Jocuri</string>
     <string name="title_installation">Instalare</string>
-    <string name="title_library">Bibliotecă</string>
     <string name="title_no_network">Fără rețea</string>
     <string name="title_spoof_manager">Manager de falsificare</string>
     <string name="title_manual_download">Descărcare manuală</string>
@@ -240,14 +173,10 @@
     <string name="app_updater_service_notif_text">Activează descărcarea aplicațiilor în fundal</string>
     <string name="toast_anonymous_restriction">Nu este disponibil pentru conturile anonime</string>
     <string name="toast_export_failed">Nu s-a putut exporta configurația dispozitivului</string>
-    <string name="updates_available">actualizări disponibile</string>
     <string name="menu">Meniu</string>
-    <string name="spoof_property"><xliff:g id="manufacturer">%1$s</xliff:g> - API <xliff:g id="api">%2$s</xliff:g></string>
     <string name="search_hint">Caută aplicații și jocuri</string>
     <string name="error">A aparut o eroare!</string>
     <string name="permissions_denied">Permisiunile necesare au fost refuzate. Acordă-le pentru a continua acțiunea</string>
-    <string name="update_available">actualizare disponibilă</string>
-    <string name="expand">Extinde</string>
     <string name="requesting_new_session">Se solicită o nouă sesiune</string>
     <string name="server_maintenance">Server oprit pentru întreținere</string>
     <string name="action_import">Import</string>
@@ -257,15 +186,19 @@
     <string name="notification_channel_updates">Notificări despre actualizări</string>
     <string name="notification_updates_available_desc_1">Este disponibilă o nouă versiune pentru <xliff:g id="app_one_name">%1$s</xliff:g></string>
     <string name="installer_shizuku_unavailable">Shizuku nu este instalat sau configurat corect.</string>
-    <string name="downloading_dep">Se descarcă fișiere suplimentare pentru <xliff:g id="app">%1$s</xliff:g></string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> actualizări disponibile</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> actualizare disponibilă</string>
+    <plurals name="notification_updates_available">
+        <item quantity="one"><xliff:g id="apps_count">%1$d</xliff:g> actualizare disponibilă</item>
+        <item quantity="few"><xliff:g id="apps_count">%1$d</xliff:g> actualizări disponibile</item>
+        <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> actualizări disponibile</item>
+    </plurals>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> și <xliff:g id="app_two_name">%2$s</xliff:g></string>
-    <string name="notification_updates_available_desc_4"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> și încă <xliff:g id="apps_count">%4$d</xliff:g></string>
+    <plurals name="notification_updates_available_desc_4">
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> și încă <xliff:g id="apps_count">%4$d</xliff:g></item>
+        <item quantity="few"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> și încă <xliff:g id="apps_count">%4$d</xliff:g></item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> și încă <xliff:g id="apps_count">%4$d</xliff:g></item>
+    </plurals>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> și <xliff:g id="app_three_name">%3$s</xliff:g></string>
     <string name="check_connectivity">Verifică conectivitatea la internet</string>
-    <string name="title_search_suggestion">Sugestie de căutare</string>
-    <string name="title_search_results">Rezultatul căutării</string>
     <string name="failed_to_fetch_report">Nu s-a reușit preluarea raportului de confidențialitate</string>
     <string name="access_denied_using_vpn">Acces refuzat! Utilizezi VPN sau Tor\?</string>
     <string name="bad_request">Eroare internă! Încearcă din nou mai târziu</string>
@@ -277,28 +210,18 @@
     <string name="failed_to_generate_session">Nu s-a putut genera sesiunea</string>
     <string name="details_ratings_title_hint">Titlul recenziei</string>
     <string name="pref_network_proxy_url">Adresa URL proxy</string>
-    <string name="pref_updates_check_frequency_desc">Cât de des verifică Aurora pentru actualizări ale aplicației.</string>
-    <string name="pref_aurora_only">Filtrează aplicațiile din alte surse.</string>
     <string name="app_links_desc">Permite magazinului Aurora să deschidă linkuri acceptate</string>
     <string name="toast_proxy_invalid">Adresa URL proxy nevalidă, verifică formatul!</string>
-    <string name="pref_aurora_only_desc">Nu se verifică actualizările pentru aplicațiile instalate din surse din afara magazinului Aurora</string>
-    <string name="toast_proxy_success">Proxy setat cu succes</string>
     <string name="app_links_title">Link-urile aplicațiilor</string>
-    <string name="google_play_store_desc">Google Play, cunoscut și ca Google Play Store și anterior Android Market.</string>
     <string name="verifying_new_session">Se verifică noua sesiune</string>
-    <string name="title_app_settings">Setările aplicației</string>
     <string name="pref_updates_check_frequency">Frecvența actualizărilor automate</string>
-    <string name="toast_proxy_failed">Nu s-a putut seta proxy</string>
-    <string name="android_market_desc">Android Market a fost un magazin online care oferea aplicații software concepute pentru dispozitive Android, retras în 2017.</string>
     <string name="pref_updates_auto">Actualizări automate</string>
     <string name="pref_updates_auto_notify">Verifică și notifică despre actualizările disponibile</string>
     <string name="pref_updates_auto_install">Verifică și instalează automat actualizările disponibile</string>
     <string name="pref_updates_auto_off">Nu se actualizează automat aplicațiile</string>
-    <string name="pref_updates_auto_desc">Configurează comportamentul actualizărilor automate</string>
     <string name="action_request_analysis">Solicită o nouă analiză</string>
     <string name="onboarding_permission_doze">Descărcări în fundal</string>
     <string name="onboarding_permission_doze_desc">Permite magazinului Aurora să descarce și să actualizeze aplicațiile în fundal</string>
-    <string name="failed_apk_export">Fișierele APK nu au putut fi exportate</string>
     <string name="download_clear_finished">Curățare finalizată</string>
     <string name="action_home_screen">Adaugă la ecranul de pornire</string>
     <string name="pref_updates_incompatible">Afișează actualizările ce pot eșua</string>
@@ -340,7 +263,6 @@
     <string name="about_aurora_store_title">Despre Aurora Store</string>
     <string name="about_aurora_store_summary">Aurora Store permite căutarea și să descărcarea aplicațiilor din magazinul oficial Google Play. Poți verifica descrierile aplicațiilor, capturile de ecran, actualizările, comentariile altor utilizatori și poți descărca APK-ul direct de pe Google Play pe dispozitiv. Pentru a utiliza Aurora Store, conectează-te la contul Google Play atunci când deschizi și configurezi pentru prima dată Aurora Store. \n \nSpre deosebire de un magazin de aplicații tradițional, Aurora Store nu deține, nu licențiază și nu distribuie nicio aplicație. Toate aplicațiile, descrierile aplicațiilor, capturile de ecran și alt conținut din Aurora Store sunt accesate direct, descărcate și/sau afișate de pe Google Play. Aurora Store funcționează exact ca o ușă sau un browser, permițând conectarea la contul Google Play și găsirea aplicațiilor din Google Play. \n \nReține că Magazinul Aurora nu are nicio aprobare, sponsorizare sau autorizare de la Google, Google Play, nicio aplicație descărcată prin Magazin Aurora sau orice dezvoltator de aplicații; Aurora Store nu are nicio afiliere, cooperare sau legătură cu aceștia.</string>
     <string name="add_dispenser_summary">Adaugă un distribuitor de jetoane la Aurora Store. Distribuitoarele de jetoane furnizează acreditările contului Magazinului Aurora pentru a se conecta anonim.</string>
-    <string name="add_dispenser_error">URL nevalid</string>
     <string name="no_dispensers_available">Nu există distribuitoare disponibile</string>
     <string name="add_dispenser_title">Adaugă distribuitor</string>
     <string name="remove_dispenser_title">Elimini distribuitorul?</string>
@@ -349,15 +271,10 @@
     <string name="details_no_favourites">Nu s-a găsit nici-o aplicație favorită</string>
     <string name="title_favourites_manager">Aplicații favorite</string>
     <string name="toast_fav_export_failed">Exportul favoritelor a eșuat!</string>
-    <string name="toast_fav_import_success">Favoritele au fost importate!</string>
-    <string name="toast_fav_export_success">Favoritele au fost exportate!</string>
     <string name="toast_fav_import_failed">Importul favoritelor a eșuat!</string>
     <string name="export_app_summary_success">Pachet de aplicații exportat cu succes</string>
     <string name="export_app_summary_fail">Exportul pachetului de aplicații a eșuat</string>
-    <string name="action_uninstall_success">Dezinstalare reușită</string>
-    <string name="action_logout_confirmation_title">Deconectați-vă?</string>
     <string name="pref_network_proxy_url_message">Introduceți o adresă URL proxy validă pentru a trece toate datele printr-un proxy.</string>
-    <string name="action_logout_confirmation_message">Sunteți sigur(ă) că vreți să vă deconectați?</string>
     <string name="check_updates">Verifică actualizări</string>
     <string name="details_data_safety_title">Siguranța datelor</string>
     <string name="item_required">Necesar</string>
@@ -377,21 +294,17 @@
     <string name="notification_channel_install">Notificare de instalare</string>
     <string name="notification_channel_downloads">Notificare pentru descărcări</string>
     <string name="notification_channel_export">Notificare export aplicație</string>
-    <string name="action_remove_all">Elimină tot</string>
     <string name="filter_latest">Cele mai recente</string>
     <string name="made_with_love">Făcut cu <xliff:g id="heart_emoji">%1$s</xliff:g> în India</string>
     <string name="toast_black_import_failed">Nu s-a putut importa lista neagră!</string>
     <string name="toast_black_export_failed">Nu s-a putut exporta lista neagră!</string>
-    <string name="toast_black_import_success">Lista neagră importată!</string>
     <string name="toast_black_export_success">Lista neagră a fost exportată!</string>
     <string name="default_spoof">Implicit</string>
     <string name="status_verifying">Se verifică</string>
-    <string name="available_spoof">Disponibil</string>
     <string name="action_unarchive">Dezarhivează</string>
     <string name="checking_updates">Se verifică actualizările</string>
     <string name="authentication_required_title">Este necesară autentificarea</string>
     <string name="authentication_required_unarchive">Conectează-te la contul Google Play pentru a dezarhiva aplicația!</string>
-    <string name="action_select_all">Selectează tot</string>
     <string name="no_apps_available">Nu există aplicații disponibile</string>
     <string name="details_compatibility_title">Compatibilitate</string>
     <string name="details_compatibility_gms_required_title">Necesită Servicii Google Play</string>
@@ -407,31 +320,24 @@
     <string name="unable_to_open">Imposibil de deschis aplicația</string>
     <string name="plexus_powered">Alimentat de Plex</string>
     <string name="plexus_progress">Verificarea compatibilității…</string>
-    <string name="installed_apps_size"><xliff:g id="installed_apps_size">%1$d</xliff:g> aplicații instalate</string>
-    <string name="disable">Dezactivează</string>
-    <string name="pref_network_proxy_desc">Vizualizează și gestionează configurația proxy</string>
     <string name="pref_updates_restrictions_desc">Configurează restricțiile dispozitivului pentru actualizările automate</string>
     <string name="pref_updates_restrictions_metered">Numai pe rețelele nelimitate</string>
     <string name="verification_failed">Nu a reușit verificarea fișierelor descărcate</string>
     <string name="pref_updates_restrictions_battery">Când bateria nu este descărcată</string>
     <string name="pref_updates_restrictions_title">Restricții actualizări automate</string>
-    <string name="toast_proxy_disabled">Proxy dezactivat cu succes</string>
     <string name="pref_updates_restrictions_idle">Când dispozitivul este inactiv</string>
     <string name="pref_network_microg_login_desc">Autentifică-te folosind microG atunci când te conectezi la conturile Google, pentru un proces simplificat de conectare</string>
     <string name="pref_network_microg_login_title">Utilizează microG pentru a te conecta la conturi</string>
-    <string name="set">Setează</string>
-    <string name="pref_common_advanced">Avansat</string>
-    <string name="pref_updates_app_source">Sursa aplicației</string>
     <string name="app_info_downloads">Descărcări</string>
-    <string name="app_info_min_android">Versiune Android minimă</string>
-    <string name="app_info_target_android">Nivelul API țintă</string>
-    <string name="app_info_updated_on">Ultima actualizare</string>
-    <string name="permissions_requested"><xliff:g id="number_of_permissions">%1$d</xliff:g> permisiuni</string>
+    <plurals name="permissions_requested">
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> permisiuni</item>
+        <item quantity="few"><xliff:g id="number_of_permissions">%1$d</xliff:g> permisiuni</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> permisiuni</item>
+    </plurals>
     <string name="action_install_microG">Instalează pachetul microG</string>
     <string name="onboarding_title_gsf">Compatibilitatea aplicațiilor</string>
     <string name="onboarding_title_gsf_desc">Dependențe lipsă</string>
     <string name="onboarding_gms_agreement">Am citit și sunt de acord cu Termenii și Politica de confidențialitate microG</string>
-    <string name="onboarding_gms_missing">Nu am putut găsi serviciile Google Play pe dispozitiv, mai multe aplicații populare necesită prezența lor ca să funcționeze corect!</string>
     <string name="onboarding_gms_microg">microG este o implementare gratuită și open-source, care oferă funcționalitate similară pentru a rula aplicații dependente de serviciile Google Play pentru dispozitivele Android prin reimplementare.\n\nmicroG permite aplicațiilor să acceseze acele API-uri Google, îmbunătățind compatibilitatea pentru utilizatori, oferind în același timp beneficii de confidențialitate.\n\nmicroG va rula automat în fundal atunci când deschizi aplicații dependente de Serviciile Google Mobile.</string>
     <string name="microg_privacy_policy">Citește Politica de confidențialitate microG</string>
     <string name="microg_license_agreement">Citește Licența și Acordul microG</string>
@@ -441,7 +347,11 @@
     <string name="details_data_safety_shared">Date pe care această aplicație le poate partaja</string>
     <string name="details_data_safety_share_none">Dezvoltatorul spune că această aplicație nu partajează datele utilizatorilor altor companii sau organizații.</string>
     <string name="exodus_tracker_desc">Această versiune a aplicației poate conține mai mulți urmăritori care nu sunt încă prezenți în baza de date a confidențialității Exodus.</string>
-    <string name="exodus_report_trackers"><xliff:g id="number_of_trackers">%1$d</xliff:g> urmăritori cunoscuți găsiți în <xliff:g id="app_version_name">%2$s</xliff:g></string>
+    <plurals name="exodus_report_trackers">
+        <item quantity="one"><xliff:g id="number_of_trackers">%1$d</xliff:g> urmăritori cunoscuți găsiți în <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="few"><xliff:g id="number_of_trackers">%1$d</xliff:g> urmăritori cunoscuți găsiți în <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="number_of_trackers">%1$d</xliff:g> urmăritori cunoscuți găsiți în <xliff:g id="app_version_name">%2$s</xliff:g></item>
+    </plurals>
     <string name="no_description">Fără descriere</string>
     <string name="details_more_info">Mai multe informații</string>
     <string name="details_more_target_api">Obiective</string>
@@ -449,7 +359,6 @@
     <string name="details_more_content_rating">Evaluare conținut</string>
     <string name="select_app_for_details">Selectează o aplicație pentru mai multe detalii</string>
     <string name="action_filter_no_ads">Fără publicitate</string>
-    <string name="action_filter_no_gms">Fără serviciile Play</string>
     <string name="manual_download_version_error">Codul versiunii poate conține doar cifre</string>
     <string name="preparing_to_install">Se pregătește instalarea</string>
     <string name="permission_required">Permisiune necesară</string>
@@ -459,8 +368,6 @@
     <string name="microg_installer_subtitle">Necesită instalarea aplicației companion microG</string>
     <string name="microg_installer_desc">Ajută la ocolirea verificării integrității aplicației (numai instalator)</string>
     <string name="loading">Încărcare în curs</string>
-    <string name="page">Pagina <xliff:g id="number">%1$d</xliff:g></string>
-    <string name="action_skip">Omite</string>
     <string name="force_restart_snack">Repornești pentru a aplica modificările?</string>
     <string name="preparing_to_download">Se pregătește pentru descărcare</string>
     <string name="verifying_downloads">Verificarea descărcărilor</string>
@@ -471,7 +378,6 @@
     <string name="header_blacklist_others">Altele</string>
     <string name="download_failed_storage">Nu este suficient spațiu de stocare pentru a descărca această aplicație</string>
     <string name="installer_fallback_session">Programul de instalare ales nu este disponibil, se utilizează programul de instalare implicit.</string>
-    <string name="title_security">Securitate</string>
     <string name="app_lock_title">Blocare aplicație</string>
     <string name="app_lock_summary">Solicită autentificare biometrică sau deblocarea ecranului pentru a deschide Magazinul Aurora.</string>
     <string name="app_lock_no_credential">Configurează mai întâi o blocare a ecranului (cod PIN, model, parolă sau amprentă) pe dispozitiv.</string>
@@ -487,10 +393,12 @@
     <string name="pref_source_filters_title">Filtrează aplicațiile din alte surse</string>
     <string name="pref_source_filters_desc_all">Omite fiecare aplicație neinstalată de Aurora Store</string>
     <string name="pref_source_filters_desc_none">Nu sunt excluși instalatori</string>
-    <string name="pref_source_filters_desc_count">%1$d instalatori excluși</string>
-    <string name="source_filters_all">Filtrează ceilalți instalatori</string>
+    <plurals name="pref_source_filters_desc_count">
+        <item quantity="one">%1$d instalatori excluși</item>
+        <item quantity="few">%1$d instalatori excluși</item>
+        <item quantity="other">%1$d instalatori excluși</item>
+    </plurals>
     <string name="source_filters_installers_header">Instalatori specifici</string>
-    <string name="source_filters_installers_empty">Nu s-au adăugat încă instalatori</string>
     <string name="source_filters_add">Adaugă instalator</string>
     <string name="source_filters_add_dialog_hint">Introdu numele pachetului</string>
     <string name="source_filters_remove">Elimină instalatorul</string>
@@ -551,7 +459,6 @@
     <string name="installed_filter_installer">Instalat din</string>
     <string name="installed_filter_all">Toate</string>
     <string name="installed_updated_at">Actualizat <xliff:g id="when">%1$s</xliff:g></string>
-    <string name="action_check">Verifică</string>
     <string name="action_buy">Cumpără @ %1$s</string>
     <string name="action_install_all">Instalează tot</string>
     <string name="details_review_comment_hint">Descrie experiența (opțional)</string>
@@ -565,12 +472,14 @@
     <string name="confirm_deeplink_sheet_title">Continui către Aurora Store?</string>
     <string name="confirm_deeplink_sheet_message">O aplicație externă dorește să deschidă Aurora Store</string>
     <string name="confirm_deeplink_sheet_source">Deschis din %1$s</string>
-    <string name="title_install_favourites">Instalezi favorite?</string>
-    <string name="install_favourites_summary">Aceasta va descărca și instala %1$d aplicații.</string>
     <string name="install_favourites_warning">Este posibil să vezi o solicitare de instalare separat pentru fiecare aplicație.</string>
     <string name="pref_ui_dynamic_color">Culori dinamice</string>
     <string name="pref_ui_dynamic_color_desc">Utilizează culorile din imaginea de fundal. Dezactivează paleta de culori Aurora.</string>
-    <string name="toast_fav_install_enqueued">Se instalează %1$d aplicații</string>
+    <plurals name="toast_fav_install_enqueued">
+        <item quantity="one">Se instalează %1$d aplicații</item>
+        <item quantity="few">Se instalează %1$d aplicații</item>
+        <item quantity="other">Se instalează %1$d aplicații</item>
+    </plurals>
     <string name="toast_fav_install_none">Nimic de instalat</string>
     <string name="toast_fav_install_failed">Nu s-au putut prelua detaliile aplicației</string>
     <plurals name="favourites_count">
@@ -611,8 +520,11 @@
     <string name="account_exists">Cont adăugat deja</string>
     <string name="action_update_anyway">Actualizare oricum</string>
     <string name="exodus_report_history">Istoric versiune</string>
-    <string name="exodus_history_version">%1$s (%2$s)</string>
-    <string name="exodus_history_subtitle">%1$s • %2$d urmăritori</string>
+    <plurals name="exodus_history_subtitle">
+        <item quantity="one">%1$s • %2$d urmăritori</item>
+        <item quantity="few">%1$s • %2$d urmăritori</item>
+        <item quantity="other">%1$s • %2$d urmăritori</item>
+    </plurals>
     <string name="exodus_latest">Ultimul</string>
     <string name="pref_updates_warn_trackers">Avertizează cu privire la noile urmăritoare în actualizările aplicațiilor</string>
     <string name="pref_updates_warn_trackers_desc">Afișează un avertisment înainte de actualizare atunci când noua versiune adaugă urmăritoare care nu erau în versiunea instalată</string>
@@ -659,7 +571,6 @@
     <string name="app_links_owned_open">Deschide setările</string>
     <string name="review_developer_reply">Răspunsul dezvoltatorului</string>
     <string name="permission_group_system">Sistemul Android</string>
-    <string name="permission_group_google">Google</string>
     <string name="permission_group_other">Alte</string>
     <string name="toast_beta_failed">Nu s-a putut actualiza înscrierea în programul beta</string>
     <string name="toast_beta_left">Ai părăsit programul beta</string>
@@ -667,7 +578,6 @@
     <string name="toast_spoof_import_invalid">Configurație nevalidă a dispozitivului, câmpuri lipsă sau incorecte</string>
     <string name="toast_spoof_device_invalid">Falsificarea dispozitivului activ este nevalidă; s-a revenit la setările implicite</string>
     <string name="session_rejected">Google Play respinge în mod repetat această sesiune. Dacă folosești un VPN, încearcă un alt server, apoi conectează-te din nou.</string>
-    <string name="pref_ui_appearance">Aspect</string>
     <string name="authentication_required_update_check">Pentru a verifica dacă există actualizări, este necesar să ai un cont Google Play cu care să fii autentificat; sesiunile anonime nu permit încă verificarea în bloc.</string>
     <string name="action_unfavourite">Elimină din favorite</string>
     <plurals name="installed_selected">

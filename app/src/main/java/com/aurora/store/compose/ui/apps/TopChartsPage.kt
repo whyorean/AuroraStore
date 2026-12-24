@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SecondaryScrollableTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
@@ -33,14 +34,20 @@ import com.aurora.gplayapi.model.App
 import com.aurora.gplayapi.model.ContentType
 import com.aurora.gplayapi.model.StreamCluster
 import com.aurora.store.R
+import com.aurora.store.compose.composable.ErrorPlaceholder
 import com.aurora.store.compose.composable.Placeholder
+import com.aurora.store.compose.composable.RetryWhenBackOnline
+import com.aurora.store.compose.composable.ScrollToTopEffect
 import com.aurora.store.compose.composable.ShimmerAppRow
+import com.aurora.store.compose.composable.ShimmerGroup
 import com.aurora.store.compose.composable.app.LargeAppListItem
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.data.model.ViewState
 import com.aurora.store.data.model.ViewState.Loading.getDataAs
+import com.aurora.store.viewmodel.topchart.ChartKey
 import com.aurora.store.viewmodel.topchart.TopChartViewModel
+import com.aurora.store.viewmodel.topchart.stateOf
 
 @Composable
 internal fun TopChartsContent(
@@ -63,12 +70,22 @@ internal fun TopChartsContent(
     val chartType = if (pageType == 1) ContentType.GAME else ContentType.APPLICATION
     var selectedIndex by rememberSaveable { mutableIntStateOf(0) }
     val selectedChart = charts[selectedIndex]
-    val state by viewModel.state.collectAsStateWithLifecycle()
+    val states by viewModel.states.collectAsStateWithLifecycle()
+    val state = states.stateOf(ChartKey(chartType, selectedChart))
     val cluster = state.getDataAs<StreamCluster?>()
     val listState = rememberLazyListState()
 
+    // Only a change of chart resets the scroll, not coming back to the page (the list state is
+    // restored for that)
+    var scrolledForIndex by rememberSaveable { mutableIntStateOf(selectedIndex) }
     LaunchedEffect(selectedIndex) {
-        listState.scrollToItem(0)
+        if (scrolledForIndex != selectedIndex) {
+            listState.scrollToItem(0)
+            scrolledForIndex = selectedIndex
+        }
+        viewModel.getStreamCluster(chartType, selectedChart)
+    }
+    RetryWhenBackOnline(failed = state is ViewState.Error) {
         viewModel.getStreamCluster(chartType, selectedChart)
     }
 
@@ -100,11 +117,14 @@ private fun TopChartsBody(
     ) {
         SecondaryScrollableTabRow(
             selectedTabIndex = selectedIndex,
-            edgePadding = dimensionResource(R.dimen.spacing_small)
+            edgePadding = dimensionResource(R.dimen.spacing_small),
+            divider = {}
         ) {
             chartTitles.forEachIndexed { index, titleRes ->
                 Tab(
                     selected = selectedIndex == index,
+                    selectedContentColor = MaterialTheme.colorScheme.primary,
+                    unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                     onClick = { onTabSelected(index) },
                     text = { Text(stringResource(titleRes)) }
                 )
@@ -112,12 +132,9 @@ private fun TopChartsBody(
         }
 
         when {
-            state is ViewState.Error -> Placeholder(
+            state is ViewState.Error -> ErrorPlaceholder(
                 modifier = Modifier.weight(1f),
-                painter = painterResource(R.drawable.ic_apps),
-                message = stringResource(R.string.no_apps_available),
-                actionLabel = stringResource(R.string.action_retry),
-                onAction = onRetry
+                onRetry = onRetry
             )
 
             cluster != null && cluster.apps.isEmpty() -> Placeholder(
@@ -128,31 +145,40 @@ private fun TopChartsBody(
 
             cluster != null -> {
                 val apps = cluster.apps.distinctBy { it.id }
+                ScrollToTopEffect(listState)
                 LazyColumn(
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxWidth(),
                     state = listState,
                     contentPadding = PaddingValues(
-                        vertical = dimensionResource(R.dimen.spacing_small)
+                        top = dimensionResource(R.dimen.spacing_small),
+                        bottom = dimensionResource(R.dimen.fab_clearance)
                     )
                 ) {
                     items(count = apps.size, key = { apps[it].id }) { index ->
                         LargeAppListItem(
                             app = apps[index],
+                            rank = index + 1,
                             onClick = { onAppClick(apps[index]) }
                         )
                     }
                 }
             }
 
-            else -> LazyColumn(
+            else -> ShimmerGroup(
                 modifier = Modifier
                     .weight(1f)
-                    .fillMaxWidth(),
-                contentPadding = PaddingValues(vertical = dimensionResource(R.dimen.spacing_small))
+                    .fillMaxWidth()
             ) {
-                items(8) { ShimmerAppRow() }
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(
+                        vertical = dimensionResource(R.dimen.spacing_small)
+                    )
+                ) {
+                    items(8) { ShimmerAppRow() }
+                }
             }
         }
     }

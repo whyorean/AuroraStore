@@ -26,6 +26,25 @@ val lastCommitTimestamp = providers.exec {
     commandLine("git", "log", "-1", "--format=%ct")
 }.standardOutput.asText.map { it.trim() }
 
+// signing.properties (git-ignored) at the repository root; without it release and nightly
+// APKs are unsigned. STORE_PASSWORD falls back to KEY_PASSWORD: older files lack it.
+val signingProperties: File = rootProject.file("signing.properties")
+
+fun buildsReleaseApk(task: String): Boolean {
+    val name = task.substringAfterLast(':').lowercase()
+    return "release" in name || "nightly" in name || name in setOf("assemble", "build", "bundle")
+}
+
+val injectedSigning = gradle.startParameter.projectProperties
+    .containsKey("android.injected.signing.store.file")
+
+if (!signingProperties.exists() &&
+    !injectedSigning &&
+    gradle.startParameter.taskNames.any(::buildsReleaseApk)
+) {
+    logger.warn("No ${signingProperties.path}: release and nightly APKs will be unsigned.")
+}
+
 java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(21)
@@ -34,9 +53,6 @@ java {
 
 kotlin {
     compilerOptions {
-        freeCompilerArgs.addAll(
-            "-Xannotation-default-target=param-property"
-        )
         optIn.addAll(
             "androidx.compose.material3.ExperimentalMaterial3Api",
             "androidx.compose.material3.ExperimentalMaterial3ExpressiveApi",
@@ -72,21 +88,30 @@ configure<ApplicationExtension> {
         testInstrumentationRunnerArguments["disableAnalytics"] = "true"
 
         buildConfigField("long", "BUILD_TIMESTAMP", "${lastCommitTimestamp.get()}L")
+        buildConfigField(
+            "com.aurora.gplayapi.web.PlayFormFactor",
+            "PLAY_FORM_FACTOR",
+            "com.aurora.gplayapi.web.PlayFormFactor.PHONE"
+        )
+        buildConfigField("String", "MAIN_ACTIVITY", "\"com.aurora.store.ComposeActivity\"")
 
         missingDimensionStrategy("device", "vanilla")
     }
 
     signingConfigs {
-        if (File("signing.properties").exists()) {
+        if (signingProperties.exists()) {
             create("release") {
                 val properties = Properties().apply {
-                    File("signing.properties").inputStream().use { load(it) }
+                    signingProperties.inputStream().use { load(it) }
                 }
 
-                keyAlias = properties["KEY_ALIAS"] as String
-                keyPassword = properties["KEY_PASSWORD"] as String
-                storeFile = file(properties["STORE_FILE"] as String)
-                storePassword = properties["KEY_PASSWORD"] as String
+                fun required(key: String): String = properties.getProperty(key)
+                    ?: throw GradleException("${signingProperties.path} has no $key")
+
+                keyAlias = required("KEY_ALIAS")
+                keyPassword = required("KEY_PASSWORD")
+                storeFile = file(required("STORE_FILE"))
+                storePassword = properties.getProperty("STORE_PASSWORD") ?: keyPassword
             }
         }
         create("aosp") {
@@ -107,7 +132,7 @@ configure<ApplicationExtension> {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            if (File("signing.properties").exists()) {
+            if (signingProperties.exists()) {
                 signingConfig = signingConfigs.getByName("release")
             }
         }
@@ -145,6 +170,32 @@ configure<ApplicationExtension> {
             versionNameSuffix = "-preload"
             buildConfigField("Boolean", "SHOW_ANONYMOUS_LOGIN", "true")
         }
+
+        create("tv") {
+            dimension = "device"
+            applicationId = "com.aurora.store.tv"
+            versionNameSuffix = "-tv"
+            buildConfigField("Boolean", "SHOW_ANONYMOUS_LOGIN", "true")
+            buildConfigField(
+                "com.aurora.gplayapi.web.PlayFormFactor",
+                "PLAY_FORM_FACTOR",
+                "com.aurora.gplayapi.web.PlayFormFactor.TV"
+            )
+            buildConfigField("String", "MAIN_ACTIVITY", "\"com.aurora.store.tv.MainActivity\"")
+        }
+    }
+
+    sourceSets {
+        getByName("tv") {
+            kotlin.directories += "src/vanilla/java"
+        }
+    }
+
+    packaging {
+        jniLibs {
+            // Already stripped upstream; listed so AGP stops warning that it can't strip it
+            keepDebugSymbols += "**/libandroidx.graphics.path.so"
+        }
     }
 
     buildFeatures {
@@ -155,6 +206,11 @@ configure<ApplicationExtension> {
 
     lint {
         lintConfig = file("lint.xml")
+    }
+
+    testOptions {
+        // Let code under test log through android.util.Log instead of throwing "not mocked"
+        unitTests.isReturnDefaultValues = true
     }
 
     androidResources {
@@ -170,7 +226,9 @@ configure<ApplicationExtension> {
 androidComponents {
     beforeVariants(selector().all()) { variant ->
         val flavour = variant.flavorName
-        if ((flavour == "huawei" || flavour == "preload") && variant.buildType == "nightly") {
+        if ((flavour == "huawei" || flavour == "preload" || flavour == "tv") &&
+            variant.buildType == "nightly"
+        ) {
             variant.enable = false
         }
     }
@@ -250,6 +308,8 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.androidx.junit)
     testImplementation(libs.google.truth)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.sqlite.jdbc)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.google.truth)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -273,6 +333,8 @@ dependencies {
     implementation(libs.process.phoenix)
 
     "huaweiImplementation"(libs.huawei.hms.coreservice)
+    "tvImplementation"(libs.androidx.tv.material)
+    "tvImplementation"(libs.zxing.core)
 
     // LeakCanary
     debugImplementation(libs.squareup.leakcanary.android)

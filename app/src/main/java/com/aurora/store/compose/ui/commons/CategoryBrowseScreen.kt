@@ -10,13 +10,10 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.gplayapi.model.StreamBundle
-import com.aurora.store.R
-import com.aurora.store.compose.composable.Placeholder
+import com.aurora.store.compose.composable.ErrorPlaceholder
 import com.aurora.store.compose.composable.StreamCarousel
 import com.aurora.store.compose.composable.TopAppBar
 import com.aurora.store.compose.navigation.Destination
@@ -40,17 +37,14 @@ fun CategoryBrowseScreen(
         topBar = { TopAppBar(title = title) }
     ) { paddingValues ->
         if (uiState is ViewState.Error) {
-            Placeholder(
+            ErrorPlaceholder(
                 modifier = Modifier.padding(paddingValues),
-                painter = painterResource(R.drawable.ic_refresh),
-                message = stringResource(R.string.error),
-                actionLabel = stringResource(R.string.action_retry),
-                onAction = { viewModel.fetch() }
+                onRetry = { viewModel.fetch() }
             )
         } else {
             val bundle = (uiState as? ViewState.Success<*>)?.data as? StreamBundle
             StreamCarousel(
-                modifier = Modifier.padding(paddingValues),
+                contentPadding = paddingValues,
                 streamBundle = bundle,
                 filterSingleAppClusters = false,
                 onHeaderClick = { cluster ->

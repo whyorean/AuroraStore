@@ -12,11 +12,15 @@ import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.input.clearText
@@ -25,11 +29,9 @@ import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.AppBarWithSearch
 import androidx.compose.material3.ExpandedFullScreenSearchBar
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SearchBarDefaults
-import androidx.compose.material3.SearchBarValue
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberSearchBarState
@@ -39,110 +41,120 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalInputModeManager
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora.Constants
-import com.aurora.extensions.toast
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraAlertDialog
+import com.aurora.store.compose.composable.AuroraTextButton
 import com.aurora.store.compose.composable.BlackListItem
 import com.aurora.store.compose.composable.ContainedLoadingIndicator
+import com.aurora.store.compose.composable.InfoButton
+import com.aurora.store.compose.composable.InfoEntry
 import com.aurora.store.compose.composable.ScrollHint
-import com.aurora.store.compose.composable.TextDividerComposable
+import com.aurora.store.compose.composable.SectionHeader
+import com.aurora.store.compose.composable.SectionHeaderTextButton
+import com.aurora.store.compose.composable.TooltipIconButton
+import com.aurora.store.compose.composable.bottomOnly
+import com.aurora.store.compose.composable.exceptBottom
+import com.aurora.store.compose.composable.searchFieldFocus
+import com.aurora.store.compose.composition.LocalMessenger
+import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.preview.ThemePreviewProvider
 import com.aurora.store.compose.ui.blacklist.menu.BlacklistMenu
 import com.aurora.store.compose.ui.blacklist.menu.MenuItem
 import com.aurora.store.compose.ui.commons.SortFilterSheet
 import com.aurora.store.compose.ui.commons.SortFilterState
 import com.aurora.store.data.model.BlacklistAppItem
+import com.aurora.store.data.model.UpdateSkipReason
 import com.aurora.store.viewmodel.blacklist.BlacklistViewModel
 import java.util.Calendar
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 @Composable
-fun BlacklistScreen(viewModel: BlacklistViewModel = hiltViewModel()) {
-    val context = LocalContext.current
+fun BlacklistScreen(
+    onNavigateTo: (Destination) -> Unit = {},
+    viewModel: BlacklistViewModel = hiltViewModel()
+) {
     val packages by viewModel.filteredPackages.collectAsStateWithLifecycle()
+    val allPackages by viewModel.allPackages.collectAsStateWithLifecycle()
     val state by viewModel.state.collectAsStateWithLifecycle()
     val installers by viewModel.installers.collectAsStateWithLifecycle()
 
     ScreenContent(
         packages = packages,
+        // Installed apps only: the stored list can name apps no longer on the device
+        hiddenCount = allPackages?.count { it.packageName in viewModel.blacklist },
         sortFilterState = state,
         installers = installers,
         isPackageBlacklisted = { pkgName -> pkgName in viewModel.blacklist },
-        onBlacklistImport = { uri ->
-            viewModel.importBlacklist(uri)
-            context.toast(R.string.toast_black_import_success)
-        },
-        onBlacklistExport = { uri ->
-            viewModel.exportBlacklist(uri)
-            context.toast(R.string.toast_black_export_success)
-        },
+        onBlacklistImport = { uri -> viewModel.importBlacklist(uri) },
+        onBlacklistExport = { uri -> viewModel.exportBlacklist(uri) },
         onBlacklist = { packageName -> viewModel.blacklist(packageName) },
         onBlacklistAll = { viewModel.blacklistAll() },
         onWhitelist = { packageName -> viewModel.whitelist(packageName) },
         onWhitelistAll = { viewModel.whitelistAll() },
         onSearch = { query -> viewModel.search(query) },
-        onSortFilterStateChange = viewModel::updateState
+        onSortFilterStateChange = viewModel::updateState,
+        onNavigateTo = onNavigateTo
     )
 }
 
 @Composable
 private fun ScreenContent(
     packages: List<BlacklistAppItem>? = null,
+    hiddenCount: Int? = null,
     sortFilterState: SortFilterState = SortFilterState(),
     installers: Map<String, String> = emptyMap(),
     isPackageBlacklisted: (packageName: String) -> Boolean = { false },
     onBlacklistImport: (uri: Uri) -> Unit = {},
     onBlacklistExport: (uri: Uri) -> Unit = {},
-    onBlacklist: (packageName: String) -> Unit = {},
+    onBlacklist: (packageName: String) -> Boolean = { true },
     onBlacklistAll: () -> Unit = {},
-    onWhitelist: (packageName: String) -> Unit = {},
+    onWhitelist: (packageName: String) -> Boolean = { true },
     onWhitelistAll: () -> Unit = {},
     onSearch: (query: String) -> Unit = {},
-    onSortFilterStateChange: (SortFilterState) -> Unit = {}
+    onSortFilterStateChange: (SortFilterState) -> Unit = {},
+    onNavigateTo: (Destination) -> Unit = {}
 ) {
     val activity = LocalActivity.current as? ComponentActivity
-    val context = LocalContext.current
+    val resources = LocalResources.current
+    val messenger = LocalMessenger.current
+    val undo = stringResource(R.string.action_undo)
     val textFieldState = rememberTextFieldState()
     val searchBarState = rememberSearchBarState()
     val coroutineScope = rememberCoroutineScope()
-    var sheetVisible by remember { mutableStateOf(false) }
+    var sheetVisible by rememberSaveable { mutableStateOf(false) }
+    var pendingBulkAction by remember { mutableStateOf<MenuItem?>(null) }
 
     val docImportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument(),
-        onResult = {
-            if (it != null) {
-                onBlacklistImport(it)
-            } else {
-                context.toast(R.string.toast_black_import_failed)
-            }
-        }
+        onResult = { uri -> uri?.let(onBlacklistImport) }
     )
 
     val docExportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument(Constants.JSON_MIME_TYPE),
-        onResult = {
-            if (it != null) {
-                onBlacklistExport(it)
-            } else {
-                context.toast(R.string.toast_black_export_failed)
-            }
-        }
+        onResult = { uri -> uri?.let(onBlacklistExport) }
     )
 
     LaunchedEffect(key1 = textFieldState) {
@@ -154,9 +166,7 @@ private fun ScreenContent(
     fun SetupMenu() {
         BlacklistMenu { menuItem ->
             when (menuItem) {
-                MenuItem.SELECT_ALL -> onBlacklistAll()
-
-                MenuItem.REMOVE_ALL -> onWhitelistAll()
+                MenuItem.SELECT_ALL, MenuItem.REMOVE_ALL -> pendingBulkAction = menuItem
 
                 MenuItem.IMPORT -> {
                     docImportLauncher.launch(arrayOf(Constants.JSON_MIME_TYPE))
@@ -164,7 +174,7 @@ private fun ScreenContent(
 
                 MenuItem.EXPORT -> {
                     docExportLauncher.launch(
-                        "aurora_store_apps_${Calendar.getInstance().time.time}.json"
+                        "aurora_store_hidden_apps_${Calendar.getInstance().time.time}.json"
                     )
                 }
             }
@@ -182,21 +192,17 @@ private fun ScreenContent(
 
     @Composable
     fun SearchBar() {
+        val inputModeManager = LocalInputModeManager.current
         val inputField = @Composable {
             SearchBarDefaults.InputField(
-                // Only allow focus while expanded. Otherwise the collapsed field
-                // grabs focus whenever it is restored (returning from details,
-                // dismissing the search on Android 8, ...) and the search bar
-                // reopens on its own. Tapping still expands via click detection.
-                modifier = Modifier.focusProperties {
-                    canFocus = searchBarState.targetValue == SearchBarValue.Expanded
-                },
+                // Restored focus mustn't reopen it; Tab and D-pad must still get in
+                modifier = Modifier.searchFieldFocus(searchBarState, inputModeManager),
                 searchBarState = searchBarState,
                 textFieldState = textFieldState,
                 onSearch = { query -> onRequestSearch(query) },
                 placeholder = {
                     Text(
-                        text = stringResource(R.string.search_hint),
+                        text = stringResource(R.string.action_search),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -209,12 +215,11 @@ private fun ScreenContent(
                 },
                 trailingIcon = {
                     if (textFieldState.text.isNotBlank()) {
-                        IconButton(onClick = { textFieldState.clearText() }) {
-                            Icon(
-                                painter = painterResource(R.drawable.ic_cancel),
-                                contentDescription = stringResource(R.string.action_clear)
-                            )
-                        }
+                        TooltipIconButton(
+                            painter = painterResource(R.drawable.ic_close),
+                            label = stringResource(R.string.action_clear),
+                            onClick = { textFieldState.clearText() }
+                        )
                     }
                 }
             )
@@ -224,20 +229,18 @@ private fun ScreenContent(
             state = searchBarState,
             inputField = inputField,
             navigationIcon = {
-                IconButton(onClick = { activity?.onBackPressedDispatcher?.onBackPressed() }) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_arrow_back),
-                        contentDescription = stringResource(R.string.action_back)
-                    )
-                }
+                TooltipIconButton(
+                    painter = painterResource(R.drawable.ic_arrow_back),
+                    label = stringResource(R.string.action_back),
+                    onClick = { activity?.onBackPressedDispatcher?.onBackPressed() }
+                )
             },
             actions = {
-                IconButton(onClick = { sheetVisible = true }) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_tune),
-                        contentDescription = stringResource(R.string.installed_sort_filter)
-                    )
-                }
+                TooltipIconButton(
+                    painter = painterResource(R.drawable.ic_tune),
+                    label = stringResource(R.string.installed_sort_filter),
+                    onClick = { sheetVisible = true }
+                )
                 SetupMenu()
             },
             colors = SearchBarDefaults.appBarWithSearchColors(
@@ -256,12 +259,58 @@ private fun ScreenContent(
                             .fillMaxWidth()
                             .clickable { onRequestSearch(pkg.displayName) }
                             .padding(
-                                horizontal = dimensionResource(R.dimen.spacing_medium),
+                                horizontal = dimensionResource(R.dimen.margin_page),
                                 vertical = dimensionResource(R.dimen.spacing_small)
                             )
                     )
                 }
             }
+        }
+    }
+
+    pendingBulkAction?.let { action ->
+        val shown = packages.orEmpty()
+        val count = when (action) {
+            MenuItem.SELECT_ALL -> shown.count { !isPackageBlacklisted(it.packageName) }
+            else -> shown.count { isPackageBlacklisted(it.packageName) }
+        }
+        if (count == 0) {
+            pendingBulkAction = null
+        } else {
+            val hiding = action == MenuItem.SELECT_ALL
+            BulkActionDialog(
+                confirmLabel = stringResource(
+                    if (hiding) R.string.action_hide else R.string.action_show_again
+                ),
+                message = pluralStringResource(
+                    if (hiding) {
+                        R.plurals.blacklist_confirm_select_all
+                    } else {
+                        R.plurals.blacklist_confirm_remove_all
+                    },
+                    count,
+                    count
+                ),
+                onConfirm = {
+                    pendingBulkAction = null
+                    if (hiding) onBlacklistAll() else onWhitelistAll()
+                },
+                onDismiss = { pendingBulkAction = null }
+            )
+        }
+    }
+
+    fun toggle(pkg: BlacklistAppItem, hide: Boolean) {
+        val done = if (hide) onBlacklist(pkg.packageName) else onWhitelist(pkg.packageName)
+        if (!done) return
+        messenger.show(
+            message = resources.getString(
+                if (hide) R.string.hidden_snackbar else R.string.shown_again_snackbar,
+                pkg.displayName
+            ),
+            actionLabel = undo
+        ) {
+            if (hide) onWhitelist(pkg.packageName) else onBlacklist(pkg.packageName)
         }
     }
 
@@ -272,17 +321,18 @@ private fun ScreenContent(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(paddingValues)
+                .padding(paddingValues.exceptBottom())
         ) {
             if (packages == null) {
                 ContainedLoadingIndicator()
             } else {
-                val (selectedPackages, otherPackages) = packages.partition { pkg ->
-                    isPackageBlacklisted(pkg.packageName) || pkg.isFiltered
-                }
+                val hidden = packages.filter { isPackageBlacklisted(it.packageName) }
+                val (skipped, others) = packages
+                    .filterNot { isPackageBlacklisted(it.packageName) }
+                    .partition { it.skipReason != null }
 
                 @Composable
-                fun BlacklistRow(pkg: BlacklistAppItem) {
+                fun BlacklistRow(pkg: BlacklistAppItem, showReason: Boolean) {
                     val isBlacklisted = isPackageBlacklisted(pkg.packageName)
                     BlackListItem(
                         icon = pkg.icon,
@@ -290,55 +340,75 @@ private fun ScreenContent(
                         packageName = pkg.packageName,
                         versionName = pkg.versionName,
                         versionCode = pkg.versionCode,
-                        isChecked = isBlacklisted || pkg.isFiltered,
-                        isEnabled = !pkg.isFiltered,
-                        onClick = {
-                            if (isBlacklisted) {
-                                onWhitelist(pkg.packageName)
-                            } else {
-                                onBlacklist(pkg.packageName)
-                            }
-                        }
+                        isChecked = isBlacklisted,
+                        note = pkg.skipReason?.takeIf { showReason }?.let { reason ->
+                            skipReasonText(reason, installers[pkg.installer] ?: pkg.installer)
+                        },
+                        onClick = { toggle(pkg, hide = !isBlacklisted) }
                     )
+                }
+
+                fun LazyListScope.section(
+                    key: String,
+                    title: @Composable () -> Unit,
+                    apps: List<BlacklistAppItem>,
+                    showReason: Boolean = false
+                ) {
+                    if (apps.isEmpty()) return
+                    stickyHeader(key = key) {
+                        Surface(modifier = Modifier.fillMaxWidth()) { title() }
+                    }
+                    items(items = apps, key = { it.packageName }) { pkg ->
+                        Box(modifier = Modifier.animateItem()) { BlacklistRow(pkg, showReason) }
+                    }
                 }
 
                 LazyColumn(
                     modifier = Modifier.fillMaxWidth(),
-                    state = listState
+                    state = listState,
+                    contentPadding = paddingValues.bottomOnly()
                 ) {
-                    if (selectedPackages.isNotEmpty()) {
-                        stickyHeader(key = "header_selected") {
-                            Surface(modifier = Modifier.fillMaxWidth()) {
-                                TextDividerComposable(
-                                    title = stringResource(
-                                        R.string.header_blacklist_selected
-                                    )
-                                )
-                            }
-                        }
-                        items(items = selectedPackages, key = { p ->
-                            p.packageName.hashCode()
-                        }) { pkg -> BlacklistRow(pkg) }
-                    }
+                    item(key = "intro") { Intro(hiddenCount) }
 
-                    if (otherPackages.isNotEmpty()) {
-                        stickyHeader(key = "header_others") {
-                            Surface(modifier = Modifier.fillMaxWidth()) {
-                                TextDividerComposable(
-                                    title = stringResource(
-                                        R.string.header_blacklist_others
+                    section(
+                        key = "header_selected",
+                        title = {
+                            SectionHeader(
+                                title = stringResource(R.string.header_blacklist_selected)
+                            )
+                        },
+                        apps = hidden
+                    )
+                    section(
+                        key = "header_skipped",
+                        title = {
+                            SectionHeader(
+                                title = stringResource(R.string.header_hidden_skipped),
+                                trailing = {
+                                    SectionHeaderTextButton(
+                                        text = stringResource(R.string.action_change),
+                                        onClick = { onNavigateTo(Destination.UpdatesPreference) }
                                     )
-                                )
-                            }
-                        }
-                        items(items = otherPackages, key = { p ->
-                            p.packageName.hashCode()
-                        }) { pkg -> BlacklistRow(pkg) }
-                    }
+                                }
+                            )
+                        },
+                        apps = skipped,
+                        showReason = true
+                    )
+                    section(
+                        key = "header_others",
+                        title = {
+                            SectionHeader(
+                                title = stringResource(R.string.header_blacklist_others)
+                            )
+                        },
+                        apps = others
+                    )
                 }
                 ScrollHint(
                     listState = listState,
-                    modifier = Modifier.align(Alignment.BottomCenter)
+                    modifier = Modifier.align(Alignment.BottomCenter),
+                    bottomPadding = paddingValues.calculateBottomPadding()
                 )
             }
         }
@@ -352,6 +422,82 @@ private fun ScreenContent(
             onDismiss = { sheetVisible = false }
         )
     }
+}
+
+@Composable
+private fun Intro(hiddenCount: Int?) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(
+                horizontal = dimensionResource(R.dimen.margin_page),
+                vertical = dimensionResource(R.dimen.spacing_small)
+            ),
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_xsmall))
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = stringResource(R.string.title_blacklist_manager),
+                style = MaterialTheme.typography.headlineSmall,
+                modifier = Modifier
+                    .weight(1f)
+                    .semantics { heading() }
+            )
+            InfoButton(
+                title = stringResource(R.string.title_blacklist_manager),
+                entries = listOf(
+                    InfoEntry(stringResource(R.string.hidden_apps_desc)),
+                    InfoEntry(
+                        title = stringResource(R.string.header_hidden_skipped),
+                        text = stringResource(R.string.header_hidden_skipped_desc)
+                    )
+                )
+            )
+        }
+        if (hiddenCount != null) {
+            Text(
+                text = if (hiddenCount == 0) {
+                    stringResource(R.string.hidden_apps_none)
+                } else {
+                    pluralStringResource(R.plurals.hidden_apps_count, hiddenCount, hiddenCount)
+                },
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+            )
+        }
+    }
+}
+
+@Composable
+private fun skipReasonText(reason: UpdateSkipReason, installer: String?): String = when (reason) {
+    UpdateSkipReason.DISABLED -> stringResource(R.string.hidden_reason_disabled)
+    UpdateSkipReason.NOT_FROM_AURORA -> stringResource(R.string.hidden_reason_not_aurora)
+    UpdateSkipReason.FDROID -> stringResource(R.string.hidden_reason_fdroid)
+    UpdateSkipReason.INSTALLER -> stringResource(R.string.hidden_reason_installer, installer ?: "")
+}
+
+@Composable
+private fun BulkActionDialog(
+    message: String,
+    confirmLabel: String,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    AuroraAlertDialog(
+        text = { Text(text = message) },
+        onDismissRequest = onDismiss,
+        confirmButton = {
+            AuroraTextButton(onClick = onConfirm) {
+                Text(text = confirmLabel)
+            }
+        },
+        dismissButton = {
+            AuroraTextButton(onClick = onDismiss) {
+                Text(text = stringResource(R.string.action_cancel))
+            }
+        }
+    )
 }
 
 @PreviewWrapper(ThemePreviewProvider::class)

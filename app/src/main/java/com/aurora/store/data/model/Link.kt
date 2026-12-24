@@ -10,7 +10,8 @@ data class Link(
     var title: String,
     var subtitle: String,
     var url: String,
-    var icon: Int
+    var icon: Int,
+    var brand: Boolean = false
 ) {
     override fun equals(other: Any?): Boolean = when (other) {
         is Link -> other.id == id

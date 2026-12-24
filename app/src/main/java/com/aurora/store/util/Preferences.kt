@@ -10,10 +10,30 @@ import android.content.SharedPreferences
 import androidx.core.content.edit
 import androidx.fragment.app.Fragment
 import androidx.preference.PreferenceManager
+import com.aurora.Constants
 import com.aurora.extensions.isOneUI
 import com.aurora.store.BuildConfig
+import com.aurora.store.data.security.Secrets
 
 object Preferences {
+
+    /**
+     * Keys whose values are credentials. They are sealed with the device's Keystore on write and
+     * opened on read, so a backup of the preferences file does not carry them in the clear.
+     */
+    private val SECRET_KEYS = setOf(
+        Constants.ACCOUNT_AAS_PLAIN,
+        Constants.ACCOUNT_AUTH_PLAIN,
+        PREFERENCE_AUTH_DATA,
+        PREFERENCE_PROXY_INFO,
+        // The URL as typed, which may carry the proxy's user:password
+        PREFERENCE_PROXY_URL
+    )
+
+    // Defaults of keys read from more than one place: a key that is absent (restore, upgrade)
+    // must behave as every toggle shows it
+    const val DEFAULT_FILTER_FDROID = true
+    const val DEFAULT_FOR_YOU = true
 
     const val PREFERENCE_DEFAULT = "PREFERENCE_DEFAULT"
 
@@ -28,6 +48,7 @@ object Preferences {
     const val PREFERENCE_INSTALLER_ID = "PREFERENCE_INSTALLER_ID"
     const val PREFERENCE_THEME_STYLE = "PREFERENCE_THEME_STYLE"
     const val PREFERENCE_DYNAMIC_COLORS = "PREFERENCE_DYNAMIC_COLORS"
+    const val PREFERENCE_BLACK_THEME = "PREFERENCE_BLACK_THEME"
     const val PREFERENCE_FOR_YOU = "PREFERENCE_FOR_YOU"
     const val PREFERENCE_DEFAULT_SELECTED_TAB = "PREFERENCE_DEFAULT_SELECTED_TAB"
     const val PREFERENCE_INTRO = "PREFERENCE_INTRO"
@@ -37,6 +58,7 @@ object Preferences {
     const val PREFERENCE_FILTER_INSTALLERS = "PREFERENCE_FILTER_INSTALLERS"
     const val PREFERENCE_PLAY_ATTRIBUTED_INSTALLS = "PREFERENCE_PLAY_ATTRIBUTED_INSTALLS"
     const val PREFERENCE_DHIZUKU_ATTRIBUTED_INSTALLS = "PREFERENCE_DHIZUKU_ATTRIBUTED_INSTALLS"
+    const val PREFERENCE_REFUSED_UPDATES = "PREFERENCE_REFUSED_UPDATES"
 
     const val PREFERENCE_AUTO_DELETE = "PREFERENCE_AUTO_DELETE"
 
@@ -58,9 +80,13 @@ object Preferences {
     const val PREFERENCE_UPDATES_EXTENDED = "PREFERENCE_UPDATES_EXTENDED"
     const val PREFERENCE_UPDATES_AUTO = "PREFERENCE_UPDATES_AUTO"
     const val PREFERENCE_UPDATES_LAST_CHECKED = "PREFERENCE_UPDATES_LAST_CHECKED"
+    const val PREFERENCE_UPDATES_LAST_RESULT = "PREFERENCE_UPDATES_LAST_RESULT"
+    const val PREFERENCE_UPDATES_OFF_NOTICE_DISMISSED = "PREFERENCE_UPDATES_OFF_NOTICE_DISMISSED"
     const val PREFERENCE_UPDATES_CHECK_INTERVAL = "PREFERENCE_UPDATES_CHECK_INTERVAL"
     const val PREFERENCE_UPDATES_WARN_TRACKERS = "PREFERENCE_UPDATES_WARN_TRACKERS"
     const val PREFERENCE_UPDATES_WARN_PERMISSIONS = "PREFERENCE_UPDATES_WARN_PERMISSIONS"
+    const val PREFERENCE_UPDATES_SORT_BY = "PREFERENCE_UPDATES_SORT_BY"
+    const val PREFERENCE_UPDATES_SORT_ORDER = "PREFERENCE_UPDATES_SORT_ORDER"
     const val PREFERENCES_UPDATES_RESTRICTIONS = "PREFERENCES_UPDATES_RESTRICTIONS"
     const val PREFERENCES_UPDATES_RESTRICTIONS_METERED = "PREFERENCES_UPDATES_RESTRICTIONS_METERED"
     const val PREFERENCES_UPDATES_RESTRICTIONS_IDLE = "PREFERENCES_UPDATES_RESTRICTIONS_IDLE"
@@ -88,6 +114,8 @@ object Preferences {
 
     const val PREFERENCE_CONFIRM_EXTERNAL_DEEPLINK = "PREFERENCE_CONFIRM_EXTERNAL_DEEPLINK"
 
+    const val PREFERENCE_PRIVACY_REPORTS = "PREFERENCE_PRIVACY_REPORTS"
+
     private var prefs: SharedPreferences? = null
 
     fun getPrefs(context: Context): SharedPreferences = when (BuildConfig.FLAVOR) {
@@ -106,8 +134,24 @@ object Preferences {
         getPrefs(context).edit { remove(key) }
     }
 
+    /** Like [remove] but written to disk before returning, for code that may be killed next. */
+    fun removeNow(context: Context, key: String) {
+        getPrefs(context).edit(commit = true) { remove(key) }
+    }
+
     fun putString(context: Context, key: String, value: String) {
-        getPrefs(context).edit { putString(key, value) }
+        getPrefs(context).edit {
+            putString(
+                key,
+                if (key in
+                    SECRET_KEYS
+                ) {
+                    Secrets.codec.seal(value)
+                } else {
+                    value
+                }
+            )
+        }
     }
 
     fun putStringSet(context: Context, key: String, value: Set<String>) {
@@ -134,8 +178,27 @@ object Preferences {
         getPrefs(context).edit(true) { putBoolean(key, value) }
     }
 
-    fun getString(context: Context, key: String, default: String = ""): String =
-        getPrefs(context).getString(key, default).toString()
+    fun getString(context: Context, key: String, default: String = ""): String {
+        val value = getPrefs(context).getString(key, default).toString()
+        return if (key in SECRET_KEYS) Secrets.codec.open(value) else value
+    }
+
+    fun sealStoredSecrets(context: Context): Boolean {
+        val prefs = getPrefs(context)
+        fun plain() = SECRET_KEYS.mapNotNull { key ->
+            prefs.getString(key, null)
+                ?.takeIf { it.isNotEmpty() && !Secrets.codec.isSealed(it) }
+                ?.let { key to it }
+        }
+
+        val legacy = plain()
+        if (legacy.isNotEmpty()) {
+            prefs.edit(commit = true) {
+                legacy.forEach { (key, value) -> putString(key, Secrets.codec.seal(value)) }
+            }
+        }
+        return plain().isEmpty()
+    }
 
     fun getStringSet(
         context: Context,

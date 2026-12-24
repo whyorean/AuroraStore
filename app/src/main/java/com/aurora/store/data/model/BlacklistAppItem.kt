@@ -14,7 +14,7 @@ data class BlacklistAppItem(
     val versionName: String,
     val versionCode: Long,
     val icon: Bitmap,
-    val isFiltered: Boolean,
+    val skipReason: UpdateSkipReason? = null,
     override val firstInstallTime: Long = 0L,
     override val lastUpdateTime: Long = 0L,
     override val sizeBytes: Long = 0L,
@@ -22,4 +22,14 @@ data class BlacklistAppItem(
     override val installer: String? = null
 ) : InstalledAppMeta {
     override val label: String get() = displayName
+}
+
+enum class UpdateSkipReason {
+    DISABLED,
+
+    NOT_FROM_AURORA,
+
+    FDROID,
+
+    INSTALLER
 }

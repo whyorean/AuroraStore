@@ -15,14 +15,18 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.fromHtml
 import androidx.compose.ui.text.style.TextOverflow
@@ -41,6 +45,7 @@ import com.aurora.store.compose.preview.ThemePreviewProvider
  * @param description Information to show
  * @param painter Optional painter to draw the icon
  * @param titleColor Optional color for the title
+ * @param onClickLabel What tapping does, for TalkBack ("Copy", "Open in browser")
  * @param onClick Callback when this composable is clicked
  */
 @Composable
@@ -50,19 +55,35 @@ fun Info(
     description: AnnotatedString? = null,
     painter: Painter? = null,
     titleColor: Color = Color.Unspecified,
-    titleMaxLines: Int = 1,
+    descriptionColor: Color = Color.Unspecified,
+    titleMaxLines: Int = 2,
     trailing: (@Composable () -> Unit)? = null,
+    onClickLabel: String? = null,
     onClick: (() -> Unit)? = null
 ) {
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clickable(onClick = { if (onClick != null) onClick() }, enabled = onClick != null)
+            .then(
+                // A disabled clickable would announce the row as "disabled": static rows are
+                // only grouped, so the title and value read together
+                if (onClick != null) {
+                    Modifier
+                        .minimumInteractiveComponentSize()
+                        .clickable(
+                            onClickLabel = onClickLabel,
+                            role = Role.Button,
+                            onClick = onClick
+                        )
+                } else {
+                    Modifier.semantics(mergeDescendants = true) {}
+                }
+            )
             .padding(
-                horizontal = dimensionResource(R.dimen.spacing_medium),
+                horizontal = dimensionResource(R.dimen.margin_page),
                 vertical = dimensionResource(R.dimen.spacing_xsmall)
             ),
-        horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small)),
+        horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_large)),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (painter != null) Icon(painter = painter, contentDescription = null)
@@ -78,7 +99,9 @@ fun Info(
                 Text(
                     text = description,
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = descriptionColor.takeOrElse {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    }
                 )
             }
         }

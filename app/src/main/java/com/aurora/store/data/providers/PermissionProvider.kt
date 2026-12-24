@@ -18,7 +18,6 @@ import androidx.activity.result.ActivityResultCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.net.toUri
 import androidx.fragment.app.Fragment
-import com.aurora.extensions.TAG
 import com.aurora.extensions.canWriteObbs
 import com.aurora.extensions.checkManifestPermission
 import com.aurora.extensions.isDomainVerified
@@ -33,6 +32,9 @@ import com.aurora.store.R
 import com.aurora.store.data.model.Permission
 import com.aurora.store.data.model.PermissionType
 import com.aurora.store.util.PackageUtil
+import com.aurora.store.util.TvSupport
+
+private const val TAG = "PermissionProvider"
 
 class PermissionProvider(private val fragment: Fragment) :
     ActivityResultCallback<ActivityResult> {
@@ -138,7 +140,7 @@ class PermissionProvider(private val fragment: Fragment) :
                 )
             }
 
-            return permissions
+            return permissions.filter { it.type in TvSupport.permissionTypes() }
         }
     }
 

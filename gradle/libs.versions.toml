@@ -15,6 +15,10 @@ biometric = "1.1.0"
 browser = "1.10.0"
 coil = "3.6.3"
 composeBom = "2026.06.01"
+# 1.5.0-alpha24 is the last material3 1.5 build that allows minSdk 23: the
+# stable 1.5.0 (like Compose 1.13) needs minSdk 24. The app uses 1.5 APIs
+# (MaterialExpressiveTheme, ContainedLoadingIndicator, AppBarWithSearch), so
+# moving to a stable release means dropping Android 6 first.
 composeMaterial = "1.5.0-alpha24"
 core = "1.19.1"
 espresso = "3.7.0"
@@ -22,6 +26,7 @@ gplayapi = "4.0.1"
 hilt = "2.60.1"
 junit = "4.13.2"
 kotlin = "2.4.21"
+kotlinx-coroutines = "1.11.0"
 ksp = "2.3.9"
 ktlint = "14.2.0"
 leakcanary = "2.14"
@@ -41,7 +46,10 @@ dhizuku = "2.7.0"
 hiddenapibypass = "6.2"
 shizuku = "13.1.5"
 truth = "1.4.5"
+sqlite-jdbc = "3.41.2.2"
+tv-material = "1.0.1"
 work = "2.11.2"
+zxing = "3.5.4"
 
 [libraries]
 androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activity" }
@@ -56,6 +64,7 @@ androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "core" }
 androidx-espresso-core = { module = "androidx.test.espresso:espresso-core", version.ref = "espresso" }
 androidx-hilt-viewmodel = { module = "androidx.hilt:hilt-lifecycle-viewmodel-compose", version.ref = "androidx-hilt" }
 androidx-junit = { module = "androidx.test.ext:junit-ktx", version.ref = "androidx-junit" }
+sqlite-jdbc = { module = "org.xerial:sqlite-jdbc", version.ref = "sqlite-jdbc" }
 androidx-lifecycle-navigation3 = { module = "androidx.lifecycle:lifecycle-viewmodel-navigation3", version.ref = "lifecycle" }
 androidx-lifecycle-viewmodel-ktx = { module = "androidx.lifecycle:lifecycle-viewmodel-ktx", version.ref = "lifecycle" }
 androidx-material3 = { group = "androidx.compose.material3", name = "material3", version.ref = "composeMaterial" }
@@ -68,6 +77,7 @@ androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref =
 androidx-room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
 androidx-room-paging = { module = "androidx.room:room-paging", version.ref = "room" }
 androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
+androidx-tv-material = { module = "androidx.tv:tv-material", version.ref = "tv-material" }
 androidx-ui = { group = "androidx.compose.ui", name = "ui" }
 androidx-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
 androidx-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
@@ -90,6 +100,7 @@ hilt-androidx-compiler = { module = "androidx.hilt:hilt-compiler", version.ref =
 hilt-androidx-work = { module = "androidx.hilt:hilt-work", version.ref = "androidx-hilt" }
 huawei-hms-coreservice = { module = "com.huawei.hms:ag-coreservice", version.ref = "agCoreservice" }
 junit = { module = "junit:junit", version.ref = "junit" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test-jvm", version.ref = "kotlinx-coroutines" }
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
 process-phoenix = { module = "com.jakewharton:process-phoenix", version.ref = "processPhoenix" }
 rikka-shizuku-api = { module = "dev.rikka.shizuku:api", version.ref = "shizuku" }
@@ -98,6 +109,7 @@ iamr0s-dhizuku-api = { module = "io.github.iamr0s:Dhizuku-API", version.ref = "d
 lsposed-hiddenapibypass = { module = "org.lsposed.hiddenapibypass:hiddenapibypass", version.ref = "hiddenapibypass" }
 squareup-leakcanary-android = { module = "com.squareup.leakcanary:leakcanary-android", version.ref = "leakcanary" }
 squareup-okhttp = { module = "com.squareup.okhttp3:okhttp", version.ref = "okhttp" }
+zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "androidGradlePlugin" }

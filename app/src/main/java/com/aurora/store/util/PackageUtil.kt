@@ -8,6 +8,7 @@ package com.aurora.store.util
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.content.pm.PackageManager.PackageInfoFlags
@@ -25,6 +26,7 @@ import androidx.core.content.pm.PackageInfoCompat
 import androidx.core.graphics.drawable.toBitmap
 import androidx.core.net.toUri
 import com.aurora.Constants.FLAVOUR_PRELOAD
+import com.aurora.Constants.FLAVOUR_TV
 import com.aurora.Constants.FLAVOUR_VANILLA
 import com.aurora.Constants.PACKAGE_NAME_APP_GALLERY
 import com.aurora.Constants.PACKAGE_NAME_GMS
@@ -192,7 +194,8 @@ object PackageUtil {
      */
     fun isSelfUpdateSupported(context: Context): Boolean {
         val flavorEligible = BuildConfig.FLAVOR == FLAVOUR_VANILLA ||
-            BuildConfig.FLAVOR == FLAVOUR_PRELOAD
+            BuildConfig.FLAVOR == FLAVOUR_PRELOAD ||
+            BuildConfig.FLAVOR == FLAVOUR_TV
         return flavorEligible &&
             BuildType.CURRENT != BuildType.DEBUG &&
             !CertUtil.isFDroidApp(context, BuildConfig.APPLICATION_ID)
@@ -206,6 +209,15 @@ object PackageUtil {
      */
     fun isMicroGBundleInstalled(context: Context): Boolean =
         hasSupportedMicroGVariant(context) && isInstalled(context, PACKAGE_NAME_PLAY_STORE)
+
+    /** False for a missing app and for a system app without updates, which can't be removed. */
+    fun canUninstall(context: Context, packageName: String): Boolean = try {
+        val flags = context.packageManager.getApplicationInfo(packageName, 0).flags
+        flags and ApplicationInfo.FLAG_SYSTEM == 0 ||
+            flags and ApplicationInfo.FLAG_UPDATED_SYSTEM_APP != 0
+    } catch (_: PackageManager.NameNotFoundException) {
+        false
+    }
 
     fun getInstalledVersionName(context: Context, packageName: String): String = try {
         getPackageInfo(context, packageName).versionName ?: ""

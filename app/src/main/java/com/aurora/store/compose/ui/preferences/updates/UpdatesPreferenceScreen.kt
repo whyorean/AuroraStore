@@ -6,38 +6,36 @@
 package com.aurora.store.compose.ui.preferences.updates
 
 import android.Manifest
+import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -50,10 +48,18 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.aurora.extensions.isIgnoringBatteryOptimizations
 import com.aurora.extensions.isTAndAbove
 import com.aurora.store.R
+import com.aurora.store.compose.composable.AuroraAlertDialog
+import com.aurora.store.compose.composable.AuroraTextButton
+import com.aurora.store.compose.composable.CheckboxRow
+import com.aurora.store.compose.composable.PreferenceHeader
+import com.aurora.store.compose.composable.SwitchListItem
 import com.aurora.store.compose.composable.TopAppBar
+import com.aurora.store.compose.composition.LocalMessenger
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.compose.preview.ThemePreviewProvider
-import com.aurora.store.compose.ui.preferences.network.SingleChoiceDialog
+import com.aurora.store.compose.ui.preferences.SingleChoiceDialog
+import com.aurora.store.compose.ui.preferences.openAppNotificationSettings
+import com.aurora.store.data.installer.AppInstaller
 import com.aurora.store.data.model.UpdateMode
 import com.aurora.store.util.PackageUtil
 import com.aurora.store.util.Preferences
@@ -69,6 +75,7 @@ import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_CHECK_INTERVAL
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_EXTENDED
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_WARN_PERMISSIONS
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_WARN_TRACKERS
+import com.aurora.store.util.TvSupport
 import com.aurora.store.util.save
 import com.aurora.store.viewmodel.all.UpdatesViewModel
 import kotlin.math.abs
@@ -99,6 +106,7 @@ private fun ScreenContent(
 ) {
     val context = LocalContext.current
     val autoEntries = stringArrayResource(R.array.pref_updates_auto)
+    val autoDescriptions = stringArrayResource(R.array.pref_updates_auto_desc)
 
     var autoMode by remember {
         mutableIntStateOf(Preferences.getInteger(context, PREFERENCE_UPDATES_AUTO, 2))
@@ -109,9 +117,6 @@ private fun ScreenContent(
         mutableIntStateOf(Preferences.getInteger(context, PREFERENCE_UPDATES_CHECK_INTERVAL, 3))
     }
     val frequencyEntries = stringArrayResource(R.array.pref_updates_check_frequency_options)
-    var filterFDroid by remember {
-        mutableStateOf(Preferences.getBoolean(context, PREFERENCE_FILTER_FDROID, true))
-    }
     var updatesExtended by remember {
         mutableStateOf(Preferences.getBoolean(context, PREFERENCE_UPDATES_EXTENDED))
     }
@@ -144,9 +149,33 @@ private fun ScreenContent(
     val installerCount = remember(refreshKey) {
         Preferences.getStringSet(context, PREFERENCE_FILTER_INSTALLERS).size
     }
-    var showAutoDialog by remember { mutableStateOf(false) }
-    var showFrequencyDialog by remember { mutableStateOf(false) }
-    var showRestrictionsDialog by remember { mutableStateOf(false) }
+    val filterFDroid = remember(refreshKey) {
+        Preferences.getBoolean(context, PREFERENCE_FILTER_FDROID, Preferences.DEFAULT_FILTER_FDROID)
+    }
+    var showAutoDialog by rememberSaveable { mutableStateOf(false) }
+    var showFrequencyDialog by rememberSaveable { mutableStateOf(false) }
+    var showRestrictionsDialog by rememberSaveable { mutableStateOf(false) }
+    val restrictions = remember(showRestrictionsDialog) { restrictionsSummary(context) }
+
+    val installLimit = remember(autoMode, refreshKey) {
+        autoInstallLimit(
+            mode = UpdateMode.entries.getOrElse(autoMode) { UpdateMode.DISABLED },
+            ignoringBatteryOptimizations = context.isIgnoringBatteryOptimizations(),
+            installer = AppInstaller.getCurrentInstaller(context),
+            sdk = Build.VERSION.SDK_INT
+        )
+    }
+
+    val messenger = LocalMessenger.current
+    val notificationsDenied = stringResource(R.string.pref_updates_notifications_denied)
+    val backgroundDenied = stringResource(R.string.pref_updates_background_denied)
+    val settingsLabel = stringResource(R.string.title_settings)
+    val checkingLabel = stringResource(R.string.checking_updates)
+
+    fun checkUpdatesNow() {
+        onCheckUpdatesNow()
+        messenger.show(checkingLabel)
+    }
 
     val notifPermissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -157,6 +186,12 @@ private fun ScreenContent(
             onScheduleAutomatedCheck()
         } else {
             autoMode = Preferences.getInteger(context, PREFERENCE_UPDATES_AUTO, 2)
+            // Once denied for good Android does not ask again: Settings is the only way back
+            messenger.show(
+                message = notificationsDenied,
+                actionLabel = settingsLabel,
+                onAction = { openAppNotificationSettings(context) }
+            )
         }
     }
 
@@ -169,6 +204,8 @@ private fun ScreenContent(
             onScheduleAutomatedCheck()
         } else {
             autoMode = Preferences.getInteger(context, PREFERENCE_UPDATES_AUTO, 2)
+            refreshKey++
+            messenger.show(backgroundDenied)
         }
     }
 
@@ -176,6 +213,7 @@ private fun ScreenContent(
         SingleChoiceDialog(
             title = stringResource(R.string.pref_updates_auto),
             options = autoEntries.toList(),
+            descriptions = autoDescriptions.toList(),
             selected = autoMode,
             onSelect = { index ->
                 showAutoDialog = false
@@ -203,12 +241,7 @@ private fun ScreenContent(
                             autoMode = 2
                             onScheduleAutomatedCheck()
                         } else {
-                            batteryOptLauncher.launch(
-                                Intent(
-                                    Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
-                                    "package:${context.packageName}".toUri()
-                                )
-                            )
+                            batteryOptLauncher.launch(batteryExemptionRequest(context))
                         }
                     }
                     else -> {}
@@ -249,22 +282,55 @@ private fun ScreenContent(
         }
     ) { paddingValues ->
         LazyColumn(
-            modifier = Modifier
-                .padding(paddingValues)
-                .fillMaxSize()
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = paddingValues
         ) {
             item {
                 ListItem(
                     modifier = Modifier.clickable { showAutoDialog = true },
-                    headlineContent = { Text(stringResource(R.string.pref_updates_auto)) },
+                    content = { Text(stringResource(R.string.pref_updates_auto)) },
                     supportingContent = { Text(autoEntries.getOrElse(autoMode) { "" }) }
                 )
+            }
+            installLimit?.let { limit ->
+                item {
+                    ListItem(
+                        modifier = if (limit == AutoInstallLimit.BATTERY_OPTIMISED) {
+                            Modifier.clickable {
+                                batteryOptLauncher.launch(batteryExemptionRequest(context))
+                            }
+                        } else {
+                            Modifier
+                        },
+                        leadingContent = {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_disclaimer),
+                                contentDescription = null
+                            )
+                        },
+                        content = {
+                            Text(
+                                text = stringResource(
+                                    when (limit) {
+                                        AutoInstallLimit.BATTERY_OPTIMISED ->
+                                            R.string.pref_updates_limit_battery
+                                        AutoInstallLimit.NEEDS_CONFIRMATION ->
+                                            R.string.pref_updates_limit_installer
+                                        AutoInstallLimit.OWNED_APPS_ONLY ->
+                                            R.string.pref_updates_limit_owned
+                                    }
+                                ),
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+                        }
+                    )
+                }
             }
             if (autoEnabled) {
                 item {
                     ListItem(
                         modifier = Modifier.clickable { showFrequencyDialog = true },
-                        headlineContent = {
+                        content = {
                             Text(stringResource(R.string.pref_updates_check_frequency))
                         },
                         supportingContent = {
@@ -275,127 +341,73 @@ private fun ScreenContent(
                 item {
                     ListItem(
                         modifier = Modifier.clickable { showRestrictionsDialog = true },
-                        headlineContent = {
+                        content = {
                             Text(stringResource(R.string.pref_updates_restrictions_title))
                         },
                         supportingContent = {
-                            Text(stringResource(R.string.pref_updates_restrictions_desc))
+                            val none = stringResource(R.string.pref_updates_restrictions_none)
+                            Text(
+                                restrictions.map { stringResource(it) }
+                                    .ifEmpty { listOf(none) }
+                                    .joinToString(" • ")
+                            )
                         }
                     )
                 }
             }
-            item { HorizontalDivider() }
-            item {
-                ListItem(headlineContent = {
-                    Text(stringResource(R.string.pref_updates_app_source))
-                })
-            }
+            item { PreferenceHeader(title = stringResource(R.string.pref_group_which_apps)) }
             item {
                 ListItem(
                     modifier = Modifier.clickable {
                         onNavigateTo(Destination.SourceFilters)
                     },
-                    headlineContent = {
+                    content = {
                         Text(stringResource(R.string.pref_source_filters_title))
                     },
                     supportingContent = {
-                        Text(sourceFiltersSummary(filterAuroraOnly, installerCount))
-                    }
-                )
-            }
-            item { HorizontalDivider() }
-            item {
-                ListItem(headlineContent = { Text(stringResource(R.string.pref_common_advanced)) })
-            }
-            item {
-                ListItem(
-                    modifier = Modifier.clickable {
-                        filterFDroid = !filterFDroid
-                        context.save(PREFERENCE_FILTER_FDROID, filterFDroid)
-                        onCheckUpdatesNow()
-                    },
-                    headlineContent = { Text(stringResource(R.string.pref_filter_fdroid_title)) },
-                    supportingContent = {
-                        Text(stringResource(R.string.pref_filter_fdroid_summary))
-                    },
-                    trailingContent = {
-                        Switch(
-                            checked = filterFDroid,
-                            onCheckedChange = { checked ->
-                                filterFDroid = checked
-                                context.save(PREFERENCE_FILTER_FDROID, checked)
-                                onCheckUpdatesNow()
-                            }
-                        )
+                        Text(sourceFiltersSummary(filterAuroraOnly, filterFDroid, installerCount))
                     }
                 )
             }
             item {
                 ListItem(
-                    modifier = Modifier.clickable {
-                        updatesExtended = !updatesExtended
-                        context.save(PREFERENCE_UPDATES_EXTENDED, updatesExtended)
-                        onCheckUpdatesNow()
-                    },
-                    headlineContent = { Text(stringResource(R.string.pref_updates_incompatible)) },
-                    supportingContent = {
-                        Text(stringResource(R.string.pref_updates_incompatible_desc))
-                    },
-                    trailingContent = {
-                        Switch(
-                            checked = updatesExtended,
-                            onCheckedChange = { checked ->
-                                updatesExtended = checked
-                                context.save(PREFERENCE_UPDATES_EXTENDED, checked)
-                                onCheckUpdatesNow()
-                            }
-                        )
+                    modifier = Modifier.clickable { onNavigateTo(Destination.Blacklist) },
+                    content = { Text(stringResource(R.string.title_blacklist_manager)) }
+                )
+            }
+            item { PreferenceHeader(title = stringResource(R.string.pref_group_before_updating)) }
+            item {
+                SwitchListItem(
+                    title = stringResource(R.string.pref_updates_warn_trackers),
+                    summary = stringResource(R.string.pref_updates_warn_trackers_desc),
+                    checked = warnTrackers,
+                    onCheckedChange = { checked ->
+                        warnTrackers = checked
+                        context.save(PREFERENCE_UPDATES_WARN_TRACKERS, checked)
                     }
                 )
             }
             item {
-                ListItem(
-                    modifier = Modifier.clickable {
-                        warnTrackers = !warnTrackers
-                        context.save(PREFERENCE_UPDATES_WARN_TRACKERS, warnTrackers)
-                    },
-                    headlineContent = {
-                        Text(stringResource(R.string.pref_updates_warn_trackers))
-                    },
-                    supportingContent = {
-                        Text(stringResource(R.string.pref_updates_warn_trackers_desc))
-                    },
-                    trailingContent = {
-                        Switch(
-                            checked = warnTrackers,
-                            onCheckedChange = { checked ->
-                                warnTrackers = checked
-                                context.save(PREFERENCE_UPDATES_WARN_TRACKERS, checked)
-                            }
-                        )
+                SwitchListItem(
+                    title = stringResource(R.string.pref_updates_warn_permissions),
+                    summary = stringResource(R.string.pref_updates_warn_permissions_desc),
+                    checked = warnPermissions,
+                    onCheckedChange = { checked ->
+                        warnPermissions = checked
+                        context.save(PREFERENCE_UPDATES_WARN_PERMISSIONS, checked)
                     }
                 )
             }
+            item { PreferenceHeader(title = stringResource(R.string.title_more)) }
             item {
-                ListItem(
-                    modifier = Modifier.clickable {
-                        warnPermissions = !warnPermissions
-                        context.save(PREFERENCE_UPDATES_WARN_PERMISSIONS, warnPermissions)
-                    },
-                    headlineContent = {
-                        Text(stringResource(R.string.pref_updates_warn_permissions))
-                    },
-                    supportingContent = {
-                        Text(stringResource(R.string.pref_updates_warn_permissions_desc))
-                    },
-                    trailingContent = {
-                        Switch(
-                            checked = warnPermissions,
-                            onCheckedChange = { checked ->
-                                warnPermissions = checked
-                                context.save(PREFERENCE_UPDATES_WARN_PERMISSIONS, checked)
-                            }
-                        )
+                SwitchListItem(
+                    title = stringResource(R.string.pref_updates_incompatible),
+                    summary = stringResource(R.string.pref_updates_incompatible_desc),
+                    checked = updatesExtended,
+                    onCheckedChange = { checked ->
+                        updatesExtended = checked
+                        context.save(PREFERENCE_UPDATES_EXTENDED, checked)
+                        checkUpdatesNow()
                     }
                 )
             }
@@ -404,22 +416,13 @@ private fun ScreenContent(
                     fun onSelfUpdateChanged(enabled: Boolean) {
                         selfUpdateEnabled = enabled
                         context.save(PREFERENCE_SELF_UPDATE_ENABLED, enabled)
-                        if (enabled) onCheckUpdatesNow() else onDeleteSelfUpdate()
+                        if (enabled) checkUpdatesNow() else onDeleteSelfUpdate()
                     }
-                    ListItem(
-                        modifier = Modifier.clickable {
-                            onSelfUpdateChanged(!selfUpdateEnabled)
-                        },
-                        headlineContent = { Text(stringResource(R.string.pref_self_update)) },
-                        supportingContent = {
-                            Text(stringResource(R.string.pref_self_update_desc))
-                        },
-                        trailingContent = {
-                            Switch(
-                                checked = selfUpdateEnabled,
-                                onCheckedChange = ::onSelfUpdateChanged
-                            )
-                        }
+                    SwitchListItem(
+                        title = stringResource(R.string.pref_self_update),
+                        summary = stringResource(R.string.pref_self_update_desc),
+                        checked = selfUpdateEnabled,
+                        onCheckedChange = ::onSelfUpdateChanged
                     )
                 }
             }
@@ -444,104 +447,73 @@ private fun UpdatesRestrictionsDialog(onUpdateAutomatedCheck: () -> Unit, onDism
         )
     }
 
-    DisposableEffect(Unit) {
-        onDispose { onUpdateAutomatedCheck() }
+    // Each change applies at once, not when the dialog leaves composition: that also
+    // happens on every rotation
+    fun save(key: String, value: Boolean) {
+        Preferences.putBoolean(context, key, value)
+        onUpdateAutomatedCheck()
     }
 
-    AlertDialog(
+    AuroraAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.pref_updates_restrictions_title)) },
         text = {
             Column {
                 Text(stringResource(R.string.pref_updates_restrictions_desc))
                 Spacer(Modifier.height(dimensionResource(R.dimen.spacing_small)))
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable {
-                            metered = !metered
-                            Preferences.putBoolean(
-                                context,
-                                PREFERENCES_UPDATES_RESTRICTIONS_METERED,
-                                metered
-                            )
-                        },
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Checkbox(
-                        checked = metered,
-                        onCheckedChange = { checked ->
-                            metered = checked
-                            Preferences.putBoolean(
-                                context,
-                                PREFERENCES_UPDATES_RESTRICTIONS_METERED,
-                                checked
-                            )
-                        }
-                    )
-                    Text(stringResource(R.string.pref_updates_restrictions_metered))
-                }
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable {
-                            idle = !idle
-                            Preferences.putBoolean(
-                                context,
-                                PREFERENCES_UPDATES_RESTRICTIONS_IDLE,
-                                idle
-                            )
-                        },
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Checkbox(
-                        checked = idle,
-                        onCheckedChange = { checked ->
-                            idle = checked
-                            Preferences.putBoolean(
-                                context,
-                                PREFERENCES_UPDATES_RESTRICTIONS_IDLE,
-                                checked
-                            )
-                        }
-                    )
-                    Text(stringResource(R.string.pref_updates_restrictions_idle))
-                }
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable {
-                            battery = !battery
-                            Preferences.putBoolean(
-                                context,
-                                PREFERENCES_UPDATES_RESTRICTIONS_BATTERY,
-                                battery
-                            )
-                        },
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Checkbox(
+                CheckboxRow(
+                    label = stringResource(R.string.pref_updates_restrictions_metered),
+                    checked = metered,
+                    onCheckedChange = { checked ->
+                        metered = checked
+                        save(PREFERENCES_UPDATES_RESTRICTIONS_METERED, checked)
+                    }
+                )
+                CheckboxRow(
+                    label = stringResource(R.string.pref_updates_restrictions_idle),
+                    checked = idle,
+                    onCheckedChange = { checked ->
+                        idle = checked
+                        save(PREFERENCES_UPDATES_RESTRICTIONS_IDLE, checked)
+                    }
+                )
+                if (PREFERENCES_UPDATES_RESTRICTIONS_BATTERY in TvSupport.updateRestrictions()) {
+                    CheckboxRow(
+                        label = stringResource(R.string.pref_updates_restrictions_battery),
                         checked = battery,
                         onCheckedChange = { checked ->
                             battery = checked
-                            Preferences.putBoolean(
-                                context,
-                                PREFERENCES_UPDATES_RESTRICTIONS_BATTERY,
-                                checked
-                            )
+                            save(PREFERENCES_UPDATES_RESTRICTIONS_BATTERY, checked)
                         }
                     )
-                    Text(stringResource(R.string.pref_updates_restrictions_battery))
                 }
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(android.R.string.ok))
+            AuroraTextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.action_done))
             }
         }
     )
 }
+
+private fun restrictionsSummary(context: Context): List<Int> = listOfNotNull(
+    R.string.pref_updates_restrictions_metered_short.takeIf {
+        Preferences.getBoolean(context, PREFERENCES_UPDATES_RESTRICTIONS_METERED, true)
+    },
+    R.string.pref_updates_restrictions_idle_short.takeIf {
+        Preferences.getBoolean(context, PREFERENCES_UPDATES_RESTRICTIONS_IDLE, true)
+    },
+    R.string.pref_updates_restrictions_battery_short.takeIf {
+        PREFERENCES_UPDATES_RESTRICTIONS_BATTERY in TvSupport.updateRestrictions() &&
+            Preferences.getBoolean(context, PREFERENCES_UPDATES_RESTRICTIONS_BATTERY, true)
+    }
+)
+
+private fun batteryExemptionRequest(context: Context): Intent = Intent(
+    Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+    "package:${context.packageName}".toUri()
+)
 
 /**
  * Discrete preset intervals (in hours) shown in the frequency chooser. Order matches
@@ -552,20 +524,27 @@ private fun UpdatesRestrictionsDialog(onUpdateAutomatedCheck: () -> Unit, onDism
  * match a preset are mapped to the nearest one for display via [selectedFrequencyIndex],
  * but the stored value is left untouched until the user actively picks a new option.
  */
-private val UPDATE_INTERVAL_HOURS = intArrayOf(3, 6, 12, 24, 72, 168, 360)
+internal val UPDATE_INTERVAL_HOURS = intArrayOf(3, 6, 12, 24, 72, 168, 360)
 
-private fun selectedFrequencyIndex(storedHours: Int): Int {
+internal fun selectedFrequencyIndex(storedHours: Int): Int {
     val exact = UPDATE_INTERVAL_HOURS.indexOf(storedHours)
     if (exact >= 0) return exact
     return UPDATE_INTERVAL_HOURS.indices.minBy { abs(UPDATE_INTERVAL_HOURS[it] - storedHours) }
 }
 
 @Composable
-private fun sourceFiltersSummary(allEnabled: Boolean, count: Int): String = when {
-    allEnabled -> stringResource(R.string.pref_source_filters_desc_all)
-    count == 0 -> stringResource(R.string.pref_source_filters_desc_none)
-    else -> stringResource(R.string.pref_source_filters_desc_count, count)
-}
+private fun sourceFiltersSummary(auroraOnly: Boolean, skipFDroid: Boolean, count: Int): String =
+    when {
+        auroraOnly -> stringResource(R.string.pref_source_filters_desc_all)
+        skipFDroid && count > 0 -> pluralStringResource(
+            R.plurals.pref_source_filters_desc_fdroid_count,
+            count,
+            count
+        )
+        skipFDroid -> stringResource(R.string.pref_source_filters_desc_fdroid)
+        count > 0 -> pluralStringResource(R.plurals.pref_source_filters_desc_count, count, count)
+        else -> stringResource(R.string.pref_source_filters_desc_none)
+    }
 
 @PreviewWrapper(ThemePreviewProvider::class)
 @Preview

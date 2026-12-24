@@ -7,6 +7,7 @@
 package com.aurora.store.compose.ui.details.composable
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,18 +18,26 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredHeight
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.WindowAdaptiveInfo
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
@@ -43,8 +52,11 @@ import com.aurora.store.R
 import com.aurora.store.compose.composable.SectionHeader
 import com.aurora.store.compose.composable.details.RatingListItem
 import com.aurora.store.compose.composable.details.ReviewListItem
+import com.aurora.store.compose.composable.fontScaled
 import com.aurora.store.compose.preview.AppPreviewProvider
 import com.aurora.store.compose.preview.ThemePreviewProvider
+import java.text.NumberFormat
+import kotlinx.coroutines.launch
 
 /**
  * Composable to display reviews of the app, supposed to be used as a part
@@ -78,7 +90,12 @@ fun RatingAndReviews(
         }
 
         else -> {
-            String.format(LocalLocale.current.platformLocale, "%.1f / 5.0", rating.average)
+            String.format(
+                LocalLocale.current.platformLocale,
+                "%.1f / %.1f",
+                rating.average,
+                MAX_RATING
+            )
         }
     }
 
@@ -90,12 +107,26 @@ fun RatingAndReviews(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(dimensionResource(R.dimen.spacing_medium)),
+            .padding(
+                horizontal = dimensionResource(R.dimen.margin_page),
+                vertical = dimensionResource(R.dimen.spacing_medium)
+            ),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_large))
     ) {
+        val locale = LocalLocale.current.platformLocale
+        val reviews = reviewsLabel(rating) ?: rating.abbreviatedLabel
+        val summary = listOf(
+            stringResource(
+                R.string.details_rating_out_of_5,
+                String.format(locale, "%.1f", rating.average)
+            ),
+            reviews
+        ).filter { it.isNotBlank() }.joinToString(", ")
         Column(
-            modifier = Modifier.padding(dimensionResource(R.dimen.spacing_medium)),
+            modifier = Modifier
+                .padding(dimensionResource(R.dimen.spacing_medium))
+                .clearAndSetSemantics { contentDescription = summary },
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -106,7 +137,7 @@ fun RatingAndReviews(
                 overflow = TextOverflow.Ellipsis
             )
             Text(
-                text = rating.abbreviatedLabel,
+                text = reviews,
                 maxLines = 1,
                 style = MaterialTheme.typography.bodySmall,
                 overflow = TextOverflow.Ellipsis
@@ -116,10 +147,17 @@ fun RatingAndReviews(
         Column(
             verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small))
         ) {
-            stars.reversed().fastForEach { star ->
+            val percent = remember(locale) { NumberFormat.getPercentInstance(locale) }
+            histogramRows(stars).fastForEach { (label, fraction) ->
+                val count = label.toInt()
                 RatingListItem(
-                    label = (stars.indexOf(star) + 1).toString(),
-                    rating = star / stars.sum()
+                    label = label,
+                    rating = fraction,
+                    description = stringResource(
+                        R.string.details_rating_row,
+                        pluralStringResource(R.plurals.details_stars, count, count),
+                        percent.format(fraction)
+                    )
                 )
             }
         }
@@ -127,23 +165,49 @@ fun RatingAndReviews(
 
     if (featuredReviews.isNotEmpty()) {
         val pagerState = rememberPagerState { featuredReviews.size }
+        val coroutineScope = rememberCoroutineScope()
+        val nextLabel = stringResource(R.string.details_review_next)
+        val previousLabel = stringResource(R.string.details_review_previous)
+        fun pageBy(step: Int): Boolean {
+            val target = pagerState.currentPage + step
+            if (target !in 0 until pagerState.pageCount) return false
+            coroutineScope.launch { pagerState.animateScrollToPage(target) }
+            return true
+        }
         HorizontalPager(
+            modifier = Modifier.semantics {
+                customActions = listOf(
+                    CustomAccessibilityAction(nextLabel) { pageBy(1) },
+                    CustomAccessibilityAction(previousLabel) { pageBy(-1) }
+                )
+            },
             state = pagerState,
-            contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.spacing_medium)),
+            contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.margin_page)),
             pageSpacing = dimensionResource(R.dimen.spacing_medium)
         ) { page ->
+            val readAllLabel = stringResource(R.string.details_reviews_read_all)
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(dimensionResource(R.dimen.radius_small)))
+                    .clip(MaterialTheme.shapes.small)
                     .background(color = MaterialTheme.colorScheme.surfaceContainer)
-                    .requiredHeight(dimensionResource(R.dimen.review_height))
+                    .clickable(
+                        onClickLabel = readAllLabel,
+                        role = Role.Button,
+                        onClick = onNavigateToDetailsReview
+                    )
+                    .requiredHeight(fontScaled(dimensionResource(R.dimen.review_height)))
             ) {
-                ReviewListItem(review = featuredReviews[page])
+                ReviewListItem(review = featuredReviews[page], fitToHeight = true)
             }
         }
     }
 }
+
+private const val MAX_RATING = 5F
+
+internal fun Rating.hasStars(): Boolean =
+    listOf(oneStar, twoStar, threeStar, fourStar, fiveStar).any { it > 0 }
 
 @PreviewWrapper(ThemePreviewProvider::class)
 @Preview(showBackground = true)
@@ -161,5 +225,12 @@ private fun RatingAndReviewsPreview(@PreviewParameter(AppPreviewProvider::class)
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium))
     ) {
         RatingAndReviews(rating = app.rating, featuredReviews = reviews)
+    }
+}
+
+internal fun histogramRows(stars: List<Float>): List<Pair<String, Float>> {
+    val total = stars.sum()
+    return stars.indices.reversed().map { index ->
+        (index + 1).toString() to if (total > 0f) stars[index] / total else 0f
     }
 }

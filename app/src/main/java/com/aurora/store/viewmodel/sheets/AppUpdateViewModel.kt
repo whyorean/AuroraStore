@@ -7,8 +7,9 @@ package com.aurora.store.viewmodel.sheets
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.aurora.store.AuroraApp
 import com.aurora.store.data.AccountRepository
-import com.aurora.store.data.helper.DownloadHelper
+import com.aurora.store.data.event.BusEvent
 import com.aurora.store.data.helper.UpdateHelper
 import com.aurora.store.data.providers.BlacklistProvider
 import com.aurora.store.data.room.update.Update
@@ -22,7 +23,6 @@ import kotlinx.coroutines.launch
 class AppUpdateViewModel @Inject constructor(
     val blacklistProvider: BlacklistProvider,
     private val updateHelper: UpdateHelper,
-    private val downloadHelper: DownloadHelper,
     accountRepository: AccountRepository
 ) : ViewModel() {
 
@@ -37,8 +37,19 @@ class AppUpdateViewModel @Inject constructor(
         viewModelScope.launch { updateHelper.ignoreVersion(packageName, versionCode) }
     }
 
-    /** Downloads this update using a chosen account, recording the per-app binding. */
-    fun updateWithAccount(update: Update, accountId: String) {
-        viewModelScope.launch { downloadHelper.enqueueUpdate(update, accountId) }
+    fun unignore(packageName: String) {
+        viewModelScope.launch { updateHelper.unignore(packageName) }
+    }
+
+    fun hide(packageName: String): Boolean {
+        if (blacklistProvider.blacklist(packageName) == null) return false
+        AuroraApp.events.send(BusEvent.Blacklisted(packageName))
+        return true
+    }
+
+    fun unhide(update: Update, restore: Boolean = false): Boolean {
+        if (blacklistProvider.whitelist(update.packageName) == null) return false
+        if (restore) viewModelScope.launch { updateHelper.restoreUpdate(update) }
+        return true
     }
 }

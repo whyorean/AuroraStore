@@ -38,7 +38,11 @@ class PermissionViewModel @AssistedInject constructor(
         fun create(packageName: String, permissions: List<String>): PermissionViewModel
     }
 
-    data class Group(val label: String, val permissions: List<String>)
+    data class Group(
+        val label: String,
+        val permissions: List<String>,
+        val sensitive: Boolean = false
+    )
 
     private val _permissionsInfo = MutableStateFlow<Map<String, PermissionInfo>>(emptyMap())
     val permissionsInfo = _permissionsInfo.asStateFlow()
@@ -49,6 +53,9 @@ class PermissionViewModel @AssistedInject constructor(
     private val _groups = MutableStateFlow<List<Group>>(emptyList())
     val groups = _groups.asStateFlow()
 
+    private val _sensitivePermissions = MutableStateFlow<Set<String>>(emptySet())
+    val sensitivePermissions = _sensitivePermissions.asStateFlow()
+
     private val packageManager = context.packageManager
 
     init {
@@ -56,36 +63,36 @@ class PermissionViewModel @AssistedInject constructor(
     }
 
     private suspend fun fetchPermissions() {
-        // Bail out if this is not a known permission for the OS
-        val infos = permissions.mapNotNull { permission ->
+        val requested = permissions.distinct()
+        val infos = requested.mapNotNull { permission ->
             getPermissionInfo(permission)?.let { info -> permission to info }
         }.toMap()
-        val newPermissions = PackageUtil.getNewPermissions(
-            context,
-            packageName,
-            infos.keys.toList()
-        ).toSet()
+        val newPermissions = PackageUtil.getNewPermissions(context, packageName, requested).toSet()
 
         val platformGroups = platformGroupsOf(infos.keys)
-        _groups.value = infos.keys
-            .groupBy { permission ->
-                platformGroups[permission]?.let { it to true }
-                    ?: fallbackGroupOf(infos.getValue(permission))
-            }
-            .map { (key, members) ->
-                key to Group(key.first, members.sortedByDescending { it in newPermissions })
-            }
-            .sortedWith(
-                compareByDescending<Pair<Pair<String, Boolean>, Group>> { (_, group) ->
-                    group.permissions.any { it in newPermissions }
-                }
-                    .thenByDescending { (key, _) -> key.second }
-                    .thenBy { (key, _) -> key.first }
-            )
-            .map { it.second }
+        val sensitive = infos.filterValues { it.isDangerous }.keys
+        // Rows read these, so they go out before the groups that list the rows
         _newPermissions.value = newPermissions
         _permissionsInfo.value = infos
+        _sensitivePermissions.value = sensitive
+        _groups.value = groupPermissions(
+            permissions = requested,
+            newPermissions = newPermissions,
+            groupOf = { permission ->
+                infos[permission]?.let { info ->
+                    platformGroups[permission]?.let { it to true } ?: fallbackGroupOf(info)
+                }
+            },
+            unknownLabel = context.getString(R.string.permission_group_unknown),
+            isSensitive = { it in sensitive }
+        )
     }
+
+    // getProtection() is API 28; the base bits of protectionLevel say the same on every version
+    @Suppress("DEPRECATION")
+    private val PermissionInfo.isDangerous: Boolean
+        get() = (protectionLevel and PermissionInfo.PROTECTION_MASK_BASE) ==
+            PermissionInfo.PROTECTION_DANGEROUS
 
     // Most platform permissions report an UNDEFINED group since Android 10
     private suspend fun platformGroupsOf(permissions: Set<String>): Map<String, String> {
@@ -132,5 +139,42 @@ class PermissionViewModel @AssistedInject constructor(
 
     private companion object {
         const val UNDEFINED_GROUP = "android.permission-group.UNDEFINED"
+    }
+}
+
+internal fun groupPermissions(
+    permissions: List<String>,
+    newPermissions: Set<String>,
+    groupOf: (String) -> Pair<String, Boolean>?,
+    unknownLabel: String,
+    isSensitive: (String) -> Boolean = { false }
+): List<PermissionViewModel.Group> {
+    val leading = compareByDescending<String> { it in newPermissions }.thenByDescending(isSensitive)
+    val keys = permissions.distinct().associateWith(groupOf)
+    val unknown = keys.filterValues { it == null }.keys.toList()
+
+    val known = keys.mapNotNull { (permission, key) -> key?.let { permission to it } }
+        .groupBy({ it.second }, { it.first })
+        .entries
+        .sortedWith(
+            compareByDescending<Map.Entry<Pair<String, Boolean>, List<String>>> { entry ->
+                entry.value.any { it in newPermissions }
+            }
+                .thenByDescending { entry -> entry.value.any(isSensitive) }
+                .thenByDescending { it.key.second }
+                .thenBy { it.key.first }
+        )
+        .map { (key, members) ->
+            PermissionViewModel.Group(
+                label = key.first,
+                permissions = members.sortedWith(leading),
+                sensitive = members.any(isSensitive)
+            )
+        }
+
+    return if (unknown.isEmpty()) {
+        known
+    } else {
+        known + PermissionViewModel.Group(unknownLabel, unknown.sortedWith(leading))
     }
 }

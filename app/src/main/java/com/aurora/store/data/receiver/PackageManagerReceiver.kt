@@ -11,14 +11,8 @@ import android.content.Intent
 import com.aurora.store.AuroraApp
 import com.aurora.store.data.event.InstallerEvent
 import com.aurora.store.data.installer.AppInstaller
-import dagger.hilt.android.AndroidEntryPoint
-import javax.inject.Inject
 
-@AndroidEntryPoint
 open class PackageManagerReceiver : BroadcastReceiver() {
-
-    @Inject
-    lateinit var appInstaller: AppInstaller
 
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != null && intent.data != null) {
@@ -30,12 +24,18 @@ open class PackageManagerReceiver : BroadcastReceiver() {
                 }
 
                 Intent.ACTION_PACKAGE_REMOVED -> {
-                    AuroraApp.events.send(InstallerEvent.Uninstalled(packageName))
+                    // Every update sends PACKAGE_REMOVED as well, ahead of PACKAGE_ADDED
+                    if (!intent.getBooleanExtra(Intent.EXTRA_REPLACING, false)) {
+                        AuroraApp.events.send(InstallerEvent.Uninstalled(packageName))
+                        AppInstaller.forgetUninstalledAttributions(context)
+                    }
                 }
             }
 
-            // Clear installation queue
-            appInstaller.getPreferredInstaller().removeFromInstallQueue(packageName)
+            // Frees the package for another install if its installer never reported back. Not
+            // through getPreferredInstaller(): that probes root/Shizuku/Dhizuku on the main thread,
+            // for every package added or removed on the device.
+            AuroraApp.enqueuedInstalls.remove(packageName)
         }
     }
 }

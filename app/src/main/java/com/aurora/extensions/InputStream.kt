@@ -6,6 +6,8 @@
 package com.aurora.extensions
 
 import com.aurora.store.data.model.DownloadInfo
+import java.io.ByteArrayOutputStream
+import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
 import kotlin.concurrent.fixedRateTimer
@@ -44,3 +46,21 @@ fun InputStream.copyTo(out: OutputStream, streamSize: Long): Flow<DownloadInfo> 
         timer.cancel()
     }
 }.flowOn(Dispatchers.IO)
+
+const val MAX_IMPORT_BYTES = 1024 * 1024
+
+fun InputStream.readTextCapped(maxBytes: Int = MAX_IMPORT_BYTES): String =
+    readBytesCapped(maxBytes).decodeToString()
+
+fun InputStream.readBytesCapped(maxBytes: Int = MAX_IMPORT_BYTES): ByteArray {
+    // Not readNBytes(): API 33+, and minSdk is 23
+    val out = ByteArrayOutputStream()
+    val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+    while (true) {
+        val read = read(buffer)
+        if (read == -1) break
+        out.write(buffer, 0, read)
+        if (out.size() > maxBytes) throw IOException("Import is larger than $maxBytes bytes")
+    }
+    return out.toByteArray()
+}
