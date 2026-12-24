@@ -23,12 +23,6 @@ fun View.invisible() {
     visibility = View.INVISIBLE
 }
 
-fun View.showKeyboard() {
-    val imm = context.getSystemService<InputMethodManager>()
-    this.requestFocus()
-    imm?.showSoftInput(this, InputMethodManager.SHOW_IMPLICIT)
-}
-
 fun View.hideKeyboard(): Boolean {
     try {
         val imm = context.getSystemService<InputMethodManager>()

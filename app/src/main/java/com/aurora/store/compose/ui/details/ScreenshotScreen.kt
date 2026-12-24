@@ -175,7 +175,7 @@ private fun ZoomableScreenshot(url: String, contentDescription: String, isShowin
         }
     }
 
-    val transformState = rememberTransformableState { zoomChange, panChange, _ ->
+    val transformState = rememberTransformableState { _, zoomChange, panChange, _ ->
         scale = (scale * zoomChange).coerceIn(1f, MAX_ZOOM)
         offset = clamp(offset + panChange)
     }

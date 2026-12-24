@@ -163,10 +163,10 @@ private fun Categories(
         ErrorPlaceholder(onRetry = { viewModel.getCategoryList(type) })
         return
     }
+    @Suppress("UNCHECKED_CAST")
+    val stash = (state as? ViewState.Success<*>)?.data as? CategoryStash
     CategoryGrid(
-        categories = tvCategories(
-            ((state as? ViewState.Success<*>)?.data as? CategoryStash)?.get(type)
-        ),
+        categories = tvCategories(stash?.get(type)),
         onCategoryClick = onCategoryClick
     )
 }

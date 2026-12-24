@@ -53,9 +53,6 @@ java {
 
 kotlin {
     compilerOptions {
-        freeCompilerArgs.addAll(
-            "-Xannotation-default-target=param-property"
-        )
         optIn.addAll(
             "androidx.compose.material3.ExperimentalMaterial3Api",
             "androidx.compose.material3.ExperimentalMaterial3ExpressiveApi",
@@ -191,6 +188,13 @@ configure<ApplicationExtension> {
     sourceSets {
         getByName("tv") {
             kotlin.directories += "src/vanilla/java"
+        }
+    }
+
+    packaging {
+        jniLibs {
+            // Already stripped upstream; listed so AGP stops warning that it can't strip it
+            keepDebugSymbols += "**/libandroidx.graphics.path.so"
         }
     }
 

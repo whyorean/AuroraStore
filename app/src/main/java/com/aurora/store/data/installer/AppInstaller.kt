@@ -44,9 +44,9 @@ private const val TAG = "AppInstaller"
 class AppInstaller @Inject constructor(
     @ApplicationContext private val context: Context,
     private val sessionInstaller: SessionInstaller,
-    private val nativeInstaller: NativeInstaller,
+    @Suppress("DEPRECATION") private val nativeInstaller: NativeInstaller,
     private val rootInstaller: RootInstaller,
-    private val serviceInstaller: ServiceInstaller,
+    @Suppress("DEPRECATION") private val serviceInstaller: ServiceInstaller,
     private val amInstaller: AMInstaller,
     private val shizukuInstaller: ShizukuInstaller,
     private val microGInstaller: MicroGInstaller,
@@ -72,6 +72,7 @@ class AppInstaller @Inject constructor(
         fun getCurrentInstaller(context: Context): Installer =
             Installer.fromId(Preferences.getInteger(context, PREFERENCE_INSTALLER_ID))
 
+        @Suppress("DEPRECATION")
         fun getInstallerInfo(installer: Installer): InstallerInfo = when (installer) {
             Installer.SESSION -> SessionInstaller.installerInfo
             Installer.NATIVE -> NativeInstaller.installerInfo
@@ -87,6 +88,7 @@ class AppInstaller @Inject constructor(
          * @param rootAccess Defaults to [hasRootAccess], which blocks until the root manager
          * answers its prompt; never evaluate it on the main thread.
          */
+        @Suppress("DEPRECATION")
         fun getAvailableInstallersInfo(
             context: Context,
             rootAccess: Boolean = hasRootAccess()
@@ -109,6 +111,7 @@ class AppInstaller @Inject constructor(
             getDhizukuInstallerInfo(context)
         )
 
+        @Suppress("DEPRECATION")
         fun getSupportedInstallersInfo(context: Context): List<InstallerInfo> = listOfNotNull(
             SessionInstaller.installerInfo,
             RootInstaller.installerInfo,
@@ -306,6 +309,7 @@ class AppInstaller @Inject constructor(
             null
         }
 
+        @Suppress("DEPRECATION")
         fun hasAuroraService(context: Context): Boolean = try {
             val packageInfo = PackageUtil.getPackageInfo(
                 context,

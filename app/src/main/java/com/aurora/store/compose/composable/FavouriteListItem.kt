@@ -83,7 +83,7 @@ fun FavouriteListItem(
         download?.status == DownloadStatus.DOWNLOADING ->
             "${stringResource(R.string.status_downloading)} • ${download.progress}%"
 
-        inProgress && download != null -> stringResource(download.status.localized)
+        inProgress -> stringResource(download.status.localized)
         else -> DateUtils.formatDateTime(context, favourite.added, DateUtils.FORMAT_SHOW_DATE)
     }
 
