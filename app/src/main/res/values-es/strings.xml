@@ -593,4 +593,11 @@
     <string name="language_search_hint">Buscar idioma o región</string>
     <string name="language_no_results">No se encontró ningún idioma o región que coincida</string>
     <string name="language_primary">Primario · idioma de la app y de Google Play</string>
+    <string name="installer_dhizuku_unavailable">Dhizuku no está instalado o no está configurado correctamente.</string>
+    <string name="installer_dhizuku_outdated">Dhizuku está desactualizado. Actualiza Dhizuku a la versión 2.9 o posterior.</string>
+    <string name="pref_install_mode_dhizuku">Instalador de Dhizuku</string>
+    <string name="dhizuku_installer_subtitle">Instalaciones silenciosas mediante el propietario de dispositivo Dhizuku</string>
+    <string name="dhizuku_installer_desc">Requiere configurar Dhizuku como propietario del dispositivo y conceder el permiso; las instalaciones se registran como instaladas por Dhizuku</string>
+    <string name="details_more_in_app_purchases">Compras dentro de la aplicación</string>
+    <string name="details_more_released_on">Publicada el</string>
 </resources>

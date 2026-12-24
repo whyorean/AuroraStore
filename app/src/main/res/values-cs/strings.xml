@@ -608,4 +608,11 @@
     <string name="language_remove">Odebrat jazyk</string>
     <string name="language_search_hint">Hledat jazyk nebo oblast</string>
     <string name="language_no_results">Nenalezen žádný odpovídající jazyk nebo oblast</string>
+    <string name="installer_dhizuku_unavailable">Dhizuku není nainstalováno nebo správně nastaveno.</string>
+    <string name="installer_dhizuku_outdated">Dhizuku je příliš staré. Aktualizujte jej na verzi 2.9 nebo novější.</string>
+    <string name="pref_install_mode_dhizuku">Instalátor Dhizuku</string>
+    <string name="dhizuku_installer_subtitle">Tiché instalace skrze majitele zařízení Dhizuku</string>
+    <string name="dhizuku_installer_desc">Vyžaduje nastavené Dhizuku jako majitele zařízení a udělené oprávnění; instalace jsou zaznamenány jako nainstalované aplikací Dhizuku</string>
+    <string name="details_more_in_app_purchases">Nákupy v aplikaci</string>
+    <string name="details_more_released_on">Vydáno</string>
 </resources>

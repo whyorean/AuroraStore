@@ -1,0 +1,8 @@
+• Oprava selhání načtení podrobností o aplikacích a knihovny po změně Play
+• Tichá instalace aplikací pomocí Dhizuku
+• Přístup ke všem souborům již není potřeba
+• Oprava aktualizací her se soubory OBB, i na pozadí
+• Oprava pádu při opuštění aplikace z rozbaleného seznamu
+• Opětovné zobrazení nákupech v aplikacích a data vydání v podrobnostech
+• Opětovné načítání hodnocení kompatibility Plexus na novějších zařízeních
+• Aktualizace překladů

@@ -1,0 +1,8 @@
+• Correction du chargement des détails des applis et de la logithèque, qui échouait après un changement de Play
+• Installation silencieuse des applis avec Dhizuku
+• L’accès à tous les fichiers n’est plus demandé
+• Correction des mises à jour des jeux avec OBB, aussi en arrière-plan
+• Correction d’un plantage en quittant l’appli depuis une liste développée
+• Achats intégrés et date de sortie à nouveau affichés
+• Notes Plexus à nouveau chargées sur les appareils récents
+• Traductions mises à jour

@@ -1,0 +1,8 @@
+• Åtgärdar problem där appdetaljer och biblioteket inte laddas efter en ändring i Play
+• Installera appar tyst via Dhizuku
+• Frågar inte längre om åtkomst till alla filer
+• Åtgärdar uppdateringar för spel med OBB-filer, även i bakgrunden
+• Åtgärdar en krasch som uppstod när man lämnade appen från en expanderad lista
+• Visa köp i appen och releasedatum i detaljvyn igen
+• Läs in kompatibilitetsbetyg för Plexus på nyare enheter igen
+• Översättningsuppdateringar
