@@ -150,6 +150,27 @@ class AppInstaller @Inject constructor(
                 DhizukuInstaller.hasPermission(context)
         }
 
+        /**
+         * Whether the next install needs Aurora's own "Install unknown apps" access: the other
+         * installers install as root, the shell, a device owner or another app.
+         */
+        fun installsAsAurora(context: Context): Boolean =
+            installsAsAurora(getCurrentInstaller(context)) { installer ->
+                // Called on the main thread, where waiting on the root manager's prompt would hang
+                if (installer == Installer.ROOT) {
+                    Shell.getCachedShell()?.isRoot == true
+                } else {
+                    isUsable(context, installer)
+                }
+            }
+
+        internal fun installsAsAurora(
+            selected: Installer,
+            isUsable: (Installer) -> Boolean
+        ): Boolean = selected == Installer.SESSION ||
+            selected == Installer.NATIVE ||
+            !isUsable(selected)
+
         // Listed even when inactive or outdated; selecting it then explains what is missing
         private fun getDhizukuInstallerInfo(context: Context): InstallerInfo? {
             if (!isOAndAbove) return null
