@@ -77,7 +77,7 @@ class DetailsHeroTest {
                     onFavourite = onFavourite,
                     onMore = onMore,
                     onOpenSpoof = onOpenSpoof,
-                    mainActionFocus = FocusRequester(),
+                    mainActionFocus = remember { FocusRequester() },
                     modifier = modifier
                 )
             }

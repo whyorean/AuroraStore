@@ -25,6 +25,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLocale
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -82,6 +83,7 @@ fun AppDetailsScreen(
     val plexusState by viewModel.plexusState.collectAsStateWithLifecycle()
     val notOnPlay by viewModel.notOnPlay.collectAsStateWithLifecycle()
     val messenger = LocalMessenger.current
+    val resources = LocalResources.current
 
     LaunchedEffect(packageName) { viewModel.fetchAppDetails(packageName) }
 
@@ -200,7 +202,7 @@ fun AppDetailsScreen(
                     val add = !favourite
                     viewModel.setFavourite(loadedApp, add)
                     messenger.show(
-                        context.getString(
+                        resources.getString(
                             if (add) R.string.favorite_added else R.string.favorite_removed,
                             loadedApp.displayName
                         )
