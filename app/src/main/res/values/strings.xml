@@ -1063,6 +1063,7 @@
     <string name="details_screenshots">Screenshots</string>
     <string name="details_screenshot_of">Screenshot %1$d of %2$d</string>
     <string name="details_screenshot_position">%1$d / %2$d</string>
+    <string name="link_qr_hint">Scan with your phone to open</string>
     <string name="language_move_up">Move up</string>
     <string name="language_move_down">Move down</string>
     <string name="language_reorder_hint">Touch and hold to drag a language. The first one is used for the app and Google Play.</string>

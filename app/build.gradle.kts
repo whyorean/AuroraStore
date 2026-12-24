@@ -330,6 +330,7 @@ dependencies {
 
     "huaweiImplementation"(libs.huawei.hms.coreservice)
     "tvImplementation"(libs.androidx.tv.material)
+    "tvImplementation"(libs.zxing.core)
 
     // LeakCanary
     debugImplementation(libs.squareup.leakcanary.android)
