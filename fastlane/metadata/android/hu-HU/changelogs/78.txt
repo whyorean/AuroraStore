@@ -1,0 +1,8 @@
+• Javítva az alkalmazásadatok és a könyvtár betöltési hibája
+• Alkalmazások csendes telepítése a Dhizuku segítségével
+• Már nincs szükség az összes fájlhoz való hozzáférésre
+• Javítva az OBB-fájlokat tartalmazó játékok frissítése, a háttérben is
+• Javítva az összeomlás egy kibontott lista bezárásakor
+• Ismét megjelennek az alkalmazáson belüli vásárlások és a megjelenés dátuma
+• Ismét betöltődnek a Plexus kompatibilitási értékelései az újabb eszközökön
+• Fordítások frissítése

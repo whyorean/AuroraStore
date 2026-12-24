@@ -683,4 +683,11 @@
         <item quantity="other">%1$d choisies</item>
     </plurals>
     <string name="action_unfavourite">Supprimer des favoris</string>
+    <string name="details_more_released_on">Parue le</string>
+    <string name="details_more_in_app_purchases">Achats intégrés</string>
+    <string name="dhizuku_installer_desc">Nécessite que Dhizuku soit configuré en tant que propriétaire de l’appareil et que l’autorisation ait été accordée ; les installations sont enregistrés comme ayant été effectués par Dhizuku</string>
+    <string name="dhizuku_installer_subtitle">Installations silencieuses par le propriétaire de l’appareil Dhizuku</string>
+    <string name="pref_install_mode_dhizuku">Programme d’installation Dhizuku</string>
+    <string name="installer_dhizuku_outdated">Dhizuku est trop ancien. Mettez Dhizuku à jour vers la version 2.9 ou une version plus récente.</string>
+    <string name="installer_dhizuku_unavailable">Dhizuku n’est pas installé ou configuré correctement.</string>
 </resources>

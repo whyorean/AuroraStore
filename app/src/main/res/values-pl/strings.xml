@@ -22,7 +22,7 @@
     <string name="details_beta_subscribed">Jesteś betatesterem</string>
     <string name="details_beta">Program beta</string>
     <string name="action_whitelist">Biała lista</string>
-    <string name="action_update_all">Aktualizuj wszystkie</string>
+    <string name="action_update_all">Akt. wszystkie</string>
     <string name="action_update">Aktualizuj</string>
     <string name="action_info">Informacje o aplikacji</string>
     <string name="action_uninstall">Odinstaluj</string>
@@ -169,7 +169,7 @@
     <string name="installer_service_unavailable">Zainstaluj Usługi Aurora w wersji 1.0.9 lub wyższej albo zmień instalator.</string>
     <string name="installer_service_available">Usługi Aurora są dostępne i gotowe do instalacji.</string>
     <string name="installer_root_unavailable">Brak dostępu do roota. Przyznaj go lub zmień instalator.</string>
-    <string name="title_installed">Zainstalowane</string>
+    <string name="title_installed">Zainstalowana</string>
     <string name="filter_review_two">Dwie</string>
     <string name="filter_review_three">Trzy</string>
     <string name="filter_review_positive">Pozytywne</string>
@@ -511,7 +511,7 @@
     <string name="source_filters_add_dialog_hint">Wpisz nazwę pakietu</string>
     <string name="source_filters_remove">Usuń instalator</string>
     <string name="updates_incompatible_header">Niekompatybilne aktualizacje</string>
-    <string name="updates_approval_header">Wymagają potwierdzenia aktualizacji</string>
+    <string name="updates_approval_header">Wymagają potwierdzenia</string>
     <string name="pref_source_filters_desc_count">Wykluczono %1$d instalator(ów)</string>
     <string name="updates_approval_desc">Te aplikacje nie zostały zainstalowane przez Aurora Store. Podczas ich aktualizacji pojawia się prośba o przekazanie uprawnień do aktualizacji.</string>
     <string name="updates_incompatible_desc">Te aktualizacje aplikacji systemowych nie są kompatybilne z tym systemem operacyjnym</string>
@@ -691,4 +691,11 @@
         <item quantity="many">%1$d wybranych</item>
         <item quantity="other">%1$d wybranych</item>
     </plurals>
+    <string name="installer_dhizuku_unavailable">Program Dhizuku nie został poprawnie zainstalowany ani skonfigurowany.</string>
+    <string name="installer_dhizuku_outdated">Dhizuku jest zbyt stare. Zaktualizuj Dhizuku do wersji 2.9 lub nowszej.</string>
+    <string name="pref_install_mode_dhizuku">Instalator Dhizuku</string>
+    <string name="dhizuku_installer_subtitle">Cicha instalacja za pośrednictwem właściciela urządzenia Dhizuku</string>
+    <string name="dhizuku_installer_desc">Wymaga skonfigurowania Dhizuku jako właściciela urządzenia oraz przyznania uprawnień; instalacje są rejestrowane jako zainstalowane przez Dhizuku</string>
+    <string name="details_more_in_app_purchases">Zakupy w aplikacji</string>
+    <string name="details_more_released_on">Data wydania</string>
 </resources>

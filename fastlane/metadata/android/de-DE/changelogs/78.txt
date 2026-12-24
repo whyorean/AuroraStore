@@ -1,0 +1,8 @@
+• Fehler behoben, dass App-Details u. Bibliothek nach Play-Store-Änderung nicht geladen wurden
+• Apps im Hintergrund über Dhizuku installierbar
+• Kein Zugriff mehr auf alle Dateien erforderlich
+• Updates für Spiele mit OBB-Dateien im Hintergrund behoben
+• Absturz beim Verlassen der App aus einer erweiterten Liste behoben
+• In-App-Käufe und Releasedatum werden in den Details wieder angezeigt
+• Plexus-Kompatibilitätsbewertungen werden auf neueren Geräten wieder geladen
+• Übersetzungen aktualisiert

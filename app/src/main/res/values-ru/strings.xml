@@ -691,4 +691,11 @@
     <string name="language_remove">Удалить язык</string>
     <string name="language_search_hint">Поиск по языку или региону</string>
     <string name="language_no_results">Не найдено соответствующего языка или региона</string>
+    <string name="installer_dhizuku_unavailable">Dhizuku не установлен или настроен некорректно.</string>
+    <string name="installer_dhizuku_outdated">Dhizuku устарел. Обновите его до версии 2.9 или более поздней.</string>
+    <string name="pref_install_mode_dhizuku">Установщик Dhizuku</string>
+    <string name="dhizuku_installer_subtitle">Автоматическая установка через Dhizuku (владелец устройства)</string>
+    <string name="dhizuku_installer_desc">Нужен Dhizuku с правами владельца устройства и выданным разрешением; установщиком приложений будет указан Dhizuku</string>
+    <string name="details_more_in_app_purchases">Покупки в приложении</string>
+    <string name="details_more_released_on">Выпущено</string>
 </resources>

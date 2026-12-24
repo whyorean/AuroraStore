@@ -662,4 +662,5 @@
         <item quantity="one">Baimen berriak eskatzen dituen eguneratze %1$d saltatu da</item>
         <item quantity="other">Baimen berriak eskatzen dituzten %1$d eguneratze saltatu dira</item>
     </plurals>
+    <string name="action_unfavourite">Gogokoenetatik ezabatu</string>
 </resources>

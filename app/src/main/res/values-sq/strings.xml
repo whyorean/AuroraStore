@@ -674,4 +674,12 @@
     <string name="google_login_timeout">Google s’u përgjigj në kohë. Ju lutemi, ribëni hyrjen.</string>
     <string name="toast_spoof_import_invalid">Formësim i pavlefshëm pajisjeje, fusha që mungojnë, ose janë të formësuara keq</string>
     <string name="toast_beta_failed">S’u përditësua dot regjistrimi për versionin beta</string>
+    <string name="installer_dhizuku_unavailable">Dhizuku s’është instaluar, ose ujdisur si duhet.</string>
+    <string name="installer_dhizuku_outdated">Dhizuku është shumë i vjetër. Përditësojeni Dhizuku-n me versionin 2.9, ose më të ri.</string>
+    <string name="pref_install_mode_dhizuku">Instalues Dhizuku</string>
+    <string name="toast_spoof_device_invalid">Maskimi i pajisjes aktive është i pavlefshëm, u kthye te parazgjedhja</string>
+    <string name="dhizuku_installer_subtitle">Instalime të heshtura përmes të zotit të pajisjes Dhizuku</string>
+    <string name="dhizuku_installer_desc">Lyp që Dhizuku të jetë ujdisur si i zoti i pajisjes dhe t’i jenë akorduar leje; instalimet regjistrohen si të instaluara nga Dhizuku</string>
+    <string name="details_more_in_app_purchases">Blerje që nga aplikacioni</string>
+    <string name="details_more_released_on">Hedhur në qarkullim më</string>
 </resources>

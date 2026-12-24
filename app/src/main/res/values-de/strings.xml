@@ -97,7 +97,7 @@
     <string name="purchase_failed">Download fehlgeschlagen</string>
     <string name="pref_ui_title">Anpassung</string>
     <string name="pref_install_mode_title">Installationsmethode</string>
-    <string name="pref_install_mode_services">Mit Aurora Services (Veraltet)</string>
+    <string name="pref_install_mode_services">Aurora Services (Veraltet)</string>
     <string name="about_libera_summary">Unterstützer auf Liberapay werden</string>
     <string name="pref_install_delete_title">APK-Datei nach Installation löschen</string>
     <string name="pref_install_delete_summary">Heruntergeladene APKs werden sofort nach der Installation gelöscht</string>
@@ -224,7 +224,7 @@
     <string name="app_updater_service_notif_title">Herunterladen von Apps im Hintergrund</string>
     <string name="app_updater_service_notif_text">Ermöglicht das Herunterladen von Apps im Hintergrund</string>
     <string name="installer_am_unavailable">Diese Methode ist für Installationen nicht verfügbar. Den „App-Manager“ installieren oder die Installationsmethode ändern.</string>
-    <string name="pref_install_mode_am">Mit App Manager</string>
+    <string name="pref_install_mode_am">App-Manager</string>
     <string name="session_enjoy">Anmelden und genießen.</string>
     <string name="session_good">Alles gut.</string>
     <string name="session_init">Vorbereitung läuft …</string>
@@ -255,7 +255,7 @@
     <string name="toast_import_failed">Gerätekonfiguration konnte nicht importiert werden</string>
     <string name="downloading_dep">Für <xliff:g id="app">%1$s</xliff:g> werden zusätzliche Dateien heruntergeladen</string>
     <string name="installer_shizuku_unavailable">Shizuku ist nicht installiert oder nicht richtig eingerichtet.</string>
-    <string name="pref_install_mode_shizuku">Mit Shizuku</string>
+    <string name="pref_install_mode_shizuku">Shizuku-Installer</string>
     <string name="notification_channel_updates">Update-Benachrichtigungen</string>
     <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> vorhandenes Update</string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> und <xliff:g id="app_three_name">%3$s</xliff:g></string>
@@ -284,7 +284,7 @@
     <string name="pref_aurora_only">Apps aus anderen Quellen ausfiltern.</string>
     <string name="pref_aurora_only_desc">Nicht nach Updates für Apps suchen, die aus Quellen außerhalb von Aurora Store installiert wurden</string>
     <string name="pref_updates_check_frequency">Häufigkeit der automatischen Updates</string>
-    <string name="pref_network_proxy_url">URL des Proxyservers</string>
+    <string name="pref_network_proxy_url">Proxy-URL</string>
     <string name="toast_proxy_invalid">Ungültige Proxy-URL, bitte Aufbau der URL überprüfen!</string>
     <string name="toast_proxy_success">Proxy erfolgreich festgelegt</string>
     <string name="toast_proxy_failed">Fehler beim Festlegen des Proxys</string>
@@ -321,12 +321,12 @@
     <string name="services_installer_subtitle">Installationsprogramm für Hintergrundinstallationen</string>
     <string name="services_installer_desc">Benötigt die Installation von Aurora Services als privilegierte System-App</string>
     <string name="am_installer_subtitle">Vollwertiger quelloffener Paketmanager</string>
-    <string name="am_installer_desc">Benötigt App Manager, braucht den adb/root-Modus zur Installation, wenn die Miui-Optimierung an ist</string>
+    <string name="am_installer_desc">Benötigt App-Manager, braucht den adb/root-Modus zur Installation, wenn die Miui-Optimierung an ist</string>
     <string name="shizuku_installer_subtitle">Direkte Verwendung von System-APIs mit adb/root-Rechten</string>
     <string name="shizuku_installer_desc">Benötigt Shizuku oder Sui, muss eingerichtet und berechtigt werden</string>
     <string name="pref_clear_device_owner_title">Geräteeigentümer löschen</string>
     <string name="pref_clear_device_owner_summary">Entfernt Aurora Store als Geräteeigentümer-App</string>
-    <string name="pref_clear_device_owner_desc">Dadurch wird dem Sitzungsinstallationsprogramm die Erlaubnis entzogen, die App im Hintergrund zu installieren. Mit dem Löschen der Geräteeigentümerschaft fortfahren?</string>
+    <string name="pref_clear_device_owner_desc">Dadurch wird der Sitzungsinstallation die Berechtigung entzogen, die App im Hintergrund zu installieren. Mit dem Löschen der Geräteeigentümerschaft fortfahren?</string>
     <string name="add_dispenser_error">URL ungültig</string>
     <string name="pref_dispenser_title">Dispenser verwalten</string>
     <string name="no_dispensers_available">Keine Dispenser verfügbar</string>
@@ -356,7 +356,7 @@
     <string name="export_app_summary_fail">Exportieren des App-Bundles fehlgeschlagen</string>
     <string name="action_logout_confirmation_title">Abmelden?</string>
     <string name="action_logout_confirmation_message">Möchtest du dich wirklich abmelden?</string>
-    <string name="pref_network_proxy_url_message">Gib eine gültige Proxy-URL ein, um alle Daten durch den Proxy zu leiten.</string>
+    <string name="pref_network_proxy_url_message">Gib eine gültige URL eines Proxyservers ein, um alle Daten durch diesen zu leiten.</string>
     <string name="export_app_summary_success">App-Bundle erfolgreich exportiert</string>
     <string name="check_updates">Nach Updates suchen</string>
     <string name="onboarding_permission_installer_legacy_desc">Installation von Apps aus unbekannten Quellen zulassen</string>
@@ -675,4 +675,11 @@
     <string name="language_remove">Sprache entfernen</string>
     <string name="language_search_hint">Sprache oder Region suchen</string>
     <string name="language_no_results">Keine passende Sprache oder Region gefunden</string>
+    <string name="installer_dhizuku_unavailable">Dhizuku ist nicht installiert oder nicht richtig eingerichtet.</string>
+    <string name="installer_dhizuku_outdated">Dhizuku ist veraltet. Dhizuku auf Version 2.9 oder neuer aktualisieren.</string>
+    <string name="pref_install_mode_dhizuku">Dhizuku-Installer</string>
+    <string name="dhizuku_installer_subtitle">Installationen im Hintergrund über den Dhizuku-Geräteeigentümer</string>
+    <string name="dhizuku_installer_desc">Dhizuku muss als Geräteeigentümer eingerichtet und die Berechtigung erteilt sein; Installationen werden als von Dhizuku installiert erfasst</string>
+    <string name="details_more_in_app_purchases">In-App-Käufe</string>
+    <string name="details_more_released_on">Veröffentlicht am</string>
 </resources>

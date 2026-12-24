@@ -6,7 +6,7 @@
     <string name="about_paypal">PayPal</string>
     <string name="account_google">Google</string>
     <string name="account_logout">登出 Aurora</string>
-    <string name="action_back">返轉頭</string>
+    <string name="action_back">返回</string>
     <string name="action_cancel">取消</string>
     <string name="action_close">關閉</string>
     <string name="action_copy">複製</string>
@@ -96,8 +96,8 @@
     <string name="dialog_title_self_update">出咗更新喇</string>
     <string name="toast_permission_granted">畀咗權限</string>
     <string name="toast_clipboard_copied">複製咗去剪貼簿</string>
-    <string name="details_changelog">變動表</string>
-    <string name="details_changelog_unavailable">變動表欠奉</string>
+    <string name="details_changelog">變更集</string>
+    <string name="details_changelog_unavailable">冇提供變更集</string>
     <string name="downloading_dep">下載緊 <xliff:g id="app">%1$s</xliff:g> 嘅額外檔案</string>
     <string name="action_ok">確定</string>
     <string name="action_open">開啟</string>
@@ -115,7 +115,7 @@
     <string name="title_settings">設定</string>
     <string name="spoof_property"><xliff:g id="manufacturer">%1$s</xliff:g> • API <xliff:g id="api">%2$s</xliff:g></string>
     <string name="action_granted">畀咗權限</string>
-    <string name="action_ignore">話之得佢</string>
+    <string name="action_ignore">無視</string>
     <string name="action_installations">安裝過程</string>
     <string name="details_beta">試住先計劃</string>
     <string name="details_beta_subscribed">您擔當試住先測試員</string>
@@ -132,14 +132,14 @@
     <string name="about_bhim_summary">經 UPI 課金</string>
     <string name="about_bitcoin_eth_summary">用以太幣 (ETH) 課金</string>
     <string name="about_fdroid_summary">經 F-Droid 去裝 Aurora 商店。</string>
-    <string name="about_gitlab_summary">去 GitLab 上高嘅 Aurora OSS 度攞 Aurora 商店嘅原始碼。</string>
-    <string name="action_filter_apps_with_ads">個 app 有廣告</string>
-    <string name="action_later">遲啲先啦</string>
+    <string name="about_gitlab_summary">喺 GitLab 嘅 Aurora OSS 度攞 Aurora 商店嘅原始碼。</string>
+    <string name="action_filter_apps_with_ads">內置廣告嘅 Apps</string>
+    <string name="action_later">稍候</string>
     <string name="action_search">搵嘢</string>
-    <string name="details_beta_available">係咪要參加試住先計劃？</string>
+    <string name="details_beta_available">係咪要參加 Beta 計劃？</string>
     <string name="details_beta_description">您會搶鮮見到新功能、亦唔會執輸見到有甩漏。請您反映寶貴意見，協助開發者更臻完善。</string>
     <string name="details_no_app_match">搵唔到啱合尺嘅 app</string>
-    <string name="download_completed">下載搞掂</string>
+    <string name="download_completed">下載完成</string>
     <string name="title_purchase_history">購買紀錄</string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>、<xliff:g id="app_two_name">%2$s</xliff:g> 同 <xliff:g id="app_three_name">%3$s</xliff:g></string>
     <string name="about_bhim">印度 BHIM - UPI</string>
@@ -149,9 +149,9 @@
     <string name="about_bitcoin_btc_summary">用比特幣 (BTC) 課金</string>
     <string name="about_bitcoin_eth">以太幣</string>
     <string name="about_libera">Liberapay</string>
-    <string name="about_libera_summary">去 Liberapay 做贊助人</string>
+    <string name="about_libera_summary">成為 Liberapay 上嘅贊助人</string>
     <string name="about_paypal_summary">用 PayPal 課金</string>
-    <string name="about_xda">開發台</string>
+    <string name="about_xda">XDA 論壇</string>
     <string name="action_filter_gsf_dependent_apps">要有 GSF 至得</string>
     <string name="action_filter_paid_apps">要畀錢</string>
     <string name="action_grant">畀權限</string>
@@ -159,11 +159,11 @@
     <string name="action_leave">退出</string>
     <string name="action_pending">仲要等等</string>
     <string name="action_post">發表</string>
-    <string name="action_info">個 app 詳細</string>
+    <string name="action_info">應用程式資料</string>
     <string name="details_gsf_dependent">要有 GSF 至得</string>
     <string name="details_beta_delay">報名要啲時間處理，您可以轉頭返嚟再睇過個狀態吖。</string>
     <string name="title_no_network">上唔到網</string>
-    <string name="installer_service_available">Aurora 服務有得用兼準備好安裝。</string>
+    <string name="installer_service_available">Aurora 服務可用並準備可以安裝。</string>
     <string name="pref_install_mode_services">Aurora 服務 (已過氣)</string>
     <string name="purchase_invalid">個 app 未有購買</string>
     <string name="purchase_unsupported">個 app 唔支援</string>
@@ -177,13 +177,13 @@
     <string name="notification_updates_available_desc_1"><xliff:g id="app_one_name">%1$s</xliff:g> 出咗更新喇</string>
     <string name="pref_filter_fdroid_title">飛起 F-Droid 啲 app</string>
     <string name="exodus_progress">檢查緊有冇追蹤器…</string>
-    <string name="update_available">個更新出咗喇</string>
+    <string name="update_available">有更新可用</string>
     <string name="toast_page_unavailable">遊覽頁欠奉</string>
     <string name="installer_status_failure_session">建立唔到工作階段</string>
     <string name="session_login_failed_google">用 Google 登入唔到</string>
     <string name="pref_network_title">上網</string>
     <string name="exodus_no_tracker">未內藏已知追蹤器</string>
-    <string name="updates_available">個更新出咗喇</string>
+    <string name="updates_available">有更新可用</string>
     <string name="toast_purchase_blocked">無名氏帳戶冇得用 App 購買。</string>
     <string name="failed_to_fetch_report">攞唔到私隱報告</string>
     <string name="pref_ui_layout_tab">揀選預設分頁</string>
@@ -193,10 +193,10 @@
     <string name="session_init">幫緊您幫緊您…</string>
     <string name="toast_manual_unavailable">您請求嘅版本號欠奉。</string>
     <string name="session_verifying_google">驗證緊 Google 工作階段</string>
-    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> 個更新出咗喇</string>
+    <string name="notification_updates_available"><xliff:g id="apps_count">%1$d</xliff:g> 項更新可用</string>
     <string name="exodus_substring">個已知追蹤器發現潛伏喺</string>
-    <string name="exodus_powered">技術協力：Exodus 私隱</string>
-    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> 個更新出咗喇</string>
+    <string name="exodus_powered">由 Exodus 私隱資料庫提供</string>
+    <string name="notification_updates_available_1"><xliff:g id="apps_count">%1$d</xliff:g> 項更新可用</string>
     <string name="pref_common_extra">其他</string>
     <string name="details_ratings_title_hint">評論標題</string>
     <string name="pref_network_proxy_url">代理伺服器 URL</string>
@@ -212,10 +212,63 @@
     <string name="pref_vending_version_title">Google Play 版本</string>
     <string name="action_whitelist">欽准名單</string>
     <string name="action_blacklist_add">加落禁制名單</string>
-    <string name="action_clear">抹走</string>
+    <string name="action_clear">清除</string>
     <string name="action_blacklist">禁制名單</string>
     <string name="action_request_analysis">請求重新分析</string>
     <string name="action_home_screen">喺主畫面加個公仔</string>
-    <string name="download_clear_finished">抹走搞掂嗰啲</string>
+    <string name="download_clear_finished">清除已完成</string>
     <string name="action_free_up_space">釋放空間</string>
+    <string name="updates_ignored_desc">呢啲更新將被隱藏直到取消無視</string>
+    <string name="action_ignore_all">無視所有更新</string>
+    <string name="action_ignore_version">無視版本 <xliff:g id="version_name">%1$s</xliff:g></string>
+    <string name="action_unignore">取消無視</string>
+    <string name="updates_ignored_header">已無視</string>
+    <string name="updates_self_header">自我更新</string>
+    <string name="updates_self_desc">更新版本嘅 Aurora Store 可用</string>
+    <string name="updates_incompatible_desc">呢啲系統 App 更新無法安裝喺呢個系統</string>
+    <string name="updates_incompatible_header">更新唔兼容</string>
+    <string name="updates_approval_header">需授權更新</string>
+    <string name="updates_approval_desc">呢啲 app 並非由 Aurora 安裝嘅。更新時，系統會提示你轉移 App 更新嘅管理權。</string>
+    <string name="updates_app_details">詳細資訊</string>
+    <string name="installed_updated_at"><xliff:g id="when">%1$s</xliff:g>更新</string>
+    <string name="installed_sort_date_updated">更新日期</string>
+    <string name="app_info_updated_on">最後更新日期</string>
+    <string name="manual_download_hint">輸入您想下載嘅版本號碼</string>
+    <string name="manual_download_lookup">尋找可用版本</string>
+    <string name="pref_updates_incompatible">顯示有可能失敗嘅更新</string>
+    <string name="pref_updates_incompatible_desc">顯示唔相容或已停用嘅 App 更新，呢啲更新可能會安裝失敗。</string>
+    <string name="onboarding_title_gsf">App 兼容程度</string>
+    <string name="onboarding_gms_microg">microG 係一個免費且開源嘅實作方案，透過重新開發，為 Android 裝置提供同 Google Play 服務類似嘅功能，令依賴呢啲服務嘅 apps 可以正常運行。\n\nmicroG 令 apps 可以接駁到相關嘅 Google API，喺提高兼容性嘅同時，亦為用家提供更佳嘅私隱保障。\n\n當你開啟依賴 Google 行動服務 (GMS) 嘅應用程式時，microG 會喺背景自動運行。</string>
+    <string name="manual_download_availability_warning">部分版本可能無法下載，或者唔兼容你嘅裝置。</string>
+    <string name="plexus_progress">檢查緊兼容性…</string>
+    <string name="details_compatibility_title">兼容性</string>
+    <string name="details_compatibility_gms_required_title">需要 Google Play Services</string>
+    <string name="details_compatibility_gms_required_subtitle">你可能需要安裝 Google 嘅專有程式庫，或者安裝 microG 呢類自由開源軟件嘅替代實作軟件。</string>
+    <string name="details_compatibility_gms_not_required_title">無需 Google Play Services</string>
+    <string name="details_compatibility_gms_not_required_subtitle">呢個 app 唔需要 Google 嘅專有程式庫都可以運作。不過，要正常使用，可能仍然需要其他第三方程式庫。</string>
+    <string name="details_compatibility_microg">使用 microG Project</string>
+    <string name="details_compatibility_no_gms">唔用 Google Play Services</string>
+    <string name="details_compatibility_status_compatible">完全兼容：正常運作，冇任何問題</string>
+    <string name="details_compatibility_status_limited">兼容有限：可能用唔到部分功能</string>
+    <string name="details_compatibility_status_unsupported">唔支援：郁唔到</string>
+    <string name="details_compatibility_status_unknown">未知：未檢查</string>
+    <string name="plexus_powered">由 Plexus 提供</string>
+    <string name="details_data_safety_collect">呢個 app 可能收集嘅資料</string>
+    <string name="details_data_safety_collect_none">開發者表示，呢個 app 唔會收集用戶資料。</string>
+    <string name="details_data_safety_shared">呢個 app 可能分享嘅資料</string>
+    <string name="details_data_safety_share_none">開發者表示，呢個 app 唔會同其他公司或機構分享用戶資料。</string>
+    <string name="details_data_safety_title">個人資料安全</string>
+    <string name="details_data_safety_subtitle">開發者申報嘅資料私隱及安全措施</string>
+    <string name="exodus_tracker_desc">呢個版本嘅 app 可能仲包含其他追蹤器，而 Exodus Privacy 嘅資料庫暫時未有收錄。</string>
+    <string name="pref_network_proxy_url_message">請輸入有效嘅 Proxy URL，將所有資料經由 Proxy 傳送。</string>
+    <string name="privacy_policy_subtitle">了解 Aurora Store 點樣使用你嘅資料</string>
+    <string name="exodus_report_trackers">喺 <xliff:g id="app_version_name">%2$s</xliff:g> 入面搵到 <xliff:g id="number_of_trackers">%1$d</xliff:g> 個已知追蹤器</string>
+    <string name="exodus_report_history">版本記錄</string>
+    <string name="exodus_history_version">%1$s (%2$s)</string>
+    <string name="exodus_history_subtitle">%1$s • %2$d 個追蹤器</string>
+    <string name="exodus_latest">最新</string>
+    <string name="download_version_unavailable">呢部裝置無法使用版本 %1$d</string>
+    <string name="download_failed_storage">儲存空間不足，無法下載呢個 app</string>
+    <string name="download_signing_key_rotated">請登入 Google 帳戶更新呢個 app：App 簽名鎖匙已變咗，無名氏下載無法處理呢種情況</string>
+    <string name="download_force_clear_all">強制清除全部</string>
 </resources>
