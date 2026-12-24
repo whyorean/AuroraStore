@@ -8,6 +8,7 @@ package com.aurora.store.tv.ui.panel
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
+import android.view.ViewTreeObserver
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.fadeIn
@@ -22,10 +23,10 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -55,7 +56,6 @@ import com.aurora.store.compose.composition.LocalMessenger
 import com.aurora.store.compose.composition.MessengerHost
 import com.aurora.store.compose.composition.rememberMessenger
 import kotlinx.coroutines.android.awaitFrame
-import kotlinx.coroutines.withTimeoutOrNull
 
 private const val PANEL_FRACTION = 0.4f
 private const val DIM = 0.4f
@@ -100,23 +100,22 @@ fun SidePanel(onDismissRequest: () -> Unit, content: @Composable ColumnScope.() 
                     val focusManager = LocalFocusManager.current
                     val keyboard = LocalSoftwareKeyboardController.current
                     val view = LocalView.current
-                    var focusMoves by remember { mutableIntStateOf(0) }
                     var askedToType by remember { mutableStateOf(false) }
-                    LaunchedEffect(focusMoves) {
-                        if (focusMoves == 0) {
-                            awaitFrame()
-                            // A new window may start with nothing focused, and the remote has
-                            // no pointer
-                            if (!hasFocus) focusManager.moveFocus(FocusDirection.Next)
+                    LaunchedEffect(Unit) {
+                        awaitFrame()
+                        // A new window may start with nothing focused, and the remote has
+                        // no pointer
+                        if (!hasFocus) focusManager.moveFocus(FocusDirection.Next)
+                    }
+                    // A text box raises the keyboard as soon as focus lands on it, and a TV
+                    // keyboard then takes the remote's arrows, so focus can't move on. Hiding
+                    // before its input session starts does nothing, so wait for it to show.
+                    DisposableEffect(view, keyboard) {
+                        val watch = ViewTreeObserver.OnGlobalLayoutListener {
+                            if (!askedToType && view.imeVisible()) keyboard?.hide()
                         }
-                        // A text box raises the keyboard as soon as focus lands on it, and a
-                        // TV keyboard then takes the remote's arrows, so focus can't move on.
-                        // Its input session starts a few frames later, and hiding before then
-                        // does nothing.
-                        withTimeoutOrNull(KEYBOARD_WAIT_MS) {
-                            while (!view.imeVisible()) awaitFrame()
-                            if (!askedToType) keyboard?.hide()
-                        }
+                        view.viewTreeObserver.addOnGlobalLayoutListener(watch)
+                        onDispose { view.viewTreeObserver.removeOnGlobalLayoutListener(watch) }
                     }
                     Box(
                         modifier = Modifier
@@ -128,7 +127,6 @@ fun SidePanel(onDismissRequest: () -> Unit, content: @Composable ColumnScope.() 
                                     event.key in DirectionKeys
                                 ) {
                                     askedToType = false
-                                    focusMoves++
                                 }
                                 // Compose text boxes raise the keyboard only on focus or touch;
                                 // once dismissed, OK on the remote is the only way back to it.
@@ -152,7 +150,6 @@ fun SidePanel(onDismissRequest: () -> Unit, content: @Composable ColumnScope.() 
 private val TypingKeys = setOf(Key.DirectionCenter, Key.Enter, Key.NumPadEnter)
 private val DirectionKeys =
     setOf(Key.DirectionUp, Key.DirectionDown, Key.DirectionLeft, Key.DirectionRight)
-private const val KEYBOARD_WAIT_MS = 1_000L
 
 private fun View.imeVisible(): Boolean =
     ViewCompat.getRootWindowInsets(this)?.isVisible(WindowInsetsCompat.Type.ime()) == true
