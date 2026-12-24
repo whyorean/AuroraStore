@@ -44,6 +44,12 @@ class AuthFailureTest {
     }
 
     @Test
+    fun aNewSessionPlayRefusesSaysPlayRejectedIt() {
+        assertThat(authFailureRes(SessionRejectedException(), fallback))
+            .isEqualTo(R.string.session_rejected)
+    }
+
+    @Test
     fun aDispenserRefusalKeepsItsOwnWording() {
         assertThat(authFailureRes(DispenserException("You are rate limited"), fallback)).isNull()
     }

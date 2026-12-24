@@ -233,15 +233,14 @@ class AuthProvider @Inject constructor(
     ): Result<AuthenticatedSession> {
         return withContext(Dispatchers.IO) {
             try {
-                return@withContext Result.success(
-                    sessionFactory.authenticate(
-                        email = email,
-                        token = token,
-                        tokenType = tokenType,
-                        device = spoofProvider.deviceProfile(),
-                        locale = spoofProvider.locale
-                    )
+                val session = sessionFactory.authenticate(
+                    email = email,
+                    token = token,
+                    tokenType = tokenType,
+                    device = spoofProvider.deviceProfile(),
+                    locale = spoofProvider.locale
                 )
+                return@withContext Result.success(sessionFactory.accepted(session))
             } catch (exception: CancellationException) {
                 throw exception
             } catch (exception: Exception) {
@@ -287,7 +286,7 @@ class AuthProvider @Inject constructor(
                     device = spoofProvider.deviceProfile(),
                     locale = spoofProvider.locale
                 ).copy(isDispensed = true)
-                return@withContext Result.success(session)
+                return@withContext Result.success(sessionFactory.accepted(session))
             } catch (exception: CancellationException) {
                 throw exception
             } catch (exception: Exception) {
