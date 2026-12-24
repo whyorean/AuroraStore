@@ -551,4 +551,24 @@
     <string name="toast_spoof_device_invalid">Penyamaran perangkat yang aktif tidak valid, dikembalikan ke pengaturan default</string>
     <string name="session_rejected">Google Play terus menolak sesi ini. Jika Anda menggunakan VPN, coba server lain, lalu masuk kembali.</string>
     <string name="authentication_required_update_check">Pemeriksaan pembaruan memerlukan akun Google Play yang sudah masuk; sesi anonim belum dapat memeriksa pembaruan secara massal.</string>
+    <string name="action_unfavourite">Hapus dari favorit</string>
+    <string name="installer_dhizuku_unavailable">Dhizuku belum terpasang atau belum disiapkan dengan benar.</string>
+    <string name="installer_dhizuku_outdated">Dhizuku terlalu lama. Perbarui Dhizuku ke versi 2.9 atau yang lebih baru.</string>
+    <string name="pref_install_mode_dhizuku">Installer Dhizuku</string>
+    <plurals name="installed_selected">
+        <item quantity="one">%1$d selected</item>
+        <item quantity="other">%1$d dipilih</item>
+    </plurals>
+    <string name="title_languages">Bahasa</string>
+    <string name="language_selected">Bahasa Anda</string>
+    <string name="language_primary">Utama · bahasa aplikasi dan Google Play</string>
+    <string name="language_secondary">File bahasa tambahan</string>
+    <string name="language_add">Tambahkan bahasa</string>
+    <string name="language_remove">Hapus bahasa</string>
+    <string name="language_search_hint">Cari bahasa atau wilayah</string>
+    <string name="language_no_results">Bahasa atau wilayah yang cocok tidak ditemukan</string>
+    <string name="dhizuku_installer_subtitle">Instalasi senyap melalui device owner Dhizuku</string>
+    <string name="dhizuku_installer_desc">Memerlukan Dhizuku yang disiapkan sebagai device owner dan izin yang telah diberikan; instalasi dicatat sebagai dipasang oleh Dhizuku</string>
+    <string name="details_more_in_app_purchases">Pembelian dalam aplikasi</string>
+    <string name="details_more_released_on">Dirilis pada</string>
 </resources>
