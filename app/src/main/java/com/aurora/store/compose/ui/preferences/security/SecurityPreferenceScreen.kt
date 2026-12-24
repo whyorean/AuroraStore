@@ -232,7 +232,7 @@ private fun ScreenContent(
                 item {
                     ListItem(
                         modifier = Modifier.clickable { timeoutDialogVisible = true },
-                        headlineContent = { Text(stringResource(R.string.app_lock_timeout_title)) },
+                        content = { Text(stringResource(R.string.app_lock_timeout_title)) },
                         supportingContent = { Text(timeoutLabel(lockTimeout)) }
                     )
                 }
@@ -251,7 +251,7 @@ private fun ScreenContent(
             item {
                 ListItem(
                     modifier = Modifier.clickable { showProxyDialog = true },
-                    headlineContent = { Text(stringResource(R.string.pref_network_proxy_url)) },
+                    content = { Text(stringResource(R.string.pref_network_proxy_url)) },
                     supportingContent = {
                         Text(proxyLabel ?: stringResource(R.string.pref_network_proxy_off))
                     }
@@ -270,7 +270,7 @@ private fun ScreenContent(
                 val policyTitle = stringResource(R.string.privacy_policy_title)
                 ListItem(
                     modifier = Modifier.clickable { openLink(URL_POLICY, policyTitle) },
-                    headlineContent = { Text(policyTitle) },
+                    content = { Text(policyTitle) },
                     supportingContent = { Text(stringResource(R.string.privacy_policy_subtitle)) }
                 )
             }

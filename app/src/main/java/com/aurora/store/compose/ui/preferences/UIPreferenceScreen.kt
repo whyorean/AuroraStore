@@ -133,7 +133,7 @@ private fun ScreenContent() {
             item {
                 ListItem(
                     modifier = Modifier.clickable { showThemeDialog = true },
-                    headlineContent = { Text(stringResource(R.string.pref_ui_theme)) },
+                    content = { Text(stringResource(R.string.pref_ui_theme)) },
                     supportingContent = { Text(themeEntries.getOrElse(themeStyle) { "" }) }
                 )
             }
@@ -172,7 +172,7 @@ private fun ScreenContent() {
                 item {
                     ListItem(
                         modifier = Modifier.clickable { showTabDialog = true },
-                        headlineContent = { Text(stringResource(R.string.pref_ui_layout_tab)) },
+                        content = { Text(stringResource(R.string.pref_ui_layout_tab)) },
                         supportingContent = { Text(tabEntries.getOrElse(selectedTab) { "" }) }
                     )
                 }

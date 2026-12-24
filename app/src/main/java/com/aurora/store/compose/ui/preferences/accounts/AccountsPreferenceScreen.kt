@@ -55,14 +55,14 @@ private fun ScreenContent(onNavigateTo: (Destination) -> Unit = {}, hasMicroG: B
             item {
                 ListItem(
                     modifier = Modifier.clickable { onNavigateTo(Destination.Accounts) },
-                    headlineContent = { Text(stringResource(R.string.title_account_manager)) },
+                    content = { Text(stringResource(R.string.title_account_manager)) },
                     supportingContent = { Text(stringResource(R.string.pref_accounts_summary)) }
                 )
             }
             item {
                 ListItem(
                     modifier = Modifier.clickable { onNavigateTo(Destination.Dispenser) },
-                    headlineContent = { Text(stringResource(R.string.pref_dispenser_title)) },
+                    content = { Text(stringResource(R.string.pref_dispenser_title)) },
                     supportingContent = { Text(stringResource(R.string.pref_dispenser_summary)) }
                 )
             }

@@ -303,7 +303,7 @@ private fun VersionRow(report: Report, isLatest: Boolean, onClick: () -> Unit) {
     val spacing = dimensionResource(R.dimen.spacing_small)
     ListItem(
         modifier = Modifier.clickable(onClick = onClick),
-        headlineContent = {
+        content = {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(spacing)

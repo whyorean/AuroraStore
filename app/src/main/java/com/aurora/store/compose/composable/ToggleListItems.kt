@@ -52,7 +52,7 @@ fun SwitchListItem(
             role = Role.Switch,
             onValueChange = onCheckedChange
         ),
-        headlineContent = { Text(text = title) },
+        content = { Text(text = title) },
         supportingContent = summary?.let { { Text(text = it) } },
         trailingContent = {
             Switch(checked = checked, onCheckedChange = null, enabled = enabled)

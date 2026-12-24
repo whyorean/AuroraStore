@@ -235,7 +235,7 @@ private fun ScreenContent(
                 item {
                     ListItem(
                         modifier = Modifier.clickable { showClearOwnerDialog = true },
-                        headlineContent = {
+                        content = {
                             Text(stringResource(R.string.pref_clear_device_owner_title))
                         },
                         supportingContent = {

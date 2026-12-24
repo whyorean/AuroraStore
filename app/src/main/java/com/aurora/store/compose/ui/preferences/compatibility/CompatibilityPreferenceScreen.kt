@@ -141,13 +141,13 @@ private fun ScreenContent(
             item {
                 ListItem(
                     modifier = Modifier.clickable { onNavigateTo(Destination.Spoof) },
-                    headlineContent = { Text(stringResource(R.string.title_spoof_manager)) }
+                    content = { Text(stringResource(R.string.title_spoof_manager)) }
                 )
             }
             item {
                 ListItem(
                     modifier = Modifier.clickable { showVendingDialog = true },
-                    headlineContent = { Text(stringResource(R.string.pref_vending_version_title)) },
+                    content = { Text(stringResource(R.string.pref_vending_version_title)) },
                     supportingContent = { Text(vendingEntries.getOrElse(vendingVersion) { "" }) }
                 )
             }
@@ -155,7 +155,7 @@ private fun ScreenContent(
             item {
                 ListItem(
                     modifier = Modifier.clickable { showResetDialog = true },
-                    headlineContent = {
+                    content = {
                         Text(
                             text = stringResource(R.string.pref_reset_all),
                             color = MaterialTheme.colorScheme.error

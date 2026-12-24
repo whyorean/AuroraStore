@@ -288,7 +288,7 @@ private fun ScreenContent(
             item {
                 ListItem(
                     modifier = Modifier.clickable { showAutoDialog = true },
-                    headlineContent = { Text(stringResource(R.string.pref_updates_auto)) },
+                    content = { Text(stringResource(R.string.pref_updates_auto)) },
                     supportingContent = { Text(autoEntries.getOrElse(autoMode) { "" }) }
                 )
             }
@@ -308,7 +308,7 @@ private fun ScreenContent(
                                 contentDescription = null
                             )
                         },
-                        headlineContent = {
+                        content = {
                             Text(
                                 text = stringResource(
                                     when (limit) {
@@ -330,7 +330,7 @@ private fun ScreenContent(
                 item {
                     ListItem(
                         modifier = Modifier.clickable { showFrequencyDialog = true },
-                        headlineContent = {
+                        content = {
                             Text(stringResource(R.string.pref_updates_check_frequency))
                         },
                         supportingContent = {
@@ -341,7 +341,7 @@ private fun ScreenContent(
                 item {
                     ListItem(
                         modifier = Modifier.clickable { showRestrictionsDialog = true },
-                        headlineContent = {
+                        content = {
                             Text(stringResource(R.string.pref_updates_restrictions_title))
                         },
                         supportingContent = {
@@ -361,7 +361,7 @@ private fun ScreenContent(
                     modifier = Modifier.clickable {
                         onNavigateTo(Destination.SourceFilters)
                     },
-                    headlineContent = {
+                    content = {
                         Text(stringResource(R.string.pref_source_filters_title))
                     },
                     supportingContent = {
@@ -372,7 +372,7 @@ private fun ScreenContent(
             item {
                 ListItem(
                     modifier = Modifier.clickable { onNavigateTo(Destination.Blacklist) },
-                    headlineContent = { Text(stringResource(R.string.title_blacklist_manager)) }
+                    content = { Text(stringResource(R.string.title_blacklist_manager)) }
                 )
             }
             item { PreferenceHeader(title = stringResource(R.string.pref_group_before_updating)) }

@@ -124,7 +124,7 @@ private fun ScreenContent() {
                 item {
                     ListItem(
                         modifier = Modifier.clickable { openAppNotificationSettings(context) },
-                        headlineContent = {
+                        content = {
                             Text(stringResource(R.string.pref_notification_disabled))
                         },
                         supportingContent = {
@@ -153,7 +153,7 @@ private fun ScreenContent() {
                 item { HorizontalDivider() }
                 item {
                     ListItem(
-                        headlineContent = {
+                        content = {
                             Text(stringResource(R.string.pref_notification_categories))
                         },
                         supportingContent = {
@@ -167,7 +167,7 @@ private fun ScreenContent() {
                             modifier = Modifier.clickable {
                                 openChannelSettings(context, channel.id)
                             },
-                            headlineContent = { Text(stringResource(channel.name)) },
+                            content = { Text(stringResource(channel.name)) },
                             trailingContent = {
                                 Icon(
                                     painter = painterResource(R.drawable.ic_open_in_new),

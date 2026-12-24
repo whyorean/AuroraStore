@@ -235,7 +235,7 @@ private fun ScreenContent(
                 val label = remember(name) { labelOf(name) }
                 ListItem(
                     modifier = Modifier.alpha(if (auroraOnly) DISABLED_ALPHA else 1f),
-                    headlineContent = { Text(text = label ?: name) },
+                    content = { Text(text = label ?: name) },
                     supportingContent = label?.let { { Text(text = name) } },
                     trailingContent = {
                         WithTooltip(label = stringResource(R.string.source_filters_remove)) {
@@ -269,7 +269,7 @@ private fun ScreenContent(
                             contentDescription = null
                         )
                     },
-                    headlineContent = { Text(stringResource(R.string.source_filters_add)) }
+                    content = { Text(stringResource(R.string.source_filters_add)) }
                 )
             }
         }
@@ -285,7 +285,7 @@ private fun SourceChoice(title: String, selected: Boolean, onSelect: () -> Unit)
             onClick = onSelect
         ),
         leadingContent = { RadioButton(selected = selected, onClick = null) },
-        headlineContent = { Text(text = title) }
+        content = { Text(text = title) }
     )
 }
 
@@ -326,7 +326,7 @@ private fun InstallerPickerDialog(
                             colors = ListItemDefaults.colors(
                                 containerColor = Color.Transparent
                             ),
-                            headlineContent = { Text(text = label) },
+                            content = { Text(text = label) },
                             supportingContent = if (label != name) {
                                 { Text(text = name) }
                             } else {
@@ -345,7 +345,7 @@ private fun InstallerPickerDialog(
                                 contentDescription = null
                             )
                         },
-                        headlineContent = {
+                        content = {
                             Text(stringResource(R.string.source_filters_pick_manual))
                         }
                     )

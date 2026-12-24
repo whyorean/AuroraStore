@@ -238,7 +238,7 @@ fun LanguagePreferenceScreen(
                                     contentDescription = null
                                 )
                             },
-                            headlineContent = { Text(locale.displayName) },
+                            content = { Text(locale.displayName) },
                             supportingContent = {
                                 Text(
                                     stringResource(
@@ -280,7 +280,7 @@ fun LanguagePreferenceScreen(
                                     contentDescription = null
                                 )
                             },
-                            headlineContent = {
+                            content = {
                                 Text(stringResource(R.string.language_use_system))
                             },
                             supportingContent = {
@@ -318,7 +318,7 @@ fun LanguagePreferenceScreen(
                             viewModel.search("")
                             focusManager.clearFocus()
                         },
-                        headlineContent = { Text(locale.displayName) },
+                        content = { Text(locale.displayName) },
                         supportingContent = {
                             val native = locale.getDisplayName(locale)
                             if (native != locale.displayName) Text(native)

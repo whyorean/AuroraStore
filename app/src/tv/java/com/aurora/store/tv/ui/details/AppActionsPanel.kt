@@ -70,7 +70,7 @@ fun AppActionsPanel(
                         AppAction.APP_INFO -> context.appInfo(app.packageName)
                     }
                 },
-                headlineContent = {
+                content = {
                     Text(
                         when (action) {
                             AppAction.MANUAL_DOWNLOAD -> stringResource(

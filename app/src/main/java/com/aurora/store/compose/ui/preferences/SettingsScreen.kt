@@ -138,7 +138,7 @@ private fun SettingsList(
                 leadingContent = {
                     Icon(painter = painterResource(entry.icon), contentDescription = null)
                 },
-                headlineContent = { Text(stringResource(entry.title)) },
+                content = { Text(stringResource(entry.title)) },
                 supportingContent = summary?.let {
                     {
                         Text(
