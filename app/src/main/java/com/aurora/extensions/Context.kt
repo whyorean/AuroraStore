@@ -15,6 +15,7 @@ import android.content.pm.PackageManager
 import android.content.pm.verify.domain.DomainVerificationManager
 import android.content.pm.verify.domain.DomainVerificationUserState
 import android.graphics.Color
+import android.net.ConnectivityManager
 import android.net.Uri
 import android.os.Bundle
 import android.os.Environment
@@ -176,6 +177,9 @@ fun Context.canWriteObbs(): Boolean = when {
     isRAndAbove -> File(Environment.getExternalStorageDirectory(), "Android/obb").canWrite()
     else -> checkManifestPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE)
 }
+
+fun Context.isOnMeteredNetwork(): Boolean =
+    getSystemService<ConnectivityManager>()?.isActiveNetworkMetered == true
 
 fun Context.isDomainVerified(domain: String): Boolean = when {
     isSAndAbove -> {

@@ -45,6 +45,7 @@ import com.aurora.store.data.room.download.Download
 import com.aurora.store.data.room.update.Update
 import com.aurora.store.data.room.update.UpdateRefusal
 import com.aurora.store.data.room.update.refusalIn
+import com.aurora.store.data.room.update.shownSize
 import com.aurora.store.viewmodel.all.SectionAction
 import com.aurora.store.viewmodel.all.UpdateSortBy
 import com.aurora.store.viewmodel.all.UpdatesViewModel
@@ -332,9 +333,6 @@ private fun SectionActionButton(action: SectionAction, onClick: (SectionAction) 
         }
     }
 }
-
-private val Update.shownSize: Long
-    get() = if (downloadSize > 0) downloadSize else size
 
 private fun LazyListScope.updateItems(
     entries: List<Pair<Update, Download?>>,
