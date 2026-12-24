@@ -42,37 +42,50 @@ import com.aurora.store.tv.ui.commons.remembersFocus
 /** A titled page of app cards, loading more as the remote reaches the end. */
 @Composable
 fun BrowseGrid(title: String, apps: LazyPagingItems<App>, onAppClick: (String) -> Unit) {
-    val focus = rememberFocusMemory()
     Column(modifier = Modifier.fillMaxSize()) {
         PageTitle(title)
-        when {
-            apps.itemCount > 0 -> CardGrid(dimensionResource(R.dimen.tv_app_card_width)) {
-                items(count = apps.itemCount, key = { index -> apps.appKey(index) }) { index ->
-                    val app = apps[index] ?: return@items
-                    AppCard(
-                        app = app,
-                        onClick = { onAppClick(app.packageName) },
-                        modifier = Modifier.remembersFocus(
-                            memory = focus,
-                            key = apps.appKey(index).toString(),
-                            first = index == 0
-                        )
+        PagedAppGrid(apps = apps, onAppClick = onAppClick, takesFocus = true)
+    }
+}
+
+/**
+ * App cards loading more as the remote reaches the end. With [takesFocus], the first card or
+ * Retry takes the remote; leave it off under tabs, which keep it.
+ */
+@Composable
+fun PagedAppGrid(
+    apps: LazyPagingItems<App>,
+    onAppClick: (String) -> Unit,
+    takesFocus: Boolean = false
+) {
+    val focus = rememberFocusMemory()
+    when {
+        apps.itemCount > 0 -> CardGrid(dimensionResource(R.dimen.tv_app_card_width)) {
+            items(count = apps.itemCount, key = { index -> apps.appKey(index) }) { index ->
+                val app = apps[index] ?: return@items
+                AppCard(
+                    app = app,
+                    onClick = { onAppClick(app.packageName) },
+                    modifier = Modifier.remembersFocus(
+                        memory = focus,
+                        key = apps.appKey(index).toString(),
+                        first = takesFocus && index == 0
                     )
-                }
+                )
             }
-
-            apps.loadState.refresh is LoadState.NotLoading -> CenteredText(
-                stringResource(R.string.no_apps_available)
-            )
-
-            apps.loadState.refresh is LoadState.Error -> ErrorPlaceholder(
-                modifier = Modifier.firstFocusOnTv(),
-                error = (apps.loadState.refresh as LoadState.Error).error,
-                onRetry = apps::retry
-            )
-
-            else -> CenteredProgress()
         }
+
+        apps.loadState.refresh is LoadState.NotLoading -> CenteredText(
+            stringResource(R.string.no_apps_available)
+        )
+
+        apps.loadState.refresh is LoadState.Error -> ErrorPlaceholder(
+            modifier = if (takesFocus) Modifier.firstFocusOnTv() else Modifier,
+            error = (apps.loadState.refresh as LoadState.Error).error,
+            onRetry = apps::retry
+        )
+
+        else -> CenteredProgress()
     }
 }
 
@@ -86,20 +99,6 @@ fun CardGrid(minWidth: Dp, content: LazyGridScope.() -> Unit) {
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.tv_row_spacing)),
         content = content
     )
-}
-
-@Composable
-fun AppGrid(apps: List<App>, onAppClick: (String) -> Unit) {
-    val focus = rememberFocusMemory()
-    CardGrid(dimensionResource(R.dimen.tv_app_card_width)) {
-        items(items = gridApps(apps), key = { it.packageName }) { app ->
-            AppCard(
-                app = app,
-                onClick = { onAppClick(app.packageName) },
-                modifier = Modifier.remembersFocus(focus, app.packageName)
-            )
-        }
-    }
 }
 
 @Composable

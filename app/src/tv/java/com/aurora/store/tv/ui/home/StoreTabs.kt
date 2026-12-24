@@ -20,6 +20,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -29,7 +30,7 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.tv.material3.Card
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
@@ -44,16 +45,14 @@ import com.aurora.store.R
 import com.aurora.store.compose.composable.ErrorPlaceholder
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.data.model.ViewState
-import com.aurora.store.tv.ui.browse.AppGrid
 import com.aurora.store.tv.ui.browse.CardGrid
 import com.aurora.store.tv.ui.browse.CenteredProgress
 import com.aurora.store.tv.ui.browse.CenteredText
+import com.aurora.store.tv.ui.browse.PagedAppGrid
 import com.aurora.store.tv.ui.commons.SectionTabs
 import com.aurora.store.tv.ui.commons.rememberFocusMemory
 import com.aurora.store.tv.ui.commons.remembersFocus
 import com.aurora.store.viewmodel.category.CategoryViewModel
-import com.aurora.store.viewmodel.topchart.ChartKey
-import com.aurora.store.viewmodel.topchart.TopChartViewModel
 
 private val CHARTS = listOf(
     TopChartType.TOP_SELLING_FREE to R.string.tab_top_free,
@@ -134,13 +133,12 @@ internal fun ForYou(
 private fun TopCharts(
     type: ContentType,
     onAppClick: (String) -> Unit,
-    viewModel: TopChartViewModel = hiltViewModel(key = "tv_charts_$type")
+    viewModel: TvChartViewModel = hiltViewModel(key = "tv_charts_$type")
 ) {
     var chart by rememberSaveable(type) { mutableIntStateOf(0) }
     val chartType = CHARTS[chart].first
-    LaunchedEffect(type, chartType) { viewModel.getStreamCluster(type, chartType) }
-    val states by viewModel.states.collectAsStateWithLifecycle()
-    val state = states[ChartKey(type, chartType)]
+    val apps = remember(type, chartType) { viewModel.apps(type, chartType) }
+        .collectAsLazyPagingItems()
 
     Column(modifier = Modifier.fillMaxSize()) {
         SectionTabs(
@@ -149,15 +147,7 @@ private fun TopCharts(
             onSelect = { chart = it },
             modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.spacing_xlarge))
         )
-        val apps = ((state as? ViewState.Success<*>)?.data as? StreamCluster)?.apps
-        when {
-            state is ViewState.Error -> ErrorPlaceholder(
-                onRetry = { viewModel.getStreamCluster(type, chartType) }
-            )
-            apps == null -> CenteredProgress()
-            apps.isEmpty() -> CenteredText(stringResource(R.string.no_apps_available))
-            else -> AppGrid(apps = apps, onAppClick = onAppClick)
-        }
+        PagedAppGrid(apps = apps, onAppClick = onAppClick)
     }
 }
 

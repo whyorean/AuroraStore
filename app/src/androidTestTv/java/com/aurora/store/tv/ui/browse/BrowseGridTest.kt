@@ -5,6 +5,9 @@
 
 package com.aurora.store.tv.ui.browse
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assert
@@ -12,6 +15,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
 import androidx.paging.Pager
@@ -20,8 +24,11 @@ import androidx.paging.PagingData
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
 import androidx.paging.compose.collectAsLazyPagingItems
+import androidx.tv.material3.Button
+import androidx.tv.material3.Text
 import com.aurora.gplayapi.model.App
 import com.aurora.store.IsolatedTest
+import com.aurora.store.compose.composable.firstFocusOnTv
 import com.aurora.store.tv.theme.Theme
 import java.io.IOException
 import kotlinx.coroutines.flow.flowOf
@@ -85,5 +92,46 @@ class BrowseGridTest : IsolatedTest() {
         val shown = composeTestRule.onAllNodesWithText("VLC").fetchSemanticsNodes()
         assertEquals(2, shown.size)
         composeTestRule.onAllNodesWithText("Kodi")[0].assertIsDisplayed()
+    }
+
+    @Test
+    fun aGridUnderTabsLeavesTheRemoteOnTheTabs() {
+        val vlc = App(packageName = "org.videolan.vlc", displayName = "VLC")
+        setContent {
+            Column {
+                Button(onClick = {}, modifier = Modifier.firstFocusOnTv()) { Text("Top free") }
+                PagedAppGrid(
+                    apps = remember { flowOf(PagingData.from(listOf(vlc))) }
+                        .collectAsLazyPagingItems(),
+                    onAppClick = {}
+                )
+            }
+        }
+        composeTestRule.onAllNodesWithText("VLC")[0].assertIsDisplayed()
+        composeTestRule.waitForIdle()
+
+        composeTestRule.onNode(isFocused()).assert(hasText("Top free"))
+    }
+
+    @Test
+    fun aGridUnderTabsKeepsRetryOffTheRemote() {
+        val pager = Pager(PagingConfig(pageSize = 20)) {
+            object : PagingSource<Int, App>() {
+                override fun getRefreshKey(state: PagingState<Int, App>): Int? = null
+
+                override suspend fun load(params: LoadParams<Int>): LoadResult<Int, App> =
+                    LoadResult.Error(IOException("offline"))
+            }
+        }
+        setContent {
+            Column {
+                Button(onClick = {}, modifier = Modifier.firstFocusOnTv()) { Text("Top free") }
+                PagedAppGrid(apps = pager.flow.collectAsLazyPagingItems(), onAppClick = {})
+            }
+        }
+        composeTestRule.onNodeWithText("Retry").assertIsDisplayed()
+        composeTestRule.waitForIdle()
+
+        composeTestRule.onNode(isFocused()).assert(hasText("Top free"))
     }
 }

@@ -43,8 +43,8 @@ import com.aurora.gplayapi.model.StreamCluster
 import com.aurora.store.compose.navigation.Destination
 import com.aurora.store.data.model.ViewState
 import com.aurora.store.tv.theme.Theme
-import com.aurora.store.tv.ui.browse.AppGrid
 import com.aurora.store.tv.ui.browse.BrowseGrid
+import com.aurora.store.tv.ui.browse.PagedAppGrid
 import com.aurora.store.tv.ui.commons.AppListRow
 import com.aurora.store.tv.ui.commons.rememberFocusMemory
 import com.aurora.store.tv.ui.commons.remembersFocus
@@ -190,7 +190,12 @@ class FocusReturnTest {
     @Test
     fun comingBackToATopChartFocusesTheCardThatWasOpened() {
         val apps = (1..40).map { app("Chart$it") }
-        setPage { AppGrid(apps = apps, onAppClick = { onDetails = true }) }
+        setPage {
+            PagedAppGrid(
+                apps = remember { flowOf(PagingData.from(apps)) }.collectAsLazyPagingItems(),
+                onAppClick = { onDetails = true }
+            )
+        }
         composeTestRule.onNodeWithText("Chart1").requestFocus()
         press(Key.DirectionDown, times = 4)
         press(Key.DirectionRight)
