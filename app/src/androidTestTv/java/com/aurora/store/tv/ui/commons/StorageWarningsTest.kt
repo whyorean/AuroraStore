@@ -5,12 +5,15 @@
 
 package com.aurora.store.tv.ui.commons
 
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.platform.app.InstrumentationRegistry
 import com.aurora.store.R
+import com.aurora.store.compose.composition.LocalMessenger
+import com.aurora.store.compose.composition.rememberMessenger
 import com.aurora.store.data.model.StorageRequirement
 import com.aurora.store.tv.theme.Theme
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -29,7 +32,13 @@ class StorageWarningsTest {
     @Test
     fun aDownloadThatWontFitSaysSoUntilDismissed() {
         val warnings = MutableSharedFlow<StorageRequirement>()
-        composeTestRule.setContent { Theme { StorageWarnings(warnings) } }
+        composeTestRule.setContent {
+            Theme {
+                CompositionLocalProvider(LocalMessenger provides rememberMessenger()) {
+                    StorageWarnings(warnings)
+                }
+            }
+        }
         composeTestRule.waitForIdle()
 
         runBlocking {

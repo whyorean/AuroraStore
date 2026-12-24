@@ -14,6 +14,7 @@ import androidx.core.content.getSystemService
 import com.aurora.extensions.isNMR1AndAbove
 import com.aurora.extensions.isOAndAbove
 import com.aurora.store.data.model.StorageRequirement
+import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -68,15 +69,25 @@ object StorageUtil {
         appCount = downloadSizes.size
     )
 
-    fun openFreeUpSpace(context: Context) {
-        val intent = if (isNMR1AndAbove) {
-            Intent(StorageManager.ACTION_MANAGE_STORAGE)
-        } else {
-            Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS)
+    /** The screens that can free [bytes] for downloads, best first. */
+    fun freeUpSpaceIntents(context: Context, bytes: Long): List<Intent> = buildList {
+        if (isNMR1AndAbove) {
+            add(
+                Intent(StorageManager.ACTION_MANAGE_STORAGE).apply {
+                    putExtra(StorageManager.EXTRA_REQUESTED_BYTES, bytes)
+                    downloadVolume(context)?.let { putExtra(StorageManager.EXTRA_UUID, it) }
+                }
+            )
         }
+        add(Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS))
+    }
 
-        runCatching { context.startActivity(intent) }.recoverCatching {
-            context.startActivity(Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS))
-        }.onFailure { Log.e(TAG, "Failed to open storage settings", it) }
+    private fun downloadVolume(context: Context): UUID? = if (isOAndAbove) {
+        runCatching {
+            val dir = PathUtil.getDownloadDirectory(context).apply { mkdirs() }
+            context.getSystemService<StorageManager>()!!.getUuidForPath(dir)
+        }.onFailure { Log.w(TAG, "Failed to find the download volume", it) }.getOrNull()
+    } else {
+        null
     }
 }
