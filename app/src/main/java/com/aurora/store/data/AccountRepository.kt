@@ -5,6 +5,7 @@
 
 package com.aurora.store.data
 
+import com.aurora.store.data.providers.LegacyAccountSettings
 import com.aurora.store.data.room.account.Account
 import com.aurora.store.data.room.account.AccountDao
 import com.aurora.store.data.room.account.AppAccountBinding
@@ -82,6 +83,15 @@ class AccountRepository @Inject constructor(
      * Removes an account and its bindings. If it was the default, promotes a new default
      * (anonymous preferred, else the oldest remaining). The default promotion is atomic.
      */
+    /**
+     * Moves the account [legacy] describes in, unless accounts are already here, then drops
+     * [legacy]: only once that account is saved.
+     */
+    suspend fun importLegacy(legacy: LegacyAccountSettings) {
+        if (getAll().isEmpty()) legacy.read()?.let { upsertAccount(it) }
+        legacy.clear()
+    }
+
     suspend fun removeAccount(id: String) {
         bindingDao.deleteByAccountId(id)
         accountDao.deleteAndEnsureDefault(id)

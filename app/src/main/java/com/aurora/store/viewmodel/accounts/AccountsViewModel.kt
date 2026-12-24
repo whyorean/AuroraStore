@@ -54,12 +54,11 @@ class AccountsViewModel @Inject constructor(
 
     private var pendingJob: Job? = null
 
-    /** Refreshes the session/token for every account; the default's prefs mirror is re-synced. */
+    /** Refreshes the session/token for every account. */
     fun refreshAll() {
         pendingJob = viewModelScope.launch(Dispatchers.IO) {
             val all = accountRepository.getAll()
             val failures = all.count { authProvider.refresh(it.id, interactive = true).isFailure }
-            authProvider.syncDefaultToPrefs()
             _refreshResult.emit(failures)
         }
     }
@@ -79,10 +78,7 @@ class AccountsViewModel @Inject constructor(
     fun remove(account: Account) {
         viewModelScope.launch(Dispatchers.IO) {
             val wasDefault = account.isDefault
-            accountRepository.removeAccount(account.id)
-            // Keep the legacy login gate / refresh prefs in sync with the new DB default (or clear
-            // them when nothing is left) — otherwise removing the active account doesn't log out.
-            authProvider.syncDefaultToPrefs()
+            authProvider.removeAccount(account.id)
             when {
                 accountRepository.getDefault() == null -> _removeResult.emit(
                     RemoveResult.LOGGED_OUT

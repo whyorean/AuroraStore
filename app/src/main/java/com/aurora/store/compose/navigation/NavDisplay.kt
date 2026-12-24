@@ -76,10 +76,8 @@ import com.aurora.store.compose.ui.spoof.SpoofScreen
 import com.aurora.store.data.event.AuthEvent
 import com.aurora.store.data.event.InstallerEvent
 import com.aurora.store.data.model.AccountType
-import com.aurora.store.data.providers.AccountProvider
 import com.aurora.store.data.providers.AuthProvider
 import com.aurora.store.util.PackageUtil
-import com.aurora.store.util.Preferences
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
@@ -112,14 +110,16 @@ fun NavDisplay(startDestination: NavKey) {
     val axisOffset = with(LocalDensity.current) { SharedAxisOffset.roundToPx() } *
         if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1 else 1
 
-    fun isMicroGAuthInvalidated(): Boolean =
-        Preferences.getBoolean(context, Preferences.PREFERENCE_AUTH_VIA_MICROG, false) &&
-            AccountProvider.getAccountType(context) == AccountType.GOOGLE &&
-            !PackageUtil.hasSupportedMicroGVariant(context)
-
     fun authProvider() =
         EntryPointAccessors.fromApplication(context, NavDisplayEntryPoint::class.java)
             .authProvider()
+
+    fun isMicroGAuthInvalidated(): Boolean {
+        val account = authProvider().defaultAccount ?: return false
+        return account.type == AccountType.GOOGLE &&
+            account.authViaMicroG &&
+            !PackageUtil.hasSupportedMicroGVariant(context)
+    }
 
     fun handleMicroGRemoved() {
         context.toast(R.string.microg_removed_auth_warning)

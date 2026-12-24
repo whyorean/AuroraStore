@@ -13,10 +13,8 @@ import androidx.work.WorkerParameters
 import com.aurora.gplayapi.session.AuthenticatedSession
 import com.aurora.gplayapi.session.TokenType
 import com.aurora.store.data.model.AccountType
-import com.aurora.store.data.providers.AccountProvider
 import com.aurora.store.data.providers.AuthProvider
 import com.aurora.store.data.providers.GoogleAccountTokenProvider
-import com.aurora.store.util.Preferences
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import kotlin.coroutines.cancellation.CancellationException
@@ -52,7 +50,7 @@ open class AuthWorker @AssistedInject constructor(
         if (refreshAuth() == AuthOutcome.VALID) Result.success() else Result.failure()
 
     protected suspend fun refreshAuth(): AuthOutcome {
-        if (!AccountProvider.isLoggedIn(context)) {
+        if (!authProvider.isSignedIn) {
             Log.i(TAG, "User has logged out!")
             return AuthOutcome.FAILED
         }
@@ -81,32 +79,22 @@ open class AuthWorker @AssistedInject constructor(
 
         // Generate and validate new auth
         try {
-            val accountType = AccountProvider.getAccountType(context)
+            val account = checkNotNull(authProvider.defaultAccount) { "Signed out" }
+            val accountType = account.type
             val authData = when (accountType) {
-                AccountType.GOOGLE -> {
-                    val email = AccountProvider.getLoginEmail(context)
-                    val tokenPair = AccountProvider.getLoginToken(context)
-
-                    if (email == null || tokenPair == null) {
-                        throw Exception()
+                AccountType.GOOGLE -> when (val aasToken = account.aasToken) {
+                    null -> {
+                        Log.i(TAG, "Refreshing AuthData via AccountManager")
+                        val oldToken = checkNotNull(account.authToken) { "No token to refresh" }
+                        val newToken = tokenProvider.fetchAuthToken(account.email, oldToken)
+                        authProvider.buildGoogleAuthData(account.email, newToken, TokenType.AUTH)
+                            .getOrThrow()
                     }
 
-                    when (tokenPair.second) {
-                        TokenType.AAS -> {
-                            Log.i(TAG, "Refreshing AuthData for personal account")
-                            authProvider.buildGoogleAuthData(
-                                email,
-                                tokenPair.first,
-                                TokenType.AAS
-                            ).getOrThrow()
-                        }
-
-                        TokenType.AUTH -> {
-                            Log.i(TAG, "Refreshing AuthData via AccountManager")
-                            val newToken = tokenProvider.fetchAuthToken(email, tokenPair.first)
-                            authProvider.buildGoogleAuthData(email, newToken, TokenType.AUTH)
-                                .getOrThrow()
-                        }
+                    else -> {
+                        Log.i(TAG, "Refreshing AuthData for personal account")
+                        authProvider.buildGoogleAuthData(account.email, aasToken, TokenType.AAS)
+                            .getOrThrow()
                     }
                 }
 
@@ -116,15 +104,11 @@ open class AuthWorker @AssistedInject constructor(
                 }
             }
 
-            require(verifyAndSaveAuth(authData, accountType) != null)
+            require(verifyAuth(authData, accountType) != null)
             authProvider.persistAccount(
                 authData = authData,
                 accountType = accountType,
-                authViaMicroG = Preferences.getBoolean(
-                    context,
-                    Preferences.PREFERENCE_AUTH_VIA_MICROG,
-                    false
-                ),
+                authViaMicroG = account.authViaMicroG,
                 makeDefault = true
             )
             Log.i(TAG, "Refreshed AuthData successfully")
@@ -137,19 +121,11 @@ open class AuthWorker @AssistedInject constructor(
         }
     }
 
-    private suspend fun verifyAndSaveAuth(
+    private suspend fun verifyAuth(
         authData: AuthenticatedSession,
         accountType: AccountType
     ): AuthenticatedSession? =
         if (authData.authToken.isNotEmpty() && authData.deviceConfigToken.isNotEmpty()) {
-            authProvider.saveAuthData(authData)
-            AccountProvider.login(
-                context,
-                authData.email,
-                authData.aasToken?.ifBlank { authData.authToken } ?: authData.authToken,
-                if (authData.aasToken.isNullOrBlank()) TokenType.AUTH else TokenType.AAS,
-                accountType
-            )
             authData
         } else {
             authProvider.removeFailedAccount(accountType, authData.email)

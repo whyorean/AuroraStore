@@ -7,7 +7,6 @@ package com.aurora.store.data.providers
 
 import android.content.Context
 import android.util.Log
-import com.aurora.Constants
 import com.aurora.extensions.runCatchingCancellable
 import com.aurora.gplayapi.android.AndroidLogger
 import com.aurora.gplayapi.device.DeviceProfile
@@ -26,7 +25,6 @@ import com.aurora.store.data.model.Auth
 import com.aurora.store.data.room.AuroraDatabase
 import com.aurora.store.data.room.account.Account
 import com.aurora.store.util.Preferences
-import com.aurora.store.util.Preferences.PREFERENCE_AUTH_DATA
 import com.aurora.store.util.Preferences.PREFERENCE_DISPENSER_URLS
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.IOException
@@ -96,7 +94,7 @@ class AuthProvider @Inject constructor(
         AuroraApp.scope.launch {
             try {
                 sealCredentialsOnce()
-                importLegacyAccountIfNeeded()
+                accountRepository.importLegacy(LegacyAccountPrefs(context))
                 accountRepository.defaultAccount.collect { account ->
                     cachedDefault = account
                     cachedAuthData = decodeAuthData(account)
@@ -112,6 +110,13 @@ class AuthProvider @Inject constructor(
     /** Default account's session (or `null`). Served from the cache when warm (see [init]). */
     val authData: AuthenticatedSession?
         get() = if (cacheWarm) cachedAuthData else decodeAuthData(defaultAccountSnapshot())
+
+    /** The default account, or null when signed out. Served from the cache when warm (see [init]). */
+    val defaultAccount: Account?
+        get() = defaultAccountSnapshot()
+
+    val isSignedIn: Boolean
+        get() = defaultAccount != null
 
     /** Whether the default account is anonymous. Served from the cache when warm (see [init]). */
     val isAnonymous: Boolean
@@ -141,7 +146,7 @@ class AuthProvider @Inject constructor(
         cachedDefault
     } else {
         runBlocking {
-            importLegacyAccountIfNeeded()
+            accountRepository.importLegacy(LegacyAccountPrefs(context))
             accountRepository.getDefault()
         }
     }
@@ -152,10 +157,8 @@ class AuthProvider @Inject constructor(
      * A session persisted before this migration is v3 `AuthData` JSON, a different shape v4
      * cannot read - caught here rather than propagated, and treated the same as "no session":
      * [AuthViewModel]'s existing invalid-session path already re-mints from the plain
-     * email/token this class keeps redundantly ([AccountProvider]'s prefs mirror for the
-     * default account, [Account.aasToken]/[Account.authToken] for every other one via
-     * [refresh]), so this is a one-time, automatic re-login on first use after upgrading,
-     * never a hard failure.
+     * email/token every account keeps ([Account.aasToken]/[Account.authToken]), so this is a
+     * one-time, automatic re-login on first use after upgrading, never a hard failure.
      */
     private fun decodeAuthData(account: Account?): AuthenticatedSession? =
         account?.authDataJson?.takeIf { it.isNotBlank() }?.let {
@@ -418,30 +421,8 @@ class AuthProvider @Inject constructor(
     suspend fun setDefaultAccount(accountId: String): Result<Unit> = exclusiveRefresh {
         refreshUnlocked(accountId, interactive = true).map {
             accountRepository.setDefault(accountId)
-            syncDefaultToPrefs()
+            reloadDefault()
         }
-    }
-
-    /**
-     * Mirrors the current DB default account into the legacy single-account prefs. The login gate
-     * (`AccountProvider.isLoggedIn`) and the session-refresh paths still read those prefs, so this
-     * must be called after every change of *which* account is the default (login, set-default,
-     * account removal) to keep them in sync with the DB. Clears the prefs when no default remains.
-     */
-    suspend fun syncDefaultToPrefs() {
-        val account = accountRepository.getDefault()
-        if (account == null) {
-            AccountProvider.logout(context)
-            return
-        }
-        val token = account.aasToken ?: account.authToken.orEmpty()
-        AccountProvider.login(context, account.email, token, account.tokenType, account.type)
-        account.authDataJson?.let { Preferences.putString(context, PREFERENCE_AUTH_DATA, it) }
-        Preferences.putBoolean(
-            context,
-            Preferences.PREFERENCE_AUTH_VIA_MICROG,
-            account.authViaMicroG
-        )
     }
 
     /**
@@ -472,44 +453,36 @@ class AuthProvider @Inject constructor(
         accountRepository.upsertAccount(account)
         if (makeDefault) {
             accountRepository.setDefault(account.id)
-            syncDefaultToPrefs()
+            reloadDefault()
         }
     }
 
     /**
-     * Full sign-out: removes every account from the DB and clears the legacy single-account
-     * prefs. Used by the auth-failure / reset paths so a stale account row can't linger as the
-     * DB is now the source of truth. Uses `runBlocking` (see [authData]); call sparingly.
+     * Full sign-out: removes every account. Used by the auth-failure / reset paths. Uses
+     * `runBlocking` (see [authData]); call sparingly.
      */
     fun logout() = runBlocking {
-        // Prefs before and after: with the accounts gone and ACCOUNT_SIGNED_IN still set, the
-        // legacy import could bring the account back, and a mirror of the default account
-        // (syncDefaultToPrefs) meanwhile could set the prefs again
-        AccountProvider.logout(context)
+        // First, or the legacy import could bring a restored account back once the rows are gone
+        LegacyAccountPrefs(context).clear()
         accountRepository.getAll().forEach { accountRepository.removeAccount(it.id) }
-        AccountProvider.logout(context)
+        reloadDefault()
     }
 
-    suspend fun removeFailedAccount(accountType: AccountType, email: String) {
-        accountRepository.removeAccount(Account.idFor(accountType, email))
-        if (accountRepository.getAll().isEmpty()) {
-            removeAuthData(context)
-            AccountProvider.logout(context)
-        }
+    /** Removes [accountId]; another account, if one is left, becomes the default. */
+    suspend fun removeAccount(accountId: String) {
+        accountRepository.removeAccount(accountId)
+        reloadDefault()
     }
 
-    /**
-     * Saves given [AuthenticatedSession]
-     */
-    fun saveAuthData(authData: AuthenticatedSession) {
-        Preferences.putString(context, PREFERENCE_AUTH_DATA, json.encodeToString(authData))
-    }
+    suspend fun removeFailedAccount(accountType: AccountType, email: String) =
+        removeAccount(Account.idFor(accountType, email))
 
-    /**
-     * Removes saved session
-     */
-    fun removeAuthData(context: Context) {
-        Preferences.remove(context, PREFERENCE_AUTH_DATA)
+    // The [init] collector catches up a moment after a write, and whoever changed the default
+    // reads it at once: Splash, right after the last account is removed
+    private suspend fun reloadDefault() {
+        val account = accountRepository.getDefault()
+        cachedDefault = account
+        cachedAuthData = decodeAuthData(account)
     }
 
     /**
@@ -550,39 +523,6 @@ class AuthProvider @Inject constructor(
                 .getOrDefault(false)
         }
         if (purged) Preferences.putBooleanNow(context, PREFERENCE_CREDENTIALS_SEALED, true)
-    }
-
-    private suspend fun importLegacyAccountIfNeeded() {
-        if (accountRepository.getAll().isNotEmpty()) return
-        if (!Preferences.getBoolean(context, Constants.ACCOUNT_SIGNED_IN, false)) return
-
-        val type = if (Preferences.getString(context, Constants.ACCOUNT_TYPE) == "GOOGLE") {
-            AccountType.GOOGLE
-        } else {
-            AccountType.ANONYMOUS
-        }
-        val email = Preferences.getString(context, Constants.ACCOUNT_EMAIL_PLAIN)
-        val aas = Preferences.getString(context, Constants.ACCOUNT_AAS_PLAIN).ifBlank { null }
-        val auth = Preferences.getString(context, Constants.ACCOUNT_AUTH_PLAIN).ifBlank { null }
-        val rawAuth = Preferences.getString(context, PREFERENCE_AUTH_DATA).ifBlank { null }
-
-        accountRepository.upsertAccount(
-            Account(
-                id = Account.idFor(type, email),
-                type = type,
-                email = email.ifBlank { "anonymous@aurora" },
-                aasToken = aas,
-                authToken = auth,
-                tokenType = if (aas != null) TokenType.AAS else TokenType.AUTH,
-                authViaMicroG = Preferences.getBoolean(
-                    context,
-                    Preferences.PREFERENCE_AUTH_VIA_MICROG,
-                    false
-                ),
-                authDataJson = rawAuth,
-                isDefault = true
-            )
-        )
     }
 
     @Throws(DispenserException::class)

@@ -32,7 +32,6 @@ import com.aurora.store.data.model.BuildType
 import com.aurora.store.data.model.SelfUpdate
 import com.aurora.store.data.model.UpdateCheckResult
 import com.aurora.store.data.model.UpdateMode
-import com.aurora.store.data.providers.AccountProvider
 import com.aurora.store.data.providers.AuthProvider
 import com.aurora.store.data.providers.BlacklistProvider
 import com.aurora.store.data.providers.GoogleAccountTokenProvider
@@ -148,7 +147,7 @@ class UpdateWorker @AssistedInject constructor(
             )
         )
 
-        if (updateMode == UpdateMode.DISABLED || !AccountProvider.isLoggedIn(context)) {
+        if (updateMode == UpdateMode.DISABLED || !authProvider.isSignedIn) {
             Log.i(TAG, "Updates are disabled, bailing out!")
             return Result.failure()
         }
