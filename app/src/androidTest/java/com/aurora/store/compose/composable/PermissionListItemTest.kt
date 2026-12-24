@@ -7,9 +7,9 @@ package com.aurora.store.compose.composable
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
-import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.onNodeWithText
 import com.aurora.store.IsolatedTest
 import com.aurora.store.R
@@ -46,6 +46,7 @@ class PermissionListItemTest : IsolatedTest() {
 
         composeTestRule.onNodeWithText("Granted")
             .assertIsDisplayed()
-            .assertIsNotEnabled()
+            .assertHasNoClickAction()
+        composeTestRule.onNodeWithText("Grant").assertDoesNotExist()
     }
 }
