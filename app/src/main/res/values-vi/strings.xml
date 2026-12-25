@@ -194,7 +194,7 @@
     </plurals>
     <string name="notification_updates_available_desc_1">Có phiên bản mới cho <xliff:g id="app_one_name">%1$s</xliff:g></string>
     <string name="failed_to_fetch_report">Không thể lấy báo cáo riêng tư</string>
-    <string name="access_denied_using_vpn">Truy cập bị từ chối! Bạn có đang dùng VPN hay Tor không\?</string>
+    <string name="access_denied_using_vpn">Truy cập bị từ chối! Bạn có đang dùng VPN hay Tor không?</string>
     <string name="failed_generating_session">Không thể tạo phiên session, mã lỗi: <xliff:g id="status_code">%1$d</xliff:g></string>
     <string name="bad_request">Lỗi nội bộ! Hãy thử lại sau một thời gian</string>
     <string name="login_rate_limited">Rất tiếc, bạn đã bị giới hạn</string>
