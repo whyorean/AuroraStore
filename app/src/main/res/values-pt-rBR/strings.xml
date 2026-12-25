@@ -620,4 +620,9 @@
     <string name="action_turn_off">Desligar</string>
     <string name="action_copy">Copiar</string>
     <string name="action_select">Selecionar</string>
+    <string name="action_deselect">Remover seleção</string>
+    <string name="action_select_all">Selecionar tudo</string>
+    <string name="action_more_options">Mais opções</string>
+    <string name="action_clear_selection">Limpar seleção</string>
+    <string name="favorite_added">%1$s adicionado aos favoritos</string>
 </resources>
