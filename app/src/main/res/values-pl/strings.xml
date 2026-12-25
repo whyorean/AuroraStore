@@ -710,4 +710,11 @@
     </plurals>
     <string name="privacy_reports_title">Raporty prywatności</string>
     <string name="confirm_deeplink_developer">Strona dewelopera: %1$s</string>
+    <string name="pref_reset_all">Zresetuj wszystkie ustawienia</string>
+    <string name="pref_vending_version_named">Google Play <xliff:g id="version">%1$s</xliff:g></string>
+    <string name="pref_network_proxy_off">Wyłączony</string>
+    <string name="pref_source_filters_desc_fdroid">Aplikacje z F-Droid są pomijane</string>
+    <string name="source_filters_from_header">Aktualizuj aplikacje zainstalowane przez</string>
+    <string name="source_filters_any">Dowolne źródło</string>
+    <string name="source_filters_aurora_only">Tylko Aurora Store</string>
 </resources>
