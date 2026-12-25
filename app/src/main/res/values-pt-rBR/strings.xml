@@ -625,4 +625,7 @@
     <string name="action_more_options">Mais opções</string>
     <string name="action_clear_selection">Limpar seleção</string>
     <string name="favorite_added">%1$s adicionado aos favoritos</string>
+    <string name="favorite_removed">%1$s removido dos favoritos</string>
+    <string name="favorite_state_on">Nos favoritos</string>
+    <string name="favorite_state_off">Não está nos favoritos</string>
 </resources>
