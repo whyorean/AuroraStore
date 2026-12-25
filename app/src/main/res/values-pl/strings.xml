@@ -375,7 +375,7 @@
     <string name="force_restart_snack">Uruchomić ponownie, aby zastosować zmiany?</string>
     <string name="preparing_to_download">Przygotowywanie do pobrania</string>
     <string name="verifying_downloads">Weryfikowanie pobranych plików</string>
-    <string name="action_retry">Ponów</string>
+    <string name="action_retry">Spróbuj ponownie</string>
     <string name="action_view_on_play">Zobacz w Play Store</string>
     <string name="header_blacklist_others">Pozostałe</string>
     <string name="header_blacklist_selected">Na czarnej liście</string>
@@ -717,4 +717,53 @@
     <string name="source_filters_from_header">Aktualizuj aplikacje zainstalowane przez</string>
     <string name="source_filters_any">Dowolne źródło</string>
     <string name="source_filters_aurora_only">Tylko Aurora Store</string>
+    <string name="source_filters_pick_title">Wyklucz instalator</string>
+    <string name="source_filters_pick_empty">Na tym urządzeniu nie ma innych instalatorów</string>
+    <string name="source_filters_pick_manual">Wprowadź nazwę pakietu</string>
+    <string name="source_filters_add_invalid">Wpisz nazwę pakietu (np. org.fdroid.fdroid)</string>
+    <string name="source_filters_add_duplicate">Ten instalator jest już na liście</string>
+    <string name="details_not_on_play">Ta aplikacja nie ma strony w Google Play</string>
+    <plurals name="details_available_countries">
+        <item quantity="one">Dostępna w %1$d kraju</item>
+        <item quantity="few">Dostępna w %1$d krajach</item>
+        <item quantity="many">Dostępna w %1$d krajach</item>
+        <item quantity="other">Verfügbar in %1$d Ländern</item>
+    </plurals>
+    <plurals name="updates_skipped_new_trackers">
+        <item quantity="one">Pominięto %1$d aktualizację dodającą moduły śledzące</item>
+        <item quantity="few">Pominięto %1$d aktualizacje dodające moduły śledzące</item>
+        <item quantity="many">Pominięto %1$d aktualizacji dodających moduły śledzące</item>
+        <item quantity="other">%1$d Updates übersprungen, die Tracker hinzufügen</item>
+    </plurals>
+    <string name="updates_new_permissions_badge">Nowe uprawnienia</string>
+    <string name="updates_metered_title">Zaktualizować przez połączenie taryfowe?</string>
+    <plurals name="updates_trackers_title">
+        <item quantity="one">%1$d aktualizacja dodaje moduły śledzące</item>
+        <item quantity="few">%1$d aktualizacje dodają moduły śledzące</item>
+        <item quantity="many">%1$d aktualizacji dodaje moduły śledzące</item>
+        <item quantity="other">%1$d Updates fügen Tracker hinzu</item>
+    </plurals>
+    <plurals name="updates_trackers_row">
+        <item quantity="one">%1$s: %2$d nowy moduł śledzący</item>
+        <item quantity="few">%1$s: %2$d nowe moduły śledzące</item>
+        <item quantity="many">%1$s: %2$d nowych modułów śledzących</item>
+        <item quantity="other">%1$s: %2$d neue Tracker</item>
+    </plurals>
+    <string name="action_skip_these">Pomiń je</string>
+    <string name="update_refused_not_available">niedostępna dla tego konta</string>
+    <string name="update_refused_country">niedostępna w kraju przypisanym do tego konta</string>
+    <string name="update_refused_incompatible">niekompatybilna z tym urządzeniem</string>
+    <string name="update_refused_removed">usunięta z Google Play</string>
+    <string name="update_refused_needs_account">wymaga zalogowania się na konto Google</string>
+    <string name="app_marker_update">Dostępna jest aktualizacja</string>
+    <plurals name="install_favourites_title">
+        <item quantity="one">Zainstalować %d aplikację?</item>
+        <item quantity="few">Zainstalować %d aplikacje?</item>
+        <item quantity="many">Zainstalować %d aplikacji?</item>
+        <item quantity="other">%d Apps installieren?</item>
+    </plurals>
+    <string name="install_favourites_size">%1$s do pobrania.</string>
+    <string name="dispenser_restore_default">Przywróć domyślnego dostawcę</string>
+    <string name="toast_review_delete_failed">Nie udało się usunąć Twojej recenzji</string>
+    <string name="language_use_system">Użyj języka systemu</string>
 </resources>
