@@ -201,7 +201,7 @@
     <string name="installer_shizuku_unavailable">Shizuku не встановлено або не налаштовано належним чином.</string>
     <string name="pref_install_mode_shizuku">Установлювач Shizuku</string>
     <string name="failed_to_fetch_report">Не вдалось отримати звіт про приватність</string>
-    <string name="access_denied_using_vpn">У доступі відмовлено! Ви використовуєте VPN або Tor\?</string>
+    <string name="access_denied_using_vpn">У доступі відмовлено! Ви використовуєте VPN або Tor?</string>
     <string name="login_rate_limited">Ви обмежені тарифом</string>
     <string name="failed_generating_session">Не вдалося створити сеанс, код помилки: <xliff:g id="status_code">%1$d</xliff:g></string>
     <string name="bad_request">Внутрішня помилка! Повторіть спробу згодом</string>
