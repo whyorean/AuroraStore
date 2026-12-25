@@ -38,7 +38,7 @@
     <string name="title_apps_games">Meine Apps &amp; Spiele</string>
     <string name="title_apps">Apps</string>
     <string name="onboarding_permission_installer_desc">Installation von Apps aus Aurora Store zulassen</string>
-    <string name="installer_status_failure_incompatible">Inkompatible App</string>
+    <string name="installer_status_failure_incompatible">Diese App ist mit diesem Gerät nicht kompatibel</string>
     <string name="details_more_about_app">Mehr über die App</string>
     <string name="action_info">Infos zur App</string>
     <string name="toast_anonymous_restriction">Bei anonymen Konten nicht verfügbar</string>
@@ -51,7 +51,7 @@
     <string name="title_games">Spiele</string>
     <string name="title_download_manager">Downloads</string>
     <string name="title_device">Gerät</string>
-    <string name="title_blacklist_manager">Sperrlisten-Verwaltung</string>
+    <string name="title_blacklist_manager">Ausgeblendete Apps</string>
     <string name="title_account_manager">Konten</string>
     <string name="title_about">Über</string>
     <string name="tab_trending">Trends</string>
@@ -77,15 +77,15 @@
     <string name="menu_license">Lizenz</string>
     <string name="menu_disclaimer">Haftungsausschluss</string>
     <string name="installer_status_success">Erfolgreich installiert</string>
-    <string name="installer_status_failure_storage">Zu wenig Speicherplatz</string>
-    <string name="installer_status_failure_invalid">Ungültige oder beschädigte APK-Datei</string>
-    <string name="installer_status_failure_conflict">Es existiert ein einen Konflikt verursachendes Paket</string>
-    <string name="installer_status_failure_session">Sitzung konnte nicht erstellt werden</string>
-    <string name="installer_status_failure_blocked">Installation wurde blockiert</string>
-    <string name="installer_status_failure">Installationsmethode fehlgeschlagen</string>
+    <string name="installer_status_failure_storage">Nicht genügend Speicherplatz. Schaffe Speicherplatz frei und versuche es erneut.</string>
+    <string name="installer_status_failure_invalid">Die heruntergeladenen Dateien sind beschädigt. Lade die App erneut herunter.</string>
+    <string name="installer_status_failure_conflict">Eine mit einem anderen Schlüssel signierte Version ist bereits installiert. Deinstalliere diese zuerst.</string>
+    <string name="installer_status_failure_session">Die Installation konnte nicht gestartet werden. Versuche es erneut oder wähle in den Einstellungen eine andere Installationsmethode aus.</string>
+    <string name="installer_status_failure_blocked">Android hat die Installation blockiert</string>
+    <string name="installer_status_failure">Die App konnte nicht installiert werden</string>
     <string name="installer_service_misconfigured">Bitte zuerst Aurora Services einrichten und alle Berechtigungen erteilen.</string>
     <string name="installer_service_unavailable">Diese Methode ist für Installationen nicht verfügbar. Aurora Services 1.0.9 oder höher installieren oder die Installationsmethode ändern.</string>
-    <string name="installer_service_available">Aurora Services sind verfügbar und bereit zur Installation.</string>
+    <string name="installer_service_available">Aurora Services ist verfügbar und bereit zur Installation.</string>
     <string name="installer_root_unavailable">Aurora Store verfügt nicht über Root-Zugriff. Erlaube dies in deinem Root-Manager und versuche es dann erneut.</string>
     <string name="filter_review_two">Zwei</string>
     <string name="filter_review_three">Drei</string>
@@ -271,7 +271,7 @@
     <string name="toast_fav_import_failed">Importieren der Favoriten fehlgeschlagen!</string>
     <string name="toast_fav_export_failed">Exportieren der Favoriten fehlgeschlagen!</string>
     <string name="export_app_summary_fail">Exportieren des App-Bundles fehlgeschlagen</string>
-    <string name="pref_network_proxy_url_message">Gib eine gültige URL eines Proxyservers ein, um alle Daten durch diesen zu leiten.</string>
+    <string name="pref_network_proxy_url_message">Gib eine http://- oder socks5://-Proxy-URL ein, um den Datenverkehr der App über diesen Proxy zu leiten. Die Anmeldeseite von Google nutzt den Proxy nicht. Aurora Store wird neu gestartet, um die Änderung zu übernehmen.</string>
     <string name="export_app_summary_success">App-Bundle erfolgreich exportiert</string>
     <string name="check_updates">Nach Updates suchen</string>
     <string name="onboarding_permission_installer_legacy_desc">Installation von Apps aus unbekannten Quellen zulassen</string>
@@ -359,7 +359,7 @@
     <string name="preparing_to_install">Vorbereiten zur Installation</string>
     <string name="permission_required">Berechtigung erforderlich</string>
     <string name="permissions_required">Berechtigungen erforderlich</string>
-    <string name="installer_microg_misconfigured">Der MicroG-Installer konnte die App nicht installieren, wahrscheinlich aufgrund einer Fehlkonfiguration.</string>
+    <string name="installer_microg_misconfigured">microG konnte die App nicht installieren. Erlaube die Installation von Apps in den Einstellungen der Play-Store-Dienste von microG und versuche es dann erneut.</string>
     <string name="pref_install_mode_microg">MicroG-Installer</string>
     <string name="microg_installer_subtitle">Erfordert die Installation der microG-Companion-App</string>
     <string name="microg_installer_desc">Hilft, die App-Integritätsprüfung (nur Installer) zu umgehen</string>
@@ -376,8 +376,8 @@
     <string name="pref_source_filters_desc_all">Alle Apps überspringen, die nicht von Aurora Store installiert wurden</string>
     <string name="pref_source_filters_desc_none">Keine Installationsmethode ausgeschlossen</string>
     <plurals name="pref_source_filters_desc_count">
-        <item quantity="one">%1$d Installationsmethode(n) ausgeschlossen</item>
-        <item quantity="other">%1$d Installationsmethode(n) ausgeschlossen</item>
+        <item quantity="one">Apps von %1$d Installationsmethode werden übersprungen</item>
+        <item quantity="other">Apps von %1$d Installationsmethoden werden übersprungen</item>
     </plurals>
     <string name="source_filters_installers_header">Bestimmte Installationsmethoden</string>
     <string name="source_filters_add">Installationsmethode hinzufügen</string>
@@ -724,4 +724,84 @@
     <string name="pref_permissions_summary_all">Alle Berechtigungen erteilt</string>
     <string name="permission_gate_resumes">Der Download beginnt automatisch, sobald alle Berechtigungen erteilt sind.</string>
     <string name="pref_device_profile_summary">Google Play entscheidet anhand deines Geräts, welche Apps angeboten werden. Wähle ein anderes Gerät aus, um zu sehen, welche Apps dafür verfügbar sind.</string>
+    <string name="app_lock_no_screen_lock_message">Dieses Gerät hat keine aktivierte Bildschirmsperre, daher kann Aurora Store nicht überprüfen, ob es wirklich du bist. Richte eine Bildschirmsperre ein, um die App-Sperre weiterhin nutzen zu können, oder deaktiviere die App-Sperre.</string>
+    <string name="app_lock_set_screen_lock">Bildschirmsperre einrichten</string>
+    <string name="app_lock_turn_off">App-Sperre deaktivieren</string>
+    <string name="app_lock_timeout_title">Sperren nach</string>
+    <string name="app_lock_timeout_immediately">Sofort</string>
+    <plurals name="app_lock_timeout_seconds">
+        <item quantity="one">%d Sekunde im Hintergrund</item>
+        <item quantity="other">%d Sekunden im Hintergrund</item>
+    </plurals>
+    <plurals name="app_lock_timeout_minutes">
+        <item quantity="one">%d Minute im Hintergrund</item>
+        <item quantity="other">%d Minuten im Hintergrund</item>
+    </plurals>
+    <string name="privacy_reports_title">Datenschutzberichte</string>
+    <string name="privacy_reports_summary">Zeigt die in den einzelnen Apps gefundenen Tracker (von Exodus Privacy) und wie gut die Apps ohne Google Play-Dienste funktionieren (von Plexus). Solange diese Funktion aktiviert ist, wird beim Öffnen der Seite einer App deren Paketname an den Server von Aurora und an Plexus gesendet.</string>
+    <string name="privacy_reports_off">Datenschutzberichte sind in den Einstellungen deaktiviert</string>
+    <string name="confirm_deeplink_developer">Entwicklerseite: %1$s</string>
+    <string name="installer_service_disconnected">Aurora Services wurde während der Installation angehalten.</string>
+    <string name="installer_service_timeout">Aurora Services hat nicht geantwortet. Versuche es erneut oder wechsele die Installationsmethode.</string>
+    <string name="install_error_title">Konnte nicht installiert werden</string>
+    <string name="installer_status_failure_older">Eine ältere Version kann nicht über die neuere Version installiert werden</string>
+    <string name="pref_install_delete_summary_off">Heruntergeladene Dateien bleiben nach der Installation erhalten</string>
+    <string name="pref_reset_all">Alle Einstellungen zurücksetzen</string>
+    <string name="pref_reset_all_message">Alle Einstellungen werden auf den Stand zurückgesetzt, der bei der Installation von Aurora Store bestand, einschließlich Sprache, Geräte-Vortäuschung, Proxy und App-Sperre. Deine Konten, Favoriten und ausgeblendeten Apps bleiben erhalten. Anschließend wird Aurora Store neu gestartet.</string>
+    <string name="pref_vending_version_named">Google Play <xliff:g id="version">%1$s</xliff:g></string>
+    <string name="pref_vending_version_default_desc">Die Version, die dein Gerät vortäuscht. Belasse sie auf Standard, es sei denn, eine App benötigt eine bestimmte Version.</string>
+    <string name="pref_network_proxy_off">Aus</string>
+    <string name="pref_source_filters_desc_fdroid">Apps von F-Droid werden übersprungen</string>
+    <plurals name="pref_source_filters_desc_fdroid_count">
+        <item quantity="one">Apps von F-Droid und %1$d anderen Installationsmethode werden übersprungen</item>
+        <item quantity="other">Apps von F-Droid und %1$d anderen Installationsmethoden werden übersprungen</item>
+    </plurals>
+    <string name="action_skip_these">Diese überspringen</string>
+    <string name="updates_new_permissions_badge">Neue Berechtigungen</string>
+    <string name="source_filters_aurora_only">Nur Aurora Store</string>
+    <string name="source_filters_any">Beliebige Quelle</string>
+    <string name="source_filters_from_header">Apps aktualisieren, die installiert wurden durch</string>
+    <string name="source_filters_any_desc">Mit Ausnahme der unten aufgeführten Installationsmethoden</string>
+    <string name="source_filters_aurora_only_desc">Apps, installiert über anderen Store oder manuell, werden nicht ausgewählt</string>
+    <string name="source_filters_fdroid_desc">Über F-Droid installiert oder mit dessen Schlüssel signiert</string>
+    <string name="source_filters_pick_title">Eine Installationsmethode überspringen</string>
+    <string name="source_filters_pick_empty">Keine anderen Installationsmethode auf diesem Gerät</string>
+    <string name="source_filters_pick_manual">Einen Paketnamen eingeben</string>
+    <string name="source_filters_installers_overridden">Wird nicht verwendet, solange nur durch Aurora Store installierte Apps ausgewählt sind</string>
+    <string name="source_filters_add_invalid">Gib einen Paketnamen ein, z. B. org.fdroid.fdroid</string>
+    <string name="source_filters_add_duplicate">Diese Installationsmethode ist bereits in der Liste enthalten</string>
+    <string name="asset_pack_warning_title">Einige Dateien werden fehlen</string>
+    <string name="asset_pack_warning_desc">%1$s benötigt Asset-Pakete, zusätzliche Dateien, die erst nach der Installation der App über den Play Store bereitgestellt werden können. Aurora Store kann diese nicht herunterladen, daher verlangt die App die Nutzung von Google Play oder funktioniert nicht vollständig.</string>
+    <string name="details_not_on_play">Google Play verfügt über keine Seite für diese App</string>
+    <string name="details_not_on_play_desc">Möglicherweise wurde sie entfernt oder wird im Land dieses Kontos nicht angeboten.</string>
+    <string name="details_not_in_country">Wird im Land dieses Kontos nicht angeboten</string>
+    <plurals name="details_available_countries">
+        <item quantity="one">Verfügbar in %1$d Land</item>
+        <item quantity="other">Verfügbar in %1$d Ländern</item>
+    </plurals>
+    <string name="no_version_offered">Google Play bietet keine Version für dieses Gerät an. Wenn diese Meldung bei jeder App erscheint, akzeptiert Google Play möglicherweise die Angaben zu diesem Gerät nicht. Versuche es unter Vortäuschung eines anderen Gerätes.</string>
+    <plurals name="updates_skipped_new_trackers">
+        <item quantity="one">%1$d Update übersprungen, das Tracker hinzufügt</item>
+        <item quantity="other">%1$d Updates übersprungen, die Tracker hinzufügen</item>
+    </plurals>
+    <string name="updates_total_size">Ungefähr <xliff:g id="size">%1$s</xliff:g> zum Herunterladen</string>
+    <string name="updates_metered_title">Update in einem getaktetem Netz durchführen?</string>
+    <plurals name="updates_metered_message">
+        <item quantity="one">Du nutzt eine getaktete Verbindung, wie beispielsweise mobiles Internet. Aktualisierung von %1$d App lädt ungefähr %2$s herunter.</item>
+        <item quantity="other">Du nutzt eine getaktete Verbindung, wie beispielsweise mobiles Internet. Aktualisierung von %1$d Apps lädt ungefähr %2$s herunter.</item>
+    </plurals>
+    <plurals name="updates_trackers_title">
+        <item quantity="one">%1$d Update fügt Tracker hinzu</item>
+        <item quantity="other">%1$d Updates fügen Tracker hinzu</item>
+    </plurals>
+    <plurals name="updates_trackers_row">
+        <item quantity="one">%1$s: %2$d neuer Tracker</item>
+        <item quantity="other">%1$s: %2$d neue Tracker</item>
+    </plurals>
+    <string name="updates_trackers_desc">Exodus Privacy listet in diesen Updates Tracker auf, die in den installierten Versionen nicht enthalten sind:</string>
+    <string name="app_marker_update">Update verfügbar</string>
+    <plurals name="install_favourites_title">
+        <item quantity="one">%d App installieren?</item>
+        <item quantity="other">%d Apps installieren?</item>
+    </plurals>
 </resources>
