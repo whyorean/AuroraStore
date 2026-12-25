@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="installer_service_available">Aurora 服务已可用并准备好安装。</string>
-    <string name="installer_root_unavailable">无 Root 权限。授予 Root 权限或更改安装程序。</string>
+    <string name="installer_root_unavailable">无 Root 权限。在 root 管理器中允许它，然后重试。</string>
     <string name="filter_review_two">2★</string>
     <string name="filter_review_three">3★</string>
     <string name="filter_review_positive">好评</string>
@@ -49,7 +49,7 @@
     <string name="details_beta_available">要加入预览版计划吗？</string>
     <string name="details_beta_subscribed">您已成为预览版测试人员</string>
     <string name="details_beta">预览版计划</string>
-    <string name="action_whitelist">白名单</string>
+    <string name="action_whitelist">再次显示此应用</string>
     <string name="action_update_all">更新全部</string>
     <string name="action_update">更新</string>
     <string name="action_info">应用信息</string>
@@ -66,7 +66,7 @@
     <string name="action_export">导出</string>
     <string name="action_clear">清除</string>
     <string name="action_cancel">取消</string>
-    <string name="action_blacklist_add">加入黑名单</string>
+    <string name="action_blacklist_add">隐藏此应用</string>
     <string name="action_back">返回</string>
     <string name="account_login_using">登录方式</string>
     <string name="account_google">Google</string>
@@ -107,7 +107,7 @@
     <string name="title_games">游戏</string>
     <string name="title_download_manager">下载</string>
     <string name="title_device">设备</string>
-    <string name="title_blacklist_manager">黑名单管理</string>
+    <string name="title_blacklist_manager">隐藏的应用</string>
     <string name="title_apps_games">我的应用和游戏</string>
     <string name="title_apps">应用</string>
     <string name="title_account_manager">帐号</string>
@@ -139,13 +139,13 @@
     <string name="menu_license">许可证</string>
     <string name="menu_disclaimer">免责声明</string>
     <string name="installer_status_success">安装成功</string>
-    <string name="installer_status_failure_storage">存储空间不足</string>
-    <string name="installer_status_failure_invalid">无效或损坏的 APK</string>
+    <string name="installer_status_failure_storage">存储空间不足。释放空间并重试。</string>
+    <string name="installer_status_failure_invalid">下载文件损坏。请再次下载该应用。</string>
     <string name="installer_status_failure_incompatible">不兼容的应用</string>
-    <string name="installer_status_failure_conflict">存在冲突包</string>
-    <string name="installer_status_failure_session">无法创建会话</string>
-    <string name="installer_status_failure_blocked">安装被阻止</string>
-    <string name="installer_status_failure">安装失败</string>
+    <string name="installer_status_failure_conflict">已安装签名密钥不同的版本。先卸载它。</string>
+    <string name="installer_status_failure_session">无法启动安装。重试，或在设置中选择别的安装程序。</string>
+    <string name="installer_status_failure_blocked">系统阻止了安装</string>
+    <string name="installer_status_failure">无法安装该应用</string>
     <string name="installer_service_misconfigured">配置 Aurora 服务并首先授予所有权限。</string>
     <string name="installer_service_unavailable">安装 Aurora 服务 1.09 或以上版本，或更改安装程序。</string>
     <string name="pref_network_title">网络</string>
@@ -154,7 +154,7 @@
     <string name="pref_ui_layout_tab">选择默认标签</string>
     <string name="pref_ui_layout">布局</string>
     <string name="title_manual_download">手动下载</string>
-    <string name="toast_aas_token_failed">无法生成 AAS 令牌</string>
+    <string name="toast_aas_token_failed">无法完成用 Google 登录。请重试。</string>
     <string name="toast_rated_failed">提交评分失败</string>
     <string name="toast_rated_success">已打分，可能需要一会儿才显示出来</string>
     <string name="toast_export_failed">无法导出设备配置</string>
@@ -164,13 +164,13 @@
     <string name="pref_install_mode_am">应用管理器</string>
     <string name="installer_am_unavailable">安装 App Manager 或更改安装程序。</string>
     <string name="requesting_new_session">正在请求新会话</string>
-    <string name="server_maintenance">服务器下线进行维护</string>
+    <string name="server_maintenance">服务器下线进行维护。请之后再试。</string>
     <string name="download_progress">正在下载 • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
     <string name="download_eta_sec">还剩 %1$d秒</string>
     <string name="onboarding_permission_notifications_desc">不论何种安装状态均发送通知</string>
     <string name="onboarding_permission_notifications">通知</string>
     <string name="session_verifying">正在验证会话</string>
-    <string name="permissions_denied">必需的权限被拒绝。为了继续操作请授予这些权限</string>
+    <string name="permissions_denied">未授予权限</string>
     <string name="download_eta_hrs">还剩 %1$d小时 %2$d分钟 %3$d秒</string>
     <string name="download_eta_min">还剩 %1$d分钟 %2$d秒</string>
     <string name="session_good">一切正常。</string>
@@ -194,24 +194,24 @@
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>、 <xliff:g id="app_two_name">%2$s</xliff:g> 和 <xliff:g id="app_three_name">%3$s</xliff:g></string>
     <string name="pref_install_mode_shizuku">Shizuku 安装器</string>
     <string name="pref_install_mode_dhizuku">Dhizuku 安装器</string>
-    <string name="installer_shizuku_unavailable">未安装或正确设置 Shizuku。</string>
-    <string name="installer_dhizuku_unavailable">未安装或正确设置 Dhizuku。</string>
+    <string name="installer_shizuku_unavailable">Shizuku 未运行或 Aurora Store 无权限。打开 Shizuku，启动它，然后重试。</string>
+    <string name="installer_dhizuku_unavailable">未安装或设为设备所有者。在 Dhizuku 中设置，然后重试。</string>
     <string name="installer_dhizuku_outdated">Dhizuku 版本过低，请更新到 2.9 或更高版本。</string>
-    <string name="failed_to_fetch_report">获取隐私报告失败</string>
-    <string name="access_denied_using_vpn">访问被拒！你在使用 VPN 或 Tor 吗？</string>
-    <string name="bad_request">内部错误！请在将来某个时刻重试</string>
-    <string name="login_rate_limited">你被限制速率了</string>
-    <string name="server_unreachable">服务器不可达</string>
-    <string name="failed_generating_session">未能生成会话，错误码：<xliff:g id="status_code">%1$d</xliff:g></string>
+    <string name="failed_to_fetch_report">无法加载隐私报告</string>
+    <string name="access_denied_using_vpn">服务器拒绝了访问。如使用 VPN 或 Tor，请关闭它或尝试别的分发程序，然后再试。</string>
+    <string name="bad_request">出错了。请几分钟后再试。</string>
+    <string name="login_rate_limited">尝试次数过多。请等几分钟，然后再试。</string>
+    <string name="server_unreachable">连不上服务器。检查你的连接，然后重试。</string>
+    <string name="failed_generating_session">无法登录 (错误 <xliff:g id="status_code">%1$d</xliff:g>)。请之后重试。</string>
     <string name="check_connectivity">检查互联网连接</string>
-    <string name="failed_to_generate_session">无法生成会话</string>
+    <string name="failed_to_generate_session">无法登录。检查连接并重试。</string>
     <string name="verifying_new_session">正在验证新会话</string>
     <string name="app_links_title">链接</string>
     <string name="app_links_desc">允许 Aurora 商店打开支持的链接</string>
     <string name="details_ratings_title_hint">评价标题</string>
     <string name="pref_updates_check_frequency">自动更新频率</string>
     <string name="pref_network_proxy_url">代理 URL</string>
-    <string name="toast_proxy_invalid">无效的代理 URL,请检查格式！</string>
+    <string name="toast_proxy_invalid">使用下列格式 scheme://host:port，如 socks5://127.0.0.1:9050</string>
     <string name="pref_vending_version_device">默认（来自设备配置）</string>
     <string name="pref_vending_version_title">Google Play 版本</string>
     <string name="onboarding_permission_doze">后台下载</string>
@@ -231,7 +231,7 @@
     <string name="root_installer_subtitle">基于 Shell 的安装包，使用 root 权限</string>
     <string name="root_installer_desc">需要 root/superuser 特权，支持所有安卓版本。</string>
     <string name="native_installer_subtitle">基于 intent 的安装包，在所有设备上可用</string>
-    <string name="native_installer_desc">最适合运行 Android 4.4 以下系统的设备</string>
+    <string name="native_installer_desc">仅在会话安装器在这台设备上不工作时使用它</string>
     <string name="services_installer_desc">需要将 Aurora 服务安装为特权系统应用</string>
     <string name="am_installer_subtitle">全功能开源包管理器</string>
     <string name="am_installer_desc">需要 App Manager，开启 miui 优化时需要 adb/root 模式方能安装</string>
@@ -251,7 +251,7 @@
     <string name="pref_clear_device_owner_desc">这会撤销会话安装程序静默安装应用的权限。要继续清除设备所有权吗？</string>
     <string name="pref_clear_device_owner_title">清除设备所有者</string>
     <string name="pref_clear_device_owner_summary">不再将 Aurora Store 作为设备所有者应用</string>
-    <string name="no_dispensers_available">无分发器可用</string>
+    <string name="no_dispensers_available">未设置分发器。在添加一个分发器前匿名登录不会工作。</string>
     <string name="add_dispenser_title">添加分发器</string>
     <string name="about_wiki_title">维基</string>
     <string name="about_wiki_summary">寻找常见问题（F.A.Q）的答案、故障排除步骤和更多</string>
@@ -269,13 +269,13 @@
     <string name="about_aurora_store_summary">Aurora 商店允许你从官方 Google Play 商店搜索并下载应用。你可以查看应用描述、截图、更新和其他用户的评论并直接将 APK 从 Google Play 下载到你的设备上。要使用 Aurora 商店，使用Google Play 账户登录，并在你首次打开并配置 Aurora 商店时登录你的 Google Play 商店。 \n \n和传统的应用商店不同， Aurora 商店并不拥有、许可或分发任何应用。所有的应用、应用描述、截图以及 Aurora 商店中的其他内容均直接从 Google Play 访问、下载并/或展示。Aurora 商店的工作方式就像一扇门或一个浏览器，允许你登录你的 Google Play 账户并从 Google Play 寻找应用。 \n \n请注意 Aurora 商店没有来自 Google、Google Play、任何经 Aurora 商店下载的应用或任何应用开发者的任何批准、赞助或授权； Aurora 商店也与它们没有任何从属、合作或联系。</string>
     <string name="toast_app_unavailable">应用对你的设备不可用</string>
     <string name="action_favourite">收藏</string>
-    <string name="title_favourites_manager">收藏应用</string>
-    <string name="toast_fav_export_failed">导出收藏失败！</string>
+    <string name="title_favourites_manager">收藏的应用</string>
+    <string name="toast_fav_export_failed">无法导出收藏</string>
     <string name="details_no_favourites">未找到收藏应用</string>
-    <string name="toast_fav_import_failed">导入收藏失败！</string>
+    <string name="toast_fav_import_failed">无法从那个文件导入收藏</string>
     <string name="export_app_summary_success">成功导出了 app bundle</string>
     <string name="export_app_summary_fail">导出 app bundle 失败了</string>
-    <string name="pref_network_proxy_url_message">输入有效的代理 URL 让所有数据都经过代理。</string>
+    <string name="pref_network_proxy_url_message">输入 http:// 或 socks5:// 代理 URL通过它发送本应用的流量。Google 的登录页不使用该代理。重启本应用让更改生效。</string>
     <string name="check_updates">检查更新</string>
     <string name="onboarding_permission_installer_legacy_desc">允许从未知来源安装应用</string>
     <string name="item_required">必需的</string>
@@ -301,9 +301,9 @@
     <string name="made_with_love">印度制作 <xliff:g id="heart_emoji">%1$s</xliff:g></string>
     <string name="default_spoof">默认</string>
     <string name="filter_latest">最新</string>
-    <string name="toast_black_export_failed">导出黑名单失败！</string>
-    <string name="toast_black_export_success">已导出黑名单！</string>
-    <string name="toast_black_import_failed">导入黑名单失败！</string>
+    <string name="toast_black_export_failed">无法保存隐藏应用列表</string>
+    <string name="toast_black_export_success">已保存隐藏应用列表</string>
+    <string name="toast_black_import_failed">无法导入那个文件。使用导出自 Aurora Store 的隐藏应用列表。</string>
     <string name="status_verifying">验证中</string>
     <string name="action_unarchive">解压缩</string>
     <string name="unable_to_open">无法打开应用</string>
@@ -337,7 +337,7 @@
     <string name="onboarding_title_gsf">应用兼容性</string>
     <string name="onboarding_title_gsf_desc">缺少依赖项</string>
     <string name="onboarding_gms_agreement">我已阅读并同意 microG 的服务条款和隐私政策</string>
-    <string name="onboarding_gms_microg">microG 是自由开源的 Google Play 服务实现，通过重新实现向安卓设备提供运行依赖 Google Play 服务的手机应用的相似功能。\n\nmicroG 允许应用访问 Google APIs，增强用户兼容性同时提供隐私益处。\n\n打开依赖 Google Mobile 服务的应用时，microG 会自动在后台运行。</string>
+    <string name="onboarding_gms_microg">microG 是 Google Play services 的自由开源的替代。需要 Google Play 的应用可以改用 microG，这可以使它们保持运转同时保护你的隐私。\n\n打开需要 Google Play services 的应用时 microG 在后台运行。</string>
     <string name="microg_privacy_policy">阅读 microG 隐私政策</string>
     <string name="microg_license_agreement">阅读 microG 许可和协议</string>
     <string name="microg_website">访问 microG 项目网站</string>
@@ -360,7 +360,7 @@
     <string name="preparing_to_install">准备安装中</string>
     <string name="permission_required">需要权限</string>
     <string name="permissions_required">需要权限</string>
-    <string name="installer_microg_misconfigured">MicroG 安装器安装应用失败，可能由于错误配置。</string>
+    <string name="installer_microg_misconfigured">MicroG 安装器安装应用失败。在其 Play Store 服务设置中允许安装应用，然后重试。</string>
     <string name="pref_install_mode_microg">MicroG 安装器</string>
     <string name="microg_installer_subtitle">需要安装 microG 助手应用</string>
     <string name="microg_installer_desc">帮助绕过应用完整性（仅安装包）检查</string>
@@ -370,14 +370,14 @@
     <string name="verifying_downloads">正在验证下载</string>
     <string name="action_retry">重试</string>
     <string name="action_view_on_play">在 Play 商店查看</string>
-    <string name="header_blacklist_selected">已拉黑</string>
+    <string name="header_blacklist_selected">由你隐藏</string>
     <string name="header_blacklist_others">其他</string>
-    <string name="microg_removed_auth_warning">不再安装 microG。再次运行设置保持功能顺畅运作。</string>
+    <string name="microg_removed_auth_warning">microG 被删除，因此你退出了 Aurora Store 登录。请再次登录。</string>
     <string name="pref_source_filters_title">过滤来自其他来源的应用</string>
     <string name="pref_source_filters_desc_all">跳过每一个非 Aurora Store 安装的应用</string>
     <string name="pref_source_filters_desc_none">未排除安装器</string>
     <plurals name="pref_source_filters_desc_count">
-        <item quantity="other">排除了 %1$d 个安装器</item>
+        <item quantity="other">跳过了来自 %1$d 个安装程序的应用</item>
     </plurals>
     <string name="source_filters_installers_header">特定安装器</string>
     <string name="source_filters_add">添加安装器</string>
@@ -470,7 +470,7 @@
         <item quantity="other">正在安装 %1$d 个应用</item>
     </plurals>
     <string name="toast_fav_install_none">没有可安装的</string>
-    <string name="toast_fav_install_failed">未能获取应用详情</string>
+    <string name="toast_fav_install_failed">无法检查你的收藏。请重试。</string>
     <plurals name="favourites_count">
         <item quantity="other">%1$d 项收藏</item>
     </plurals>
@@ -554,7 +554,7 @@
     <string name="google_login_timeout">Google 未及时响应。请再次登录。</string>
     <string name="toast_spoof_import_invalid">无效的设备配置，字段缺失或畸形</string>
     <string name="toast_spoof_device_invalid">活跃的设备伪装无效，已退回到默认</string>
-    <string name="session_rejected">Google Play 一直拒绝此会话。如果你正在使用 VPN，请尝试别的服务器，然后再次登录。</string>
+    <string name="session_rejected">Google Play 一直拒绝此登录。如果你使用 VPN，请尝试别的服务器，然后再次登录。</string>
     <string name="authentication_required_update_check">检查更新需要已登录的 Google Play 账户；匿名会话还无法批量检查。</string>
     <string name="action_unfavourite">从收藏中删除</string>
     <plurals name="installed_selected">
@@ -570,4 +570,6 @@
     <string name="language_no_results">未找到匹配的语言或区域</string>
     <string name="details_more_in_app_purchases">应用内购买</string>
     <string name="details_more_released_on">发布于</string>
+    <string name="action_copy">复制</string>
+    <string name="action_select_all">全选</string>
 </resources>
