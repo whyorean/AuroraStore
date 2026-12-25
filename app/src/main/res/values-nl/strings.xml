@@ -202,7 +202,7 @@
     <string name="server_unreachable">Server onbereikbaar</string>
     <string name="failed_generating_session">Sessie genereren mislukt, foutcode: <xliff:g id="status_code">%1$d</xliff:g></string>
     <string name="login_rate_limited">Je hebt een limiettarief</string>
-    <string name="access_denied_using_vpn">Toegang geweigerd! Gebruik je een VPN of Tor\?</string>
+    <string name="access_denied_using_vpn">Toegang geweigerd! Gebruik je een VPN of Tor?</string>
     <string name="bad_request">Interne fout! Probeer het opnieuw na enige tijd</string>
     <string name="failed_to_generate_session">Sessie kan niet worden gegenereerd</string>
     <string name="verifying_new_session">Nieuwe sessie verifiëren</string>
