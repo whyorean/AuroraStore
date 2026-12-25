@@ -600,4 +600,10 @@
     <string name="pref_install_mode_dhizuku">Programme d’installation Dhizuku</string>
     <string name="installer_dhizuku_outdated">Dhizuku est trop ancien. Mettez Dhizuku à jour vers la version 2.9 ou une version plus récente.</string>
     <string name="installer_dhizuku_unavailable">Dhizuku n’est pas installé ou configuré correctement.</string>
+    <string name="about_group_community">Support et communauté</string>
+    <string name="about_group_legal">Législation</string>
+    <string name="about_group_donate">Soutenir le projet</string>
+    <string name="about_whats_new_summary">Notes de version pour chaque version</string>
+    <string name="about_report_problem">Signaler un problème</string>
+    <string name="about_report_problem_summary">Indiquer aux développeurs sur GitLab</string>
 </resources>
