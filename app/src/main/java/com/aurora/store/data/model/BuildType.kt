@@ -40,10 +40,11 @@ enum class BuildType(val packageName: String) {
 
     /** The feed this build type's self-updates come from in [flavor], or null when it has none. */
     fun selfUpdateFeedUrl(flavor: String): String? = when (this) {
-        RELEASE -> if (flavor == Constants.FLAVOUR_TV) {
-            Constants.UPDATE_URL_TV
-        } else {
-            Constants.UPDATE_URL_VANILLA
+        RELEASE -> when (flavor) {
+            Constants.FLAVOUR_VANILLA -> Constants.UPDATE_URL_VANILLA
+            Constants.FLAVOUR_PRELOAD -> Constants.UPDATE_URL_PRELOAD
+            Constants.FLAVOUR_TV -> Constants.UPDATE_URL_TV
+            else -> null
         }
         NIGHTLY -> if (flavor == Constants.FLAVOUR_TV) null else Constants.UPDATE_URL_NIGHTLY
         DEBUG -> null
