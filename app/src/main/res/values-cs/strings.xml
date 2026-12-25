@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="action_update">Aktualizovat</string>
-    <string name="action_blacklist_add">Přidat na černou listinu</string>
-    <string name="title_blacklist_manager">Správa černé listiny</string>
-    <string name="action_whitelist">Bílá Listina</string>
+    <string name="action_blacklist_add">Skrýt tuto aplikaci</string>
+    <string name="title_blacklist_manager">Skryté aplikace</string>
+    <string name="action_whitelist">Znovu zobrazit tuto aplikaci</string>
     <string name="toast_clipboard_copied">Zkopírováno do schránky</string>
     <string name="toast_anonymous_restriction">Není k dispozici na anonymních účtech</string>
     <string name="title_manual_download">Ruční stažení</string>
     <string name="title_updates">Aktualizace</string>
-    <string name="title_spoof_manager">Správa spoofingu</string>
+    <string name="title_spoof_manager">Správa simulace</string>
     <string name="title_settings">Nastavení</string>
     <string name="title_no_network">Žádná síť</string>
     <string name="title_installed">Nainstalováno</string>
@@ -53,17 +53,17 @@
     <string name="menu_license">Licence</string>
     <string name="menu_disclaimer">Odmítnutí odpovědnosti</string>
     <string name="installer_status_success">Úspěšně nainstalováno</string>
-    <string name="installer_status_failure_storage">Nedostatek paměti</string>
-    <string name="installer_status_failure_invalid">Neplatný nebo poškozený soubor APK</string>
-    <string name="installer_status_failure_incompatible">Nekompatibilní aplikace</string>
-    <string name="installer_status_failure_conflict">Byl nalezen konfliktní balíček</string>
-    <string name="installer_status_failure_session">Nepodařilo se vytvořit relaci</string>
-    <string name="installer_status_failure_blocked">Instalace byla zablokována</string>
+    <string name="installer_status_failure_storage">Nedostatek místa v úložišti. Uvolněte místo a zkuste to znovu.</string>
+    <string name="installer_status_failure_invalid">Stažené soubory jsou poškozené. Stáhněte aplikaci znovu.</string>
+    <string name="installer_status_failure_incompatible">Tato aplikace není kompatibilní s tímto zařízením</string>
+    <string name="installer_status_failure_conflict">Již je nainstalována verze podepsaná jiným klíčem. Nejprve ji odinstalujte.</string>
+    <string name="installer_status_failure_session">Nepodařilo se spustit instalaci. Zkuste to znovu nebo vyberte jiný instalátor v nastavení.</string>
+    <string name="installer_status_failure_blocked">Systém Android zablokoval instalaci</string>
     <string name="installer_service_unavailable">Nainstalujte služby Aurora 1.0.9 nebo vyšší, nebo změňte instalační program.</string>
-    <string name="installer_status_failure">Instalace selhala</string>
+    <string name="installer_status_failure">Nepodařilo se nainstalovat aplikaci</string>
     <string name="installer_service_misconfigured">Nejprve nastavte Služby Aurora a udělte všechna oprávnění.</string>
     <string name="installer_service_available">Služby Aurora jsou k dispozici a jsou připraveny k instalaci.</string>
-    <string name="installer_root_unavailable">Nedostupné oprávnění root, udělte root oprávnění nebo změnte instalátor.</string>
+    <string name="installer_root_unavailable">Obchod Aurora nemá root přístup. Povolte jej ve vašem správci rootu a zkuste to znovu.</string>
     <string name="filter_review_two">Dvě</string>
     <string name="filter_review_three">Tři</string>
     <string name="filter_review_positive">Pozitivní</string>
@@ -154,7 +154,7 @@
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
     <string name="about_bhim_summary">Přispějte prostřednictvím UPI</string>
     <string name="about_bhim">BHIM - UPI</string>
-    <string name="toast_aas_token_failed">Nepodařilo se vygenerovat token AAS</string>
+    <string name="toast_aas_token_failed">Nepodařilo se dokončit přihlašování pomocí Googlu. Zkuste to znovu.</string>
     <string name="toast_rated_failed">Nelze odeslat hodnocení</string>
     <string name="toast_rated_success">Ohodnoceno, může chvíli trvat, než se recenze ukáže</string>
     <string name="toast_export_failed">Nelze exportovat konfiguraci zařízení</string>
@@ -172,12 +172,12 @@
     <string name="onboarding_permission_notifications_desc">Odesílat oznámení o stavu instalace</string>
     <string name="session_init">Příprava…</string>
     <string name="session_good">Všechno funguje.</string>
-    <string name="permissions_denied">Požadovaná oprávnění byla odepřena. Pro pokračování v akci je prosím udělte</string>
+    <string name="permissions_denied">Oprávnění neuděleno</string>
     <string name="session_verifying">Ověřování relace</string>
     <string name="title_advanced">Pokročilé</string>
     <string name="menu">Nabídka</string>
-    <string name="error">Vyskytla se chyba!</string>
-    <string name="server_maintenance">Výpadek serveru z důvodu údržby</string>
+    <string name="error">Něco se pokazilo</string>
+    <string name="server_maintenance">Server je vypnut z důvodu údržby. Zkuste to znovu později.</string>
     <string name="requesting_new_session">Žádání o novou relaci</string>
     <string name="action_import">Importovat</string>
     <string name="toast_import_success">Konfigurace zařízení importována</string>
@@ -187,8 +187,8 @@
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> a <xliff:g id="app_two_name">%2$s</xliff:g></string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> a <xliff:g id="app_three_name">%3$s</xliff:g></string>
     <plurals name="notification_updates_available_desc_4">
-        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> a <xliff:g id="apps_count">%4$d</xliff:g> dalších</item>
-        <item quantity="few"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> a <xliff:g id="apps_count">%4$d</xliff:g> dalších</item>
+        <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> a <xliff:g id="apps_count">%4$d</xliff:g> další</item>
+        <item quantity="few"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> a <xliff:g id="apps_count">%4$d</xliff:g> další</item>
         <item quantity="many"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> a <xliff:g id="apps_count">%4$d</xliff:g> dalších</item>
         <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> a <xliff:g id="apps_count">%4$d</xliff:g> dalších</item>
     </plurals>
@@ -198,23 +198,23 @@
         <item quantity="many"><xliff:g id="apps_count">%1$d</xliff:g> dostupných aktualizací</item>
         <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> dostupných aktualizací</item>
     </plurals>
-    <string name="installer_shizuku_unavailable">Skizuku není nainstalováno nebo správně nastaveno.</string>
+    <string name="installer_shizuku_unavailable">Shizuku neběží nebo Obchod Aurora nemá oprávnění. Otevřete Shizuku, spusťte jej a zkuste to znovu.</string>
     <string name="pref_install_mode_shizuku">Shizuku instalátor</string>
-    <string name="login_rate_limited">Vaše požadavky byly dočasně omezeny</string>
-    <string name="failed_generating_session">Nepodařilo se vygenerovat relaci, kód chyby: <xliff:g id="status_code">%1$d</xliff:g></string>
-    <string name="access_denied_using_vpn">Přístup zamítnut! Používáte VPN nebo Tor?</string>
-    <string name="server_unreachable">Server je nedostupný</string>
+    <string name="login_rate_limited">Příliš mnoho pokusů. Počkejte pár minut a zkuste to znovu.</string>
+    <string name="failed_generating_session">Nepodařilo se vás přihlásit (chyba <xliff:g id="status_code">%1$d</xliff:g>). Zkuste to znovu později.</string>
+    <string name="access_denied_using_vpn">Server odmítl požadavek. pokud používáte VPN nebo Tor, vypněte jej nebo vyzkoušejte jiný vydavač a zkuste to znovu.</string>
+    <string name="server_unreachable">Nepodařilo se spojit se serverem. Zkontrolujte své připojení a zkuste to znovu.</string>
     <string name="failed_to_fetch_report">Nepodařilo se načíst hlášení o soukromí</string>
-    <string name="bad_request">Interní chyba! Zkuste to prosím znovu za chvíli</string>
+    <string name="bad_request">Něco se pokazilo. Zkuste to znovu za několik minut.</string>
     <string name="check_connectivity">Zkontrolujte připojení k internetu</string>
     <string name="app_links_desc">Povolit Obchodu Aurora otevírat podporované odkazy</string>
-    <string name="failed_to_generate_session">Nepodařilo se vygenerovat relaci</string>
+    <string name="failed_to_generate_session">Nepodařilo se vás přihlásit. Zkontrolujte své připojení a zkuste to znovu.</string>
     <string name="verifying_new_session">Ověřování nové relace</string>
     <string name="app_links_title">Odkazy aplikací</string>
     <string name="details_ratings_title_hint">Nadpis recenze</string>
     <string name="pref_updates_check_frequency">Frekvence automatických aktualizací</string>
     <string name="pref_network_proxy_url">Adresa URL proxy</string>
-    <string name="toast_proxy_invalid">Neplatná adresa URL proxy, zkontrolujte formát!</string>
+    <string name="toast_proxy_invalid">Použijte schéma://hostitel:port, například socks5://127.0.0.1:9050</string>
     <string name="pref_vending_version_device">Výchozí (z konfigurace zařízení)</string>
     <string name="pref_vending_version_title">Verze Google Play</string>
     <string name="onboarding_permission_doze">Stahování na pozadí</string>
@@ -237,7 +237,7 @@
     <string name="root_installer_desc">Vyžaduje oprávnění root/superuser, podporuje všechny verze systému Android.</string>
     <string name="root_installer_subtitle">Instalátor založený na relacích, používá oprávnění root</string>
     <string name="native_installer_subtitle">Klasický instalátor, dostupný na všech zařízeních</string>
-    <string name="native_installer_desc">Vhodný pro zařízení se systémem starším než Android 4.4</string>
+    <string name="native_installer_desc">Použijte jej pouze, pokud na tomto zařízení nefunguje relační instalátor</string>
     <string name="services_installer_subtitle">Instalátor pro instalace na pozadí</string>
     <string name="shizuku_installer_desc">Vyžaduje aplikaci Shizuku nebo Sui, kterou je třeba nejprve nastavit a udělit jí oprávnění</string>
     <string name="source_code_title">Zdrojový kód</string>
@@ -261,7 +261,7 @@
     <string name="about_wiki_summary">Najděte odpovědi na často kladené dotazy (FAQ), kroky k řešení problémů a další</string>
     <string name="pref_dispenser_title">Spravovat vydavače</string>
     <string name="pref_dispenser_summary">Zobrazit a spravovat vydavače tokenů pro anonymní přihlášení</string>
-    <string name="no_dispensers_available">Nejsou dostupné žádné vydavače</string>
+    <string name="no_dispensers_available">Nejsou nastaveny žádné vydavače. Anonymní přihlášení nebude fungovat, dokud nějaký nepřidáte.</string>
     <string name="add_dispenser_title">Přidat vydavač</string>
     <string name="add_dispenser_summary">Přidat vydavač tokenů do Obchodu Aurora. Vydavače tokenů poskytují údaje o účtech, které Obchod Aurora používá pro anonymní přihlašování.</string>
     <string name="about_aurora_store_title">O Obchodu Aurora</string>
@@ -272,11 +272,11 @@
     <string name="details_no_favourites">Nenalezeny žádné oblíbené aplikace</string>
     <string name="title_favourites_manager">Oblíbené aplikace</string>
     <string name="action_favourite">Oblíbené</string>
-    <string name="toast_fav_import_failed">Nepodařilo se importovat oblíbené!</string>
-    <string name="toast_fav_export_failed">Nepodařilo se exportovat oblíbené!</string>
+    <string name="toast_fav_import_failed">Nepodařilo se importovat oblíbené z daného souboru</string>
+    <string name="toast_fav_export_failed">Nepodařilo se exportovat oblíbené</string>
     <string name="export_app_summary_success">Aplikační balíček úspěšně exportován</string>
     <string name="export_app_summary_fail">Nepodařilo se exportovat aplikační balíček</string>
-    <string name="pref_network_proxy_url_message">Zadejte platnou adresu URL proxy, přes kterou budou směrována všechna data.</string>
+    <string name="pref_network_proxy_url_message">Zadejte adresu URL sítě proxy začínající na http:// nebo socks5://, skrze kterou bude posílán provoz aplikace. Stránka přihlášení Google nepoužívá proxy. Obchod Aurora se restartuje pro použití změny.</string>
     <string name="check_updates">Zkontrolovat aktualizace</string>
     <string name="details_data_safety_title">Zabezpečení údajů</string>
     <string name="onboarding_permission_installer_legacy_desc">Povolit instalaci aplikací z neznámých zdrojů</string>
@@ -301,9 +301,9 @@
     <string name="checking_updates">Kontrola aktualizací</string>
     <string name="made_with_love">Vytvořeno s <xliff:g id="heart_emoji">%1$s</xliff:g> v Indii</string>
     <string name="default_spoof">Výchozí</string>
-    <string name="toast_black_import_failed">Nepodařilo se importovat černou listinu!</string>
-    <string name="toast_black_export_failed">Nepodařilo se exportovat černou listinu!</string>
-    <string name="toast_black_export_success">Černá listina exportována!</string>
+    <string name="toast_black_import_failed">Nepodařilo se importovat daný soubor. Použijte seznam skrytých aplikací exportovaný z Obchodu Aurora.</string>
+    <string name="toast_black_export_failed">Nepodařilo se uložit váš seznam skrytých aplikací</string>
+    <string name="toast_black_export_success">Seznam skrytých aplikací uložen</string>
     <string name="filter_latest">Nejnovější</string>
     <string name="status_verifying">Ověřování</string>
     <string name="action_unarchive">Vyjmout z archivu</string>
@@ -341,7 +341,7 @@
     <string name="onboarding_title_gsf">Kompatibilita aplikací</string>
     <string name="onboarding_title_gsf_desc">Chybějící závislosti</string>
     <string name="onboarding_gms_agreement">Přečetl/a jsem si a souhlasím se Smluvními podmínkami a Zásadami ochrany osobních údajů microG</string>
-    <string name="onboarding_gms_microg">microG je bezplatná a otevřená implementace, která poskytuje podobnou funkčnost pro běh aplikací závislých na Službách Google Play pro zařízení Android skrze reimplementaci.\n\nmicroG umožňuje aplikacím přístup k daným rozhraním API Google, čímž zlepšuje kompatibilitu pro uživatele a poskytuje výhody ve formě soukromí.\n\nmicroG se spustí automaticky na pozadí, jakmile otevřete aplikace závislé na Mobilních službách Google.</string>
+    <string name="onboarding_gms_microg">microG je bezplatná a otevřená náhrada Služeb Google Play. Aplikace, které vyžadují Služby Google Play, mohou namísto nich použít microG, díky čemuž mohou fungovat a zároveň je chráněno vaše soukromí.\n\nmicroG běží na pozadí když otevřete aplikaci, která vyžaduje Služby Google Play.</string>
     <string name="microg_privacy_policy">Přečtěte si Zásady ochrany údajů microG</string>
     <string name="microg_license_agreement">Přečtěte si Licenci a Smlouvu microG</string>
     <string name="microg_website">Navštivte web projektu microG</string>
@@ -351,8 +351,8 @@
     <string name="details_data_safety_share_none">Vývojář uvedl, že tato aplikace nesdílí údaje o uživatelích s jinými společnostmi nebo organizacemi.</string>
     <string name="exodus_tracker_desc">Tato verze aplikace může obsahovat více sledovacích prvků, které se zatím nenachází v databázi služby Exodus Privacy.</string>
     <plurals name="exodus_report_trackers">
-        <item quantity="one">Ve verzi <xliff:g id="app_version_name">%2$s</xliff:g> bylo nalezeno <xliff:g id="number_of_trackers">%1$d</xliff:g> známých sledovacích prvků</item>
-        <item quantity="few">Ve verzi <xliff:g id="app_version_name">%2$s</xliff:g> bylo nalezeno <xliff:g id="number_of_trackers">%1$d</xliff:g> známých sledovacích prvků</item>
+        <item quantity="one">Ve verzi <xliff:g id="app_version_name">%2$s</xliff:g> byl nalezen <xliff:g id="number_of_trackers">%1$d</xliff:g> známý sledovací prvek</item>
+        <item quantity="few">Ve verzi <xliff:g id="app_version_name">%2$s</xliff:g> byly nalezeny <xliff:g id="number_of_trackers">%1$d</xliff:g> známé sledovací prvky</item>
         <item quantity="many">Ve verzi <xliff:g id="app_version_name">%2$s</xliff:g> bylo nalezeno <xliff:g id="number_of_trackers">%1$d</xliff:g> známých sledovacích prvků</item>
         <item quantity="other">Ve verzi <xliff:g id="app_version_name">%2$s</xliff:g> bylo nalezeno <xliff:g id="number_of_trackers">%1$d</xliff:g> známých sledovacích prvků</item>
     </plurals>
@@ -367,7 +367,7 @@
     <string name="preparing_to_install">Příprava na instalaci</string>
     <string name="permission_required">Vyžadováno oprávnění</string>
     <string name="permissions_required">Vyžadována oprávnění</string>
-    <string name="installer_microg_misconfigured">Instalátoru microG se nepodařilo nainstalovat aplikaci, nejspíše z důvodu chybné konfigurace.</string>
+    <string name="installer_microg_misconfigured">microG se nepodařilo nainstalovat aplikaci. Povolte instalaci aplikací v nastavení služeb Obchodu Play v microG, poté to zkuste znovu.</string>
     <string name="pref_install_mode_microg">Instalátor microG</string>
     <string name="microg_installer_subtitle">Vyžaduje nainstalovanou Doprovodnou aplikaci microG</string>
     <string name="microg_installer_desc">Pomáhá obejít kontrolu integrity aplikací (pouze instalátor)</string>
@@ -377,17 +377,17 @@
     <string name="preparing_to_download">Příprava ke stažení</string>
     <string name="verifying_downloads">Ověřování stahování</string>
     <string name="action_view_on_play">Zobrazit v Obchodě Play</string>
-    <string name="header_blacklist_selected">Na černé listině</string>
+    <string name="header_blacklist_selected">Skryto vámi</string>
     <string name="header_blacklist_others">Ostatní</string>
-    <string name="microg_removed_auth_warning">microG již není nainstalováno. Pro správné fungování aplikace znovu spusťte prvotní nastavení.</string>
+    <string name="microg_removed_auth_warning">microG bylo odstraněno, takže vás Obchod Aurora odhlásil. Přihlaste se znovu.</string>
     <string name="pref_source_filters_title">Filtrovat aplikace z jiných zdrojů</string>
     <string name="pref_source_filters_desc_all">Přeskočit všechny aplikace nenainstalované Obchodem Aurora</string>
     <string name="pref_source_filters_desc_none">Nejsou vyloučeny žádné instalátory</string>
     <plurals name="pref_source_filters_desc_count">
-        <item quantity="one">Vyloučeno %1$d instalátorů</item>
-        <item quantity="few">Vyloučeno %1$d instalátorů</item>
+        <item quantity="one">Aplikace z %1$d instalátoru byly přeskočeny</item>
+        <item quantity="few">Aplikace ze %1$d instalátorů byly přeskočeny</item>
         <item quantity="many">Vyloučeno %1$d instalátorů</item>
-        <item quantity="other">Vyloučeno %1$d instalátorů</item>
+        <item quantity="other">Aplikace z %1$d instalátorů byly přeskočeny</item>
     </plurals>
     <string name="source_filters_installers_header">Specifické instalátory</string>
     <string name="source_filters_add">Přidat instalátor</string>
@@ -483,13 +483,13 @@
     <string name="pref_ui_dynamic_color">Dynamické barvy</string>
     <string name="pref_ui_dynamic_color_desc">Použít barvy z vašeho pozadí. Vypněte pro použití barev značky Aurora.</string>
     <plurals name="toast_fav_install_enqueued">
-        <item quantity="one">Instalace %1$d aplikací</item>
+        <item quantity="one">Instalace %1$d aplikace</item>
         <item quantity="few">Instalace %1$d aplikací</item>
         <item quantity="many">Instalace %1$d aplikací</item>
         <item quantity="other">Instalace %1$d aplikací</item>
     </plurals>
     <string name="toast_fav_install_none">Nic k instalaci</string>
-    <string name="toast_fav_install_failed">Nepodařilo se načíst informace o aplikaci</string>
+    <string name="toast_fav_install_failed">Nepodařilo se zkontrolovat vaše oblíbené. Zkuste to znovu.</string>
     <plurals name="favourites_count">
         <item quantity="one">%1$d oblíbená</item>
         <item quantity="few">%1$d oblíbené</item>
@@ -532,8 +532,8 @@
     <string name="action_update_anyway">Přesto aktualizovat</string>
     <string name="exodus_report_history">Historie verzí</string>
     <plurals name="exodus_history_subtitle">
-        <item quantity="one">%1$s • %2$d sledovacích prvků</item>
-        <item quantity="few">%1$s • %2$d sledovacích prvků</item>
+        <item quantity="one">%1$s • %2$d sledovací prvek</item>
+        <item quantity="few">%1$s • %2$d sledovací prvky</item>
         <item quantity="many">%1$s • %2$d sledovacích prvků</item>
         <item quantity="other">%1$s • %2$d sledovacích prvků</item>
     </plurals>
@@ -590,8 +590,8 @@
     <string name="toast_beta_left">Opustili jste beta program</string>
     <string name="google_login_timeout">Google neodpověděl včas. Přihlaste se prosím znovu.</string>
     <string name="toast_spoof_import_invalid">Neplatná konfigurace zařízení, chybějící nebo nesprávná pole</string>
-    <string name="toast_spoof_device_invalid">Aktivní spoofing zařízen je neplatný, vráceno na výchozí</string>
-    <string name="session_rejected">Google Play trvale odmítá tuto relaci. Pokud používáte VPN, vyzkoušejte jiný server a poté se znovu přihlaste.</string>
+    <string name="toast_spoof_device_invalid">Aktivní simulace zařízení je neplatná, vráceno na výchozí</string>
+    <string name="session_rejected">Google Play opakovaně odmítá toto přihlášení. Pokud používáte VPN, vyzkoušejte jiný server a poté se znovu přihlaste.</string>
     <string name="authentication_required_update_check">Kontrola aktualizací vyžaduje přihlášený účet Google Play; anonymní relace zatím nezvládnou hromadnou kontrolu.</string>
     <string name="action_unfavourite">Odstranit z oblíbených</string>
     <plurals name="installed_selected">
@@ -608,11 +608,438 @@
     <string name="language_remove">Odebrat jazyk</string>
     <string name="language_search_hint">Hledat jazyk nebo oblast</string>
     <string name="language_no_results">Nenalezen žádný odpovídající jazyk nebo oblast</string>
-    <string name="installer_dhizuku_unavailable">Dhizuku není nainstalováno nebo správně nastaveno.</string>
+    <string name="installer_dhizuku_unavailable">Dhizuku není nainstalováno nebo nastaveno jako majitel zařízení. Nastavte jej v Dhizuku a zkuste to znovu.</string>
     <string name="installer_dhizuku_outdated">Dhizuku je příliš staré. Aktualizujte jej na verzi 2.9 nebo novější.</string>
     <string name="pref_install_mode_dhizuku">Instalátor Dhizuku</string>
     <string name="dhizuku_installer_subtitle">Tiché instalace skrze majitele zařízení Dhizuku</string>
     <string name="dhizuku_installer_desc">Vyžaduje nastavené Dhizuku jako majitele zařízení a udělené oprávnění; instalace jsou zaznamenány jako nainstalované aplikací Dhizuku</string>
     <string name="details_more_in_app_purchases">Nákupy v aplikaci</string>
     <string name="details_more_released_on">Vydáno</string>
+    <string name="about_group_community">Podpora a komunita</string>
+    <string name="about_group_legal">Právní dokumenty</string>
+    <string name="about_group_donate">Podpořte projekt</string>
+    <string name="about_whats_new_summary">Seznam změn v každé verzi</string>
+    <string name="about_report_problem">Nahlásit problém</string>
+    <string name="about_report_problem_summary">Nahlaste problém vývojářům na GitLabu</string>
+    <string name="about_copy_address">Kopírovat adresu • <xliff:g id="address">%1$s</xliff:g></string>
+    <string name="about_terms_summary">Podmínky, se kterými souhlasíte, když používáte Google Play</string>
+    <string name="account_anonymous_summary">Sdílený účet • pouze bezplatné aplikace</string>
+    <string name="account_remove_default_message">%1$s je váš výchozí účet. Po jeho odstranění se Obchod Aurora restartuje a přepne na jiný účet.</string>
+    <string name="account_remove_restart">Odstranit a restartovat</string>
+    <string name="account_add_anonymous_exists">Již máte anonymní účet. Můžete mít pouze jeden.</string>
+    <string name="account_default_explainer">Aurora Store používá výchozí účty k procházení a ke kontrole aktualizací. Pro instalaci aplikace pomocí jiného účtu použijte nabídku na stránce dané aplikace.</string>
+    <string name="action_reset">Resetovat</string>
+    <string name="action_discard">Zahodit</string>
+    <string name="action_done">Hotovo</string>
+    <string name="action_save">Uložit</string>
+    <string name="action_turn_off">Vypnout</string>
+    <string name="action_copy">Kopírovat</string>
+    <string name="action_select">Vybrat</string>
+    <string name="action_deselect">Zrušit výběr</string>
+    <string name="action_select_all">Vybrat vše</string>
+    <string name="action_more_options">Další možnosti</string>
+    <string name="action_clear_selection">Vymazat výběr</string>
+    <string name="favorite_added">Aplikace %1$s přidána do oblíbených</string>
+    <string name="favorite_removed">Aplikace %1$s odebrána z oblíbených</string>
+    <string name="favorite_state_on">V oblíbených</string>
+    <string name="favorite_state_off">Není v oblíbených</string>
+    <string name="action_edit_suggestion">Zadejte „%1$s“ do vyhledávací lišty</string>
+    <string name="action_install_other_account">Instalovat pomocí jiného účtu</string>
+    <string name="action_update_other_account">Aktualizovat pomocí jiného účtu</string>
+    <string name="account_binding_note">Budoucí aktualizace této aplikace také použijí vybraný účet. Pro vrácení zpět vyberte výchozí účet.</string>
+    <string name="action_uninstall_and_install">Odinstalovat a nainstalovat</string>
+    <string name="action_install_anyway">Přesto nainstalovat</string>
+    <string name="details_downloads"><xliff:g id="count">%1$s</xliff:g>+ stažení</string>
+    <string name="details_size_description">Velikost stahování: %1$s</string>
+    <string name="details_data_safety_unavailable">Nejsou dostupné žádné informace</string>
+    <string name="details_data_safety_unavailable_desc">Vývojář neuvedl, jaká data tato aplikace shromažďuje nebo sdílí.</string>
+    <string name="details_reviews_empty">Žádné recenze k zobrazení</string>
+    <string name="details_reviews_empty_filter">Žádná z recenzí neodpovídá tomuto filtru. Vyzkoušejte jinou.</string>
+    <string name="details_reviews_read_all">Zobrazit všechny recenze</string>
+    <plurals name="download_cancel_all_title">
+        <item quantity="one">Zrušit %d stahování?</item>
+        <item quantity="few">Zrušit %d stahování?</item>
+        <item quantity="many">Zrušit %d stahování</item>
+        <item quantity="other">Zrušit %d stahování?</item>
+    </plurals>
+    <string name="download_cancel_all_confirm">Probíhající stahování budou zastavena a zbytek nebude spuštěn. Můžete opakovat každé z tohoto seznamu.</string>
+    <string name="download_keep">Pokračovat ve stahování</string>
+    <string name="download_cleared">%1$s odstraněno z vašich stahování</string>
+    <string name="download_group_waiting">Čekání na instalaci</string>
+    <plurals name="download_clear_finished_title">
+        <item quantity="one">Vymazat %d dokončené stahování?</item>
+        <item quantity="few">Vymazat %d dokončená stahování?</item>
+        <item quantity="many">Vymazat %d dokončených stahování?</item>
+        <item quantity="other">Vymazat %d dokončených stahování?</item>
+    </plurals>
+    <string name="download_clear_finished_confirm">Dokončená, selhaná a zrušená stahování budou odstraněna ze seznamu a jejich soubory budou smazány.</string>
+    <string name="details_download_canceled">Stahování zrušeno</string>
+    <plurals name="download_force_clear_all_title">
+        <item quantity="one">Vymazat %d stahování?</item>
+        <item quantity="few">Vymazat všech %d stahování?</item>
+        <item quantity="many">Vymazat všech %d stahování?</item>
+        <item quantity="other">Vymazat všech %d stahování?</item>
+    </plurals>
+    <string name="download_force_clear_all_confirm">Probíhající stahování budou zastavena a každý stažený soubor bude smazán. Nainstalované aplikace nebudou ovlivněny.</string>
+    <string name="download_none_desc">Aplikace, které stáhnete, se objeví zde.</string>
+    <string name="exodus_no_report">Exodus Privacy u této aplikace zatím nemá žádná hlášení</string>
+    <string name="exodus_latest_trackers">Sledovací prvky ve verzi %1$s</string>
+    <string name="exodus_show_details">Zobrazit podrobnosti</string>
+    <string name="exodus_hide_details">Skrýt podrobnosti</string>
+    <string name="installer_intro">Vyberte, jak Obchod Aurora instaluje aplikace. Relační instalátor je doporučen pro většinu lidí.</string>
+    <string name="installer_group_recommended">Doporučeno</string>
+    <string name="installer_group_legacy">Zastaralé</string>
+    <string name="installer_not_set_up">Nenastaveno</string>
+    <string name="installer_change">Změnit instalátor</string>
+    <string name="installer_microg_unavailable">Nainstalujte Doprovodnou aplikaci microG nebo vyberte jiný instalátor.</string>
+    <string name="title_privacy_security">Soukromí a zabezpečení</string>
+    <string name="title_accounts_sign_in">Účty a přihlášení</string>
+    <string name="pref_accounts_summary">Přepněte, přidejte nebo odstraňte účty, pomocí kterých se přihlašuje Obchod Aurora</string>
+    <string name="pref_group_which_apps">Aplikace k aktualizaci</string>
+    <string name="pref_group_before_updating">Před aktualizací</string>
+    <string name="pref_group_after_installing">Po instalaci</string>
+    <string name="pref_group_your_data">Vaše data</string>
+    <string name="pref_summary_joined"><xliff:g id="first">%1$s</xliff:g> • <xliff:g id="second">%2$s</xliff:g></string>
+    <string name="pref_notifications_off_summary">Vypnuto pro Obchod Aurora</string>
+    <string name="pref_language_summary_more"><xliff:g id="languages">%1$s</xliff:g> +<xliff:g id="count">%2$d</xliff:g></string>
+    <string name="pref_accounts_summary_anonymous">Anonymní účet</string>
+    <string name="pref_accounts_summary_google">Účet Google</string>
+    <string name="pref_privacy_summary_lock">Zámek aplikace je zapnut</string>
+    <string name="pref_privacy_summary_proxy">Síť proxy je zapnuta</string>
+    <string name="pref_compatibility_summary_device">Zobrazeno službě Google Play jako <xliff:g id="device">%1$s</xliff:g></string>
+    <plurals name="pref_permissions_summary_required">
+        <item quantity="one">Chybí <xliff:g id="count">%1$d</xliff:g> vyžadované oprávnění</item>
+        <item quantity="few">Chybí <xliff:g id="count">%1$d</xliff:g> vyžadovaná oprávnění</item>
+        <item quantity="many">Chybí <xliff:g id="count">%1$d</xliff:g> vyžadovaných oprávnění</item>
+        <item quantity="other">Chybí <xliff:g id="count">%1$d</xliff:g> vyžadovaných oprávnění</item>
+    </plurals>
+    <plurals name="pref_permissions_summary_optional">
+        <item quantity="one">Není povoleno <xliff:g id="count">%1$d</xliff:g> volitelné oprávnění</item>
+        <item quantity="few">Nejsou povolena <xliff:g id="count">%1$d</xliff:g> volitelná oprávnění</item>
+        <item quantity="many">Není povoleno <xliff:g id="count">%1$d</xliff:g> volitelných oprávnění</item>
+        <item quantity="other">Není povoleno <xliff:g id="count">%1$d</xliff:g> volitelných oprávnění</item>
+    </plurals>
+    <string name="pref_permissions_summary_all">Všechna oprávnění jsou povolena</string>
+    <string name="pref_device_profile_summary">Google Play se rozhoduje, které aplikace vám nabídne, na základě vašeho zařízení. Vyberte jiné zařízení pro zobrazení aplikací, které jsou pro něj k dispozici.</string>
+    <string name="app_lock_no_screen_lock_message">Toto zařízení již nemá zámek obrazovky, takže Obchod Aurora nedokáže potvrdit, že se jedná o vás. Nastavte jej pro pokračování v používání zámku aplikace nebo vypněte zámek aplikace.</string>
+    <string name="app_lock_set_screen_lock">Nastavit zámek obrazovky</string>
+    <string name="app_lock_turn_off">Vypnout zámek aplikace</string>
+    <string name="app_lock_timeout_title">Zamknout po</string>
+    <string name="app_lock_timeout_immediately">Okamžitě</string>
+    <plurals name="app_lock_timeout_seconds">
+        <item quantity="one">%d sekunda na pozadí</item>
+        <item quantity="few">%d sekundy na pozadí</item>
+        <item quantity="many">%d sekund na pozadí</item>
+        <item quantity="other">%d sekund na pozadí</item>
+    </plurals>
+    <plurals name="app_lock_timeout_minutes">
+        <item quantity="one">%d minuta na pozadí</item>
+        <item quantity="few">%d minuty na pozadí</item>
+        <item quantity="many">%d minut na pozadí</item>
+        <item quantity="other">%d minut na pozadí</item>
+    </plurals>
+    <string name="privacy_reports_title">Hlášení o soukromí</string>
+    <string name="privacy_reports_summary">Zobrazuje sledovací prvky nalezené v každé aplikaci (z projektu Exodus Privacy) a jak dobře aplikace fungují bez Služeb Google Play (z projektu Plexus). Pokud je toto zapnuto, odešle se po otevření stránky aplikace název jejího balíčku serveru Aurora a službě Plexus.</string>
+    <string name="privacy_reports_off">Hlášení o soukromí jsou v nastavení vypnutá</string>
+    <string name="confirm_deeplink_developer">Stránka vývojáře: %1$s</string>
+    <string name="installer_service_disconnected">Služby Aurora byly zastaveny během instalace.</string>
+    <string name="installer_service_timeout">Služby Aurora neodpovídají. Zkuste to znovu nebo změňte instalátor.</string>
+    <string name="install_error_title">Instalace selhala</string>
+    <string name="installer_status_failure_older">Starší verzi nelze nainstalovat přes novější</string>
+    <string name="pref_install_delete_summary_off">Stažené soubory jsou ponechány po instalaci</string>
+    <string name="pref_reset_all">Resetovat všechna nastavení</string>
+    <string name="pref_reset_all_message">Všechna nastavení se vrátí do stavu, v jakém byla při instalaci Obchodu Aurora, včetně jazyka, simulace zařízení, proxy a zámku aplikace. Vaše účty, oblíbené položky a skryté aplikace zůstanou zachovány. Obchod Aurora se poté restartuje.</string>
+    <string name="pref_vending_version_named">Google Play <xliff:g id="version">%1$s</xliff:g></string>
+    <string name="pref_vending_version_default_desc">Verze, kterou hlásí vaše simulované zařízení. Ponechte na Výchozí, pokud aplikace nevyžaduje specifickou verzi.</string>
+    <string name="pref_network_proxy_off">Vypnuto</string>
+    <string name="pref_source_filters_desc_fdroid">Aplikace ze služby F-Droid budou přeskočeny</string>
+    <plurals name="pref_source_filters_desc_fdroid_count">
+        <item quantity="one">Aplikace ze služby F-Droid a %1$d dalšího instalátoru budou přeskočeny</item>
+        <item quantity="few">Aplikace ze služby F-Droid a %1$d dalších instalátorů budou přeskočeny</item>
+        <item quantity="many">Aplikace ze služby F-Droid a %1$d dalších instalátorů budou přeskočeny</item>
+        <item quantity="other">Aplikace ze služby F-Droid a %1$d dalších instalátorů budou přeskočeny</item>
+    </plurals>
+    <string name="source_filters_from_header">Aktualizovat aplikace nainstalované z</string>
+    <string name="source_filters_any">Jakýkoli zdroj</string>
+    <string name="source_filters_any_desc">Kromě instalátorů, které přeskočíte níže</string>
+    <string name="source_filters_aurora_only">Pouze Obchod Aurora</string>
+    <string name="source_filters_aurora_only_desc">Aplikace nainstalované jiným obchodem nebo ručně nebudou kontrolovány</string>
+    <string name="source_filters_fdroid_desc">Nainstalováno službou F-Droid nebo podepsáno jejím klíčem</string>
+    <string name="source_filters_pick_title">Přeskočit instalátor</string>
+    <string name="source_filters_pick_empty">Na tomto zařízení se nenacházejí žádné jiné instalátory</string>
+    <string name="source_filters_pick_manual">Zadejte název balíčku</string>
+    <string name="source_filters_installers_overridden">Není použito, když jsou vybrány pouze aplikace nainstalované z Obchodu Aurora</string>
+    <string name="source_filters_add_invalid">Zadejte název balíčku, například org.fdroid.fdroid</string>
+    <string name="source_filters_add_duplicate">Instalátor se již nachází na seznamu</string>
+    <string name="asset_pack_warning_title">Některé soubory budou chybět</string>
+    <string name="asset_pack_warning_desc">%1$s potřebuje balíčky zdrojů, dodatečné soubory kterédokáže dodat pouze Obchod Play po instalaci aplikace. Obchod Aurora je nedokáže stáhnout, aplikace se tedy dotáže Google Play nebo nebude plně fungovat.</string>
+    <string name="details_not_on_play">Google Play nemá žádnou stránku pro tuto aplikaci</string>
+    <string name="details_not_on_play_desc">Možná byla odstraněna nebo není nabízena v zemi tohoto účtu.</string>
+    <string name="details_not_in_country">Není nabízeno v zemi tohoto účtu</string>
+    <plurals name="details_available_countries">
+        <item quantity="one">Dostupné v %1$d zemi</item>
+        <item quantity="few">Dostupné ve %1$d zemích</item>
+        <item quantity="many">Dostupné v %1$d zemích</item>
+        <item quantity="other">Dostupné v %1$d zemích</item>
+    </plurals>
+    <string name="no_version_offered">Google Play nenabízí žádnou verzi pro toto zařízení. Pokud to hlásí každá aplikace, Google Play nejspíš nepřijímá podrobnosti tohoto zařízení. Zkuste jiné zařízení ve správci simulace.</string>
+    <plurals name="updates_skipped_new_trackers">
+        <item quantity="one">Přeskočena %1$d aplikace přidávající sledovací prvky</item>
+        <item quantity="few">Přeskočeny %1$d aktualizace přidávající sledovací prvky</item>
+        <item quantity="many">Přeskočeno %1$d aktualizací přidávajících sledovací prvky</item>
+        <item quantity="other">Přeskočeno %1$d aktualizací přidávajících sledovací prvky</item>
+    </plurals>
+    <string name="updates_total_size">Přibližně <xliff:g id="size">%1$s</xliff:g> ke stažení</string>
+    <string name="updates_new_permissions_badge">Nová oprávnění</string>
+    <string name="updates_metered_title">Aktualizovat na měřeném připojení?</string>
+    <plurals name="updates_metered_message">
+        <item quantity="one">Nacházíte se na měřeném připojení, například na mobilních datech. Aktualizace %1$d aplikace stáhne přibližně %2$s.</item>
+        <item quantity="few">Nacházíte se na měřeném připojení, například na mobilních datech. Aktualizace %1$d aplikací stáhne přibližně %2$s.</item>
+        <item quantity="many">Nacházíte se na měřeném připojení, například na mobilních datech. Aktualizace %1$d aplikací stáhne přibližně %2$s.</item>
+        <item quantity="other">Nacházíte se na měřeném připojení, například na mobilních datech. Aktualizace %1$d aplikací stáhne přibližně %2$s.</item>
+    </plurals>
+    <plurals name="updates_trackers_title">
+        <item quantity="one">%1$d aktualizace přidává sledovací prvky</item>
+        <item quantity="few">%1$d aktualizace přidávají sledovací prvky</item>
+        <item quantity="many">%1$d aktualizací přidává sledovací prvky</item>
+        <item quantity="other">%1$d aktualizací přidává sledovací prvky</item>
+    </plurals>
+    <string name="updates_trackers_desc">Exodus Privacy v těchto aktualizacích hlásí sledovací prvky, které nainstalované verze nemají:</string>
+    <plurals name="updates_trackers_row">
+        <item quantity="one">%1$s: %2$d nový sledovací prvek</item>
+        <item quantity="few">%1$s: %2$d nové sledovací prvky</item>
+        <item quantity="many">%1$s: %2$d nových sledovacích prvků</item>
+        <item quantity="other">%1$s: %2$d nových sledovacích prvků</item>
+    </plurals>
+    <string name="action_skip_these">Přeskočit je</string>
+    <plurals name="updates_skipped_refused">
+        <item quantity="one">Přeskočena %1$d aktualizace, kterou Google Play již odmítnul</item>
+        <item quantity="few">Přeskočeny %1$d aktualizace, které Google Play již odmítnul</item>
+        <item quantity="many">Přeskočeno %1$d aktualizací, které Google Play již odmítnul</item>
+        <item quantity="other">Přeskočeno %1$d aktualizací, které Google Play již odmítnul</item>
+    </plurals>
+    <string name="update_refused">Google Play odmítnul tuto verzi: %1$s. Tlačítko „Aktualizovat vše“ ji přeskočí.</string>
+    <string name="update_refused_not_available">není dostupné s tímto účtem</string>
+    <string name="update_refused_country">není nabízeno v zemi tohoto účtu</string>
+    <string name="update_refused_incompatible">není kompatibilní s tímto zařízením</string>
+    <string name="update_refused_removed">odstraněno z Google Play</string>
+    <string name="update_refused_needs_account">vyžaduje přihlášený účet Google</string>
+    <string name="app_marker_update">Dostupná aktualizace</string>
+    <plurals name="install_favourites_title">
+        <item quantity="one">Nainstalovat %d aplikaci?</item>
+        <item quantity="few">Nainstalovat %d aplikace?</item>
+        <item quantity="many">Nainstalovat %d aplikací?</item>
+        <item quantity="other">Nainstalovat %d aplikací?</item>
+    </plurals>
+    <plurals name="install_favourites_needed">
+        <item quantity="one">%1$d z vašich %2$d oblíbených zatím není nainstalováno.</item>
+        <item quantity="few">%1$d z vašich %2$d oblíbených zatím nejsou nainstalovány.</item>
+        <item quantity="many">%1$d z vašich %2$d oblíbených zatím není nainstalováno.</item>
+        <item quantity="other">%1$d z vašich %2$d oblíbených zatím není nainstalováno.</item>
+    </plurals>
+    <string name="install_favourites_size">%1$s ke stažení.</string>
+    <string name="notification_channel_downloads_desc">Zobrazuje průběh při stahování aplikací</string>
+    <string name="notification_channel_install_desc">Oznamuje, když byla aplikace nainstalována nebo aktualizována</string>
+    <string name="notification_channel_updates_desc">Oznamuje, když jsou k dispozici aktualizace</string>
+    <string name="notification_channel_export_desc">Zobrazuje průběh a výsledek exportu aplikace</string>
+    <string name="notification_channel_alerts_desc">Informuje vás o selhaných stahováních a instalacích a všem, co vyžaduje vaší akci, například opětovné přihlášení</string>
+    <string name="install_permission_needed">Nejprve povolte Obchodu Aurora instalovat aplikace</string>
+    <string name="toast_no_settings_page">Toto zařízení nemá tuto stránku v nastavení</string>
+    <string name="dispenser_restore_default">Obnovit výchozí vydavač</string>
+    <string name="toast_review_delete_failed">Nepodařilo se smazat vaší recenzi</string>
+    <string name="language_use_system">Použít jazyk systému</string>
+    <string name="language_use_system_desc">Stejný jako vaše zařízení: <xliff:g id="language">%1$s</xliff:g></string>
+    <string name="permission_group_unknown">Není definováno na tomto zařízení</string>
+    <string name="permission_group_sensitive">Potřebuje vaše schválení</string>
+    <string name="permission_sensitive_title">Citlivé: %1$s</string>
+    <plurals name="permission_sensitive_count">
+        <item quantity="one">%1$d z %2$d oprávnění potřebuje vaše schválení před tím, než jej aplikace bude moci použít.</item>
+        <item quantity="few">%1$d z %2$d oprávnění potřebují vaše schválení před tím, než je aplikace bude moci použít.</item>
+        <item quantity="many">%1$d z %2$d oprávnění potřebuje vaše schválení před tím, než je aplikace bude moci použít.</item>
+        <item quantity="other">%1$d z %2$d oprávnění potřebuje vaše schválení před tím, než je aplikace bude moci použít.</item>
+    </plurals>
+    <string name="permission_sensitive_none">Žádná citlivá oprávnění</string>
+    <string name="permission_sensitive_none_desc">Android se vás nebude dotazovat na žádné z těchto, zatímco aplikace běží.</string>
+    <string name="permission_unknown_desc">Nic nainstalované na tomto zařízení nedefinuje toto oprávnění, takže pro něj systém Android nemá žádný popis. Aplikace si často definují svá vlastní.</string>
+    <string name="webview_unavailable">Přihlášení pomocí Googlu vyžaduje Android System WebView, který toto zařízení nemá</string>
+    <string name="google_login_signing_in">Přihlašování…</string>
+    <string name="google_login_load_failed">Nepodařilo se načíst přihlašovací stránku Google. Zkontrolujte své připojení a zkuste to znovu.</string>
+    <string name="toast_spoof_imported">Importováno <xliff:g id="device">%1$s</xliff:g></string>
+    <string name="spoof_menu_import">Importovat konfiguraci zařízení</string>
+    <string name="spoof_menu_export">Exportovat reálnou konfiguraci vašeho zařízení</string>
+    <string name="updates_more_options">Další možnosti pro %1$s</string>
+    <string name="updates_last_checked">Naposledy zkontrolováno <xliff:g id="time" example="3 hours ago">%1$s</xliff:g></string>
+    <string name="updates_checked_just_now">Naposledy zkontrolováno právě teď</string>
+    <string name="updates_not_checked">Zatím nezkontrolováno</string>
+    <string name="updates_notice_failed_title">Nepodařilo se zkontrolovat aktualizace</string>
+    <string name="updates_notice_failed_desc">Zkontrolujte své připojení a zkuste to znovu.</string>
+    <string name="updates_notice_account_title">Kontroly aktualizací vyžadují účet Google</string>
+    <string name="updates_notice_account_desc">Přihlaste se pomocí Googlu pro kontrolu aktualizací.</string>
+    <string name="updates_notice_off_title">Automatické kontroly aktualizací jsou vypnuté</string>
+    <string name="updates_notice_off_desc">Obchod Aurora bude aktualizace kontrolovat pouze na vaši žádost.</string>
+    <string name="splash_other_account">Použít jiný účet</string>
+    <string name="splash_google_desc">Váš vlastní účet Google: aplikace, které jste is koupili, recenze a beta programy. Obchod Aurora nikdy neukládá vaše heslo.</string>
+    <string name="splash_anonymous_desc">Není potřeba žádný účet. Sdílený účet vám dá přístup k bezplatným aplikacím; nemůžete si aplikace kupovat, psát recenze nebo se připojovat do beta programů.</string>
+    <string name="update_sheet_stop_header">Nechcete tuto aktualizaci?</string>
+    <string name="action_ignore_version_desc">Bude vám nabídnuta další verze, jakmile vyjde</string>
+    <string name="action_ignore_all_desc">Zůstane v Aktualizacích, v kategorii Iugnorované, bez dotazů na aktualizaci</string>
+    <string name="action_hide_desc">Vynechá ji z Aktualizací a stránky Moje aplikace a hry. Najdete ji znovu na stránce Další → Skryté aplikace.</string>
+    <string name="ignored_version_snackbar">Verze <xliff:g id="version_name">%2$s</xliff:g> aplikace <xliff:g id="app_name">%1$s</xliff:g> přeskočena</string>
+    <string name="ignored_all_snackbar">Aktualizace aplikace <xliff:g id="app_name">%1$s</xliff:g> jsou ignorovány</string>
+    <string name="error_connection">Nepodařilo se připojit</string>
+    <string name="error_connection_desc">Zkontrolujte své připojení k internetu a zkuste to znovu.</string>
+    <string name="paging_load_more_failed">Nepodařilo se načíst další</string>
+    <string name="permission_blocked_title">Udělte jej v nastavení</string>
+    <string name="permission_blocked_desc">Systém Android se již nebude ptát na toto oprávnění. Můžete jej povolit v nastavení Obchodu Aurora.</string>
+    <string name="search_empty_hint">Hledat podle názvu aplikace, vývojáře nebo názvu balíčku</string>
+    <string name="search_for">Hledat „<xliff:g id="query">%1$s</xliff:g>“</string>
+    <string name="search_recent_title">Nedávná hledání</string>
+    <string name="search_filter_min_rating"><xliff:g id="rating">%1$s</xliff:g>+ ★</string>
+    <string name="search_filter_clear">Vymazat filtr <xliff:g id="filter">%1$s</xliff:g></string>
+    <string name="search_clear_filters">Vymazat filtry</string>
+    <plurals name="search_filtered_empty">
+        <item quantity="one">Žádné výsledky s těmito filtry. <xliff:g id="count">%1$d</xliff:g> výsledek je skryt.</item>
+        <item quantity="few">Žádné výsledky s těmito filtry. <xliff:g id="count">%1$d</xliff:g> výsledky jsou skryty.</item>
+        <item quantity="many">Žádné výsledky s těmito filtry. <xliff:g id="count">%1$d</xliff:g> výsledků je skryto.</item>
+        <item quantity="other">Žádné výsledky s těmito filtry. <xliff:g id="count">%1$d</xliff:g> výsledků je skryto.</item>
+    </plurals>
+    <string name="pref_updates_auto_off_desc">Obchod Aurora neprovádí automatické kontroly. Můžete je provést na kartě Aktualizace.</string>
+    <string name="pref_updates_auto_notify_desc">Provádí kontroly na pozadí a upozorní vás, když budou dostupné aktualizace. Systém Android se vás může dotázat na povolení oznámení.</string>
+    <string name="pref_updates_auto_install_desc">Instaluje aplikace na pozadí, když to systém Android dovolí, a informuje vás o těch, které vyžadují vaše potvrzení. Systém Android se vás může dotázat na umožnění běhu Obchodu Aurora na pozadí.</string>
+    <string name="offline_banner_title">Jste offline</string>
+    <string name="offline_banner_desc">Stahování, oblíbené a nastavení stále fungují</string>
+    <string name="action_network_settings">Nastavení sítě</string>
+    <string name="action_dismiss">Zavřít</string>
+    <string name="dispenser_bad_response">Nepodařilo se přečíst odpověď vydavače. Pokud má tato síť přihlašovací stránku, nejprve se tam přihlaste.</string>
+    <string name="pref_ui_black_theme">Čistě černá</string>
+    <string name="pref_ui_black_theme_desc">Černá pozadí, když je motiv tmavý. Šetří energii na OLED obrazovkách.</string>
+    <string name="pref_ui_black_theme_light">Použito pouze na tmavý motiv</string>
+    <string name="no_categories_available">Nejsou dostupné žádné kategorie</string>
+    <string name="search_no_results_desc">Zkontrolujte pravopis nebo zkuste méně nebo jiná slova.</string>
+    <string name="action_see_all">Zobrazit vše</string>
+    <string name="microg_finish_hint">Dokončení můžete provést, jakmile bude nainstalováno microG. Pro přeskočení microG zrušte zaškrtnutí pole výše.</string>
+    <string name="microg_installer_prerequisite_title">Povolit službě microG instalovat aplikace</string>
+    <string name="microg_installer_prerequisite_desc">Před zvolením microG mu umožněte instalovat aplikace:\n\nSlužby Obchodu Play → ⋮ → Nastavení instalátoru aplikací → Povolit instalaci aplikací</string>
+    <string name="microg_installer_open_settings">Otevřít nastavení microG</string>
+    <string name="microg_settings_unavailable">Nepodařilo se otevřít nastavení microG. Otevřete je z vašeho seznamu aplikací.</string>
+    <string name="microg_installer_use">Použít microG</string>
+    <string name="microg_install_anyway">Přesto aplikaci nainstalovat</string>
+    <string name="microg_install_anyway_warning">Bez microG nemusí tato aplikace fungovat nebo se může dále ptát na Služby Google Play.</string>
+    <string name="manual_download_version_label">Kód verze</string>
+    <string name="manual_download_advanced_desc">Nainstalovat podle kódu verze</string>
+    <string name="manual_download_versions_failed">Nepodařilo se načíst verze</string>
+    <string name="manual_download_confirm_title">Nainstalovat tuto verzi?</string>
+    <string name="manual_download_confirm_text">%1$s\n\nStáhne ji z Google Play a nainstaluje ji.</string>
+    <string name="manual_download_confirm_downgrade">%1$s\n\nToto je starší než nainstalovaná verze (%2$s). Systém Android nemůže přepsat novější verzi starší verzí, takže bude aplikace nejprve odinstalována a její data smazána.</string>
+    <string name="manual_download_confirm_keep_data">%1$s\n\nToto je starší než nainstalovaná verze (%2$s). Bude nainstalována přes ni, včetně ponechání dat aplikace.</string>
+    <string name="manual_download_older_than_kept">%1$s\n\nToto nelze nainstalovat. Odinstalace aplikace stále zanechá verzi %2$s, protože přišla se zařízením nebo je nainstalována v jiném profilu.</string>
+    <string name="manual_download_older">Starší než nainstalovaná verze (%1$s)</string>
+    <string name="pref_clear_device_owner_confirm">Odebrat Obchod Aurora z majitelů zařízení?</string>
+    <string name="pref_clear_device_owner_done">Obchod Aurora již není majitelem zařízení</string>
+    <string name="add_dispenser_format">Začíná na https:// nebo http://</string>
+    <string name="add_dispenser_error_url">Zadejte celou adresu začínající na https:// nebo http://</string>
+    <string name="add_dispenser_error_duplicate">Tento vydavač je již na seznamu</string>
+    <string name="remove_dispenser_last"><xliff:g id="url">%1$s</xliff:g> je váš jediný vydavač. Pokud jej odstraníte, přestane fungovat anonymní přihlašování, dokud nepřidáte jiný.</string>
+    <string name="dispenser_built_in">Vestavěný</string>
+    <plurals name="fav_imported">
+        <item quantity="one">Přidán %d oblíbený</item>
+        <item quantity="few">Přidány %d oblíbené</item>
+        <item quantity="many">Dodano %d ulubionych</item>
+        <item quantity="other">Přidáno %d oblíbených</item>
+    </plurals>
+    <string name="fav_import_none">V daném souboru se nenachází žádné nové oblíbené</string>
+    <plurals name="fav_exported">
+        <item quantity="one">Exportován %d oblíbený</item>
+        <item quantity="few">Exportovány %d oblíbené</item>
+        <item quantity="many">Wyeksportowano %d ulubionych</item>
+        <item quantity="other">Exportováno %d oblíbených</item>
+    </plurals>
+    <string name="notification_discard_title">Zahodit stahování?</string>
+    <string name="notification_discard_message">Stažené soubory aplikace %1$s budou smazány. Pro pozdější instalaci ji Obchod Aurora znovu stáhne.</string>
+    <string name="toast_blacklist_unreadable">Nepodařilo se přečíst seznam vašich skrytých aplikací, nic nebylo změněno</string>
+    <plurals name="blacklist_confirm_select_all">
+        <item quantity="one">Skrýt %d aplikaci na seznamu? Bude vynechána z Aktualizací a stránky Moje aplikace a hry.</item>
+        <item quantity="few">Skrýt %d aplikace na seznamu? Budou vynechány z Aktualizací a stránky Moje aplikace a hry.</item>
+        <item quantity="many">Skrýt %d aplikací na seznamu? Budou vynechány z Aktualizací a stránky Moje aplikace a hry.</item>
+        <item quantity="other">Skrýt %d aplikací na seznamu? Budou vynechány z Aktualizací a stránky Moje aplikace a hry.</item>
+    </plurals>
+    <plurals name="blacklist_confirm_remove_all">
+        <item quantity="one">Znovu zobrazit %d skrytou aplikaci na seznamu?</item>
+        <item quantity="few">Znovu zobrazit %d skryté aplikace na seznamu?</item>
+        <item quantity="many">Znovu zobrazit %d skrytých aplikací na seznamu?</item>
+        <item quantity="other">Znovu zobrazit %d skrytých aplikací na seznamu?</item>
+    </plurals>
+    <plurals name="hidden_import_added">
+        <item quantity="one">%d aplikace přidána do vašich skrytých aplikací</item>
+        <item quantity="few">%d aplikace přidány do vašich skrytých aplikací</item>
+        <item quantity="many">Dodano %d aplikacji do Twoich ukrytych aplikacji</item>
+        <item quantity="other">%d aplikací přidáno do vašich skrytých aplikací</item>
+    </plurals>
+    <string name="hidden_import_none">Všechny aplikace v daném souboru již byly skryty</string>
+    <string name="hidden_apps_desc">Aplikace, které skryjete, budou vynechány z Aktualizací a stránky Moje aplikace a hry.</string>
+    <plurals name="hidden_apps_count">
+        <item quantity="one">%d skrytá aplikace</item>
+        <item quantity="few">%d skryté aplikace</item>
+        <item quantity="many">%d skrytých aplikací</item>
+        <item quantity="other">%d skrytých aplikací</item>
+    </plurals>
+    <string name="hidden_apps_none">Žádné skryté aplikace</string>
+    <string name="hidden_hide_all">Skrýt všechny aplikace na seznamu</string>
+    <string name="hidden_show_all">Znovu zobrazit všechny aplikace na seznamu</string>
+    <string name="action_hide">Skrýt</string>
+    <string name="action_show_again">Znovu zobrazit</string>
+    <string name="action_undo">Vrátit</string>
+    <string name="hidden_snackbar">Aplikace <xliff:g id="app_name">%1$s</xliff:g> skryta</string>
+    <string name="shown_again_snackbar">Aplikace <xliff:g id="app_name">%1$s</xliff:g> znovu zobrazena</string>
+    <string name="header_hidden_skipped">Přeskočeno vaším nastavením aktualizací</string>
+    <string name="action_change">Změnit</string>
+    <string name="header_hidden_skipped_desc">Obchod Aurora nekontroluje aktualizace u těchto aplikací</string>
+    <string name="hidden_reason_disabled">Zakázáno na tomto zařízení</string>
+    <string name="hidden_reason_not_aurora">Nenainstalováno Obchodem Aurora</string>
+    <string name="hidden_reason_fdroid">Nainstalováno ze služby F-Droid</string>
+    <string name="hidden_reason_installer">Nainstalováno z <xliff:g id="installer">%1$s</xliff:g></string>
+    <string name="details_downloading_percent">Stahování, <xliff:g id="percent">%1$s</xliff:g></string>
+    <string name="download_uninstalled">Již není nainstalováno</string>
+    <string name="notification_none_desc">Zde se zobrazí stažené aplikace čekající na instalaci.</string>
+    <string name="device_no_results">Žádné odpovídající zařízení</string>
+    <string name="device_group_phones">Telefony</string>
+    <string name="device_group_tablets">Tablety</string>
+    <string name="device_group_computers">Chromebooky a počítače</string>
+    <string name="device_group_tvs">Televize</string>
+    <string name="device_group_watches">Hodinky</string>
+    <string name="device_group_cars">Auta</string>
+    <plurals name="notifications_unread">
+        <item quantity="one">Oznámení, <xliff:g id="count">%1$d</xliff:g> nepřečtené</item>
+        <item quantity="few">Oznámení, <xliff:g id="count">%1$d</xliff:g> nepřečtená</item>
+        <item quantity="many">Oznámení, <xliff:g id="count">%1$d</xliff:g> nepřečtených</item>
+        <item quantity="other">Oznámení, <xliff:g id="count">%1$d</xliff:g> nepřečtených</item>
+    </plurals>
+    <plurals name="downloads_in_progress">
+        <item quantity="one">Stahování, <xliff:g id="count">%1$d</xliff:g> probíhající</item>
+        <item quantity="few">Stahování, <xliff:g id="count">%1$d</xliff:g> probíhající</item>
+        <item quantity="many">Stahování, <xliff:g id="count">%1$d</xliff:g> probíhajících</item>
+        <item quantity="other">Stahování, <xliff:g id="count">%1$d</xliff:g> probíhajících</item>
+    </plurals>
+    <string name="details_rating_out_of_5">Hodnoceno %1$s z 5</string>
+    <string name="details_rating_row">%1$s, %2$s</string>
+    <string name="details_review_rating_needed">Před odesláním vyberte hodnocení hvězdičkami</string>
+    <string name="details_review_next">Další recenze</string>
+    <string name="details_review_previous">Předchozí recenze</string>
+    <string name="carousel_scroll_back">Přesunout zpět</string>
+    <string name="carousel_scroll_forward">Přesunout vpřed</string>
+    <plurals name="details_stars">
+        <item quantity="one">%1$d hvězda</item>
+        <item quantity="few">%1$d hvězdy</item>
+        <item quantity="many">%1$d gwiazdek</item>
+        <item quantity="other">%1$d hvězd</item>
+    </plurals>
+    <plurals name="details_reviews_count">
+        <item quantity="one"><xliff:g id="count">%1$s</xliff:g> recenze</item>
+        <item quantity="few"><xliff:g id="count">%1$s</xliff:g> recenze</item>
+        <item quantity="many"><xliff:g id="count">%1$s</xliff:g> recenzji</item>
+        <item quantity="other"><xliff:g id="count">%1$s</xliff:g> recenzí</item>
+    </plurals>
+    <string name="details_more_certificate_hash_numbered">Hash certifikátu %1$d</string>
+    <string name="details_compatibility_status_no_reports">Zatím žádná hlášení</string>
+    <string name="details_compatibility_reports_failed">Nepodařilo se načíst komunitní hlášení</string>
 </resources>
