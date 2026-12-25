@@ -186,7 +186,7 @@
     <string name="notification_updates_available_desc_1">Unha nova versión de <xliff:g id="app_one_name">%1$s</xliff:g> está dispoñíbel</string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> e <xliff:g id="app_three_name">%3$s</xliff:g></string>
     <string name="failed_to_fetch_report">Non foi posíbel obter o informe de privacidade</string>
-    <string name="access_denied_using_vpn">Acceso denegado! Está a usar unha VPN ou Tor\?</string>
+    <string name="access_denied_using_vpn">Acceso denegado! Está a usar unha VPN ou Tor?</string>
     <string name="bad_request">Erro interno! Por favor, volva intentalo máis tarde</string>
     <string name="login_rate_limited">Demasiados intentos</string>
     <string name="server_unreachable">Servidor inaccesíbel</string>
