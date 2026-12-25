@@ -22,7 +22,7 @@
     <string name="details_dev_website">Website</string>
     <string name="details_dev_email">E-Mail</string>
     <string name="account_anonymous">Anonym</string>
-    <string name="action_blacklist_add">Zur Sperrliste hinzufügen</string>
+    <string name="action_blacklist_add">Diese App ausblenden</string>
     <string name="action_back">Zurück</string>
     <string name="about_gitlab_summary">Aurora-Store-Quellcode von Aurora OSS bei GitLab herunterladen</string>
     <string name="about_bhim_summary">Mit UPI spenden</string>
@@ -37,7 +37,7 @@
     <string name="toast_clipboard_copied">In die Zwischenablage kopiert</string>
     <string name="title_apps_games">Meine Apps &amp; Spiele</string>
     <string name="title_apps">Apps</string>
-    <string name="onboarding_permission_installer_desc">Erforderlich für die Installation von Apps aus Aurora Store</string>
+    <string name="onboarding_permission_installer_desc">Installation von Apps aus Aurora Store zulassen</string>
     <string name="installer_status_failure_incompatible">Inkompatible App</string>
     <string name="details_more_about_app">Mehr über die App</string>
     <string name="action_info">Infos zur App</string>
@@ -71,7 +71,7 @@
     <string name="onboarding_welcome_select">Wie geht’s\?</string>
     <string name="onboarding_title_welcome">Willkommen</string>
     <string name="onboarding_title_permissions">Berechtigungen</string>
-    <string name="onboarding_permission_select">Bitte die erforderlichen Berechtigungen erteilen</string>
+    <string name="onboarding_permission_select">Aurora Store erfordert folgende Berechtigungen</string>
     <string name="device_miui_description">Um Installationen zu ermöglichen, bitte die MIUI-Optimierungen deaktivieren oder die Root- oder Services-Installationsmethode auswählen.</string>
     <string name="menu_terms">Nutzungsbedingungen</string>
     <string name="menu_license">Lizenz</string>
@@ -86,7 +86,7 @@
     <string name="installer_service_misconfigured">Bitte zuerst Aurora Services einrichten und alle Berechtigungen erteilen.</string>
     <string name="installer_service_unavailable">Diese Methode ist für Installationen nicht verfügbar. Aurora Services 1.0.9 oder höher installieren oder die Installationsmethode ändern.</string>
     <string name="installer_service_available">Aurora Services sind verfügbar und bereit zur Installation.</string>
-    <string name="installer_root_unavailable">Diese Methode ist für Installationen nicht verfügbar. Bitte den Root-Zugriff ermöglichen oder die Installationsmethode ändern.</string>
+    <string name="installer_root_unavailable">Aurora Store verfügt nicht über Root-Zugriff. Erlaube dies in deinem Root-Manager und versuche es dann erneut.</string>
     <string name="filter_review_two">Zwei</string>
     <string name="filter_review_three">Drei</string>
     <string name="filter_review_positive">Positiv</string>
@@ -124,7 +124,7 @@
     <string name="details_beta_available">Am Betatest teilnehmen?</string>
     <string name="details_beta_subscribed">Du bist ein Beta-Tester</string>
     <string name="details_beta">Beta-Programm</string>
-    <string name="action_whitelist">Erlaubnisliste</string>
+    <string name="action_whitelist">Diese App erneut anzeigen</string>
     <string name="action_update_all">Alle aktualisieren</string>
     <string name="action_update">Aktualisieren</string>
     <string name="action_post">Veröffentlichen</string>
@@ -147,7 +147,7 @@
     <string name="pref_install_mode_session">Sitzungsinstallation</string>
     <string name="pref_install_mode_root">Root-Installation</string>
     <string name="pref_install_mode_native">Systemeigene Installation (Veraltet)</string>
-    <string name="onboarding_permission_installer">Installation unbekannter Apps</string>
+    <string name="onboarding_permission_installer">Installationsberechtigung</string>
     <string name="pref_network_title">Netzwerk</string>
     <string name="pref_ui_no_for_you_desc">„Für dich“-Tab auf der Startseite anzeigen</string>
     <string name="pref_ui_no_for_you">„Für dich“-Tab</string>
@@ -170,7 +170,7 @@
     <string name="search_hint">Nach Apps und Spielen suchen</string>
     <string name="download_progress">Wird heruntergeladen • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
     <string name="onboarding_permission_notifications">Benachrichtigungen</string>
-    <string name="onboarding_permission_notifications_desc">Benachrichtigungen zum Stand der Installationen senden</string>
+    <string name="onboarding_permission_notifications_desc">Benachrichtigungen zu Installationsstatus senden</string>
     <string name="title_advanced">Erweitert</string>
     <string name="error">Es ist ein Fehler aufgetreten!</string>
     <string name="permissions_denied">Erforderliche Berechtigungen wurden verweigert. Bitte erteile diese, um die Aktion fortzusetzen</string>
@@ -182,7 +182,7 @@
     <string name="toast_import_success">Gerätekonfiguration wurde importiert</string>
     <string name="action_import">Importieren</string>
     <string name="toast_import_failed">Gerätekonfiguration konnte nicht importiert werden</string>
-    <string name="installer_shizuku_unavailable">Shizuku ist nicht installiert oder nicht richtig eingerichtet.</string>
+    <string name="installer_shizuku_unavailable">Shizuku wird nicht ausgeführt oder Aurora Store verfügt nicht über die erforderlichen Berechtigungen. Öffne Shizuku, starte es und versuche es dann erneut.</string>
     <string name="pref_install_mode_shizuku">Shizuku-Installer</string>
     <string name="notification_channel_updates">Update-Benachrichtigungen</string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> und <xliff:g id="app_three_name">%3$s</xliff:g></string>
@@ -207,7 +207,7 @@
     <string name="app_links_title">App-Links</string>
     <string name="verifying_new_session">Neue Sitzung wird überprüft</string>
     <string name="app_links_desc">Erlaubt Aurora Store, unterstützte Links zu öffnen</string>
-    <string name="details_ratings_title_hint">Titel bewerten</string>
+    <string name="details_ratings_title_hint">Rezensionstitel</string>
     <string name="pref_updates_check_frequency">Häufigkeit der automatischen Updates</string>
     <string name="pref_network_proxy_url">Proxy-URL</string>
     <string name="toast_proxy_invalid">Ungültige Proxy-URL, bitte Aufbau der URL überprüfen!</string>
@@ -233,21 +233,21 @@
     <string name="title_more">Mehr</string>
     <string name="manage_account">Dein Konto verwalten</string>
     <string name="manual_download_hint">Gib den Code der Version ein, die du herunterladen möchtest</string>
-    <string name="session_installer_subtitle">Sitzungsbasiertes Installationsprogramm für gebündelte/geteilte APKs</string>
+    <string name="session_installer_subtitle">Sitzungsbasierte Installationsmethode für gebündelte/geteilte APKs</string>
     <string name="session_installer_desc">Empfohlen, integriert und unterstützt alle Android-Versionen</string>
-    <string name="root_installer_subtitle">Shell-basiertes Installationsprogramm unter Verwendung von Root-Rechten</string>
-    <string name="root_installer_desc">Benötigt Root-/Superuser-Rechte, unterstützt alle Android-Versionen.</string>
-    <string name="native_installer_subtitle">Intent-basiertes Installationsprogramm, auf allen Geräten verfügbar</string>
+    <string name="root_installer_subtitle">Shell-basierte Installationsmethode unter Verwendung von Root-Rechten</string>
+    <string name="root_installer_desc">Erfordert Root-/Superuser-Rechte, unterstützt alle Android-Versionen.</string>
+    <string name="native_installer_subtitle">Intent-basierte Installationsmethode, auf allen Geräten verfügbar</string>
     <string name="native_installer_desc">Am besten geeignet für Geräte, die unter Android 4.4 laufen</string>
-    <string name="services_installer_subtitle">Installationsprogramm für Hintergrundinstallationen</string>
-    <string name="services_installer_desc">Benötigt die Installation von Aurora Services als privilegierte System-App</string>
+    <string name="services_installer_subtitle">Installationsmethode für Hintergrundinstallationen</string>
+    <string name="services_installer_desc">Erfordert die Installation von Aurora Services als privilegierte System-App</string>
     <string name="am_installer_subtitle">Vollwertiger quelloffener Paketmanager</string>
-    <string name="am_installer_desc">Benötigt App-Manager, braucht den adb/root-Modus zur Installation, wenn die Miui-Optimierung an ist</string>
+    <string name="am_installer_desc">Erfordert App-Manager, benötigt den adb/root-Modus zur Installation, wenn die Miui-Optimierung an ist</string>
     <string name="shizuku_installer_subtitle">Direkte Verwendung von System-APIs mit adb/root-Rechten</string>
-    <string name="shizuku_installer_desc">Benötigt Shizuku oder Sui, muss eingerichtet und berechtigt werden</string>
-    <string name="pref_clear_device_owner_title">Geräteeigentümer löschen</string>
-    <string name="pref_clear_device_owner_summary">Entfernt Aurora Store als Geräteeigentümer-App</string>
-    <string name="pref_clear_device_owner_desc">Dadurch wird der Sitzungsinstallation die Berechtigung entzogen, die App im Hintergrund zu installieren. Mit dem Löschen der Geräteeigentümerschaft fortfahren?</string>
+    <string name="shizuku_installer_desc">Erfordert Shizuku oder Sui; muss eingerichtet und die Berechtigung erteilt sein</string>
+    <string name="pref_clear_device_owner_title">Gerätebesitzer löschen</string>
+    <string name="pref_clear_device_owner_summary">Entfernt Aurora Store als Gerätebesitzer-App</string>
+    <string name="pref_clear_device_owner_desc">Dadurch wird der Sitzungsinstallation die Berechtigung entzogen, die App im Hintergrund zu installieren. Mit dem Löschen des Gerätebesitzers fortfahren?</string>
     <string name="pref_dispenser_title">Dispenser verwalten</string>
     <string name="no_dispensers_available">Keine Dispenser verfügbar</string>
     <string name="pref_dispenser_summary">Anzeige und Verwaltung von Token-Dispenser für anonyme Anmeldungen</string>
@@ -335,8 +335,8 @@
     <string name="onboarding_title_gsf">App-Kompatibilität</string>
     <string name="onboarding_title_gsf_desc">Fehlende Abhängigkeiten</string>
     <string name="onboarding_gms_agreement">Ich habe die Nutzungsbedingungen und Datenschutzerklärung von microG gelesen und stimme ihnen zu</string>
-    <string name="onboarding_gms_microg">microG ist eine kostenlose Open-Source-Implementierung, die ähnliche Funktionen bereitstellt, um Apps, die von Google-Play-Diensten für Android-Geräte abhängig sind, durch Neuimplementierung auszuführen. \n\nmicroG ermöglicht Apps den Zugriff auf diese Google-APIs, verbessert die Kompatibilität für Nutzer und bietet gleichzeitig Vorteile für den Datenschutz. \n\nmicroG wird automatisch im Hintergrund ausgeführt, wenn Anwendungen geöffnet werden, die von Google Mobile Services abhängig sind.</string>
-    <string name="microg_privacy_policy">Datenschutzerklärung von microG lesen</string>
+    <string name="onboarding_gms_microg">microG ist ein kostenloser Open-Source-Ersatz für die Google Play-Dienste. Apps, die die Google Play-Dienste benötigen, können stattdessen microG nutzen, wodurch sie weiterhin funktionieren und gleichzeitig deine Daten geschützt bleiben.\n\nmicroG läuft im Hintergrund, wenn du eine App öffnest, die die Google Play-Dienste benötigt.</string>
+    <string name="microg_privacy_policy">microG-Datenschutzerklärung lesen</string>
     <string name="microg_license_agreement">microG-Lizenzvereinbarung lesen</string>
     <string name="microg_website">microG-Projektwebsite besuchen</string>
     <string name="details_data_safety_shared">Daten, die mit anderen Unternehmen oder Organisationen geteilt werden können</string>
@@ -345,7 +345,7 @@
     <string name="details_data_safety_share_none">Der Entwickler gibt an, dass diese App keine Nutzerdaten an andere Unternehmen oder Organisationen weitergibt.</string>
     <string name="exodus_tracker_desc">Diese Version der App kann noch weitere Tracker enthalten, die noch nicht in der Datenbank von Exodus Privacy vorhanden sind.</string>
     <plurals name="exodus_report_trackers">
-        <item quantity="one"><xliff:g id="number_of_trackers">%1$d</xliff:g> bekannte Tracker in <xliff:g id="app_version_name">%2$s</xliff:g> gefunden</item>
+        <item quantity="one"><xliff:g id="number_of_trackers">%1$d</xliff:g> bekannter Tracker in <xliff:g id="app_version_name">%2$s</xliff:g> gefunden</item>
         <item quantity="other"><xliff:g id="number_of_trackers">%1$d</xliff:g> bekannte Tracker in <xliff:g id="app_version_name">%2$s</xliff:g> gefunden</item>
     </plurals>
     <string name="no_description">Keine Beschreibung verfügbar</string>
@@ -386,7 +386,7 @@
     <string name="updates_incompatible_header">Inkompatible Updates</string>
     <string name="updates_incompatible_desc">Diese System-App-Updates können auf diesem Betriebssystem nicht installiert werden</string>
     <string name="updates_approval_header">Updates, die eine Zustimmung benötigen</string>
-    <string name="updates_approval_desc">Diese Apps wurden nicht von Aurora installiert. Beim Aktualisieren wirst du aufgefordert, diesen die Rechte für das Update zu gewähren.</string>
+    <string name="updates_approval_desc">Diese Apps wurden nicht von Aurora installiert. Beim Aktualisieren wirst du aufgefordert, die Besitzrechte für App-Updates zu übertragen.</string>
     <string name="updates_app_details">Details</string>
     <string name="updates_ignored_header">Ignoriert</string>
     <string name="updates_ignored_desc">Diese Updates bleiben ausgeblendet, bis du sie wieder einblendest</string>
@@ -418,7 +418,7 @@
     <string name="installed_filter_system_apps">System-Apps</string>
     <string name="installed_filter_installer">Installiert von</string>
     <string name="installed_filter_all">Alle</string>
-    <string name="installed_updated_at">Aktualisiert <xliff:g id="when">%1$s</xliff:g></string>
+    <string name="installed_updated_at"><xliff:g id="when">%1$s</xliff:g> aktualisiert</string>
     <string name="download_failed_storage">Nicht genügend Speicherplatz zum Herunterladen dieser App</string>
     <string name="installer_fallback_session">Die ausgewählte Installationsmethode ist nicht verfügbar, stattdessen wird die Standardmethode verwendet.</string>
     <string name="app_lock_title">App-Sperre</string>
@@ -469,7 +469,7 @@
     <string name="pref_ui_dynamic_color">Dynamische Farben</string>
     <string name="pref_ui_dynamic_color_desc">Farben aus deinem Hintergrundbild verwenden. Deaktiviert Auroras Farbpalette.</string>
     <plurals name="toast_fav_install_enqueued">
-        <item quantity="one">%1$d Apps werden installiert</item>
+        <item quantity="one">%1$d App wird installiert</item>
         <item quantity="other">%1$d Apps werden installiert</item>
     </plurals>
     <string name="toast_fav_install_none">Keine Installation erforderlich</string>
@@ -580,9 +580,148 @@
     <string name="language_no_results">Keine passende Sprache oder Region gefunden</string>
     <string name="details_more_in_app_purchases">In-App-Käufe</string>
     <string name="details_more_released_on">Veröffentlicht am</string>
-    <string name="dhizuku_installer_desc">Dhizuku muss als Geräteeigentümer eingerichtet und die Berechtigung erteilt sein; Installationen werden als von Dhizuku installiert erfasst</string>
-    <string name="dhizuku_installer_subtitle">Installationen im Hintergrund über den Dhizuku-Geräteeigentümer</string>
+    <string name="dhizuku_installer_desc">Erfordert, dass Dhizuku als Gerätebesitzer eingerichtet ist und die Berechtigung sind; Installationen werden als von Dhizuku installiert erfasst</string>
+    <string name="dhizuku_installer_subtitle">Installationen im Hintergrund über den Dhizuku-Gerätebesitzer</string>
     <string name="installer_dhizuku_outdated">Dhizuku ist veraltet. Dhizuku auf Version 2.9 oder neuer aktualisieren.</string>
-    <string name="installer_dhizuku_unavailable">Dhizuku ist nicht installiert oder nicht richtig eingerichtet.</string>
+    <string name="installer_dhizuku_unavailable">Dhizuku ist nicht installiert oder nicht als Gerätebesitzer eingerichtet. Richte dies in Dhizuku ein und versuche es dann erneut.</string>
     <string name="pref_install_mode_dhizuku">Dhizuku-Installer</string>
+    <string name="about_group_community">Support und Community</string>
+    <string name="about_group_legal">Rechtliches</string>
+    <string name="about_group_donate">Das Projekt unterstützen</string>
+    <string name="about_whats_new_summary">Versionshinweise für jede Version</string>
+    <string name="about_report_problem">Ein Problem melden</string>
+    <string name="about_report_problem_summary">Den Entwicklern auf GitLab Bescheid geben</string>
+    <string name="about_copy_address">Adresse kopieren • <xliff:g id="address">%1$s</xliff:g></string>
+    <string name="about_terms_summary">Die Bedingungen, denen du bei der Nutzung von Google Play zustimmst</string>
+    <string name="account_anonymous_summary">Gemeinsames Konto • nur kostenlose Apps</string>
+    <string name="account_remove_default_message">%1$s ist dein Standardkonto. Wenn du es entfernst, wird der Aurora Store neu gestartet und es wird zu einem anderen Konto gewechselt.</string>
+    <string name="account_remove_restart">Entfernen und neu starten</string>
+    <string name="account_add_anonymous_exists">Du hast bereits ein anonymes Konto. Du darfst nur eines haben.</string>
+    <string name="account_default_explainer">Aurora Store nutzt das Standardkonto zum Durchsuchen und zur Suche nach Updates. Um eine App mit einem anderen Konto zu installieren, nutze das Menü auf der Seite der App.</string>
+    <string name="action_reset">Zurücksetzen</string>
+    <string name="action_discard">Verwerfen</string>
+    <string name="action_done">Fertig</string>
+    <string name="action_save">Speichern</string>
+    <string name="action_turn_off">Ausschalten</string>
+    <string name="action_copy">Kopieren</string>
+    <string name="action_select">Auswählen</string>
+    <string name="action_deselect">Abwählen</string>
+    <string name="action_select_all">Alles auswählen</string>
+    <string name="action_more_options">Weitere Optionen</string>
+    <string name="action_clear_selection">Auswahl löschen</string>
+    <string name="favorite_added">%1$s zu den Favoriten hinzugefügt</string>
+    <string name="favorite_removed">%1$s aus den Favoriten entfernt</string>
+    <string name="favorite_state_on">In Favoriten</string>
+    <string name="favorite_state_off">Nicht in Favoriten</string>
+    <string name="action_edit_suggestion">Gib „%1$s“ in das Suchfeld ein</string>
+    <string name="action_install_other_account">Mit einem anderen Konto installieren</string>
+    <string name="action_update_other_account">Mit einem anderen Konto aktualisieren</string>
+    <string name="account_binding_note">Auch bei zukünftigen Updates dieser App wird das von dir ausgewählte Konto verwendet. Um dies rückgängig zu machen, wähle das Standardkonto aus.</string>
+    <string name="action_uninstall_and_install">Deinstallieren und installieren</string>
+    <string name="action_install_anyway">Trotzdem installieren</string>
+    <string name="details_downloads"><xliff:g id="count">%1$s</xliff:g>+ Downloads</string>
+    <string name="details_size_description">Downloadgröße: %1$s</string>
+    <string name="details_data_safety_unavailable">Keine Informationen verfügbar</string>
+    <plurals name="fav_imported">
+        <item quantity="one">%d Favorit hinzugefügt</item>
+        <item quantity="other">%d Favoriten hinzugefügt</item>
+    </plurals>
+    <plurals name="fav_exported">
+        <item quantity="one">%d Favorit exportiert</item>
+        <item quantity="other">%d Favoriten exportiert</item>
+    </plurals>
+    <plurals name="hidden_apps_count">
+        <item quantity="one">%d App ausgeblendet</item>
+        <item quantity="other">%d Apps ausgeblendet</item>
+    </plurals>
+    <string name="hidden_apps_none">Keine ausgeblendeten Apps</string>
+    <string name="hidden_hide_all">Alle aufgelisteten Apps ausblenden</string>
+    <string name="hidden_show_all">Alle aufgelisteten Apps wieder anzeigen</string>
+    <string name="action_hide">Ausblenden</string>
+    <string name="action_show_again">Wieder anzeigen</string>
+    <string name="action_undo">Rückgängig</string>
+    <string name="hidden_snackbar"><xliff:g id="app_name">%1$s</xliff:g> ausgeblendet</string>
+    <string name="shown_again_snackbar"><xliff:g id="app_name">%1$s</xliff:g> wieder angezeigt</string>
+    <string name="hidden_apps_desc">Apps, die du ausblendest, werden bei Updates und Meine Apps &amp; Spiele nicht angezeigt.</string>
+    <string name="notification_discard_title">Download verwerfen?</string>
+    <plurals name="download_cancel_all_title">
+        <item quantity="one">%d Download abbrechen?</item>
+        <item quantity="other">%d Downloads abbrechen?</item>
+    </plurals>
+    <string name="details_download_canceled">Download abgebrochen</string>
+    <plurals name="download_force_clear_all_title">
+        <item quantity="one">%d Download löschen?</item>
+        <item quantity="other">%d Downloads löschen?</item>
+    </plurals>
+    <string name="exodus_latest_trackers">Tracker in %1$s</string>
+    <string name="exodus_show_details">Details anzeigen</string>
+    <string name="exodus_hide_details">Details ausblenden</string>
+    <string name="exodus_no_report">Exodus Privacy hat noch keinen Bericht zu dieser App</string>
+    <string name="download_none_desc">Heruntergeladene Apps werden hier angezeigt.</string>
+    <plurals name="download_clear_finished_title">
+        <item quantity="one">%d fertigen Download löschen?</item>
+        <item quantity="other">%d fertige Downloads löschen?</item>
+    </plurals>
+    <string name="search_clear_filters">Filter löschen</string>
+    <string name="page_of">Seite <xliff:g id="number">%1$d</xliff:g> von <xliff:g id="total">%2$d</xliff:g></string>
+    <string name="action_grant_named"><xliff:g id="permission">%1$s</xliff:g> erlauben</string>
+    <string name="remove_named"><xliff:g id="name">%1$s</xliff:g> entfernen</string>
+    <string name="version_change_to">bis</string>
+    <string name="pref_updates_restrictions_battery_short">Akkustand nicht niedrig</string>
+    <plurals name="details_reviews_count">
+        <item quantity="one"><xliff:g id="count">%1$s</xliff:g> Rezension</item>
+        <item quantity="other"><xliff:g id="count">%1$s</xliff:g> Rezensionen</item>
+    </plurals>
+    <string name="details_review_next">Nächste Rezension</string>
+    <string name="details_review_previous">Vorherige Rezension</string>
+    <string name="details_reviews_read_all">Alle Rezension lesen</string>
+    <string name="pref_updates_restrictions_idle_short">Gerät inaktiv</string>
+    <string name="pref_updates_restrictions_metered_short">Nicht getaktetes Netz</string>
+    <string name="details_data_safety_unavailable_desc">Der Entwickler hat nicht angegeben, welche Daten diese App erfasst oder weitergibt.</string>
+    <string name="details_reviews_empty">Keine Rezensionen vorhanden</string>
+    <string name="details_reviews_empty_filter">Keine der Bewertungen entspricht diesem Filter. Versuche einen anderen.</string>
+    <string name="download_cancel_all_confirm">Laufende Downloads werden unterbrochen, und die übrigen nicht gestartet. Du kannst einzelne Downloads aus dieser Liste erneut starten.</string>
+    <string name="download_keep">Weiter herunterladen</string>
+    <string name="download_cleared">%1$s aus den Downloads entfernt</string>
+    <string name="download_group_waiting">Wartet auf Installation</string>
+    <string name="download_clear_finished_confirm">Fertige, fehlgeschlagene und abgebrochene Downloads werden aus der Liste entfernt, und die entsprechenden Dateien gelöscht.</string>
+    <string name="download_force_clear_all_confirm">Laufende Downloads werden unterbrochen, und alle heruntergeladenen Dateien gelöscht. Installierte Apps sind davon nicht betroffen.</string>
+    <string name="installer_intro">Wähle aus, wie Aurora Store Apps installieren soll. Die Sitzungsinstallation ist für die meisten Personen geeignet.</string>
+    <string name="installer_group_recommended">Empfohlen</string>
+    <string name="installer_group_legacy">Veraltet</string>
+    <string name="installer_not_set_up">Nicht eingerichtet</string>
+    <string name="installer_change">Installationsmethode ändern</string>
+    <string name="installer_microg_unavailable">Installiere die microG-Companion-App oder wähle eine andere Installationsmethode aus.</string>
+    <string name="title_privacy_security">Datenschutz und Sicherheit</string>
+    <string name="title_accounts_sign_in">Konten und Anmeldung</string>
+    <string name="pref_accounts_summary">Die Konten ändern, hinzufügen oder entfernen, mit denen sich Aurora Store anmeldet</string>
+    <string name="pref_group_which_apps">Welche Apps aktualisiert werden sollen</string>
+    <string name="pref_group_before_updating">Vor dem Update</string>
+    <string name="pref_group_after_installing">Nach der Installation</string>
+    <string name="pref_group_your_data">Deine Daten</string>
+    <string name="pref_summary_joined"><xliff:g id="first">%1$s</xliff:g> • <xliff:g id="second">%2$s</xliff:g></string>
+    <string name="pref_notifications_off_summary">Aus für Aurora Store</string>
+    <string name="pref_language_summary_more"><xliff:g id="languages">%1$s</xliff:g> +<xliff:g id="count">%2$d</xliff:g></string>
+    <string name="pref_accounts_summary_anonymous">Anonymes Konto</string>
+    <string name="pref_accounts_summary_google">Google-Konto</string>
+    <string name="pref_privacy_summary_lock">App-Sperre ist an</string>
+    <string name="pref_privacy_summary_proxy">Proxy ist an</string>
+    <string name="pref_compatibility_summary_device">Wird für Google Play als <xliff:g id="device">%1$s</xliff:g> angezeigt</string>
+    <plurals name="pref_permissions_summary_required">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> erforderliche Berechtigung fehlt</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> erforderliche Berechtigungen fehlen</item>
+    </plurals>
+    <plurals name="pref_permissions_summary_optional">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> optionale Berechtigung nicht erteilt</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> optionale Berechtigungen nicht erteilt</item>
+    </plurals>
+    <string name="no_categories_available">Kein Kategorien verfügbar</string>
+    <string name="pref_ui_black_theme">Reines Schwarz</string>
+    <string name="pref_ui_black_theme_desc">Schwarze Hintergründe bei dunklem Design. Spart Strom bei OLEDs.</string>
+    <string name="pref_ui_black_theme_light">Gilt nur für das dunkle Design</string>
+    <string name="search_no_results_desc">Überprüfe die Schreibweise oder versuche es mit weniger oder anderen Wörtern.</string>
+    <string name="action_see_all">Alle anzeigen</string>
+    <string name="pref_permissions_summary_all">Alle Berechtigungen erteilt</string>
+    <string name="permission_gate_resumes">Der Download beginnt automatisch, sobald alle Berechtigungen erteilt sind.</string>
+    <string name="pref_device_profile_summary">Google Play entscheidet anhand deines Geräts, welche Apps angeboten werden. Wähle ein anderes Gerät aus, um zu sehen, welche Apps dafür verfügbar sind.</string>
 </resources>
