@@ -55,10 +55,10 @@ if (!signingProperties.exists() &&
     logger.warn("No ${signingProperties.path}: release and nightly APKs will be unsigned.")
 }
 
-if (!signingProperties.exists() &&
-    !injectedSigning &&
-    gradle.startParameter.taskNames.any { it.substringAfterLast(':') == "releaseDist" }
-) {
+val releaseDistRequested = gradle.startParameter.taskNames
+    .any { it.substringAfterLast(':') == "releaseDist" }
+
+if (!signingProperties.exists() && !injectedSigning && releaseDistRequested) {
     throw GradleException(
         "releaseDist needs ${signingProperties.path}: it would publish unsigned APKs."
     )
@@ -243,6 +243,24 @@ configure<ApplicationExtension> {
 }
 
 val appExtension = the<ApplicationExtension>()
+
+if (releaseDistRequested) {
+    val versionName = appExtension.defaultConfig.versionName
+    val headTags = providers.exec { commandLine("git", "tag", "--points-at", "HEAD") }
+        .standardOutput.asText.get().lines()
+    if (versionName !in headTags) {
+        throw GradleException(
+            "releaseDist builds $versionName, but HEAD isn't tagged $versionName. " +
+                "Tag the release commit first."
+        )
+    }
+    val changes = providers.exec {
+        commandLine("git", "status", "--porcelain", "--untracked-files=no")
+    }.standardOutput.asText.get()
+    if (changes.isNotBlank()) {
+        throw GradleException("releaseDist needs a clean checkout: tracked files have changes.")
+    }
+}
 
 val releaseDist = tasks.register<ReleaseDistTask>("releaseDist") {
     group = "distribution"
