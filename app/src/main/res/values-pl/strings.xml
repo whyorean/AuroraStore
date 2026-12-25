@@ -766,4 +766,6 @@
     <string name="dispenser_restore_default">Przywróć domyślnego dostawcę</string>
     <string name="toast_review_delete_failed">Nie udało się usunąć Twojej recenzji</string>
     <string name="language_use_system">Użyj języka systemu</string>
+    <string name="language_use_system_desc">Taki sam jak Twoje urządzenie: <xliff:g id="language">%1$s</xliff:g></string>
+    <string name="permission_group_unknown">Nie zdefiniowano na tym urządzeniu</string>
 </resources>
