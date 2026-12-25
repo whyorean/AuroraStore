@@ -615,4 +615,99 @@
     <string name="installer_dhizuku_outdated">Dhizuku jest zbyt stare. Zaktualizuj Dhizuku do wersji 2.9 lub nowszej.</string>
     <string name="installer_dhizuku_unavailable">Program Dhizuku nie został poprawnie zainstalowany ani skonfigurowany.</string>
     <string name="pref_install_mode_dhizuku">Instalator Dhizuku</string>
+    <string name="about_group_community">Wsparcie i społeczność</string>
+    <string name="about_group_legal">Kwestie prawne</string>
+    <string name="about_group_donate">Wsparcie projektu</string>
+    <string name="about_report_problem">Zgłoś problem</string>
+    <string name="about_copy_address">Skopiuj adres • <xliff:g id="address">%1$s</xliff:g></string>
+    <string name="account_remove_restart">Usuń i uruchom ponownie</string>
+    <string name="action_reset">Resetuj</string>
+    <string name="action_save">Zapisz</string>
+    <string name="action_copy">Kopiuj</string>
+    <string name="action_select">Zaznacz</string>
+    <string name="action_deselect">Odznacz</string>
+    <string name="action_select_all">Zaznacz wszystko</string>
+    <string name="action_more_options">Więcej opcji</string>
+    <string name="favorite_added">%1$s dodano do ulubionych</string>
+    <string name="favorite_removed">%1$s usunięto z ulubionych</string>
+    <string name="favorite_state_on">W ulubionych</string>
+    <string name="favorite_state_off">Nie w ulubionych</string>
+    <string name="action_install_other_account">Zainstaluj z innego konta</string>
+    <string name="action_update_other_account">Aktualizuj z innego konta</string>
+    <string name="action_uninstall_and_install">Odinstaluj i zainstaluj</string>
+    <string name="details_downloads"><xliff:g id="count">%1$s</xliff:g>+ pobrań</string>
+    <string name="details_size_description">Rozmiar do pobrania: %1$s</string>
+    <string name="details_data_safety_unavailable">Brak dostępnych informacji</string>
+    <string name="details_reviews_empty">Brak recenzji do wyświetlenia</string>
+    <string name="details_reviews_read_all">Przeczytaj wszystkie recenzje</string>
+    <plurals name="download_cancel_all_title">
+        <item quantity="one">Anulować %d pobieranie?</item>
+        <item quantity="few">Anulować %d pobierania?</item>
+        <item quantity="many">Anulować %d pobrań?</item>
+        <item quantity="other">Cancel %d downloads?</item>
+    </plurals>
+    <string name="download_keep">Kontynuuj pobieranie</string>
+    <string name="download_cleared">%1$s usunięto z pobranych</string>
+    <string name="download_group_waiting">Oczekuje na instalację</string>
+    <string name="details_download_canceled">Pobieranie anulowane</string>
+    <string name="download_none_desc">Tutaj pojawią się pobrane aplikacje.</string>
+    <plurals name="download_force_clear_all_title">
+        <item quantity="one">Wyczyścić %d pobranie?</item>
+        <item quantity="few">Wyczyścić wszystkie %d pobrania?</item>
+        <item quantity="many">Wyczyścić wszystkie %d pobrań?</item>
+        <item quantity="other">Clear all %d downloads?</item>
+    </plurals>
+    <string name="exodus_latest_trackers">Moduły śledzące w %1$s</string>
+    <string name="action_install_anyway">Zainstaluj mimo to</string>
+    <plurals name="download_clear_finished_title">
+        <item quantity="one">Wyczyścić %d zakończone pobieranie?</item>
+        <item quantity="few">Wyczyścić %d zakończone pobierania?</item>
+        <item quantity="many">Wyczyścić %d zakończonych pobrań?</item>
+        <item quantity="other">Clear %d finished downloads?</item>
+    </plurals>
+    <string name="exodus_show_details">Pokaż szczegóły</string>
+    <string name="exodus_hide_details">Ukryj szczegóły</string>
+    <string name="installer_change">Zmień instalator</string>
+    <string name="title_privacy_security">Prywatność i bezpieczeństwo</string>
+    <string name="title_accounts_sign_in">Konta i logowanie</string>
+    <string name="pref_accounts_summary">Przełącz, dodaj lub usuń konta, za pomocą których logujesz się do Aurora Store</string>
+    <string name="pref_group_before_updating">Przed aktualizacją</string>
+    <string name="pref_group_after_installing">Po zainstalowaniu</string>
+    <string name="pref_group_your_data">Twoje dane</string>
+    <string name="pref_summary_joined"><xliff:g id="first">%1$s</xliff:g> • <xliff:g id="second">%2$s</xliff:g></string>
+    <string name="pref_notifications_off_summary">Wyłączone dla Aurora Store</string>
+    <string name="pref_language_summary_more"><xliff:g id="languages">%1$s</xliff:g> +<xliff:g id="count">%2$d</xliff:g></string>
+    <string name="pref_accounts_summary_anonymous">Konto anonimowe</string>
+    <string name="pref_accounts_summary_google">Konto Google</string>
+    <string name="pref_privacy_summary_lock">Blokada aplikacji jest włączona</string>
+    <string name="pref_privacy_summary_proxy">Serwer proxy jest włączony</string>
+    <string name="pref_permissions_summary_all">Wszystkie uprawnienia przyznane</string>
+    <plurals name="pref_permissions_summary_optional">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> opcjonalne uprawnienie nieprzyznane</item>
+        <item quantity="few"><xliff:g id="count">%1$d</xliff:g> opcjonalne uprawnienia nieprzyznane</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> opcjonalnych uprawnień nieprzyznanych</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> optional permissions not allowed</item>
+    </plurals>
+    <plurals name="pref_permissions_summary_required">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> wymagane uprawnienie nieprzyznane</item>
+        <item quantity="few"><xliff:g id="count">%1$d</xliff:g> wymagane uprawnienia nieprzyznane</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> wymaganych uprawnień nieprzyznanych</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> required permissions missing</item>
+    </plurals>
+    <string name="app_lock_timeout_title">Zablokuj po</string>
+    <string name="app_lock_timeout_immediately">Natychmiast</string>
+    <plurals name="app_lock_timeout_seconds">
+        <item quantity="one">%d sekundzie działania w tle</item>
+        <item quantity="few">%d sekundach działania w tle</item>
+        <item quantity="many">%d sekundach działania w tle</item>
+        <item quantity="other">%d seconds in the background</item>
+    </plurals>
+    <plurals name="app_lock_timeout_minutes">
+        <item quantity="one">%d minucie działania w tle</item>
+        <item quantity="few">%d minutach działania w tle</item>
+        <item quantity="many">%d minutach działania w tle</item>
+        <item quantity="other">%d minutes in the background</item>
+    </plurals>
+    <string name="privacy_reports_title">Raporty prywatności</string>
+    <string name="confirm_deeplink_developer">Strona dewelopera: %1$s</string>
 </resources>
