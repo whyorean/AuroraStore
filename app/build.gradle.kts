@@ -5,7 +5,17 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import com.android.build.api.artifact.SingleArtifact
 import com.android.build.api.dsl.ApplicationExtension
+import com.android.build.api.variant.BuiltArtifactsLoader
+import groovy.json.JsonGenerator
+import groovy.json.JsonOutput
+import java.security.MessageDigest
+import java.time.Instant
+import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
+import java.util.HexFormat
+import java.util.Locale
 import java.util.Properties
 
 plugins {
@@ -43,6 +53,15 @@ if (!signingProperties.exists() &&
     gradle.startParameter.taskNames.any(::buildsReleaseApk)
 ) {
     logger.warn("No ${signingProperties.path}: release and nightly APKs will be unsigned.")
+}
+
+if (!signingProperties.exists() &&
+    !injectedSigning &&
+    gradle.startParameter.taskNames.any { it.substringAfterLast(':') == "releaseDist" }
+) {
+    throw GradleException(
+        "releaseDist needs ${signingProperties.path}: it would publish unsigned APKs."
+    )
 }
 
 java {
@@ -223,6 +242,21 @@ configure<ApplicationExtension> {
     }
 }
 
+val appExtension = the<ApplicationExtension>()
+
+val releaseDist = tasks.register<ReleaseDistTask>("releaseDist") {
+    group = "distribution"
+    description = "Builds every release APK under its published name, with feeds and SHA256SUMS."
+    outputDirectory.set(layout.buildDirectory.dir("dist/${appExtension.defaultConfig.versionName}"))
+}
+
+// File names must match the feed URLs in Constants.kt
+val releaseFeeds = mapOf(
+    "vanilla" to "release_feed.json",
+    "preload" to "preload_release_feed.json",
+    "tv" to "tv_release_feed.json"
+)
+
 androidComponents {
     beforeVariants(selector().all()) { variant ->
         val flavour = variant.flavorName
@@ -231,6 +265,136 @@ androidComponents {
         ) {
             variant.enable = false
         }
+    }
+
+    onVariants(selector().withBuildType("release")) { variant ->
+        val flavor = variant.flavorName.orEmpty()
+        val suffix = appExtension.productFlavors.getByName(flavor).versionNameSuffix.orEmpty()
+        val output = variant.outputs.single()
+        val changelogs = rootProject.layout.projectDirectory
+            .dir("fastlane/metadata/android/en-US/changelogs")
+
+        val apkTask = tasks.register<ReleaseApkTask>(
+            "releaseDist${variant.name.replaceFirstChar(Char::uppercase)}"
+        ) {
+            apkFolder.set(variant.artifacts.get(SingleArtifact.APK))
+            builtArtifactsLoader.set(variant.artifacts.getBuiltArtifactsLoader())
+            apkName.set("AuroraStore$suffix-${appExtension.defaultConfig.versionName}.apk")
+            feedName.set(releaseFeeds[flavor])
+            versionName.set(output.versionName)
+            versionCode.set(output.versionCode)
+            packageName.set(variant.applicationId)
+            commitHash.set(lastCommitHash)
+            commitTimestamp.set(lastCommitTimestamp.map(String::toLong))
+            changelog.set(output.versionCode.map { changelogs.file("$it.txt") })
+            outputDirectory.set(
+                layout.buildDirectory.dir("intermediates/releaseDist/${variant.name}")
+            )
+        }
+        releaseDist.configure { parts.from(apkTask.flatMap { it.outputDirectory }) }
+    }
+}
+
+abstract class ReleaseApkTask : DefaultTask() {
+    @get:InputDirectory
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val apkFolder: DirectoryProperty
+
+    @get:Internal
+    abstract val builtArtifactsLoader: Property<BuiltArtifactsLoader>
+
+    @get:Input
+    abstract val apkName: Property<String>
+
+    @get:Input
+    @get:Optional
+    abstract val feedName: Property<String>
+
+    @get:Input
+    abstract val versionName: Property<String>
+
+    @get:Input
+    abstract val versionCode: Property<Int>
+
+    @get:Input
+    abstract val packageName: Property<String>
+
+    @get:Input
+    abstract val commitHash: Property<String>
+
+    @get:Input
+    abstract val commitTimestamp: Property<Long>
+
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val changelog: RegularFileProperty
+
+    @get:OutputDirectory
+    abstract val outputDirectory: DirectoryProperty
+
+    @TaskAction
+    fun run() {
+        val builtApk = builtArtifactsLoader.get().load(apkFolder.get())?.elements?.singleOrNull()
+            ?: throw GradleException("Expected exactly one APK in ${apkFolder.get()}")
+
+        val changelogFile = changelog.get().asFile
+        val changes = changelogFile.readText().trim()
+        if (changes.isEmpty()) throw GradleException("$changelogFile is empty")
+
+        val output = outputDirectory.get().asFile
+        output.deleteRecursively()
+        output.mkdirs()
+        val apk = File(builtApk.outputFile).copyTo(output.resolve(apkName.get()))
+
+        val feedFile = feedName.orNull ?: return
+        val bytes = apk.readBytes()
+        val hex = HexFormat.of()
+        val updatedOn = DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.US)
+            .withZone(ZoneOffset.UTC)
+            .format(Instant.ofEpochSecond(commitTimestamp.get()))
+        val feed = linkedMapOf(
+            "version_name" to versionName.get(),
+            "version_code" to versionCode.get().toString(),
+            "package_name" to packageName.get(),
+            "download_url" to "https://www.auroraoss.com/downloads/AuroraStore/Release/${apk.name}",
+            "icon_url" to "https://auroraoss.com/downloads/Assets/Icons/${packageName.get()}.png",
+            "changelog" to changes,
+            "size" to bytes.size.toString(),
+            "sha1" to hex.formatHex(MessageDigest.getInstance("SHA-1").digest(bytes)),
+            "sha256" to hex.formatHex(MessageDigest.getInstance("SHA-256").digest(bytes)),
+            "last_commit" to commitHash.get(),
+            "updated_on" to updatedOn,
+            "timestamp" to commitTimestamp.get().toString()
+        )
+        val json = JsonGenerator.Options().disableUnicodeEscaping().build().toJson(feed)
+        output.resolve(feedFile).writeText(JsonOutput.prettyPrint(json, true) + "\n")
+    }
+}
+
+@UntrackedTask(because = "Its folder is uploaded as is, so it must hold only this run's files")
+abstract class ReleaseDistTask : DefaultTask() {
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.NAME_ONLY)
+    abstract val parts: ConfigurableFileCollection
+
+    @get:OutputDirectory
+    abstract val outputDirectory: DirectoryProperty
+
+    @TaskAction
+    fun run() {
+        val output = outputDirectory.get().asFile
+        output.deleteRecursively()
+        output.mkdirs()
+        parts.asFileTree.forEach { it.copyTo(output.resolve(it.name)) }
+
+        val hex = HexFormat.of()
+        val sums = output.listFiles { file -> file.extension == "apk" }.orEmpty()
+            .sortedBy { it.name }
+            .joinToString("") { apk ->
+                val sha256 = MessageDigest.getInstance("SHA-256").digest(apk.readBytes())
+                "${hex.formatHex(sha256)}  ${apk.name}\n"
+            }
+        output.resolve("SHA256SUMS").writeText(sums)
     }
 }
 
