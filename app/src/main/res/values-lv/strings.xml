@@ -198,7 +198,7 @@
     <string name="menu">Izvēlne</string>
     <string name="permissions_denied">Nepieciešamās atļaujas tika noraidītas. Lūgums piešķirt tās, lai varētu turpināt darbību</string>
     <string name="search_hint">Meklēt lietotnes un spēles</string>
-    <string name="access_denied_using_vpn">Piekļuve liegta. Vai tiek izmantots VPN vai Tor\?</string>
+    <string name="access_denied_using_vpn">Piekļuve liegta. Vai tiek izmantots VPN vai Tor?</string>
     <string name="failed_to_fetch_report">Neizdevās izgūt privātuma pārskatu</string>
     <string name="failed_generating_session">Neizdevās izveidot sesiju. Kļūdas kods: <xliff:g id="status_code">%1$d</xliff:g></string>
     <string name="bad_request">Iekšēja kļūda. Lūgums pēc kāda laika mēģināt vēlreiz</string>
