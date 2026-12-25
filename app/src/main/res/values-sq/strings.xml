@@ -27,7 +27,7 @@
     <string name="account_google">Google</string>
     <string name="account_login_using">Bëni hyrjen duke përdorur</string>
     <string name="action_back">Mbprasht</string>
-    <string name="action_blacklist_add">Shtoje në listë bllokimesh</string>
+    <string name="action_blacklist_add">Fshihe këtë aplikacion</string>
     <string name="action_cancel">Anoloje</string>
     <string name="action_clear">Spastroje</string>
     <string name="action_close">Mbylle</string>
@@ -52,7 +52,7 @@
     <string name="action_info">Hollësi aplikacioni</string>
     <string name="action_update">Përditësoje</string>
     <string name="action_update_all">Përditësoji krejt</string>
-    <string name="action_whitelist">Listë lejimesh</string>
+    <string name="action_whitelist">Shfaqe sërish këtë aplikacion</string>
     <string name="details_beta">Program Beta</string>
     <string name="details_beta_subscribed">Jeni testues Beta-sh</string>
     <string name="details_beta_description">Do të shihni veçori të reja dhe të meta më herët se publiku. Jepuni zhvilluesve përshtypjet tuaja, për t’i ndihmuar ta përmirësojbnë.</string>
@@ -75,7 +75,7 @@
     <string name="details_ratings">Vlerësim dhe shqyrtime</string>
     <string name="details_think_this_app">Si ju duket ky aplikacion\?</string>
     <string name="download_cancel_all">Anuloji krejt</string>
-    <string name="download_canceled">Anuluar</string>
+    <string name="download_canceled">I anuluar</string>
     <string name="download_completed">Shkarkimi u plotësua</string>
     <string name="download_eta_calculating">Po llogaritet</string>
     <string name="download_failed">Shkarkimi dështoi</string>
@@ -94,17 +94,17 @@
     <string name="filter_review_positive">Pozitive</string>
     <string name="filter_review_three">Tre</string>
     <string name="filter_review_two">Dy</string>
-    <string name="installer_root_unavailable">S’ka hyrje si rrënjë. Akordojeni, ose ndryshoni intaluesin.</string>
+    <string name="installer_root_unavailable">Aurora Store s’ka hyrje si rrënjë. Akordojeni, që nga përgjegjësi i rrënjës, mandej riprovoni.</string>
     <string name="installer_service_available">Shërbimet Aurora janë të passhme dhe për t’i instaluar.</string>
     <string name="installer_service_unavailable">Instaloni Shërbimet Aurora 1.0.9 ose më sipër, ose ndryshoni instaluesin.</string>
     <string name="installer_service_misconfigured">Së pari ujdisni Shërbime Aurora dhe akordoni krejt lejet.</string>
-    <string name="installer_status_failure">Instaluesi dështoi</string>
-    <string name="installer_status_failure_blocked">Instalimi u bllokua</string>
-    <string name="installer_status_failure_session">S’u krijua sesion</string>
-    <string name="installer_status_failure_conflict">Ka paketë me përplasje</string>
-    <string name="installer_status_failure_incompatible">Aplikacion i përputhshëm</string>
-    <string name="installer_status_failure_invalid">APK e pavlefshme ose e dëmtuar</string>
-    <string name="installer_status_failure_storage">Hapësirë e pamjaftueshme në kujtesë</string>
+    <string name="installer_status_failure">S’u instalua dot aplikacioni</string>
+    <string name="installer_status_failure_blocked">Android-i bllokoi instalimin</string>
+    <string name="installer_status_failure_session">S’u nis dot instalimi, Riprovoni, ose zgjidhni tjetër instalues, që nga Rregullime.</string>
+    <string name="installer_status_failure_conflict"></string>
+    <string name="installer_status_failure_incompatible">Ky aplikacion s’është i përputhshëm me këtë pajisje</string>
+    <string name="installer_status_failure_invalid">Kartelat e shkarkuara janë të dëmtuara. Rishkarkoni aplikacionin.</string>
+    <string name="installer_status_failure_storage">S’ka hapësirë të mjaftueshme. Lironi hapësirë dhe riprovoni.</string>
     <string name="installer_status_success">U instalua me sukses</string>
     <string name="menu_disclaimer">Klauzolë</string>
     <string name="menu_license">Licencë</string>
@@ -141,7 +141,7 @@
     <string name="title_account_manager">Llogari</string>
     <string name="title_apps">Aplikacione</string>
     <string name="title_apps_games">Apllikacionet &amp; lojërat e mia</string>
-    <string name="title_blacklist_manager">Përgjegjës liste bllokimesh</string>
+    <string name="title_blacklist_manager">Aplikacione të fshehur</string>
     <string name="title_device">Pajisje</string>
     <string name="title_download_manager">Shkarkime</string>
     <string name="title_games">Lojëra</string>
@@ -156,7 +156,7 @@
     <string name="toast_clipboard_copied">U kopjua në të papastër</string>
     <string name="toast_rated_success">U vlerësua, mund të duhet pak kohë deri në shfaqje</string>
     <string name="toast_rated_failed">S’u parashtrua dot vlerësim</string>
-    <string name="toast_aas_token_failed">S’u prodhua dot Token AAS</string>
+    <string name="toast_aas_token_failed">S’u përfundua dot hyrja me Google. Riprovoni.</string>
     <string name="toast_export_success">U eksportua formësim pajisjeje</string>
     <string name="toast_export_failed">S’u eksportua dot formësim pajisjeje</string>
     <string name="app_updater_service_notif_title">Shkarkim aplikacioni në prapaskenë</string>
@@ -164,7 +164,7 @@
     <string name="pref_install_mode_am">Instalues AM</string>
     <string name="installer_am_unavailable">Instaloni Përgjegjës Aplikacionesh, ose ndryshoni instaluesin.</string>
     <string name="app_links_desc">Lejojeni Shitoren Aurora të hapë lidhjet që mbulohen</string>
-    <string name="failed_to_fetch_report">S’u arrit të sillet raport privatësie</string>
+    <string name="failed_to_fetch_report">S’u ngarkua dot raporti i privatësisë</string>
     <string name="download_progress">Po shkarkohet • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
     <string name="onboarding_permission_notifications">Njoftime</string>
     <string name="pref_vending_version_device">Parazgjedhje (nga formësim pajisjeje)</string>
@@ -181,30 +181,30 @@
     <string name="onboarding_permission_doze_desc">Lejojeni Shitoren Aurora të shkarkojë dhe përditësojë aplikacione në prapaskenë</string>
     <string name="pref_vending_version_title">Version Google Play</string>
     <string name="session_init">Po bëhet gjërat gati…</string>
-    <string name="toast_proxy_invalid">URL e pavlefshme ndërmjetësi, kontrollojini formatin!</string>
-    <string name="error">Ndodhi një gabim!</string>
+    <string name="toast_proxy_invalid">Përdorni scheme://host:port, fjala vjen, socks5://127.0.0.1:9050</string>
+    <string name="error">Diç ndodhi gabim</string>
     <string name="menu">Menu</string>
-    <string name="permissions_denied">U mohuan leje të domosdoshme. Ju lutemi, që të mund të vazhdohet veprimi, akordojini</string>
+    <string name="permissions_denied">S’u akordua leje</string>
     <string name="notification_updates_available_desc_1">Ka gati një version të ri të <xliff:g id="app_one_name">%1$s</xliff:g></string>
     <plurals name="notification_updates_available_desc_4">
         <item quantity="one"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> dhe <xliff:g id="apps_count">%4$d</xliff:g> të tjerë</item>
         <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> dhe <xliff:g id="apps_count">%4$d</xliff:g> të tjerë</item>
     </plurals>
-    <string name="access_denied_using_vpn">Hyrje e mohuar! Po përdorni VPN, ose Tor?</string>
+    <string name="access_denied_using_vpn">Shërbyesi s’e pranoi kërkesën. Nëse përdorni VPN, ose Tor, çaktivizojeni, ose përdorni tjetër shpërndarës, mandej riprovoni.</string>
     <string name="pref_updates_auto_off">Mos i vetë-përditëso aplikacionet</string>
     <string name="pref_updates_auto_install">Kontrollo &amp; instalo vetvetiu përditësime të gatshme</string>
     <string name="session_verifying">Po verifikohet sesioni</string>
     <string name="search_hint">Kërkoni për aplikacione &amp; lojëra</string>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> dhe <xliff:g id="app_two_name">%2$s</xliff:g></string>
     <string name="pref_install_mode_shizuku">Instalues Shizuku</string>
-    <string name="server_maintenance">Shërbyesi jashtë funksionimi, për mirëmbajtje</string>
+    <string name="server_maintenance">Shërbyesi është jashtë funksionimi, për mirëmbajtje. Riprovoni më vonë.</string>
     <string name="notification_channel_updates">Njoftime përditësimesh</string>
     <string name="title_advanced">Të mëtejshme</string>
-    <string name="login_rate_limited">Për ju ka kufizime</string>
-    <string name="server_unreachable">Shërbyes i pakapshëm</string>
+    <string name="login_rate_limited">Shumë përpjekje. Prisni disa minuta, mandej riprovoni.</string>
+    <string name="server_unreachable">S’kapet dot shërbyesi. Kontrolloni lidhjen tuaj, mandej riprovoni.</string>
     <string name="check_connectivity">Kontrolloni lidhjen në rrjet</string>
     <string name="action_request_analysis">Kërkoni analizë të re</string>
-    <string name="installer_shizuku_unavailable">Shizuku s’është instaluar, ose s’është ujdisur si duhet.</string>
+    <string name="installer_shizuku_unavailable">Shizuku s’është në funksionim, ose Aurora Store s’ka leje. Hapni Shizuku-n, vëreni në punë, mandej riprovoni.</string>
     <string name="action_home_screen">Shtoje te skena e kreut</string>
     <string name="download_clear_finished">Spastro te përfunduarat</string>
     <string name="download_eta_min">Edhe %1$dm %2$ds</string>
@@ -219,10 +219,10 @@
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> dhe <xliff:g id="app_three_name">%3$s</xliff:g></string>
     <string name="pref_updates_auto">Përditësime të automatizuara</string>
     <string name="pref_updates_auto_notify">Kontrollo &amp; njofto për përditësime të gatshme</string>
-    <string name="bad_request">Gabim i brendshëm! Ju lutemi, riprovoni pas ca kohe</string>
-    <string name="failed_to_generate_session">S’u prodhua dot sesion</string>
+    <string name="bad_request">Diç shkoi gabim. Ju lutemi, riprovoni pas pak minutash.</string>
+    <string name="failed_to_generate_session">S’u bë dot hyrja juaj. Kontrolloni lidhjen tuaj dhe riprovoni.</string>
     <string name="verifying_new_session">Po verifikohet sesioni i ri</string>
-    <string name="failed_generating_session">S’u arrit të prodhohej sesion, kod gabimi: <xliff:g id="status_code">%1$d</xliff:g></string>
+    <string name="failed_generating_session">S’u bë dot hyrja juaj (gabim <xliff:g id="status_code">%1$d</xliff:g>). Riprovoni më vonë.</string>
     <string name="privacy_policy_title">Rregulla privatësie</string>
     <string name="privacy_policy_subtitle">Mësoni se si përdoren të dhënat tuaja nga Aurora Store</string>
     <string name="session_installer_subtitle">Instalues me bazë sesionin, për APK-ra të paketuara/të ndara</string>
@@ -240,7 +240,7 @@
     <string name="root_installer_subtitle">Instalues me bazë shell, që përdor leje rrënje</string>
     <string name="root_installer_desc">Lyp privilegje rrënje/superpërdoruesi, mbulon krejt versionet Android.</string>
     <string name="native_installer_subtitle">Instalues me bazë Intent, i përdorshëm në krejt pajisjet</string>
-    <string name="native_installer_desc">I përshtatshëm më tepër për pajisje që xhirojnë me sistem nën Android 4.4</string>
+    <string name="native_installer_desc">Përdoreni vetëm nëse instaluesi i sesionit s’funksionon në këtë pajisje</string>
     <string name="title_more">Më tepër</string>
     <string name="manage_account">Administroni llogarinë tuaj</string>
     <string name="pref_clear_device_owner_desc">Kjo do t’i shfuqizojë instaluesit leje sesioni për të instaluar në heshtje aplikacion. Të vazhdohet me heqje pronësie pajisjeje?</string>
@@ -255,19 +255,19 @@
     <string name="about_aurora_store_subtitle">Mësoni më tepër mbi Aurora Store-in</string>
     <string name="pref_clear_device_owner_title">Spastro të zot pajisjeje</string>
     <string name="pref_clear_device_owner_summary">Heq Aurora Store-in si aplikacion zot të pajisjes</string>
-    <string name="toast_fav_import_failed">S’u arrit të importohen të parapëlqyer!</string>
-    <string name="toast_fav_export_failed">S’u arrit të eksportohen të parapëlqyer!</string>
+    <string name="toast_fav_import_failed">S’u arrit të importohen të parapëlqyer nga ajo kartelë</string>
+    <string name="toast_fav_export_failed">S’u arrit të eksportohen të parapëlqyer</string>
     <string name="session_login">Ju lutemi, bëni hyrjen te llogaria juaj Google Play</string>
-    <string name="action_favourite">E preferuara</string>
+    <string name="action_favourite">Vëre si të parapëlqyer</string>
     <string name="about_aurora_store_summary">Aurora Store ju mundëson të kërkoni dhe shkarkoni aplikacione nga Shitorja zyrtare Google Play. Mund të shihni përshkrimet e aplikacioneve, foto ekrani, përditësime, komente përdoruesish të tjerë dhe të shkarkoni APK-në drejtpërdrejt nga Google Play në pajisjen tuaj. Që të përdorni Aurora Store, bëni hyrjen duke përdorur një llogari Google, kur të hapni për herë të parë dhe formësoni Aurora Store-in.\n \nNdryshe nga një shitore tradicionale aplikacionesh, Aurora Store nuk zotëron, licencon ose shpërndan ndonjë aplikacion. Krejt aplikacionet, përshkrimet e tyre, fotot e ekranit dhe lëndë tjetër në Aurora Store shihen, shkarkohen dhe/ose shfaqen drejtpërdrejt nga Google Play. Aurora Store funksionon mu si një derë, ose një shfletues, duke ju lejuar të bëni hyrjen në llogarinë tuaj Google Play dhe t’i gjeni aplikacionet nga Google Play. \n \nJu lutemi, kini parasysh se Aurora Store nuk ka ndonjë miratim, sponsorizim apo autorizim nga Google, Google Play, nga çfarëdo aplikacionesh të shkarkuar përmes Aurora Store apo nga çfarëdo zhvilluesish aplikacionesh; as ka Aurora Store ndonjë përshoqërim, bashkëpunim apo lidhje me ta.</string>
-    <string name="pref_network_proxy_url_message">Jepni një URL ndërmjetësi të vlefshme për të kaluar krejt të dhënat përmes ndërmjetësit.</string>
+    <string name="pref_network_proxy_url_message"></string>
     <string name="check_updates">Kontrollo për përditësime</string>
     <string name="export_app_summary">Prisni, po eksportohet kartela juaj</string>
     <string name="force_restart_title">Rinis Aurora Store-in</string>
     <string name="force_restart_summary">Lypset të riniset Aurora Store, që të aplikohen rregullimet e ndryshuara rishtazi</string>
     <string name="status_downloading">Po shkarkohet</string>
     <string name="status_failed">U dështua</string>
-    <string name="status_cancelled">U anulua</string>
+    <string name="status_cancelled">I anuluar</string>
     <string name="status_completed">U plotësua</string>
     <string name="status_queued">U vu në radhë</string>
     <string name="details_data_safety_subtitle">Privatësi të dhënash dhe praktika sigurie të deklaruara nga zhvilluesi</string>
@@ -287,22 +287,22 @@
     <string name="pref_dispenser_title">Administroni distributorë</string>
     <string name="add_dispenser_hint">URL distributori</string>
     <string name="pref_dispenser_summary">Shihni dhe administroni distributorë token-ësh për hyrje anonime</string>
-    <string name="no_dispensers_available">S’ka distributorë</string>
+    <string name="no_dispensers_available">S’ka ende shpërndarë të ujdisur. Hyrja si anonim s’do të funksionojë, deri sa të shtoni një të atillë.</string>
     <string name="made_with_love">Krijuar me <xliff:g id="heart_emoji">%1$s</xliff:g> në Indi</string>
     <string name="add_dispenser_title">Shtoni distributor</string>
     <string name="add_dispenser_summary">Shtoni te Aurora Store një distributor token-ësh. Distributorët e token-ëve i furnizojnë Aurora Store-it kredenciale llogarie për hyrje anonime.</string>
     <string name="default_spoof">Parazgjedhje</string>
-    <string name="toast_black_export_failed">S’u arrit të eksportohej listë ndalimesh!</string>
-    <string name="toast_black_export_success">Lista e ndalimeve u eksportua!</string>
-    <string name="toast_black_import_failed">S’u arrit të importohej listë ndalimesh!</string>
+    <string name="toast_black_export_failed">S’u ruajt dot lista juaj e aplikacioneve të fshehur</string>
+    <string name="toast_black_export_success">Lista e aplikacioneve të fshehur u ruajt</string>
+    <string name="toast_black_import_failed">S’u importua dot ajo kartelë. Përdorni një lista aplikacionesh të fshehur të eksportuar nga Aurora Store.</string>
     <string name="action_unarchive">Çarkivoje</string>
     <string name="unable_to_open">S’arrihet të hapet aplikacion</string>
     <string name="plexus_powered">Bazuar në Plexus</string>
     <string name="details_compatibility_title">Përputhshmëri</string>
     <string name="details_compatibility_gms_required_title">Lyp Google Play Services</string>
-    <string name="details_compatibility_gms_not_required_title">Funksionon pa Google Play Services</string>
+    <string name="details_compatibility_gms_not_required_title">Funksionon pa shërbime Google Play</string>
     <string name="details_compatibility_microg">Me Projektin microG</string>
-    <string name="details_compatibility_no_gms">Pa Google Play Services</string>
+    <string name="details_compatibility_no_gms">Pa shërbime Google Play</string>
     <string name="details_compatibility_status_compatible">I përputhshëm: Funksionon pa ndonjë problem</string>
     <string name="details_compatibility_status_unsupported">I papmbuluar: Jo funksional</string>
     <string name="details_compatibility_status_unknown">S’dihet: S’është kontrolluar ende</string>
@@ -331,15 +331,15 @@
     <string name="details_data_safety_share_none">Zhvilluesi thotë se ky aplikacion s’jep të dhëna përdoruesi për shoqëri dhe ente të tjerë.</string>
     <string name="exodus_tracker_desc">Ky version i aplikacioni mund të përmbajë ende gjurmues të tjerë jo të pranishëm në bazën e të dhënave të Exodus Privacy-së.</string>
     <plurals name="exodus_report_trackers">
-        <item quantity="one">Te <xliff:g id="app_version_name">%2$s</xliff:g> u gjet(ën) <xliff:g id="number_of_trackers">%1$d</xliff:g> gjurmues i(të) njohur</item>
-        <item quantity="other">Te <xliff:g id="app_version_name">%2$s</xliff:g> u gjet(ën) <xliff:g id="number_of_trackers">%1$d</xliff:g> gjurmues i(të) njohur</item>
+        <item quantity="one">Te <xliff:g id="app_version_name">%2$s</xliff:g> u gjet <xliff:g id="number_of_trackers">%1$d</xliff:g> gjurmues i njohur</item>
+        <item quantity="other">Te <xliff:g id="app_version_name">%2$s</xliff:g> u gjetën <xliff:g id="number_of_trackers">%1$d</xliff:g> gjurmues të njohur</item>
     </plurals>
-    <string name="installer_microg_misconfigured">Instaluesi MicroG s’arriti të instalojë aplikacionin, me gjasa për shkak formësimi të gabuar.</string>
+    <string name="installer_microg_misconfigured">microG-ja s’arriti të instalojë aplikacionin. Lejoni instalime aplikacionesh te rregullimet e shërbimeve Play Store të microG-së, mandej riprovoni.</string>
     <string name="pref_install_mode_microg">Instalues MicroG</string>
-    <string name="onboarding_title_gsf">Përputhje Aplikacioni</string>
+    <string name="onboarding_title_gsf">Përputhje aplikacioni</string>
     <string name="onboarding_title_gsf_desc">Ka varësi të paplotësuara</string>
     <string name="onboarding_gms_agreement">I kam lexuar dhe pajtohem me Kushtet e Shërbimit dhe Rregullat e Privatësisë së microG-së</string>
-    <string name="onboarding_gms_microg">microG është një sendërtim i lirë dhe me burim të hapët, që ofron funksione të ngjashme për xhirim aplikacionesh që varen nga Google Play Services për pajisje Android, përmes risendërimti.\n\nmicroG u bën të mundur aplikacioneve të përdorin këto API Google, duke zgjeruar për përdoruesit shkallë përputhjeje, teksa ofron përfitime në pikëpamje të privatësisë. \n\nmicroG do të funksionojë automatikisht në prapaskenë, kur hapni aplikacione që varen nga Google Mobile Services.</string>
+    <string name="onboarding_gms_microg">microG është një sendërtim i lirë dhe me burim të hapët për shërbime Google Play. Aplikacione që kanë nevojë për shërbime Google Play, mund të përdorin microG në vend të tij, çka i mban ata në funksionim, teksa mbrohet privatësia juaj.\n\nmicroG funksionon në prapaskenë, kur hapni aplikacione që duan shërbime Google Play.</string>
     <string name="microg_privacy_policy">Lexoni Rregulla Privatësie të microG-së</string>
     <string name="microg_license_agreement">Lexoni Licencë dhe Marrëveshje për microG</string>
     <string name="microg_website">Vizitoni Sajtin e Projektit microG</string>
@@ -366,13 +366,13 @@
     <string name="verifying_downloads">Po verifikohen shkarkime</string>
     <string name="action_view_on_play">Shiheni në Play Store</string>
     <string name="header_blacklist_others">Të tjerë</string>
-    <string name="microg_removed_auth_warning">microG s’është më i instaluar. Rikryeni ujdisjen që t’i mbani gjëra të funksionojnë rrjedhshëm.</string>
+    <string name="microg_removed_auth_warning">microG është hequr, ndaj Aurora Store bëri daljen tuaj nga llogaria. Ribëni hyrjen.</string>
     <string name="pref_source_filters_title">Filtro aplikacione nga burime të tjera</string>
     <string name="pref_source_filters_desc_all">Anashkalo do aplikacion jo të instaluar nga Aurora Store</string>
     <string name="pref_source_filters_desc_none">S’u përjashtuan instalues</string>
     <plurals name="pref_source_filters_desc_count">
-        <item quantity="one">U përjashtua %1$d instalues()</item>
-        <item quantity="other">U përjashtua %1$d instalues()</item>
+        <item quantity="one">Anashkalohen aplikacione nga %1$d instalues</item>
+        <item quantity="other">Anashkalohen aplikacione nga %1$d instalues</item>
     </plurals>
     <string name="source_filters_installers_header">Instalues specifikë</string>
     <string name="source_filters_add">Shtoni instalues</string>
@@ -413,7 +413,7 @@
     <string name="installed_updated_at">Përditësuar më <xliff:g id="when">%1$s</xliff:g></string>
     <string name="updates_approval_header">Përditësime që lypin miratim</string>
     <string name="updates_app_details">Hollësi</string>
-    <string name="header_blacklist_selected">Vënë në listë bllokimesh</string>
+    <string name="header_blacklist_selected">Fshehur nga ju</string>
     <string name="updates_approval_desc">Këta aplikacione s’qenë instaluar nga Aurora. Përditësimi i tyre do të kërkojë shpërngulje pronësie përditësimesh aplikacioni.</string>
     <string name="title_notifications">Njoftime</string>
     <string name="pref_notification_progress">Shfaq ecuri shkarkimi</string>
@@ -485,11 +485,11 @@
     <string name="pref_ui_dynamic_color">Ngjyra dinamike</string>
     <string name="pref_ui_dynamic_color_desc">Përdorni ngjyra nga sfondi juaj. Për paletë marke Aurora, çaktivizojeni.</string>
     <plurals name="toast_fav_install_enqueued">
-        <item quantity="one">Po instalohen %1$d aplikacione</item>
+        <item quantity="one">Po instalohet %1$d aplikacion</item>
         <item quantity="other">Po instalohen %1$d aplikacione</item>
     </plurals>
     <string name="toast_fav_install_none">S’ka gjë për instalim</string>
-    <string name="toast_fav_install_failed">S’u arrit të sillen hollësi aplikacioni</string>
+    <string name="toast_fav_install_failed">S’u panë dot të parapëlqyerit tuaj. Riprovoni.</string>
     <plurals name="favourites_count">
         <item quantity="one">%1$d i parapëlqyer</item>
         <item quantity="other">%1$d të parapëlqyer</item>
@@ -562,7 +562,7 @@
     <string name="review_developer_reply">Përgjigje nga zhvilluesi</string>
     <string name="permission_group_system">Sistem Android</string>
     <string name="permission_group_other">Tjetër</string>
-    <string name="session_rejected">Google Play vazhdon të mos e pranojë këtë sesion. Nëse po përdorni një VPN, provoni një tjetër shërbyes, mandej ribëni hyrjen.</string>
+    <string name="session_rejected">Google Play vazhdon të mos e pranojë këtë hyrje. Nëse po përdorni një VPN, provoni një tjetër shërbyes, mandej ribëni hyrjen.</string>
     <string name="status_awaiting_install">Po pritet për ripohim</string>
     <string name="notification_install_prompt_pending">Prekeni, që të përfundojë instalimi</string>
     <string name="notification_none">S’ka ç’shihet këtu</string>
@@ -577,7 +577,7 @@
     <string name="google_login_timeout">Google s’u përgjigj në kohë. Ju lutemi, ribëni hyrjen.</string>
     <string name="toast_spoof_import_invalid">Formësim i pavlefshëm pajisjeje, fusha që mungojnë, ose janë të formësuara keq</string>
     <string name="toast_beta_failed">S’u përditësua dot regjistrimi për versionin beta</string>
-    <string name="installer_dhizuku_unavailable">Dhizuku s’është instaluar, ose ujdisur si duhet.</string>
+    <string name="installer_dhizuku_unavailable">Dhizuku s’është instaluar, ose ujdisur si i zoti i pajisjes. Ujdiseni te Dhizuku, mandej riprovoni.</string>
     <string name="installer_dhizuku_outdated">Dhizuku është shumë i vjetër. Përditësojeni Dhizuku-n me versionin 2.9, ose më të ri.</string>
     <string name="pref_install_mode_dhizuku">Instalues Dhizuku</string>
     <string name="toast_spoof_device_invalid">Maskimi i pajisjes aktive është i pavlefshëm, u kthye te parazgjedhja</string>
@@ -585,4 +585,318 @@
     <string name="dhizuku_installer_desc">Lyp që Dhizuku të jetë ujdisur si i zoti i pajisjes dhe t’i jenë akorduar leje; instalimet regjistrohen si të instaluara nga Dhizuku</string>
     <string name="details_more_in_app_purchases">Blerje që nga aplikacioni</string>
     <string name="details_more_released_on">Hedhur në qarkullim më</string>
+    <string name="about_group_community">Asistencë dhe bashkësi</string>
+    <string name="about_group_legal">Ligjore</string>
+    <string name="about_group_donate">Përkrahni projektin</string>
+    <string name="about_whats_new_summary">Shënime hedhjeje në qarkullim për çdo version</string>
+    <string name="about_report_problem">Njoftoni një problem</string>
+    <string name="about_report_problem_summary">Tregojuani zhvilluesve në GitLab</string>
+    <string name="about_copy_address">Kopjo adresën • <xliff:g id="address">%1$s</xliff:g></string>
+    <string name="about_terms_summary">Kushtet me të cilat pajtoheni, kur përdorni Google Play</string>
+    <string name="account_anonymous_summary">Llogari e përbashkët • vetëm aplikacione të lirë</string>
+    <string name="account_remove_restart">Hiqe dhe rinise</string>
+    <string name="account_add_anonymous_exists">Keni tashmë një llogari të paemër. Mundeni të keni vetëm një.</string>
+    <string name="action_reset">Riktheje te parazgjedhjetZeroji</string>
+    <string name="action_discard">Hidhe tej</string>
+    <string name="action_done">U bë</string>
+    <string name="action_save">Ruaje</string>
+    <string name="action_turn_off">Çaktivizoje</string>
+    <string name="action_copy">Kopjoje</string>
+    <string name="action_select">Përzgjidhe</string>
+    <string name="action_deselect">Shpërzgjidhe</string>
+    <string name="action_select_all">Përzgjidhe krejt</string>
+    <string name="action_more_options">Më tepër mundësi</string>
+    <string name="action_clear_selection">Spastroje përzgjedhjen</string>
+    <string name="favorite_added">%1$s u shtua te të parapëlqyerit</string>
+    <string name="favorite_removed">%1$s u hoq nga të parapëlqyerit</string>
+    <string name="favorite_state_on">Te të parapëlqyerit</string>
+    <string name="favorite_state_off">Jo te të parapëlqyerit</string>
+    <string name="action_edit_suggestion">Vëreni “%1$s” te kuadrati i kërkimeve</string>
+    <string name="action_install_other_account">Instalojeni me një tjetër llogari</string>
+    <string name="action_update_other_account">Përditësojeni me një tjetër llogari</string>
+    <string name="action_uninstall_and_install">Çinstaloje dhe instaloje</string>
+    <string name="action_install_anyway">Instaloje sido qoftë</string>
+    <string name="details_downloads"><xliff:g id="count">%1$s</xliff:g>+ shkarkime</string>
+    <string name="details_size_description">Madhësi shkarkimi: %1$s</string>
+    <string name="details_data_safety_unavailable">S’ka informacion</string>
+    <string name="details_reviews_empty">S’ka shqyrtime për t’u shfaqur</string>
+    <string name="details_reviews_empty_filter">Asnjë prej shqyrtimeve s’ka përkim me këtë filtër. Provoni një tjetër.</string>
+    <string name="details_reviews_read_all">Lexoni krejt shqyrtimet</string>
+    <plurals name="download_cancel_all_title">
+        <item quantity="one">Të anulohet %d shkarkim?</item>
+        <item quantity="other">Të anulohen %d shkarkime?</item>
+    </plurals>
+    <string name="download_keep">Vazhdo ta shkarkosh</string>
+    <string name="download_cleared">%1$s u hoq nga shkarkimet</string>
+    <string name="download_group_waiting">Po pritet për instalim</string>
+    <plurals name="download_clear_finished_title">
+        <item quantity="one">Të spastrohet %d shkarkim i përfunduar?</item>
+        <item quantity="other">Të spastrohen %d shkarkime të përfunduar?</item>
+    </plurals>
+    <string name="download_clear_finished_confirm">Shkarkime të përfunduar, të dështuar ose të anuluar hiqen prej listës dhe kartelat e tyre fshihen.</string>
+    <string name="details_download_canceled">Shkarkimi u anulua</string>
+    <plurals name="download_force_clear_all_title">
+        <item quantity="one">Të spastrohet %d shkarkim?</item>
+        <item quantity="other">Të spastrohen %d shkarkime?</item>
+    </plurals>
+    <string name="download_none_desc">Aplikacionet që shkarkoni do të shfaqen këtu.</string>
+    <string name="exodus_no_report">Exodus Privacy s’ka ende shqyrtim për këtë aplikacion</string>
+    <string name="exodus_latest_trackers">Gjurmues te %1$s</string>
+    <string name="exodus_show_details">Shfaqi hollësitë</string>
+    <string name="exodus_hide_details">Fshihi hollësitë</string>
+    <string name="installer_group_recommended">I rekomanduar</string>
+    <string name="installer_group_legacy">I dikurshëm</string>
+    <string name="installer_not_set_up">I paujdisur</string>
+    <string name="installer_change">Ndryshoni instaluesin</string>
+    <string name="installer_microg_unavailable">Instaloni aplikacionin microG Companion, ose zgjidhni tjetër instalues.</string>
+    <string name="title_privacy_security">Privatësi dhe siguri</string>
+    <string name="title_accounts_sign_in">Llogari dhe hyrje</string>
+    <string name="pref_group_which_apps">Cilët aplikacione të përditësohen</string>
+    <string name="pref_group_before_updating">Përpara përditësimit</string>
+    <string name="pref_group_after_installing">Pas instalimit</string>
+    <string name="pref_group_your_data">Të dhënat tuaja</string>
+    <string name="pref_summary_joined"><xliff:g id="first">%1$s</xliff:g> • <xliff:g id="second">%2$s</xliff:g></string>
+    <string name="pref_notifications_off_summary">Çaktivizuar për Aurora Store-in</string>
+    <string name="pref_language_summary_more"><xliff:g id="languages">%1$s</xliff:g> +<xliff:g id="count">%2$d</xliff:g></string>
+    <string name="pref_accounts_summary_anonymous">Llogari e paemër</string>
+    <string name="pref_accounts_summary_google">Llogari Google</string>
+    <string name="pref_privacy_summary_lock">Kyçja e aplikacionit është aktive</string>
+    <string name="pref_privacy_summary_proxy">Ndërmjetësi është aktiv</string>
+    <string name="pref_compatibility_summary_device">Shfaqur në Google Play si <xliff:g id="device">%1$s</xliff:g></string>
+    <plurals name="pref_permissions_summary_required">
+        <item quantity="one">Mungon <xliff:g id="count">%1$d</xliff:g> leje e domosdoshme</item>
+        <item quantity="other">Mungojnë <xliff:g id="count">%1$d</xliff:g> leje e domosdoshme</item>
+    </plurals>
+    <string name="pref_permissions_summary_all">Janë të lejuara krejt lejet</string>
+    <string name="app_lock_set_screen_lock">Ujdisni kyçje ekrani</string>
+    <string name="app_lock_turn_off">Çaktivizo kyçje aplikacioni</string>
+    <string name="app_lock_timeout_title">Kyçe pas</string>
+    <string name="app_lock_timeout_immediately">Menjëherë</string>
+    <plurals name="app_lock_timeout_seconds">
+        <item quantity="one">%d sekondë në prapaskenë</item>
+        <item quantity="other">%d sekonda në prapaskenë</item>
+    </plurals>
+    <plurals name="app_lock_timeout_minutes">
+        <item quantity="one">%d minutë në prapaskenë</item>
+        <item quantity="other">%d minuta në prapaskenë</item>
+    </plurals>
+    <string name="privacy_reports_title">Raporte privatësie</string>
+    <string name="privacy_reports_off">Raportet e privatësisë janë të çaktivizuara te Rrregullime</string>
+    <string name="confirm_deeplink_developer">Faqe zhvilluesi: %1$s</string>
+    <string name="installer_service_disconnected">Shërbimet Aurora u ndalën gjatë instalimit.</string>
+    <string name="installer_service_timeout">Aurora Services s’u përgjigjën. Riprovoni, ose ndryshoni instaluesin.</string>
+    <string name="install_error_title">S’u instalua dot</string>
+    <string name="installer_status_failure_older">Një version më i vjetër s’mund të instalohet përsipër një më të riu</string>
+    <string name="pref_install_delete_summary_off">Kartelat e shkarkuara mbahen, pas instalimi</string>
+    <string name="pref_reset_all">Rikthe te parazgjedhjet krejt rregullimet</string>
+    <string name="pref_vending_version_named">Google Play <xliff:g id="version">%1$s</xliff:g></string>
+    <string name="pref_network_proxy_off">Off</string>
+    <string name="pref_source_filters_desc_fdroid">Aplikacionet nga F-Droid anashkalohen</string>
+    <plurals name="pref_source_filters_desc_fdroid_count">
+        <item quantity="one">Aplikacione nga F-Droid dhe %1$d instalues tjetër anashkalohen</item>
+        <item quantity="other">Aplikacione nga F-Droid dhe %1$d instalues të tjerë anashkalohen</item>
+    </plurals>
+    <string name="source_filters_from_header">Përditëso aplikacione të instaluar nga</string>
+    <string name="source_filters_any">Çfarëdo burimi</string>
+    <string name="source_filters_any_desc">Hiq instaluesit që anashkaloni më poshtë</string>
+    <string name="source_filters_aurora_only">Vetëm Aurora Store</string>
+    <string name="source_filters_fdroid_desc">Instaluar nga F-Droid, ose nënshkruar me kyçin e tij</string>
+    <string name="source_filters_pick_title">Anashkaloni një instalues</string>
+    <string name="source_filters_pick_empty">S’ka instalues të tjerë në këtë pajisje</string>
+    <string name="source_filters_pick_manual">Shtypni një emër pakete</string>
+    <string name="source_filters_add_invalid">Jepni emër pakete, bie fjala, org.fdroid.fdroid</string>
+    <string name="source_filters_add_duplicate">Ky instalues është tashmë te lista</string>
+    <string name="asset_pack_warning_title">Disa kartela do të mungojnë</string>
+    <string name="details_not_on_play">Google Play s’ka faqe për këtë aplikacion</string>
+    <string name="details_not_on_play_desc">Mund të jetë hequr, ose të mos ofrohet në vendin e kësaj llogari.</string>
+    <string name="details_not_in_country">S’ofrohet në vendin e kësaj llogarie</string>
+    <plurals name="details_available_countries">
+        <item quantity="one">Mund të kihet në %1$d vend</item>
+        <item quantity="other">Mund të kihet në %1$d vende</item>
+    </plurals>
+    <plurals name="updates_skipped_new_trackers">
+        <item quantity="one">U anashkalua %1$d përditësim që shton gjurmues</item>
+        <item quantity="other">U anashkaluan %1$d përditësime që shtojnë gjurmues</item>
+    </plurals>
+    <string name="updates_new_permissions_badge">Leje të reja</string>
+    <string name="updates_metered_title">Të përditësohet në një rrjet me kuota?</string>
+    <plurals name="updates_trackers_title">
+        <item quantity="one">%1$d përditësim shton gjurmues</item>
+        <item quantity="other">%1$d përditësime shtojnë gjurmues</item>
+    </plurals>
+    <plurals name="updates_trackers_row">
+        <item quantity="one">%1$s: %2$d gjurmues i ri</item>
+        <item quantity="other">%1$s: %2$d gjurmues të rinj</item>
+    </plurals>
+    <string name="action_skip_these">Anashkaloji këto</string>
+    <string name="update_refused_not_available">s’mund të kihet në këtë llogari</string>
+    <string name="update_refused_country">s’ofrohet në vendin e kësaj llogarie</string>
+    <string name="update_refused_incompatible">jo të përputhshëm me këtë pajisje</string>
+    <string name="update_refused_removed">hequr nga Google Play</string>
+    <string name="update_refused_needs_account">lyp një llogari Google në të cilën është bërë hyrja</string>
+    <string name="app_marker_update">Ka përditësim</string>
+    <plurals name="install_favourites_title">
+        <item quantity="one">Të instalohet %d aplikacion?</item>
+        <item quantity="other">Të instalohet %d aplikacione?</item>
+    </plurals>
+    <string name="install_favourites_size">%1$s për t’u shkarkuar.</string>
+    <string name="notification_channel_updates_desc">Ju tregon kur ka përditësime gati</string>
+    <string name="install_permission_needed">Së pari, lejojeni Shitoren Aurora të instalojë aplikacione</string>
+    <string name="dispenser_restore_default">Rikthe shpërndarës parazgjedhje</string>
+    <string name="toast_review_delete_failed">S’u fshi dot shqyrtimi juaj</string>
+    <string name="language_use_system">Përdor gjuhë sistemi</string>
+    <string name="language_use_system_desc">Njësoj me të pajisjes tuaj: <xliff:g id="language">%1$s</xliff:g></string>
+    <string name="permission_group_unknown">E papërcaktuar në këtë pajisje</string>
+    <string name="permission_group_sensitive">Lyp miratimin tuaj</string>
+    <string name="permission_sensitive_none_desc">Android-i s’do t’ju pyesë rreth cilësdo prej tyre, teksa aplikacioni xhiron.</string>
+    <string name="google_login_signing_in">Po bëhet hyrja…</string>
+    <string name="spoof_menu_import">Importoni një formësim pajisjeje</string>
+    <string name="spoof_menu_export">Eksportoni formësimin e njëmendtë të pajisjes tuaj</string>
+    <string name="updates_more_options">Më tepër mundësi për %1$s</string>
+    <string name="updates_checked_just_now">Kontrolluar së fundi mu tani</string>
+    <string name="updates_not_checked">S’është kontrolluar ende</string>
+    <string name="updates_notice_failed_title">S’u kontrollua dot për përditësime</string>
+    <string name="updates_notice_failed_desc">Kontrolloni lidhjen tuaj, mandej riprovoni.</string>
+    <string name="updates_notice_account_title">Kontrollet për përditësime lypin një llogari Google</string>
+    <string name="updates_notice_account_desc">Që të kontrollohet për përditësime, bëni hyrjen me Google.</string>
+    <string name="updates_notice_off_title">Kontrollet e automatizuara për përditësime janë të çaktivizuara</string>
+    <string name="splash_other_account">Përdorni një tjetër llogari</string>
+    <string name="update_sheet_stop_header">S’e doni këtë përditësim?</string>
+    <string name="action_ignore_version_desc">Do t’ju ofrohet versioni pasues, kur të dalë.</string>
+    <string name="ignored_version_snackbar">U anashkalua version <xliff:g id="version_name">%2$s</xliff:g> i <xliff:g id="app_name">%1$s</xliff:g></string>
+    <string name="ignored_all_snackbar">Përditësimet për <xliff:g id="app_name">%1$s</xliff:g> u shpërfillën</string>
+    <string name="error_connection">S’u bë dot lidhja</string>
+    <string name="error_connection_desc">Kontrolloni lidhjen tuaj në internet dhe riprovoni.</string>
+    <string name="paging_load_more_failed">S’u ngarkuan dot më tepër</string>
+    <string name="permission_blocked_title">Lejojeni te rregullimet</string>
+    <string name="permission_blocked_desc">Android-i s’do të pyesë sërish për këtë leje. Mundeni ende ta lejoni te rregullime të Aurora Store-it.</string>
+    <string name="search_empty_hint">Kërko sipas emri aplikacionesh, zhvilluesi, ose emri pakete</string>
+    <string name="search_for">Kërko për “<xliff:g id="query">%1$s</xliff:g>”</string>
+    <string name="search_recent_title">Kërkime së fundi</string>
+    <string name="search_filter_min_rating"><xliff:g id="rating">%1$s</xliff:g>+ ★</string>
+    <string name="search_filter_clear">Spastroje filtrin <xliff:g id="filter">%1$s</xliff:g></string>
+    <string name="search_clear_filters">Spastroji filtrat</string>
+    <string name="offline_banner_title">S’jeni në linjë</string>
+    <string name="action_network_settings">Rregullime rrjeti</string>
+    <string name="action_dismiss">Hidhe tej</string>
+    <string name="dispenser_bad_response">S’u lexua dot përgjigja e shpërndarësit. Nëse ky rrjet ka një faqe hyrjesh, bëni atje hyrjen së pari.</string>
+    <string name="pref_ui_black_theme">Krejt e zezë</string>
+    <string name="pref_ui_black_theme_light">Ka vend vetëm për temën e errët</string>
+    <string name="no_categories_available">S’ka kategori të gatshme</string>
+    <string name="search_no_results_desc">Kontrolloni drejtshkrimin, ose provoni me më pak fjalë dhe të ndryshme.</string>
+    <string name="action_see_all">Shihini krejt</string>
+    <string name="microg_installer_prerequisite_title">Lejojeni microG-në të instalojë aplikacione</string>
+    <string name="microg_installer_open_settings">Hap rregullimet e microG-së</string>
+    <string name="microg_installer_use">Përdor microG</string>
+    <string name="microg_install_anyway">Instaloje aplikacionin sido qoftë</string>
+    <string name="manual_download_version_label">Kod versioni</string>
+    <string name="manual_download_advanced_desc">Instaloje sipas kodi versioni</string>
+    <string name="manual_download_versions_failed">S’u ngarkuan dot versione</string>
+    <string name="manual_download_confirm_title">Të instalohet ky version?</string>
+    <string name="manual_download_older">Më i vjetër se versioni i instaluar (%1$s)</string>
+    <string name="pref_clear_device_owner_confirm">Të hiqet Aurora Store-i si zot i pajisjes?</string>
+    <string name="pref_clear_device_owner_done">Aurora Store-i s’është më zot i pajisjes</string>
+    <string name="add_dispenser_format">Fillon me https:// ose http://</string>
+    <string name="add_dispenser_error_url">Jepni një adresë të plotë që fillon me https:// ose http://</string>
+    <string name="add_dispenser_error_duplicate">Ky shpërndarës gjendet tashmë te lista</string>
+    <string name="dispenser_built_in">I brendshëm</string>
+    <plurals name="fav_imported">
+        <item quantity="one">U shtua %d i parapëlqyer</item>
+        <item quantity="other">U shtuan %d të parapëlqyer</item>
+    </plurals>
+    <string name="fav_import_none">S’ka të parapëlqyer të rinj në atë kartelë</string>
+    <plurals name="fav_exported">
+        <item quantity="one">U eksportua %d i parapëlqyer</item>
+        <item quantity="other">U eksportuan %d të parapëlqyer</item>
+    </plurals>
+    <string name="notification_discard_title">Të hidhet tej shkarkimi?</string>
+    <string name="hidden_import_none">Krejt aplikacionet te ajo kartelë janë tashmë të fshehur</string>
+    <plurals name="hidden_apps_count">
+        <item quantity="one">%d aplikacion i fshehur</item>
+        <item quantity="other">%d aplikacione të fshehur</item>
+    </plurals>
+    <string name="hidden_apps_none">S’ka aplikacione të fshehur</string>
+    <string name="hidden_hide_all">Fshihi krejt aplikacionet e paraqitur</string>
+    <string name="hidden_show_all">Shfaq sërish krejt aplikacionet e paraqitur</string>
+    <string name="action_hide">Fshihe</string>
+    <string name="action_show_again">Shfaqe sërish</string>
+    <string name="action_undo">Zhbëje</string>
+    <string name="hidden_snackbar"><xliff:g id="app_name">%1$s</xliff:g> i fshehur</string>
+    <string name="header_hidden_skipped">Anashkaluar sipas rregullimeve tuaja për përditësime</string>
+    <string name="action_change">Ndryshoje</string>
+    <string name="hidden_reason_disabled">Çaktivizuar në këtë pajisje</string>
+    <string name="hidden_reason_not_aurora">Jo i instaluar nga Aurora Store</string>
+    <string name="hidden_reason_fdroid">Instaluar nga F-Droid</string>
+    <string name="hidden_reason_installer">Instaluar nga <xliff:g id="installer">%1$s</xliff:g></string>
+    <string name="details_downloading_percent">Po shkarkohet, <xliff:g id="percent">%1$s</xliff:g></string>
+    <string name="download_uninstalled">S’është më i instaluar</string>
+    <string name="device_no_results">S’ka pajisje me përkim</string>
+    <string name="device_group_phones">Telefona</string>
+    <string name="device_group_tablets">Tablete</string>
+    <string name="device_group_tvs">TV</string>
+    <string name="device_group_watches">Sahate</string>
+    <string name="device_group_cars">Automjete</string>
+    <plurals name="notifications_unread">
+        <item quantity="one">Njoftime, <xliff:g id="count">%1$d</xliff:g> i palexuar</item>
+        <item quantity="other">Njoftime, <xliff:g id="count">%1$d</xliff:g> të palexuar</item>
+    </plurals>
+    <plurals name="downloads_in_progress">
+        <item quantity="one">Shkarkime, <xliff:g id="count">%1$d</xliff:g> në kryerje e sipër</item>
+        <item quantity="other">Shkarkime, <xliff:g id="count">%1$d</xliff:g> në kryerje e sipër</item>
+    </plurals>
+    <string name="details_rating_out_of_5">Vlerësuar me %1$s nga 5 gjithsej</string>
+    <string name="details_rating_row">%1$s, %2$s</string>
+    <string name="details_review_next">Shqyrtimi pasues</string>
+    <string name="details_review_previous">Shqyrtimi i mëparshëm</string>
+    <string name="carousel_scroll_back">Rrëshqit mbrapsht</string>
+    <string name="carousel_scroll_forward">Rrëshqit përpara</string>
+    <plurals name="details_stars">
+        <item quantity="one">%1$d yll</item>
+        <item quantity="other">%1$d yje</item>
+    </plurals>
+    <plurals name="details_reviews_count">
+        <item quantity="one"><xliff:g id="count">%1$s</xliff:g> shqyrtim</item>
+        <item quantity="other"><xliff:g id="count">%1$s</xliff:g> shqyrtime</item>
+    </plurals>
+    <string name="details_more_certificate_hash_numbered">Hash dëshmie %1$d</string>
+    <string name="details_compatibility_status_no_reports">Ende pa raporte</string>
+    <string name="details_compatibility_reports_failed">S’u ngarkuan dot raporte bashkësie</string>
+    <string name="details_compatibility_gms_used_title">Përdor shërbime Google Play</string>
+    <string name="details_compatibility_gms_used_subtitle">Njerëzit njoftojnë se funksionon pa ta.</string>
+    <string name="details_compatibility_microg_title">Lyp shërbime Google Play, ose microG</string>
+    <string name="installed_sort_filter_on">Renditini dhe filtrojini, filtra të aplikuar</string>
+    <plurals name="installed_count">
+        <item quantity="one">%1$d aplikacion</item>
+        <item quantity="other">%1$d aplikacione</item>
+    </plurals>
+    <string name="installed_no_match">S’ka aplikacione me përkim</string>
+    <plurals name="installed_uninstall_title">
+        <item quantity="one">Të çinstalohet %1$d aplikacion?</item>
+        <item quantity="other">Të çinstalohent %1$d aplikacione?</item>
+    </plurals>
+    <plurals name="installed_uninstall_more">
+        <item quantity="one">dhe %1$d tjetër</item>
+        <item quantity="other">dhe %1$d të tjerë</item>
+    </plurals>
+    <string name="installed_uninstall_each">Android kërkon të ripohoni secilin.</string>
+    <string name="installed_uninstall_none">S’ka çinstalohet</string>
+    <string name="installed_no_match_desc">Provoni një tjetër term kërkimi, ose zeroni kërkimin dhe filtrat.</string>
+    <string name="updates_sort_relevance">Rëndësi</string>
+    <string name="action_view">Shiheni sa krejt ekrani</string>
+    <string name="details_screenshots">Foto ekrani</string>
+    <string name="details_screenshot_of">Foto ekrani %1$d nga %2$d</string>
+    <string name="details_screenshot_position">%1$d / %2$d</string>
+    <string name="link_qr_hint">Që të hapet, skanojeni me telefonin tuaj</string>
+    <string name="language_move_up">Ngrije</string>
+    <string name="language_move_down">Ule</string>
+    <string name="language_reorder_hint">Që të tërhiqni një gjuhë, prekeni dhe mbajeni të prekur. E para përdoret për aplikacionin dhe Google Play.</string>
+    <string name="login_proxy_warning_title">Hyrja anashkalon ndërmjetësin tuaj</string>
+    <string name="pref_updates_restrictions_metered_short">Rrjet pa kuota</string>
+    <string name="pref_updates_restrictions_idle_short">Pajisje e plogësht</string>
+    <string name="pref_updates_restrictions_battery_short">Bateri jo e pakët</string>
+    <string name="pref_updates_restrictions_none">Kurdo</string>
+    <string name="action_grant_named">Akordooji <xliff:g id="permission">%1$s</xliff:g></string>
+    <string name="remove_named">Hiqe <xliff:g id="name">%1$s</xliff:g></string>
+    <string name="version_change_to">në</string>
+    <string name="remove_dispenser_last"><xliff:g id="url">%1$s</xliff:g> është shpërndarësi juaj i vetëm. Nëse e hiqni, hyrjet si i paemër s’do të funksionojnë më, deri sa të shtoni një tjetër.</string>
 </resources>
