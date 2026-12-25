@@ -20,7 +20,7 @@
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
     <string name="about_bhim">BHIM - UPI</string>
     <string name="action_export">Exportar</string>
-    <string name="action_blacklist_add">Bloquear atualizações</string>
+    <string name="action_blacklist_add">Esconder este app</string>
     <string name="account_login_using">Conectar-se usando</string>
     <string name="account_google">Google</string>
     <string name="about_xda">Fóruns XDA</string>
@@ -600,4 +600,24 @@
     <string name="dhizuku_installer_desc">Requer Dhizuku configurado como proprietário do dispositivo e permissão concedida; instalações são registradas como instaladas pelo Dhizuku</string>
     <string name="details_more_in_app_purchases">Compras dentro do app</string>
     <string name="details_more_released_on">Lançado em</string>
+    <string name="about_group_community">Suporte e comunidade</string>
+    <string name="about_group_legal">Jurídico</string>
+    <string name="about_group_donate">Apoie o projeto</string>
+    <string name="about_whats_new_summary">Notas de lançamento para casa versão</string>
+    <string name="about_report_problem">Denuncie um problema</string>
+    <string name="about_report_problem_summary">Conte aos desenvolvedores no GitLab</string>
+    <string name="about_copy_address">Copiar endereço • <xliff:g id="address">%1$s</xliff:g></string>
+    <string name="about_terms_summary">Os termos com os quais você concorda ao usar o Google Play</string>
+    <string name="account_anonymous_summary">Conta compartilhada • apps gratuitos apenas</string>
+    <string name="account_remove_default_message">%1$s é sua conta padrão. Removê-la reinicia a Aurora Store e troca para outra conta.</string>
+    <string name="account_remove_restart">Remover e reiniciar</string>
+    <string name="account_add_anonymous_exists">Você já tem uma conta anônima. Você só pode ter uma.</string>
+    <string name="account_default_explainer">Aurora Store usa a conta padrão para navegar e buscar atualizações. Para instalar um app com outra conta, use o menu na página do app.</string>
+    <string name="action_reset">Reiniciar</string>
+    <string name="action_discard">Descartar</string>
+    <string name="action_done">Feito</string>
+    <string name="action_save">Salvar</string>
+    <string name="action_turn_off">Desligar</string>
+    <string name="action_copy">Copiar</string>
+    <string name="action_select">Selecionar</string>
 </resources>
