@@ -21,7 +21,7 @@
     <string name="details_beta_available">Chcesz dołączyć do programu beta?</string>
     <string name="details_beta_subscribed">Jesteś betatesterem</string>
     <string name="details_beta">Program beta</string>
-    <string name="action_whitelist">Biała lista</string>
+    <string name="action_whitelist">Pokaż ponownie tę aplikację</string>
     <string name="action_update_all">Akt. wszystkie</string>
     <string name="action_update">Aktualizuj</string>
     <string name="action_info">Informacje o aplikacji</string>
@@ -44,7 +44,7 @@
     <string name="action_close">Zamknij</string>
     <string name="action_clear">Wyczyść</string>
     <string name="action_cancel">Anuluj</string>
-    <string name="action_blacklist_add">Dodaj do czarnej listy</string>
+    <string name="action_blacklist_add">Ukryj tę aplikację</string>
     <string name="action_back">Wstecz</string>
     <string name="account_login_using">Zaloguj się za pomocą konta</string>
     <string name="account_google">Google</string>
@@ -77,7 +77,7 @@
     <string name="title_games">Gry</string>
     <string name="title_download_manager">Pobrane</string>
     <string name="title_device">Urządzenie</string>
-    <string name="title_blacklist_manager">Menedżer czarnej listy</string>
+    <string name="title_blacklist_manager">Ukryte aplikacje</string>
     <string name="title_apps_games">Moje gry i aplikacje</string>
     <string name="title_apps">Aplikacje</string>
     <string name="title_account_manager">Konta</string>
@@ -110,13 +110,13 @@
     <string name="menu_license">Licencja</string>
     <string name="menu_disclaimer">Zrzeczenie się odpowiedzialności</string>
     <string name="installer_status_success">Zainstalowano pomyślnie</string>
-    <string name="installer_status_failure_storage">Za mało pamięci</string>
-    <string name="installer_status_failure_invalid">Nieprawidłowy lub uszkodzony APK</string>
-    <string name="installer_status_failure_incompatible">Niekompatybilna aplikacja</string>
+    <string name="installer_status_failure_storage">Za mało miejsca w pamięci. Zwolnij miejsce i spróbuj ponownie.</string>
+    <string name="installer_status_failure_invalid">Pobrane pliki są uszkodzone. Pobierz aplikację ponownie.</string>
+    <string name="installer_status_failure_incompatible">Ta aplikacja jest niekompatybilna z tym urządzeniem</string>
     <string name="installer_status_failure_conflict">Istnieje konflikt pakietów</string>
-    <string name="installer_status_failure_session">Nie można utworzyć sesji</string>
-    <string name="installer_status_failure_blocked">Instalacja zablokowana</string>
-    <string name="installer_status_failure">Instalacja nieudana</string>
+    <string name="installer_status_failure_session">Nie udało się rozpocząć instalacji. Spróbuj ponownie lub wybierz inny instalator w ustawieniach.</string>
+    <string name="installer_status_failure_blocked">Android zablokował instalację</string>
+    <string name="installer_status_failure">Nie udało się zainstalować aplikacji</string>
     <string name="installer_service_misconfigured">Skonfiguruj Usługi Aurora i przyznaj wszystkie uprawnienia.</string>
     <string name="installer_service_unavailable">Zainstaluj Usługi Aurora w wersji 1.0.9 lub wyższej albo zmień instalator.</string>
     <string name="installer_service_available">Usługi Aurora są dostępne i gotowe do instalacji.</string>
@@ -155,7 +155,7 @@
     <string name="pref_ui_layout">Układ</string>
     <string name="title_manual_download">Pobierz ręcznie</string>
     <string name="toast_rated_success">Oceniono (może upłynąć trochę czasu, zanim recenzja się pojawi)</string>
-    <string name="toast_aas_token_failed">Nie można wygenerować tokena AAS</string>
+    <string name="toast_aas_token_failed">Nie udało się dokończyć logowania przez Google. Spróbuj ponownie.</string>
     <string name="toast_rated_failed">Nie można przesłać oceny</string>
     <string name="toast_export_failed">Nie można wyeksportować konfiguracji urządzenia</string>
     <string name="toast_export_success">Wyeksportowano konfigurację urządzenia</string>
@@ -167,7 +167,7 @@
     <string name="download_eta_sec">Pozostało %1$ds</string>
     <string name="download_progress">Pobieranie • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
     <string name="title_advanced">Zaawansowane</string>
-    <string name="error">Wystąpił błąd!</string>
+    <string name="error">Coś poszło nie tak</string>
     <string name="download_eta_hrs">Pozostało %1$dh %2$dm %3$ds</string>
     <string name="download_eta_min">Pozostało %1$dm %2$ds</string>
     <string name="onboarding_permission_notifications">Powiadomienia</string>
@@ -176,7 +176,7 @@
     <string name="session_verifying">Weryfikacja sesji</string>
     <string name="session_good">Wszystko w porządku.</string>
     <string name="session_init">Przygotowuję…</string>
-    <string name="permissions_denied">Odmówiono wymaganych uprawnień. Przyznaj je, aby kontynuować akcję</string>
+    <string name="permissions_denied">Nie przyznano uprawnień</string>
     <string name="server_maintenance">Serwer wyłączony z powodu prac konserwacyjnych</string>
     <string name="requesting_new_session">Żądanie nowej sesji</string>
     <string name="action_import">Importuj</string>
@@ -214,7 +214,7 @@
     <string name="details_ratings_title_hint">Tytuł recenzji</string>
     <string name="pref_updates_check_frequency">Częstotliwość automatycznych aktualizacji</string>
     <string name="pref_network_proxy_url">Adres URL serwera proxy</string>
-    <string name="toast_proxy_invalid">Nieprawidłowy adres URL serwera proxy, sprawdź format!</string>
+    <string name="toast_proxy_invalid">Użyj scheme://host:port, na przykład socks5://127.0.0.1:9050</string>
     <string name="pref_vending_version_device">Domyślna (z konfiguracji urządzenia)</string>
     <string name="pref_vending_version_title">Wersja Google Play</string>
     <string name="onboarding_permission_doze">Pobieranie w tle</string>
@@ -268,7 +268,7 @@
     <string name="about_aurora_store_title">O aplikacji Aurora Store</string>
     <string name="about_aurora_store_subtitle">Więcej informacji o Aurora Store</string>
     <string name="toast_app_unavailable">Aplikacja nie jest dostępna dla Twojego urządzenia</string>
-    <string name="action_favourite">Ulubione</string>
+    <string name="action_favourite">Ulubiona</string>
     <string name="details_no_favourites">Nie znaleziono ulubionych aplikacji</string>
     <string name="toast_fav_export_failed">Nie udało się wyeksportować ulubionych</string>
     <string name="title_favourites_manager">Ulubione aplikacje</string>
