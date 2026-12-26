@@ -853,4 +853,5 @@
     <string name="permission_blocked_desc">Android não pedirá esta permissão novamente. Você ainda poderá permiti-la nas configurações da Aurora Store.</string>
     <string name="search_empty_hint">Pesquise pelo nome do app, desenvolvedor ou pacote</string>
     <string name="search_for">Busca por “<xliff:g id="query">%1$s</xliff:g>”</string>
+    <string name="free_up_space_unavailable">Não foi possível abrir as configurações de armazenamento. Libere espaço nas configurações do seu dispositivo e tente novamente.</string>
 </resources>
