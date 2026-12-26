@@ -21,10 +21,12 @@ workflow:
 variables:
   # GitLab's scan templates skip merge request pipelines without this
   AST_ENABLE_MR_PIPELINES: "true"
+  PACKAGE_NAME: "debug"
   PACKAGE_VERSION: "continuous"
+  DEBUG_BUILDS_TO_KEEP: "10"
   DEBUG_BINARY: "com.aurora.store.vanilla.debug_${CI_COMMIT_SHORT_SHA}.apk"
   DEBUG_BINARY_PATH: "app/build/outputs/apk/vanilla/debug/app-vanilla-debug.apk"
-  PACKAGE_REGISTRY_URL: "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/debug/${PACKAGE_VERSION}"
+  PACKAGE_REGISTRY_URL: "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PACKAGE_NAME}/${PACKAGE_VERSION}"
   GRADLE_USER_HOME: "${CI_PROJECT_DIR}/.gradle-home"
 
 stages:
@@ -54,7 +56,8 @@ default:
     when: never
   - when: on_success
 
-.reuse-image:
+# fsfe/reuse runs reuse lint and has python3 for scripts/
+.python-image:
   image:
     name: fsfe/reuse:latest@sha256:2748d04c2adeb747c9a44831bc99a9cbfd7bf7ff6fc371a4b63204944e3e47b6
     entrypoint: [""]
@@ -77,6 +80,7 @@ buildDebug:
     fi
   artifacts:
     when: always
+    expire_in: 1 week
     paths:
     - $DEBUG_BINARY_PATH
     - 'app/schemas/com.aurora.store.data.room.AuroraDatabase/'
@@ -120,15 +124,14 @@ unitTests:
       - 'app/build/test-results/testTvDebugUnitTest/*.xml'
 
 reuseLint:
-  extends: [.checks, .reuse-image]
+  extends: [.checks, .python-image]
   stage: test
   needs: []
   script:
   - 'reuse lint'
 
 changelogCheck:
-  # Any image with python3 works; this one is already pinned
-  extends: .reuse-image
+  extends: .python-image
   stage: test
   needs: []
   rules:
@@ -157,3 +160,15 @@ uploadDebug:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   script:
     - 'curl --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file ${DEBUG_BINARY_PATH} ${PACKAGE_REGISTRY_URL}/${DEBUG_BINARY}'
+
+pruneDebugBuilds:
+  extends: .python-image
+  stage: upload
+  interruptible: false
+  needs: [uploadDebug]
+  # Deleting package files needs the pipeline to be started by a Maintainer or Owner
+  allow_failure: true
+  rules:
+  - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+  - 'python3 scripts/prune-debug-builds.py ${PACKAGE_NAME} ${PACKAGE_VERSION} ${DEBUG_BUILDS_TO_KEEP}'
