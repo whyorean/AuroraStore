@@ -210,7 +210,7 @@
     <string name="details_ratings_title_hint">Rezensionstitel</string>
     <string name="pref_updates_check_frequency">Häufigkeit der automatischen Updates</string>
     <string name="pref_network_proxy_url">Proxy-URL</string>
-    <string name="toast_proxy_invalid">Ungültige Proxy-URL, bitte Aufbau der URL überprüfen!</string>
+    <string name="toast_proxy_invalid">Verwende Schema://host:port, zum Beispiel socks5://127.0.0.1:9050</string>
     <string name="pref_vending_version_device">Standard (aus Gerätekonfiguration)</string>
     <string name="pref_vending_version_title">Google-Play-Version</string>
     <string name="onboarding_permission_doze">Im Hintergrund herunterladen</string>
@@ -872,4 +872,5 @@
     </plurals>
     <string name="spoof_menu_import">Eine Gerätekonfiguration importieren</string>
     <string name="spoof_menu_export">Deine tatsächliche Gerätekonfiguration exportieren</string>
+    <string name="updates_more_options">Weitere Optionen für %1$s</string>
 </resources>
