@@ -564,4 +564,5 @@
     <string name="session_rejected">Google Play hylkää tämän istunnon jatkuvasti. Jos käytät VPN:ää, kokeile toista palvelinta ja kirjaudu sitten uudelleen sisään.</string>
     <string name="authentication_required_update_check">Päivitysten tarkistaminen edellyttää kirjautumista Google Play -tiliin; nimettömissä istunnoissa ei vielä voi tarkistaa päivityksiä kerralla.</string>
     <string name="app_links_owned_desc">Android ei salli Aurora Storen avata linkkejä, jotka %1$s on vahvistanut. Poista ensin käytöstä ”Avaa tuetut linkit” -asetus ja myönnä sitten tämä oikeus Aurora Storelle.</string>
+    <string name="about_group_community">Tuki ja yhteisö</string>
 </resources>
