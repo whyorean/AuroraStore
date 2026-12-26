@@ -197,7 +197,7 @@
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> ja <xliff:g id="app_three_name">%3$s</xliff:g></string>
     <string name="installer_shizuku_unavailable">Shizuku ei ole asennettu tai asetettu oikein.</string>
     <string name="failed_to_fetch_report">Yksityisyysraportin hakeminen epäonnistui</string>
-    <string name="access_denied_using_vpn">Käyttö estetty! Onko käytössäsi VPN tai Tor\?</string>
+    <string name="access_denied_using_vpn">Käyttö estetty! Onko käytössäsi VPN tai Tor?</string>
     <string name="bad_request">Sisäinen virhe! Yritä uudelleen myöhemmin</string>
     <string name="failed_generating_session">Istunnon luominen epäonnistui, virhekoodi: <xliff:g id="status_code">%1$d</xliff:g></string>
     <string name="login_rate_limited">Käyttöäsi on rajoitettu</string>
@@ -564,4 +564,5 @@
     <string name="session_rejected">Google Play hylkää tämän istunnon jatkuvasti. Jos käytät VPN:ää, kokeile toista palvelinta ja kirjaudu sitten uudelleen sisään.</string>
     <string name="authentication_required_update_check">Päivitysten tarkistaminen edellyttää kirjautumista Google Play -tiliin; nimettömissä istunnoissa ei vielä voi tarkistaa päivityksiä kerralla.</string>
     <string name="app_links_owned_desc">Android ei salli Aurora Storen avata linkkejä, jotka %1$s on vahvistanut. Poista ensin käytöstä ”Avaa tuetut linkit” -asetus ja myönnä sitten tämä oikeus Aurora Storelle.</string>
+    <string name="about_group_community">Tuki ja yhteisö</string>
 </resources>

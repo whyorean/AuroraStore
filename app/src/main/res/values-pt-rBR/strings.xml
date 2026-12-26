@@ -20,7 +20,7 @@
     <string name="about_bitcoin_bch">Bitcoin Cash</string>
     <string name="about_bhim">BHIM - UPI</string>
     <string name="action_export">Exportar</string>
-    <string name="action_blacklist_add">Bloquear atualizações</string>
+    <string name="action_blacklist_add">Esconder este app</string>
     <string name="account_login_using">Conectar-se usando</string>
     <string name="account_google">Google</string>
     <string name="about_xda">Fóruns XDA</string>
@@ -600,4 +600,161 @@
     <string name="dhizuku_installer_desc">Requer Dhizuku configurado como proprietário do dispositivo e permissão concedida; instalações são registradas como instaladas pelo Dhizuku</string>
     <string name="details_more_in_app_purchases">Compras dentro do app</string>
     <string name="details_more_released_on">Lançado em</string>
+    <string name="about_group_community">Suporte e comunidade</string>
+    <string name="about_group_legal">Jurídico</string>
+    <string name="about_group_donate">Apoie o projeto</string>
+    <string name="about_whats_new_summary">Notas de lançamento para casa versão</string>
+    <string name="about_report_problem">Denuncie um problema</string>
+    <string name="about_report_problem_summary">Conte aos desenvolvedores no GitLab</string>
+    <string name="about_copy_address">Copiar endereço • <xliff:g id="address">%1$s</xliff:g></string>
+    <string name="about_terms_summary">Os termos com os quais você concorda ao usar o Google Play</string>
+    <string name="account_anonymous_summary">Conta compartilhada • apps gratuitos apenas</string>
+    <string name="account_remove_default_message">%1$s é sua conta padrão. Removê-la reinicia a Aurora Store e troca para outra conta.</string>
+    <string name="account_remove_restart">Remover e reiniciar</string>
+    <string name="account_add_anonymous_exists">Você já tem uma conta anônima. Você só pode ter uma.</string>
+    <string name="account_default_explainer">Aurora Store usa a conta padrão para navegar e buscar atualizações. Para instalar um app com outra conta, use o menu na página do app.</string>
+    <string name="action_reset">Reiniciar</string>
+    <string name="action_discard">Descartar</string>
+    <string name="action_done">Feito</string>
+    <string name="action_save">Salvar</string>
+    <string name="action_turn_off">Desligar</string>
+    <string name="action_copy">Copiar</string>
+    <string name="action_select">Selecionar</string>
+    <string name="action_deselect">Remover seleção</string>
+    <string name="action_select_all">Selecionar tudo</string>
+    <string name="action_more_options">Mais opções</string>
+    <string name="action_clear_selection">Limpar seleção</string>
+    <string name="favorite_added">%1$s adicionado aos favoritos</string>
+    <string name="favorite_removed">%1$s removido dos favoritos</string>
+    <string name="favorite_state_on">Nos favoritos</string>
+    <string name="favorite_state_off">Não está nos favoritos</string>
+    <string name="action_install_other_account">Instalar com outra conta</string>
+    <string name="action_update_other_account">Atualizar com outra conta</string>
+    <string name="account_binding_note">Futuras atualizações deste app também usarão a conta que você escolher. Para desfazer isto, selecione a conta padrão.</string>
+    <string name="action_uninstall_and_install">Desinstalar e instalar</string>
+    <string name="action_install_anyway">Instalar mesmo assim</string>
+    <string name="details_downloads"><xliff:g id="count">%1$s</xliff:g>+ downloads</string>
+    <string name="details_size_description">Tamanho do download: %1$s</string>
+    <string name="details_data_safety_unavailable">Nenhuma informação disponível</string>
+    <string name="details_data_safety_unavailable_desc">Este desenvolvedor não declarou que dados este app coleta ou compartilha.</string>
+    <string name="details_reviews_empty">Nenhuma análise para exibir</string>
+    <string name="details_reviews_empty_filter">Nenhuma das análises corresponde a este filtro. Tente outro.</string>
+    <string name="details_reviews_read_all">Ler todas as análises</string>
+    <plurals name="download_cancel_all_title">
+        <item quantity="one">Cancelar %d download?</item>
+        <item quantity="many">Cancelar %d downloads?</item>
+        <item quantity="other">Cancelar %d downloads?</item>
+    </plurals>
+    <string name="download_cancel_all_confirm">Downloads em progresso param e o resto não começa. Você pode tentar novamente em cada um desta lista.</string>
+    <string name="download_keep">Continuar baixando</string>
+    <string name="download_cleared">%1$s removido dos downloads</string>
+    <string name="download_group_waiting">Esperando instalar</string>
+    <plurals name="download_clear_finished_title">
+        <item quantity="one">Limpar %d download concluído?</item>
+        <item quantity="many">Limpar %d downloads concluídos?</item>
+        <item quantity="other">Limpar %d downloads concluídos?</item>
+    </plurals>
+    <string name="download_clear_finished_confirm">Downloads concluídos, falhos e cancelados são removidos da lista e seus arquivos são apagados.</string>
+    <string name="details_download_canceled">Download cancelado</string>
+    <plurals name="download_force_clear_all_title">
+        <item quantity="one">Limpar %d download?</item>
+        <item quantity="many">Limpar todos os %d downloads?</item>
+        <item quantity="other">Limpar todos os %d downloads?</item>
+    </plurals>
+    <string name="download_force_clear_all_confirm">Downloads em progresso param e cada arquivo baixado é apagado. Apps instalados não são afetados.</string>
+    <string name="download_none_desc">Apps que você baixar aparecerão aqui.</string>
+    <string name="exodus_no_report">Exodus Privacy não tem relatório deste app ainda</string>
+    <string name="exodus_latest_trackers">Rastreadores em %1$s</string>
+    <string name="exodus_show_details">Mostrar detalhes</string>
+    <string name="exodus_hide_details">Esconder detalhes</string>
+    <string name="installer_intro">Escolha como a Aurora Store instala apps. O instalador de sessão funciona para a maioria das pessoas.</string>
+    <string name="installer_group_recommended">Recomendado</string>
+    <string name="installer_group_legacy">Legado</string>
+    <string name="installer_not_set_up">Não configurado</string>
+    <string name="installer_change">Mudar instalador</string>
+    <string name="installer_microg_unavailable">Instale o app microG Companion ou escolha outro instalador.</string>
+    <string name="title_privacy_security">Privacidade e segurança</string>
+    <string name="title_accounts_sign_in">Contas e registro</string>
+    <string name="pref_accounts_summary">Substitua, adicione ou remova as contas com que o Aurora Store se registra</string>
+    <string name="pref_group_which_apps">Quais apps atualizar</string>
+    <string name="pref_group_before_updating">Antes de atualizar</string>
+    <string name="pref_group_after_installing">Depois de instalar</string>
+    <string name="pref_group_your_data">Seus dados</string>
+    <string name="pref_summary_joined"><xliff:g id="first">%1$s</xliff:g> • <xliff:g id="second">%2$s</xliff:g></string>
+    <string name="pref_notifications_off_summary">Desativado para a Aurora Store</string>
+    <string name="pref_language_summary_more"><xliff:g id="languages">%1$s</xliff:g> +<xliff:g id="count">%2$d</xliff:g></string>
+    <string name="pref_accounts_summary_anonymous">Conta anônima</string>
+    <string name="pref_accounts_summary_google">Conta Google</string>
+    <string name="pref_privacy_summary_lock">Bloqueio do app está ativado</string>
+    <string name="pref_privacy_summary_proxy">Proxy está ativado</string>
+    <string name="pref_compatibility_summary_device">Exibido ao Google Play como <xliff:g id="device">%1$s</xliff:g></string>
+    <plurals name="pref_permissions_summary_required">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> permissão necessária faltando</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> permissões necessárias faltando</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> permissões necessárias faltando</item>
+    </plurals>
+    <plurals name="pref_permissions_summary_optional">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> permissão opcional não permitida</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> permissões opcionais não permitidas</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> permissões opcionais não permitidas</item>
+    </plurals>
+    <string name="pref_permissions_summary_all">Todas as permissões permitidas</string>
+    <string name="pref_device_profile_summary">Google Play deicide que apps oferecer com base em seu dispositivo. Escolha outro dispositivo para ver quais apps ele recebe.</string>
+    <string name="app_lock_no_screen_lock_message">Este dispositivo não tem mais um bloqueio de tela, então a Aurora Store não pode confirmar que é você. Configure-o para continuar usando o bloqueio do app ou desative-o.</string>
+    <string name="app_lock_set_screen_lock">Configurar bloqueio do app</string>
+    <string name="app_lock_turn_off">Desativar bloqueio do app</string>
+    <string name="app_lock_timeout_title">Bloquear depois de</string>
+    <string name="app_lock_timeout_immediately">Imediatamente</string>
+    <plurals name="app_lock_timeout_seconds">
+        <item quantity="one">%d segundo em plano de fundo</item>
+        <item quantity="many">%d segundos em plano de fundo</item>
+        <item quantity="other">%d segundos em plano de fundo</item>
+    </plurals>
+    <plurals name="app_lock_timeout_minutes">
+        <item quantity="one">%d minuto em plano de fundo</item>
+        <item quantity="many">%d minutos em plano de fundo</item>
+        <item quantity="other">%d minutos em plano de fundo</item>
+    </plurals>
+    <string name="privacy_reports_title">Relatórios de privacidade</string>
+    <string name="privacy_reports_summary">Mostra os rastreadores encontrados em cada app (do Exodus Privacy) e quão bem os apps funcionam sem serviços Google Play (do Plexus). Enquanto isto está ativado, abrir a página de um app envia o nome do pacote ao servidor da Aurora e ao Plexus.</string>
+    <string name="privacy_reports_off">Relatórios de privacidade estão desativados nas Configurações</string>
+    <string name="confirm_deeplink_developer">Página do desenvolvedor: %1$s</string>
+    <string name="installer_service_disconnected">Serviços Aurora pararam durante a instalação.</string>
+    <string name="installer_service_timeout">Serviços Aurora não respondem. Tente novamente ou mude de instalador.</string>
+    <string name="install_error_title">Não foi possível instalar</string>
+    <string name="pref_install_delete_summary_off">Arquivos baixados são mantidos depois de instalar</string>
+    <string name="pref_reset_all">Redefinir todas as configurações</string>
+    <string name="pref_reset_all_message">Todas as configurações voltam a como eram quando você instalou a Aurora Store, incluindo idioma, simulação do dispositivo, proxy e bloqueio do app. Suas contas, favoritos e apps ocultos permanecem. Aurora Store, então, reinicia.</string>
+    <string name="pref_vending_version_named">Google Play <xliff:g id="version">%1$s</xliff:g></string>
+    <string name="pref_vending_version_default_desc">A versão que seu dispositivo simulado relata. Deixe em Padrão a menos que um app precise de uma versão específica.</string>
+    <string name="pref_network_proxy_off">Desativado</string>
+    <string name="pref_source_filters_desc_fdroid">Apps do F-Droid são ignorados</string>
+    <plurals name="pref_source_filters_desc_fdroid_count">
+        <item quantity="one">Apps do F-Droid e %1$d outro instalador são ignorados</item>
+        <item quantity="many">Apps do F-Droid e %1$d outros instaladores são ignorados</item>
+        <item quantity="other">Apps do F-Droid e %1$d outros instaladores são ignorados</item>
+    </plurals>
+    <string name="source_filters_from_header">Atualizar apps instalados por</string>
+    <string name="source_filters_any">Qualquer fonte</string>
+    <string name="source_filters_any_desc">Exceto os instaladores que você ignorar abaixo</string>
+    <string name="source_filters_aurora_only">Aurora Store apenas</string>
+    <string name="source_filters_aurora_only_desc">Apps instalados por outra loja ou manualmente não são verificados</string>
+    <string name="source_filters_fdroid_desc">Instalados por F-Droid ou assinados com sua chave</string>
+    <string name="source_filters_pick_title">Ignorar um instalador</string>
+    <string name="source_filters_pick_empty">Nenhum outro instalador neste dispositivo</string>
+    <string name="source_filters_pick_manual">Digite o nome de um pacote</string>
+    <string name="source_filters_installers_overridden">Não usado enquanto apenas apps instalados pela Aurora Store são verificados</string>
+    <string name="source_filters_add_invalid">Insira o nome de um pacote, como org.fdroid.fdroid</string>
+    <string name="source_filters_add_duplicate">Este instalador já está na lista</string>
+    <string name="asset_pack_warning_title">Alguns arquivos ficarão faltando</string>
+    <string name="asset_pack_warning_desc">%1$s precisa de pacotes de recursos, arquivos adicionais que apenas a Play Store pode entregar depois que o app for instalado. Aurora Store não pode baixá-los, então o app pedirá pela Google Play ou não funcionará totalmente.</string>
+    <string name="details_not_on_play">Google Play não tem página para este app</string>
+    <string name="details_not_on_play_desc">Pode ter sido removida ou não ser oferecida no país desta conta.</string>
+    <string name="details_not_in_country">Não oferecida no país desta conta</string>
+    <plurals name="details_available_countries">
+        <item quantity="one">Disponível em %1$d país</item>
+        <item quantity="many">Disponível em %1$d países</item>
+        <item quantity="other">Disponível em %1$d países</item>
+    </plurals>
+    <string name="no_version_offered">Google Play não oferece nenhuma versão para este dispositivo. Se todo app disser isso, o Google Play pode não aceitar os detalhes deste dispositivo. Tente outro dispositivo no gerenciador de simulações.</string>
 </resources>

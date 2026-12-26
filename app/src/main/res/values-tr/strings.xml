@@ -200,7 +200,7 @@
     <string name="server_unreachable">Sunucuya ulaşılamıyor</string>
     <string name="failed_generating_session">Oturum oluşturulamadı, hata kodu: <xliff:g id="status_code">%1$d</xliff:g></string>
     <string name="failed_to_fetch_report">Gizlilik raporu alınamadı</string>
-    <string name="access_denied_using_vpn">Erişim reddedildi! VPN veya Tor kullanıyor musunuz\?</string>
+    <string name="access_denied_using_vpn">Erişim reddedildi! VPN veya Tor kullanıyor musunuz?</string>
     <string name="bad_request">İç hata! Lütfen bir süre sonra yeniden deneyin</string>
     <string name="check_connectivity">İnternet bağlantısını denetle</string>
     <string name="failed_to_generate_session">Oturum oluşturulamadı</string>

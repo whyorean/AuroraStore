@@ -40,7 +40,7 @@
     <string name="details_beta_available">Приєднатися до бета-тестування?</string>
     <string name="details_beta_subscribed">Ви – бета-тестувальник</string>
     <string name="details_beta">Бета-тестування</string>
-    <string name="action_whitelist">Білий список</string>
+    <string name="action_whitelist">Показати цей застосунок знову</string>
     <string name="action_update_all">Оновити все</string>
     <string name="action_update">Оновити</string>
     <string name="action_info">Відомості про застосунок</string>
@@ -65,7 +65,7 @@
     <string name="action_close">Закрити</string>
     <string name="action_clear">Очистити</string>
     <string name="action_cancel">Скасувати</string>
-    <string name="action_blacklist_add">Додати до чорного списку</string>
+    <string name="action_blacklist_add">Приховати цей застосунок</string>
     <string name="action_back">Назад</string>
     <string name="account_login_using">Увійти за допомогою</string>
     <string name="account_google">Google</string>
@@ -201,7 +201,7 @@
     <string name="installer_shizuku_unavailable">Shizuku не встановлено або не налаштовано належним чином.</string>
     <string name="pref_install_mode_shizuku">Установлювач Shizuku</string>
     <string name="failed_to_fetch_report">Не вдалось отримати звіт про приватність</string>
-    <string name="access_denied_using_vpn">У доступі відмовлено! Ви використовуєте VPN або Tor\?</string>
+    <string name="access_denied_using_vpn">У доступі відмовлено! Ви використовуєте VPN або Tor?</string>
     <string name="login_rate_limited">Ви обмежені тарифом</string>
     <string name="failed_generating_session">Не вдалося створити сеанс, код помилки: <xliff:g id="status_code">%1$d</xliff:g></string>
     <string name="bad_request">Внутрішня помилка! Повторіть спробу згодом</string>
@@ -269,8 +269,8 @@
     <string name="session_login">Увійдіть у свій обліковий запис Google Play</string>
     <string name="about_aurora_store_summary">Aurora Store дає змогу шукати та завантажувати застосунки з офіційного Google Play Маркету. Ви можете переглядати описи застосунків, знімки екрана, оновлення, коментарі інших користувачів, а також завантажувати APK безпосередньо з Google Play на свій пристрій. Щоби користуватися Aurora Store, увійдіть за допомогою облікового запису Google Play під час першого відкриття та налаштування Aurora Store.\n\nНа відміну від традиційних крамниць застосунків, Aurora Store не володіє, не ліцензує та не розповсюджує застосунки. Усі застосунки, їхні описи, знімки екрана та інший зміст в Aurora Store безпосередньо отримуються, завантажуються та/або показуються з Google Play. Aurora Store працює як двері або браузер, дозволяючи вам увійти до свого облікового запису Google Play та знаходити застосунки з Google Play.\n\nЗауважте, що Aurora Store не має жодного схвалення, спонсорства чи дозволу від Google, Google Play, будь-яких застосунків, завантажених через Aurora Store або будь-яких розробників застосунків; Aurora Store також не має з ними жодного зв’язку, співпраці чи відносин.</string>
     <string name="toast_app_unavailable">Застосунок недоступний для вашого пристрою</string>
-    <string name="action_favourite">Улюблене</string>
-    <string name="details_no_favourites">Улюблені застосунки не знайдено</string>
+    <string name="action_favourite">Улюблені</string>
+    <string name="details_no_favourites">Улюблених застосунків не знайдено</string>
     <string name="toast_fav_import_failed">Не вдалось імпортувати улюблене!</string>
     <string name="toast_fav_export_failed">Не вдалось експортувати улюблене!</string>
     <string name="export_app_summary_success">Набір застосунків успішно експортовано</string>
@@ -593,7 +593,7 @@
     <string name="toast_spoof_device_invalid">Активна підробка пристрою недійсна, повернуто до типової</string>
     <string name="session_rejected">Google Play продовжує відхиляти цей сеанс. Якщо ви використовуєте VPN, спробуйте інший сервер, а потім увійдіть знову.</string>
     <string name="authentication_required_update_check">Для перевірки оновлень потрібен обліковий запис Google Play, який увійшов у систему; анонімні сеанси поки що не можна перевіряти масово.</string>
-    <string name="action_unfavourite">Вилучити з улюбленого</string>
+    <string name="action_unfavourite">Видалити з улюбленого</string>
     <plurals name="installed_selected">
         <item quantity="one">%1$d вибрано</item>
         <item quantity="few">%1$d вибрано</item>
@@ -608,4 +608,55 @@
     <string name="language_remove">Вилучити мову</string>
     <string name="language_search_hint">Пошук мови чи регіону</string>
     <string name="language_no_results">Не знайдено відповідної мови чи регіону</string>
+    <string name="about_group_community">Підтримка та спільнота</string>
+    <string name="about_group_legal">Юридична інформація</string>
+    <string name="about_group_donate">Підтримати проєкт</string>
+    <string name="about_whats_new_summary">Інформація про оновлення для кожної версії</string>
+    <string name="about_report_problem">Повідомити про проблему</string>
+    <string name="about_report_problem_summary">Повідомити розробникам на GitLab</string>
+    <string name="about_copy_address">Скопіювати адресу • <xliff:g id="address">%1$s</xliff:g></string>
+    <string name="about_terms_summary">Умови, з якими ви погоджуєтеся під час користування Google Play</string>
+    <string name="account_anonymous_summary">Спільний обліковий запис • лише безплатні застосунки</string>
+    <string name="account_remove_default_message">%1$s — це ваш типовий обліковий запис. Його видалення призведе до перезапуску Aurora Store та переходу на інший обліковий запис.</string>
+    <string name="account_remove_restart">Видалити та перезапустити</string>
+    <string name="account_add_anonymous_exists">У вас уже є анонімний обліковий запис. Ви можете мати лише один.</string>
+    <string name="account_default_explainer">Aurora Store використовує типовий обліковий запис для перегляду та перевірки наявності оновлень. Щоб встановити застосунок за допомогою іншого облікового запису, скористайтеся меню на сторінці застосунку.</string>
+    <string name="action_reset">Скинути</string>
+    <string name="action_discard">Відхилити</string>
+    <string name="action_done">Готово</string>
+    <string name="action_save">Зберегти</string>
+    <string name="action_turn_off">Вимкнути</string>
+    <string name="action_copy">Копіювати</string>
+    <string name="action_select">Вибрати</string>
+    <string name="action_deselect">Зняти вибір</string>
+    <string name="action_select_all">Вибрати все</string>
+    <string name="action_more_options">Більше параметрів</string>
+    <string name="action_clear_selection">Очистити виділення</string>
+    <string name="favorite_added">%1$s додано до улюблених</string>
+    <string name="favorite_removed">%1$s видалено з улюблених</string>
+    <string name="favorite_state_on">В улюблених</string>
+    <string name="favorite_state_off">Не в улюбленому</string>
+    <string name="action_edit_suggestion">Введіть «%1$s» у поле пошуку</string>
+    <string name="action_install_other_account">Встановити іншим обліковим записом</string>
+    <string name="action_update_other_account">Оновити іншим обліковим записом</string>
+    <string name="account_binding_note">У майбутніх оновленнях цього застосунку також буде використовуватися обраний вами обліковий запис. Щоб скасувати це, оберіть типовий обліковий запис.</string>
+    <string name="action_uninstall_and_install">Видалити та встановити</string>
+    <string name="action_install_anyway">Усе одно встановити</string>
+    <string name="details_downloads"><xliff:g id="count">%1$s</xliff:g>+ завантажень</string>
+    <string name="details_size_description">Розмір завантаження: %1$s</string>
+    <string name="details_data_safety_unavailable">Інформація відсутня</string>
+    <string name="details_data_safety_unavailable_desc">Розробник не вказав, які саме дані цей застосунок збирає або передає.</string>
+    <string name="details_reviews_empty">Немає відгуків</string>
+    <string name="details_reviews_empty_filter">Жоден відгук не відповідає цьому фільтру. Спробуйте інший.</string>
+    <string name="details_reviews_read_all">Прочитати всі відгуки</string>
+    <plurals name="download_cancel_all_title">
+        <item quantity="one">Скасувати %d завантаження?</item>
+        <item quantity="few">Скасувати %d завантаження?</item>
+        <item quantity="many">Скасувати %d завантажень?</item>
+        <item quantity="other">取消 %d 项下载？</item>
+    </plurals>
+    <string name="download_cancel_all_confirm">Завантаження, що вже розпочалися, зупиняються, а решта не запускаються. Ви можете повторити спробу для кожного елемента з цього списку.</string>
+    <string name="download_keep">Продовжити завантаження</string>
+    <string name="download_cleared">%1$s видалено зі списку завантажень</string>
+    <string name="download_group_waiting">Очікування встановлення</string>
 </resources>

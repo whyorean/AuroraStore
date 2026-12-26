@@ -199,7 +199,7 @@
     <string name="failed_to_fetch_report">ਗੋਪਨੀਯਤਾ ਰਿਪੋਰਟ ਪ੍ਰਾਪਤ ਕਰਨ ਵਿੱਚ ਅਸਫਲ</string>
     <string name="login_rate_limited">ਓਹੋ, ਤੁਸੀਂ ਰੇਟ ਸੀਮਤ ਹੋ</string>
     <string name="server_unreachable">ਸਰਵਰ ਪਹੁੰਚਯੋਗ ਨਹੀਂ ਹੈ</string>
-    <string name="access_denied_using_vpn">ਪਹੁੰਚ ਅਸਵੀਕਾਰ ਕੀਤੀ ਗਈ ਹੈ! ਕੀ ਤੁਸੀਂ VPN ਜਾਂ Tor ਵਰਤ ਰਹੇ ਹੋ\?</string>
+    <string name="access_denied_using_vpn">ਪਹੁੰਚ ਅਸਵੀਕਾਰ ਕੀਤੀ ਗਈ ਹੈ! ਕੀ ਤੁਸੀਂ VPN ਜਾਂ Tor ਵਰਤ ਰਹੇ ਹੋ?</string>
     <string name="bad_request">ਅੰਦਰੂਨੀ ਗਲਤੀ! ਕਿਰਪਾ ਕਰਕੇ ਕੁਝ ਸਮੇਂ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ</string>
     <string name="failed_generating_session">ਸੈਸ਼ਨ ਬਣਾਉਣ ਵਿੱਚ ਅਸਫਲ, ਗਲਤੀ ਕੋਡ: <xliff:g id="status_code">%1$d</xliff:g></string>
     <string name="check_connectivity">ਇੰਟਰਨੈੱਟ ਕਨੈਕਟੀਵਿਟੀ ਦੀ ਜਾਂਚ ਕਰੋ</string>

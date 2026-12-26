@@ -198,7 +198,7 @@
         <item quantity="many"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> e altre <xliff:g id="apps_count">%4$d</xliff:g></item>
         <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> e altre <xliff:g id="apps_count">%4$d</xliff:g></item>
     </plurals>
-    <string name="access_denied_using_vpn">Accesso negato! Stai usando VPN o Tor\?</string>
+    <string name="access_denied_using_vpn">Accesso negato! Stai usando VPN o Tor?</string>
     <string name="login_rate_limited">La tua velocità è stata limitata</string>
     <string name="server_unreachable">Server non raggiungibile</string>
     <string name="failed_to_fetch_report">Errore nel recupero del rapporto sulla privacy</string>
