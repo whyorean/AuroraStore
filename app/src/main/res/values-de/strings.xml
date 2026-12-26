@@ -928,4 +928,16 @@
         <item quantity="one">Die %d ausgeblendete App wieder anzeigen?</item>
         <item quantity="other">Die %d ausgeblendeten Apps wieder anzeigen?</item>
     </plurals>
+    <plurals name="hidden_import_added">
+        <item quantity="one">%d App zu deinen ausgeblendeten Apps hinzugefügt</item>
+        <item quantity="other">%d Apps zu deinen ausgeblendeten Apps hinzugefügt</item>
+    </plurals>
+    <string name="hidden_reason_disabled">Auf diesem Gerät deaktiviert</string>
+    <string name="hidden_reason_not_aurora">Nicht von Aurora Store installiert</string>
+    <string name="hidden_reason_fdroid">Über F-Droid installiert</string>
+    <string name="header_hidden_skipped_desc">Aurora Store überprüft diese Apps nicht auf Updates</string>
+    <string name="action_change">Ändern</string>
+    <string name="header_hidden_skipped">Aufgrund deiner Update-Einstellungen übersprungen</string>
+    <string name="free_up_space_unavailable">Die Speichereinstellungen konnten nicht geöffnet werden. Schaffe in den Einstellungen deines Geräts Speicherplatz frei und versuche es dann erneut.</string>
+    <string name="notification_discard_message">Die heruntergeladenen Dateien für %1$s werden gelöscht. Um die App später zu installieren, wird der Aurora Store sie erneut herunterladen.</string>
 </resources>
