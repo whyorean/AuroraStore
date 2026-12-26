@@ -172,12 +172,12 @@
     <string name="onboarding_permission_notifications">Benachrichtigungen</string>
     <string name="onboarding_permission_notifications_desc">Benachrichtigungen zu Installationsstatus senden</string>
     <string name="title_advanced">Erweitert</string>
-    <string name="error">Es ist ein Fehler aufgetreten!</string>
-    <string name="permissions_denied">Erforderliche Berechtigungen wurden verweigert. Bitte erteile diese, um die Aktion fortzusetzen</string>
+    <string name="error">Etwas ist schiefgelaufen</string>
+    <string name="permissions_denied">Berechtigung nicht erteilt</string>
     <string name="download_eta_hrs">noch %1$d h %2$d min %3$d s</string>
     <string name="download_eta_min">noch %1$d min %2$d s</string>
     <string name="download_eta_sec">noch %1$d s</string>
-    <string name="server_maintenance">Server wegen Wartungsarbeiten nicht verfügbar</string>
+    <string name="server_maintenance">Der Server ist wegen Wartungsarbeiten nicht erreichbar. Versuche es später erneut.</string>
     <string name="requesting_new_session">Neue Sitzung wird angefordert</string>
     <string name="toast_import_success">Gerätekonfiguration wurde importiert</string>
     <string name="action_import">Importieren</string>
@@ -197,13 +197,13 @@
     </plurals>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> und <xliff:g id="app_two_name">%2$s</xliff:g></string>
     <string name="access_denied_using_vpn">Der Server hat die Anfrage abgelehnt. Wenn du ein VPN oder Tor verwendest, deaktiviere es oder probiere einen anderen Dispenser aus und versuche es dann erneut.</string>
-    <string name="login_rate_limited">Deine Anfragehäufigkeit ist begrenzt</string>
-    <string name="failed_to_fetch_report">Datenschutzbericht konnte nicht abgerufen werden</string>
-    <string name="bad_request">Interner Fehler! Bitte versuche es nach einiger Zeit erneut</string>
+    <string name="login_rate_limited">Zu viele Versuche. Warte einige Minuten und versuche es dann erneut.</string>
+    <string name="failed_to_fetch_report">Der Datenschutzbericht konnte nicht geladen werden</string>
+    <string name="bad_request">Etwas ist schiefgelaufen. Versuche es in ein paar Minuten erneut.</string>
     <string name="failed_generating_session">Die Anmeldung ist fehlgeschlagen (Fehler <xliff:g id="status_code">%1$d</xliff:g>). Versuche es später erneut.</string>
-    <string name="server_unreachable">Server nicht erreichbar</string>
+    <string name="server_unreachable">Der Server ist nicht erreichbar. Überprüfe deine Verbindung und versuche es dann erneut.</string>
     <string name="check_connectivity">Überprüfe die Internetverbindung</string>
-    <string name="failed_to_generate_session">Sitzung konnte nicht erstellt werden</string>
+    <string name="failed_to_generate_session">Die Anmeldung ist fehlgeschlagen. Bitte überprüfe deine Verbindung und versuche es erneut.</string>
     <string name="app_links_title">App-Links</string>
     <string name="verifying_new_session">Neue Sitzung wird überprüft</string>
     <string name="app_links_desc">Erlaubt Aurora Store, unterstützte Links zu öffnen</string>
@@ -216,9 +216,9 @@
     <string name="onboarding_permission_doze">Im Hintergrund herunterladen</string>
     <string name="onboarding_permission_doze_desc">Aurora Store das Herunterladen und Aktualisieren von Apps im Hintergrund erlauben</string>
     <string name="pref_updates_auto">Automatische Updates</string>
-    <string name="pref_updates_auto_notify">Bei verfügbaren Updates nur benachrichtigen</string>
+    <string name="pref_updates_auto_notify">Nach verfügbaren Updates suchen und benachrichtigen</string>
     <string name="pref_updates_auto_off">Apps nicht automatisch aktualisieren</string>
-    <string name="pref_updates_auto_install">Verfügbare Updates automatisch installieren</string>
+    <string name="pref_updates_auto_install">Nach verfügbaren Updates suchen und automatisch installieren</string>
     <string name="action_request_analysis">Neue Analyse anfordern</string>
     <string name="download_clear_finished">Fertige löschen</string>
     <string name="pref_updates_incompatible">Updates anzeigen, die fehlschlagen könnten</string>
@@ -238,7 +238,7 @@
     <string name="root_installer_subtitle">Shell-basierte Installationsmethode unter Verwendung von Root-Rechten</string>
     <string name="root_installer_desc">Erfordert Root-/Superuser-Rechte, unterstützt alle Android-Versionen.</string>
     <string name="native_installer_subtitle">Intent-basierte Installationsmethode, auf allen Geräten verfügbar</string>
-    <string name="native_installer_desc">Am besten geeignet für Geräte, die unter Android 4.4 laufen</string>
+    <string name="native_installer_desc">Nur verwenden, wenn die Sitzungsinstallation auf diesem Gerät nicht funktioniert</string>
     <string name="services_installer_subtitle">Installationsmethode für Hintergrundinstallationen</string>
     <string name="services_installer_desc">Erfordert die Installation von Aurora Services als privilegierte System-App</string>
     <string name="am_installer_subtitle">Vollwertiger quelloffener Paketmanager</string>
@@ -268,8 +268,8 @@
     <string name="action_favourite">Favorit</string>
     <string name="details_no_favourites">Keine Lieblingsapps gefunden</string>
     <string name="title_favourites_manager">Lieblingsapps</string>
-    <string name="toast_fav_import_failed">Importieren der Favoriten fehlgeschlagen!</string>
-    <string name="toast_fav_export_failed">Exportieren der Favoriten fehlgeschlagen!</string>
+    <string name="toast_fav_import_failed">Die Favoriten konnten nicht aus dieser Datei importiert werden</string>
+    <string name="toast_fav_export_failed">Die Favoriten konnten nicht exportiert werden</string>
     <string name="export_app_summary_fail">Exportieren des App-Bundles fehlgeschlagen</string>
     <string name="pref_network_proxy_url_message">Gib eine http://- oder socks5://-Proxy-URL ein, um den Datenverkehr der App über diesen Proxy zu leiten. Die Anmeldeseite von Google nutzt den Proxy nicht. Aurora Store wird neu gestartet, um die Änderung zu übernehmen.</string>
     <string name="export_app_summary_success">App-Bundle erfolgreich exportiert</string>
@@ -297,9 +297,9 @@
     <string name="checking_updates">Suche nach Updates</string>
     <string name="made_with_love">Hergestellt mit <xliff:g id="heart_emoji">%1$s</xliff:g> in Indien</string>
     <string name="default_spoof">Standard</string>
-    <string name="toast_black_export_failed">Exportieren der Sperrliste fehlgeschlagen!</string>
+    <string name="toast_black_export_failed">Deine Liste ausgeblendeter Apps konnte nicht gespeichert werden</string>
     <string name="toast_black_export_success">Sperrliste exportiert!</string>
-    <string name="toast_black_import_failed">Importieren der Sperrliste fehlgeschlagen!</string>
+    <string name="toast_black_import_failed">Diese Datei konnte nicht importiert werden. Verwende eine aus dem Aurora Store exportierte Liste ausgeblendeter Apps.</string>
     <string name="filter_latest">Neueste</string>
     <string name="status_verifying">Wird überprüft</string>
     <string name="action_unarchive">Entpacken</string>
@@ -371,7 +371,7 @@
     <string name="action_view_on_play">Im Play Store ansehen</string>
     <string name="header_blacklist_selected">Von dir ausgeblendet</string>
     <string name="header_blacklist_others">Andere</string>
-    <string name="microg_removed_auth_warning">microG ist nicht mehr installiert. Führe die Installation erneut aus, damit alles reibungslos funktioniert.</string>
+    <string name="microg_removed_auth_warning">microG wurde entfernt, daher hat Aurora Store dich abgemeldet. Melde dich erneut an.</string>
     <string name="pref_source_filters_title">Apps aus anderen Quellen filtern</string>
     <string name="pref_source_filters_desc_all">Alle Apps überspringen, die nicht von Aurora Store installiert wurden</string>
     <string name="pref_source_filters_desc_none">Keine Installationsmethode ausgeschlossen</string>
@@ -473,7 +473,7 @@
         <item quantity="other">%1$d Apps werden installiert</item>
     </plurals>
     <string name="toast_fav_install_none">Keine Installation erforderlich</string>
-    <string name="toast_fav_install_failed">App-Details konnten nicht abgerufen werden</string>
+    <string name="toast_fav_install_failed">Deine Favoriten konnten nicht überprüft werden. Versuche es erneut.</string>
     <plurals name="favourites_count">
         <item quantity="one">%1$d Favorit</item>
         <item quantity="other">%1$d Favoriten</item>
@@ -563,7 +563,7 @@
     <string name="google_login_timeout">Google hat nicht rechtzeitig geantwortet. Bitte melde dich erneut an.</string>
     <string name="toast_spoof_import_invalid">Ungültige Gerätekonfiguration, fehlende oder fehlerhafte Felder</string>
     <string name="toast_spoof_device_invalid">Die aktive Gerätevortäuschung ist ungültig und wurde auf Standard zurückgesetzt</string>
-    <string name="session_rejected">Google Play lehnt diese Sitzung immer wieder ab. Wenn du ein VPN verwendest, wähle einen anderen Server aus und melde dich dann erneut an.</string>
+    <string name="session_rejected">Google Play lehnt diese Anmeldung immer wieder ab. Wenn du ein VPN nutzt, versuche es mit einem anderen Server und melde dich dann erneut an.</string>
     <string name="authentication_required_update_check">Um nach Updates zu suchen, muss ein Google-Play-Konto angemeldet sein; anonyme Sitzungen können derzeit noch keine Sammelabfrage durchführen.</string>
     <string name="action_unfavourite">Aus Favoriten entfernen</string>
     <plurals name="installed_selected">
@@ -848,7 +848,7 @@
     <string name="permission_unknown_desc">Auf diesem Gerät ist keine App installiert, die diese Berechtigung festlegt, daher hat Android keine Beschreibung dafür. Apps legen oft ihre eigenen Berechtigungen fest.</string>
     <string name="webview_unavailable">Für die Anmeldung mit Google ist Android System WebView erforderlich, über das dieses Gerät nicht verfügt</string>
     <string name="google_login_signing_in">Wird angemeldet …</string>
-    <string name="google_login_load_failed">Die Anmeldeseite von Google konnte nicht geladen werden. Überprüfe deine Verbindung und versuche es erneut.</string>
+    <string name="google_login_load_failed">Die Anmeldeseite von Google konnte nicht geladen werden. Überprüfe deine Verbindung und versuche es dann erneut.</string>
     <string name="toast_spoof_imported"><xliff:g id="device">%1$s</xliff:g> importiert</string>
     <string name="ignored_all_snackbar">Updates für <xliff:g id="app_name">%1$s</xliff:g> ignoriert</string>
     <string name="ignored_version_snackbar">Version <xliff:g id="version_name">%2$s</xliff:g> von <xliff:g id="app_name">%1$s</xliff:g> übersprungen</string>
@@ -873,4 +873,53 @@
     <string name="spoof_menu_import">Eine Gerätekonfiguration importieren</string>
     <string name="spoof_menu_export">Deine tatsächliche Gerätekonfiguration exportieren</string>
     <string name="updates_more_options">Weitere Optionen für %1$s</string>
+    <string name="updates_checked_just_now">Soeben überprüft</string>
+    <string name="updates_not_checked">Noch nicht überprüft</string>
+    <string name="updates_notice_failed_title">Es konnten keine Updates gefunden werden</string>
+    <string name="updates_notice_failed_desc">Überprüfe deine Verbindung und versuche es dann erneut.</string>
+    <string name="updates_notice_account_title">Die Suche nach Updates erfordert ein Google-Konto</string>
+    <string name="updates_notice_account_desc">Melde dich bei Google an, um nach Updates zu suchen.</string>
+    <string name="updates_notice_off_title">Automatische Suche nach Updates ist deaktiviert</string>
+    <string name="updates_notice_off_desc">Aurora Store sucht nur dann nach Updates, wenn du dies anforderst.</string>
+    <string name="splash_other_account">Ein anderes Konto verwenden</string>
+    <string name="splash_google_desc">Dein eigenes Google-Konto: gekaufte Apps, Rezensionen und Beta-Programme. Der Aurora Store speichert dein Passwort niemals.</string>
+    <string name="splash_anonymous_desc">Kein Konto erforderlich. Mit einem gemeinsamen Konto erhältst du kostenlose Apps; du kannst keine Apps kaufen, Rezensionen schreiben oder an Beta-Programmen teilnehmen.</string>
+    <string name="update_sheet_stop_header">Möchtest du dieses Update nicht?</string>
+    <string name="action_ignore_version_desc">Die nächste Version wird dir angeboten, sobald sie erscheint</string>
+    <string name="action_ignore_all_desc">Es bleibt in Updates unter Ignoriert gespeichert, ohne Update-Aufforderungen</string>
+    <string name="action_hide_desc">Sie wird aus Updates und Meine Apps &amp; Spiele entfernt. Du findest sie wieder unter Mehr → Ausgeblendete Apps.</string>
+    <string name="error_connection">Keine Verbindung möglich</string>
+    <string name="error_connection_desc">Überprüfe deine Internetverbindung und versuche es erneut.</string>
+    <string name="paging_load_more_failed">Konnte nicht mehr laden</string>
+    <string name="permission_blocked_title">In den Einstellungen zulassen</string>
+    <string name="permission_blocked_desc">Android wird diese Berechtigung nicht erneut anfordern. Du kannst sie weiterhin in den Einstellungen des Aurora Store erteilen.</string>
+    <string name="search_empty_hint">Nach App-Name, Entwickler oder Paketname suchen</string>
+    <string name="search_recent_title">Letzte Suchanfragen</string>
+    <string name="pref_updates_auto_off_desc">Aurora Store führt keine automatische Aktualisierung durch. Du kannst dennoch unter Updates nachsehen.</string>
+    <string name="pref_updates_auto_install_desc">Installiert Updates im Hintergrund, sofern Android dies zulässt, und benachrichtigt dich über notwendige Bestätigungen. Android fordert dich möglicherweise auf, das Ausführen von Aurora Store im Hintergrund zuzulassen.</string>
+    <string name="pref_updates_auto_notify_desc">Sucht im Hintergrund nach Updates und benachrichtigt dich, sobald diese verfügbar sind. Android fordert dich möglicherweise auf, Benachrichtigungen zuzulassen.</string>
+    <string name="offline_banner_title">Du bist offline</string>
+    <string name="offline_banner_desc">Downloads, Favoriten und Einstellungen funktionieren weiterhin</string>
+    <string name="action_network_settings">Netzwerkeinstellungen</string>
+    <string name="action_dismiss">Ausblenden</string>
+    <string name="microg_finish_hint">Sobald microG installiert ist, kannst du den Vorgang abschließen. Um microG zu überspringen, deaktiviere das Kontrollkästchen oben.</string>
+    <string name="microg_installer_prerequisite_title">microG die Installation von Apps erlauben</string>
+    <string name="microg_installer_prerequisite_desc">Bevor du microG auswählst, musst du der App die Installation von Apps erlauben:\n\nPlay Store services → ⋮ → App Installer Settings → Allow App Installation</string>
+    <string name="microg_installer_open_settings">microG-Einstellungen öffnen</string>
+    <string name="microg_settings_unavailable">Die microG-Einstellungen konnten nicht geöffnet werden. Öffne microG stattdessen über deine App-Liste.</string>
+    <string name="microg_installer_use">microG verwenden</string>
+    <string name="microg_install_anyway">App trotzdem installieren</string>
+    <string name="microg_install_anyway_warning">Ohne microG funktioniert diese App möglicherweise nicht oder fordert immer wieder die Google-Play-Dienste an.</string>
+    <string name="manual_download_version_label">Versionscode</string>
+    <string name="manual_download_advanced_desc">Installation anhand Versionscode</string>
+    <string name="manual_download_versions_failed">Versionen konnten nicht geladen werden</string>
+    <string name="manual_download_confirm_title">Diese Version installieren?</string>
+    <string name="manual_download_confirm_text">%1$s\n\nLädt sie von Google Play herunter und installiert sie.</string>
+    <string name="manual_download_confirm_downgrade">%1$s\n\nDiese ist älter als die installierte Version (%2$s). Android kann sie nicht über eine neuere Version installieren, daher wird die App zunächst deinstalliert und ihre Daten werden gelöscht.</string>
+    <string name="manual_download_confirm_keep_data">%1$s\n\nDiese ist älter als die installierte Version (%2$s). Sie wird über die vorhandene installiert, wobei die Daten der App erhalten bleiben.</string>
+    <string name="manual_download_older_than_kept">%1$s\n\nDiese kann nicht installiert werden. Auch nach der Deinstallation der App bliebe die Version %2$s erhalten, da sie bereits auf dem Gerät vorinstalliert war oder in einem anderen Profil installiert ist.</string>
+    <string name="manual_download_older">Älter als die installierte Version (%1$s)</string>
+    <string name="pref_clear_device_owner_confirm">Aurora Store als Gerätebesitzer entfernen?</string>
+    <string name="pref_clear_device_owner_done">Aurora Store ist nicht mehr der Gerätebesitzer</string>
+    <string name="fav_import_none">In dieser Datei gibt es keine neuen Favoriten</string>
 </resources>
