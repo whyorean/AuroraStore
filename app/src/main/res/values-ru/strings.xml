@@ -852,4 +852,118 @@
     <string name="notification_channel_alerts_desc">Сообщает об ошибках загрузки и установки, а также о действиях, требующих вашего участия, например о повторном входе в аккаунт</string>
     <string name="install_permission_needed">Сначала разрешите Aurora Store установку приложений</string>
     <string name="toast_no_settings_page">На этом устройстве отсутствует этот раздел настроек</string>
+    <string name="toast_review_delete_failed">Не удалось удалить ваш отзыв</string>
+    <string name="language_use_system">Использовать язык системы</string>
+    <string name="language_use_system_desc">Как на устройстве: <xliff:g id="language">%1$s</xliff:g></string>
+    <string name="permission_group_unknown">Не задан на этом устройстве</string>
+    <string name="permission_group_sensitive">Требуется ваше подтверждение</string>
+    <string name="permission_sensitive_title">Конфиденциально: %1$s</string>
+    <plurals name="permission_sensitive_count">
+        <item quantity="one">%1$d из %2$d разрешений требует вашего подтверждения, прежде чем приложение сможет его использовать.</item>
+        <item quantity="few">%1$d из %2$d разрешений требуют вашего подтверждения, прежде чем приложение сможет их использовать.</item>
+        <item quantity="many">%1$d из %2$d разрешений требуют вашего подтверждения, прежде чем приложение сможет их использовать.</item>
+        <item quantity="other">%1$d de %2$d permissões requerem sua aprovação antes que o app possa usar.</item>
+    </plurals>
+    <string name="permission_sensitive_none">Нет конфиденциальных разрешений</string>
+    <string name="permission_sensitive_none_desc">Android не будет запрашивать подтверждение ни для одного из них во время работы приложения.</string>
+    <string name="permission_unknown_desc">Ни одно из установленных на этом устройстве приложений не определяет это разрешение, поэтому у Android нет для него описания. Приложения часто определяют собственные разрешения.</string>
+    <string name="webview_unavailable">Для входа через Google требуется компонент Android System WebView, который отсутствует на этом устройстве</string>
+    <string name="google_login_signing_in">Выполняется вход…</string>
+    <string name="google_login_load_failed">Не удалось загрузить страницу входа в аккаунт Google. Проверьте подключение к интернету и повторите попытку.</string>
+    <string name="toast_spoof_imported">Импортировано устройство: <xliff:g id="device">%1$s</xliff:g></string>
+    <string name="spoof_menu_import">Импортировать конфигурацию устройства</string>
+    <string name="spoof_menu_export">Экспортировать реальную конфигурацию устройства</string>
+    <string name="updates_more_options">Дополнительные действия для %1$s</string>
+    <string name="updates_last_checked">Последняя проверка: <xliff:g id="time" example="3 hours ago">%1$s</xliff:g></string>
+    <string name="updates_checked_just_now">Последняя проверка: только что</string>
+    <string name="updates_not_checked">Еще не выполнялась</string>
+    <string name="updates_notice_failed_title">Не удалось проверить наличие обновлений</string>
+    <string name="updates_notice_failed_desc">Проверьте подключение к интернету и повторите попытку.</string>
+    <string name="updates_notice_account_title">Для проверки обновлений требуется аккаунт Google</string>
+    <string name="updates_notice_account_desc">Войдите в аккаунт Google, чтобы проверять обновления.</string>
+    <string name="updates_notice_off_title">Автоматическая проверка обновлений отключена</string>
+    <string name="updates_notice_off_desc">Aurora Store проверяет обновления только по вашему запросу.</string>
+    <string name="splash_other_account">Использовать другой аккаунт</string>
+    <string name="splash_google_desc">Ваш собственный аккаунт Google: купленные приложения, отзывы и бета-программы. Aurora Store никогда не сохраняет ваш пароль.</string>
+    <string name="splash_anonymous_desc">Аккаунт не требуется. Общий аккаунт дает доступ к бесплатным приложениям; вы не сможете покупать приложения, оставлять отзывы и участвовать в бета-программах.</string>
+    <string name="update_sheet_stop_header">Не хотите устанавливать это обновление?</string>
+    <string name="action_ignore_version_desc">Вам будет предложена следующая версия, когда она выйдет</string>
+    <string name="action_ignore_all_desc">Оно останется в разделе Обновления»в списке Игнорируемые без напоминаний об обновлении</string>
+    <string name="action_hide_desc">Скрывает его из разделов Обновления и Мои приложения и игры. Найти его снова можно в меню Еще → Скрытые приложения.</string>
+    <string name="ignored_version_snackbar">Версия <xliff:g id="version_name">%2$s</xliff:g> приложения <xliff:g id="app_name">%1$s</xliff:g> пропущена</string>
+    <string name="ignored_all_snackbar">Обновления для приложения <xliff:g id="app_name">%1$s</xliff:g> игнорируются</string>
+    <string name="error_connection">Не удалось подключиться</string>
+    <string name="error_connection_desc">Проверьте подключение к интернету и повторите попытку.</string>
+    <string name="paging_load_more_failed">Не удалось загрузить больше</string>
+    <string name="permission_blocked_title">Разрешить в настройках</string>
+    <string name="permission_blocked_desc">Android больше не будет запрашивать это разрешение. Вы все еще можете предоставить его в настройках Aurora Store.</string>
+    <string name="search_empty_hint">Поиск по названию, разработчику или имени пакета</string>
+    <string name="search_for">Искать “<xliff:g id="query">%1$s</xliff:g>”</string>
+    <string name="search_recent_title">Недавние запросы</string>
+    <string name="search_filter_min_rating"><xliff:g id="rating">%1$s</xliff:g>+ ★</string>
+    <string name="search_filter_clear">Сбросить фильтр <xliff:g id="filter">%1$s</xliff:g></string>
+    <string name="search_clear_filters">Сбросить фильтры</string>
+    <plurals name="search_filtered_empty">
+        <item quantity="one">Нет результатов с этими фильтрами. Скрыт <xliff:g id="count">%1$d</xliff:g> результат.</item>
+        <item quantity="few">Нет результатов с этими фильтрами. Скрыто <xliff:g id="count">%1$d</xliff:g> результата.</item>
+        <item quantity="many">Нет результатов с этими фильтрами. Скрыто <xliff:g id="count">%1$d</xliff:g> результатов.</item>
+        <item quantity="other">Keine Ergebnisse mit diesen Filtern. <xliff:g id="count">%1$d</xliff:g> Ergebnisse werden ausgeblendet.</item>
+    </plurals>
+    <string name="pref_updates_auto_off_desc">Aurora Store не проверяет обновления самостоятельно. Вы по-прежнему можете проверять их на вкладке Обновления.</string>
+    <string name="pref_updates_auto_notify_desc">Проверяет обновления в фоновом режиме и сообщает, когда они готовы. Android может запросить разрешение на отправку уведомлений.</string>
+    <string name="pref_updates_auto_install_desc">Устанавливает обновления в фоновом режиме там, где это разрешает Android, и сообщает о тех, которые требуют вашего подтверждения. Android может попросить разрешить Aurora Store работу в фоновом режиме.</string>
+    <string name="offline_banner_title">Нет подключения к интернету</string>
+    <string name="offline_banner_desc">Загрузки, избранное и настройки по-прежнему работают</string>
+    <string name="action_network_settings">Настройки сети</string>
+    <string name="action_dismiss">Скрыть</string>
+    <string name="pref_ui_black_theme">Чисто черный</string>
+    <string name="pref_ui_black_theme_desc">Черный фон при темной теме. Экономит заряд на экранах OLED.</string>
+    <string name="pref_ui_black_theme_light">Применяется только к темной теме</string>
+    <string name="no_categories_available">Нет доступных категорий</string>
+    <string name="search_no_results_desc">Проверьте правильность написания, сократите запрос или используйте другие слова.</string>
+    <string name="action_see_all">Показать все</string>
+    <string name="microg_finish_hint">Вы сможете завершить настройку после установки microG. Чтобы пропустить установку microG, снимите флажок выше.</string>
+    <string name="microg_installer_prerequisite_title">Разрешить microG устанавливать приложения</string>
+    <string name="microg_installer_prerequisite_desc">Перед выбором microG разрешите ему установку приложений:\n\nСлужбы Play Маркета (Play Store services) → ⋮ → Настройки установщика приложений (App Installer Settings) → Разрешить установку приложений (Allow App Installation)</string>
+    <string name="microg_installer_open_settings">Открыть настройки microG</string>
+    <string name="microg_settings_unavailable">Не удалось открыть настройки microG. Вместо этого откройте microG из списка приложений.</string>
+    <string name="microg_installer_use">Использовать microG</string>
+    <string name="microg_install_anyway">Все равно установить</string>
+    <string name="microg_install_anyway_warning">Без microG это приложение может не работать или будет постоянно запрашивать сервисы Google Play.</string>
+    <string name="manual_download_version_label">Код версии</string>
+    <string name="manual_download_advanced_desc">Установить по коду версии</string>
+    <string name="manual_download_versions_failed">Не удалось загрузить версии</string>
+    <string name="manual_download_confirm_title">Установить эту версию?</string>
+    <string name="manual_download_confirm_text">%1$s\n\nЗагрузит ее из Google Play и установит.</string>
+    <string name="manual_download_confirm_downgrade">%1$s\n\nЭта версия старше установленной (%2$s). Android не может установить ее поверх более новой версии, поэтому сначала приложение будет удалено вместе со всеми его данными.</string>
+    <string name="manual_download_confirm_keep_data">%1$s\n\nЭта версия старше установленной (%2$s). Она будет установлена поверх нее с сохранением данных приложения.</string>
+    <string name="manual_download_older_than_kept">%1$s\n\nЭту версию невозможно установить. Даже после удаления приложения на устройстве останется версия %2$s, так как она была предустановлена или используется в другом профиле.</string>
+    <string name="manual_download_older">Старее установленной версии (%1$s)</string>
+    <string name="pref_clear_device_owner_confirm">Отключить права владельца устройства для Aurora Store?</string>
+    <string name="pref_clear_device_owner_done">Aurora Store больше не является владельцем устройства</string>
+    <string name="notification_discard_title">Отменить загрузку?</string>
+    <string name="notification_discard_message">Загруженные файлы для приложения %1$s будут удалены. Чтобы установить его позже, Aurora Store загрузит их заново.</string>
+    <string name="toast_blacklist_unreadable">Не удалось прочитать список скрытых приложений, поэтому ничего не изменилось</string>
+    <string name="hidden_apps_desc">Скрытые вами приложения не отображаются в разделах Обновления и Мои приложения и игры.</string>
+    <string name="hidden_import_none">Все приложения из этого файла уже были скрыты</string>
+    <string name="hidden_apps_none">Нет скрытых приложений</string>
+    <plurals name="fav_imported">
+        <item quantity="one">В избранное добавлено %d приложение</item>
+        <item quantity="few">В избранное добавлено %d приложения</item>
+        <item quantity="many">В избранное добавлено %d приложений</item>
+        <item quantity="other">Added %d favorites</item>
+    </plurals>
+    <string name="fav_import_none">В этом файле нет новых избранных приложений</string>
+    <plurals name="fav_exported">
+        <item quantity="one">Экспортировано %d избранное приложение</item>
+        <item quantity="few">Экспортировано %d избранных приложения</item>
+        <item quantity="many">Экспортировано %d избранных приложений</item>
+        <item quantity="other">Exported %d favorites</item>
+    </plurals>
+    <plurals name="blacklist_confirm_select_all">
+        <item quantity="one">Скрыть %d указанное приложение? Оно не будет отображаться в разделах Обновления и Мои приложения и игры.</item>
+        <item quantity="few">Скрыть %d указанных приложения? Оно не будет отображаться в разделах Обновления и Мои приложения и игры.</item>
+        <item quantity="many">Скрыть %d указанных приложения? Оно не будет отображаться в разделах Обновления и Мои приложения и игры.</item>
+        <item quantity="other">Hide the %d apps listed? They will be left out of Updates and My apps &amp; games.</item>
+    </plurals>
 </resources>
