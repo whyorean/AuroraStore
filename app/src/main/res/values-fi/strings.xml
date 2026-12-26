@@ -565,4 +565,8 @@
     <string name="authentication_required_update_check">Päivitysten tarkistaminen edellyttää kirjautumista Google Play -tiliin; nimettömissä istunnoissa ei vielä voi tarkistaa päivityksiä kerralla.</string>
     <string name="app_links_owned_desc">Android ei salli Aurora Storen avata linkkejä, jotka %1$s on vahvistanut. Poista ensin käytöstä ”Avaa tuetut linkit” -asetus ja myönnä sitten tämä oikeus Aurora Storelle.</string>
     <string name="about_group_community">Tuki ja yhteisö</string>
+    <string name="about_report_problem">Ilmoita ongelmasta</string>
+    <string name="about_report_problem_summary">Kerro kehittäjille Gitlabissa</string>
+    <string name="about_group_donate">Tue projektia</string>
+    <string name="about_copy_address">Kopioi osoite • <xliff:g id="address">%1$s</xliff:g></string>
 </resources>
