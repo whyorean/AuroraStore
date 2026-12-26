@@ -781,4 +781,75 @@
     <string name="asset_pack_warning_title">Некоторые файлы будут отсутствовать</string>
     <string name="asset_pack_warning_desc">Приложению %1$s нужны пакеты ресурсов - дополнительные файлы, которые может загрузить только Play Маркет после установки. Aurora Store не умеет их скачивать, поэтому приложение запросит Google Play или будет работать не полностью.</string>
     <string name="details_not_on_play">В Google Play нет страницы этого приложения</string>
+    <string name="details_not_on_play_desc">Возможно, оно было удалено или недоступно в стране этого аккаунта.</string>
+    <string name="details_not_in_country">Недоступно в стране этого аккаунта</string>
+    <plurals name="details_available_countries">
+        <item quantity="one">Доступно в %1$d стране</item>
+        <item quantity="few">Доступно в %1$d странах</item>
+        <item quantity="many">Доступно в %1$d странах</item>
+        <item quantity="other">Disponível em %1$d países</item>
+    </plurals>
+    <string name="no_version_offered">В Google Play нет версии для этого устройства. Если это сообщение появляется для каждого приложения, возможно, Google Play не принимает данные этого устройства. Попробуйте выбрать другое устройство в менеджере подмены (Spoof manager).</string>
+    <plurals name="updates_skipped_new_trackers">
+        <item quantity="one">Пропущено %1$d обновление, добавляющее трекеры</item>
+        <item quantity="few">Пропущено %1$d обновления, добавляющих трекеры</item>
+        <item quantity="many">Пропущено %1$d обновлений, добавляющих трекеры</item>
+        <item quantity="other">Skipped %1$d updates that add trackers</item>
+    </plurals>
+    <string name="updates_total_size">Осталось загрузить около <xliff:g id="size">%1$s</xliff:g></string>
+    <string name="updates_new_permissions_badge">Новые разрешения</string>
+    <string name="updates_metered_title">Обновить через лимитное подключение?</string>
+    <plurals name="updates_metered_message">
+        <item quantity="one">Вы используете лимитное подключение, например мобильный интернет. При обновлении %1$d приложения будет загружено около %2$s.</item>
+        <item quantity="few">Вы используете лимитное подключение, например мобильный интернет. При обновлении %1$d приложений будет загружено около %2$s.</item>
+        <item quantity="many">Вы используете лимитное подключение, например мобильный интернет. При обновлении %1$d приложений будет загружено около %2$s.</item>
+        <item quantity="other">You\'re on a metered connection, such as mobile data. Updating %1$d apps downloads about %2$s.</item>
+    </plurals>
+    <plurals name="updates_trackers_title">
+        <item quantity="one">%1$d обновление добавляет трекеры</item>
+        <item quantity="few">%1$d обновления добавляют трекеры</item>
+        <item quantity="many">%1$d обновлений добавляют трекеры</item>
+        <item quantity="other">%1$d updates add trackers</item>
+    </plurals>
+    <string name="updates_trackers_desc">По данным Exodus Privacy, в этих обновлениях есть трекеры, которых нет в установленных версиях:</string>
+    <plurals name="updates_trackers_row">
+        <item quantity="one">%1$s: %2$d новый трекер</item>
+        <item quantity="few">%1$s: %2$d новых трекера</item>
+        <item quantity="many">%1$s: %2$d новых трекеров</item>
+        <item quantity="other">%1$s: %2$d new trackers</item>
+    </plurals>
+    <string name="action_skip_these">Пропустить их</string>
+    <plurals name="updates_skipped_refused">
+        <item quantity="one">Пропущено %1$d обновление, которое Google Play уже отклонил</item>
+        <item quantity="few">Пропущено %1$d обновления, которые Google Play уже отклонил</item>
+        <item quantity="many">Пропущено %1$d обновлений, которые Google Play уже отклонил</item>
+        <item quantity="other">Skipped %1$d updates that Google Play already refused</item>
+    </plurals>
+    <string name="update_refused">Google Play отклонил эту версию: %1$s. При нажатии \"Обновить все\" она будет пропущена.</string>
+    <string name="update_refused_not_available">недоступно для этого аккаунта</string>
+    <string name="update_refused_country">недоступно в стране этого аккаунта</string>
+    <string name="update_refused_incompatible">несовместимо с этим устройством</string>
+    <string name="update_refused_removed">удалено из Google Play</string>
+    <string name="update_refused_needs_account">требуется вход в аккаунт Google</string>
+    <string name="app_marker_update">Доступно обновление</string>
+    <plurals name="install_favourites_title">
+        <item quantity="one">Установить %d приложение?</item>
+        <item quantity="few">Установить %d приложения?</item>
+        <item quantity="many">Установить %d приложений?</item>
+        <item quantity="other">Install %d apps?</item>
+    </plurals>
+    <plurals name="install_favourites_needed">
+        <item quantity="one">%1$d из %2$d ваших избранных приложений еще не установлено.</item>
+        <item quantity="few">%1$d из %2$d ваших избранных приложений еще не установлены.</item>
+        <item quantity="many">%1$d из %2$d ваших избранных приложений еще не установлено.</item>
+        <item quantity="other">%1$d of your %2$d favorites aren\'t installed yet.</item>
+    </plurals>
+    <string name="install_favourites_size">Будет загружено %1$s.</string>
+    <string name="notification_channel_downloads_desc">Показывает ход загрузки приложений</string>
+    <string name="notification_channel_install_desc">Сообщает об установке или обновлении приложения</string>
+    <string name="notification_channel_updates_desc">Сообщает о готовности обновлений</string>
+    <string name="notification_channel_export_desc">Показывает ход и результат экспорта приложения</string>
+    <string name="notification_channel_alerts_desc">Сообщает об ошибках загрузки и установки, а также о действиях, требующих вашего участия, например о повторном входе в аккаунт</string>
+    <string name="install_permission_needed">Сначала разрешите Aurora Store установку приложений</string>
+    <string name="toast_no_settings_page">На этом устройстве отсутствует этот раздел настроек</string>
 </resources>
