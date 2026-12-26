@@ -572,4 +572,9 @@
     <string name="details_more_released_on">发布于</string>
     <string name="action_copy">复制</string>
     <string name="action_select_all">全选</string>
+    <string name="about_group_community">支持和社区</string>
+    <string name="about_group_legal">法律事项</string>
+    <string name="about_group_donate">支持本项目</string>
+    <string name="about_whats_new_summary">每个版本的发行记录</string>
+    <string name="about_report_problem">报告问题</string>
 </resources>
