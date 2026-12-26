@@ -16,8 +16,8 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 /**
- * Self-update feed entry returned by `release_feed.json` (vanilla release) and
- * `nightly_feed.json` (nightly), both served from the Aurora OSS server.
+ * Self-update feed entry served from the Aurora OSS server; [BuildType.selfUpdateFeedUrl]
+ * picks the feed for the running build type and flavor.
  *
  * The producer encodes numeric fields as JSON strings, so the raw fields below stay
  * `String` and we expose typed `Long` accessors that tolerate blank values. Decoding
