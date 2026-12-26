@@ -5,7 +5,7 @@
     <string name="details_no_ads">Bez reklam</string>
     <string name="details_more_about_app">Więcej o aplikacji</string>
     <string name="details_gsf_dependent">Wymaga GSF</string>
-    <string name="details_free">Darmowa</string>
+    <string name="details_free">Bezpłatna</string>
     <string name="details_dev_website">Strona internetowa</string>
     <string name="details_dev_profile">Profil dewelopera</string>
     <string name="details_dev_email">E-mail</string>
@@ -234,7 +234,7 @@
     <string name="source_code_subtitle">Dowiedz się, co jest w środku</string>
     <string name="privacy_policy_title">Polityka prywatności</string>
     <string name="privacy_policy_subtitle">Dowiedz się, jak Aurora Store wykorzystuje Twoje dane</string>
-    <string name="manual_download_hint">Wprowadź kod wersji, którą chcesz pobrać</string>
+    <string name="manual_download_hint">Wpisz kod wersji, którą chcesz pobrać</string>
     <string name="native_installer_desc">Najlepszy dla urządzeń z Androidem starszym niż 4.4</string>
     <string name="am_installer_subtitle">Pełnowartościowy, otwartoźródłowy menedżer pakietów</string>
     <string name="services_installer_subtitle">Instalator do instalacji w tle</string>
@@ -259,7 +259,7 @@
     <string name="remove_dispenser_summary">Czy chcesz usunąć dostawcę \"<xliff:g id="url">%1$s</xliff:g>\"?</string>
     <string name="remove">Usuń</string>
     <string name="about_wiki_title">Wiki</string>
-    <string name="about_wiki_summary">Znajdź odpowiedzi na często zadawane pytania (FAQ), kroki rozwiązywania problemów i nie tylko</string>
+    <string name="about_wiki_summary">Znajdź odpowiedzi na często zadawane pytania, kroki rozwiązywania problemów i nie tylko</string>
     <string name="pref_dispenser_summary">Wyświetl i zarządzaj dostawcami tokenów do anonimowego logowania</string>
     <string name="no_dispensers_available">Brak dostępnych dostawców</string>
     <string name="remove_dispenser_title">Usunąć dostawcę?</string>
@@ -270,7 +270,7 @@
     <string name="toast_app_unavailable">Aplikacja nie jest dostępna dla Twojego urządzenia</string>
     <string name="action_favourite">Ulubione</string>
     <string name="details_no_favourites">Nie znaleziono ulubionych aplikacji</string>
-    <string name="toast_fav_export_failed">Nie udało się wyeksportować ulubionych!</string>
+    <string name="toast_fav_export_failed">Nie udało się wyeksportować ulubionych</string>
     <string name="title_favourites_manager">Ulubione aplikacje</string>
     <string name="toast_fav_import_failed">Nie udało się zaimportować ulubionych!</string>
     <string name="pref_network_proxy_url_message">Wprowadź adres URL serwera proxy, aby przekazać wszystkie dane przez serwer proxy.</string>
@@ -285,7 +285,7 @@
     <string name="details_data_safety_subtitle">Praktyki dotyczące prywatności i bezpieczeństwa danych zadeklarowane przez dewelopera</string>
     <string name="force_restart_title">Uruchom ponownie Aurora Store</string>
     <string name="force_restart_summary">Aby zastosować nowe ustawienia, należy uruchomić ponownie Aurora Store</string>
-    <string name="export_app_summary">Poczekaj, eksportuję plik</string>
+    <string name="export_app_summary">Poczekaj, eksportuję Twój plik</string>
     <string name="export_app_title">Eksport pliku</string>
     <string name="notification_channel_export">Powiadomienie o eksporcie aplikacji</string>
     <string name="notification_channel_install">Powiadomienie o instalacji</string>
@@ -332,8 +332,8 @@
     <string name="pref_network_microg_login_desc">Uwierzytelnij się za pomocą microG podczas logowania do kont Google, aby uprościć proces logowania</string>
     <string name="app_info_downloads">Pobrane</string>
     <plurals name="permissions_requested">
-        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> uprawnień</item>
-        <item quantity="few"><xliff:g id="number_of_permissions">%1$d</xliff:g> uprawnień</item>
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> uprawnienie</item>
+        <item quantity="few"><xliff:g id="number_of_permissions">%1$d</xliff:g> uprawnienia</item>
         <item quantity="many"><xliff:g id="number_of_permissions">%1$d</xliff:g> uprawnień</item>
         <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> uprawnień</item>
     </plurals>
@@ -351,9 +351,9 @@
     <string name="details_more_target_api">Docelowy poziom interfejsu</string>
     <string name="details_more_info">Więcej informacji</string>
     <plurals name="exodus_report_trackers">
-        <item quantity="one"><xliff:g id="number_of_trackers">%1$d</xliff:g> znane moduły śledzące w <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="one"><xliff:g id="number_of_trackers">%1$d</xliff:g> znany moduł śledzący w <xliff:g id="app_version_name">%2$s</xliff:g></item>
         <item quantity="few"><xliff:g id="number_of_trackers">%1$d</xliff:g> znane moduły śledzące w <xliff:g id="app_version_name">%2$s</xliff:g></item>
-        <item quantity="many"><xliff:g id="number_of_trackers">%1$d</xliff:g> znane moduły śledzące w <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="many"><xliff:g id="number_of_trackers">%1$d</xliff:g> znanych modułów śledzących w <xliff:g id="app_version_name">%2$s</xliff:g></item>
         <item quantity="other"><xliff:g id="number_of_trackers">%1$d</xliff:g> znane moduły śledzące w <xliff:g id="app_version_name">%2$s</xliff:g></item>
     </plurals>
     <string name="no_description">Brak opisu</string>
@@ -475,9 +475,9 @@
     <string name="details_your_review">Twoja recenzja</string>
     <string name="details_review_delete_message">Twoja ocena i recenzja zostaną usunięte z Google Play.</string>
     <string name="pref_ui_dynamic_color">Dynamiczne kolory</string>
-    <string name="pref_ui_dynamic_color_desc">Użyj kolorów z tapety. Wyłącz, aby przywrócić domyślną paletę kolorów Aurora Store.</string>
+    <string name="pref_ui_dynamic_color_desc">Użyj kolorów z Twojej tapety. Wyłącz, aby przywrócić domyślną paletę kolorów Aurora Store.</string>
     <string name="toast_fav_install_none">Brak elementów do zainstalowania</string>
-    <string name="toast_fav_install_failed">Nie udało się pobrać szczegółów aplikacji</string>
+    <string name="toast_fav_install_failed">Nie udało się sprawdzić Twoich ulubionych. Spróbuj ponownie.</string>
     <plurals name="favourites_count">
         <item quantity="one">%1$d ulubiona</item>
         <item quantity="few">%1$d ulubione</item>
@@ -490,9 +490,9 @@
     <string name="confirm_deeplink_sheet_source">Otwarto z %1$s</string>
     <string name="install_favourites_warning">Dla każdej aplikacji może pojawić się oddzielne okno instalacji.</string>
     <plurals name="toast_fav_install_enqueued">
-        <item quantity="one">Instalowanie aplikacji %1$d</item>
-        <item quantity="few">Instalowanie aplikacji %1$d</item>
-        <item quantity="many">Instalowanie aplikacji %1$d</item>
+        <item quantity="one">Instalowanie %1$d aplikacji</item>
+        <item quantity="few">Instalowanie %1$d aplikacji</item>
+        <item quantity="many">Instalowanie %1$d aplikacji</item>
         <item quantity="other">Instalowanie aplikacji %1$d</item>
     </plurals>
     <string name="confirm_deeplink_sheet_title">Kontynuować w Aurora Store?</string>
@@ -529,12 +529,12 @@
         <item quantity="other">Nie udało się odświeżyć %1$d kont</item>
     </plurals>
     <string name="account_exists">Konto zostało już dodane</string>
-    <string name="action_update_anyway">Aktualizuj mimo wszystko</string>
+    <string name="action_update_anyway">Aktualizuj mimo to</string>
     <string name="exodus_report_history">Historia wersji</string>
     <plurals name="exodus_history_subtitle">
-        <item quantity="one">%1$s • %2$d moduły śledzące</item>
+        <item quantity="one">%1$s • %2$d moduł śledzący</item>
         <item quantity="few">%1$s • %2$d moduły śledzące</item>
-        <item quantity="many">%1$s • %2$d moduły śledzące</item>
+        <item quantity="many">%1$s • %2$d modułów śledzących</item>
         <item quantity="other">%1$s • %2$d moduły śledzące</item>
     </plurals>
     <string name="exodus_latest">Najnowszy</string>
@@ -768,4 +768,124 @@
     <string name="language_use_system">Użyj języka systemu</string>
     <string name="language_use_system_desc">Taki sam jak Twoje urządzenie: <xliff:g id="language">%1$s</xliff:g></string>
     <string name="permission_group_unknown">Nie zdefiniowano na tym urządzeniu</string>
+    <string name="permission_sensitive_title">Wrażliwe: %1$s</string>
+    <string name="permission_sensitive_none">Brak wrażliwych uprawnień</string>
+    <string name="google_login_signing_in">Logowanie…</string>
+    <string name="toast_spoof_imported">Zaimportowano <xliff:g id="device">%1$s</xliff:g></string>
+    <string name="spoof_menu_import">Importuj konfigurację urządzenia</string>
+    <string name="spoof_menu_export">Eksportuj Twoją rzeczywistą konfigurację urządzenia</string>
+    <string name="updates_more_options">Więcej opcji dla %1$s</string>
+    <string name="updates_last_checked">Sprawdzono <xliff:g id="time" example="3 godziny temu">%1$s</xliff:g></string>
+    <string name="updates_checked_just_now">Sprawdzono przed chwilą</string>
+    <string name="updates_not_checked">Jeszcze nie sprawdzono</string>
+    <string name="error_connection_desc">Sprawdź połączenie internetowe i spróbuj ponownie.</string>
+    <string name="updates_notice_failed_desc">Sprawdź połączenie sieciowe i spróbuj ponownie.</string>
+    <string name="updates_notice_off_title">Automatyczne sprawdzanie aktualizacji jest wyłączone</string>
+    <string name="update_sheet_stop_header">Nie chcesz tej aktualizacji?</string>
+    <string name="install_error_title">Nie udało się zainstalować</string>
+    <string name="manual_download_versions_failed">Nie udało się wczytać wersji</string>
+    <string name="error_connection">Nie udało się nawiązać połączenia</string>
+    <string name="updates_notice_failed_title">Nie udało się sprawdzić aktualizacji</string>
+    <string name="updates_total_size">Około <xliff:g id="size">%1$s</xliff:g> do pobrania</string>
+    <string name="permission_blocked_title">Zezwól na to w ustawieniach</string>
+    <string name="search_for">Szukaj “<xliff:g id="query">%1$s</xliff:g>”</string>
+    <string name="search_recent_title">Ostatnio wyszukiwane</string>
+    <string name="search_filter_min_rating"><xliff:g id="rating">%1$s</xliff:g>+ ★</string>
+    <string name="offline_banner_title">Jesteś offline</string>
+    <string name="offline_banner_desc">Pobrane, ulubione i ustawienia nadal działają</string>
+    <string name="action_network_settings">Ustawienia sieciowe</string>
+    <string name="pref_updates_restrictions_metered_short">Sieć nietaryfowa</string>
+    <string name="account_anonymous_summary">Konto współdzielone • tylko bezpłatne aplikacje</string>
+    <string name="pref_ui_black_theme">Głęboka czerń</string>
+    <string name="no_categories_available">Brak dostępnych kategorii</string>
+    <string name="action_see_all">Zobacz wszystkie</string>
+    <string name="microg_installer_prerequisite_title">Zezwól microG na instalowanie aplikacji</string>
+    <string name="microg_installer_open_settings">Otwórz ustawienia microG</string>
+    <string name="microg_installer_use">Użyj microG</string>
+    <string name="microg_install_anyway">Zainstaluj aplikację mimo to</string>
+    <string name="manual_download_version_label">Kod wersji</string>
+    <string name="manual_download_advanced_desc">Zainstaluj po kodzie wersji</string>
+    <string name="manual_download_confirm_title">Zainstalować tę wersję?</string>
+    <string name="add_dispenser_format">Musi zaczynać się od https:// lub http://</string>
+    <string name="add_dispenser_error_url">Wpisz pełny adres rozpoczynający się od https:// lub http://</string>
+    <string name="add_dispenser_error_duplicate">Ten dostawca jest już na liście</string>
+    <string name="dispenser_built_in">Wbudowany</string>
+    <plurals name="fav_imported">
+        <item quantity="one">Dodano %d ulubioną</item>
+        <item quantity="few">Dodano %d ulubione</item>
+        <item quantity="many">Dodano %d ulubionych</item>
+        <item quantity="other">Added %d favorites</item>
+    </plurals>
+    <plurals name="fav_exported">
+        <item quantity="one">Wyeksportowano %d ulubioną</item>
+        <item quantity="few">Wyeksportowano %d ulubione</item>
+        <item quantity="many">Wyeksportowano %d ulubionych</item>
+        <item quantity="other">Exported %d favorites</item>
+    </plurals>
+    <plurals name="hidden_import_added">
+        <item quantity="one">Dodano %d aplikację do Twoich ukrytych aplikacji</item>
+        <item quantity="few">Dodano %d aplikacje do Twoich ukrytych aplikacji</item>
+        <item quantity="many">Dodano %d aplikacji do Twoich ukrytych aplikacji</item>
+        <item quantity="other">Added %d apps to your hidden apps</item>
+    </plurals>
+    <string name="hidden_apps_none">Brak ukrytych aplikacji</string>
+    <string name="hidden_hide_all">Ukryj wszystkie aplikacje z listy</string>
+    <string name="hidden_show_all">Pokaż ponownie wszystkie aplikacje z listy</string>
+    <string name="action_hide">Ukryj</string>
+    <string name="action_show_again">Pokaż ponownie</string>
+    <string name="action_undo">Cofnij</string>
+    <string name="header_hidden_skipped">Pominięte przez Twoje ustawienia aktualizacji</string>
+    <string name="action_change">Zmień</string>
+    <string name="hidden_reason_disabled">Wyłączona na tym urządzeniu</string>
+    <string name="hidden_reason_not_aurora">Nie zainstalowana przez Aurora Store</string>
+    <string name="hidden_reason_fdroid">Zainstalowana z F-Droid</string>
+    <string name="hidden_reason_installer">Zainstalowana przez <xliff:g id="installer">%1$s</xliff:g></string>
+    <string name="details_downloading_percent">Pobieranie, <xliff:g id="percent">%1$s</xliff:g></string>
+    <string name="device_no_results">Brak pasujących urządzeń</string>
+    <string name="installed_no_match">Brak pasujących aplikacji</string>
+    <string name="device_group_phones">Telefony</string>
+    <string name="device_group_tablets">Tablety</string>
+    <string name="device_group_computers">Chromebooki i komputery PC</string>
+    <string name="device_group_tvs">Telewizory</string>
+    <string name="device_group_watches">Zegarki</string>
+    <string name="device_group_cars">Samochody</string>
+    <string name="details_rating_row">%1$s, %2$s</string>
+    <string name="details_review_next">Następna recenzja</string>
+    <string name="details_review_previous">Poprzednia recenzja</string>
+    <plurals name="details_stars">
+        <item quantity="one">%1$d gwiazdka</item>
+        <item quantity="few">%1$d gwiazdki</item>
+        <item quantity="many">%1$d gwiazdek</item>
+        <item quantity="other">%1$d stars</item>
+    </plurals>
+    <plurals name="details_reviews_count">
+        <item quantity="one"><xliff:g id="count">%1$s</xliff:g> recenzja</item>
+        <item quantity="few"><xliff:g id="count">%1$s</xliff:g> recenzje</item>
+        <item quantity="many"><xliff:g id="count">%1$s</xliff:g> recenzji</item>
+        <item quantity="other"><xliff:g id="count">%1$s</xliff:g> reviews</item>
+    </plurals>
+    <string name="details_more_certificate_hash_numbered">Hash certyfikatu %1$d</string>
+    <string name="details_compatibility_gms_used_title">Korzysta z usług Google Play</string>
+    <string name="details_compatibility_microg_title">Wymaga usług Google Play lub microG</string>
+    <string name="installed_sort_filter_on">Sortowanie i filtrowanie, zastosowane filtry</string>
+    <plurals name="installed_count">
+        <item quantity="one">%1$d aplikacja</item>
+        <item quantity="few">%1$d aplikacje</item>
+        <item quantity="many">%1$d aplikacji</item>
+        <item quantity="other">%1$d apps</item>
+    </plurals>
+    <plurals name="installed_uninstall_title">
+        <item quantity="one">Odinstalować %1$d aplikację?</item>
+        <item quantity="few">Odinstalować %1$d aplikacje?</item>
+        <item quantity="many">Odinstalować %1$d aplikacji?</item>
+        <item quantity="other">Uninstall %1$d apps?</item>
+    </plurals>
+    <string name="installed_uninstall_none">Nic do odinstalowania</string>
+    <string name="details_screenshots">Zrzuty ekranu</string>
+    <string name="details_screenshot_of">Zrzut ekranu %1$d z %2$d</string>
+    <string name="details_screenshot_position">%1$d / %2$d</string>
+    <string name="action_view">Pokaż na pełnym ekranie</string>
+    <string name="page_of">Strona <xliff:g id="number">%1$d</xliff:g> z <xliff:g id="total">%2$d</xliff:g></string>
+    <string name="remove_named">Usuń <xliff:g id="name">%1$s</xliff:g></string>
+    <string name="version_change_to">do</string>
 </resources>
