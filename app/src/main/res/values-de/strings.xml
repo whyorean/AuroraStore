@@ -298,7 +298,7 @@
     <string name="made_with_love">Hergestellt mit <xliff:g id="heart_emoji">%1$s</xliff:g> in Indien</string>
     <string name="default_spoof">Standard</string>
     <string name="toast_black_export_failed">Deine Liste ausgeblendeter Apps konnte nicht gespeichert werden</string>
-    <string name="toast_black_export_success">Sperrliste exportiert!</string>
+    <string name="toast_black_export_success">Liste ausgeblendeter Apps gespeichert</string>
     <string name="toast_black_import_failed">Diese Datei konnte nicht importiert werden. Verwende eine aus dem Aurora Store exportierte Liste ausgeblendeter Apps.</string>
     <string name="filter_latest">Neueste</string>
     <string name="status_verifying">Wird überprüft</string>
@@ -922,4 +922,6 @@
     <string name="pref_clear_device_owner_confirm">Aurora Store als Gerätebesitzer entfernen?</string>
     <string name="pref_clear_device_owner_done">Aurora Store ist nicht mehr der Gerätebesitzer</string>
     <string name="fav_import_none">In dieser Datei gibt es keine neuen Favoriten</string>
+    <string name="toast_blacklist_unreadable">Deine Liste ausgeblendeter Apps konnte nicht gelesen werden, daher wurden keine Änderungen vorgenommen</string>
+    <string name="hidden_import_none">Alle Apps in dieser Datei waren bereits ausgeblendet</string>
 </resources>
