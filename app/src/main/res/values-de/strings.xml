@@ -924,4 +924,8 @@
     <string name="fav_import_none">In dieser Datei gibt es keine neuen Favoriten</string>
     <string name="toast_blacklist_unreadable">Deine Liste ausgeblendeter Apps konnte nicht gelesen werden, daher wurden keine Änderungen vorgenommen</string>
     <string name="hidden_import_none">Alle Apps in dieser Datei waren bereits ausgeblendet</string>
+    <plurals name="blacklist_confirm_remove_all">
+        <item quantity="one">Die %d ausgeblendete App wieder anzeigen?</item>
+        <item quantity="other">Die %d ausgeblendeten Apps wieder anzeigen?</item>
+    </plurals>
 </resources>
