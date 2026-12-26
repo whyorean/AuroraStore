@@ -787,8 +787,8 @@
     <string name="updates_total_size">Ungefähr <xliff:g id="size">%1$s</xliff:g> zum Herunterladen</string>
     <string name="updates_metered_title">Update in einem getaktetem Netz durchführen?</string>
     <plurals name="updates_metered_message">
-        <item quantity="one">Du nutzt eine getaktete Verbindung, wie beispielsweise mobiles Internet. Aktualisierung von %1$d App lädt ungefähr %2$s herunter.</item>
-        <item quantity="other">Du nutzt eine getaktete Verbindung, wie beispielsweise mobiles Internet. Aktualisierung von %1$d Apps lädt ungefähr %2$s herunter.</item>
+        <item quantity="one">Du nutzt eine getaktete Verbindung, wie beispielsweise mobiles Internet. Update von %1$d App lädt ungefähr %2$s herunter.</item>
+        <item quantity="other">Du nutzt eine getaktete Verbindung, wie beispielsweise mobiles Internet. Update von %1$d Apps lädt ungefähr %2$s herunter.</item>
     </plurals>
     <plurals name="updates_trackers_title">
         <item quantity="one">%1$d Update fügt Tracker hinzu</item>
@@ -940,4 +940,82 @@
     <string name="header_hidden_skipped">Aufgrund deiner Update-Einstellungen übersprungen</string>
     <string name="free_up_space_unavailable">Die Speichereinstellungen konnten nicht geöffnet werden. Schaffe in den Einstellungen deines Geräts Speicherplatz frei und versuche es dann erneut.</string>
     <string name="notification_discard_message">Die heruntergeladenen Dateien für %1$s werden gelöscht. Um die App später zu installieren, wird der Aurora Store sie erneut herunterladen.</string>
+    <plurals name="blacklist_confirm_select_all">
+        <item quantity="one">Die %d aufgelistete App ausblenden? Sie wird dann nicht mehr unter Updates und Meine Apps &amp; Spiele angezeigt.</item>
+        <item quantity="many">Masquer les %d applications répertoriées ? Elles ne figureront plus dans les rubriques « Mises à jour » et « Mes applications et jeux ».</item>
+        <item quantity="other">Die %d aufgelisteten Apps ausblenden? Sie werden dann nicht mehr unter Updates und Meine Apps &amp; Spiele angezeigt.</item>
+    </plurals>
+    <string name="download_uninstalled">Nicht mehr installiert</string>
+    <string name="notification_none_desc">Hier werden heruntergeladene Apps angezeigt, die auf ihre Installation warten.</string>
+    <string name="device_no_results">Es wurde kein Gerät gefunden</string>
+    <string name="device_group_phones">Smartphones</string>
+    <string name="device_group_tablets">Tablets</string>
+    <string name="device_group_computers">Chromebooks und PCs</string>
+    <string name="device_group_tvs">Fernseher</string>
+    <string name="device_group_watches">Uhren</string>
+    <string name="device_group_cars">Autos</string>
+    <string name="details_rating_out_of_5">Bewertet mit %1$s von 5</string>
+    <string name="details_rating_row">%1$s, %2$s</string>
+    <string name="details_review_rating_needed">Wähle vor dem Posten eine Sternebewertung aus</string>
+    <string name="carousel_scroll_back">Zurückblättern</string>
+    <string name="carousel_scroll_forward">Weiterblättern</string>
+    <plurals name="details_stars">
+        <item quantity="one">%1$d Stern</item>
+        <item quantity="many">%1$d étoiles</item>
+        <item quantity="other">%1$d Sterne</item>
+    </plurals>
+    <string name="details_more_certificate_hash_numbered">Zertifikat-Hash %1$d</string>
+    <string name="details_compatibility_status_no_reports">Noch keine Berichte</string>
+    <string name="details_compatibility_reports_failed">Community-Berichte konnten nicht geladen werden</string>
+    <string name="details_compatibility_gms_used_title">Nutzt Google-Play-Dienste</string>
+    <string name="details_compatibility_gms_used_subtitle">Es wird berichtet, dass es auch ohne sie funktioniert.</string>
+    <string name="details_compatibility_microg_title">Erfordert Google-Play-Dienste oder microG</string>
+    <string name="details_compatibility_microg_subtitle">Es wird berichtet, dass es mit microG funktioniert, einem kostenlosen Ersatz für die Google-Play-Dienste.</string>
+    <plurals name="permission_gate_desc">
+        <item quantity="one">Um fortzufahren, benötigt Aurora Store die unten aufgeführte Berechtigung. Über die Erlauben-Schaltfläche werden die Android-Einstellungen geöffnet. Erteile dort die Berechtigung und kehre anschließend zurück.</item>
+        <item quantity="many">Pour continuer, Aurora Store a besoin des autorisations ci-dessous. Chaque bouton « Autoriser » ouvre les paramètres Android. Accordez l\'autorisation à cet endroit, puis revenez ici.</item>
+        <item quantity="other">Um fortzufahren, benötigt Aurora Store die unten aufgeführten Berechtigungen. Über die jeweilige Erlauben-Schaltfläche werden die Android-Einstellungen geöffnet. Erteile dort die Berechtigung und kehre anschließend zurück.</item>
+    </plurals>
+    <string name="installed_sort_filter_on">Sortieren und filtern, angewendete Filter</string>
+    <plurals name="installed_count">
+        <item quantity="one">%1$d App</item>
+        <item quantity="many">%1$d applications</item>
+        <item quantity="other">%1$d Apps</item>
+    </plurals>
+    <string name="installed_no_match">Es wurden keine Apps gefunden</string>
+    <string name="installed_no_match_desc">Versuche es mit einer anderen Suche oder setze die Suche und die Filter zurück.</string>
+    <plurals name="installed_uninstall_title">
+        <item quantity="one">%1$d App deinstallieren?</item>
+        <item quantity="many">Désinstaller %1$d applications ?</item>
+        <item quantity="other">%1$d Apps deinstallieren?</item>
+    </plurals>
+    <plurals name="installed_uninstall_more">
+        <item quantity="one">und %1$d weitere</item>
+        <item quantity="many">et %1$d de plus</item>
+        <item quantity="other">und %1$d weitere</item>
+    </plurals>
+    <plurals name="installed_uninstall_skipped">
+        <item quantity="one">%1$d ausgewählte App ist Teil des Systems und kann nicht deinstalliert werden.</item>
+        <item quantity="many">%1$d applications sélectionnées font partie du système et ne peuvent pas être désinstallées.</item>
+        <item quantity="other">%1$d ausgewählte Apps sind Teil des Systems und können nicht deinstalliert werden.</item>
+    </plurals>
+    <string name="installed_uninstall_each">Android fordert Sie auf, jede einzelne zu bestätigen.</string>
+    <string name="installed_uninstall_none">Es gibt nichts zu deinstallieren</string>
+    <string name="updates_sort_relevance">Relevanz</string>
+    <string name="action_view">Vollbildansicht</string>
+    <string name="details_screenshots">Screenshots</string>
+    <string name="details_screenshot_of">Screenshot %1$d von %2$d</string>
+    <string name="details_screenshot_position">%1$d / %2$d</string>
+    <string name="link_qr_hint">Zum Öffnen, scanne mit deinem Smartphone</string>
+    <string name="language_move_up">Nach oben</string>
+    <string name="language_move_down">Nach unten</string>
+    <string name="language_reorder_hint">Zum Verschieben einer Sprache berühren und gedrückt halten. Die erste Sprache wird für die App und Google Play verwendet.</string>
+    <string name="login_proxy_warning_title">Bei der Anmeldung wird dein Proxy umgangen</string>
+    <string name="login_proxy_warning">Die Anmeldeseite von Google kann den Proxy von Aurora Store nicht nutzen, sodass Google deine IP-Adresse sehen kann. Bei der anonymen Anmeldung erfolgt die Verbindung über den Proxy.</string>
+    <string name="pref_updates_restrictions_none">Jederzeit</string>
+    <string name="pref_updates_limit_battery">Die Akkuoptimierung ist aktiviert, daher kann Aurora Store dich nur über Updates benachrichtigen. Tippe hier, damit die App im Hintergrund weiterläuft.</string>
+    <string name="pref_updates_limit_installer">Die ausgewählte Installationsmethode fragt vor jeder Installation nach, daher benachrichtigt dich Aurora Store stattdessen über Updates.</string>
+    <string name="pref_updates_limit_owned">Bei Apps, die über einen anderen Store installiert oder zuletzt aktualisiert wurden, wird vor dem Update erneut nachgefragt. Aurora Store benachrichtigt dich darüber.</string>
+    <string name="pref_updates_notifications_denied">Die Benachrichtigungen sind deaktiviert, daher kann Aurora Store dich nicht über Updates informieren.</string>
+    <string name="pref_updates_background_denied">Aurora Store kann Updates nur dann automatisch installieren, wenn die App im Hintergrund ausgeführt werden darf.</string>
 </resources>
