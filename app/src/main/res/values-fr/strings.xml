@@ -92,7 +92,7 @@
     <string name="action_close">Fermer</string>
     <string name="action_clear">Effacer</string>
     <string name="action_cancel">Annuler</string>
-    <string name="action_blacklist_add">Ajouter à la liste d’exclusion</string>
+    <string name="action_blacklist_add">Masquer cette appli</string>
     <string name="action_back">Retour</string>
     <string name="account_login_using">Mode de connexion</string>
     <string name="purchase_no_file">Impossible d’obtenir les fichiers</string>
@@ -606,4 +606,27 @@
     <string name="about_whats_new_summary">Notes de version pour chaque version</string>
     <string name="about_report_problem">Signaler un problème</string>
     <string name="about_report_problem_summary">Indiquer aux développeurs sur GitLab</string>
+    <string name="about_copy_address">Copier l\'adresse • <xliff:g id="address">%1$s</xliff:g></string>
+    <string name="about_terms_summary">Les conditions que vous acceptez en utilisant Google Play</string>
+    <string name="account_anonymous_summary">Compte partagé • applis gratuites seulement</string>
+    <string name="account_remove_default_message">%1$s est votre compte par défaut. Le supprimer redémarrera Aurora Store et basculera sur un autre compte.</string>
+    <string name="account_remove_restart">Supprimer et redémarrer</string>
+    <string name="account_add_anonymous_exists">Vous avez déjà un compte anonyme. Vous ne pouvez en avoir qu\'un.</string>
+    <string name="account_default_explainer">Aurora Store utilise le compte par défaut pour naviguer et vérifier les mises à jour. Pour installer une appli avec un autre compte, utilisez le menu dans la page de l\'appli.</string>
+    <string name="action_save">Enregistrer</string>
+    <string name="action_copy">Copier</string>
+    <string name="action_select">Sélectionner</string>
+    <string name="action_deselect">Désélectionner</string>
+    <string name="action_select_all">Sélectionner tout</string>
+    <string name="action_more_options">Plus d\'options</string>
+    <string name="action_clear_selection">Annuler la sélection</string>
+    <string name="favorite_added">%1$s ajouté aux favoris</string>
+    <string name="favorite_removed">%1$s supprimé des favoris</string>
+    <string name="favorite_state_on">Dans les favoris</string>
+    <string name="favorite_state_off">Pas dans les favoris</string>
+    <string name="action_edit_suggestion">Saisir “%1$s” dans la barre de recherche</string>
+    <string name="action_install_other_account">Installer avec un autre compte</string>
+    <string name="action_update_other_account">Mettre à jour avec un autre compte</string>
+    <string name="account_binding_note">Les mises à jour futures de cette appli utiliseront aussi le compte choisi. Pour annuler cela, sélectionnez le compte par défaut.</string>
+    <string name="action_uninstall_and_install">Désinstaller et installer</string>
 </resources>
