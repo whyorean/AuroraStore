@@ -156,7 +156,7 @@
     <string name="title_manual_download">Version auswählen</string>
     <string name="toast_rated_success">Bewertet (es kann bis zur Anzeige etwas dauern)</string>
     <string name="toast_rated_failed">Bewertung konnte nicht gesendet werden</string>
-    <string name="toast_aas_token_failed">AAS-Token konnte nicht erstellt werden</string>
+    <string name="toast_aas_token_failed">Die Anmeldung mit Google konnte nicht abgeschlossen werden. Versuche es erneut.</string>
     <string name="toast_export_failed">Gerätekonfiguration konnte nicht exportiert werden</string>
     <string name="toast_export_success">Gerätekonfiguration wurde exportiert</string>
     <string name="app_updater_service_notif_title">Herunterladen von Apps im Hintergrund</string>
@@ -196,11 +196,11 @@
         <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> vorhandene Updates</item>
     </plurals>
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> und <xliff:g id="app_two_name">%2$s</xliff:g></string>
-    <string name="access_denied_using_vpn">Zugriff verweigert! Verwendest du ein VPN oder Tor?</string>
+    <string name="access_denied_using_vpn">Der Server hat die Anfrage abgelehnt. Wenn du ein VPN oder Tor verwendest, deaktiviere es oder probiere einen anderen Dispenser aus und versuche es dann erneut.</string>
     <string name="login_rate_limited">Deine Anfragehäufigkeit ist begrenzt</string>
     <string name="failed_to_fetch_report">Datenschutzbericht konnte nicht abgerufen werden</string>
     <string name="bad_request">Interner Fehler! Bitte versuche es nach einiger Zeit erneut</string>
-    <string name="failed_generating_session">Sitzung konnte nicht erstellt werden, Fehlercode: <xliff:g id="status_code">%1$d</xliff:g></string>
+    <string name="failed_generating_session">Die Anmeldung ist fehlgeschlagen (Fehler <xliff:g id="status_code">%1$d</xliff:g>). Versuche es später erneut.</string>
     <string name="server_unreachable">Server nicht erreichbar</string>
     <string name="check_connectivity">Überprüfe die Internetverbindung</string>
     <string name="failed_to_generate_session">Sitzung konnte nicht erstellt werden</string>
@@ -249,7 +249,7 @@
     <string name="pref_clear_device_owner_summary">Entfernt Aurora Store als Gerätebesitzer-App</string>
     <string name="pref_clear_device_owner_desc">Dadurch wird der Sitzungsinstallation die Berechtigung entzogen, die App im Hintergrund zu installieren. Mit dem Löschen des Gerätebesitzers fortfahren?</string>
     <string name="pref_dispenser_title">Dispenser verwalten</string>
-    <string name="no_dispensers_available">Keine Dispenser verfügbar</string>
+    <string name="no_dispensers_available">Es sind keine Dispenser eingerichtet. Die anonyme Anmeldung funktioniert erst wieder, wenn du einen hinzufügst.</string>
     <string name="pref_dispenser_summary">Anzeige und Verwaltung von Token-Dispenser für anonyme Anmeldungen</string>
     <string name="add_dispenser_hint">Dispenser-URL</string>
     <string name="add">Hinzufügen</string>
@@ -328,7 +328,7 @@
     <string name="verification_failed">Heruntergeladene Dateien konnten nicht überprüft werden</string>
     <string name="app_info_downloads">Downloads</string>
     <plurals name="permissions_requested">
-        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> Berechtigungen</item>
+        <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> Berechtigung</item>
         <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> Berechtigungen</item>
     </plurals>
     <string name="action_install_microG">microG-Paket installieren</string>
@@ -804,4 +804,72 @@
         <item quantity="one">%d App installieren?</item>
         <item quantity="other">%d Apps installieren?</item>
     </plurals>
+    <plurals name="updates_skipped_refused">
+        <item quantity="one">%1$d Update übersprungen, das Google Play bereits abgelehnt hat</item>
+        <item quantity="other">%1$d Updates übersprungen, die Google Play bereits abgelehnt hat</item>
+    </plurals>
+    <string name="update_refused">Google Play hat diese Version abgelehnt: %1$s. „Alle aktualisieren“ wird sie überspringen.</string>
+    <string name="update_refused_not_available">für dieses Konto nicht verfügbar</string>
+    <string name="update_refused_country">im Land dieses Kontos nicht angeboten</string>
+    <string name="update_refused_incompatible">mit diesem Gerät nicht kompatibel</string>
+    <string name="update_refused_removed">aus Google Play entfernt</string>
+    <string name="update_refused_needs_account">erfordert ein angemeldetes Google-Konto</string>
+    <plurals name="install_favourites_needed">
+        <item quantity="one">%1$d deiner %2$d Favoriten ist noch nicht installiert.</item>
+        <item quantity="other">%1$d deiner %2$d Favoriten sind noch nicht installiert.</item>
+    </plurals>
+    <string name="install_favourites_size">%1$s zum Herunterladen.</string>
+    <string name="notification_channel_downloads_desc">Zeigt den Fortschritt beim Herunterladen von Apps an</string>
+    <string name="notification_channel_install_desc">Informiert dich, wenn eine App installiert oder aktualisiert wurde</string>
+    <string name="notification_channel_updates_desc">Informiert dich, wenn Updates bereitstehen</string>
+    <string name="notification_channel_export_desc">Zeigt den Fortschritt und das Ergebnis beim Exportieren einer App an</string>
+    <string name="notification_channel_alerts_desc">Informiert dich über fehlgeschlagene Downloads und Installationen sowie über alles, was deine Aufmerksamkeit erfordert, z. B. eine erneute Anmeldung</string>
+    <string name="install_permission_needed">Erlaube zunächst Aurora Store, Apps zu installieren</string>
+    <string name="toast_no_settings_page">Dieses Gerät verfügt nicht über diese Einstellungsseite</string>
+    <string name="dispenser_restore_default">Standardmäßigen Dispenser wiederherstellen</string>
+    <string name="add_dispenser_format">Beginnt mit https:// oder http://</string>
+    <string name="add_dispenser_error_url">Gib eine vollständige Adresse ein, die mit https:// oder http:// beginnt</string>
+    <string name="add_dispenser_error_duplicate">Dieser Dispenser ist bereits in der Liste enthalten</string>
+    <string name="remove_dispenser_last"><xliff:g id="url">%1$s</xliff:g> ist dein einziger Dispenser. Wenn du ihn entfernst, funktioniert die anonyme Anmeldung erst wieder, wenn du einen weiteren hinzufügst.</string>
+    <string name="dispenser_built_in">Integriert</string>
+    <string name="dispenser_bad_response">Die Antwort des Dispensers konnte nicht gelesen werden. Wenn dieses Netzwerk über eine Anmeldeseite verfügt, melde dich dort zunächst an.</string>
+    <string name="toast_review_delete_failed">Deine Rezension konnte nicht gelöscht werden</string>
+    <string name="language_use_system">Systemsprache verwenden</string>
+    <string name="language_use_system_desc">Wie auf deinem Gerät: <xliff:g id="language">%1$s</xliff:g></string>
+    <string name="permission_group_unknown">Auf diesem Gerät nicht festgelegt</string>
+    <string name="permission_group_sensitive">Erfordert deine Zustimmung</string>
+    <string name="permission_sensitive_title">Vertraulich: %1$s</string>
+    <plurals name="permission_sensitive_count">
+        <item quantity="one">%1$d von %2$d Berechtigungen erfordern deine Zustimmung, bevor die App sie nutzen kann.</item>
+        <item quantity="other">%1$d von %2$d Berechtigungen erfordern deine Zustimmung, bevor die App sie nutzen kann.</item>
+    </plurals>
+    <string name="permission_sensitive_none">Keine vertraulichen Berechtigungen</string>
+    <string name="permission_sensitive_none_desc">Android wird dich während dem Ausführen der App nicht nach diesen Berechtigungen fragen.</string>
+    <string name="permission_unknown_desc">Auf diesem Gerät ist keine App installiert, die diese Berechtigung festlegt, daher hat Android keine Beschreibung dafür. Apps legen oft ihre eigenen Berechtigungen fest.</string>
+    <string name="webview_unavailable">Für die Anmeldung mit Google ist Android System WebView erforderlich, über das dieses Gerät nicht verfügt</string>
+    <string name="google_login_signing_in">Wird angemeldet …</string>
+    <string name="google_login_load_failed">Die Anmeldeseite von Google konnte nicht geladen werden. Überprüfe deine Verbindung und versuche es erneut.</string>
+    <string name="toast_spoof_imported"><xliff:g id="device">%1$s</xliff:g> importiert</string>
+    <string name="ignored_all_snackbar">Updates für <xliff:g id="app_name">%1$s</xliff:g> ignoriert</string>
+    <string name="ignored_version_snackbar">Version <xliff:g id="version_name">%2$s</xliff:g> von <xliff:g id="app_name">%1$s</xliff:g> übersprungen</string>
+    <string name="search_for">Nach „<xliff:g id="query">%1$s</xliff:g>“ suchen</string>
+    <string name="search_filter_min_rating"><xliff:g id="rating">%1$s</xliff:g>+ ★</string>
+    <string name="search_filter_clear">Filter <xliff:g id="filter">%1$s</xliff:g> löschen</string>
+    <string name="hidden_reason_installer">Installiert von <xliff:g id="installer">%1$s</xliff:g></string>
+    <string name="details_downloading_percent">Wird heruntergeladen, <xliff:g id="percent">%1$s</xliff:g></string>
+    <plurals name="notifications_unread">
+        <item quantity="one">Benachrichtigungen, <xliff:g id="count">%1$d</xliff:g> ungelesen</item>
+        <item quantity="other">Benachrichtigungen, <xliff:g id="count">%1$d</xliff:g> ungelesen</item>
+    </plurals>
+    <plurals name="downloads_in_progress">
+        <item quantity="one">Downloads, <xliff:g id="count">%1$d</xliff:g> wird ausgeführt</item>
+        <item quantity="other">Downloads, <xliff:g id="count">%1$d</xliff:g> werden ausgeführt</item>
+    </plurals>
+    <string name="updates_last_checked">Zuletzt überprüft <xliff:g id="time" example="3 hours ago">%1$s</xliff:g></string>
+    <plurals name="search_filtered_empty">
+        <item quantity="one">Keine Ergebnisse mit diesen Filtern. <xliff:g id="count">%1$d</xliff:g> Ergebnis wird ausgeblendet.</item>
+        <item quantity="other">Keine Ergebnisse mit diesen Filtern. <xliff:g id="count">%1$d</xliff:g> Ergebnisse werden ausgeblendet.</item>
+    </plurals>
+    <string name="spoof_menu_import">Eine Gerätekonfiguration importieren</string>
+    <string name="spoof_menu_export">Deine tatsächliche Gerätekonfiguration exportieren</string>
 </resources>
