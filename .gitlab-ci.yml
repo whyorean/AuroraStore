@@ -4,49 +4,118 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 
+include:
+- template: Jobs/Secret-Detection.gitlab-ci.yml
+- template: Jobs/SAST.gitlab-ci.yml
+
+# Checks run on merge requests; a merge into master only builds and uploads the debug APK.
+workflow:
+  rules:
+  - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    variables:
+      SAST_DISABLED: "true"
+      SECRET_DETECTION_DISABLED: "true"
+  - if: $CI_PIPELINE_SOURCE == "web"
+
 variables:
+  # GitLab's scan templates skip merge request pipelines without this
+  AST_ENABLE_MR_PIPELINES: "true"
   PACKAGE_VERSION: "continuous"
   DEBUG_BINARY: "com.aurora.store.vanilla.debug_${CI_COMMIT_SHORT_SHA}.apk"
   DEBUG_BINARY_PATH: "app/build/outputs/apk/vanilla/debug/app-vanilla-debug.apk"
   PACKAGE_REGISTRY_URL: "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/debug/${PACKAGE_VERSION}"
+  GRADLE_USER_HOME: "${CI_PROJECT_DIR}/.gradle-home"
 
 stages:
 - build
-- lint
 - test
 - upload
 
-assembleVanillaDebug:
-  stage: build
+default:
+  interruptible: true
+
+.gradle:
   image: theimpulson/gitlab-ci-android:latest
+  needs: []
+  cache:
+    key:
+      files:
+      - gradle/libs.versions.toml
+      - gradle/wrapper/gradle-wrapper.properties
+    paths:
+    - .gradle-home/caches/modules-2/
+    - .gradle-home/wrapper/
+    policy: pull
+
+.checks:
+  rules:
+  - if: $CI_PIPELINE_SOURCE == "push"
+    when: never
+  - when: on_success
+
+buildDebug:
+  extends: .gradle
+  stage: build
+  cache:
+    policy: pull-push
   script:
-    - './gradlew assembleVanillaDebug'
+  - './gradlew assembleVanillaDebug compileHuaweiDebugKotlin compilePreloadDebugKotlin compileTvDebugKotlin'
   artifacts:
     paths:
     - $DEBUG_BINARY_PATH
     - 'app/schemas/com.aurora.store.data.room.AuroraDatabase/'
 
 lintChecks:
-  stage: lint
-  image: theimpulson/gitlab-ci-android:latest
-  script:
-    - './gradlew ktlintCheck'
-
-unitTests:
+  extends: [.gradle, .checks]
   stage: test
-  image: theimpulson/gitlab-ci-android:latest
   script:
-    - './gradlew testVanillaDebugUnitTest'
+  - './gradlew --continue ktlintCheck lintVanillaDebug lintTvDebug'
   artifacts:
     when: always
     paths:
-    - 'app/build/reports/tests/testVanillaDebugUnitTest/'
+    - 'app/build/reports/lint-results-*.html'
+
+unitTests:
+  extends: [.gradle, .checks]
+  stage: test
+  script:
+  - './gradlew --continue testVanillaDebugUnitTest testTvDebugUnitTest'
+  artifacts:
+    when: always
+    paths:
+    - 'app/build/reports/tests/'
     reports:
-      junit: 'app/build/test-results/testVanillaDebugUnitTest/*.xml'
+      junit:
+      - 'app/build/test-results/testVanillaDebugUnitTest/*.xml'
+      - 'app/build/test-results/testTvDebugUnitTest/*.xml'
+
+reuseLint:
+  extends: .checks
+  stage: test
+  needs: []
+  image:
+    name: fsfe/reuse:latest
+    entrypoint: [""]
+  script:
+  - 'reuse lint'
+
+wrapperValidation:
+  extends: .checks
+  stage: test
+  needs: []
+  image: curlimages/curl:latest
+  script:
+  - |
+    version=$(sed -nE 's#^distributionUrl=.*/gradle-(.+)-(bin|all)\.zip$#\1#p' gradle/wrapper/gradle-wrapper.properties)
+    expected=$(curl -fsSL "https://services.gradle.org/distributions/gradle-${version}-wrapper.jar.sha256")
+    echo "${expected}  gradle/wrapper/gradle-wrapper.jar" | sha256sum -c -
 
 uploadDebug:
   stage: upload
   image: curlimages/curl:latest
+  interruptible: false
+  needs: [buildDebug]
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   script:
