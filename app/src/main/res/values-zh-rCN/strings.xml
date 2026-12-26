@@ -110,7 +110,7 @@
     <string name="title_blacklist_manager">隐藏的应用</string>
     <string name="title_apps_games">我的应用和游戏</string>
     <string name="title_apps">应用</string>
-    <string name="title_account_manager">帐号</string>
+    <string name="title_account_manager">账户</string>
     <string name="title_about">关于</string>
     <string name="tab_trending">时下流行</string>
     <string name="tab_top_paid">热门付费</string>
@@ -582,4 +582,441 @@
     <string name="about_terms_summary">你使用 Google Play 时你同意的条款</string>
     <string name="account_anonymous_summary">共享的账户 • 仅免费应用</string>
     <string name="account_remove_default_message">%1$s 是你的默认账户。删除它会重启 Aurora Store 并切换到另一个账户。</string>
+    <string name="account_remove_restart">删除并重启</string>
+    <string name="account_add_anonymous_exists">你已经有一个匿名账户。你只能有一个。</string>
+    <string name="account_default_explainer">Aurora Store 使用默认账户进行浏览和检查更新。要用别的账户安装应用，使用应用页面上的菜单。</string>
+    <string name="action_reset">重置</string>
+    <string name="action_discard">丢弃</string>
+    <string name="action_done">完毕</string>
+    <string name="action_save">保存</string>
+    <string name="action_turn_off">关闭</string>
+    <string name="action_select">选择</string>
+    <string name="action_deselect">取消选择</string>
+    <string name="action_more_options">更多选项</string>
+    <string name="action_clear_selection">清除选择</string>
+    <string name="favorite_added">已添加 %1$s 到收藏</string>
+    <string name="favorite_removed">从收藏中删除了 %1$s</string>
+    <string name="favorite_state_on">在收藏中</string>
+    <string name="favorite_state_off">不在收藏中</string>
+    <string name="action_edit_suggestion">将 “%1$s” 放在搜索框中</string>
+    <string name="action_install_other_account">用别的账户安装</string>
+    <string name="action_update_other_account">用别的账户更新</string>
+    <string name="account_binding_note">这个应用将来的更新也会使用你所选的账户。要撤销此操作，请选择默认账户。</string>
+    <string name="action_uninstall_and_install">卸载和安装</string>
+    <string name="action_install_anyway">仍要安装</string>
+    <string name="details_downloads"><xliff:g id="count">%1$s</xliff:g>+ 次下载</string>
+    <string name="details_size_description">下载大小：%1$s</string>
+    <string name="details_data_safety_unavailable">无信息可用</string>
+    <string name="details_data_safety_unavailable_desc">开发者未声明此应用收集或分享什么数据。</string>
+    <string name="details_reviews_empty">无评论可显示</string>
+    <string name="details_reviews_empty_filter">没有评论匹配此筛选器。试试别的筛选器。</string>
+    <string name="details_reviews_read_all">阅读所有评论</string>
+    <plurals name="download_cancel_all_title">
+        <item quantity="one">Cancelar %d download?</item>
+        <item quantity="many">Cancelar %d downloads?</item>
+        <item quantity="other">取消 %d 项下载？</item>
+    </plurals>
+    <string name="download_cancel_all_confirm">进行中的下载停止，剩余项不会开始。可重试这个列表的每一项。</string>
+    <string name="download_keep">继续下载</string>
+    <string name="download_cleared">从下载中删除了 %1$s</string>
+    <string name="download_group_waiting">正等待安装</string>
+    <plurals name="download_clear_finished_title">
+        <item quantity="one">Limpar %d download concluído?</item>
+        <item quantity="many">Limpar %d downloads concluídos?</item>
+        <item quantity="other">清除 %d 项已完成的下载？</item>
+    </plurals>
+    <string name="download_clear_finished_confirm">从列表中移除了已完成、已失败和已取消的下载项并删除了它们的文件。</string>
+    <string name="details_download_canceled">取消了下载</string>
+    <plurals name="download_force_clear_all_title">
+        <item quantity="one">Limpar %d download?</item>
+        <item quantity="many">Limpar todos os %d downloads?</item>
+        <item quantity="other">清除 %d 个下载？</item>
+    </plurals>
+    <string name="download_force_clear_all_confirm">进行中的下载停止并删除每个已下载的文件。已安装的应用不受影响。</string>
+    <string name="download_none_desc">你下载的应用会出现在这里。</string>
+    <string name="exodus_no_report">Exodus Privacy 还没有这个应用的报告</string>
+    <string name="exodus_latest_trackers">%1$s 中的跟踪器</string>
+    <string name="exodus_show_details">显示详情</string>
+    <string name="exodus_hide_details">隐藏详情</string>
+    <string name="installer_intro">选择 Aurora Store 如何安装应用。会话安装器适用于多数人。</string>
+    <string name="installer_group_recommended">推荐</string>
+    <string name="installer_group_legacy">旧式</string>
+    <string name="installer_not_set_up">尚未设置</string>
+    <string name="installer_change">更改安装器</string>
+    <string name="installer_microg_unavailable">安装 microG Companion 应用，或选择别的安装器。</string>
+    <string name="title_privacy_security">隐私和安全</string>
+    <string name="title_accounts_sign_in">账户和登录</string>
+    <string name="pref_accounts_summary">切换、添加或删除 Aurora Store 用以登录的账户</string>
+    <string name="pref_group_which_apps">要更新哪些应用</string>
+    <string name="pref_group_before_updating">更新前</string>
+    <string name="pref_group_after_installing">安装后</string>
+    <string name="pref_group_your_data">你的数据</string>
+    <string name="pref_summary_joined"><xliff:g id="first">%1$s</xliff:g> • <xliff:g id="second">%2$s</xliff:g></string>
+    <string name="pref_notifications_off_summary">对 Aurora Store 关闭</string>
+    <string name="pref_language_summary_more"><xliff:g id="languages">%1$s</xliff:g> +<xliff:g id="count">%2$d</xliff:g></string>
+    <string name="pref_accounts_summary_anonymous">匿名账户</string>
+    <string name="pref_accounts_summary_google">Google 账户</string>
+    <string name="pref_privacy_summary_lock">应用锁已打开</string>
+    <string name="pref_privacy_summary_proxy">代理已打开</string>
+    <string name="pref_compatibility_summary_device">作为 <xliff:g id="device">%1$s</xliff:g> 显示给 Google Play</string>
+    <plurals name="pref_permissions_summary_required">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> permissão necessária faltando</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> permissões necessárias faltando</item>
+        <item quantity="other">没有 <xliff:g id="count">%1$d</xliff:g> 个必需的权限</item>
+    </plurals>
+    <plurals name="pref_permissions_summary_optional">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> permissão opcional não permitida</item>
+        <item quantity="many"><xliff:g id="count">%1$d</xliff:g> permissões opcionais não permitidas</item>
+        <item quantity="other">未允许 <xliff:g id="count">%1$d</xliff:g> 个可选的权限</item>
+    </plurals>
+    <string name="pref_permissions_summary_all">已允许所有权限</string>
+    <string name="pref_device_profile_summary">Google Play 根据你的设备决定提供哪些应用。选择其他设备查看其获得的应用。</string>
+    <string name="app_lock_no_screen_lock_message">此设备不再有屏幕锁，因此 Aurora Store 无法确认你的身份。请设置一个来继续使用应用锁，或者将应用锁关闭。</string>
+    <string name="app_lock_set_screen_lock">设置屏幕锁</string>
+    <string name="app_lock_turn_off">关闭应用锁</string>
+    <string name="app_lock_timeout_title">多长时间后锁定</string>
+    <string name="app_lock_timeout_immediately">立即</string>
+    <plurals name="app_lock_timeout_seconds">
+        <item quantity="one">%d segundo em plano de fundo</item>
+        <item quantity="many">%d segundos em plano de fundo</item>
+        <item quantity="other">在后台 %d 秒</item>
+    </plurals>
+    <plurals name="app_lock_timeout_minutes">
+        <item quantity="one">%d minuto em plano de fundo</item>
+        <item quantity="many">%d minutos em plano de fundo</item>
+        <item quantity="other">在后台 %d 分钟</item>
+    </plurals>
+    <string name="privacy_reports_title">隐私报告</string>
+    <string name="privacy_reports_summary">显示每个应用中找到的跟踪器（来自 Exodus Privacy）以及没有 Google Play services 时应用运转的好坏（来自 Plexus）。开启此选项时，打开应用的页面会发送其包名给 Aurroa 的服务器和 Plexus。</string>
+    <string name="privacy_reports_off">设置中未启用隐私报告</string>
+    <string name="confirm_deeplink_developer">开发者页面：%1$s</string>
+    <string name="installer_service_disconnected">Aurora 服务在安装期间停止。</string>
+    <string name="installer_service_timeout">Aurora 服务未响应。请重试或更改安装器。</string>
+    <string name="install_error_title">无法安装</string>
+    <string name="installer_status_failure_older">无法在新版本上安装旧版本</string>
+    <string name="pref_install_delete_summary_off">安装后保留已下载的文件</string>
+    <string name="pref_reset_all">重置所有设置</string>
+    <string name="pref_reset_all_message">一切回到刚安装 Aurora Store 时的样子，包括语言、设备伪装、代理和应用锁。你的账户、收藏和隐藏的应用保留。Aurora Store 然后会重启。</string>
+    <string name="pref_vending_version_named">Google Play <xliff:g id="version">%1$s</xliff:g></string>
+    <string name="pref_vending_version_default_desc">伪装设备所报告的版本。除非应用需要特定版本否则保持默认。</string>
+    <string name="pref_network_proxy_off">关</string>
+    <string name="pref_source_filters_desc_fdroid">跳过来自 F-Droid 的应用</string>
+    <plurals name="pref_source_filters_desc_fdroid_count">
+        <item quantity="one">Apps do F-Droid e %1$d outro instalador são ignorados</item>
+        <item quantity="many">Apps do F-Droid e %1$d outros instaladores são ignorados</item>
+        <item quantity="other">跳过了来自 F-Droid 和其他 %1$d 个安装程序的应用</item>
+    </plurals>
+    <string name="source_filters_from_header">更新下列安装器安装的应用</string>
+    <string name="source_filters_any">任何来源</string>
+    <string name="source_filters_any_desc">你在下面跳过的安装程序除外</string>
+    <string name="source_filters_aurora_only">仅 Aurora Store</string>
+    <string name="source_filters_aurora_only_desc">未勾选别的商店安装或手动安装的应用</string>
+    <string name="source_filters_fdroid_desc">由 F-Droid 安装或用其密钥签署</string>
+    <string name="source_filters_pick_title">跳过一个安装程序</string>
+    <string name="source_filters_pick_empty">这台设备上没有其他安装程序</string>
+    <string name="source_filters_pick_manual">输入包名</string>
+    <string name="source_filters_installers_overridden">只勾选了 Aurora Store 安装的应用时不使用</string>
+    <string name="source_filters_add_invalid">输入包名，如 org.fdroid.fdroid</string>
+    <string name="source_filters_add_duplicate">此安装程序已在列表中</string>
+    <string name="asset_pack_warning_title">一些文件会缺失</string>
+    <string name="asset_pack_warning_desc">%1$s 需要资源包，它们是只有 Play Store 能在应用安装后提供的附加文件。Aurora Store 不能下载它们，因此该应用会要求 Google Play 或完全用不了。</string>
+    <string name="details_not_on_play">Google Play 没有这个应用的页面</string>
+    <string name="details_not_on_play_desc">它可能已被删除或在未在这个账户所属的地区提供。</string>
+    <string name="details_not_in_country">未在这个账户所属的地区提供</string>
+    <plurals name="details_available_countries">
+        <item quantity="one">Доступно в %1$d стране</item>
+        <item quantity="few">Доступно в %1$d странах</item>
+        <item quantity="many">Доступно в %1$d странах</item>
+        <item quantity="other">在 %1$d 个地区可用</item>
+    </plurals>
+    <string name="no_version_offered">Google Play 未提供这台设备的版本。如每个应用都这么说，Google Play 可能不接受这台设备的详细信息。在伪装管理器中试试别的设备型号。</string>
+    <plurals name="updates_skipped_new_trackers">
+        <item quantity="one">Пропущено %1$d обновление, добавляющее трекеры</item>
+        <item quantity="few">Пропущено %1$d обновления, добавляющих трекеры</item>
+        <item quantity="many">Пропущено %1$d обновлений, добавляющих трекеры</item>
+        <item quantity="other">跳过了 %1$d 个添加了跟踪器的更新</item>
+    </plurals>
+    <string name="updates_total_size">大约要下载 <xliff:g id="size">%1$s</xliff:g></string>
+    <string name="updates_new_permissions_badge">新权限</string>
+    <string name="updates_metered_title">使用按流量计费连接更新吗？</string>
+    <plurals name="updates_metered_message">
+        <item quantity="one">Вы используете лимитное подключение, например мобильный интернет. При обновлении %1$d приложения будет загружено около %2$s.</item>
+        <item quantity="few">Вы используете лимитное подключение, например мобильный интернет. При обновлении %1$d приложений будет загружено около %2$s.</item>
+        <item quantity="many">Вы используете лимитное подключение, например мобильный интернет. При обновлении %1$d приложений будет загружено около %2$s.</item>
+        <item quantity="other">你正使用按流量计费连接，比如移动数据。更新 %1$d 个应用下载约 %2$s。</item>
+    </plurals>
+    <plurals name="updates_trackers_title">
+        <item quantity="one">%1$d обновление добавляет трекеры</item>
+        <item quantity="few">%1$d обновления добавляют трекеры</item>
+        <item quantity="many">%1$d обновлений добавляют трекеры</item>
+        <item quantity="other">%1$d 个更新添加了跟踪器</item>
+    </plurals>
+    <string name="updates_trackers_desc">Exodus Privacy 列出了这些更新中的跟踪器，已安装版本中没有这些：</string>
+    <plurals name="updates_trackers_row">
+        <item quantity="one">%1$s: %2$d новый трекер</item>
+        <item quantity="few">%1$s: %2$d новых трекера</item>
+        <item quantity="many">%1$s: %2$d новых трекеров</item>
+        <item quantity="other">%1$s: %2$d 个新的跟踪器</item>
+    </plurals>
+    <string name="action_skip_these">跳过这些</string>
+    <plurals name="updates_skipped_refused">
+        <item quantity="one">Пропущено %1$d обновление, которое Google Play уже отклонил</item>
+        <item quantity="few">Пропущено %1$d обновления, которые Google Play уже отклонил</item>
+        <item quantity="many">Пропущено %1$d обновлений, которые Google Play уже отклонил</item>
+        <item quantity="other">跳过了 Google Play 已拒绝的 %1$d 个更新</item>
+    </plurals>
+    <string name="update_refused">Google Play 拒绝了此版本：%1$s。“更新所有“会跳过它。</string>
+    <string name="update_refused_not_available">这个账户没有</string>
+    <string name="update_refused_country">不在这个账户所属的地区提供</string>
+    <string name="update_refused_incompatible">不兼容此设备</string>
+    <string name="update_refused_removed">从 Google Play 被删除</string>
+    <string name="update_refused_needs_account">需要已登录的 Google 账户</string>
+    <string name="app_marker_update">有更新</string>
+    <plurals name="install_favourites_title">
+        <item quantity="one">Установить %d приложение?</item>
+        <item quantity="few">Установить %d приложения?</item>
+        <item quantity="many">Установить %d приложений?</item>
+        <item quantity="other">安装 %d 个应用？</item>
+    </plurals>
+    <plurals name="install_favourites_needed">
+        <item quantity="one">%1$d из %2$d ваших избранных приложений еще не установлено.</item>
+        <item quantity="few">%1$d из %2$d ваших избранных приложений еще не установлены.</item>
+        <item quantity="many">%1$d из %2$d ваших избранных приложений еще не установлено.</item>
+        <item quantity="other">%2$d 个收藏应用中的 %1$d 个还没安装。</item>
+    </plurals>
+    <string name="install_favourites_size">%1$s 待下载。</string>
+    <string name="notification_channel_downloads_desc">应用下载时显示进度</string>
+    <string name="notification_channel_install_desc">应用已安装或更新时告诉你</string>
+    <string name="notification_channel_updates_desc">应用准备好时告诉你</string>
+    <string name="notification_channel_export_desc">导出应用时显示进度和结果</string>
+    <string name="notification_channel_alerts_desc">告知失败的下载和安装以及任何需要你手动进行的事情，比如再次登录</string>
+    <string name="install_permission_needed">允许 Aurora Store 先安装应用</string>
+    <string name="toast_no_settings_page">此设备无此设置页</string>
+    <string name="dispenser_restore_default">恢复默认分发器</string>
+    <string name="toast_review_delete_failed">无法删除你的评论</string>
+    <string name="language_use_system">使用系统语言</string>
+    <string name="language_use_system_desc">和你的设备一样： <xliff:g id="language">%1$s</xliff:g></string>
+    <string name="permission_group_unknown">未在此设备上定义</string>
+    <string name="permission_group_sensitive">需要你的批准</string>
+    <string name="permission_sensitive_title">敏感：%1$s</string>
+    <plurals name="permission_sensitive_count">
+        <item quantity="one">%1$d of %2$d permissions needs your approval before the app can use it.</item>
+        <item quantity="other">%2$d 项权限中的 %1$d 项在应用可以使用它们前需要你批准。</item>
+    </plurals>
+    <string name="permission_sensitive_none">无敏感权限</string>
+    <string name="permission_sensitive_none_desc">应用运行时 Android 系统不会询问你这些权限中的任何一项。</string>
+    <string name="permission_unknown_desc">此设备上安装的应用没有一个定义这个权限，所以 Android 没有它的描述。应用经常定义自己的权限。</string>
+    <string name="webview_unavailable">用 Google 登录需要 Android System Webview，这台设备没有</string>
+    <string name="google_login_signing_in">正在登录…</string>
+    <string name="google_login_load_failed">无法加载 Google 登录页。检查你的网络连接，然后重试。</string>
+    <string name="toast_spoof_imported">导入了 <xliff:g id="device">%1$s</xliff:g></string>
+    <string name="spoof_menu_import">导入了一项设备配置</string>
+    <string name="spoof_menu_export">导出设备的真实配置</string>
+    <string name="updates_more_options">%1$s 的更多选项</string>
+    <string name="updates_last_checked">上次检查 <xliff:g id="time" example="3 hours ago">%1$s</xliff:g></string>
+    <string name="updates_checked_just_now">刚检查过</string>
+    <string name="updates_not_checked">还没检查</string>
+    <string name="updates_notice_failed_title">无法检查更新</string>
+    <string name="updates_notice_failed_desc">检查你的网络连接，然后重试。</string>
+    <string name="updates_notice_account_title">更新检查需要 Google 账户</string>
+    <string name="updates_notice_account_desc">用 Google 登录来检查更新。</string>
+    <string name="updates_notice_off_title">自动更新检查关闭</string>
+    <string name="updates_notice_off_desc">Aurora Store 只在你要求时检查更新。</string>
+    <string name="splash_other_account">使用不同账户</string>
+    <string name="splash_google_desc">你自己的 Google 账户：你买的应用、评论和测试项目。Aurora Store 从不存储你的密码。</string>
+    <string name="splash_anonymous_desc">无需账户。共享的账户可以让你获得免费应用；但你买不了应用、写不了评论或加入不了测试项目。</string>
+    <string name="update_sheet_stop_header">不要这个更新吗？</string>
+    <string name="action_ignore_version_desc">下个版本推出时会提供给你</string>
+    <string name="action_ignore_all_desc">它在“已忽略”下面的“更新”中，不会有更新提示</string>
+    <string name="action_hide_desc">使其脱离“更新”及“我的应用和游戏”部分。在更多 → 隐藏的应用中再次找到它。</string>
+    <string name="ignored_version_snackbar">跳过了 <xliff:g id="app_name">%1$s</xliff:g> 的 <xliff:g id="version_name">%2$s</xliff:g> 版</string>
+    <string name="ignored_all_snackbar">忽略了 <xliff:g id="app_name">%1$s</xliff:g> 的更新</string>
+    <string name="error_connection">无法连接</string>
+    <string name="error_connection_desc">检查你的互联网连接并重试。</string>
+    <string name="paging_load_more_failed">无法加载更多</string>
+    <string name="permission_blocked_title">在设置中允许它</string>
+    <string name="permission_blocked_desc">Android 不会再次请求这个权限。你仍可在 Aurora Store 的设置中允许它。</string>
+    <string name="search_empty_hint">按应用名、开发者或包名搜索</string>
+    <string name="search_for">搜索 “<xliff:g id="query">%1$s</xliff:g>”</string>
+    <string name="search_recent_title">最近搜索</string>
+    <string name="search_filter_min_rating"><xliff:g id="rating">%1$s</xliff:g>+ ★</string>
+    <string name="search_filter_clear">清除 <xliff:g id="filter">%1$s</xliff:g> 筛选器</string>
+    <string name="search_clear_filters">清除筛选器</string>
+    <plurals name="search_filtered_empty">
+        <item quantity="one">No results with these filters. <xliff:g id="count">%1$d</xliff:g> result is hidden.</item>
+        <item quantity="other">这些筛选器没有结果。隐藏了 <xliff:g id="count">%1$d</xliff:g> 个结果。</item>
+    </plurals>
+    <string name="pref_updates_auto_off_desc">Aurora Store 不自己检查更新。你仍可在更新标签页中检查。</string>
+    <string name="pref_updates_auto_notify_desc">在后台检查并在更新准备好时告知。Android 可能请求你允许通知。</string>
+    <string name="pref_updates_auto_install_desc">在 Android 允许情况下在后台安装更新，并告知需要确认的更新。Android 可能请求允许 Aurora Store 在后台运行。</string>
+    <string name="offline_banner_title">你没联网</string>
+    <string name="offline_banner_desc">下载、收藏和设置仍工作</string>
+    <string name="action_network_settings">网络设置</string>
+    <string name="action_dismiss">忽略</string>
+    <string name="dispenser_bad_response">无法读取分发器的响应。如果这个网络有登录页，请先在页面登录。</string>
+    <string name="pref_ui_black_theme">纯黑</string>
+    <string name="pref_ui_black_theme_desc">深色主题时使用黑色背景。在 OLED 屏上省电。</string>
+    <string name="pref_ui_black_theme_light">只应用到深色主题</string>
+    <string name="no_categories_available">无类别可用</string>
+    <string name="search_no_results_desc">检查拼写，或试试较少的或不同的单词。</string>
+    <string name="action_see_all">查看全部</string>
+    <string name="microg_finish_hint">安装了 microG 后你可以完成。要跳过 microG，清除上方的复选框。</string>
+    <string name="microg_installer_prerequisite_title">允许 microG 安装应用</string>
+    <string name="microg_installer_prerequisite_desc">选择 microG 前，允许它安装应用：\n\nPlay Store services → ⋮ → 应用安装器设置 → 允许应用安装</string>
+    <string name="microg_installer_open_settings">打开 microG 设置</string>
+    <string name="microg_settings_unavailable">打不开 microG 设置。从你的应用列表打开 microG。</string>
+    <string name="microg_installer_use">使用 microG</string>
+    <string name="microg_install_anyway">仍要安装应用</string>
+    <string name="microg_install_anyway_warning">没有 microG，这个应用可能不工作或可能一直请求 Google Play services。</string>
+    <string name="manual_download_version_label">版本码</string>
+    <string name="manual_download_advanced_desc">根据版本码安装</string>
+    <string name="manual_download_versions_failed">无法加载版本</string>
+    <string name="manual_download_confirm_title">安装此版本？</string>
+    <string name="manual_download_confirm_text">%1$s\n\n从 Google Play 下载它并安装它。</string>
+    <string name="manual_download_confirm_downgrade">%1$s\n\n这比已安装的版本老 (%2$s)。Android 无法在新版本上安装它，因此会先卸载应用并删除其数据。</string>
+    <string name="manual_download_confirm_keep_data">%1$s\n\n这比已安装的版本老 (%2$s)。会覆盖安装，保留应用的数据。</string>
+    <string name="manual_download_older_than_kept">%1$s\n\n无法安装这个。卸载应用仍会留下 %2$s 版，因其为设备内置或安装于别的配置文件中。</string>
+    <string name="manual_download_older">比已安装版本老（%1$s）</string>
+    <string name="pref_clear_device_owner_confirm">删除 Aurora Store 设备所有者权限？</string>
+    <string name="pref_clear_device_owner_done">Aurora Store 不再是设备管理员</string>
+    <string name="add_dispenser_format">以 https:// 或 http:// 开头</string>
+    <string name="add_dispenser_error_url">输入以 https:// 或 http:// 开头的完整地址</string>
+    <string name="add_dispenser_error_duplicate">此分发器已在列表中</string>
+    <string name="remove_dispenser_last"><xliff:g id="url">%1$s</xliff:g> 是你唯一的分发器。如删除它，匿名登录在你添加别的分发器前不会工作。</string>
+    <string name="dispenser_built_in">内置</string>
+    <plurals name="fav_imported">
+        <item quantity="one">Added %d favorite</item>
+        <item quantity="other">添加了 %d 项收藏</item>
+    </plurals>
+    <string name="fav_import_none">文件中没有新的收藏</string>
+    <plurals name="fav_exported">
+        <item quantity="one">Exported %d favorite</item>
+        <item quantity="other">导出了 %d 项收藏</item>
+    </plurals>
+    <string name="notification_discard_title">放弃下载？</string>
+    <string name="notification_discard_message">将删除 %1$s 的已下载文件。如果之后要安装它，Aurora Store 会再次下载它。</string>
+    <string name="toast_blacklist_unreadable">无法读取隐藏应用的列表，因此什么也没改</string>
+    <plurals name="blacklist_confirm_select_all">
+        <item quantity="one">Hide the %d app listed? It will be left out of Updates and My apps &amp; games.</item>
+        <item quantity="other">隐藏列出的 %d 个应用？它们会脱离“更新”及“我的应用和游戏”。</item>
+    </plurals>
+    <plurals name="blacklist_confirm_remove_all">
+        <item quantity="one">Show the %d hidden app listed again?</item>
+        <item quantity="other">再次显示列出的 %d 个隐藏应用？</item>
+    </plurals>
+    <plurals name="hidden_import_added">
+        <item quantity="one">Added %d app to your hidden apps</item>
+        <item quantity="other">添加了 %d 个应用到隐藏应用</item>
+    </plurals>
+    <string name="hidden_import_none">文件中的所有应用已被隐藏</string>
+    <string name="hidden_apps_desc">你隐藏的应用不会出现在“更新”及“我的应用和游戏”中。</string>
+    <plurals name="hidden_apps_count">
+        <item quantity="one">%d app hidden</item>
+        <item quantity="other">隐藏了 %d 个应用</item>
+    </plurals>
+    <string name="hidden_apps_none">未隐藏应用</string>
+    <string name="hidden_hide_all">隐藏所有列出的应用</string>
+    <string name="hidden_show_all">再次显示所有列出的应用</string>
+    <string name="action_hide">隐藏</string>
+    <string name="action_show_again">再次显示</string>
+    <string name="action_undo">撤销</string>
+    <string name="hidden_snackbar">已隐藏 <xliff:g id="app_name">%1$s</xliff:g></string>
+    <string name="shown_again_snackbar">再次显示了 <xliff:g id="app_name">%1$s</xliff:g></string>
+    <string name="header_hidden_skipped">按照更新设置已跳过</string>
+    <string name="action_change">更改</string>
+    <string name="header_hidden_skipped_desc">Aurora Store 不检查这些应用的更新</string>
+    <string name="hidden_reason_disabled">在这台设备上已禁用</string>
+    <string name="hidden_reason_not_aurora">非 Aurora Store 安装</string>
+    <string name="hidden_reason_fdroid">安装自 F-Droid</string>
+    <string name="hidden_reason_installer">由 <xliff:g id="installer">%1$s</xliff:g> 安装</string>
+    <string name="details_downloading_percent">下载中, <xliff:g id="percent">%1$s</xliff:g></string>
+    <string name="download_uninstalled">已卸载</string>
+    <string name="notification_none_desc">等待安装的已下载应用出现在这里。</string>
+    <string name="device_no_results">无设备匹配</string>
+    <string name="device_group_phones">手机</string>
+    <string name="device_group_tablets">平板</string>
+    <string name="device_group_computers">Chromebooks 和 PC</string>
+    <string name="device_group_tvs">电视</string>
+    <string name="device_group_watches">手表</string>
+    <string name="device_group_cars">汽车</string>
+    <plurals name="notifications_unread">
+        <item quantity="one">Notifications, <xliff:g id="count">%1$d</xliff:g> unread</item>
+        <item quantity="other">通知, <xliff:g id="count">%1$d</xliff:g> 条未读</item>
+    </plurals>
+    <plurals name="downloads_in_progress">
+        <item quantity="one">Downloads, <xliff:g id="count">%1$d</xliff:g> in progress</item>
+        <item quantity="other">下载, <xliff:g id="count">%1$d</xliff:g> 项进行中</item>
+    </plurals>
+    <string name="details_rating_out_of_5">5 星中获评 %1$s 星</string>
+    <string name="details_rating_row">%1$s, %2$s</string>
+    <string name="details_review_rating_needed">发布前选择星级</string>
+    <string name="details_review_next">下条评论</string>
+    <string name="details_review_previous">上条评论</string>
+    <string name="carousel_scroll_back">往回滚动</string>
+    <string name="carousel_scroll_forward">往前滚动</string>
+    <plurals name="details_stars">
+        <item quantity="one">%1$d star</item>
+        <item quantity="other">%1$d 星</item>
+    </plurals>
+    <plurals name="details_reviews_count">
+        <item quantity="one"><xliff:g id="count">%1$s</xliff:g> review</item>
+        <item quantity="other"><xliff:g id="count">%1$s</xliff:g> 条评论</item>
+    </plurals>
+    <string name="details_more_certificate_hash_numbered">证书哈希 %1$d</string>
+    <string name="details_compatibility_status_no_reports">尚无报告</string>
+    <string name="details_compatibility_reports_failed">无法加载社区报告</string>
+    <string name="details_compatibility_gms_used_title">使用 Google Play services</string>
+    <string name="details_compatibility_gms_used_subtitle">人们报告它可在没有它们的情况下工作。</string>
+    <string name="details_compatibility_microg_title">需要 Google Play services 或 microG</string>
+    <string name="details_compatibility_microg_subtitle">人们报告它可搭配 Google Play services 的自由替代品 microG 使用。</string>
+    <plurals name="permission_gate_desc">
+        <item quantity="one">To continue, Aurora Store needs the permission below. The Grant button opens Android\'s settings. Allow the permission there, then come back.</item>
+        <item quantity="other">要继续，Aurora Store 需要下面的权限。每个“授予”按钮会打开 Android 系统设置。在那里允许相应的权限，然后返回。</item>
+    </plurals>
+    <string name="permission_gate_resumes">允许一切后你的下载会自行启动。</string>
+    <string name="installed_sort_filter_on">排序和筛选，应用的筛选器</string>
+    <plurals name="installed_count">
+        <item quantity="one">%1$d app</item>
+        <item quantity="other">%1$d 个应用</item>
+    </plurals>
+    <string name="installed_no_match">无应用匹配</string>
+    <plurals name="installed_uninstall_title">
+        <item quantity="one">Uninstall %1$d app?</item>
+        <item quantity="other">卸载 %1$d 个应用？</item>
+    </plurals>
+    <plurals name="installed_uninstall_more">
+        <item quantity="one">and %1$d more</item>
+        <item quantity="other">和另外 %1$d 个</item>
+    </plurals>
+    <plurals name="installed_uninstall_skipped">
+        <item quantity="one">%1$d selected app is part of the system and can\'t be uninstalled.</item>
+        <item quantity="other">所选的 %1$d 个应用是系统的一部分，无法卸载。</item>
+    </plurals>
+    <string name="installed_uninstall_each">Android 要求你逐个确认。</string>
+    <string name="installed_uninstall_none">没有要卸载的</string>
+    <string name="installed_no_match_desc">试试别的搜索，或重置搜索和筛选器。</string>
+    <string name="updates_sort_relevance">相关度</string>
+    <string name="action_view">查看全屏</string>
+    <string name="details_screenshots">屏幕截图</string>
+    <string name="details_screenshot_of">第 %1$d 张屏幕截图，共 %2$d 张</string>
+    <string name="details_screenshot_position">%1$d / %2$d</string>
+    <string name="link_qr_hint">用手机扫描以打开</string>
+    <string name="language_move_up">上移</string>
+    <string name="language_move_down">下移</string>
+    <string name="language_reorder_hint">轻触并按住来拖动语言。排最前面的语言用来显示本应用和 Google Play。</string>
+    <string name="login_proxy_warning_title">登录跳过你的代理</string>
+    <string name="login_proxy_warning">Google 的登录页用不了 Aurora Store 的代理，因此 Google 会看到你的 IP 地址。匿名登录仍经过代理。</string>
+    <string name="pref_updates_restrictions_metered_short">不按流量计费的网络</string>
+    <string name="pref_updates_restrictions_idle_short">设备空闲</string>
+    <string name="pref_updates_restrictions_battery_short">电量不低</string>
+    <string name="pref_updates_restrictions_none">任何时候</string>
+    <string name="pref_updates_limit_battery">已启用电量优化，因此 Aurora Store 只能通知更新。轻按让它在后台运行。</string>
+    <string name="pref_updates_limit_installer">所选的安装器在每个安装前询问，因此 Aurora Store 通知更新。</string>
+    <string name="pref_updates_limit_owned">由别的商店安装或上次更新的应用在更新前仍会询问。Aurora Store 会发出关于这些内容的通知。</string>
+    <string name="pref_updates_notifications_denied">通知关闭，因此 Aurora Store 无法告知关于更新的信息。</string>
+    <string name="pref_updates_background_denied">除非 Aurora Store 可在后台运行否则无法自行安装更新。</string>
+    <string name="page_of">第 <xliff:g id="number">%1$d</xliff:g> 页，共 <xliff:g id="total">%2$d</xliff:g> 页</string>
+    <string name="action_grant_named">授予 <xliff:g id="permission">%1$s</xliff:g></string>
+    <string name="remove_named">删除 <xliff:g id="name">%1$s</xliff:g></string>
+    <string name="version_change_to">到</string>
 </resources>
