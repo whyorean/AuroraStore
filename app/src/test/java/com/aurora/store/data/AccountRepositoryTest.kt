@@ -6,6 +6,7 @@
 package com.aurora.store.data
 
 import com.aurora.store.data.model.AccountType
+import com.aurora.store.data.providers.LegacyAccountSettings
 import com.aurora.store.data.room.account.Account
 import com.aurora.store.data.room.account.AccountDao
 import com.aurora.store.data.room.account.AppAccountBindingDao
@@ -23,7 +24,10 @@ class AccountRepositoryTest {
     private class FakeAccountDao : AccountDao {
         val rows = mutableMapOf<String, Account>()
 
+        var failWrites = false
+
         override suspend fun upsert(account: Account) {
+            if (failWrites) error("disk full")
             rows[account.id] = account
         }
 
@@ -41,6 +45,17 @@ class AccountRepositoryTest {
 
         override suspend fun setDefaultOnly(id: String) {
             rows.replaceAll { key, account -> account.copy(isDefault = key == id) }
+        }
+    }
+
+    private class FakeLegacySettings(private var account: Account?) : LegacyAccountSettings {
+        var cleared = false
+
+        override fun read(): Account? = account
+
+        override fun clear() {
+            account = null
+            cleared = true
         }
     }
 
@@ -165,5 +180,36 @@ class AccountRepositoryTest {
 
         assertThat(broken.sealStoredCredentials()).isFalse()
         assertThat(dao.getById("a@example.com")!!.aasToken).isEqualTo("aas-secret")
+    }
+
+    @Test
+    fun anAccountOlderVersionsKeptInSettingsMovesIntoTheDatabase() = runBlocking {
+        val legacy = FakeLegacySettings(google("old@example.com", isDefault = true))
+
+        repository.importLegacy(legacy)
+
+        assertThat(repository.getDefault()?.email).isEqualTo("old@example.com")
+        assertThat(legacy.cleared).isTrue()
+    }
+
+    @Test
+    fun theSettingsCopyIsDroppedWhenTheDatabaseAlreadyHasTheAccounts() = runBlocking {
+        dao.upsert(google("current@example.com", isDefault = true))
+        val legacy = FakeLegacySettings(google("stale@example.com", isDefault = true))
+
+        repository.importLegacy(legacy)
+
+        assertThat(dao.getAll().map { it.email }).containsExactly("current@example.com")
+        assertThat(legacy.cleared).isTrue()
+    }
+
+    @Test
+    fun theSettingsCopyStaysUntilTheAccountIsSaved() = runBlocking {
+        dao.failWrites = true
+        val legacy = FakeLegacySettings(google("old@example.com", isDefault = true))
+
+        runCatching { repository.importLegacy(legacy) }
+
+        assertThat(legacy.cleared).isFalse()
     }
 }

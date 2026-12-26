@@ -22,7 +22,7 @@ import com.aurora.extensions.runCatchingCancellable
 import com.aurora.gplayapi.PlayClient
 import com.aurora.store.AuroraApp
 import com.aurora.store.data.helper.DownloadHelper
-import com.aurora.store.data.providers.AccountProvider
+import com.aurora.store.data.providers.AuthProvider
 import com.aurora.store.util.NotificationUtil
 import dagger.hilt.android.AndroidEntryPoint
 import java.io.IOException
@@ -50,6 +50,9 @@ class UnarchivePackageReceiver : BroadcastReceiver() {
     @Inject
     lateinit var downloadHelper: DownloadHelper
 
+    @Inject
+    lateinit var authProvider: AuthProvider
+
     override fun onReceive(context: Context?, intent: Intent?) {
         if (isVAndAbove && context != null && intent?.action == Intent.ACTION_UNARCHIVE_PACKAGE) {
             val packageName = intent.getStringExtra(EXTRA_UNARCHIVE_PACKAGE_NAME)
@@ -73,7 +76,7 @@ class UnarchivePackageReceiver : BroadcastReceiver() {
 
     @RequiresApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)
     private suspend fun unarchive(context: Context, packageName: String, unarchiveId: Int) {
-        if (!AccountProvider.isLoggedIn(context)) {
+        if (!authProvider.isSignedIn) {
             Log.e(TAG, "Failed to authenticate user!")
             with(context.getSystemService<NotificationManager>()!!) {
                 notify(

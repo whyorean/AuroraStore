@@ -31,6 +31,17 @@ class BuildTypeTest {
     }
 
     @Test
+    fun preloadReleaseReadsPreloadFeed() {
+        assertThat(BuildType.RELEASE.selfUpdateFeedUrl("preload"))
+            .isEqualTo(Constants.UPDATE_URL_PRELOAD)
+    }
+
+    @Test
+    fun huaweiReleaseHasNoFeed() {
+        assertThat(BuildType.RELEASE.selfUpdateFeedUrl("huawei")).isNull()
+    }
+
+    @Test
     fun debugBuildsHaveNoFeed() {
         assertThat(BuildType.DEBUG.selfUpdateFeedUrl("tv")).isNull()
         assertThat(BuildType.DEBUG.selfUpdateFeedUrl("vanilla")).isNull()

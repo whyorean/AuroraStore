@@ -11,7 +11,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.aurora.store.data.installer.AppInstaller
 import com.aurora.store.data.model.Installer
-import com.aurora.store.data.providers.AccountProvider
 import com.aurora.store.data.providers.AuthProvider
 import com.aurora.store.data.providers.PermissionProvider
 import com.aurora.store.data.providers.SpoofProvider
@@ -79,11 +78,7 @@ class SettingsViewModel @Inject constructor(
                     .areNotificationsEnabled(),
                 languages = spoofProvider.languages,
                 themeStyle = Preferences.getInteger(context, PREFERENCE_THEME_STYLE),
-                isAnonymous = if (AccountProvider.isLoggedIn(context)) {
-                    authProvider.isAnonymous
-                } else {
-                    null
-                },
+                isAnonymous = authProvider.defaultAccount?.isAnonymous,
                 appLock = Preferences.getBoolean(context, PREFERENCE_APP_LOCK_ENABLED, false),
                 proxy = Preferences.getString(context, PREFERENCE_PROXY_URL).isNotBlank(),
                 spoofedDevice = if (spoofProvider.isDeviceSpoofEnabled) {

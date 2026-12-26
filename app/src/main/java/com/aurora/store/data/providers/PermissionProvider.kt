@@ -29,6 +29,7 @@ import com.aurora.extensions.requiresObbDir
 import com.aurora.gplayapi.model.App
 import com.aurora.store.BuildConfig
 import com.aurora.store.R
+import com.aurora.store.data.installer.AppInstaller
 import com.aurora.store.data.model.Permission
 import com.aurora.store.data.model.PermissionType
 import com.aurora.store.util.PackageUtil
@@ -45,7 +46,11 @@ class PermissionProvider(private val fragment: Fragment) :
          * Checks if Aurora Store has permissions to install the given app
          */
         fun isPermittedToInstall(context: Context, app: App): Boolean {
-            if (!isGranted(context, PermissionType.INSTALL_UNKNOWN_APPS)) return false
+            if (AppInstaller.installsAsAurora(context) &&
+                !isGranted(context, PermissionType.INSTALL_UNKNOWN_APPS)
+            ) {
+                return false
+            }
             return !app.fileList.requiresObbDir() || context.canWriteObbs()
         }
 

@@ -10,7 +10,6 @@ import android.util.Log
 import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.aurora.Constants
 import com.aurora.gplayapi.session.AuthenticatedSession
 import com.aurora.gplayapi.session.TokenType
 import com.aurora.store.AuroraApp
@@ -18,7 +17,6 @@ import com.aurora.store.R
 import com.aurora.store.data.event.AuthEvent
 import com.aurora.store.data.model.AccountType
 import com.aurora.store.data.model.AuthState
-import com.aurora.store.data.providers.AccountProvider
 import com.aurora.store.data.providers.AuthProvider
 import com.aurora.store.data.providers.GoogleAccountTokenProvider
 import com.aurora.store.data.providers.SpoofProvider
@@ -26,7 +24,6 @@ import com.aurora.store.data.providers.authFailureMessage
 import com.aurora.store.data.providers.isDispenserProblem
 import com.aurora.store.util.AC2DMTask
 import com.aurora.store.util.PackageUtil
-import com.aurora.store.util.Preferences
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.net.ConnectException
@@ -125,8 +122,6 @@ class AuthViewModel @Inject constructor(
     /**
      * Adds a Google account WITHOUT changing the active default (used by the account screen's
      * "add account" flow). Does not touch [authState], so the current session/UI is unaffected.
-     * Re-syncs the prefs to the real default afterwards, because the AC2DM step
-     * ([buildAuthData]) writes the new account's e-mail/token into the legacy prefs mid-flow.
      */
     fun addGoogleAuthData(email: String, token: String) {
         viewModelScope.launch(Dispatchers.IO) {
@@ -142,7 +137,6 @@ class AuthViewModel @Inject constructor(
                     makeDefault = false
                 )
             }
-            authProvider.syncDefaultToPrefs()
             _accountAdded.emit(
                 result.exceptionOrNull()?.let {
                     googleLoginError(it, R.string.failed_to_generate_session)
@@ -184,14 +178,10 @@ class AuthViewModel @Inject constructor(
                     val aasToken = response["Token"]
                     if (aasToken != null) {
                         val accountEmail = response["Email"]?.takeIf { it.isNotBlank() } ?: email
-                        Preferences.putString(context, Constants.ACCOUNT_EMAIL_PLAIN, accountEmail)
-                        Preferences.putString(context, Constants.ACCOUNT_AAS_PLAIN, aasToken)
                         AuroraApp.events.send(
                             AuthEvent.GoogleLogin(true, accountEmail, aasToken)
                         )
                     } else {
-                        Preferences.putString(context, Constants.ACCOUNT_EMAIL_PLAIN, "")
-                        Preferences.putString(context, Constants.ACCOUNT_AAS_PLAIN, "")
                         AuroraApp.events.send(AuthEvent.GoogleLogin(false, "", ""))
                     }
                 } else {
@@ -225,11 +215,11 @@ class AuthViewModel @Inject constructor(
     fun retry() = updateAuthState()
 
     val canRetrySavedSession: Boolean
-        get() = AccountProvider.isLoggedIn(context) && !authProvider.isSessionRepeatedlyRejected
+        get() = authProvider.isSignedIn && !authProvider.isSessionRepeatedlyRejected
 
     val canContinueOffline: Boolean
         get() {
-            if (!AccountProvider.isLoggedIn(context) || authProvider.wasSessionRejected) {
+            if (!authProvider.isSignedIn || authProvider.wasSessionRejected) {
                 return false
             }
             val session = authProvider.authData ?: return false
@@ -241,7 +231,7 @@ class AuthViewModel @Inject constructor(
             if (authProvider.isSessionRepeatedlyRejected) {
                 Log.w(TAG, "Session rejected again right after re-validation, not retrying")
                 _authState.value = AuthState.Failed(context.getString(R.string.session_rejected))
-            } else if (AccountProvider.isLoggedIn(context)) {
+            } else if (authProvider.isSignedIn) {
                 _authState.value = AuthState.Available
                 buildSavedAuthData()
             } else {
@@ -259,30 +249,22 @@ class AuthViewModel @Inject constructor(
                     _authState.value = AuthState.Valid
                 } else {
                     // Generate and validate new auth
-                    when (AccountProvider.getAccountType(context)) {
+                    val account = checkNotNull(authProvider.defaultAccount) { "Signed out" }
+                    when (account.type) {
                         AccountType.ANONYMOUS -> {
                             _authState.value = AuthState.Fetching
                             saveAnonymousAuthData()
                         }
 
-                        AccountType.GOOGLE -> {
-                            val email = AccountProvider.getLoginEmail(context)
-                            val tokenPair = AccountProvider.getLoginToken(context)
+                        AccountType.GOOGLE -> when (val aasToken = account.aasToken) {
+                            null -> _authState.value = AuthState.PendingAccountManager(
+                                account.email,
+                                checkNotNull(account.authToken) { "No token to refresh" }
+                            )
 
-                            if (email == null || tokenPair == null) {
-                                throw Exception()
-                            }
-
-                            when (tokenPair.second) {
-                                TokenType.AAS -> {
-                                    _authState.value = AuthState.Fetching
-                                    saveGoogleAuthData(email, tokenPair.first, TokenType.AAS)
-                                }
-
-                                TokenType.AUTH -> {
-                                    _authState.value =
-                                        AuthState.PendingAccountManager(email, tokenPair.first)
-                                }
+                            else -> {
+                                _authState.value = AuthState.Fetching
+                                saveGoogleAuthData(account.email, aasToken, TokenType.AAS)
                             }
                         }
                     }
@@ -304,33 +286,14 @@ class AuthViewModel @Inject constructor(
     ) {
         _authState.value = AuthState.Verifying
         if (authData.authToken.isNotEmpty() && authData.deviceConfigToken.isNotEmpty()) {
-            authProvider.saveAuthData(authData)
-            val tokenType =
-                if (authData.aasToken.isNullOrBlank()) TokenType.AUTH else TokenType.AAS
-            AccountProvider.login(
-                context,
-                authData.email,
-                authData.aasToken?.ifBlank { authData.authToken } ?: authData.authToken,
-                tokenType,
-                accountType
-            )
-            // Record whether this Google session relies on microG's AccountManager so we
-            // can warn the user if microG is later uninstalled.
-            Preferences.putBoolean(
-                context,
-                Preferences.PREFERENCE_AUTH_VIA_MICROG,
-                accountType == AccountType.GOOGLE &&
-                    tokenType == TokenType.AUTH &&
-                    PackageUtil.hasSupportedMicroGVariant(context)
-            )
+            // Recorded so the user can be warned if microG is later uninstalled
+            val authViaMicroG = accountType == AccountType.GOOGLE &&
+                authData.aasToken.isNullOrBlank() &&
+                PackageUtil.hasSupportedMicroGVariant(context)
             authProvider.persistAccount(
                 authData = authData,
                 accountType = accountType,
-                authViaMicroG = Preferences.getBoolean(
-                    context,
-                    Preferences.PREFERENCE_AUTH_VIA_MICROG,
-                    false
-                ),
+                authViaMicroG = authViaMicroG,
                 makeDefault = true
             )
             _authState.value = AuthState.SignedIn

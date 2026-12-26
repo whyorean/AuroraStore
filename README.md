@@ -74,7 +74,7 @@ Please only download the latest stable releases from one of these sources:
 - [F-Droid](https://f-droid.org/packages/com.aurora.store/) (signed by F-Droid, [more details](https://f-droid.org/docs/Signing_Process/))
 - [App Gallery](https://appgallery.huawei.com/app/C110907863) (limited to certain countries)
 
-You can also get latest debug builds signed with AOSP test keys for testing latest changes from our [GitLab Package Registry](https://gitlab.com/AuroraOSS/AuroraStore/-/packages/24103616).
+You can also get latest debug builds signed with AOSP test keys for testing latest changes from our [GitLab Package Registry](https://gitlab.com/AuroraOSS/AuroraStore/-/packages).
 
 ## Certificate Fingerprints
 

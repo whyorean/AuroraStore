@@ -46,6 +46,8 @@ class ScreenSavedStateTest {
                     screen == Screen.StreamBrowse::class.java &&
                         it.type == StreamCluster::class.java
                 }
+                // Replaces the stack it was taken from, so the saved state doesn't grow
+                .filterNot { screen == Screen.Splash::class.java && it.name == "resume" }
                 .map { "${screen.simpleName}.${it.name}: ${it.type.simpleName}" }
         }
         assertWithMessage("Screen fields that can grow past what saved state allows")

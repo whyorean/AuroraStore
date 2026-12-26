@@ -31,7 +31,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
@@ -65,6 +64,7 @@ import com.aurora.store.compose.composable.collapsingBar
 import com.aurora.store.compose.composable.exceptBottom
 import com.aurora.store.compose.composable.pagingFooter
 import com.aurora.store.compose.composable.plus
+import com.aurora.store.compose.composable.rememberFreeUpSpace
 import com.aurora.store.compose.composable.rememberShortWindowBarBehavior
 import com.aurora.store.compose.composition.LocalMessenger
 import com.aurora.store.compose.navigation.Destination
@@ -77,7 +77,6 @@ import com.aurora.store.data.model.StorageRequirement
 import com.aurora.store.data.room.download.Download
 import com.aurora.store.data.room.download.forPackage
 import com.aurora.store.data.room.favourite.Favourite
-import com.aurora.store.util.StorageUtil
 import com.aurora.store.viewmodel.all.FavouriteViewModel
 import java.util.Calendar
 import kotlin.random.Random
@@ -88,7 +87,6 @@ fun FavouriteScreen(
     onNavigateTo: (Destination) -> Unit,
     viewModel: FavouriteViewModel = hiltViewModel()
 ) {
-    val context = LocalContext.current
     val resources = LocalResources.current
     val messenger = LocalMessenger.current
     val favourites = viewModel.favourites.collectAsLazyPagingItems()
@@ -195,12 +193,13 @@ fun FavouriteScreen(
         }
     )
 
+    val freeUpSpace = rememberFreeUpSpace()
     storageWarning?.let { requirement ->
         InsufficientStorageDialog(
             requirement = requirement,
             onFreeUpSpace = {
                 storageWarning = null
-                StorageUtil.openFreeUpSpace(context)
+                freeUpSpace(requirement)
             },
             onDismiss = { storageWarning = null }
         )

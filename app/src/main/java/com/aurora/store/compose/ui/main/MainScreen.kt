@@ -56,6 +56,7 @@ import com.aurora.store.compose.composable.TrackerUpdateWarningDialog
 import com.aurora.store.compose.composable.badgeText
 import com.aurora.store.compose.composable.collapsingBar
 import com.aurora.store.compose.composable.maxContentWidth
+import com.aurora.store.compose.composable.rememberFreeUpSpace
 import com.aurora.store.compose.composable.rememberShortWindowBarBehavior
 import com.aurora.store.compose.composition.LocalMessenger
 import com.aurora.store.compose.composition.LocalNetworkStatus
@@ -79,7 +80,6 @@ import com.aurora.store.util.PackageUtil
 import com.aurora.store.util.Preferences
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_WARN_PERMISSIONS
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_WARN_TRACKERS
-import com.aurora.store.util.StorageUtil
 import com.aurora.store.viewmodel.all.UpdatesViewModel
 import com.aurora.store.viewmodel.commons.MoreViewModel
 import com.aurora.store.viewmodel.notifications.NotificationsViewModel
@@ -552,12 +552,13 @@ fun MainScreen(
         )
     }
 
+    val freeUpSpace = rememberFreeUpSpace()
     storageWarning?.let { requirement ->
         InsufficientStorageDialog(
             requirement = requirement,
             onFreeUpSpace = {
                 storageWarning = null
-                StorageUtil.openFreeUpSpace(context)
+                freeUpSpace(requirement)
             },
             onDismiss = { storageWarning = null }
         )

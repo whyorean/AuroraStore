@@ -29,6 +29,8 @@ object Constants {
         "https://auroraoss.com/downloads/AuroraStore/Feeds/nightly_feed.json"
     const val UPDATE_URL_TV =
         "https://auroraoss.com/downloads/AuroraStore/Feeds/tv_release_feed.json"
+    const val UPDATE_URL_PRELOAD =
+        "https://auroraoss.com/downloads/AuroraStore/Feeds/preload_release_feed.json"
 
     // Channel IDs carry a version suffix where the importance changed from a previous
     // release: Android ignores importance edits on an already-created channel, so a new ID

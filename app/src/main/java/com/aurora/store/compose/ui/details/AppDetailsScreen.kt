@@ -92,6 +92,7 @@ import com.aurora.store.compose.composable.bottomOnly
 import com.aurora.store.compose.composable.collapsingBar
 import com.aurora.store.compose.composable.exceptBottom
 import com.aurora.store.compose.composable.offersNoVersion
+import com.aurora.store.compose.composable.rememberFreeUpSpace
 import com.aurora.store.compose.composable.rememberShortWindowBarBehavior
 import com.aurora.store.compose.composable.shouldWarnAboutAssetPacks
 import com.aurora.store.compose.composition.LocalMessenger
@@ -148,7 +149,6 @@ import com.aurora.store.util.Preferences
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_WARN_PERMISSIONS
 import com.aurora.store.util.Preferences.PREFERENCE_UPDATES_WARN_TRACKERS
 import com.aurora.store.util.ShortcutManagerUtil
-import com.aurora.store.util.StorageUtil
 import com.aurora.store.viewmodel.details.AppDetailsViewModel
 import com.aurora.store.viewmodel.details.PermissionViewModel
 import com.jakewharton.processphoenix.ProcessPhoenix
@@ -670,12 +670,13 @@ private fun ScreenContentApp(
         )
     }
 
+    val freeUpSpace = rememberFreeUpSpace()
     storageWarning?.let { requirement ->
         InsufficientStorageDialog(
             requirement = requirement,
             onFreeUpSpace = {
                 onDismissStorageWarning()
-                StorageUtil.openFreeUpSpace(context)
+                freeUpSpace(requirement)
             },
             onDismiss = onDismissStorageWarning
         )

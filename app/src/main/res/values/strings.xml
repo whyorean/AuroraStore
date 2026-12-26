@@ -474,6 +474,7 @@
     <string name="app_marker_update">"Update available"</string>
     <string name="insufficient_storage_title">Not enough space</string>
     <string name="insufficient_storage_desc">%1$s needs %2$s, but only %3$s is available.</string>
+    <string name="free_up_space_unavailable">Couldn\'t open storage settings. Free up space in your device\'s settings, then try again.</string>
     <string name="insufficient_storage_hint">Free up %1$s and try again.</string>
     <plurals name="install_favourites_title">
         <item quantity="one">Install %d app?</item>

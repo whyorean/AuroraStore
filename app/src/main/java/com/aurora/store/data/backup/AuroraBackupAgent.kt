@@ -12,7 +12,7 @@ import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteException
 import android.os.ParcelFileDescriptor
 import android.util.Log
-import com.aurora.store.data.providers.AccountProvider
+import com.aurora.store.data.providers.LegacyAccountPrefs
 import com.aurora.store.data.room.RoomModule
 
 private const val TAG = "AuroraBackupAgent"
@@ -38,7 +38,7 @@ class AuroraBackupAgent : BackupAgent() {
 
     override fun onRestoreFinished() {
         // Synchronous: this process is usually killed right after the restore finishes
-        AccountProvider.logout(this, synchronous = true)
+        LegacyAccountPrefs(this, synchronous = true).clear()
 
         val database = getDatabasePath(RoomModule.DATABASE)
         if (!database.exists()) return

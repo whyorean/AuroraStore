@@ -4,50 +4,171 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 
+include:
+- template: Jobs/Secret-Detection.gitlab-ci.yml
+- template: Jobs/SAST.gitlab-ci.yml
+
+# Checks run on merge requests; a merge into master only builds and uploads the debug APK.
+workflow:
+  rules:
+  - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    variables:
+      SAST_DISABLED: "true"
+      SECRET_DETECTION_DISABLED: "true"
+  - if: $CI_PIPELINE_SOURCE == "web"
+
 variables:
+  # GitLab's scan templates skip merge request pipelines without this
+  AST_ENABLE_MR_PIPELINES: "true"
+  PACKAGE_NAME: "debug"
   PACKAGE_VERSION: "continuous"
+  DEBUG_BUILDS_TO_KEEP: "10"
   DEBUG_BINARY: "com.aurora.store.vanilla.debug_${CI_COMMIT_SHORT_SHA}.apk"
   DEBUG_BINARY_PATH: "app/build/outputs/apk/vanilla/debug/app-vanilla-debug.apk"
-  PACKAGE_REGISTRY_URL: "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/debug/${PACKAGE_VERSION}"
+  PACKAGE_REGISTRY_URL: "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${PACKAGE_NAME}/${PACKAGE_VERSION}"
+  GRADLE_USER_HOME: "${CI_PROJECT_DIR}/.gradle-home"
 
 stages:
 - build
-- lint
 - test
 - upload
 
-assembleVanillaDebug:
+default:
+  interruptible: true
+
+.gradle:
+  image: theimpulson/gitlab-ci-android:latest@sha256:f5bb9d2f4a2f19e4f491b8d0b91e77859876a3b9ba69a0e23353a6f9f85884c2
+  needs: []
+  cache:
+    key:
+      files:
+      - gradle/libs.versions.toml
+      - gradle/wrapper/gradle-wrapper.properties
+    paths:
+    - .gradle-home/caches/modules-2/
+    - .gradle-home/wrapper/
+    policy: pull
+
+.checks:
+  rules:
+  - if: $CI_PIPELINE_SOURCE == "push"
+    when: never
+  - when: on_success
+
+# fsfe/reuse runs reuse lint and has python3 for scripts/
+.python-image:
+  image:
+    name: fsfe/reuse:latest@sha256:2748d04c2adeb747c9a44831bc99a9cbfd7bf7ff6fc371a4b63204944e3e47b6
+    entrypoint: [""]
+
+.curl-image:
+  image: curlimages/curl:latest@sha256:7e4453d5b75226300a567e6b7b865d8c0da503d1550bbf5cd57849d69c8d9d4c
+
+buildDebug:
+  extends: .gradle
   stage: build
-  image: theimpulson/gitlab-ci-android:latest
+  cache:
+    policy: pull-push
   script:
-    - './gradlew assembleVanillaDebug'
+  - './gradlew assembleVanillaDebug compileHuaweiDebugKotlin compilePreloadDebugKotlin compileTvDebugKotlin'
+  - |
+    if [ -n "$(git status --porcelain -- app/schemas)" ]; then
+      echo "The database schema changed, but app/schemas doesn't have the change committed:"
+      git status --porcelain -- app/schemas
+      exit 1
+    fi
   artifacts:
+    when: always
+    expire_in: 1 week
     paths:
     - $DEBUG_BINARY_PATH
     - 'app/schemas/com.aurora.store.data.room.AuroraDatabase/'
 
-lintChecks:
-  stage: lint
-  image: theimpulson/gitlab-ci-android:latest
-  script:
-    - './gradlew ktlintCheck'
-
-unitTests:
+releaseBuild:
+  extends: .gradle
   stage: test
-  image: theimpulson/gitlab-ci-android:latest
+  rules:
+  - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == $CI_DEFAULT_BRANCH && $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME !~ /^weblate-/
+  - if: $CI_PIPELINE_SOURCE == "web"
+    when: manual
+    allow_failure: true
+  parallel:
+    matrix:
+    - FLAVOR: [Vanilla, Huawei, Preload, Tv]
   script:
-    - './gradlew testVanillaDebugUnitTest'
+  - './gradlew assemble${FLAVOR}Release'
+
+lintChecks:
+  extends: [.gradle, .checks]
+  stage: test
+  script:
+  - './gradlew --continue ktlintCheck lintVanillaDebug lintTvDebug'
   artifacts:
     when: always
     paths:
-    - 'app/build/reports/tests/testVanillaDebugUnitTest/'
+    - 'app/build/reports/lint-results-*.html'
+
+unitTests:
+  extends: [.gradle, .checks]
+  stage: test
+  script:
+  - './gradlew --continue testVanillaDebugUnitTest testTvDebugUnitTest'
+  artifacts:
+    when: always
+    paths:
+    - 'app/build/reports/tests/'
     reports:
-      junit: 'app/build/test-results/testVanillaDebugUnitTest/*.xml'
+      junit:
+      - 'app/build/test-results/testVanillaDebugUnitTest/*.xml'
+      - 'app/build/test-results/testTvDebugUnitTest/*.xml'
+
+reuseLint:
+  extends: [.checks, .python-image]
+  stage: test
+  needs: []
+  script:
+  - 'reuse lint'
+
+changelogCheck:
+  extends: .python-image
+  stage: test
+  needs: []
+  rules:
+  - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == $CI_DEFAULT_BRANCH
+  allow_failure:
+    exit_codes: 3
+  script:
+  - 'python3 scripts/check-changelogs.py'
+
+wrapperValidation:
+  extends: [.checks, .curl-image]
+  stage: test
+  needs: []
+  script:
+  - |
+    version=$(sed -nE 's#^distributionUrl=.*/gradle-(.+)-(bin|all)\.zip$#\1#p' gradle/wrapper/gradle-wrapper.properties)
+    expected=$(curl -fsSL "https://services.gradle.org/distributions/gradle-${version}-wrapper.jar.sha256")
+    echo "${expected}  gradle/wrapper/gradle-wrapper.jar" | sha256sum -c -
 
 uploadDebug:
+  extends: .curl-image
   stage: upload
-  image: curlimages/curl:latest
+  interruptible: false
+  needs: [buildDebug]
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   script:
     - 'curl --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file ${DEBUG_BINARY_PATH} ${PACKAGE_REGISTRY_URL}/${DEBUG_BINARY}'
+
+pruneDebugBuilds:
+  extends: .python-image
+  stage: upload
+  interruptible: false
+  needs: [uploadDebug]
+  # Deleting package files needs the pipeline to be started by a Maintainer or Owner
+  allow_failure: true
+  rules:
+  - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+  - 'python3 scripts/prune-debug-builds.py ${PACKAGE_NAME} ${PACKAGE_VERSION} ${DEBUG_BUILDS_TO_KEEP}'

@@ -142,7 +142,7 @@
             "defaultValue": "''"
           },
           {
-            "fieldPath": "olderVersionApproved",
+            "fieldPath": "olderVersionApproval",
             "columnName": "olderVersionApproved",
             "affinity": "INTEGER",
             "notNull": true,
