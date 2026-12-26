@@ -13,7 +13,7 @@
     <string name="action_close">Tutup</string>
     <string name="action_clear">Hapus</string>
     <string name="action_cancel">Batalkan</string>
-    <string name="action_blacklist_add">Tambahkan ke daftar blokir</string>
+    <string name="action_blacklist_add">Sembunyikan aplikasi ini</string>
     <string name="action_back">Kembali</string>
     <string name="about_telegram_summary">Gabung di grup Dukungan Aurora untuk diskusi atau saran.</string>
     <string name="about_telegram">Telegram</string>
@@ -36,7 +36,7 @@
     <string name="account_login_using">Masuk menggunakan</string>
     <string name="about_libera_summary">Jadilah patron di Liberapay</string>
     <string name="details_beta">Program beta</string>
-    <string name="action_whitelist">Daftar Putih</string>
+    <string name="action_whitelist">Tampilkan aplikasi ini lagi</string>
     <string name="action_update_all">Perbarui semua</string>
     <string name="action_update">Perbarui</string>
     <string name="action_info">Info aplikasi</string>
@@ -51,7 +51,7 @@
     <string name="action_grant">Izinkan</string>
     <string name="toast_clipboard_copied">Disalin ke papan klip</string>
     <string name="toast_anonymous_restriction">Tidak tersedia di akun anonim</string>
-    <string name="title_blacklist_manager">Pengelola daftar hitam</string>
+    <string name="title_blacklist_manager">Aplikasi tersembunyi</string>
     <string name="title_apps_games">Aplikasi &amp; permainan saya</string>
     <string name="title_apps">Aplikasi</string>
     <string name="title_account_manager">Akun</string>
@@ -68,7 +68,7 @@
     <string name="title_manual_download">Unduh manual</string>
     <string name="toast_rated_success">Dinilai, mungkin perlu beberapa saat untuk muncul</string>
     <string name="toast_rated_failed">Tidak dapat mengirimkan peringkat</string>
-    <string name="toast_aas_token_failed">Tidak dapat membuat Token AAS</string>
+    <string name="toast_aas_token_failed">Tidak dapat menyelesaikan proses masuk dengan Google. Coba lagi.</string>
     <string name="onboarding_permission_installer_desc">Izinkan memasang aplikasi dari Aurora Store</string>
     <string name="onboarding_permission_installer">Perizinan pemasang</string>
     <string name="onboarding_permission_esa_desc">Untuk menyimpan berkas ekspansi APK (OBB) untuk aplikasi &amp; game berukuran besar.</string>
@@ -77,15 +77,15 @@
     <string name="onboarding_title_welcome">Selamat Datang</string>
     <string name="onboarding_title_permissions">Perizinan</string>
     <string name="installer_status_success">Berhasil dipasang</string>
-    <string name="installer_status_failure_storage">Ruang memori tidak cukup</string>
-    <string name="installer_status_failure_invalid">APK tidak sah atau rusak</string>
-    <string name="installer_status_failure_incompatible">Aplikasi tidak cocok</string>
-    <string name="installer_status_failure_conflict">Terdapat paket yang bemasalah</string>
-    <string name="installer_status_failure_session">Tidak dapat membuat sesi</string>
-    <string name="installer_status_failure_blocked">Pemasangan diblokir</string>
-    <string name="installer_status_failure">Pemasang gagal</string>
+    <string name="installer_status_failure_storage">Ruang penyimpanan tidak cukup. Kosongkan ruang lalu coba lagi.</string>
+    <string name="installer_status_failure_invalid">File yang diunduh rusak. Unduh aplikasi lagi.</string>
+    <string name="installer_status_failure_incompatible">Aplikasi ini tidak kompatibel dengan perangkat ini</string>
+    <string name="installer_status_failure_conflict">Versi yang ditandatangani dengan kunci berbeda sudah terinstal. Copot pemasangannya terlebih dahulu.</string>
+    <string name="installer_status_failure_session">Tidak dapat memulai penginstalan. Coba lagi, atau pilih installer lain di Pengaturan.</string>
+    <string name="installer_status_failure_blocked">Android memblokir penginstalan</string>
+    <string name="installer_status_failure">Tidak dapat menginstal aplikasi</string>
     <string name="installer_service_available">Layanan Aurora tersedia dan siap dipasang.</string>
-    <string name="installer_root_unavailable">Tidak ada akses root. Berikan aksesnya atau ubah pemasang.</string>
+    <string name="installer_root_unavailable">Aurora Store tidak memiliki akses root. Izinkan di pengelola root Anda, lalu coba lagi.</string>
     <string name="menu_terms">Ketentuan layanan</string>
     <string name="menu_license">Lisensi</string>
     <string name="menu_disclaimer">Penyanggahan</string>
@@ -167,8 +167,8 @@
     <string name="onboarding_permission_notifications">Pemberitahuan</string>
     <string name="onboarding_permission_notifications_desc">Mengirim pemberitahuan mengenai status pemasangan</string>
     <string name="session_good">Semuanya baik.</string>
-    <string name="error">Terjadi kesalahan!</string>
-    <string name="permissions_denied">Izin yang diperlukan telah ditolak. Mohon berikan izin untuk melanjutkan tindakan</string>
+    <string name="error">Terjadi kesalahan</string>
+    <string name="permissions_denied">Izin tidak diberikan</string>
     <string name="menu">Menu</string>
     <string name="session_verifying">Memverifikasi sesi</string>
     <string name="search_hint">Cari aplikasi &amp; permainan</string>
@@ -185,30 +185,30 @@
     <plurals name="notification_updates_available">
         <item quantity="other"><xliff:g id="apps_count">%1$d</xliff:g> pembaruan tersedia</item>
     </plurals>
-    <string name="installer_shizuku_unavailable">Shizuku tidak terpasang atau belum diatur dengan benar.</string>
+    <string name="installer_shizuku_unavailable">Shizuku tidak berjalan, atau Aurora Store tidak memiliki izin. Buka Shizuku, jalankan, lalu coba lagi.</string>
     <string name="toast_import_success">Konfigurasi perangkat diimpor</string>
     <string name="toast_import_failed">Tidak dapat mengimpor konfigurasi perangkat</string>
     <string name="notification_channel_updates">Notifikasi pembaruan</string>
-    <string name="server_maintenance">Server tidak berfungsi untuk pemeliharaan</string>
+    <string name="server_maintenance">Server sedang dalam pemeliharaan. Coba lagi nanti.</string>
     <string name="notification_updates_available_desc_1">Versi terbaru dari <xliff:g id="app_one_name">%1$s</xliff:g> sudah tersedia</string>
     <plurals name="notification_updates_available_desc_4">
-        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g> dan <xliff:g id="apps_count">%4$d</xliff:g> lainnya</item>
+        <item quantity="other"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g>, <xliff:g id="app_three_name">%3$s</xliff:g>, dan <xliff:g id="apps_count">%4$d</xliff:g> lainnya</item>
     </plurals>
-    <string name="access_denied_using_vpn">Akses ditolak! Apakah Anda menggunakan VPN atau Tor?</string>
-    <string name="bad_request">Kesalahan internal! Silakan coba lagi setelah beberapa saat</string>
-    <string name="login_rate_limited">Kuota Anda dibatasi</string>
-    <string name="failed_to_fetch_report">Gagal mengambil laporan privasi</string>
-    <string name="server_unreachable">Server tidak dapat dijangkau</string>
-    <string name="failed_generating_session">Gagal membuat sesi, kode kesalahan: <xliff:g id="status_code">%1$d</xliff:g></string>
+    <string name="access_denied_using_vpn">Server menolak permintaan. Jika Anda menggunakan VPN atau Tor, matikan atau coba dispenser lain, lalu coba lagi.</string>
+    <string name="bad_request">Terjadi kesalahan. Coba lagi dalam beberapa menit.</string>
+    <string name="login_rate_limited">Terlalu banyak percobaan. Tunggu beberapa menit, lalu coba lagi.</string>
+    <string name="failed_to_fetch_report">Tidak dapat memuat laporan privasi</string>
+    <string name="server_unreachable">Tidak dapat menjangkau server. Periksa koneksi Anda, lalu coba lagi.</string>
+    <string name="failed_generating_session">Tidak dapat memasukkan Anda (error <xliff:g id="status_code">%1$d</xliff:g>). Coba lagi nanti.</string>
     <string name="pref_vending_version_device">Bawaan (dari konfigurasi perangkat)</string>
     <string name="check_connectivity">Periksa sambungan internet</string>
     <string name="pref_vending_version_title">Versi Google Play</string>
-    <string name="failed_to_generate_session">Tidak dapat membuat sesi</string>
+    <string name="failed_to_generate_session">Tidak dapat memasukkan Anda. Periksa koneksi Anda dan coba lagi.</string>
     <string name="details_ratings_title_hint">Judul ulasan</string>
     <string name="pref_network_proxy_url">URL Proksi</string>
     <string name="app_links_desc">Izinkan Aurora Store untuk membuka tautan yang didukung</string>
     <string name="onboarding_permission_doze">Unduhan latar belakang</string>
-    <string name="toast_proxy_invalid">URL proksi tidak sah, periksa format!</string>
+    <string name="toast_proxy_invalid">Gunakan skema://host:port, seperti socks5://127.0.0.1:9050</string>
     <string name="app_links_title">Tautan aplikasi</string>
     <string name="verifying_new_session">Memverifikasi sesi baru</string>
     <string name="onboarding_permission_doze_desc">Izinkan Aurora Store untuk mengunduh dan memperbarui aplikasi di latar belakang</string>
@@ -222,7 +222,7 @@
     <string name="about_wiki_title">Wiki</string>
     <string name="download_clear_finished">Hapus yang sudah selesai</string>
     <string name="root_installer_desc">Membutuhkan hak akses root/superuser, mendukung semua versi Android.</string>
-    <string name="native_installer_desc">Paling cocok untuk perangkat yang beroperasi di bawah Android 4.4</string>
+    <string name="native_installer_desc">Gunakan hanya jika session installer tidak berfungsi di perangkat ini</string>
     <string name="services_installer_subtitle">Pemasang untuk pemasangan latar belakang</string>
     <string name="shizuku_installer_subtitle">Menggunakan API sistem secara langsung dengan hak istimewa adb/root</string>
     <string name="shizuku_installer_desc">Membutuhkan Shizuku atau Sui, harus dipasang terlebih dahulu dan izin harus diberikan</string>
@@ -256,21 +256,21 @@
     <string name="toast_app_unavailable">Aplikasi tidak tersedia untuk perangkat Anda</string>
     <string name="services_installer_desc">Memerlukan Layanan Aurora yang dipasang sebagai aplikasi sistem dengan hak istimewa</string>
     <string name="remove_dispenser_title">Hapus dispenser?</string>
-    <string name="action_favourite">Kesukaan</string>
-    <string name="details_no_favourites">Tidak ada aplikasi kesukaan yang ditemukan</string>
+    <string name="action_favourite">Favorit</string>
+    <string name="details_no_favourites">Tidak ada aplikasi favorit</string>
     <string name="title_favourites_manager">Aplikasi favorit</string>
     <string name="pref_clear_device_owner_title">Hapus pemilik perangkat</string>
     <string name="add_dispenser_hint">URL Dispenser</string>
-    <string name="toast_fav_import_failed">Gagal mengimpor favorit!</string>
-    <string name="toast_fav_export_failed">Gagal mengekspor favorit!</string>
+    <string name="toast_fav_import_failed">Tidak dapat mengimpor favorit dari file tersebut</string>
+    <string name="toast_fav_export_failed">Tidak dapat mengekspor favorit</string>
     <string name="native_installer_subtitle">Pemasang berbasis intent, tersedia di semua perangkat</string>
     <string name="pref_clear_device_owner_summary">Hapus Aurora Store sebagai aplikasi pemilik perangkat</string>
     <string name="export_app_summary_success">Berhasil mengekspor paket aplikasi</string>
     <string name="export_app_summary_fail">Gagal mengekspor paket aplikasi</string>
     <string name="add_dispenser_title">Tambah dispenser</string>
     <string name="pref_dispenser_title">Kelola dispenser</string>
-    <string name="no_dispensers_available">Tidak ada dispenser yang tersedia</string>
-    <string name="pref_network_proxy_url_message">Masukkan proksi URL yang sah supaya data dapat dimuat melalui proksi.</string>
+    <string name="no_dispensers_available">Belum ada dispenser yang disiapkan. Proses masuk anonim tidak akan berfungsi sampai Anda menambahkannya.</string>
+    <string name="pref_network_proxy_url_message">Masukkan URL proxy http:// atau socks5:// untuk mengirim lalu lintas aplikasi melaluinya. Halaman masuk Google tidak menggunakan proxy. Aurora Store dimulai ulang untuk menerapkan perubahan.</string>
     <string name="check_updates">Periksa pembaruan</string>
     <string name="export_app_title">Pengekspor berkas</string>
     <string name="export_app_summary">Tunggu sebentar, mengekspor berkas Anda</string>
@@ -296,9 +296,9 @@
     <string name="made_with_love">Dibuat dengan <xliff:g id="heart_emoji">%1$s</xliff:g> di India</string>
     <string name="default_spoof">Bawaan</string>
     <string name="filter_latest">Terbaru</string>
-    <string name="toast_black_export_failed">Gagal mengekspor daftar hitam!</string>
-    <string name="toast_black_export_success">Daftar hitam diekspor!</string>
-    <string name="toast_black_import_failed">Gagal mengimpor daftar hitam!</string>
+    <string name="toast_black_export_failed">Tidak dapat menyimpan daftar aplikasi tersembunyi Anda</string>
+    <string name="toast_black_export_success">Daftar aplikasi tersembunyi disimpan</string>
+    <string name="toast_black_import_failed">Tidak dapat mengimpor file tersebut. Gunakan daftar aplikasi tersembunyi yang diekspor dari Aurora Store.</string>
     <string name="status_verifying">Memverifikasi</string>
     <string name="action_unarchive">Buka arsip</string>
     <string name="unable_to_open">Tidak dapat membuka aplikasi</string>
@@ -306,9 +306,9 @@
     <string name="plexus_progress">Memeriksa kompatibilitas…</string>
     <string name="details_compatibility_title">Kompatibilitas</string>
     <string name="details_compatibility_gms_required_title">Memerlukan Layanan Google Play</string>
-    <string name="details_compatibility_gms_not_required_title">Bekerja tanpa Layanan Google Play</string>
+    <string name="details_compatibility_gms_not_required_title">Berfungsi tanpa layanan Google Play</string>
     <string name="details_compatibility_gms_not_required_subtitle">Aplikasi ini bekerja tanpa pustaka milik Google. Namun, aplikasi ini mungkin masih memerlukan pustaka pihak ketiga lainnya untuk bekerja dengan baik.</string>
-    <string name="details_compatibility_no_gms">Tanpa Layanan Google Play</string>
+    <string name="details_compatibility_no_gms">Tanpa layanan Google Play</string>
     <string name="details_compatibility_status_compatible">Kompatibel: Bekerja tanpa masalah</string>
     <string name="details_compatibility_status_limited">Terbatas: Bekerja dengan fitur terbatas</string>
     <string name="details_compatibility_status_unsupported">Tidak didukung: Tidak berfungsi</string>
@@ -326,23 +326,23 @@
     <string name="verification_failed">Gagal memverifikasi berkas terunduh</string>
     <string name="app_info_downloads">Unduhan</string>
     <plurals name="permissions_requested">
-        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> perizinan</item>
+        <item quantity="other"><xliff:g id="number_of_permissions">%1$d</xliff:g> izin</item>
     </plurals>
     <string name="action_install_microG">Pasang Bundel microG</string>
-    <string name="onboarding_title_gsf">Kompatibilitas Aplikasi</string>
+    <string name="onboarding_title_gsf">Kompatibilitas aplikasi</string>
     <string name="onboarding_title_gsf_desc">Ketergantungan hilang</string>
     <string name="onboarding_gms_agreement">Saya telah membaca dan menyetujui Persyaratan Layanan dan Kebijakan Privasi</string>
     <string name="microg_privacy_policy">Baca Kebijakan Privasi microG</string>
     <string name="microg_license_agreement">Baca Lisensi dan Penyetujuan microG</string>
     <string name="microg_website">Kunjungi Situs Web Proyek microG</string>
-    <string name="onboarding_gms_microg">microG adalah implementasi sumber terbuka dan terbuka yang menyediakan fungsionalitas serupa untuk menjalankan aplikasi yang bergantung pada layanan Google Play untuk perangkat Android melalui implementasi ulang.\n\nmicroG memungkinkan aplikasi untuk mengakses API Google tersebut, meningkatkan kompatibilitas bagi pengguna sambil menawarkan manfaat privasi. \n\nmicroG akan berjalan secara otomatis di latar belakang ketika Anda membuka aplikasi yang bergantung pada layanan seluler Google.</string>
+    <string name="onboarding_gms_microg">microG adalah pengganti layanan Google Play yang gratis dan open-source. Aplikasi yang memerlukan layanan Google Play dapat menggunakan microG, sehingga tetap berfungsi sambil melindungi privasi Anda.\n\nmicroG berjalan di latar belakang saat Anda membuka aplikasi yang memerlukan layanan Google Play.</string>
     <string name="details_data_safety_collect">Data yang mungkin dikumpulkan oleh aplikasi ini</string>
     <string name="details_data_safety_collect_none">Pengembang menyatakan bahwa aplikasi ini tidak mengumpulkan data pengguna.</string>
     <string name="details_data_safety_shared">Data yang mungkin dibagikan oleh aplikasi ini</string>
     <string name="details_data_safety_share_none">Pengembang menyatakan bahwa aplikasi ini tidak membagikan data pengguna dengan perusahaan atau organisasi lain.</string>
     <string name="exodus_tracker_desc">Versi aplikasi ini mungkin masih mengandung pelacak yang belum terdaftar dalam basis data Exodus Privacy.</string>
     <plurals name="exodus_report_trackers">
-        <item quantity="other"><xliff:g id="number_of_trackers">%1$d</xliff:g> pelacak yang diketahui ditemukan di <xliff:g id="app_version_name">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="number_of_trackers">%1$d</xliff:g> tracker yang dikenal ditemukan di <xliff:g id="app_version_name">%2$s</xliff:g></item>
     </plurals>
     <string name="no_description">Tidak ada deskripsi yang tersedia</string>
     <string name="details_more_info">Informasi lebih lanjut</string>
@@ -355,7 +355,7 @@
     <string name="preparing_to_install">Mempersiapkan pemasangan</string>
     <string name="permission_required">Izin yang diperlukan</string>
     <string name="permissions_required">Izin diperlukan</string>
-    <string name="installer_microg_misconfigured">Pemasang MicroG gagal memasang aplikasi, kemungkinan disebabkan oleh konfigurasi yang salah.</string>
+    <string name="installer_microg_misconfigured">microG tidak dapat menginstal aplikasi. Izinkan penginstalan aplikasi di pengaturan layanan Play Store microG, lalu coba lagi.</string>
     <string name="pref_install_mode_microg">Pemasang MicroG</string>
     <string name="microg_installer_subtitle">Membutuhkan aplikasi pendamping microG untuk dipasang</string>
     <string name="microg_installer_desc">Membantu Anda melewati pemeriksaan Integritas Aplikasi (hanya untuk pemasang)</string>
@@ -363,8 +363,8 @@
     <string name="force_restart_snack">Mulai ulang untuk menerapkan perubahan?</string>
     <string name="action_retry">Coba lagi</string>
     <string name="action_view_on_play">Lihat di Play Store</string>
-    <string name="microg_removed_auth_warning">microG sudah tidak terpasang lagi. Jalankan pengaturan ulang agar semuanya tetap berjalan lancar.</string>
-    <string name="header_blacklist_selected">Dimasukkan ke daftar hitam</string>
+    <string name="microg_removed_auth_warning">microG telah dihapus, sehingga Aurora Store mengeluarkan Anda. Masuk lagi.</string>
+    <string name="header_blacklist_selected">Disembunyikan oleh Anda</string>
     <string name="header_blacklist_others">Lainnya</string>
     <string name="preparing_to_download">Mempersiapkan untuk mengunduh</string>
     <string name="verifying_downloads">Memverifikasi unduhan</string>
@@ -372,7 +372,7 @@
     <string name="pref_source_filters_desc_all">Lewati setiap aplikasi yang tidak diinstal oleh Aurora Store</string>
     <string name="pref_source_filters_desc_none">Tidak ada penginstal yang dikecualikan</string>
     <plurals name="pref_source_filters_desc_count">
-        <item quantity="other">%1$d penginstal dikecualikan</item>
+        <item quantity="other">Aplikasi dari %1$d installer dilewati</item>
     </plurals>
     <string name="source_filters_installers_header">Penginstal tertentu</string>
     <string name="source_filters_add">Tambahkan penginstal</string>
@@ -457,7 +457,7 @@
         <item quantity="other">Menginstal %1$d aplikasi</item>
     </plurals>
     <string name="toast_fav_install_none">Tidak ada yang perlu diinstal</string>
-    <string name="toast_fav_install_failed">Gagal mengambil detail aplikasi</string>
+    <string name="toast_fav_install_failed">Tidak dapat memeriksa favorit Anda. Coba lagi.</string>
     <string name="status_installing">Menginstal</string>
     <string name="status_installed">Terinstal</string>
     <plurals name="favourites_count">
@@ -499,7 +499,7 @@
     <string name="action_update_anyway">Tetap perbarui</string>
     <string name="exodus_report_history">Riwayat versi</string>
     <plurals name="exodus_history_subtitle">
-        <item quantity="other">"%1$s -  %2$d pelacak"</item>
+        <item quantity="other">"%1$s -  %2$d tracker"</item>
     </plurals>
     <string name="exodus_latest">Terbaru</string>
     <string name="pref_updates_warn_trackers">Peringatkan tentang pelacak baru dalam pembaruan aplikasi</string>
@@ -526,7 +526,7 @@
     <string name="download_sort_date_downloaded">Tanggal diunduh</string>
     <string name="download_version_unavailable">Versi %1$d tidak tersedia untuk perangkat ini</string>
     <string name="download_signing_key_rotated">Masuk dengan akun Google untuk memperbarui aplikasi ini: kunci penandatanganannya telah berubah, dan unduhan anonim tidak dapat menangani perubahan tersebut</string>
-    <string name="installer_status_aborted">Instalasi dibatalkan</string>
+    <string name="installer_status_aborted">Penginstalan dibatalkan</string>
     <string name="pref_updates_warn_permissions">Peringatkan tentang izin baru dalam pembaruan aplikasi</string>
     <string name="pref_updates_warn_permissions_desc">Tampilkan peringatan sebelum memperbarui jika versi baru meminta izin yang tidak ada pada versi terinstal</string>
     <string name="permission_warning_title">Izin baru diminta</string>
@@ -549,10 +549,10 @@
     <string name="google_login_timeout">Google tidak merespons tepat waktu. Silakan masuk kembali.</string>
     <string name="toast_spoof_import_invalid">Konfigurasi perangkat tidak valid, ada kolom yang hilang atau tidak sesuai format</string>
     <string name="toast_spoof_device_invalid">Penyamaran perangkat yang aktif tidak valid, dikembalikan ke pengaturan default</string>
-    <string name="session_rejected">Google Play terus menolak sesi ini. Jika Anda menggunakan VPN, coba server lain, lalu masuk kembali.</string>
+    <string name="session_rejected">Google Play terus menolak proses masuk ini. Jika Anda menggunakan VPN, coba server lain, lalu masuk lagi.</string>
     <string name="authentication_required_update_check">Pemeriksaan pembaruan memerlukan akun Google Play yang sudah masuk; sesi anonim belum dapat memeriksa pembaruan secara massal.</string>
     <string name="action_unfavourite">Hapus dari favorit</string>
-    <string name="installer_dhizuku_unavailable">Dhizuku belum terpasang atau belum disiapkan dengan benar.</string>
+    <string name="installer_dhizuku_unavailable">Dhizuku belum terinstal atau belum disiapkan sebagai device owner. Siapkan di Dhizuku, lalu coba lagi.</string>
     <string name="installer_dhizuku_outdated">Dhizuku terlalu lama. Perbarui Dhizuku ke versi 2.9 atau yang lebih baru.</string>
     <string name="pref_install_mode_dhizuku">Installer Dhizuku</string>
     <plurals name="installed_selected">
@@ -571,4 +571,429 @@
     <string name="dhizuku_installer_desc">Memerlukan Dhizuku yang disiapkan sebagai device owner dan izin yang telah diberikan; instalasi dicatat sebagai dipasang oleh Dhizuku</string>
     <string name="details_more_in_app_purchases">Pembelian dalam aplikasi</string>
     <string name="details_more_released_on">Dirilis pada</string>
+    <string name="about_group_community">Dukungan dan komunitas</string>
+    <string name="about_group_legal">Hukum</string>
+    <string name="about_group_donate">Dukung proyek ini</string>
+    <string name="about_whats_new_summary">Catatan rilis untuk setiap versi</string>
+    <string name="about_report_problem">Laporkan masalah</string>
+    <string name="about_report_problem_summary">Beri tahu pengembang di GitLab</string>
+    <string name="about_copy_address">Salin alamat - \u0020<xliff:g id="address">%1$s</xliff:g></string>
+    <string name="about_terms_summary">Ketentuan yang Anda setujui saat menggunakan Google Play</string>
+    <string name="account_anonymous_summary">"Akun bersama -  hanya aplikasi gratis"</string>
+    <string name="account_remove_default_message">%1$s adalah akun default Anda. Menghapusnya akan memulai ulang Aurora Store dan beralih ke akun lain.</string>
+    <string name="account_remove_restart">Hapus dan mulai ulang</string>
+    <string name="account_add_anonymous_exists">Anda sudah memiliki akun anonim. Anda hanya dapat memiliki satu.</string>
+    <string name="account_default_explainer">Aurora Store menggunakan akun default untuk menjelajah dan memeriksa pembaruan. Untuk menginstal aplikasi dengan akun lain, gunakan menu di halaman aplikasi.</string>
+    <string name="action_reset">Setel ulang</string>
+    <string name="action_discard">Buang</string>
+    <string name="action_done">Selesai</string>
+    <string name="action_save">Simpan</string>
+    <string name="action_turn_off">Matikan</string>
+    <string name="action_copy">Salin</string>
+    <string name="action_select">Pilih</string>
+    <string name="action_deselect">Batalkan pilihan</string>
+    <string name="action_select_all">Pilih semua</string>
+    <string name="action_more_options">Opsi lainnya</string>
+    <string name="action_clear_selection">Hapus pilihan</string>
+    <string name="favorite_added">%1$s ditambahkan ke favorit</string>
+    <string name="favorite_removed">%1$s dihapus dari favorit</string>
+    <string name="favorite_state_on">Ada di favorit</string>
+    <string name="favorite_state_off">Tidak ada di favorit</string>
+    <string name="action_edit_suggestion">Masukkan “%1$s” ke kotak pencarian</string>
+    <string name="action_install_other_account">Instal dengan akun lain</string>
+    <string name="action_update_other_account">Perbarui dengan akun lain</string>
+    <string name="account_binding_note">Pembaruan aplikasi ini di masa mendatang juga akan menggunakan akun yang Anda pilih. Untuk membatalkannya, pilih akun default.</string>
+    <string name="action_uninstall_and_install">Copot pemasangan dan instal</string>
+    <string name="action_install_anyway">Tetap instal</string>
+    <string name="details_downloads"><xliff:g id="count">%1$s</xliff:g>+ unduhan</string>
+    <string name="details_size_description">Ukuran unduhan: %1$s</string>
+    <string name="details_data_safety_unavailable">Tidak ada informasi tersedia</string>
+    <string name="details_data_safety_unavailable_desc">Pengembang belum menyatakan data apa yang dikumpulkan atau dibagikan aplikasi ini.</string>
+    <string name="details_reviews_empty">Tidak ada ulasan untuk ditampilkan</string>
+    <string name="details_reviews_empty_filter">Tidak ada ulasan yang cocok dengan filter ini. Coba filter lain.</string>
+    <string name="details_reviews_read_all">Baca semua ulasan</string>
+    <plurals name="download_cancel_all_title">
+        <item quantity="one">Cancel %d download?</item>
+        <item quantity="other">Batalkan %d unduhan?</item>
+    </plurals>
+    <string name="download_cancel_all_confirm">Unduhan yang sedang berjalan akan berhenti dan sisanya tidak akan dimulai. Anda dapat mencoba ulang setiap unduhan dari daftar ini.</string>
+    <string name="download_keep">Lanjutkan mengunduh</string>
+    <string name="download_cleared">%1$s dihapus dari unduhan</string>
+    <string name="download_group_waiting">Menunggu untuk diinstal</string>
+    <plurals name="download_clear_finished_title">
+        <item quantity="one">Clear %d finished download?</item>
+        <item quantity="other">Hapus %d unduhan yang selesai?</item>
+    </plurals>
+    <string name="download_clear_finished_confirm">Unduhan yang selesai, gagal, dan dibatalkan akan dihapus dari daftar, dan file-nya akan dihapus.</string>
+    <string name="details_download_canceled">Unduhan dibatalkan</string>
+    <plurals name="download_force_clear_all_title">
+        <item quantity="one">Clear %d download?</item>
+        <item quantity="other">Hapus semua %d unduhan?</item>
+    </plurals>
+    <string name="download_force_clear_all_confirm">Unduhan yang sedang berjalan akan berhenti, dan setiap file yang diunduh akan dihapus. Aplikasi yang sudah terinstal tidak terpengaruh.</string>
+    <string name="download_none_desc">Aplikasi yang Anda unduh muncul di sini.</string>
+    <string name="exodus_no_report">Exodus Privacy belum memiliki laporan untuk aplikasi ini</string>
+    <string name="exodus_latest_trackers">Tracker di %1$s</string>
+    <string name="exodus_show_details">Tampilkan detail</string>
+    <string name="exodus_hide_details">Sembunyikan detail</string>
+    <string name="installer_intro">Pilih cara Aurora Store menginstal aplikasi. Session installer cocok untuk sebagian besar pengguna.</string>
+    <string name="installer_group_recommended">Direkomendasikan</string>
+    <string name="installer_group_legacy">Lawas</string>
+    <string name="installer_not_set_up">Belum disiapkan</string>
+    <string name="installer_change">Ganti installer</string>
+    <string name="installer_microg_unavailable">Instal aplikasi microG Companion, atau pilih installer lain.</string>
+    <string name="title_privacy_security">Privasi dan keamanan</string>
+    <string name="title_accounts_sign_in">Akun dan proses masuk</string>
+    <string name="pref_accounts_summary">Beralih, tambah, atau hapus akun yang digunakan Aurora Store untuk masuk</string>
+    <string name="pref_group_which_apps">Aplikasi yang akan diperbarui</string>
+    <string name="pref_group_before_updating">Sebelum memperbarui</string>
+    <string name="pref_group_after_installing">Setelah menginstal</string>
+    <string name="pref_group_your_data">Data Anda</string>
+    <string name="pref_summary_joined"><xliff:g id="first">%1$s</xliff:g> - \u0020<xliff:g id="second">%2$s</xliff:g></string>
+    <string name="pref_notifications_off_summary">Nonaktif untuk Aurora Store</string>
+    <string name="pref_language_summary_more"><xliff:g id="languages">%1$s</xliff:g> +<xliff:g id="count">%2$d</xliff:g></string>
+    <string name="pref_accounts_summary_anonymous">Akun anonim</string>
+    <string name="pref_accounts_summary_google">Akun Google</string>
+    <string name="pref_privacy_summary_lock">Kunci aplikasi aktif</string>
+    <string name="pref_privacy_summary_proxy">Proxy aktif</string>
+    <string name="pref_compatibility_summary_device">Ditampilkan ke Google Play sebagai <xliff:g id="device">%1$s</xliff:g></string>
+    <plurals name="pref_permissions_summary_required">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> required permission missing</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> izin wajib belum diberikan</item>
+    </plurals>
+    <plurals name="pref_permissions_summary_optional">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> optional permission not allowed</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> izin opsional tidak diizinkan</item>
+    </plurals>
+    <string name="pref_permissions_summary_all">Semua izin diizinkan</string>
+    <string name="pref_device_profile_summary">Google Play menentukan aplikasi yang ditawarkan berdasarkan perangkat Anda. Pilih perangkat lain untuk melihat aplikasi yang tersedia untuknya.</string>
+    <string name="app_lock_no_screen_lock_message">Perangkat ini tidak lagi memiliki kunci layar, sehingga Aurora Store tidak dapat memastikan bahwa ini Anda. Siapkan kunci layar untuk terus menggunakan kunci aplikasi, atau matikan kunci aplikasi.</string>
+    <string name="app_lock_set_screen_lock">Siapkan kunci layar</string>
+    <string name="app_lock_turn_off">Matikan kunci aplikasi</string>
+    <string name="app_lock_timeout_title">Kunci setelah</string>
+    <string name="app_lock_timeout_immediately">Segera</string>
+    <plurals name="app_lock_timeout_seconds">
+        <item quantity="one">%d second in the background</item>
+        <item quantity="other">%d detik di latar belakang</item>
+    </plurals>
+    <plurals name="app_lock_timeout_minutes">
+        <item quantity="one">%d minute in the background</item>
+        <item quantity="other">%d menit di latar belakang</item>
+    </plurals>
+    <string name="privacy_reports_title">Laporan privasi</string>
+    <string name="privacy_reports_summary">Menampilkan tracker yang ditemukan di setiap aplikasi (dari Exodus Privacy) dan seberapa baik aplikasi berfungsi tanpa layanan Google Play (dari Plexus). Saat ini aktif, membuka halaman aplikasi akan mengirim nama paketnya ke server Aurora dan ke Plexus.</string>
+    <string name="privacy_reports_off">Laporan privasi dinonaktifkan di Pengaturan</string>
+    <string name="confirm_deeplink_developer">Halaman pengembang: %1$s</string>
+    <string name="installer_service_disconnected">Aurora Services berhenti saat penginstalan.</string>
+    <string name="installer_service_timeout">Aurora Services tidak merespons. Coba lagi, atau ganti installer.</string>
+    <string name="install_error_title">Tidak dapat menginstal</string>
+    <string name="installer_status_failure_older">Versi lama tidak dapat diinstal di atas versi yang lebih baru</string>
+    <string name="pref_install_delete_summary_off">File yang diunduh tetap disimpan setelah penginstalan</string>
+    <string name="pref_reset_all">Setel ulang semua pengaturan</string>
+    <string name="pref_reset_all_message">Semua pengaturan kembali seperti saat Anda menginstal Aurora Store, termasuk bahasa, spoof perangkat, proxy, dan kunci aplikasi. Akun, favorit, dan aplikasi tersembunyi Anda tetap ada. Aurora Store kemudian dimulai ulang.</string>
+    <string name="pref_vending_version_named">Google Play <xliff:g id="version">%1$s</xliff:g></string>
+    <string name="pref_vending_version_default_desc">Versi yang dilaporkan perangkat spoof Anda. Biarkan pada Default kecuali aplikasi memerlukan versi tertentu.</string>
+    <string name="pref_network_proxy_off">Nonaktif</string>
+    <string name="pref_source_filters_desc_fdroid">Aplikasi dari F-Droid dilewati</string>
+    <plurals name="pref_source_filters_desc_fdroid_count">
+        <item quantity="one">"Apps from F-Droid and %1$d other installer are skipped"</item>
+        <item quantity="other">Aplikasi dari F-Droid dan %1$d installer lain dilewati</item>
+    </plurals>
+    <string name="source_filters_from_header">Perbarui aplikasi yang diinstal oleh</string>
+    <string name="source_filters_any">Sumber mana pun</string>
+    <string name="source_filters_any_desc">Kecuali installer yang Anda lewati di bawah</string>
+    <string name="source_filters_aurora_only">Hanya Aurora Store</string>
+    <string name="source_filters_aurora_only_desc">Aplikasi yang diinstal oleh toko lain atau secara manual tidak diperiksa</string>
+    <string name="source_filters_fdroid_desc">Diinstal oleh F-Droid atau ditandatangani dengan kuncinya</string>
+    <string name="source_filters_pick_title">Lewati installer</string>
+    <string name="source_filters_pick_empty">Tidak ada installer lain di perangkat ini</string>
+    <string name="source_filters_pick_manual">Ketik nama paket</string>
+    <string name="source_filters_installers_overridden">Tidak digunakan selama hanya aplikasi yang diinstal oleh Aurora Store yang diperiksa</string>
+    <string name="source_filters_add_invalid">Masukkan nama paket, seperti org.fdroid.fdroid</string>
+    <string name="source_filters_add_duplicate">Installer ini sudah ada di daftar</string>
+    <string name="asset_pack_warning_title">Beberapa file akan hilang</string>
+    <string name="asset_pack_warning_desc">%1$s memerlukan asset pack, yaitu file tambahan yang hanya dapat dikirim Play Store setelah aplikasi diinstal. Aurora Store tidak dapat mengunduhnya, sehingga aplikasi akan meminta Google Play atau tidak berfungsi sepenuhnya.</string>
+    <string name="details_not_on_play">Google Play tidak memiliki halaman untuk aplikasi ini</string>
+    <string name="details_not_on_play_desc">Aplikasi mungkin telah dihapus, atau tidak ditawarkan di negara akun ini.</string>
+    <string name="details_not_in_country">Tidak ditawarkan di negara akun ini</string>
+    <plurals name="details_available_countries">
+        <item quantity="one">Available in %1$d country</item>
+        <item quantity="other">Tersedia di %1$d negara</item>
+    </plurals>
+    <string name="no_version_offered">Google Play tidak menawarkan versi untuk perangkat ini. Jika semua aplikasi menampilkan pesan ini, Google Play mungkin tidak menerima detail perangkat ini. Coba perangkat lain di Spoof manager.</string>
+    <plurals name="updates_skipped_new_trackers">
+        <item quantity="one">Skipped %1$d update that adds trackers</item>
+        <item quantity="other">%1$d pembaruan yang menambahkan tracker dilewati</item>
+    </plurals>
+    <string name="updates_total_size">Sekitar <xliff:g id="size">%1$s</xliff:g> untuk diunduh</string>
+    <string name="updates_new_permissions_badge">Izin baru</string>
+    <string name="updates_metered_title">Perbarui di koneksi berbayar?</string>
+    <plurals name="updates_metered_message">
+        <item quantity="one">You\'re on a metered connection, such as mobile data. Updating %1$d app downloads about %2$s.</item>
+        <item quantity="other">Anda menggunakan koneksi berbayar, seperti data seluler. Memperbarui %1$d aplikasi akan mengunduh sekitar %2$s.</item>
+    </plurals>
+    <plurals name="updates_trackers_title">
+        <item quantity="one">%1$d update adds trackers</item>
+        <item quantity="other">%1$d pembaruan menambahkan tracker</item>
+    </plurals>
+    <string name="updates_trackers_desc">Exodus Privacy mencantumkan tracker di pembaruan ini yang tidak ada di versi yang terinstal:</string>
+    <plurals name="updates_trackers_row">
+        <item quantity="one">%1$s: %2$d new tracker</item>
+        <item quantity="other">%1$s: %2$d tracker baru</item>
+    </plurals>
+    <string name="action_skip_these">Lewati ini</string>
+    <plurals name="updates_skipped_refused">
+        <item quantity="one">Skipped %1$d update that Google Play already refused</item>
+        <item quantity="other">%1$d pembaruan yang sudah ditolak Google Play dilewati</item>
+    </plurals>
+    <string name="update_refused">Google Play menolak versi ini: %1$s. “Perbarui semua” akan melewatinya.</string>
+    <string name="update_refused_not_available">tidak tersedia untuk akun ini</string>
+    <string name="update_refused_country">tidak ditawarkan di negara akun ini</string>
+    <string name="update_refused_incompatible">tidak kompatibel dengan perangkat ini</string>
+    <string name="update_refused_removed">dihapus dari Google Play</string>
+    <string name="update_refused_needs_account">memerlukan akun Google yang sudah masuk</string>
+    <string name="app_marker_update">Pembaruan tersedia</string>
+    <plurals name="install_favourites_title">
+        <item quantity="one">Install %d app?</item>
+        <item quantity="other">Instal %d aplikasi?</item>
+    </plurals>
+    <plurals name="install_favourites_needed">
+        <item quantity="one">%1$d of your %2$d favorites isn\'t installed yet.</item>
+        <item quantity="other">%1$d dari %2$d favorit Anda belum terinstal.</item>
+    </plurals>
+    <string name="install_favourites_size">%1$s untuk diunduh.</string>
+    <string name="notification_channel_downloads_desc">Menampilkan progres saat aplikasi diunduh</string>
+    <string name="notification_channel_install_desc">Memberi tahu Anda saat aplikasi telah terinstal atau diperbarui</string>
+    <string name="notification_channel_updates_desc">Memberi tahu Anda saat pembaruan siap</string>
+    <string name="notification_channel_export_desc">Menampilkan progres dan hasil saat Anda mengekspor aplikasi</string>
+    <string name="notification_channel_alerts_desc">Memberi tahu Anda tentang unduhan dan penginstalan yang gagal, serta hal apa pun yang memerlukan tindakan Anda, seperti masuk kembali</string>
+    <string name="install_permission_needed">Izinkan Aurora Store menginstal aplikasi terlebih dahulu</string>
+    <string name="toast_no_settings_page">Perangkat ini tidak memiliki halaman pengaturan ini</string>
+    <string name="dispenser_restore_default">Pulihkan dispenser default</string>
+    <string name="toast_review_delete_failed">Tidak dapat menghapus ulasan Anda</string>
+    <string name="language_use_system">Gunakan bahasa sistem</string>
+    <string name="language_use_system_desc">Sama seperti perangkat Anda: <xliff:g id="language">%1$s</xliff:g></string>
+    <string name="permission_group_unknown">Tidak ditentukan di perangkat ini</string>
+    <string name="permission_group_sensitive">Memerlukan persetujuan Anda</string>
+    <string name="permission_sensitive_title">Sensitif: %1$s</string>
+    <plurals name="permission_sensitive_count">
+        <item quantity="one">%1$d of %2$d permissions needs your approval before the app can use it.</item>
+        <item quantity="other">%1$d dari %2$d izin memerlukan persetujuan Anda sebelum aplikasi dapat menggunakannya.</item>
+    </plurals>
+    <string name="permission_sensitive_none">Tidak ada izin sensitif</string>
+    <string name="permission_sensitive_none_desc">Android tidak akan menanyakan salah satu dari ini saat aplikasi berjalan.</string>
+    <string name="permission_unknown_desc">Tidak ada yang terinstal di perangkat ini yang mendefinisikan izin ini, sehingga Android tidak memiliki deskripsinya. Aplikasi sering mendefinisikan izinnya sendiri.</string>
+    <string name="webview_unavailable">Masuk dengan Google memerlukan Android System WebView, yang tidak dimiliki perangkat ini</string>
+    <string name="google_login_signing_in">Sedang masuk…</string>
+    <string name="google_login_load_failed">Tidak dapat memuat halaman masuk Google. Periksa koneksi Anda, lalu coba lagi.</string>
+    <string name="toast_spoof_imported"><xliff:g id="device">%1$s</xliff:g> diimpor</string>
+    <string name="spoof_menu_import">Impor konfigurasi perangkat</string>
+    <string name="spoof_menu_export">Ekspor konfigurasi asli perangkat Anda</string>
+    <string name="updates_more_options">Opsi lainnya untuk %1$s</string>
+    <string name="updates_last_checked">Terakhir diperiksa <xliff:g id="time" example="3 hours ago">%1$s</xliff:g></string>
+    <string name="updates_checked_just_now">Baru saja diperiksa</string>
+    <string name="updates_not_checked">Belum diperiksa</string>
+    <string name="updates_notice_failed_title">Tidak dapat memeriksa pembaruan</string>
+    <string name="updates_notice_failed_desc">Periksa koneksi Anda, lalu coba lagi.</string>
+    <string name="updates_notice_account_title">Pemeriksaan pembaruan memerlukan akun Google</string>
+    <string name="updates_notice_account_desc">Masuk dengan Google untuk memeriksa pembaruan.</string>
+    <string name="updates_notice_off_title">Pemeriksaan pembaruan otomatis nonaktif</string>
+    <string name="updates_notice_off_desc">Aurora Store hanya memeriksa saat Anda memintanya.</string>
+    <string name="splash_other_account">Gunakan akun lain</string>
+    <string name="splash_google_desc">Akun Google Anda sendiri: aplikasi yang Anda beli, ulasan, dan program beta. Aurora Store tidak pernah menyimpan kata sandi Anda.</string>
+    <string name="splash_anonymous_desc">Tidak perlu akun. Akun bersama memberi Anda aplikasi gratis; Anda tidak dapat membeli aplikasi, menulis ulasan, atau mengikuti program beta.</string>
+    <string name="update_sheet_stop_header">Tidak ingin pembaruan ini?</string>
+    <string name="action_ignore_version_desc">Anda akan ditawari versi berikutnya saat dirilis</string>
+    <string name="action_ignore_all_desc">Tetap ada di Pembaruan, di bawah Diabaikan, tanpa pemberitahuan pembaruan</string>
+    <string name="action_hide_desc">Menghilangkannya dari Pembaruan dan Aplikasi &amp; game saya. Temukan lagi di Lainnya → Aplikasi tersembunyi.</string>
+    <string name="ignored_version_snackbar">Versi <xliff:g id="version_name">%2$s</xliff:g> dari <xliff:g id="app_name">%1$s</xliff:g> dilewati</string>
+    <string name="ignored_all_snackbar">Pembaruan untuk <xliff:g id="app_name">%1$s</xliff:g> diabaikan</string>
+    <string name="error_connection">Tidak dapat terhubung</string>
+    <string name="error_connection_desc">Periksa koneksi internet Anda dan coba lagi.</string>
+    <string name="paging_load_more_failed">Tidak dapat memuat lebih banyak</string>
+    <string name="permission_blocked_title">Izinkan di pengaturan</string>
+    <string name="permission_blocked_desc">Android tidak akan meminta izin ini lagi. Anda masih dapat mengizinkannya di pengaturan Aurora Store.</string>
+    <string name="search_empty_hint">Cari berdasarkan nama aplikasi, pengembang, atau nama paket</string>
+    <string name="search_for">Cari “<xliff:g id="query">%1$s</xliff:g>”</string>
+    <string name="search_recent_title">Pencarian terbaru</string>
+    <string name="search_filter_min_rating"><xliff:g id="rating">%1$s</xliff:g>+ ★</string>
+    <string name="search_filter_clear">Hapus filter <xliff:g id="filter">%1$s</xliff:g></string>
+    <string name="search_clear_filters">Hapus filter</string>
+    <plurals name="search_filtered_empty">
+        <item quantity="one">No results with these filters. <xliff:g id="count">%1$d</xliff:g> result is hidden.</item>
+        <item quantity="other">Tidak ada hasil dengan filter ini. <xliff:g id="count">%1$d</xliff:g> hasil disembunyikan.</item>
+    </plurals>
+    <string name="pref_updates_auto_off_desc">Aurora Store tidak memeriksa secara mandiri. Anda tetap dapat memeriksa di tab Pembaruan.</string>
+    <string name="pref_updates_auto_notify_desc">Memeriksa di latar belakang dan memberi tahu Anda saat pembaruan siap. Android mungkin meminta Anda mengizinkan notifikasi.</string>
+    <string name="pref_updates_auto_install_desc">Menginstal pembaruan di latar belakang jika diizinkan Android, dan memberi tahu Anda tentang pembaruan yang memerlukan konfirmasi. Android mungkin meminta Anda mengizinkan Aurora Store berjalan di latar belakang.</string>
+    <string name="offline_banner_title">Anda sedang offline</string>
+    <string name="offline_banner_desc">Unduhan, favorit, dan pengaturan tetap berfungsi</string>
+    <string name="action_network_settings">Pengaturan jaringan</string>
+    <string name="action_dismiss">Tutup</string>
+    <string name="dispenser_bad_response">Respons dispenser tidak dapat dibaca. Jika jaringan ini memiliki halaman masuk, masuklah di sana terlebih dahulu.</string>
+    <string name="pref_ui_black_theme">Hitam pekat</string>
+    <string name="pref_ui_black_theme_desc">Latar belakang hitam saat tema gelap. Menghemat daya pada layar OLED.</string>
+    <string name="pref_ui_black_theme_light">Hanya berlaku untuk tema gelap</string>
+    <string name="no_categories_available">Tidak ada kategori tersedia</string>
+    <string name="search_no_results_desc">Periksa ejaan, atau coba kata yang lebih sedikit atau berbeda.</string>
+    <string name="action_see_all">Lihat semua</string>
+    <string name="microg_finish_hint">Anda dapat menyelesaikan setelah microG terinstal. Untuk melewati microG, hapus centang pada kotak di atas.</string>
+    <string name="microg_installer_prerequisite_title">Izinkan microG menginstal aplikasi</string>
+    <string name="microg_installer_prerequisite_desc">Sebelum memilih microG, izinkan microG menginstal aplikasi:\n\nLayanan Play Store → ⋮ → Pengaturan App Installer → Izinkan Penginstalan Aplikasi</string>
+    <string name="microg_installer_open_settings">Buka pengaturan microG</string>
+    <string name="microg_settings_unavailable">Tidak dapat membuka pengaturan microG. Buka microG dari daftar aplikasi Anda.</string>
+    <string name="microg_installer_use">Gunakan microG</string>
+    <string name="microg_install_anyway">Tetap instal aplikasi</string>
+    <string name="microg_install_anyway_warning">Tanpa microG, aplikasi ini mungkin tidak berfungsi atau terus meminta layanan Google Play.</string>
+    <string name="manual_download_version_label">Version code</string>
+    <string name="manual_download_advanced_desc">Instal berdasarkan version code</string>
+    <string name="manual_download_versions_failed">Tidak dapat memuat versi</string>
+    <string name="manual_download_confirm_title">Instal versi ini?</string>
+    <string name="manual_download_confirm_text">%1$s\n\nMengunduhnya dari Google Play dan menginstalnya.</string>
+    <string name="manual_download_confirm_downgrade">%1$s\n\nVersi ini lebih lama daripada versi yang terinstal (%2$s). Android tidak dapat menginstalnya di atas versi yang lebih baru, sehingga aplikasi akan dicopot terlebih dahulu dan datanya dihapus.</string>
+    <string name="manual_download_confirm_keep_data">%1$s\n\nVersi ini lebih lama daripada versi yang terinstal (%2$s). Versi ini akan diinstal di atasnya dengan tetap mempertahankan data aplikasi.</string>
+    <string name="manual_download_older_than_kept">%1$s\n\nVersi ini tidak dapat diinstal. Mencopot aplikasi tetap akan menyisakan versi %2$s, karena aplikasi tersebut bawaan perangkat atau terinstal di profil lain.</string>
+    <string name="manual_download_older">Lebih lama daripada versi yang terinstal (%1$s)</string>
+    <string name="pref_clear_device_owner_confirm">Hapus Aurora Store sebagai device owner?</string>
+    <string name="pref_clear_device_owner_done">Aurora Store tidak lagi menjadi device owner</string>
+    <string name="add_dispenser_format">Diawali dengan https:// atau http://</string>
+    <string name="add_dispenser_error_url">Masukkan alamat lengkap yang diawali dengan https:// atau http://</string>
+    <string name="add_dispenser_error_duplicate">Dispenser ini sudah ada di daftar</string>
+    <string name="remove_dispenser_last"><xliff:g id="url">%1$s</xliff:g> adalah satu-satunya dispenser Anda. Jika dihapus, proses masuk anonim tidak akan berfungsi sampai Anda menambahkan yang lain.</string>
+    <string name="dispenser_built_in">Bawaan</string>
+    <plurals name="fav_imported">
+        <item quantity="one">Added %d favorite</item>
+        <item quantity="other">%d favorit ditambahkan</item>
+    </plurals>
+    <string name="fav_import_none">Tidak ada favorit baru di file tersebut</string>
+    <plurals name="fav_exported">
+        <item quantity="one">Exported %d favorite</item>
+        <item quantity="other">%d favorit diekspor</item>
+    </plurals>
+    <string name="notification_discard_title">Buang unduhan?</string>
+    <string name="notification_discard_message">File yang diunduh untuk %1$s akan dihapus. Untuk menginstalnya nanti, Aurora Store akan mengunduhnya lagi.</string>
+    <string name="toast_blacklist_unreadable">Daftar aplikasi tersembunyi Anda tidak dapat dibaca, sehingga tidak ada yang diubah</string>
+    <plurals name="blacklist_confirm_select_all">
+        <item quantity="one">Hide the %d app listed? It will be left out of Updates and My apps &amp; games.</item>
+        <item quantity="other">Sembunyikan %d aplikasi yang tercantum? Aplikasi tersebut tidak akan muncul di Pembaruan dan Aplikasi &amp; game saya.</item>
+    </plurals>
+    <plurals name="blacklist_confirm_remove_all">
+        <item quantity="one">Show the %d hidden app listed again?</item>
+        <item quantity="other">Tampilkan lagi %d aplikasi tersembunyi yang tercantum?</item>
+    </plurals>
+    <plurals name="hidden_import_added">
+        <item quantity="one">Added %d app to your hidden apps</item>
+        <item quantity="other">%d aplikasi ditambahkan ke aplikasi tersembunyi Anda</item>
+    </plurals>
+    <string name="hidden_import_none">Semua aplikasi di file tersebut sudah disembunyikan</string>
+    <string name="hidden_apps_desc">Aplikasi yang Anda sembunyikan tidak akan muncul di Pembaruan dan Aplikasi &amp; game saya.</string>
+    <plurals name="hidden_apps_count">
+        <item quantity="one">%d app hidden</item>
+        <item quantity="other">%d aplikasi disembunyikan</item>
+    </plurals>
+    <string name="hidden_apps_none">Tidak ada aplikasi yang disembunyikan</string>
+    <string name="hidden_hide_all">Sembunyikan semua aplikasi yang tercantum</string>
+    <string name="hidden_show_all">Tampilkan lagi semua aplikasi yang tercantum</string>
+    <string name="action_hide">Sembunyikan</string>
+    <string name="action_show_again">Tampilkan lagi</string>
+    <string name="action_undo">Urungkan</string>
+    <string name="hidden_snackbar"><xliff:g id="app_name">%1$s</xliff:g> disembunyikan</string>
+    <string name="shown_again_snackbar"><xliff:g id="app_name">%1$s</xliff:g> ditampilkan lagi</string>
+    <string name="header_hidden_skipped">Dilewati oleh pengaturan pembaruan Anda</string>
+    <string name="action_change">Ubah</string>
+    <string name="header_hidden_skipped_desc">Aurora Store tidak memeriksa pembaruan aplikasi ini</string>
+    <string name="hidden_reason_disabled">Dinonaktifkan di perangkat ini</string>
+    <string name="hidden_reason_not_aurora">Tidak diinstal oleh Aurora Store</string>
+    <string name="hidden_reason_fdroid">Diinstal dari F-Droid</string>
+    <string name="hidden_reason_installer">Diinstal oleh <xliff:g id="installer">%1$s</xliff:g></string>
+    <string name="details_downloading_percent">Mengunduh, <xliff:g id="percent">%1$s</xliff:g></string>
+    <string name="download_uninstalled">Tidak lagi terinstal</string>
+    <string name="notification_none_desc">Aplikasi yang diunduh dan menunggu untuk diinstal muncul di sini.</string>
+    <string name="device_no_results">Tidak ada perangkat yang cocok</string>
+    <string name="device_group_phones">Ponsel</string>
+    <string name="device_group_tablets">Tablet</string>
+    <string name="device_group_computers">Chromebook dan PC</string>
+    <string name="device_group_tvs">TV</string>
+    <string name="device_group_watches">Jam tangan</string>
+    <string name="device_group_cars">Mobil</string>
+    <plurals name="notifications_unread">
+        <item quantity="one">Notifications, <xliff:g id="count">%1$d</xliff:g> unread</item>
+        <item quantity="other">Notifikasi, <xliff:g id="count">%1$d</xliff:g> belum dibaca</item>
+    </plurals>
+    <plurals name="downloads_in_progress">
+        <item quantity="one">Downloads, <xliff:g id="count">%1$d</xliff:g> in progress</item>
+        <item quantity="other">Unduhan, <xliff:g id="count">%1$d</xliff:g> sedang berlangsung</item>
+    </plurals>
+    <string name="details_rating_out_of_5">Diberi rating %1$s dari 5</string>
+    <string name="details_rating_row">%1$s, %2$s</string>
+    <string name="details_review_rating_needed">Pilih rating bintang sebelum memposting</string>
+    <string name="details_review_next">Ulasan berikutnya</string>
+    <string name="details_review_previous">Ulasan sebelumnya</string>
+    <string name="carousel_scroll_back">Gulir mundur</string>
+    <string name="carousel_scroll_forward">Gulir maju</string>
+    <plurals name="details_stars">
+        <item quantity="one">%1$d star</item>
+        <item quantity="other">%1$d bintang</item>
+    </plurals>
+    <plurals name="details_reviews_count">
+        <item quantity="one"><xliff:g id="count">%1$s</xliff:g> review</item>
+        <item quantity="other"><xliff:g id="count">%1$s</xliff:g> ulasan</item>
+    </plurals>
+    <string name="details_more_certificate_hash_numbered">Hash sertifikat %1$d</string>
+    <string name="details_compatibility_status_no_reports">Belum ada laporan</string>
+    <string name="details_compatibility_reports_failed">Tidak dapat memuat laporan komunitas</string>
+    <string name="details_compatibility_gms_used_title">Menggunakan layanan Google Play</string>
+    <string name="details_compatibility_gms_used_subtitle">Pengguna melaporkan aplikasi ini berfungsi tanpa layanan tersebut.</string>
+    <string name="details_compatibility_microg_title">Memerlukan layanan Google Play atau microG</string>
+    <string name="details_compatibility_microg_subtitle">Pengguna melaporkan aplikasi ini berfungsi dengan microG, pengganti gratis layanan Google Play.</string>
+    <plurals name="permission_gate_desc">
+        <item quantity="one">To continue, Aurora Store needs the permission below. The Grant button opens Android\'s settings. Allow the permission there, then come back.</item>
+        <item quantity="other">Untuk melanjutkan, Aurora Store memerlukan izin di bawah ini. Setiap tombol Berikan membuka pengaturan Android. Izinkan izin di sana, lalu kembali.</item>
+    </plurals>
+    <string name="permission_gate_resumes">Unduhan Anda dimulai otomatis setelah semuanya diizinkan.</string>
+    <string name="installed_sort_filter_on">Urutkan dan filter, filter diterapkan</string>
+    <plurals name="installed_count">
+        <item quantity="one">%1$d app</item>
+        <item quantity="other">%1$d aplikasi</item>
+    </plurals>
+    <string name="installed_no_match">Tidak ada aplikasi yang cocok</string>
+    <plurals name="installed_uninstall_title">
+        <item quantity="one">Uninstall %1$d app?</item>
+        <item quantity="other">Copot pemasangan %1$d aplikasi?</item>
+    </plurals>
+    <plurals name="installed_uninstall_more">
+        <item quantity="one">and %1$d more</item>
+        <item quantity="other">dan %1$d lainnya</item>
+    </plurals>
+    <plurals name="installed_uninstall_skipped">
+        <item quantity="one">%1$d selected app is part of the system and can\'t be uninstalled.</item>
+        <item quantity="other">%1$d aplikasi yang dipilih adalah bagian dari sistem dan tidak dapat dicopot.</item>
+    </plurals>
+    <string name="installed_uninstall_each">Android meminta Anda mengonfirmasi satu per satu.</string>
+    <string name="installed_uninstall_none">Tidak ada yang perlu dicopot</string>
+    <string name="installed_no_match_desc">Coba pencarian lain, atau setel ulang pencarian dan filter.</string>
+    <string name="updates_sort_relevance">Relevansi</string>
+    <string name="action_view">Lihat layar penuh</string>
+    <string name="details_screenshots">Tangkapan layar</string>
+    <string name="details_screenshot_of">Tangkapan layar %1$d dari %2$d</string>
+    <string name="details_screenshot_position">%1$d / %2$d</string>
+    <string name="link_qr_hint">Pindai dengan ponsel Anda untuk membuka</string>
+    <string name="language_move_up">Pindahkan ke atas</string>
+    <string name="language_move_down">Pindahkan ke bawah</string>
+    <string name="language_reorder_hint">Sentuh dan tahan untuk menyeret bahasa. Bahasa pertama digunakan untuk aplikasi dan Google Play.</string>
+    <string name="login_proxy_warning_title">Proses masuk melewati proxy Anda</string>
+    <string name="login_proxy_warning">Halaman masuk Google tidak dapat menggunakan proxy Aurora Store, sehingga Google akan melihat alamat IP Anda. Proses masuk anonim melalui proxy.</string>
+    <string name="pref_updates_restrictions_metered_short">Jaringan tidak berbayar</string>
+    <string name="pref_updates_restrictions_idle_short">Perangkat idle</string>
+    <string name="pref_updates_restrictions_battery_short">Baterai tidak lemah</string>
+    <string name="pref_updates_restrictions_none">Kapan saja</string>
+    <string name="pref_updates_limit_battery">Optimisasi baterai aktif, sehingga Aurora Store hanya dapat memberi tahu Anda tentang pembaruan. Ketuk untuk mengizinkannya berjalan di latar belakang.</string>
+    <string name="pref_updates_limit_installer">Installer yang dipilih meminta konfirmasi sebelum setiap penginstalan, sehingga Aurora Store memberi tahu Anda tentang pembaruan.</string>
+    <string name="pref_updates_limit_owned">Aplikasi yang diinstal atau terakhir diperbarui oleh toko lain tetap meminta konfirmasi sebelum diperbarui. Aurora Store memberi tahu Anda tentang aplikasi tersebut.</string>
+    <string name="pref_updates_notifications_denied">Notifikasi nonaktif, sehingga Aurora Store tidak dapat memberi tahu Anda tentang pembaruan.</string>
+    <string name="pref_updates_background_denied">Aurora Store tidak dapat menginstal pembaruan sendiri kecuali diizinkan berjalan di latar belakang.</string>
+    <string name="page_of">Halaman <xliff:g id="number">%1$d</xliff:g> dari <xliff:g id="total">%2$d</xliff:g></string>
+    <string name="action_grant_named">Berikan <xliff:g id="permission">%1$s</xliff:g></string>
+    <string name="remove_named">Hapus <xliff:g id="name">%1$s</xliff:g></string>
+    <string name="version_change_to">hingga</string>
 </resources>
