@@ -113,14 +113,14 @@
     <string name="installer_status_failure_storage">Za mało miejsca w pamięci. Zwolnij miejsce i spróbuj ponownie.</string>
     <string name="installer_status_failure_invalid">Pobrane pliki są uszkodzone. Pobierz aplikację ponownie.</string>
     <string name="installer_status_failure_incompatible">Ta aplikacja jest niekompatybilna z tym urządzeniem</string>
-    <string name="installer_status_failure_conflict">Istnieje konflikt pakietów</string>
+    <string name="installer_status_failure_conflict"></string>
     <string name="installer_status_failure_session">Nie udało się rozpocząć instalacji. Spróbuj ponownie lub wybierz inny instalator w ustawieniach.</string>
     <string name="installer_status_failure_blocked">Android zablokował instalację</string>
     <string name="installer_status_failure">Nie udało się zainstalować aplikacji</string>
     <string name="installer_service_misconfigured">Skonfiguruj Usługi Aurora i przyznaj wszystkie uprawnienia.</string>
     <string name="installer_service_unavailable">Zainstaluj Usługi Aurora w wersji 1.0.9 lub wyższej albo zmień instalator.</string>
     <string name="installer_service_available">Usługi Aurora są dostępne i gotowe do instalacji.</string>
-    <string name="installer_root_unavailable">Brak dostępu do roota. Przyznaj go lub zmień instalator.</string>
+    <string name="installer_root_unavailable"></string>
     <string name="title_installed">Zainstalowana</string>
     <string name="filter_review_two">Dwie</string>
     <string name="filter_review_three">Trzy</string>
@@ -200,7 +200,7 @@
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> oraz <xliff:g id="app_three_name">%3$s</xliff:g></string>
     <string name="pref_install_mode_shizuku">Instalator Shizuku</string>
     <string name="installer_shizuku_unavailable">Shizuku nie jest uruchomiony lub Aurora Store nie posiada wymaganych uprawnień. Uruchom Shizuku, włącz usługę i spróbuj ponownie.</string>
-    <string name="access_denied_using_vpn">Odmowa dostępu! Czy używasz VPN lub Tor?</string>
+    <string name="access_denied_using_vpn"></string>
     <string name="bad_request">Coś poszło nie tak. Spróbuj ponownie za kilka minut.</string>
     <string name="login_rate_limited">Zbyt wiele prób. Odczekaj kilka minut i spróbuj ponownie.</string>
     <string name="server_unreachable">Nie można połączyć się z serwerem. Sprawdź połączenie i spróbuj ponownie.</string>
@@ -273,7 +273,7 @@
     <string name="toast_fav_export_failed">Nie udało się wyeksportować ulubionych</string>
     <string name="title_favourites_manager">Ulubione aplikacje</string>
     <string name="toast_fav_import_failed">Nie udało się zaimportować ulubionych z tego pliku</string>
-    <string name="pref_network_proxy_url_message">Wprowadź adres URL serwera proxy, aby przekazać wszystkie dane przez serwer proxy.</string>
+    <string name="pref_network_proxy_url_message"></string>
     <string name="export_app_summary_success">Wyeksportowano pakiet aplikacji</string>
     <string name="export_app_summary_fail">Nie udało się wyeksportować pakietu aplikacji</string>
     <string name="check_updates">Sprawdź aktualizacje</string>
@@ -344,7 +344,7 @@
     <string name="microg_license_agreement">Przeczytaj licencję i umowę microG</string>
     <string name="microg_website">Odwiedź stronę internetową projektu microG</string>
     <string name="onboarding_gms_agreement">Przeczytałem i akceptuję warunki świadczenia usług oraz politykę prywatności microG</string>
-    <string name="onboarding_gms_microg">microG to darmowa otwartoźródłowa implementacja zastrzeżonych bibliotek Google o otwartym kodzie źródłowym, która zastępuje usługi Google Play w systemie operacyjnym Android.\n\nmicroG umożliwia aplikacjom dostęp do interfejsów Google API, zwiększając kompatybilność i oferując korzyści związane z prywatnością.\n\nmicroG będzie działać automatycznie w tle gdy otworzysz aplikacje zależne od usług mobilnych Google.</string>
+    <string name="onboarding_gms_microg"></string>
     <string name="select_app_for_details">Wybierz aplikację, aby uzyskać więcej informacji</string>
     <string name="details_more_package_name">Nazwa pakietu</string>
     <string name="details_more_content_rating">Ocena treści</string>
@@ -367,7 +367,7 @@
     <string name="preparing_to_install">Przygotowywanie do instalacji</string>
     <string name="permission_required">Wymagane uprawnienie</string>
     <string name="permissions_required">Wymagane uprawnienia</string>
-    <string name="installer_microg_misconfigured">Instalator MicroG nie mógł zainstalować aplikacji, prawdopodobnie z powodu nieprawidłowej konfiguracji.</string>
+    <string name="installer_microg_misconfigured"></string>
     <string name="pref_install_mode_microg">Instalator MicroG</string>
     <string name="loading">Trwa ładowanie</string>
     <string name="microg_installer_desc">Pomaga ominąć kontrolę integralności aplikacji (tylko instalator)</string>
@@ -475,7 +475,7 @@
     <string name="details_your_review">Twoja recenzja</string>
     <string name="details_review_delete_message">Twoja ocena i recenzja zostaną usunięte z Google Play.</string>
     <string name="pref_ui_dynamic_color">Dynamiczne kolory</string>
-    <string name="pref_ui_dynamic_color_desc">Użyj kolorów z Twojej tapety. Wyłącz, aby przywrócić domyślną paletę kolorów Aurora Store.</string>
+    <string name="pref_ui_dynamic_color_desc">Użyj kolorów z tapety urządzenia. Wyłącz, aby przywrócić domyślną paletę kolorów Aurora Store.</string>
     <string name="toast_fav_install_none">Brak elementów do zainstalowania</string>
     <string name="toast_fav_install_failed">Nie udało się sprawdzić Twoich ulubionych. Spróbuj ponownie.</string>
     <plurals name="favourites_count">
@@ -957,4 +957,7 @@
     <string name="pref_updates_restrictions_battery_short">Poziom baterii wysoki</string>
     <string name="pref_updates_restrictions_none">Bez ograniczeń</string>
     <string name="pref_updates_limit_owned">Aplikacje zainstalowane lub ostatnio zaktualizowane z innego źródła nadal wymagają potwierdzenia aktualizacji. Aurora Store powiadomi cię o tym.</string>
+    <string name="source_filters_installers_overridden">Nie mają zastosowania, gdy sprawdzane są tylko aplikacje zainstalowane przez Aurora Store</string>
+    <string name="language_reorder_hint">Dotknij i przytrzymaj wybrany język, aby go przeciągnąć. Pierwszy język na liście będzie używany w tej aplikacji i w Google Play.</string>
+    <string name="pref_ui_black_theme_desc">Czarne tła w ciemnym motywie oszczędzają energię na ekranach OLED.</string>
 </resources>
