@@ -1,3 +1,14 @@
+Changelog : v5.0.0 (500)
+• New app for Android TV
+• Redesigned app pages, updates and settings
+• Go back to an older version of an app
+• See which countries an app is available in
+• Pure black theme and sortable updates
+• Sign-in data is encrypted on your device
+• Fixes for sign-in, downloads and installs
+• Improved accessibility
+• Translation updates
+
 Changelog : v4.8.6 (78)
 • Fix app details and library failing to load after a Play change
 • Install apps silently through Dhizuku
