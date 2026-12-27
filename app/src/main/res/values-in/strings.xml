@@ -996,4 +996,5 @@
     <string name="action_grant_named">Berikan <xliff:g id="permission">%1$s</xliff:g></string>
     <string name="remove_named">Hapus <xliff:g id="name">%1$s</xliff:g></string>
     <string name="version_change_to">hingga</string>
+    <string name="free_up_space_unavailable">Tidak dapat membuka pengaturan penyimpanan. Kosongkan ruang melalui pengaturan perangkat Anda, lalu coba lagi.</string>
 </resources>
