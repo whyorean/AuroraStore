@@ -894,4 +894,5 @@
         <item quantity="many">Aplikacje z F-Droid i %1$d innych instalatorów są pomijane</item>
         <item quantity="other">"Apps from F-Droid and %1$d other installers are skipped"</item>
     </plurals>
+    <string name="notification_none_desc">Tutaj pojawią się pobrane aplikacje oczekujące na instalację.</string>
 </resources>
