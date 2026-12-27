@@ -178,7 +178,7 @@
     <string name="error">Algo salió mal</string>
     <string name="menu">Menú</string>
     <string name="requesting_new_session">Solicitando una nueva sesión</string>
-    <string name="server_maintenance">Servidor fuera de servicio por mantenimiento</string>
+    <string name="server_maintenance">Servidor fuera de servicio por mantenimiento. Inténtalo mas tarde.</string>
     <string name="action_import">Importar</string>
     <string name="toast_import_failed">No se ha podido importar la configuración del dispositivo</string>
     <string name="toast_import_success">La configuración del dispositivo ha sido importada</string>
@@ -198,15 +198,15 @@
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> y <xliff:g id="app_three_name">%3$s</xliff:g></string>
     <string name="pref_install_mode_shizuku">Instalador de Shizuku</string>
     <string name="installer_shizuku_unavailable">Shizuku no está ejecutándose o Aurora Store no tiene permisos. Abre Shizuku, arráncalo e intenta de nuevo.</string>
-    <string name="bad_request">¡Error interno! Por favor, inténtalo de nuevo más tarde</string>
-    <string name="login_rate_limited">Límite de solicitudes alcanzado</string>
-    <string name="server_unreachable">Servidor no accesible</string>
-    <string name="failed_to_fetch_report">No se ha podido obtener el informe de privacidad</string>
-    <string name="access_denied_using_vpn">¡Acceso denegado! ¿Estás usando una VPN o Tor?</string>
-    <string name="failed_generating_session">Fallo al generar la sesión, código de error: <xliff:g id="status_code">%1$d</xliff:g></string>
+    <string name="bad_request">Algo fué mal. Inténtalo de nuevo en unos minutos.</string>
+    <string name="login_rate_limited">Demasiados intentos. Espera unos minutos, e intenta de nuevo.</string>
+    <string name="server_unreachable">No se puede alcanzar el servidor. Comprueba tu conexión, e intenta de nuevo.</string>
+    <string name="failed_to_fetch_report">No se ha podido cargar el informe de privacidad</string>
+    <string name="access_denied_using_vpn">El servidor rechazó la petición. Si usas un VPN o Tor, apágalo o prueba con otro dispensador, e inténtalo de nuevo.</string>
+    <string name="failed_generating_session">No se pudo ingresar (código de error: <xliff:g id="status_code">%1$d</xliff:g>). Inténtalo de nuevo mas tarde.</string>
     <string name="check_connectivity">Comprobar la conexión</string>
     <string name="app_links_desc">Permitir que Aurora Store abra enlaces compatibles</string>
-    <string name="failed_to_generate_session">No se ha podido generar la sesión</string>
+    <string name="failed_to_generate_session">No se pudo ingresar. Comprueba tu conexión, e intenta de nuevo.</string>
     <string name="verifying_new_session">Verificando la nueva sesión</string>
     <string name="app_links_title">Enlaces de la aplicación</string>
     <string name="details_ratings_title_hint">Titulo de la reseña</string>
@@ -577,7 +577,7 @@
     <string name="google_login_timeout">Google no respondió a tiempo. Por favor inicia sesión de nuevo.</string>
     <string name="toast_spoof_import_invalid">Configuración de dispositivo inválido, campos desaparecidos o malformados</string>
     <string name="toast_spoof_device_invalid">La suplantación activa de dispositivo es inválida, se revirtió al predeterminado</string>
-    <string name="session_rejected">Google Play sigue rechazando esta sesión. Si estás utilizando una VPN, intenta con otro servidor, luego vuelve a iniciar sesión.</string>
+    <string name="session_rejected">Google Play sigue rechazando este ingreso. Si utilizas una VPN, intenta con otro servidor, luego vuelve a iniciar sesión.</string>
     <string name="authentication_required_update_check">La comprobación de actualizaciones requiere de una sesión iniciada de Google Play; las sesiones anónimas aún no pueden realizar búsquedas masivas.</string>
     <string name="action_unfavourite">Remover de favoritos</string>
     <plurals name="installed_selected">
@@ -859,4 +859,17 @@
     <string name="search_for">Busca “<xliff:g id="query">%1$s</xliff:g>”</string>
     <string name="search_recent_title">Búsquedas recientes</string>
     <string name="search_filter_min_rating"><xliff:g id="rating">%1$s</xliff:g>+ ★</string>
+    <string name="search_filter_clear">Limpiar filtro <xliff:g id="filter">%1$s</xliff:g></string>
+    <string name="search_clear_filters">Limpia filtros</string>
+    <plurals name="search_filtered_empty">
+        <item quantity="one">Sin resultados con estos filtros. <xliff:g id="count">%1$d</xliff:g> resultado oculto.</item>
+        <item quantity="many">Sin resultados con estos filtros. <xliff:g id="count">%1$d</xliff:g> resultados ocultos.</item>
+        <item quantity="other">Sin resultados con estos filtros. <xliff:g id="count">%1$d</xliff:g> resultados ocultos.</item>
+    </plurals>
+    <string name="pref_updates_auto_off_desc">Aurora Store no comprueba por si mismo. Sigues pudiendo comprobar en la pestaña Actualizaciones.</string>
+    <string name="pref_updates_auto_notify_desc">Comprueba en segundo plano y te dice cuando hay actualizaciones disponibles. Android te puede requerir que permitas notificaciones.</string>
+    <string name="pref_updates_auto_install_desc">Instala actualizaciones en segundo plano donde Android lo permita, y te informa de las que necesiten de tu confirmación. Android puede requerirte que permitas a Aurora Store correr en segundo plano.</string>
+    <string name="offline_banner_title">Estás sin conexión</string>
+    <string name="offline_banner_desc">Descargas, favoritos y ajustes siguen funcionando</string>
+    <string name="action_network_settings">Ajustes de red</string>
 </resources>
