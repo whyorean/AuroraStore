@@ -718,4 +718,7 @@
     </plurals>
     <string name="privacy_reports_title">Informes de privacidad</string>
     <string name="privacy_reports_summary">Muestra los rastreadores encontrados en cada app (por Exodus Privacy) y que tal funcionan sin los servicios de Google Play (por Plexus). Mientras esto está activo, se envian las apps descargadas a los servidores de Aurora y Plexus.</string>
+    <string name="privacy_reports_off">Informes de privacidad están desactivados en ajustes</string>
+    <string name="confirm_deeplink_developer">Página del desarrollador: %1$s</string>
+    <string name="installer_service_disconnected">Aurora Services se paró durante la instalación.</string>
 </resources>
