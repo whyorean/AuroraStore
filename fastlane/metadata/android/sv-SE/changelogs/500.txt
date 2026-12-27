@@ -1,0 +1,9 @@
+• Ny app för Android TV
+• Omdesignade appsidor, uppdateringar och inställningar
+• Gå tillbaka till en äldre version av en app
+• Se vilka länder en app är tillgänglig i
+• Helt svart tema och sorterbara uppdateringar
+• Inloggningsdata är krypterade på din enhet
+• Fixar för inloggning, nedladdningar och installationer
+• Förbättrad tillgänglighet
+• Översättningsuppdateringar
