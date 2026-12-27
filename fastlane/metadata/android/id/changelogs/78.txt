@@ -1,0 +1,8 @@
+• Memperbaiki masalah detail aplikasi dan pustaka yang gagal dimuat setelah perubahan pada Play Store
+• Memungkinkan instalasi aplikasi secara senyap (silent install) melalui Dhizuku
+• Tidak lagi meminta izin akses ke semua file
+• Memperbaiki pembaruan untuk game yang menggunakan file OBB, termasuk pembaruan di latar belakang
+• Memperbaiki aplikasi yang tertutup tiba-tiba (crash) saat keluar dari tampilan daftar yang diperluas
+• Menampilkan kembali informasi pembelian dalam aplikasi dan tanggal rilis pada halaman detail
+• Memuat kembali peringkat kompatibilitas Plexus pada perangkat yang lebih baru
+• Pembaruan terjemahan

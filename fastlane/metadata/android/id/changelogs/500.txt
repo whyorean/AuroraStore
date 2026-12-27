@@ -1,0 +1,9 @@
+• Aplikasi baru untuk Android TV
+• Halaman aplikasi, pembaruan, dan pengaturan yang dirancang ulang
+• Kembali ke versi aplikasi yang lebih lama
+• Melihat ketersediaan aplikasi di berbagai negara
+• Tema hitam pekat dan daftar pembaruan yang dapat diurutkan
+• Data masuk dienkripsi di perangkat Anda
+• Perbaikan untuk proses masuk, pengunduhan, dan penginstalan
+• Aksesibilitas yang ditingkatkan
+• Pembaruan terjemahan
