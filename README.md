@@ -21,22 +21,19 @@ Aurora Store works exactly like a door or a browser, allowing you to log in to y
 - Device & Locale spoofing: Change your device and/or locale to access geo locked apps
 - [Exodus Privacy](https://exodus-privacy.eu.org/) integration: Instantly see trackers in app
 - [Plexus](https://plexus.techlore.tech/) integration: Instantly see app compatibility without Google Play Services or with microG
-- Updates blacklisting: Ignore updates for specific apps
+- Hidden apps: Leave specific apps out of update checks
 - Download manager
-- Manual downloads: allows you to download older version of apps, provided
-  - The APKs are available with Google
-  - You know the version codes for older versions 
+- Manual downloads: Pick an older version of an app, or enter its version code, as long as Google still has the APKs
+- Android TV: A separate app made for TV remotes
 
 ## Limitations
 
 - The underlying API used is reversed engineered from the Google Play Store, changes on side may break it.
 - Provides only base minimum features
-  - Can not download or update paid apps.
-  - Can not update apps/games with [Play Asset Delivery](https://developer.android.com/guide/playcore/asset-delivery)
+  - Paid apps need a personal account that has already bought them.
+  - Can not download [Play Asset Delivery](https://developer.android.com/guide/playcore/asset-delivery) packs, so apps/games that use them will miss some files.
 - Multiple in-app features are not available if logged in as Anonymous.
-  - Library
-  - Purchase History
-  - Editor's choice
+  - Paid apps
   - Beta Programs
   - Review Add/Update
 - Token dispenser server is not super reliable, downtimes are expected.  
@@ -83,7 +80,7 @@ You can also get latest debug builds signed with AOSP test keys for testing late
 
 ## Support
 
-Aurora Store v4 is still in on-going development! Bugs are to be expected! Any bug reports are appreciated.
+Aurora Store is in active development! Bugs are to be expected! Any bug reports are appreciated.
 Please visit [Aurora Wiki](https://gitlab.com/AuroraOSS/AuroraStore/-/wikis/home) for FAQs.
 
 - [Telegram](https://t.me/AuroraSupport)
@@ -96,15 +93,14 @@ Please visit [Aurora Wiki](https://gitlab.com/AuroraOSS/AuroraStore/-/wikis/home
 - `android.permission.FOREGROUND_SERVICE` to download apps without interruption
 - `android.permission.FOREGROUND_SERVICE_DATA_SYNC` to download apps without interruption
 - `android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` to auto-update apps without interruption (optional)
-- `android.permission.READ_EXTERNAL_STORAGE` to access the OBB directory to download APK expansion files for games or large apps
-- `android.permission.WRITE_EXTERNAL_STORAGE` to access the OBB directory to download APK expansion files for games or large apps
+- `android.permission.READ_EXTERNAL_STORAGE` to access the OBB directory to download APK expansion files for games or large apps (Android 12L and older)
+- `android.permission.WRITE_EXTERNAL_STORAGE` to access the OBB directory to download APK expansion files for games or large apps (Android 12L and older)
 - `android.permission.QUERY_ALL_PACKAGES` to check updates for all installed apps
 - `android.permission.REQUEST_INSTALL_PACKAGES` to install and update apps
 - `android.permission.REQUEST_DELETE_PACKAGES` to uninstall apps
 - `android.permission.ENFORCE_UPDATE_OWNERSHIP` to silently update apps
 - `android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION` to silently update apps
 - `android.permission.POST_NOTIFICATIONS` to notify user about ongoing downloads, available updates, and errors (optional)
-- `android.permission.USE_CREDENTIALS` to allow users to sign into their personal Google account via microG
 
 ## Screenshots
 

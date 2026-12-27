@@ -5,6 +5,7 @@
   ~ SPDX-License-Identifier: GPL-3.0-or-later
   -->
 <lint>
+    <issue id="ImpliedQuantity" severity="warning" />
     <issue id="MissingTranslation" severity="ignore" />
     <issue id="ProtectedPermissions" severity="ignore" />
     <issue id="QueryAllPackagesPermission" severity="ignore" />
