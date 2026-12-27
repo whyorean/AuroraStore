@@ -757,4 +757,101 @@
         <item quantity="other">Disponível em %1$d países</item>
     </plurals>
     <string name="no_version_offered">Google Play não oferece nenhuma versão para este dispositivo. Se todo app disser isso, o Google Play pode não aceitar os detalhes deste dispositivo. Tente outro dispositivo no gerenciador de simulações.</string>
+    <plurals name="updates_skipped_new_trackers">
+        <item quantity="one">Pulada %1$d atualização que adiciona rastreadores</item>
+        <item quantity="many">Puladas %1$d atualizações que adicionam rastreadores</item>
+        <item quantity="other">Puladas %1$d atualizações que adicionam rastreadores</item>
+    </plurals>
+    <string name="updates_total_size">Cerca de <xliff:g id="size">%1$s</xliff:g> para baixar</string>
+    <string name="updates_new_permissions_badge">Novas permissões</string>
+    <plurals name="updates_trackers_title">
+        <item quantity="one">%1$d atualização adiciona rastreadores</item>
+        <item quantity="many">%1$d atualizações adicionam rastreadores</item>
+        <item quantity="other">%1$d atualizações adicionam rastreadores</item>
+    </plurals>
+    <string name="updates_trackers_desc">Exodus Privacy lista rastreadores nestas atualizações que as versões instaladas não têm:</string>
+    <plurals name="updates_trackers_row">
+        <item quantity="one">%1$s: %2$d novo rastreador</item>
+        <item quantity="many">%1$s: %2$d novos rastreadores</item>
+        <item quantity="other">%1$s: %2$d novos rastreadores</item>
+    </plurals>
+    <string name="action_skip_these">Pular estes</string>
+    <plurals name="updates_skipped_refused">
+        <item quantity="one">Pulada %1$d atualização que o Google Play já recusou</item>
+        <item quantity="many">Puladas %1$d atualizações que o Google Play já recusou</item>
+        <item quantity="other">Puladas %1$d atualizações que o Google Play já recusou</item>
+    </plurals>
+    <string name="update_refused">Google Play recusou esta versão: %1$s. “Atualizar tudo” vai ignorá-la.</string>
+    <string name="update_refused_not_available">indisponível nesta conta</string>
+    <string name="update_refused_country">não é oferecida no país desta conta</string>
+    <string name="update_refused_incompatible">incompatível com este dispositivo</string>
+    <string name="update_refused_removed">removida da Google Play</string>
+    <string name="update_refused_needs_account">requer registro com conta Google</string>
+    <string name="app_marker_update">Atualização disponível</string>
+    <plurals name="install_favourites_title">
+        <item quantity="one">Instalar %d app?</item>
+        <item quantity="many">Instalar %d apps?</item>
+        <item quantity="other">Instalar %d apps?</item>
+    </plurals>
+    <plurals name="install_favourites_needed">
+        <item quantity="one">%1$d dos seus %2$d favoritos não foi instalado ainda.</item>
+        <item quantity="many">%1$d dos seus %2$d favoritos não foram instalados ainda.</item>
+        <item quantity="other">%1$d dos seus %2$d favoritos não foram instalados ainda.</item>
+    </plurals>
+    <string name="install_favourites_size">%1$s para baixar.</string>
+    <string name="notification_channel_downloads_desc">Mostra progresso enquanto apps baixam</string>
+    <string name="notification_channel_install_desc">Diz quando um app foi instalado ou atualizado</string>
+    <string name="notification_channel_updates_desc">Diz quando atualizações estão prontas</string>
+    <string name="notification_channel_export_desc">Mostra progresso e resultado quando você exporta um app</string>
+    <string name="notification_channel_alerts_desc">Diz sobre downloads e instalações falhos e tudo que necessita de você, como se registrar novamente</string>
+    <string name="install_permission_needed">Permitir que a Aurora Store instale apps primeiro</string>
+    <string name="toast_no_settings_page">Este dispositivo não tem página de configurações</string>
+    <string name="dispenser_restore_default">Restaurar distribuidor padrão</string>
+    <string name="toast_review_delete_failed">Não foi possível apagar sua análise</string>
+    <string name="language_use_system">Usar idioma do sistema</string>
+    <string name="language_use_system_desc">Mesmo do seu dispositivo: <xliff:g id="language">%1$s</xliff:g></string>
+    <string name="permission_group_unknown">Não definido neste dispositivo</string>
+    <string name="permission_group_sensitive">Requer sua aprovação</string>
+    <string name="permission_sensitive_title">Sensível: %1$s</string>
+    <plurals name="permission_sensitive_count">
+        <item quantity="one">%1$d de %2$d permissões requer sua aprovação antes que o app possa usar.</item>
+        <item quantity="many">%1$d de %2$d permissões requerem sua aprovação antes que o app possa usar.</item>
+        <item quantity="other">%1$d de %2$d permissões requerem sua aprovação antes que o app possa usar.</item>
+    </plurals>
+    <string name="permission_sensitive_none">Nenhuma permissão sensível</string>
+    <string name="permission_sensitive_none_desc">Android não vai lhe perguntar sobre nenhuma destas enquanto o app estiver rodando.</string>
+    <string name="permission_unknown_desc">Nada instalado neste dispositivo requer esta permissão, então o Android não tem descrição para ela. Apps muitas vezes definem suas próprias.</string>
+    <string name="webview_unavailable">Entrar com o Google requer Android System WebView, que este dispositivo não tem</string>
+    <string name="google_login_signing_in">Entrando…</string>
+    <string name="google_login_load_failed">Não foi possível carregar a página de login do Google. Verifique sua conexão e tente novamente.</string>
+    <string name="toast_spoof_imported">Importado <xliff:g id="device">%1$s</xliff:g></string>
+    <string name="spoof_menu_import">Importar uma configuração do dispositivo</string>
+    <string name="spoof_menu_export">Exportar a configuração real do seu dispositivo</string>
+    <string name="updates_more_options">Mais opções para %1$s</string>
+    <string name="updates_last_checked">Verificado por último <xliff:g id="time" example="3 hours ago">%1$s</xliff:g></string>
+    <string name="updates_checked_just_now">Verificado por último agora mesmo</string>
+    <string name="updates_not_checked">Não verificado ainda</string>
+    <string name="updates_notice_failed_title">Não foi possível verificar atualizações</string>
+    <string name="updates_notice_failed_desc">Verifique sua conexão e tente novamente.</string>
+    <string name="updates_notice_account_title">Verificações de atualizações requerem conta Google</string>
+    <string name="updates_notice_account_desc">Entre com o Google para verificar atualizações.</string>
+    <string name="updates_notice_off_title">Verificações automáticas de atualizações estão desativadas</string>
+    <string name="updates_notice_off_desc">Aurora Store verifica apenas quando você pedir.</string>
+    <string name="splash_other_account">Usar uma conta diferente</string>
+    <string name="splash_google_desc">Sua própria conta Google: apps que você comprou, análises e programas de beta. Aurora Store nunca armazena sua senha.</string>
+    <string name="splash_anonymous_desc">Nenhuma conta necessária. Uma conta compartilhada lhe fornece apps grátis; você não pode comprar apps, escrever análises ou entrar em programas de beta.</string>
+    <string name="update_sheet_stop_header">Não deseja esta atualização?</string>
+    <string name="action_ignore_version_desc">Será oferecida a você a próxima versão quando sair</string>
+    <string name="action_ignore_all_desc">Fica em Atualizações, em Ignoradas, sem mensagens de atualização</string>
+    <string name="action_hide_desc">Fica fora de Atualizações e Meus apps &amp; jogos. Encontre novamente em Mais → Apps ocultos.</string>
+    <string name="ignored_version_snackbar">Versão <xliff:g id="version_name">%2$s</xliff:g> de <xliff:g id="app_name">%1$s</xliff:g> pulada</string>
+    <string name="ignored_all_snackbar">Atualizações de <xliff:g id="app_name">%1$s</xliff:g> ignoradas</string>
+    <string name="error_connection">Não foi possível se conectar</string>
+    <string name="error_connection_desc">Verifique sua conexão de internet e tente novamente.</string>
+    <string name="paging_load_more_failed">Não foi possível carregar mais</string>
+    <string name="permission_blocked_title">Permita nas configurações</string>
+    <string name="permission_blocked_desc">Android não pedirá esta permissão novamente. Você ainda poderá permiti-la nas configurações da Aurora Store.</string>
+    <string name="search_empty_hint">Pesquise pelo nome do app, desenvolvedor ou pacote</string>
+    <string name="search_for">Busca por “<xliff:g id="query">%1$s</xliff:g>”</string>
+    <string name="free_up_space_unavailable">Não foi possível abrir as configurações de armazenamento. Libere espaço nas configurações do seu dispositivo e tente novamente.</string>
 </resources>

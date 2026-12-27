@@ -21,7 +21,7 @@
     <string name="details_beta_available">Chcesz dołączyć do programu beta?</string>
     <string name="details_beta_subscribed">Jesteś betatesterem</string>
     <string name="details_beta">Program beta</string>
-    <string name="action_whitelist">Biała lista</string>
+    <string name="action_whitelist">Pokaż ponownie tę aplikację</string>
     <string name="action_update_all">Akt. wszystkie</string>
     <string name="action_update">Aktualizuj</string>
     <string name="action_info">Informacje o aplikacji</string>
@@ -44,7 +44,7 @@
     <string name="action_close">Zamknij</string>
     <string name="action_clear">Wyczyść</string>
     <string name="action_cancel">Anuluj</string>
-    <string name="action_blacklist_add">Dodaj do czarnej listy</string>
+    <string name="action_blacklist_add">Ukryj tę aplikację</string>
     <string name="action_back">Wstecz</string>
     <string name="account_login_using">Zaloguj się za pomocą konta</string>
     <string name="account_google">Google</string>
@@ -77,7 +77,7 @@
     <string name="title_games">Gry</string>
     <string name="title_download_manager">Pobrane</string>
     <string name="title_device">Urządzenie</string>
-    <string name="title_blacklist_manager">Menedżer czarnej listy</string>
+    <string name="title_blacklist_manager">Ukryte aplikacje</string>
     <string name="title_apps_games">Moje gry i aplikacje</string>
     <string name="title_apps">Aplikacje</string>
     <string name="title_account_manager">Konta</string>
@@ -95,7 +95,7 @@
     <string name="pref_install_mode_root">Instalator root</string>
     <string name="pref_install_mode_native">Instalator natywny (przestarzały)</string>
     <string name="pref_install_delete_title">Usuń APK po zainstalowaniu</string>
-    <string name="pref_install_delete_summary">Pobrany plik APKs zostanie usunięty zaraz po zakończonej instalacji</string>
+    <string name="pref_install_delete_summary">Pobrany plik zostaną usunięte po zakończonej instalacji</string>
     <string name="title_installation">Instalacja</string>
     <string name="pref_ui_title">Dostosowywanie</string>
     <string name="onboarding_permission_installer_desc">Zezwól na instalację aplikacji z Aurora Store</string>
@@ -110,13 +110,13 @@
     <string name="menu_license">Licencja</string>
     <string name="menu_disclaimer">Zrzeczenie się odpowiedzialności</string>
     <string name="installer_status_success">Zainstalowano pomyślnie</string>
-    <string name="installer_status_failure_storage">Za mało pamięci</string>
-    <string name="installer_status_failure_invalid">Nieprawidłowy lub uszkodzony APK</string>
-    <string name="installer_status_failure_incompatible">Niekompatybilna aplikacja</string>
+    <string name="installer_status_failure_storage">Za mało miejsca w pamięci. Zwolnij miejsce i spróbuj ponownie.</string>
+    <string name="installer_status_failure_invalid">Pobrane pliki są uszkodzone. Pobierz aplikację ponownie.</string>
+    <string name="installer_status_failure_incompatible">Ta aplikacja jest niekompatybilna z tym urządzeniem</string>
     <string name="installer_status_failure_conflict">Istnieje konflikt pakietów</string>
-    <string name="installer_status_failure_session">Nie można utworzyć sesji</string>
-    <string name="installer_status_failure_blocked">Instalacja zablokowana</string>
-    <string name="installer_status_failure">Instalacja nieudana</string>
+    <string name="installer_status_failure_session">Nie udało się rozpocząć instalacji. Spróbuj ponownie lub wybierz inny instalator w ustawieniach.</string>
+    <string name="installer_status_failure_blocked">Android zablokował instalację</string>
+    <string name="installer_status_failure">Nie udało się zainstalować aplikacji</string>
     <string name="installer_service_misconfigured">Skonfiguruj Usługi Aurora i przyznaj wszystkie uprawnienia.</string>
     <string name="installer_service_unavailable">Zainstaluj Usługi Aurora w wersji 1.0.9 lub wyższej albo zmień instalator.</string>
     <string name="installer_service_available">Usługi Aurora są dostępne i gotowe do instalacji.</string>
@@ -155,7 +155,7 @@
     <string name="pref_ui_layout">Układ</string>
     <string name="title_manual_download">Pobierz ręcznie</string>
     <string name="toast_rated_success">Oceniono (może upłynąć trochę czasu, zanim recenzja się pojawi)</string>
-    <string name="toast_aas_token_failed">Nie można wygenerować tokena AAS</string>
+    <string name="toast_aas_token_failed">Nie udało się dokończyć logowania przez Google. Spróbuj ponownie.</string>
     <string name="toast_rated_failed">Nie można przesłać oceny</string>
     <string name="toast_export_failed">Nie można wyeksportować konfiguracji urządzenia</string>
     <string name="toast_export_success">Wyeksportowano konfigurację urządzenia</string>
@@ -167,7 +167,7 @@
     <string name="download_eta_sec">Pozostało %1$ds</string>
     <string name="download_progress">Pobieranie • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
     <string name="title_advanced">Zaawansowane</string>
-    <string name="error">Wystąpił błąd!</string>
+    <string name="error">Coś poszło nie tak</string>
     <string name="download_eta_hrs">Pozostało %1$dh %2$dm %3$ds</string>
     <string name="download_eta_min">Pozostało %1$dm %2$ds</string>
     <string name="onboarding_permission_notifications">Powiadomienia</string>
@@ -176,8 +176,8 @@
     <string name="session_verifying">Weryfikacja sesji</string>
     <string name="session_good">Wszystko w porządku.</string>
     <string name="session_init">Przygotowuję…</string>
-    <string name="permissions_denied">Odmówiono wymaganych uprawnień. Przyznaj je, aby kontynuować akcję</string>
-    <string name="server_maintenance">Serwer wyłączony z powodu prac konserwacyjnych</string>
+    <string name="permissions_denied">Nie przyznano uprawnień</string>
+    <string name="server_maintenance">Serwer jest niedostępny z powodu prac konserwacyjnych. Spróbuj ponownie później.</string>
     <string name="requesting_new_session">Żądanie nowej sesji</string>
     <string name="action_import">Importuj</string>
     <string name="toast_import_success">Zaimportowano konfigurację urządzenia</string>
@@ -199,22 +199,22 @@
     <string name="notification_updates_available_desc_2"><xliff:g id="app_one_name">%1$s</xliff:g> oraz <xliff:g id="app_two_name">%2$s</xliff:g></string>
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> oraz <xliff:g id="app_three_name">%3$s</xliff:g></string>
     <string name="pref_install_mode_shizuku">Instalator Shizuku</string>
-    <string name="installer_shizuku_unavailable">Shizuku nie został prawidłowo zainstalowany lub skonfigurowany.</string>
+    <string name="installer_shizuku_unavailable">Shizuku nie jest uruchomiony lub Aurora Store nie posiada wymaganych uprawnień. Uruchom Shizuku, włącz usługę i spróbuj ponownie.</string>
     <string name="access_denied_using_vpn">Odmowa dostępu! Czy używasz VPN lub Tor?</string>
-    <string name="bad_request">Błąd wewnętrzny! Spróbuj ponownie później</string>
-    <string name="login_rate_limited">Masz ograniczoną liczbę żądań</string>
-    <string name="server_unreachable">Serwer jest niedostępny</string>
-    <string name="failed_generating_session">Nie udało się wygenerować sesji, kod błędu: <xliff:g id="status_code">%1$d</xliff:g></string>
-    <string name="failed_to_fetch_report">Nie udało się pobrać raportu prywatności</string>
+    <string name="bad_request">Coś poszło nie tak. Spróbuj ponownie za kilka minut.</string>
+    <string name="login_rate_limited">Zbyt wiele prób. Odczekaj kilka minut i spróbuj ponownie.</string>
+    <string name="server_unreachable">Nie można połączyć się z serwerem. Sprawdź połączenie i spróbuj ponownie.</string>
+    <string name="failed_generating_session">Nie udało się zalogować (błąd <xliff:g id="status_code">%1$d</xliff:g>). Spróbuj ponownie później.</string>
+    <string name="failed_to_fetch_report">Nie udało się wczytać raportu prywatności</string>
     <string name="check_connectivity">Sprawdź połączenie internetowe</string>
-    <string name="failed_to_generate_session">Nie można wygenerować sesji</string>
+    <string name="failed_to_generate_session">Nie udało się zalogować. Sprawdź połączenie i spróbuj ponownie.</string>
     <string name="app_links_desc">Zezwól Aurora Store na otwieranie obsługiwanych linków</string>
     <string name="app_links_title">Linki aplikacji</string>
     <string name="verifying_new_session">Weryfikowanie nowej sesji</string>
     <string name="details_ratings_title_hint">Tytuł recenzji</string>
     <string name="pref_updates_check_frequency">Częstotliwość automatycznych aktualizacji</string>
     <string name="pref_network_proxy_url">Adres URL serwera proxy</string>
-    <string name="toast_proxy_invalid">Nieprawidłowy adres URL serwera proxy, sprawdź format!</string>
+    <string name="toast_proxy_invalid">Użyj scheme://host:port, na przykład socks5://127.0.0.1:9050</string>
     <string name="pref_vending_version_device">Domyślna (z konfiguracji urządzenia)</string>
     <string name="pref_vending_version_title">Wersja Google Play</string>
     <string name="onboarding_permission_doze">Pobieranie w tle</string>
@@ -235,7 +235,7 @@
     <string name="privacy_policy_title">Polityka prywatności</string>
     <string name="privacy_policy_subtitle">Dowiedz się, jak Aurora Store wykorzystuje Twoje dane</string>
     <string name="manual_download_hint">Wpisz kod wersji, którą chcesz pobrać</string>
-    <string name="native_installer_desc">Najlepszy dla urządzeń z Androidem starszym niż 4.4</string>
+    <string name="native_installer_desc">Użyj go tylko wtedy, gdy instalator sesji nie działa na tym urządzeniu</string>
     <string name="am_installer_subtitle">Pełnowartościowy, otwartoźródłowy menedżer pakietów</string>
     <string name="services_installer_subtitle">Instalator do instalacji w tle</string>
     <string name="session_installer_desc">Zalecany, wbudowany i obsługujący wszystkie wersje Androida</string>
@@ -261,18 +261,18 @@
     <string name="about_wiki_title">Wiki</string>
     <string name="about_wiki_summary">Znajdź odpowiedzi na często zadawane pytania, kroki rozwiązywania problemów i nie tylko</string>
     <string name="pref_dispenser_summary">Wyświetl i zarządzaj dostawcami tokenów do anonimowego logowania</string>
-    <string name="no_dispensers_available">Brak dostępnych dostawców</string>
+    <string name="no_dispensers_available">Nie skonfigurowano dostawców. Logowanie anonimowe nie zadziała, dopóki nie dodasz przynajmniej jednego.</string>
     <string name="remove_dispenser_title">Usunąć dostawcę?</string>
     <string name="add_dispenser_summary">Dodaj dostawcę tokenów do Aurora Store. Dostawcy tokenów udostępniają dane logowania do konta Aurora Store umożliwiając anonimowe logowanie.</string>
     <string name="session_login">Zaloguj się na swoje konto Google Play</string>
     <string name="about_aurora_store_title">O aplikacji Aurora Store</string>
     <string name="about_aurora_store_subtitle">Więcej informacji o Aurora Store</string>
-    <string name="toast_app_unavailable">Aplikacja nie jest dostępna dla Twojego urządzenia</string>
-    <string name="action_favourite">Ulubione</string>
+    <string name="toast_app_unavailable">Aplikacja nie jest dostępna dla tego urządzenia</string>
+    <string name="action_favourite">Ulubiona</string>
     <string name="details_no_favourites">Nie znaleziono ulubionych aplikacji</string>
     <string name="toast_fav_export_failed">Nie udało się wyeksportować ulubionych</string>
     <string name="title_favourites_manager">Ulubione aplikacje</string>
-    <string name="toast_fav_import_failed">Nie udało się zaimportować ulubionych!</string>
+    <string name="toast_fav_import_failed">Nie udało się zaimportować ulubionych z tego pliku</string>
     <string name="pref_network_proxy_url_message">Wprowadź adres URL serwera proxy, aby przekazać wszystkie dane przez serwer proxy.</string>
     <string name="export_app_summary_success">Wyeksportowano pakiet aplikacji</string>
     <string name="export_app_summary_fail">Nie udało się wyeksportować pakietu aplikacji</string>
@@ -301,9 +301,9 @@
     <string name="checking_updates">Sprawdzanie aktualizacji</string>
     <string name="made_with_love">Stworzono z <xliff:g id="heart_emoji">%1$s</xliff:g> w Indiach</string>
     <string name="default_spoof">Domyślny</string>
-    <string name="toast_black_import_failed">Nie udało się zaimportować czarnej listy!</string>
-    <string name="toast_black_export_failed">Nie udało się wyeksportować czarnej listy!</string>
-    <string name="toast_black_export_success">Wyeksportowano czarną listę!</string>
+    <string name="toast_black_import_failed">Nie udało się zaimportować tego pliku. Użyj listy ukrytych aplikacji wyeksportowanej z Aurora Store.</string>
+    <string name="toast_black_export_failed">Nie udało się wyeksportować listy ukrytych aplikacji</string>
+    <string name="toast_black_export_success">Wyeksportowano listę ukrytych aplikacji</string>
     <string name="filter_latest">Najnowsze</string>
     <string name="status_verifying">Weryfikacja</string>
     <string name="action_unarchive">Przywróć z archiwum</string>
@@ -378,8 +378,8 @@
     <string name="action_retry">Spróbuj ponownie</string>
     <string name="action_view_on_play">Zobacz w Play Store</string>
     <string name="header_blacklist_others">Pozostałe</string>
-    <string name="header_blacklist_selected">Na czarnej liście</string>
-    <string name="microg_removed_auth_warning">microG nie jest już zainstalowany. Uruchom ponownie instalator, aby zapewnić pełną funkcjonalność.</string>
+    <string name="header_blacklist_selected">Ukryte przez ciebie</string>
+    <string name="microg_removed_auth_warning">Usunięcie microG spowodowało wylogowanie z Aurora Store. Zaloguj się ponownie.</string>
     <string name="action_ignore_all">Ignoruj wszystkie aktualizacje</string>
     <string name="updates_app_details">Szczegóły</string>
     <string name="updates_ignored_header">Ignorowane</string>
@@ -421,9 +421,9 @@
     <string name="updates_incompatible_header">Niekompatybilne aktualizacje</string>
     <string name="updates_approval_header">Wymagają potwierdzenia</string>
     <plurals name="pref_source_filters_desc_count">
-        <item quantity="one">Wykluczono %1$d instalator(ów)</item>
-        <item quantity="few">Wykluczono %1$d instalator(ów)</item>
-        <item quantity="many">Wykluczono %1$d instalator(ów)</item>
+        <item quantity="one">Aplikacje z %1$d instalatora są pomijane</item>
+        <item quantity="few">Aplikacje z %1$d instalatorów są pomijane</item>
+        <item quantity="many">Aplikacje z %1$d instalatorów są pomijane</item>
         <item quantity="other">Wykluczono %1$d instalator(ów)</item>
     </plurals>
     <string name="updates_approval_desc">Te aplikacje nie zostały zainstalowane przez Aurora Store. Podczas ich aktualizacji pojawia się prośba o przekazanie uprawnień do aktualizacji.</string>
@@ -497,7 +497,7 @@
     </plurals>
     <string name="confirm_deeplink_sheet_title">Kontynuować w Aurora Store?</string>
     <string name="account_set_default_title">Zmienić domyślne konto?</string>
-    <string name="account_set_default_message">Sklep Aurora zostanie ponownie uruchomiony i będzie używać nowego, domyślnego konta.</string>
+    <string name="account_set_default_message">Sklep Aurora uruchomi się ponownie, aby użyć nowego konta domyślnego.</string>
     <string name="account_switching">Przełączam konto…</string>
     <string name="account_adding">Dodawanie konta…</string>
     <string name="account_refresh_all">Odśwież wszystkie konta</string>
@@ -588,7 +588,7 @@
     <string name="toast_beta_failed">Nie udało się zaktualizować rejestracji w programie beta</string>
     <string name="app_links_owned_title">Linki do Google Play są otwierane w %1$s</string>
     <string name="authentication_required_update_check">Sprawdzanie aktualizacji wymaga zalogowanie się na konto Google Play. Sesje anonimowe nie obsługują jeszcze zbiorczego sprawdzania aktualizacji.</string>
-    <string name="session_rejected">Google Play odrzucił bieżącą sesję. Jeśli korzystasz z VPN, spróbuj zmienić serwer i zaloguj się ponownie.</string>
+    <string name="session_rejected">Google Play odrzucił próbę logowania. Jeśli korzystasz z VPN, spróbuj zmienić serwer i zalogować się ponownie.</string>
     <string name="toast_spoof_device_invalid">Aktywna emulacja urządzenia jest nieprawidłowa. Przywrócono ustawienia domyślne</string>
     <string name="details_top_chart">%1$s w %2$s</string>
     <string name="download_signing_key_rotated">Zaloguj się za pomocą konta Google, aby zaktualizować tę aplikację: zmienił się jej klucz podpisujący, a anonimowe pobrania nie obsługują tej zmiany</string>
@@ -596,7 +596,7 @@
     <string name="action_unfavourite">Usuń z ulubionych</string>
     <string name="title_languages">Języki</string>
     <string name="language_selected">Twoje języki</string>
-    <string name="language_secondary">Dodatkowy plik językowy</string>
+    <string name="language_secondary">Dodatkowy język</string>
     <string name="language_add">Dodaj język</string>
     <string name="language_remove">Usuń język</string>
     <string name="language_search_hint">Szukaj języka lub regionu</string>
@@ -613,7 +613,7 @@
     <string name="dhizuku_installer_desc">Wymaga skonfigurowania Dhizuku jako właściciela urządzenia oraz przyznania uprawnień; instalacje są rejestrowane jako zainstalowane przez Dhizuku</string>
     <string name="dhizuku_installer_subtitle">Cicha instalacja za pośrednictwem właściciela urządzenia Dhizuku</string>
     <string name="installer_dhizuku_outdated">Dhizuku jest zbyt stare. Zaktualizuj Dhizuku do wersji 2.9 lub nowszej.</string>
-    <string name="installer_dhizuku_unavailable">Program Dhizuku nie został poprawnie zainstalowany ani skonfigurowany.</string>
+    <string name="installer_dhizuku_unavailable">Dhizuku nie został zainstalowany lub skonfigurowany jako właściciel urządzenia. Skonfiguruj Dhizuku i spróbuj ponownie.</string>
     <string name="pref_install_mode_dhizuku">Instalator Dhizuku</string>
     <string name="about_group_community">Wsparcie i społeczność</string>
     <string name="about_group_legal">Kwestie prawne</string>
@@ -722,7 +722,7 @@
     <string name="source_filters_pick_manual">Wprowadź nazwę pakietu</string>
     <string name="source_filters_add_invalid">Wpisz nazwę pakietu (np. org.fdroid.fdroid)</string>
     <string name="source_filters_add_duplicate">Ten instalator jest już na liście</string>
-    <string name="details_not_on_play">Ta aplikacja nie ma strony w Google Play</string>
+    <string name="details_not_on_play">Ta aplikacja nie ma swojej strony w Google Play</string>
     <plurals name="details_available_countries">
         <item quantity="one">Dostępna w %1$d kraju</item>
         <item quantity="few">Dostępna w %1$d krajach</item>
@@ -766,14 +766,14 @@
     <string name="dispenser_restore_default">Przywróć domyślnego dostawcę</string>
     <string name="toast_review_delete_failed">Nie udało się usunąć Twojej recenzji</string>
     <string name="language_use_system">Użyj języka systemu</string>
-    <string name="language_use_system_desc">Taki sam jak Twoje urządzenie: <xliff:g id="language">%1$s</xliff:g></string>
+    <string name="language_use_system_desc">Język urządzenia: <xliff:g id="language">%1$s</xliff:g></string>
     <string name="permission_group_unknown">Nie zdefiniowano na tym urządzeniu</string>
     <string name="permission_sensitive_title">Wrażliwe: %1$s</string>
     <string name="permission_sensitive_none">Brak wrażliwych uprawnień</string>
     <string name="google_login_signing_in">Logowanie…</string>
     <string name="toast_spoof_imported">Zaimportowano <xliff:g id="device">%1$s</xliff:g></string>
     <string name="spoof_menu_import">Importuj konfigurację urządzenia</string>
-    <string name="spoof_menu_export">Eksportuj Twoją rzeczywistą konfigurację urządzenia</string>
+    <string name="spoof_menu_export">Eksportuj rzeczywistą konfigurację urządzenia</string>
     <string name="updates_more_options">Więcej opcji dla %1$s</string>
     <string name="updates_last_checked">Sprawdzono <xliff:g id="time" example="3 godziny temu">%1$s</xliff:g></string>
     <string name="updates_checked_just_now">Sprawdzono przed chwilą</string>
@@ -834,7 +834,7 @@
     <string name="action_hide">Ukryj</string>
     <string name="action_show_again">Pokaż ponownie</string>
     <string name="action_undo">Cofnij</string>
-    <string name="header_hidden_skipped">Pominięte przez Twoje ustawienia aktualizacji</string>
+    <string name="header_hidden_skipped">Pominięte przez ustawienia aktualizacji</string>
     <string name="action_change">Zmień</string>
     <string name="hidden_reason_disabled">Wyłączona na tym urządzeniu</string>
     <string name="hidden_reason_not_aurora">Nie zainstalowana przez Aurora Store</string>
@@ -888,4 +888,60 @@
     <string name="page_of">Strona <xliff:g id="number">%1$d</xliff:g> z <xliff:g id="total">%2$d</xliff:g></string>
     <string name="remove_named">Usuń <xliff:g id="name">%1$s</xliff:g></string>
     <string name="version_change_to">do</string>
+    <plurals name="pref_source_filters_desc_fdroid_count">
+        <item quantity="one">Aplikacje z F-Droid i %1$d innego instalatora są pomijane</item>
+        <item quantity="few">Aplikacje z F-Droid i %1$d innych instalatorów są pomijane</item>
+        <item quantity="many">Aplikacje z F-Droid i %1$d innych instalatorów są pomijane</item>
+        <item quantity="other">"Apps from F-Droid and %1$d other installers are skipped"</item>
+    </plurals>
+    <string name="notification_none_desc">Tutaj pojawią się pobrane aplikacje oczekujące na instalację.</string>
+    <string name="updates_notice_off_desc">Aurora Store sprawdza aktualizacje tylko na żądanie.</string>
+    <string name="search_empty_hint">Szukaj według nazwy aplikacji, dewelopera lub nazwy pakietu</string>
+    <string name="account_binding_note">Kolejne aktualizacje tej aplikacji będą używać wybranego przez ciebie konta. Aby cofnąć tę zmianę, wybierz konto domyślne.</string>
+    <string name="updates_sort_relevance">Trafności</string>
+    <string name="update_refused">Google Play odrzucił tę wersję, ponieważ: %1$s. Opcja “Akt. wszystkie” ją pominie.</string>
+    <string name="details_not_on_play_desc">Mogła zostać usunięta lub jest niedostępna w kraju przypisanym do tego konta.</string>
+    <string name="installer_not_set_up">Nie skonfigurowano</string>
+    <string name="installer_group_recommended">Zalecany</string>
+    <string name="installer_group_legacy">Starszy</string>
+    <string name="pref_group_which_apps">Które aplikacje aktualizować</string>
+    <string name="notification_channel_downloads_desc">Pokazuje postęp podczas pobierania aplikacji</string>
+    <string name="notification_channel_export_desc">Pokazuje postęp i wynik eksportu aplikacji</string>
+    <string name="notification_channel_install_desc">Powiadamia, gdy aplikacja zostanie zainstalowana lub zaktualizowana</string>
+    <string name="notification_channel_updates_desc">Powiadamia, gdy aktualizacje są gotowe do instalacji</string>
+    <string name="notification_channel_alerts_desc">Powiadamia, gdy pobieranie lub instalacja zakończą się niepowodzeniem, a także o czynnościach wymagających Twojej uwagi, takich jak konieczność ponownego zalogowania się</string>
+    <string name="action_done">Gotowe</string>
+    <string name="action_turn_off">Wyłącz</string>
+    <string name="action_discard">Odrzuć</string>
+    <string name="language_move_down">Przesuń niżej</string>
+    <string name="language_move_up">Przesuń wyżej</string>
+    <string name="app_lock_set_screen_lock">Ustaw blokadę ekranu</string>
+    <string name="app_lock_turn_off">Wyłącz blokadę aplikacji</string>
+    <string name="privacy_reports_off">Raporty prywatności zostały wyłączone w Ustawieniach aplikacji</string>
+    <string name="installer_service_disconnected">Usługi Aurora zostały zatrzymane w trakcie instalacji.</string>
+    <string name="installer_service_timeout">Usługi Aurora nie odpowiadają. Spróbuj ponownie lub zmień instalator.</string>
+    <string name="installer_status_failure_older">Nie można zainstalować starszej wersji na nowszą</string>
+    <string name="pref_install_delete_summary_off">Pobrane pliki nie zostaną usunięte po zakończonej instalacji</string>
+    <string name="source_filters_fdroid_desc">Zainstalowana przez F-Droid lub podpisana jego kluczem</string>
+    <string name="details_not_in_country">Niedostępna w kraju przypisanym do tego konta</string>
+    <plurals name="updates_metered_message">
+        <item quantity="one">Korzystasz z połączenia taryfowego (np. komórkowej transmisji danych). Aktualizacja %1$d aplikacji pobierze około %2$s.</item>
+        <item quantity="few">Korzystasz z połączenia taryfowego (np. komórkowej transmisji danych). Aktualizacja %1$d aplikacji pobierze około %2$s.</item>
+        <item quantity="many">Korzystasz z połączenia taryfowego (np. komórkowej transmisji danych). Aktualizacja %1$d aplikacji pobierze około %2$s.</item>
+        <item quantity="other">You\'re on a metered connection, such as mobile data. Updating %1$d apps downloads about %2$s.</item>
+    </plurals>
+    <plurals name="updates_skipped_refused">
+        <item quantity="one">Pominięto %1$d aktualizację, ponieważ Google Play już wcześniej ją odrzucił</item>
+        <item quantity="few">Pominięto %1$d aktualizacje, ponieważ Google Play już wcześniej je odrzucił</item>
+        <item quantity="many">Pominięto %1$d aktualizacji, ponieważ Google Play już wcześniej je odrzucił</item>
+        <item quantity="other">Skipped %1$d updates that Google Play already refused</item>
+    </plurals>
+    <plurals name="install_favourites_needed">
+        <item quantity="one">%1$d z %2$d ulubionych aplikacji nie została jeszcze zainstalowana.</item>
+        <item quantity="few">%1$d z %2$d ulubionych aplikacji nie została jeszcze zainstalowana.</item>
+        <item quantity="many">%1$d z %2$d ulubionych aplikacji nie została jeszcze zainstalowana.</item>
+        <item quantity="other">%1$d of your %2$d favorites aren\'t installed yet.</item>
+    </plurals>
+    <string name="splash_other_account">Użyj innego konta</string>
+    <string name="ignored_version_snackbar">Pominięto aktualizację <xliff:g id="version_name">%2$s</xliff:g> do <xliff:g id="app_name">%1$s</xliff:g></string>
 </resources>

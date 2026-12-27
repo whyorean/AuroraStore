@@ -1019,4 +1019,5 @@
     <string name="action_grant_named">授予 <xliff:g id="permission">%1$s</xliff:g></string>
     <string name="remove_named">删除 <xliff:g id="name">%1$s</xliff:g></string>
     <string name="version_change_to">到</string>
+    <string name="free_up_space_unavailable">打不开存储设置。在设备的设置中释放空间，然后重试。</string>
 </resources>
