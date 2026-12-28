@@ -356,7 +356,7 @@
     <string name="details_data_safety_shared">Dane, które może udostępniać ta aplikacja</string>
     <string name="details_data_safety_collect_none">Deweloper twierdzi, że ta aplikacja nie gromadzi danych użytkownika.</string>
     <string name="details_data_safety_share_none">Deweloper twierdzi, że ta aplikacja nie udostępnia danych użytkownika innym firmom lub organizacjom.</string>
-    <string name="exodus_tracker_desc">Ta wersja aplikacji może zawierać więcej modułów śledzących, których nie ma jeszcze w bazie danych Exodus Privacy.</string>
+    <string name="exodus_tracker_desc">Ta wersja może zawierać więcej modułów śledzących, których nie ma jeszcze w bazie danych Exodus Privacy.</string>
     <string name="action_filter_no_ads">Bez reklam</string>
     <string name="manual_download_version_error">Kod wersji może zawierać tylko cyfry</string>
     <string name="preparing_to_install">Przygotowywanie do instalacji</string>
@@ -767,7 +767,7 @@
     <string name="google_login_signing_in">Logowanie…</string>
     <string name="toast_spoof_imported">Zaimportowano <xliff:g id="device">%1$s</xliff:g></string>
     <string name="spoof_menu_import">Importuj konfigurację urządzenia</string>
-    <string name="spoof_menu_export">Eksportuj rzeczywistą konfigurację urządzenia</string>
+    <string name="spoof_menu_export">Eksportuj konfigurację urządzenia</string>
     <string name="updates_more_options">Więcej opcji dla %1$s</string>
     <string name="updates_last_checked">Sprawdzono <xliff:g id="time" example="3 godziny temu">%1$s</xliff:g></string>
     <string name="updates_checked_just_now">Sprawdzono przed chwilą</string>
@@ -823,8 +823,8 @@
         <item quantity="other">Added %d apps to your hidden apps</item>
     </plurals>
     <string name="hidden_apps_none">Brak ukrytych aplikacji</string>
-    <string name="hidden_hide_all">Ukryj wszystkie aplikacje z listy</string>
-    <string name="hidden_show_all">Pokaż ponownie wszystkie aplikacje z listy</string>
+    <string name="hidden_hide_all">Ukryj wszystkie aplikacje</string>
+    <string name="hidden_show_all">Pokaż wszystkie aplikacje</string>
     <string name="action_hide">Ukryj</string>
     <string name="action_show_again">Pokaż ponownie</string>
     <string name="action_undo">Cofnij</string>
@@ -956,4 +956,8 @@
     <string name="pref_ui_black_theme_desc">Czarne tła w ciemnym motywie oszczędzają energię na ekranach OLED.</string>
     <string name="search_no_results_desc">Sprawdź pisownię lub spróbuj użyć mniejszej liczby słów albo innych wyrazów.</string>
     <string name="about_report_problem_summary">Przekaż informację deweloperom na GitLabie</string>
+    <string name="about_whats_new_summary">Opis zmian w każdej wersji</string>
+    <string name="about_terms_summary">Warunki, które akceptujesz, korzystając z Google Play</string>
+    <string name="permission_group_sensitive">Wymaga Twojej zgody</string>
+    <string name="details_compatibility_status_no_reports">Nie ma jeszcze raportów</string>
 </resources>
