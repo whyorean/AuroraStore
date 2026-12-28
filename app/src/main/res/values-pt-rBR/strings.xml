@@ -854,4 +854,160 @@
     <string name="search_empty_hint">Pesquise pelo nome do app, desenvolvedor ou pacote</string>
     <string name="search_for">Busca por “<xliff:g id="query">%1$s</xliff:g>”</string>
     <string name="free_up_space_unavailable">Não foi possível abrir as configurações de armazenamento. Libere espaço nas configurações do seu dispositivo e tente novamente.</string>
+    <string name="microg_install_anyway_warning">Sem microG, este app pode não funcionar ou pode pedir continuamente por serviços Google Play.</string>
+    <string name="manual_download_version_label">Código de versão</string>
+    <string name="manual_download_advanced_desc">Instalar por código de versão</string>
+    <string name="manual_download_versions_failed">Não foi possível carregar versões</string>
+    <string name="manual_download_confirm_title">Instalar esta versão?</string>
+    <string name="manual_download_confirm_text">%1$s\n\nBaixa da Google Play e instala.</string>
+    <string name="manual_download_confirm_downgrade">%1$s\n\nEsta é anterior à versão instalada (%2$s). Android não pode instalá-la por cima de uma versão mais recente, então o app será desinstalado antes e seus dados serão apagados.</string>
+    <string name="manual_download_confirm_keep_data">%1$s\n\nEsta é anterior à versão instalada (%2$s). Ela será instalada por cima da outra, mantendo os dados do app.</string>
+    <string name="manual_download_older_than_kept">%1$s\n\nEsta não pode ser instalada. Desinstalar o app ainda manteria a versão %2$s, porque veio com o dispositivo ou foi instalada em outro perfil.</string>
+    <string name="manual_download_older">Anterior à versão instalada (%1$s)</string>
+    <string name="pref_clear_device_owner_confirm">Remover Aurora Store como proprietária do dispositivo?</string>
+    <string name="pref_clear_device_owner_done">Aurora Store não é mais proprietária do dispositivo</string>
+    <string name="add_dispenser_format">Começa com https:// ou http://</string>
+    <string name="add_dispenser_error_url">Insira um endereço completo que começa com https:// ou http://</string>
+    <string name="add_dispenser_error_duplicate">Este distribuidor já está na lista</string>
+    <string name="remove_dispenser_last"><xliff:g id="url">%1$s</xliff:g> é seu único distribuidor. Se removê-lo, login anônimo não funcionará até adicionar outro.</string>
+    <string name="dispenser_built_in">De fábrica</string>
+    <plurals name="fav_imported">
+        <item quantity="one">Adicionado %d favorito</item>
+        <item quantity="many">Adicionados %d favoritos</item>
+        <item quantity="other">Adicionados %d favoritos</item>
+    </plurals>
+    <string name="fav_import_none">Nenhum favorito novo neste arquivo</string>
+    <plurals name="fav_exported">
+        <item quantity="one">Exportado %d favorito</item>
+        <item quantity="many">Exportados %d favoritos</item>
+        <item quantity="other">Exportados %d favoritos</item>
+    </plurals>
+    <string name="notification_discard_title">Descartar download?</string>
+    <string name="notification_discard_message">Os arquivos baixados para %1$s serão apagados. Para instalá-lo depois, Aurora Store o baixará novamente.</string>
+    <string name="toast_blacklist_unreadable">Seus apps ocultos não puderam ser lidos, então nada foi alterado</string>
+    <plurals name="blacklist_confirm_select_all">
+        <item quantity="one">Ocultar o %d app listado? Ele será retirado de Atualizações e Meus apps &amp; jogos.</item>
+        <item quantity="many">Ocultar os %d apps listados? Eles serão retirados de Atualizações e Meus apps &amp; jogos.</item>
+        <item quantity="other">Ocultar os %d apps listados? Eles serão retirados de Atualizações e Meus apps &amp; jogos.</item>
+    </plurals>
+    <plurals name="blacklist_confirm_remove_all">
+        <item quantity="one">Mostrar o %d app oculto listado novamente?</item>
+        <item quantity="many">Mostrar os %d apps ocultos listados novamente?</item>
+        <item quantity="other">Mostrar os %d apps ocultos listados novamente?</item>
+    </plurals>
+    <plurals name="hidden_import_added">
+        <item quantity="one">Adicionado %d app aos seus apps ocultos</item>
+        <item quantity="many">Adicionados %d apps aos seus apps ocultos</item>
+        <item quantity="other">Adicionados %d apps aos seus apps ocultos</item>
+    </plurals>
+    <string name="hidden_import_none">Todos os apps naquele arquivo já foram ocultos</string>
+    <string name="hidden_apps_desc">Apps que você ocultar serão retirados de Atualizações e Meus apps &amp; jogos.</string>
+    <plurals name="hidden_apps_count">
+        <item quantity="one">%d app oculto</item>
+        <item quantity="many">%d apps ocultos</item>
+        <item quantity="other">%d apps ocultos</item>
+    </plurals>
+    <string name="hidden_apps_none">Nenhum app oculto</string>
+    <string name="hidden_hide_all">Ocultar todos os apps listados</string>
+    <string name="hidden_show_all">Mostrar todos os apps listados novamente</string>
+    <string name="action_hide">Ocultar</string>
+    <string name="action_show_again">Mostrar novamente</string>
+    <string name="action_undo">Desfazer</string>
+    <string name="hidden_snackbar"><xliff:g id="app_name">%1$s</xliff:g> oculto</string>
+    <string name="shown_again_snackbar"><xliff:g id="app_name">%1$s</xliff:g> mostrado novamente</string>
+    <string name="header_hidden_skipped">Pulado pelas suas configurações de atualização</string>
+    <string name="action_change">Alterar</string>
+    <string name="header_hidden_skipped_desc">Aurora Store não verificará atualizações destes apps</string>
+    <string name="hidden_reason_disabled">Desativado neste dispositivo</string>
+    <string name="hidden_reason_not_aurora">Não instalado pela Aurora Store</string>
+    <string name="hidden_reason_fdroid">Instalado do F-Droid</string>
+    <string name="hidden_reason_installer">Instalado por <xliff:g id="installer">%1$s</xliff:g></string>
+    <string name="details_downloading_percent">Baixando, <xliff:g id="percent">%1$s</xliff:g></string>
+    <string name="download_uninstalled">Não mais instalado</string>
+    <string name="notification_none_desc">Apps baixados esperando para serem instalados aparecerão aqui.</string>
+    <string name="device_no_results">Nenhuma correspondência com os dispositivos</string>
+    <string name="device_group_phones">Telefones</string>
+    <string name="device_group_tablets">Tablets</string>
+    <string name="device_group_computers">Chromebooks e PCs</string>
+    <string name="device_group_tvs">TVs</string>
+    <string name="device_group_watches">Relógios</string>
+    <string name="device_group_cars">Carros</string>
+    <plurals name="notifications_unread">
+        <item quantity="one">Notificações, <xliff:g id="count">%1$d</xliff:g> não lida</item>
+        <item quantity="many">Notificações, <xliff:g id="count">%1$d</xliff:g> não lidas</item>
+        <item quantity="other">Notificações, <xliff:g id="count">%1$d</xliff:g> não lidas</item>
+    </plurals>
+    <plurals name="downloads_in_progress">
+        <item quantity="one">Downloads, <xliff:g id="count">%1$d</xliff:g> em progresso</item>
+        <item quantity="many">Downloads, <xliff:g id="count">%1$d</xliff:g> em progresso</item>
+        <item quantity="other">Downloads, <xliff:g id="count">%1$d</xliff:g> em progresso</item>
+    </plurals>
+    <string name="details_rating_out_of_5">Avaliado %1$s de 5</string>
+    <string name="details_rating_row">%1$s, %2$s</string>
+    <string name="details_review_rating_needed">Escolha uma avaliação em estrelas antes de postar</string>
+    <string name="details_review_next">Próxima análise</string>
+    <string name="details_review_previous">Análise anterior</string>
+    <string name="carousel_scroll_back">Voltar</string>
+    <string name="carousel_scroll_forward">Avançar</string>
+    <plurals name="details_stars">
+        <item quantity="one">%1$d estrela</item>
+        <item quantity="many">%1$d estrelas</item>
+        <item quantity="other">%1$d estrelas</item>
+    </plurals>
+    <plurals name="details_reviews_count">
+        <item quantity="one"><xliff:g id="count">%1$s</xliff:g> análise</item>
+        <item quantity="many"><xliff:g id="count">%1$s</xliff:g> análises</item>
+        <item quantity="other"><xliff:g id="count">%1$s</xliff:g> análises</item>
+    </plurals>
+    <string name="details_more_certificate_hash_numbered">Hash de certificação %1$d</string>
+    <string name="details_compatibility_status_no_reports">Nenhum relatório por enquanto</string>
+    <string name="details_compatibility_reports_failed">Não foi possível carregar os relatórios da comunidade</string>
+    <string name="details_compatibility_gms_used_title">Usa serviços Google Play</string>
+    <string name="details_compatibility_gms_used_subtitle">Pessoas relatam que funciona sem eles.</string>
+    <string name="details_compatibility_microg_title">Precisa de serviços Google Play ou microG</string>
+    <string name="details_compatibility_microg_subtitle">Pessoas relatam que funciona sem microG, um substituto livre dos serviços Google Play.</string>
+    <plurals name="permission_gate_desc">
+        <item quantity="one">Para continuar, Aurora Store precisa da permissão abaixo. O botão Conceder abre as configurações do Android. Aceite a permissão lá e então volte aqui.</item>
+        <item quantity="many">Para continuar, Aurora Store precisa das permissões abaixo. O botão Conceder abre as configurações do Android. Aceite as permissões lá e então volte aqui.</item>
+        <item quantity="other">Para continuar, Aurora Store precisa das permissões abaixo. O botão Conceder abre as configurações do Android. Aceite as permissões lá e então volte aqui.</item>
+    </plurals>
+    <string name="permission_gate_resumes">Seu download começa sozinho quando tudo estiver permitido.</string>
+    <string name="installed_sort_filter_on">Organizar e filtrar, filtros aplicados</string>
+    <string name="installed_no_match">Nenhuma correspondência com os apps</string>
+    <plurals name="installed_uninstall_title">
+        <item quantity="one">Desinstalar %1$d app?</item>
+        <item quantity="many">Desinstalar %1$d apps?</item>
+        <item quantity="other">Desinstalar %1$d apps?</item>
+    </plurals>
+    <plurals name="installed_uninstall_more">
+        <item quantity="one">e mais %1$d</item>
+        <item quantity="many">e mais %1$d</item>
+        <item quantity="other">e mais %1$d</item>
+    </plurals>
+    <plurals name="installed_uninstall_skipped">
+        <item quantity="one">%1$d app selecionado faz parte do sistema e não pode ser desinstalado.</item>
+        <item quantity="many">%1$d apps selecionados fazem parte do sistema e não podem ser desinstalados.</item>
+        <item quantity="other">%1$d apps selecionados fazem parte do sistema e não podem ser desinstalados.</item>
+    </plurals>
+    <string name="installed_uninstall_each">Android pede que você confirme cada um.</string>
+    <string name="installed_uninstall_none">Nada a desinstalar</string>
+    <string name="installed_no_match_desc">Tente outra pesquisa ou reinicie a pesquisa e os filtros.</string>
+    <string name="updates_sort_relevance">Relevância</string>
+    <string name="action_view">Ver tela cheia</string>
+    <string name="details_screenshots">Capturas de tela</string>
+    <string name="details_screenshot_of">Captura de tela %1$d de %2$d</string>
+    <string name="link_qr_hint">Escaneie com seu telefone para abrir</string>
+    <string name="language_move_up">Mover para cima</string>
+    <string name="language_move_down">Mover para baixo</string>
+    <string name="language_reorder_hint">Toque e segure para arrastar um idioma. O primeiro é usado para o app e o Google Play.</string>
+    <string name="login_proxy_warning_title">Login pula seu proxy</string>
+    <string name="login_proxy_warning">A página de login do Google não pode usar o proxy da Aurora Store, então o Google verá seu endereço IP. Login anônimo usa o proxy.</string>
+    <string name="pref_updates_restrictions_battery_short">Bateria não baixa</string>
+    <string name="pref_updates_restrictions_none">Qualquer momento</string>
+    <string name="pref_updates_limit_battery">A otimização da bateria está ativada, então a Aurora Store só pode notificar você de atualizações. Toque para permitir que rode em segundo plano.</string>
+    <string name="pref_updates_limit_installer">O instalador selecionado pergunta antes de cada instalação, então a Aurora Store notifica você de atualizações.</string>
+    <string name="pref_updates_limit_owned">Apps instalados ou atualizados por último em outra loja ainda perguntarão antes de atualizar. Aurora Store notifica você desses.</string>
+    <string name="pref_updates_notifications_denied">Notificações estão desativadas, então a Aurora Store não pode te avisar sobre atualizações.</string>
+    <string name="pref_updates_background_denied">Aurora Store não pode instalar atualizações por conta própria, a não ser que possa rodar em segundo plano.</string>
+    <string name="page_of">Página <xliff:g id="number">%1$d</xliff:g> de <xliff:g id="total">%2$d</xliff:g></string>
 </resources>
