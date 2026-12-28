@@ -678,4 +678,18 @@
     <string name="carousel_scroll_forward">Előregörgetés</string>
     <string name="details_compatibility_status_no_reports">Még nincs jelentés</string>
     <string name="pref_updates_restrictions_battery_short">Az akkumulátor nem merül</string>
+    <string name="download_cleared">%1$s eltávolítva a letöltésekből</string>
+    <string name="download_group_waiting">Telepítésre vár</string>
+    <string name="details_download_canceled">Letöltés megszakítva</string>
+    <string name="exodus_latest_trackers">Nyomkövetők ebben: %1$s</string>
+    <string name="title_privacy_security">Adatvédelem és biztonság</string>
+    <string name="title_accounts_sign_in">Fiókok és bejelentkezés</string>
+    <string name="pref_accounts_summary_anonymous">Névtelen fiók</string>
+    <string name="pref_permissions_summary_all">Összes jogosultság engedélyezve</string>
+    <string name="app_lock_set_screen_lock">Képernyőzár beállítása</string>
+    <string name="app_lock_turn_off">Alkalmazászár kikapcsolása</string>
+    <string name="confirm_deeplink_developer">Fejlesztői oldal: %1$s</string>
+    <string name="pref_reset_all">Összes beállítás visszaállítása</string>
+    <string name="source_filters_aurora_only">Csak az Aurora Store</string>
+    <string name="source_filters_pick_title">Telepítő kihagyása</string>
 </resources>
