@@ -960,4 +960,22 @@
     <string name="about_terms_summary">Warunki, które akceptujesz, korzystając z Google Play</string>
     <string name="permission_group_sensitive">Wymaga Twojej zgody</string>
     <string name="details_compatibility_status_no_reports">Nie ma jeszcze raportów</string>
+    <string name="details_review_rating_needed">Wybierz liczbę gwiazdek przed wysłaniem recenzji</string>
+    <string name="link_qr_hint">Zeskanuj telefonem, aby otworzyć</string>
+    <plurals name="installed_uninstall_more">
+        <item quantity="one">i jeszcze %1$d inną</item>
+        <item quantity="few">i jeszcze %1$d inne</item>
+        <item quantity="many">i jeszcze %1$d innych</item>
+        <item quantity="other">and %1$d more</item>
+    </plurals>
+    <string name="details_rating_out_of_5">Oceniono na %1$s z 5</string>
+    <string name="hidden_snackbar">Ukryto <xliff:g id="app_name">%1$s</xliff:g></string>
+    <string name="shown_again_snackbar">Pokazano <xliff:g id="app_name">%1$s</xliff:g></string>
+    <plurals name="hidden_apps_count">
+        <item quantity="one">Ukryto %d aplikację</item>
+        <item quantity="few">Ukryto %d aplikacje</item>
+        <item quantity="many">Ukryto %d aplikacji</item>
+        <item quantity="other">%d apps hidden</item>
+    </plurals>
+    <string name="updates_notice_account_desc">Zaloguj się przez Google, aby sprawdzić aktualizacje.</string>
 </resources>
