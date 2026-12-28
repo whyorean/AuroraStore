@@ -1,0 +1,8 @@
+• Fix app details and library failing to load after a Play change
+• Instalim aplikacionesh heshtas, përmes Dhizuku-t
+• S’pyetet më rreth hyrjeje në krejt kartelat
+• Ndreqje përditësimesh për lojëra me kartela OBB, gjithashtu në prapaskenë
+• Ndreqje e një vithisjeje kur dilet nga aplikacioni që prej liste të zgjeruar
+• Shfaqje sërish blerjesh që nga aplikacioni dhe datë hedhjeje në qarkullim
+• Ngarkim vlerësimesh përputhjeje nga Plexus sërish në pajisje të reja
+• Përditësime përkthimi

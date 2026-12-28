@@ -1,0 +1,7 @@
+• Përditësime më të vegjël, përmes arnimesh dyore Play
+•Përditësimet shfaqin datë hedhjeje në qarkullim, ndryshim versioni dhe madhësi arnimi
+• Mbajtje pezull përditësimesh që lypin leje të reja
+• Leje të grupuara dhe përgjigje zhvilluesish te hollësi
+• Përditësime heshtas në Android 17+ dhe kontroll depozite para shkarkimesh
+• Renditje shkarkimesh, zgjedhje gjuhësh aplikacioni dhe Play në një vend
+• ndreqje për qerthuj hyrjesh, instalime nga root/Shizuku dhe vetëpërditësime
