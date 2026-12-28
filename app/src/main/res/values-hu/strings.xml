@@ -638,7 +638,7 @@
     <string name="language_move_up">Feljebb</string>
     <string name="installer_group_recommended">Ajánlott</string>
     <string name="installer_not_set_up">Nincs beállítva</string>
-    <string name="pref_group_your_data">Az adataid</string>
+    <string name="pref_group_your_data">Saját adatok</string>
     <string name="pref_privacy_summary_proxy">A proxy be van kapcsolva</string>
     <string name="app_lock_timeout_title">Zárolás ennyi idő után</string>
     <string name="app_lock_timeout_immediately">Azonnal</string>
