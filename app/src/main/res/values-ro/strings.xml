@@ -374,7 +374,7 @@
     <string name="action_retry">Reîncearcă</string>
     <string name="action_view_on_play">Vezi în Magazin Play</string>
     <string name="microg_removed_auth_warning">microG a fost dezinstalat, așa că Aurora Store te-a deconectat. Autentifică-te din nou.</string>
-    <string name="header_blacklist_selected">În lista neagră</string>
+    <string name="header_blacklist_selected">Ascuns de tine</string>
     <string name="header_blacklist_others">Altele</string>
     <string name="download_failed_storage">Nu este suficient spațiu de stocare pentru a descărca această aplicație</string>
     <string name="installer_fallback_session">Programul de instalare ales nu este disponibil, se utilizează programul de instalare implicit.</string>
@@ -954,4 +954,109 @@
     <string name="hidden_snackbar"><xliff:g id="app_name">%1$s</xliff:g> ascuns(ă)</string>
     <string name="shown_again_snackbar"><xliff:g id="app_name">%1$s</xliff:g> afișat(ă) din nou</string>
     <string name="header_hidden_skipped">Omis conform setărilor de actualizare</string>
+    <string name="action_change">Modifică</string>
+    <string name="header_hidden_skipped_desc">Aurora Store nu verifică dacă aceste aplicații au actualizări disponibile</string>
+    <string name="hidden_reason_disabled">Dezactivat pe acest dispozitiv</string>
+    <string name="hidden_reason_not_aurora">Nu a fost instalat de Aurora Store</string>
+    <string name="hidden_reason_fdroid">Instalat din F-Droid</string>
+    <string name="hidden_reason_installer">Instalat de <xliff:g id="installer">%1$s</xliff:g></string>
+    <string name="details_downloading_percent">Se descarcă, <xliff:g id="percent">%1$s</xliff:g></string>
+    <string name="download_uninstalled">Nu mai este instalat</string>
+    <string name="notification_none_desc">Aplicațiile descărcate care așteaptă să fie instalate apar aici.</string>
+    <string name="device_no_results">Nu s-a găsit niciun dispozitiv corespunzător</string>
+    <string name="device_group_phones">Telefoane</string>
+    <string name="device_group_tablets">Tablete</string>
+    <string name="device_group_computers">Chromebook-uri și PC-uri</string>
+    <string name="device_group_tvs">Televizoare</string>
+    <string name="device_group_watches">Ceasuri</string>
+    <string name="device_group_cars">Automobile</string>
+    <plurals name="notifications_unread">
+        <item quantity="one">Notificări, <xliff:g id="count">%1$d</xliff:g> necitită</item>
+        <item quantity="few">Notificări, <xliff:g id="count">%1$d</xliff:g> necitite</item>
+        <item quantity="other">Notificări, <xliff:g id="count">%1$d</xliff:g> necitite</item>
+    </plurals>
+    <plurals name="downloads_in_progress">
+        <item quantity="one">Descărcări, <xliff:g id="count">%1$d</xliff:g> în curs</item>
+        <item quantity="few">Descărcări, <xliff:g id="count">%1$d</xliff:g> în curs</item>
+        <item quantity="other">Descărcări, <xliff:g id="count">%1$d</xliff:g> în curs</item>
+    </plurals>
+    <string name="details_rating_out_of_5">Evaluare: %1$s din 5</string>
+    <string name="details_rating_row">%1$s, %2$s</string>
+    <string name="details_review_rating_needed">Alege un număr de stele înainte de a publica</string>
+    <string name="details_review_next">Următoarea recenzie</string>
+    <string name="details_review_previous">Recenzie anterioară</string>
+    <string name="carousel_scroll_back">Derulează înapoi</string>
+    <string name="carousel_scroll_forward">Derulează înainte</string>
+    <plurals name="details_stars">
+        <item quantity="one">%1$d stea</item>
+        <item quantity="few">%1$d stele</item>
+        <item quantity="other">%1$d de stele</item>
+    </plurals>
+    <plurals name="details_reviews_count">
+        <item quantity="one"><xliff:g id="count">%1$s</xliff:g> recenzie</item>
+        <item quantity="few"><xliff:g id="count">%1$s</xliff:g> recenzii</item>
+        <item quantity="other"><xliff:g id="count">%1$s</xliff:g> de recenzii</item>
+    </plurals>
+    <string name="details_more_certificate_hash_numbered">Hash-ul certificatului %1$d</string>
+    <string name="details_compatibility_status_no_reports">Nu există încă rapoarte</string>
+    <string name="details_compatibility_reports_failed">Nu s-au putut încărca rapoartele comunității</string>
+    <string name="details_compatibility_gms_used_title">Utilizează serviciile Google Play</string>
+    <string name="details_compatibility_gms_used_subtitle">Oamenii spun că funcționează și fără ele.</string>
+    <string name="details_compatibility_microg_title">Necesită serviciile Google Play sau microG</string>
+    <string name="details_compatibility_microg_subtitle">Utilizatorii spun că funcționează cu microG, un înlocuitor gratuit pentru serviciile Google Play.</string>
+    <plurals name="permission_gate_desc">
+        <item quantity="one">Pentru a continua, aplicația Aurora Store are nevoie de permisiunea de mai jos. Butonul „Acordă” deschide setările sistemului Android. Acordă permisiunea de acolo, apoi revino aici.</item>
+        <item quantity="few">Pentru a continua, aplicația Aurora Store are nevoie de permisiunile de mai jos. Fiecare buton „Acordă” deschide setările sistemului Android. Acordă permisiunea de acolo, apoi revino aici.</item>
+        <item quantity="other">Pentru a continua, aplicația Aurora Store are nevoie de permisiunile de mai jos. Fiecare buton „Acordă” deschide setările sistemului Android. Acordă permisiunea de acolo, apoi revino aici.</item>
+    </plurals>
+    <string name="permission_gate_resumes">Descărcarea va începe automat odată ce toate opțiunile sunt activate.</string>
+    <string name="installed_sort_filter_on">Sortare și filtrare, filtre aplicate</string>
+    <plurals name="installed_count">
+        <item quantity="one">%1$d aplicație</item>
+        <item quantity="few">%1$d aplicații</item>
+        <item quantity="other">%1$d de aplicații</item>
+    </plurals>
+    <string name="installed_no_match">Nu există aplicații care să corespundă</string>
+    <plurals name="installed_uninstall_title">
+        <item quantity="one">Dezinstalezi %1$d aplicație?</item>
+        <item quantity="few">Dezinstalezi %1$d aplicații?</item>
+        <item quantity="other">Dezinstalezi %1$d de aplicații?</item>
+    </plurals>
+    <plurals name="installed_uninstall_more">
+        <item quantity="one">și încă %1$d</item>
+        <item quantity="few">și încă %1$d</item>
+        <item quantity="other">și încă %1$d</item>
+    </plurals>
+    <plurals name="installed_uninstall_skipped">
+        <item quantity="one">%1$d aplicație selectată face parte din sistem și nu poate fi dezinstalată.</item>
+        <item quantity="few">%1$d dintre aplicațiile selectate fac parte din sistem și nu pot fi dezinstalate.</item>
+        <item quantity="other">%1$d dintre aplicațiile selectate fac parte din sistem și nu pot fi dezinstalate.</item>
+    </plurals>
+    <string name="installed_uninstall_each">Android îți cere să confirmi fiecare dintre ele.</string>
+    <string name="installed_uninstall_none">Nu este nimic de dezinstalat</string>
+    <string name="installed_no_match_desc">Încearcă o altă căutare sau resetează căutarea și filtrele.</string>
+    <string name="updates_sort_relevance">Relevanță</string>
+    <string name="action_view">Vizualizare pe ecran complet</string>
+    <string name="details_screenshots">Capturi de ecran</string>
+    <string name="details_screenshot_of">Captură de ecran %1$d din %2$d</string>
+    <string name="details_screenshot_position">%1$d / %2$d</string>
+    <string name="link_qr_hint">Scanează cu telefonul pentru a deschide</string>
+    <string name="language_move_up">Mută în sus</string>
+    <string name="language_move_down">Mută în jos</string>
+    <string name="language_reorder_hint">Atinge și ține apăsat pentru a selecta o limbă. Prima limbă este utilizată pentru aplicație și pentru Google Play.</string>
+    <string name="login_proxy_warning_title">Autentificarea ocolește proxy-ul tău</string>
+    <string name="login_proxy_warning">Pagina de autentificare Google nu poate utiliza proxy-ul Aurora Store, așa că Google îți va vedea adresa IP. Autentificarea anonimă se face prin proxy.</string>
+    <string name="pref_updates_restrictions_metered_short">Rețea fără limită de trafic</string>
+    <string name="pref_updates_restrictions_idle_short">Dispozitiv inactiv</string>
+    <string name="pref_updates_restrictions_battery_short">Bateria nu este descărcată</string>
+    <string name="pref_updates_restrictions_none">Oricând</string>
+    <string name="pref_updates_limit_battery">Optimizarea bateriei este activată, Aurora Store te poate doar notifica cu privire la actualizări. Atinge pentru a permite aplicației să ruleze în fundal.</string>
+    <string name="pref_updates_limit_installer">Programul de instalare selectat te întreabă înainte de fiecare instalare, așa că Aurora Store te anunță în schimb despre actualizări.</string>
+    <string name="pref_updates_limit_owned">Aplicațiile instalate sau actualizate ultima dată prin intermediul unui alt magazin de aplicații îți cer în continuare permisiunea înainte de actualizare. Aurora Store te anunță în legătură cu acestea.</string>
+    <string name="pref_updates_notifications_denied">Notificările sunt dezactivate, așa că Aurora Store nu te poate informa cu privire la actualizări.</string>
+    <string name="pref_updates_background_denied">Aurora Store nu poate instala actualizări în mod automat decât dacă poate rula în fundal.</string>
+    <string name="page_of">Pagina <xliff:g id="number">%1$d</xliff:g> din <xliff:g id="total">%2$d</xliff:g></string>
+    <string name="action_grant_named">Acordă <xliff:g id="permission">%1$s</xliff:g></string>
+    <string name="remove_named">Elimină <xliff:g id="name">%1$s</xliff:g></string>
+    <string name="version_change_to">la</string>
 </resources>
