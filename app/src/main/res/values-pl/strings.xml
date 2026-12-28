@@ -954,4 +954,6 @@
     <string name="source_filters_installers_overridden">Nie mają zastosowania, gdy sprawdzane są tylko aplikacje zainstalowane przez Aurora Store</string>
     <string name="language_reorder_hint">Dotknij i przytrzymaj wybrany język, aby go przeciągnąć. Pierwszy język na liście będzie używany w tej aplikacji i w Google Play.</string>
     <string name="pref_ui_black_theme_desc">Czarne tła w ciemnym motywie oszczędzają energię na ekranach OLED.</string>
+    <string name="search_no_results_desc">Sprawdź pisownię lub spróbuj użyć mniejszej liczby słów albo innych wyrazów.</string>
+    <string name="about_report_problem_summary">Przekaż informację deweloperom na GitLabie</string>
 </resources>
