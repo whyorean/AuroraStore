@@ -1,0 +1,9 @@
+• Nouvelle appli pour Android TV
+• Refonte graphique des pages, mises à jour et paramètres de l'appli
+• Retour vers une ancienne version d'une appli
+• Voir dans quels pays une appli est disponible
+• Thème noir profond et mises à jour triables
+• Données de connexion chiffrées sur votre appareil
+• Corrections pour les connexions, les téléchargements et les installations
+• Amélioration de l'accessibilité
+• Mises à jour des traductions
