@@ -380,8 +380,8 @@
     <string name="pref_source_filters_desc_all">Pular cada app não instalado pela Aurora Store</string>
     <string name="pref_source_filters_desc_none">Nenhum instalador excluído</string>
     <plurals name="pref_source_filters_desc_count">
-        <item quantity="one">%1$d instalador(es) excluído(s)</item>
-        <item quantity="many">%1$d instalador(es) excluído(s)</item>
+        <item quantity="one">%1$d instalador excluído</item>
+        <item quantity="many">%1$d instaladores excluídos</item>
         <item quantity="other">%1$d instalador(es) excluído(s)</item>
     </plurals>
     <string name="source_filters_installers_header">Instaladores específicos</string>
@@ -476,9 +476,9 @@
     <string name="pref_ui_dynamic_color">Cores dinâmicas</string>
     <string name="pref_ui_dynamic_color_desc">Usar cores do seu plano de fundo. Desative para usar a paleta de cores da marca da Aurora.</string>
     <plurals name="toast_fav_install_enqueued">
-        <item quantity="one">Instalando %1$d apps</item>
+        <item quantity="one">Instalando %1$d app</item>
         <item quantity="many">Instalando %1$d apps</item>
-        <item quantity="other">Instalando %1$d apps</item>
+        <item quantity="other">Instalando %1$d app(s)</item>
     </plurals>
     <string name="toast_fav_install_none">Nada a instalar</string>
     <string name="toast_fav_install_failed">Não foi possível verificar seus favoritos. Tente novamente.</string>
@@ -521,9 +521,9 @@
     <string name="action_update_anyway">Atualizar mesmo assim</string>
     <string name="exodus_report_history">Histórico de versões</string>
     <plurals name="exodus_history_subtitle">
-        <item quantity="one">%1$s • %2$d rastreadores</item>
+        <item quantity="one">%1$s • %2$d rastreador</item>
         <item quantity="many">%1$s • %2$d rastreadores</item>
-        <item quantity="other">%1$s • %2$d rastreadores</item>
+        <item quantity="other">%1$s • %2$d rastreador(es)</item>
     </plurals>
     <string name="exodus_latest">Mais recente</string>
     <string name="pref_updates_warn_trackers">Avisar sobre novos rastreadores em atualizações de apps</string>
@@ -613,7 +613,7 @@
     <string name="account_remove_restart">Remover e reiniciar</string>
     <string name="account_add_anonymous_exists">Você já tem uma conta anônima. Você só pode ter uma.</string>
     <string name="account_default_explainer">Aurora Store usa a conta padrão para navegar e buscar atualizações. Para instalar um app com outra conta, use o menu na página do app.</string>
-    <string name="action_reset">Reiniciar</string>
+    <string name="action_reset">Redefinir</string>
     <string name="action_discard">Descartar</string>
     <string name="action_done">Feito</string>
     <string name="action_save">Salvar</string>
