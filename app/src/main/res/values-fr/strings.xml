@@ -23,7 +23,7 @@
     <string name="title_about">À propos</string>
     <string name="tab_trending">Tendances</string>
     <string name="title_apps_games">Mes applis et jeux</string>
-    <string name="title_blacklist_manager">Applications masquées</string>
+    <string name="title_blacklist_manager">Applis cachées</string>
     <string name="toast_anonymous_restriction">N’est pas proposée pour les comptes anonymes</string>
     <string name="title_settings">Paramètres</string>
     <string name="title_installed">Installée</string>
@@ -92,7 +92,7 @@
     <string name="action_close">Fermer</string>
     <string name="action_clear">Effacer</string>
     <string name="action_cancel">Annuler</string>
-    <string name="action_blacklist_add">Masquer cette appli</string>
+    <string name="action_blacklist_add">Cacher cette appli</string>
     <string name="action_back">Retour</string>
     <string name="account_login_using">Mode de connexion</string>
     <string name="purchase_no_file">Impossible d’obtenir les fichiers</string>
@@ -211,7 +211,7 @@
     <string name="app_links_title">Liens de l’appli</string>
     <string name="details_ratings_title_hint">Titre de l’avis</string>
     <string name="pref_network_proxy_url">URL du mandataire</string>
-    <string name="toast_proxy_invalid">Utilisez le format « scheme://host:port », par exemple « socks5://127.0.0.1:9050 »</string>
+    <string name="toast_proxy_invalid">Utilisez le format scheme://host:port, par ex. socks5://127.0.0.1:9050</string>
     <string name="pref_updates_check_frequency">Fréquence des mises à jour automatiques</string>
     <string name="pref_vending_version_device">Par défaut (selon la configuration de l’appareil)</string>
     <string name="pref_vending_version_title">Version de Google Play</string>
@@ -270,8 +270,8 @@
     <string name="toast_fav_import_failed">Impossible d\'importer les favoris à partir de ce fichier</string>
     <string name="toast_fav_export_failed">Impossible d\'exporter les favoris</string>
     <string name="action_favourite">Favori</string>
-    <string name="details_no_favourites">Aucune appli favorite n\'a été trouvée</string>
-    <string name="pref_network_proxy_url_message">Saisissez une URL de proxy de type http:// ou socks5:// afin que le trafic de l\'application passe par ce proxy. La page de connexion de Google n\'utilise pas le proxy. Aurora Store redémarre pour appliquer la modification.</string>
+    <string name="details_no_favourites">Aucune appli favorite n’a été trouvée</string>
+    <string name="pref_network_proxy_url_message">Saisissez une URL de mandataire commençant par http:// ou socks5:// pour faire transiter le trafic de l’appli par celui-ci. La page de connexion de Google n’utilise pas le mandataire. Aurora Store redémarre pour appliquer les changements.</string>
     <string name="title_favourites_manager">Applications préférées</string>
     <string name="check_updates">Chercher des mises à jour</string>
     <string name="details_data_safety_title">Sécurité des données</string>
@@ -300,9 +300,9 @@
     <string name="made_with_love">Conçu en Inde avec <xliff:g id="heart_emoji">%1$s</xliff:g></string>
     <string name="default_spoof">Par défaut</string>
     <string name="filter_latest">Récents</string>
-    <string name="toast_black_export_failed">Impossible d\'enregistrer votre liste d\'applications masquées</string>
-    <string name="toast_black_export_success">Liste des applications masquées enregistrée</string>
-    <string name="toast_black_import_failed">Impossible d\'importer ce fichier. Utilisez une liste d\'applications masquées exportée depuis Aurora Store.</string>
+    <string name="toast_black_export_failed">Impossible d’enregistrer votre liste d\'applis cachées</string>
+    <string name="toast_black_export_success">La liste des applis cachées a été enregistrée</string>
+    <string name="toast_black_import_failed">Impossible d’importer ce fichier. Utilisez une liste d’applis cachées exportée depuis Aurora Store.</string>
     <string name="action_unarchive">Désarchiver</string>
     <string name="status_verifying">Vérification</string>
     <string name="unable_to_open">Impossible d’ouvrir l’appli</string>
@@ -600,19 +600,19 @@
     <string name="pref_install_mode_dhizuku">Programme d’installation Dhizuku</string>
     <string name="installer_dhizuku_outdated">Dhizuku est trop ancien. Mettez Dhizuku à jour vers la version 2.9 ou une version plus récente.</string>
     <string name="installer_dhizuku_unavailable">Dhizuku n\'est pas installé ou n\'est pas configuré en tant que propriétaire de l\'appareil. Configurez-le dans Dhizuku, puis réessayez.</string>
-    <string name="about_group_community">Support et communauté</string>
-    <string name="about_group_legal">Législation</string>
+    <string name="about_group_community">Assistance et communauté</string>
+    <string name="about_group_legal">Mentions légales</string>
     <string name="about_group_donate">Soutenir le projet</string>
     <string name="about_whats_new_summary">Notes de version pour chaque version</string>
     <string name="about_report_problem">Signaler un problème</string>
     <string name="about_report_problem_summary">Indiquer aux développeurs sur GitLab</string>
-    <string name="about_copy_address">Copier l\'adresse • <xliff:g id="address">%1$s</xliff:g></string>
+    <string name="about_copy_address">Copier l’adresse • <xliff:g id="address">%1$s</xliff:g></string>
     <string name="about_terms_summary">Les conditions que vous acceptez en utilisant Google Play</string>
     <string name="account_anonymous_summary">Compte partagé • applis gratuites seulement</string>
     <string name="account_remove_default_message">%1$s est votre compte par défaut. Le supprimer redémarrera Aurora Store et basculera sur un autre compte.</string>
     <string name="account_remove_restart">Supprimer et redémarrer</string>
-    <string name="account_add_anonymous_exists">Vous avez déjà un compte anonyme. Vous ne pouvez en avoir qu\'un.</string>
-    <string name="account_default_explainer">Aurora Store utilise le compte par défaut pour naviguer et vérifier les mises à jour. Pour installer une appli avec un autre compte, utilisez le menu dans la page de l\'appli.</string>
+    <string name="account_add_anonymous_exists">Vous avez déjà un compte anonyme. Vous ne pouvez en avoir qu’un.</string>
+    <string name="account_default_explainer">Aurora Store utilise le compte par défaut pour parcourir le catalogue et chercher des mises à jour. Pour installer une appli avec un autre compte, utilisez le menu sur la page de l’appli.</string>
     <string name="action_save">Enregistrer</string>
     <string name="action_copy">Copier</string>
     <string name="action_select">Sélectionner</string>
@@ -621,7 +621,7 @@
     <string name="action_more_options">Plus d\'options</string>
     <string name="action_clear_selection">Annuler la sélection</string>
     <string name="favorite_added">%1$s ajouté aux favoris</string>
-    <string name="favorite_removed">%1$s supprimé des favoris</string>
+    <string name="favorite_removed">%1$s a été supprimé des favoris</string>
     <string name="favorite_state_on">Dans les favoris</string>
     <string name="favorite_state_off">Pas dans les favoris</string>
     <string name="action_edit_suggestion">Saisir “%1$s” dans la barre de recherche</string>
@@ -634,8 +634,8 @@
     <string name="action_done">Terminé</string>
     <string name="action_install_anyway">Installer quand même</string>
     <string name="details_size_description">Taille du fichier à télécharger : %1$s</string>
-    <string name="details_data_safety_unavailable">Aucune information disponible</string>
-    <string name="details_data_safety_unavailable_desc">Le développeur n\'a pas précisé quelles données cette appli collecte ou partage.</string>
+    <string name="details_data_safety_unavailable">Aucune information n’est communiquée</string>
+    <string name="details_data_safety_unavailable_desc">Les données collectées ou partagées par cette appli n’ont pas été communiquées.</string>
     <string name="details_reviews_empty">Aucun avis à afficher</string>
     <string name="details_reviews_empty_filter">Aucun avis ne correspond à ce filtre. Essayez-en un autre.</string>
     <string name="details_reviews_read_all">Lire tous les avis</string>
@@ -682,7 +682,7 @@
     <string name="pref_accounts_summary_anonymous">Compte anonyme</string>
     <string name="pref_accounts_summary_google">Compte Google</string>
     <string name="pref_privacy_summary_lock">Le verrouillage des applications est activé</string>
-    <string name="pref_privacy_summary_proxy">Le proxy est activé</string>
+    <string name="pref_privacy_summary_proxy">Le mandataire est activé</string>
     <string name="pref_permissions_summary_all">Toutes les autorisations sont accordées</string>
     <string name="pref_device_profile_summary">Google Play sélectionne les applications proposées en fonction de votre appareil. Choisissez un autre appareil pour découvrir les applications qui y sont disponibles.</string>
     <string name="app_lock_no_screen_lock_message">Cet appareil ne dispose plus de verrouillage d\'écran ; Aurora Store ne peut donc pas vérifier que c\'est bien vous. Configurez-en un pour continuer à utiliser le verrouillage des applications, ou désactivez cette fonctionnalité.</string>
@@ -710,7 +710,7 @@
     <string name="installer_status_failure_older">Il n\'est pas possible d\'installer une version plus ancienne par-dessus la version plus récente</string>
     <string name="pref_install_delete_summary_off">Les fichiers téléchargés sont conservés après l\'installation</string>
     <string name="pref_reset_all">Réinitialiser tous les paramètres</string>
-    <string name="pref_reset_all_message">Tous les paramètres reviennent à leur état initial, tel qu\'ils étaient lors de l\'installation d\'Aurora Store, y compris la langue, la simulation d\'appareil, le proxy et le verrouillage des applications. Vos comptes, vos favoris et vos applications masquées sont conservés. Aurora Store redémarre ensuite.</string>
+    <string name="pref_reset_all_message">Tous les paramètres sont réinitialisés à leur valeur par défaut, comme lors de l’installation d’Aurora Store, y compris la langue, l’usurpation de l’appareil, le mandataire et le verrouillage de l’appli. Vos comptes, favoris et applis cachées sont conservés. Aurora Store redémarre ensuite.</string>
     <string name="pref_vending_version_default_desc">La version indiquée par votre appareil simulé. Laissez la valeur par défaut, sauf si une application nécessite une version spécifique.</string>
     <string name="pref_network_proxy_off">Désactivé</string>
     <string name="pref_source_filters_desc_fdroid">Les applications provenant de F-Droid sont ignorées</string>
@@ -804,17 +804,17 @@
     <string name="permission_group_sensitive">Nécessite votre approbation</string>
     <string name="permission_sensitive_title">Sensible : %1$s</string>
     <plurals name="permission_sensitive_count">
-        <item quantity="one">%1$d autorisation sur %2$d doit être validée avant que l\'application puisse l\'utiliser.</item>
-        <item quantity="many">%1$d autorisations sur %2$d doivent être validées avant que l\'application puisse les utiliser.</item>
-        <item quantity="other">%1$d autorisations sur %2$d doivent être validées avant que l\'application puisse les utiliser.</item>
+        <item quantity="one">Vous devez approuver %1$d autorisation sur %2$d avant que l’appli l’utilise.</item>
+        <item quantity="many">Vous devez approuver %1$d d’autorisations sur %2$d avant que l’appli les utilisent.</item>
+        <item quantity="other">Vous devez approuver %1$d  autorisations sur %2$d avant que l’appli les utilisent.</item>
     </plurals>
     <string name="permission_sensitive_none">Aucune autorisation sensible</string>
-    <string name="permission_sensitive_none_desc">Android ne vous demandera aucune de ces informations tant que l\'application sera en cours d\'exécution.</string>
+    <string name="permission_sensitive_none_desc">Android ne vous en demande aucune tant que l’appli est en cours d’exécution</string>
     <string name="permission_unknown_desc">Aucune application installée sur cet appareil ne définit cette autorisation ; Android ne fournit donc aucune description à ce sujet. Les applications définissent souvent leurs propres autorisations.</string>
     <string name="webview_unavailable">La connexion avec Google nécessite Android System WebView, dont cet appareil ne dispose pas</string>
     <string name="google_login_signing_in">Connexion en cours…</string>
     <string name="google_login_load_failed">Impossible de charger la page de connexion de Google. Vérifiez votre connexion, puis réessayez.</string>
-    <string name="spoof_menu_import">Importer une configuration d\'appareil</string>
+    <string name="spoof_menu_import">Importer une configuration d’appareil</string>
     <string name="spoof_menu_export">Exporter la configuration réelle de votre appareil</string>
     <string name="updates_more_options">Plus d\'options pour %1$s</string>
     <string name="updates_checked_just_now">Dernière vérification il y a quelques instants</string>
@@ -824,14 +824,14 @@
     <string name="updates_notice_account_title">Les vérifications de mises à jour nécessitent un compte Google</string>
     <string name="updates_notice_account_desc">Connectez-vous avec Google pour vérifier s\'il y a des mises à jour.</string>
     <string name="updates_notice_off_title">La vérification automatique des mises à jour est désactivée</string>
-    <string name="updates_notice_off_desc">Aurora Store ne vérifie que lorsque vous le demandez.</string>
+    <string name="updates_notice_off_desc">Aurora Store ne vérifie que si vous le demandez.</string>
     <string name="splash_other_account">Utilisez un autre compte</string>
     <string name="splash_google_desc">Votre compte Google : applications achetées, avis et programmes bêta. Aurora Store n\'enregistre jamais votre mot de passe.</string>
     <string name="splash_anonymous_desc">Aucun compte n\'est nécessaire. Un compte partagé vous permet de télécharger des applications gratuitement ; vous ne pouvez toutefois pas acheter d\'applications, rédiger d\'avis ni participer à des programmes bêta.</string>
     <string name="update_sheet_stop_header">Vous ne souhaitez pas installer cette mise à jour ?</string>
     <string name="action_ignore_version_desc">On vous proposera la prochaine version dès sa sortie</string>
     <string name="action_ignore_all_desc">Il reste dans la section « Mises à jour », sous « Ignorés », sans qu\'aucune invite de mise à jour ne s\'affiche</string>
-    <string name="action_hide_desc">Elle n\'apparaît ni dans « Mises à jour », ni dans « Mes applications et jeux ». Vous la retrouverez dans « Plus » → « Applications masquées ».</string>
+    <string name="action_hide_desc">L’exclut des sections Mises à jour et Mes applis et jeux. Retrouvez-la dans Plus → Applis cachées.</string>
     <string name="error_connection">Impossible de se connecter</string>
     <string name="error_connection_desc">Vérifiez votre connexion Internet et réessayez.</string>
     <string name="paging_load_more_failed">Impossible de charger davantage</string>
@@ -858,30 +858,30 @@
     <string name="microg_installer_prerequisite_title">Autoriser microG à installer des applications</string>
     <string name="microg_installer_prerequisite_desc">Avant de choisir microG, autorisez-le à installer des applications :\n\nServices du Play Store → ⋮ → Paramètres de l\'installateur d\'applications → Autoriser l\'installation d\'applications</string>
     <string name="microg_installer_open_settings">Ouvrir les paramètres de microG</string>
-    <string name="microg_settings_unavailable">Impossible d\'ouvrir les paramètres de microG. Ouvrez plutôt microG depuis la liste de vos applications.</string>
+    <string name="microg_settings_unavailable">Impossible d’ouvrir les paramètres de microG. Ouvrez plutôt microG depuis la liste de vos applis.</string>
     <string name="microg_installer_use">Utiliser microG</string>
-    <string name="microg_install_anyway">Installer l\'application quand même</string>
+    <string name="microg_install_anyway">Installer l’appli quand même</string>
     <string name="microg_install_anyway_warning">Sans microG, cette application risque de ne pas fonctionner ou de demander sans cesse l\'accès aux services Google Play.</string>
     <string name="manual_download_version_label">Code de version</string>
     <string name="manual_download_advanced_desc">Installation par code de version</string>
     <string name="manual_download_versions_failed">Impossible de charger les versions</string>
     <string name="manual_download_confirm_title">Installer cette version ?</string>
     <string name="manual_download_confirm_text">%1$s\n\nIl le télécharge depuis Google Play et l\'installe.</string>
-    <string name="manual_download_confirm_downgrade">%1$s\n\nCette version est plus ancienne que celle déjà installée (%2$s). Android ne peut pas l\'installer par-dessus une version plus récente ; l\'application sera donc d\'abord désinstallée et ses données supprimées.</string>
-    <string name="manual_download_confirm_keep_data">%1$s\n\nCette version est plus ancienne que celle déjà installée (%2$s). Elle sera installée par-dessus, en conservant les données de l\'application.</string>
-    <string name="manual_download_older_than_kept">%1$s\n\nCette application ne peut pas être installée. Même après la désinstallation de l\'application, la version %2$s resterait présente, car elle était préinstallée sur l\'appareil ou est installée dans un autre profil.</string>
+    <string name="manual_download_confirm_downgrade">%1$s\n\nCette version est antérieure à celle de l’appli installée (%2$s). Android ne peut pas l’installer par-dessus une version plus récente. L’appli sera donc d’abord désinstallée et ses données supprimées.</string>
+    <string name="manual_download_confirm_keep_data">%1$s\n\nCette version est antérieure à celle qui est installée (%2$s). Elle sera installée par-dessus, en conservant les données de l’appli.</string>
+    <string name="manual_download_older_than_kept">%1$s\n\nImpossible d’installer cette appli. Même après sa désinstallation, la version %2$s restera présente, car elle est préinstallée sur l’appareil ou installée dans un autre profil.</string>
     <string name="manual_download_older">Plus ancienne que la version installée (%1$s)</string>
     <string name="pref_clear_device_owner_confirm">Supprimer Aurora Store en tant que propriétaire de l\'appareil ?</string>
     <string name="pref_clear_device_owner_done">Aurora Store n\'est plus le propriétaire de l\'appareil</string>
     <string name="add_dispenser_format">Commence par https:// ou http://</string>
-    <string name="add_dispenser_error_url">Saisissez une adresse complète commençant par https:// ou http://</string>
-    <string name="add_dispenser_error_duplicate">Ce distributeur figure déjà dans la liste</string>
-    <string name="remove_dispenser_last"><xliff:g id="url">%1$s</xliff:g> est votre seul distributeur. Si vous le supprimez, la connexion anonyme ne fonctionnera plus tant que vous n\'en aurez pas ajouté un autre.</string>
+    <string name="add_dispenser_error_url">Saisissez une adresse complète qui commençe par https:// ou http://</string>
+    <string name="add_dispenser_error_duplicate">Ce distributeur se trouve déjà dans la liste</string>
+    <string name="remove_dispenser_last"><xliff:g id="url">%1$s</xliff:g> est votre seul distributeur. Si vous le supprimez, la connexion anonyme ne fonctionnera plus tant que vous n’en aurez pas ajouté un autre.</string>
     <string name="dispenser_built_in">Intégré</string>
     <plurals name="fav_imported">
-        <item quantity="one">%d favori ajouté</item>
-        <item quantity="many">%d favoris ajoutés</item>
-        <item quantity="other">%d favoris ajoutés</item>
+        <item quantity="one">%d favori a été ajouté</item>
+        <item quantity="many">%d de favoris ont été ajoutés</item>
+        <item quantity="other">%d favoris ont été ajoutés</item>
     </plurals>
     <string name="fav_import_none">Ce dossier ne contient aucun nouveau favori</string>
     <plurals name="fav_exported">
@@ -891,21 +891,21 @@
     </plurals>
     <string name="notification_discard_title">Supprimer le téléchargement ?</string>
     <string name="notification_discard_message">Les fichiers téléchargés pour %1$s vont être supprimés. Pour l\'installer ultérieurement, Aurora Store le téléchargera à nouveau.</string>
-    <string name="toast_blacklist_unreadable">La liste de vos applications masquées n\'a pas pu être lue ; par conséquent, aucune modification n\'a été effectuée.</string>
+    <string name="toast_blacklist_unreadable">Impossible de lire votre liste d’applis cachées. Rien n’a été changé.</string>
     <plurals name="blacklist_confirm_select_all">
         <item quantity="one">Masquer %d application de la liste ? Elle ne figurera plus dans les rubriques « Mises à jour » et « Mes applications et jeux ».</item>
         <item quantity="many">Masquer les %d applications répertoriées ? Elles ne figureront plus dans les rubriques « Mises à jour » et « Mes applications et jeux ».</item>
         <item quantity="other">Masquer les %d applications répertoriées ? Elles ne figureront plus dans les rubriques « Mises à jour » et « Mes applications et jeux ».</item>
     </plurals>
     <plurals name="blacklist_confirm_remove_all">
-        <item quantity="one">Afficher à nouveau %d application masquée dans la liste ?</item>
-        <item quantity="many">Afficher à nouveau la liste des %d applications masquées ?</item>
-        <item quantity="other">Afficher à nouveau la liste des %d applications masquées ?</item>
+        <item quantity="one">Afficher à nouveau %d appli cachée ?</item>
+        <item quantity="many">Afficher à nouveau %d d’applis cachées ?</item>
+        <item quantity="other">Afficher à nouveau %d applis cachées ?</item>
     </plurals>
     <plurals name="hidden_import_added">
-        <item quantity="one">%d applications ont été ajoutées à vos applications masquées</item>
-        <item quantity="many">%d application a été ajoutée à vos applications masquées</item>
-        <item quantity="other">%d applications ont été ajoutées à vos applications masquées</item>
+        <item quantity="one">%d appli a été ajoutée à vos applis cachées</item>
+        <item quantity="many">%d d’applis ont été ajoutées à vos applis cachées</item>
+        <item quantity="other">%d applis ont été ajoutées à vos applis cachées</item>
     </plurals>
     <string name="hidden_import_none">Toutes les applications contenues dans ce dossier étaient déjà masquées</string>
     <string name="hidden_apps_desc">Les applications que vous masquez n\'apparaissent pas dans les rubriques « Mises à jour » et « Mes applications et jeux ».</string>
@@ -1006,8 +1006,8 @@
     <string name="language_move_up">Monter</string>
     <string name="language_move_down">Descendre</string>
     <string name="language_reorder_hint">Appuyez longuement sur une langue pour la faire glisser. La première est utilisée pour l\'application et Google Play.</string>
-    <string name="login_proxy_warning_title">La connexion contourne votre proxy</string>
-    <string name="login_proxy_warning">La page de connexion de Google ne peut pas utiliser le proxy d\'Aurora Store ; Google pourra donc voir votre adresse IP. La connexion anonyme passe par le proxy.</string>
+    <string name="login_proxy_warning_title">La connexion contourne votre mandataire</string>
+    <string name="login_proxy_warning">La page de connexion de Google ne peut pas utiliser le mandataire d’Aurora Store. Google pourra donc voir votre adresse IP. La connexion anonyme passe par le mandataire.</string>
     <string name="pref_updates_restrictions_metered_short">Réseau sans limite de données</string>
     <string name="pref_updates_restrictions_idle_short">Appareil inactif</string>
     <string name="pref_updates_restrictions_battery_short">La batterie n\'est pas faible</string>
@@ -1055,8 +1055,8 @@
     <string name="shown_again_snackbar"><xliff:g id="app_name">%1$s</xliff:g> s\'affiche à nouveau</string>
     <string name="hidden_reason_installer">Installé par <xliff:g id="installer">%1$s</xliff:g></string>
     <plurals name="notifications_unread">
-        <item quantity="one">Notification, <xliff:g id="count">%1$d</xliff:g> non lue</item>
-        <item quantity="many">Notifications, <xliff:g id="count">%1$d</xliff:g> non lues</item>
-        <item quantity="other">Notifications, <xliff:g id="count">%1$d</xliff:g> non lues</item>
+        <item quantity="one">Notification, <xliff:g id="count">%1$d</xliff:g> non lue</item>
+        <item quantity="many">Notifications, <xliff:g id="count">%1$d</xliff:g> de non lues</item>
+        <item quantity="other">Notifications, <xliff:g id="count">%1$d</xliff:g> non lues</item>
     </plurals>
 </resources>
