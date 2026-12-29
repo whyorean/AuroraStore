@@ -1,4 +1,4 @@
-• Correction d'une icône de flèche de mise à niveau incorrecte dans les mises en page RTL.
-• Correction de problèmes de pagination et d'IME lors de la recherche.
-• Correction d'un bug qui remplaçait le choix de l'installateur de l'utilisateur.
-• Mise à jour des traductions, de la base de données des trackers Exodus et des certificats racine de Google.
+• Correction de l'icône de mise à niveau sur les dispositions RTL
+• Correction des problèmes de pagination et de saisie (IME) à la recherche
+• Correction d'un bogue écrasant le programme d'installation choisi
+• Mise à jour des traductions, de la base Exodus et des certificats racines Google
