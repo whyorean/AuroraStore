@@ -1050,4 +1050,13 @@
     <string name="verification_failed">Échec de la vérification des fichiers téléchargés</string>
     <string name="action_filter_no_ads">Aucune publicité</string>
     <string name="loading">Chargement en cours</string>
+    <string name="pref_install_mode_dhizuku">Installateur Dhizuku</string>
+    <string name="pref_install_mode_microg">Installateur MicroG</string>
+    <plurals name="installed_selected">
+        <item quantity="one">%1$d sélectionné</item>
+        <item quantity="many">%1$d sélectionnés</item>
+        <item quantity="other">%1$d sélectionnés</item>
+    </plurals>
+    <string name="title_languages">Langues</string>
+    <string name="language_selected">Vos langues</string>
 </resources>
