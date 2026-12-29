@@ -1006,4 +1006,30 @@
         <item quantity="other">나열한 앱 %d개를 숨기시겠습니까? 업데이트와 내 앱 및 게임에서 사라집니다.</item>
     </plurals>
     <string name="toast_blacklist_unreadable">숨긴 앱 목록을 불러올 수 없어 아무것도 변경하지 않았습니다</string>
+    <string name="hidden_import_none">파일에 있는 모든 앱이 이미 숨겨져 있습니다</string>
+    <string name="manual_download_older">설치된 버전보다 오래됨 (%1$s)</string>
+    <string name="pref_device_profile_summary">Google Play는 기기를 바탕으로 어떤 앱을 제공할지 결정합니다. 다른 기기에서 제공되는 앱을 보려면 해당 기기를 선택하세요.</string>
+    <string name="app_lock_no_screen_lock_message">이 기기에 더 이상 화면 잠금이 없으므로, Aurora Store에서 본인인지 확인할 수 없습니다. 화면 잠금을 설정해 앱 잠금을 계속 사용하거나, 앱 잠금 기능을 끄세요.</string>
+    <string name="pref_reset_all">모든 설정 초기화</string>
+    <string name="pref_reset_all_message">언어, 기기 스푸핑, 프록시, 앱 잠금 등의 모든 설정이 Aurora Store를 처음 설치했을 때처럼 돌아갑니다. 계정, 즐겨찾기, 숨긴 앱은 유지됩니다. Aurora Store가 다시 시작합니다.</string>
+    <string name="pref_vending_version_named">Google Play <xliff:g id="version">%1$s</xliff:g></string>
+    <string name="asset_pack_warning_title">일부 파일이 누락될 수 있음</string>
+    <string name="asset_pack_warning_desc">%1$s에서 에셋 팩, 즉 앱이 설치된 뒤 Play Store에서만 제공할 수 있는 추가 파일을 필요로 합니다. Aurora Store에서는 이를 다운로드할 수 없으므로, 앱이 Google Play에 이를 요청하거나 일부 기능이 동작하지 않을 수 있습니다.</string>
+    <string name="manual_download_confirm_downgrade">%1$s\n\n이 버전은 설치된 버전(%2$s)보다 오래되었습니다. Android는 새 버전을 오래된 버전으로 덮어쓸 수 없으므로, 우선 앱이 제거되며 데이터가 삭제됩니다.</string>
+    <string name="manual_download_confirm_keep_data">%1$s\n\n이 버전은 설치된 버전(%2$s)보다 오래되었습니다. 앱 데이터를 유지하며 새 버전을 오래된 버전으로 덮어씁니다.</string>
+    <string name="manual_download_older_than_kept">%1$s\n\n설치할 수 없습니다. 기기 탑재 앱 또는 다른 프로필에 설치된 앱이므로, 앱을 제거해도 %2$s 버전이 남습니다.</string>
+    <plurals name="pref_source_filters_desc_fdroid_count">
+        <item quantity="one">Az F-Droidból és további %1$d telepítőből származó alkalmazások kimaradnak</item>
+        <item quantity="other">F-Droid 및 기타 설치 프로그램 %1$d개의 앱은 건너뜁니다</item>
+    </plurals>
+    <string name="pref_install_delete_summary_off">설치 후 다운로드한 파일을 유지합니다</string>
+    <string name="pref_vending_version_default_desc">스푸핑한 기기에서 보고하는 버전입니다. 앱에서 특정 버전을 요구하지 않는 한 기본값으로 두세요.</string>
+    <string name="privacy_reports_summary">각 앱에서 발견된 추적기(Exodus Privacy 제공)와 Google Play 서비스가 없을 때 앱의 정상 동작 여부(Plexus 제공)를 표시합니다. 설정이 켜진 동안, 앱의 페이지를 열면 패키지 이름을 Aurora의 서버와 Plexus에 전송합니다.</string>
+    <string name="details_rating_out_of_5">%1$s/5점으로 평가됨</string>
+    <string name="source_filters_installers_overridden">Aurora Store에서 설치한 앱만 확인하는 동안에는 쓰이지 않습니다</string>
+    <string name="source_filters_from_header">이 설치 프로그램으로 설치한 앱 업데이트</string>
+    <string name="pref_group_which_apps">업데이트할 앱</string>
+    <string name="pref_group_before_updating">업데이트 전</string>
+    <string name="pref_group_after_installing">설치 후</string>
+    <string name="pref_notifications_off_summary">Aurora Store에 대해 꺼짐</string>
 </resources>
