@@ -12,7 +12,7 @@
     <string name="installer_status_failure_session">L\'installation n\'a pas pu démarrer. Réessayez ou choisissez un autre programme d\'installation dans les Paramètres.</string>
     <string name="installer_status_failure_storage">Espace de stockage insuffisant. Libérez de l\'espace, puis réessayez.</string>
     <string name="installer_status_failure_invalid">Les fichiers téléchargés sont endommagés. Téléchargez à nouveau l\'application.</string>
-    <string name="installer_status_failure_incompatible">Cette application n\'est pas compatible avec cet appareil.</string>
+    <string name="installer_status_failure_incompatible">Cette application n\'est pas compatible avec cet appareil</string>
     <string name="installer_status_failure_conflict">Une version signée avec une clé différente est déjà installée. Veuillez d\'abord la désinstaller.</string>
     <string name="installer_status_success">Installation réussie</string>
     <string name="menu_disclaimer">Avertissement</string>
@@ -636,7 +636,7 @@
     <string name="title_privacy_security">Confidentialité et sécurité</string>
     <string name="title_accounts_sign_in">Comptes et connexion</string>
     <string name="pref_accounts_summary">Modifier, ajouter ou supprimer les comptes utilisés par Aurora Store pour se connecter</string>
-    <string name="pref_group_which_apps">Quelles applications mettre à jour ?</string>
+    <string name="pref_group_which_apps">Quelles applications mettre à jour</string>
     <string name="pref_group_before_updating">Avant la mise à jour</string>
     <string name="pref_group_after_installing">Une fois l\'installation terminée</string>
     <string name="pref_group_your_data">Vos données</string>
@@ -852,7 +852,7 @@
     </plurals>
     <string name="notification_discard_title">Supprimer le téléchargement ?</string>
     <string name="notification_discard_message">Les fichiers téléchargés pour %1$s vont être supprimés. Pour l\'installer ultérieurement, Aurora Store le téléchargera à nouveau.</string>
-    <string name="toast_blacklist_unreadable">La liste de vos applications masquées n\'a pas pu être lue ; par conséquent, aucune modification n\'a été effectuée.</string>
+    <string name="toast_blacklist_unreadable">Impossible de lire votre liste d\'applications masquées ; aucune modification effectuée</string>
     <plurals name="blacklist_confirm_select_all">
         <item quantity="one">Masquer %d application de la liste ? Elle ne figurera plus dans les rubriques « Mises à jour » et « Mes applications et jeux ».</item>
         <item quantity="many">Masquer les %d applications répertoriées ? Elles ne figureront plus dans les rubriques « Mises à jour » et « Mes applications et jeux ».</item>
@@ -1020,4 +1020,34 @@
         <item quantity="many">Notifications, <xliff:g id="count">%1$d</xliff:g> non lues</item>
         <item quantity="other">Notifications, <xliff:g id="count">%1$d</xliff:g> non lues</item>
     </plurals>
+    <string name="installer_dhizuku_outdated">Dhizuku est trop ancien. Mettez Dhizuku à jour vers la version 2.9 ou une version plus récente.</string>
+    <string name="language_primary">Langue par défaut · application et Google Play</string>
+    <string name="language_secondary">Fichiers de langue supplémentaires</string>
+    <string name="language_add">Ajouter une langue</string>
+    <string name="language_remove">Supprimer la langue</string>
+    <string name="language_search_hint">Rechercher une langue ou une région</string>
+    <string name="language_no_results">Aucune langue ni région correspondante n\'a été trouvée</string>
+    <string name="app_info_downloads">Téléchargements</string>
+    <string name="onboarding_title_gsf_desc">Dépendances manquantes</string>
+    <string name="onboarding_gms_agreement">J\'ai lu et j\'accepte les Conditions générales d\'utilisation et la Politique de confidentialité de microG</string>
+    <string name="microg_privacy_policy">Consultez la politique de confidentialité de microG</string>
+    <string name="microg_license_agreement">Lire le contrat de licence microG</string>
+    <string name="microg_website">Visitez le site web du projet microG</string>
+    <string name="dhizuku_installer_subtitle">Installations silencieuses via le propriétaire de l\'appareil Dhizuku</string>
+    <string name="dhizuku_installer_desc">Nécessite que Dhizuku soit configuré en tant que propriétaire de l\'appareil et que l\'autorisation ait été accordée ; les installations sont enregistrées comme ayant été effectuées par Dhizuku</string>
+    <string name="manual_download_version_error">Le code de version ne peut contenir que des chiffres</string>
+    <string name="no_description">Aucune description disponible</string>
+    <string name="details_more_info">Plus d\'informations</string>
+    <string name="details_more_target_api">Objectifs</string>
+    <string name="details_more_content_rating">Classification du contenu</string>
+    <string name="details_more_in_app_purchases">Achats intégrés</string>
+    <string name="details_more_package_name">Nom du paquet</string>
+    <string name="details_more_released_on">Publié le</string>
+    <string name="pref_updates_restrictions_title">Restrictions des mises à jour automatiques</string>
+    <string name="pref_updates_restrictions_metered">Uniquement sur les réseaux illimités</string>
+    <string name="pref_updates_restrictions_idle">Lorsque l\'appareil est inactif</string>
+    <string name="pref_updates_restrictions_battery">Lorsque la batterie n\'est pas faible</string>
+    <string name="verification_failed">Échec de la vérification des fichiers téléchargés</string>
+    <string name="action_filter_no_ads">Aucune publicité</string>
+    <string name="loading">Chargement en cours</string>
 </resources>
