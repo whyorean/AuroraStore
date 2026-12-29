@@ -113,14 +113,12 @@
     <string name="installer_status_failure_storage">Za mało miejsca w pamięci. Zwolnij miejsce i spróbuj ponownie.</string>
     <string name="installer_status_failure_invalid">Pobrane pliki są uszkodzone. Pobierz aplikację ponownie.</string>
     <string name="installer_status_failure_incompatible">Ta aplikacja jest niekompatybilna z tym urządzeniem</string>
-    <string name="installer_status_failure_conflict">Istnieje konflikt pakietów</string>
     <string name="installer_status_failure_session">Nie udało się rozpocząć instalacji. Spróbuj ponownie lub wybierz inny instalator w ustawieniach.</string>
     <string name="installer_status_failure_blocked">Android zablokował instalację</string>
     <string name="installer_status_failure">Nie udało się zainstalować aplikacji</string>
     <string name="installer_service_misconfigured">Skonfiguruj Usługi Aurora i przyznaj wszystkie uprawnienia.</string>
     <string name="installer_service_unavailable">Zainstaluj Usługi Aurora w wersji 1.0.9 lub wyższej albo zmień instalator.</string>
     <string name="installer_service_available">Usługi Aurora są dostępne i gotowe do instalacji.</string>
-    <string name="installer_root_unavailable">Brak dostępu do roota. Przyznaj go lub zmień instalator.</string>
     <string name="title_installed">Zainstalowana</string>
     <string name="filter_review_two">Dwie</string>
     <string name="filter_review_three">Trzy</string>
@@ -200,7 +198,6 @@
     <string name="notification_updates_available_desc_3"><xliff:g id="app_one_name">%1$s</xliff:g>, <xliff:g id="app_two_name">%2$s</xliff:g> oraz <xliff:g id="app_three_name">%3$s</xliff:g></string>
     <string name="pref_install_mode_shizuku">Instalator Shizuku</string>
     <string name="installer_shizuku_unavailable">Shizuku nie jest uruchomiony lub Aurora Store nie posiada wymaganych uprawnień. Uruchom Shizuku, włącz usługę i spróbuj ponownie.</string>
-    <string name="access_denied_using_vpn">Odmowa dostępu! Czy używasz VPN lub Tor?</string>
     <string name="bad_request">Coś poszło nie tak. Spróbuj ponownie za kilka minut.</string>
     <string name="login_rate_limited">Zbyt wiele prób. Odczekaj kilka minut i spróbuj ponownie.</string>
     <string name="server_unreachable">Nie można połączyć się z serwerem. Sprawdź połączenie i spróbuj ponownie.</string>
@@ -273,7 +270,6 @@
     <string name="toast_fav_export_failed">Nie udało się wyeksportować ulubionych</string>
     <string name="title_favourites_manager">Ulubione aplikacje</string>
     <string name="toast_fav_import_failed">Nie udało się zaimportować ulubionych z tego pliku</string>
-    <string name="pref_network_proxy_url_message">Wprowadź adres URL serwera proxy, aby przekazać wszystkie dane przez serwer proxy.</string>
     <string name="export_app_summary_success">Wyeksportowano pakiet aplikacji</string>
     <string name="export_app_summary_fail">Nie udało się wyeksportować pakietu aplikacji</string>
     <string name="check_updates">Sprawdź aktualizacje</string>
@@ -344,7 +340,6 @@
     <string name="microg_license_agreement">Przeczytaj licencję i umowę microG</string>
     <string name="microg_website">Odwiedź stronę internetową projektu microG</string>
     <string name="onboarding_gms_agreement">Przeczytałem i akceptuję warunki świadczenia usług oraz politykę prywatności microG</string>
-    <string name="onboarding_gms_microg">microG to darmowa otwartoźródłowa implementacja zastrzeżonych bibliotek Google o otwartym kodzie źródłowym, która zastępuje usługi Google Play w systemie operacyjnym Android.\n\nmicroG umożliwia aplikacjom dostęp do interfejsów Google API, zwiększając kompatybilność i oferując korzyści związane z prywatnością.\n\nmicroG będzie działać automatycznie w tle gdy otworzysz aplikacje zależne od usług mobilnych Google.</string>
     <string name="select_app_for_details">Wybierz aplikację, aby uzyskać więcej informacji</string>
     <string name="details_more_package_name">Nazwa pakietu</string>
     <string name="details_more_content_rating">Ocena treści</string>
@@ -361,13 +356,12 @@
     <string name="details_data_safety_shared">Dane, które może udostępniać ta aplikacja</string>
     <string name="details_data_safety_collect_none">Deweloper twierdzi, że ta aplikacja nie gromadzi danych użytkownika.</string>
     <string name="details_data_safety_share_none">Deweloper twierdzi, że ta aplikacja nie udostępnia danych użytkownika innym firmom lub organizacjom.</string>
-    <string name="exodus_tracker_desc">Ta wersja aplikacji może zawierać więcej modułów śledzących, których nie ma jeszcze w bazie danych Exodus Privacy.</string>
+    <string name="exodus_tracker_desc">Ta wersja może zawierać więcej modułów śledzących, których nie ma jeszcze w bazie danych Exodus Privacy.</string>
     <string name="action_filter_no_ads">Bez reklam</string>
     <string name="manual_download_version_error">Kod wersji może zawierać tylko cyfry</string>
     <string name="preparing_to_install">Przygotowywanie do instalacji</string>
     <string name="permission_required">Wymagane uprawnienie</string>
     <string name="permissions_required">Wymagane uprawnienia</string>
-    <string name="installer_microg_misconfigured">Instalator MicroG nie mógł zainstalować aplikacji, prawdopodobnie z powodu nieprawidłowej konfiguracji.</string>
     <string name="pref_install_mode_microg">Instalator MicroG</string>
     <string name="loading">Trwa ładowanie</string>
     <string name="microg_installer_desc">Pomaga ominąć kontrolę integralności aplikacji (tylko instalator)</string>
@@ -475,7 +469,7 @@
     <string name="details_your_review">Twoja recenzja</string>
     <string name="details_review_delete_message">Twoja ocena i recenzja zostaną usunięte z Google Play.</string>
     <string name="pref_ui_dynamic_color">Dynamiczne kolory</string>
-    <string name="pref_ui_dynamic_color_desc">Użyj kolorów z Twojej tapety. Wyłącz, aby przywrócić domyślną paletę kolorów Aurora Store.</string>
+    <string name="pref_ui_dynamic_color_desc">Użyj kolorów z tapety urządzenia. Wyłącz, aby przywrócić domyślną paletę kolorów Aurora Store.</string>
     <string name="toast_fav_install_none">Brak elementów do zainstalowania</string>
     <string name="toast_fav_install_failed">Nie udało się sprawdzić Twoich ulubionych. Spróbuj ponownie.</string>
     <plurals name="favourites_count">
@@ -773,7 +767,7 @@
     <string name="google_login_signing_in">Logowanie…</string>
     <string name="toast_spoof_imported">Zaimportowano <xliff:g id="device">%1$s</xliff:g></string>
     <string name="spoof_menu_import">Importuj konfigurację urządzenia</string>
-    <string name="spoof_menu_export">Eksportuj rzeczywistą konfigurację urządzenia</string>
+    <string name="spoof_menu_export">Eksportuj konfigurację urządzenia</string>
     <string name="updates_more_options">Więcej opcji dla %1$s</string>
     <string name="updates_last_checked">Sprawdzono <xliff:g id="time" example="3 godziny temu">%1$s</xliff:g></string>
     <string name="updates_checked_just_now">Sprawdzono przed chwilą</string>
@@ -829,8 +823,8 @@
         <item quantity="other">Added %d apps to your hidden apps</item>
     </plurals>
     <string name="hidden_apps_none">Brak ukrytych aplikacji</string>
-    <string name="hidden_hide_all">Ukryj wszystkie aplikacje z listy</string>
-    <string name="hidden_show_all">Pokaż ponownie wszystkie aplikacje z listy</string>
+    <string name="hidden_hide_all">Ukryj wszystkie aplikacje</string>
+    <string name="hidden_show_all">Pokaż wszystkie aplikacje</string>
     <string name="action_hide">Ukryj</string>
     <string name="action_show_again">Pokaż ponownie</string>
     <string name="action_undo">Cofnij</string>
@@ -943,5 +937,45 @@
         <item quantity="other">%1$d of your %2$d favorites aren\'t installed yet.</item>
     </plurals>
     <string name="splash_other_account">Użyj innego konta</string>
-    <string name="ignored_version_snackbar">Pominięto aktualizację <xliff:g id="version_name">%2$s</xliff:g> do <xliff:g id="app_name">%1$s</xliff:g></string>
+    <string name="ignored_version_snackbar">Wersja <xliff:g id="version_name">%2$s</xliff:g> do <xliff:g id="app_name">%1$s</xliff:g> została pominięta</string>
+    <string name="ignored_all_snackbar">Aktualizacja <xliff:g id="app_name">%1$s</xliff:g> została zignorowana</string>
+    <string name="search_filter_clear">Wyczyść filtr <xliff:g id="filter">%1$s</xliff:g></string>
+    <string name="search_clear_filters">Wyczyść filtry</string>
+    <plurals name="search_filtered_empty">
+        <item quantity="one">Nie znaleziono wyników spełniających wybrane kryteria. Ukryto <xliff:g id="count">%1$d</xliff:g> wynik.</item>
+        <item quantity="few">Nie znaleziono wyników spełniających wybrane kryteria. Ukryto <xliff:g id="count">%1$d</xliff:g> wyniki.</item>
+        <item quantity="many">Nie znaleziono wyników spełniających wybrane kryteria. Ukryto <xliff:g id="count">%1$d</xliff:g> wyników.</item>
+        <item quantity="other">No results with these filters. <xliff:g id="count">%1$d</xliff:g> results are hidden.</item>
+    </plurals>
+    <string name="pref_updates_restrictions_idle_short">Urządzenie bezczynne</string>
+    <string name="pref_updates_restrictions_battery_short">Poziom baterii wysoki</string>
+    <string name="pref_updates_restrictions_none">Bez ograniczeń</string>
+    <string name="pref_updates_limit_owned">Aplikacje zainstalowane lub ostatnio zaktualizowane z innego źródła nadal wymagają potwierdzenia aktualizacji. Aurora Store powiadomi cię o tym.</string>
+    <string name="source_filters_installers_overridden">Nie mają zastosowania, gdy sprawdzane są tylko aplikacje zainstalowane przez Aurora Store</string>
+    <string name="language_reorder_hint">Dotknij i przytrzymaj wybrany język, aby go przeciągnąć. Pierwszy język na liście będzie używany w tej aplikacji i w Google Play.</string>
+    <string name="pref_ui_black_theme_desc">Czarne tła w ciemnym motywie oszczędzają energię na ekranach OLED.</string>
+    <string name="search_no_results_desc">Sprawdź pisownię lub spróbuj użyć mniejszej liczby słów albo innych wyrazów.</string>
+    <string name="about_report_problem_summary">Przekaż informację deweloperom na GitLabie</string>
+    <string name="about_whats_new_summary">Opis zmian w każdej wersji</string>
+    <string name="about_terms_summary">Warunki, które akceptujesz, korzystając z Google Play</string>
+    <string name="permission_group_sensitive">Wymaga Twojej zgody</string>
+    <string name="details_compatibility_status_no_reports">Nie ma jeszcze raportów</string>
+    <string name="details_review_rating_needed">Wybierz liczbę gwiazdek przed wysłaniem recenzji</string>
+    <string name="link_qr_hint">Zeskanuj telefonem, aby otworzyć</string>
+    <plurals name="installed_uninstall_more">
+        <item quantity="one">i jeszcze %1$d inną</item>
+        <item quantity="few">i jeszcze %1$d inne</item>
+        <item quantity="many">i jeszcze %1$d innych</item>
+        <item quantity="other">and %1$d more</item>
+    </plurals>
+    <string name="details_rating_out_of_5">Oceniono na %1$s z 5</string>
+    <string name="hidden_snackbar">Ukryto <xliff:g id="app_name">%1$s</xliff:g></string>
+    <string name="shown_again_snackbar">Pokazano <xliff:g id="app_name">%1$s</xliff:g></string>
+    <plurals name="hidden_apps_count">
+        <item quantity="one">Ukryto %d aplikację</item>
+        <item quantity="few">Ukryto %d aplikacje</item>
+        <item quantity="many">Ukryto %d aplikacji</item>
+        <item quantity="other">%d apps hidden</item>
+    </plurals>
+    <string name="updates_notice_account_desc">Zaloguj się przez Google, aby sprawdzić aktualizacje.</string>
 </resources>

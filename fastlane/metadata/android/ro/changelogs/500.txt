@@ -1,0 +1,9 @@
+• Aplicație nouă pentru Android TV
+• Pagini ale aplicației, actualizări și setări reproiectate
+• Revenire la o versiune anterioară a unei aplicații
+• Verificarea țărilor în care este disponibilă o aplicație
+• Tema „negru pur” și actualizări sortabile
+• Datele de autentificare sunt criptate pe dispozitivul tău
+• Remedierea unor probleme legate de autentificare, descărcări și instalări
+• Accesibilitate îmbunătățită
+• Actualizări ale traducerilor

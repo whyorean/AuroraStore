@@ -1,0 +1,9 @@
+• Pembaruan yang lebih kecil melalui patch biner Play
+• Pembaruan menampilkan tanggal rilis, perubahan versi, dan ukuran patch
+• Menunda pembaruan yang meminta izin baru
+• Daftar Play, izin yang dikelompokkan, dan balasan pengembang tentang detailnya
+• Pilih beberapa aplikasi favorit dan hapus instalasi untuk aplikasi yang terpasang
+• Pembaruan senyap di Android 17+ dan pemeriksaan penyimpanan sebelum pengunduhan
+• Urutkan unduhan; pilih aplikasi dan bahasa Play di satu tempat
+• Perbaikan untuk loop login, instalasi root/Shizuku, dan pembaruan otomatis
+• Pembaruan terjemahan

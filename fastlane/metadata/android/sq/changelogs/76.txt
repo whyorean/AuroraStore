@@ -1,0 +1,8 @@
+• U rindërtua ndërfaqja me Jetpack Compose modern
+• Mbulim për llogari të shumta Google
+•Shqyrtime përdoruesish te skena e hollësive të aplikacionit
+• Kyçje opsionale aplikacionesh përmes elementësh biometrikë, ose kredenciale pajisjeje
+• U ripunuan njoftime me përmbledhje dhe rregullime të grupuara
+• U ribë skena e përditësimeve, vetëpërditësimet tanimë shfaqjen te lista
+• Shkarkime/instalime më të qëndrueshme dhe mbulim instaluesi microG
+• Ndreqje të metash dhe përditësime përkthimesh

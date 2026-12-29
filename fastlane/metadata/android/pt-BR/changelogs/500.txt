@@ -1,0 +1,9 @@
+• Novo app para Android TV
+• Páginas de apps, atualizações e configurações redesenhadas
+• Volte a uma versão anterior de um app
+• Veja em que países um app está disponível
+• Tema em preto puro e atualizações organizáveis
+• Dados de login criptografados em seu dispositivo
+• Correções de login, downloads e instalações
+• Acessibilidade melhorada
+• Atualizações de tradução

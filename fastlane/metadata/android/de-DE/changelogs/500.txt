@@ -1,0 +1,9 @@
+• Neue App für Android TV
+• Überarbeitete App-Seiten, Updates und Einstellungen
+• Zurückwechseln zu einer älteren Version einer App
+• Anzeige, in welchen Ländern eine App verfügbar ist
+• Rein schwarzes Design und sortierbare Updates
+• Anmeldedaten werden auf dem Gerät verschlüsselt
+• Fehlerbehebungen bei der Anmeldung, beim Herunterladen und bei der Installation
+• Verbesserte Barrierefreiheit
+• Übersetzungen aktualisiert

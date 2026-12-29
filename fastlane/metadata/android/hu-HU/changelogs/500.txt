@@ -1,0 +1,9 @@
+• Új alkalmazás az Android TV-hez
+• Átdolgozott alkalmazásoldalak, frissítések és beállítások
+• Visszatérés egy alkalmazás korábbi verziójához
+• Az alkalmazás elérhetőségének megtekintése országonként
+• Teljesen fekete téma és rendezhető frissítések
+• A bejelentkezési adatok titkosítása az eszközön
+• Hibaijavítások a bejelentkezés, a letöltés és a telepítés terén
+• Továbbfejlesztett akadálymentesítés
+• Fordítási frissítések

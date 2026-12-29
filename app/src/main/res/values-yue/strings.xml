@@ -162,7 +162,7 @@
     <string name="pref_install_delete_title">安裝之後剷走 APK</string>
     <string name="pref_vending_version_title">Google Play 版本</string>
     <string name="action_whitelist">欽准名單</string>
-    <string name="action_blacklist_add">加落禁制名單</string>
+    <string name="action_blacklist_add">收埋個 app</string>
     <string name="action_clear">清除</string>
     <string name="action_request_analysis">請求重新分析</string>
     <string name="action_home_screen">喺主畫面加個公仔</string>
@@ -188,7 +188,7 @@
     <string name="details_data_safety_shared">呢個 app 可能分享嘅資料</string>
     <string name="details_data_safety_subtitle">開發者申報嘅資料私隱及安全措施</string>
     <string name="details_data_safety_title">個人資料安全</string>
-    <string name="download_failed_storage">儲存空間不足，無法下載呢個 app</string>
+    <string name="download_failed_storage">儲存空間不足，下載唔到呢個 app</string>
     <string name="download_force_clear_all">強制清除全部</string>
     <string name="download_signing_key_rotated">請登入 Google 帳戶更新呢個 app：App 簽名鎖匙已變咗，無名氏下載無法處理呢種情況</string>
     <string name="download_version_unavailable">呢部裝置無法使用版本 %1$d</string>
@@ -223,4 +223,16 @@
     <string name="updates_incompatible_header">更新唔兼容</string>
     <string name="updates_self_desc">更新版本嘅 Aurora Store 可用</string>
     <string name="updates_self_header">自我更新</string>
+    <plurals name="download_cancel_all_title">
+        <item quantity="one">Cancel %d download?</item>
+        <item quantity="other">係咪取消 %d 項下載？</item>
+    </plurals>
+    <plurals name="download_clear_finished_title">
+        <item quantity="one">Clear %d finished download?</item>
+        <item quantity="other">係咪清走 %d 項完成下載？</item>
+    </plurals>
+    <string name="exodus_no_report">Exodus 私隱資料庫未有呢個 app 嘅報告</string>
+    <string name="about_xda_summary">睇下 Aurora Store 喺 XDA 個 thread 有咩講，有咩建議。</string>
+    <string name="about_telegram_summary">加入 Aurora Store 應援團開會建議。</string>
+    <string name="about_wiki_title">Wiki</string>
 </resources>
