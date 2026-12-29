@@ -323,12 +323,6 @@
     <string name="pref_network_microg_login_title">Utiliser microG pour se connecter aux comptes</string>
     <string name="pref_network_microg_login_desc">Authentifiez-vous avec microG lors de la connexion aux comptes Google afin de simplifier le processus de connexion</string>
     <string name="pref_updates_restrictions_desc">Configurer les restrictions de l’appareil relatives aux mises à jour automatiques</string>
-    <string name="pref_updates_restrictions_metered"></string>
-    <string name="pref_updates_restrictions_idle"></string>
-    <string name="pref_updates_restrictions_battery"></string>
-    <string name="pref_updates_restrictions_title"></string>
-    <string name="verification_failed"></string>
-    <string name="app_info_downloads"></string>
     <plurals name="permissions_requested">
         <item quantity="one"><xliff:g id="number_of_permissions">%1$d</xliff:g> autorisation</item>
         <item quantity="many"><xliff:g id="number_of_permissions">%1$d</xliff:g> autorisations</item>
@@ -336,12 +330,7 @@
     </plurals>
     <string name="action_install_microG">Installer le pack microG</string>
     <string name="onboarding_title_gsf">Compatibilité des applications</string>
-    <string name="onboarding_title_gsf_desc"></string>
-    <string name="onboarding_gms_agreement"></string>
     <string name="onboarding_gms_microg">microG est une alternative gratuite et open source aux services Google Play. Les applications qui nécessitent les services Google Play peuvent utiliser microG à la place, ce qui leur permet de continuer à fonctionner tout en protégeant votre vie privée.\n\nmicroG s\'exécute en arrière-plan lorsque vous ouvrez une application qui nécessite les services Google Play.</string>
-    <string name="microg_privacy_policy"></string>
-    <string name="microg_license_agreement"></string>
-    <string name="microg_website"></string>
     <string name="details_data_safety_collect">Données susceptibles d\'être collectées par cette app</string>
     <string name="details_data_safety_collect_none">Selon le développeur, cette application ne collecte pas de données utilisateur.</string>
     <string name="details_data_safety_shared">Données que cette appli peut partager</string>
@@ -352,22 +341,13 @@
         <item quantity="many"><xliff:g id="number_of_trackers">%1$d</xliff:g> traceurs connus ont été détectés dans <xliff:g id="app_version_name">%2$s</xliff:g></item>
         <item quantity="other"><xliff:g id="number_of_trackers">%1$d</xliff:g> traceurs connus ont été détectés dans <xliff:g id="app_version_name">%2$s</xliff:g></item>
     </plurals>
-    <string name="no_description"></string>
-    <string name="details_more_info"></string>
-    <string name="details_more_target_api"></string>
-    <string name="details_more_package_name"></string>
-    <string name="details_more_content_rating"></string>
     <string name="select_app_for_details">Sélectionnez une appli pour plus de détails</string>
-    <string name="action_filter_no_ads"></string>
-    <string name="manual_download_version_error"></string>
     <string name="preparing_to_install">Préparation de l\'installation</string>
     <string name="permission_required">Une autorisation est nécessaire</string>
     <string name="permissions_required">Des autorisations sont nécessaires</string>
     <string name="installer_microg_misconfigured">microG n\'a pas pu installer l\'application. Autorisez l\'installation d\'applications dans les paramètres des services Play Store de microG, puis réessayez.</string>
-    <string name="pref_install_mode_microg"></string>
     <string name="microg_installer_subtitle">L’appli compagnon microG doit être installée</string>
     <string name="microg_installer_desc">Vous permet de contourner la vérification de l\'intégrité de l\'appli (uniquement pour le programme d\'installation)</string>
-    <string name="loading"></string>
     <string name="force_restart_snack">Redémarrer pour appliquer les changements ?</string>
     <string name="preparing_to_download">Préparation du téléchargement</string>
     <string name="verifying_downloads">Vérification des téléchargements</string>
@@ -579,23 +559,7 @@
         <item quantity="many">%1$d mises à jour demandant de nouvelles autorisations ont été ignorées</item>
         <item quantity="other">%1$d mises à jour demandant de nouvelles autorisations ont été ignorées</item>
     </plurals>
-    <string name="language_no_results"></string>
-    <string name="language_search_hint"></string>
-    <string name="language_remove"></string>
-    <string name="language_add"></string>
-    <string name="language_secondary"></string>
-    <string name="language_primary"></string>
-    <string name="language_selected"></string>
-    <string name="title_languages"></string>
-    <plurals name="installed_selected">
-        </plurals>
     <string name="action_unfavourite">Supprimer des favoris</string>
-    <string name="details_more_released_on"></string>
-    <string name="details_more_in_app_purchases"></string>
-    <string name="dhizuku_installer_desc"></string>
-    <string name="dhizuku_installer_subtitle"></string>
-    <string name="pref_install_mode_dhizuku"></string>
-    <string name="installer_dhizuku_outdated"></string>
     <string name="installer_dhizuku_unavailable">Dhizuku n\'est pas installé ou n\'est pas configuré en tant que propriétaire de l\'appareil. Configurez-le dans Dhizuku, puis réessayez.</string>
     <string name="about_group_community">Support et communauté</string>
     <string name="about_group_legal">Législation</string>
