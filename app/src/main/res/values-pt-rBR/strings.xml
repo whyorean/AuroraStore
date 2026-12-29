@@ -477,8 +477,8 @@
     <string name="pref_ui_dynamic_color_desc">Usar cores do seu plano de fundo. Desative para usar a paleta de cores da marca da Aurora.</string>
     <plurals name="toast_fav_install_enqueued">
         <item quantity="one">Instalando %1$d app</item>
-        <item quantity="many">Instalando %1$d apps</item>
-        <item quantity="other">Instalando %1$d app(s)</item>
+        <item quantity="many">Instalando %1$d de apps</item>
+        <item quantity="other">Instalando %1$d apps</item>
     </plurals>
     <string name="toast_fav_install_none">Nada a instalar</string>
     <string name="toast_fav_install_failed">Não foi possível verificar seus favoritos. Tente novamente.</string>
