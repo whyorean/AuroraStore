@@ -1,11 +1,11 @@
-Avec sa conception élégante, Aurora Store est un client libre non officiel de Google Play. Comme le Play Store, Aurora Store permet aux utilisateurs de télécharger, de mettre à jour et de chercher des applis. Il fonctionne parfaitement avec ou sans les services Google Play ou microG.
+Aurora Store est un client non officiel et libre de Google Play, doté d'un design élégant. Il permet de télécharger, de mettre à jour et de rechercher des applis comme sur le Play Store. Il fonctionne parfaitement avec ou sans les services Google Play ou microG.
 
-<b>Caractéristiques :</b>
+<b>Fonctionnalités :</b>
 
-• Libre  : sous licence GPLv3
-• Conception élégante : conçu selon les dernières directives Material 3
-• Connexion au compte : connectez-vous avec un compte personnel ou de manière anonyme
-• Usurpation de l’appareil et des paramètres régionaux : changez le type de votre appareil ou ses paramètres régionaux pour accéder aux applis géorestreintes
-• Intégration d’Exodus Privacy : consultez instantanément les traqueurs présents dans les applis
-• Intégration de Plexus : vérifiez instantanément la compatibilité des applis sans les services Google Play ou avec microG
-• Liste d’exclusion des mises à jour : ignorez les mises à jour de certaines applis
+• Logiciel libre : Licence GPLv3
+• Design soigné : Conçu selon les dernières directives Material Design
+• Connexion : Connexion possible avec un compte personnel ou anonyme
+• Contournement de la géolocalisation : Modifiez votre appareil et/ou votre langue pour accéder aux applis géo-restreintes
+• Intégration d'Exodus Privacy : Détection instantanée des traqueurs dans les applis
+• Intégration de Plexus : Vérification instantanée de la compatibilité des applis sans les services Google Play ou avec microG
+• Blocage des mises à jour : Ignorez les mises à jour de certaines applis
