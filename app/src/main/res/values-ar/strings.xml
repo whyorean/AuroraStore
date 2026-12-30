@@ -207,7 +207,7 @@
     <string name="bad_request">خطأ داخلي! من فضلك أعد المحاولة بعد فترة</string>
     <string name="login_rate_limited">الحساب محدود</string>
     <string name="failed_to_fetch_report">فشل في الحصول على تقرير الخصوصية</string>
-    <string name="access_denied_using_vpn">رُفض الوصول! هل تستخدم VPN أو تور؟</string>
+    <string name="access_denied_using_vpn">رفض الخادم الطلب. إذا كنت تستخدم VPN أو Tor، فأوقفه أو جرب موزعاً آخر، ثم حاول مجدداً.</string>
     <string name="server_unreachable">لا يمكن الوصول إلى الخادم</string>
     <string name="failed_generating_session">فشل توليد جلسة عمل، رمز الخطأ: <xliff:g id="status_code">%1$d</xliff:g></string>
     <string name="check_connectivity">التحقق من اتصال الإنترنت</string>
@@ -595,4 +595,15 @@
     <string name="download_signing_key_rotated">سجّل الدخول بحساب Google لتحديث هذا التطبيق: فقد تغيّر مفتاح التوقيع الخاص به، ولا تدعم التنزيلات المجهولة ذلك</string>
     <string name="installer_status_aborted">تم إلغاء التثبيت</string>
     <string name="pref_updates_warn_permissions">التنبيه بشأن الأذونات الجديدة في تحديثات التطبيقات</string>
+    <string name="about_group_community">الدعم والمجتمع</string>
+    <string name="about_group_legal">قانوني</string>
+    <string name="about_group_donate">ادعم المشروع</string>
+    <string name="about_whats_new_summary">ملاحظات الإصدار لكل إصدار</string>
+    <string name="about_report_problem">الإبلاغ عن مشكلة</string>
+    <string name="about_report_problem_summary">أخبر المطورين على GitLab</string>
+    <string name="about_copy_address">نسخ العنوان <xliff:g id="address">%1$s</xliff:g></string>
+    <string name="about_terms_summary">الشروط التي توافق عليها عند استخدام Google Play</string>
+    <string name="account_anonymous_summary">حساب مشترك • التطبيقات المجانية فقط</string>
+    <string name="account_remove_default_message">إزالة وإعادة تشغيل</string>
+    <string name="account_remove_restart">إزالة وإعادة تشغيل</string>
 </resources>
