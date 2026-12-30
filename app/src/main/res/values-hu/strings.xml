@@ -154,7 +154,7 @@
     <string name="pref_ui_layout_tab">Alapértelmezett lap kiválasztása</string>
     <string name="pref_ui_layout">Elrendezés</string>
     <string name="title_manual_download">Kézi letöltés</string>
-    <string name="toast_aas_token_failed">Az AAS token létrehozása nem sikerült</string>
+    <string name="toast_aas_token_failed">Nem sikerült befejezni a Google-fiókba való bejelentkezést. Próbálja újra.</string>
     <string name="toast_rated_failed">Az értékelés elküldése nem sikerült</string>
     <string name="toast_rated_success">Értékelve, időbe telhet míg megjelenik</string>
     <string name="toast_export_failed">Az eszközbeállítások exportálása nem sikerült</string>
@@ -208,7 +208,7 @@
     <string name="verifying_new_session">Új munkamenet ellenőrzése</string>
     <string name="app_links_title">Alkalmazáshivatkozások</string>
     <string name="pref_network_proxy_url">Proxy webcíme</string>
-    <string name="toast_proxy_invalid">Érvénytelen proxy webcím, ellenőrizze a formátumot!</string>
+    <string name="toast_proxy_invalid">A következő formátumot használja: scheme://host:port, például socks5://127.0.0.1:9050</string>
     <string name="pref_updates_check_frequency">Automatikus frissítések gyakorisága</string>
     <string name="pref_vending_version_device">Alapértelmezett (eszközkonfiguráció)</string>
     <string name="pref_vending_version_title">Google Play-verzió</string>
@@ -806,4 +806,43 @@
         <item quantity="one">Telepíti a(z) %d alkalmazást?</item>
         <item quantity="other">Telepíti a(z) %d alkalmazást?</item>
     </plurals>
+    <plurals name="install_favourites_needed">
+        <item quantity="one">A(z) %2$d kedvenc alkalmazás közül %1$d még nincs telepítve.</item>
+        <item quantity="other">A(z) %2$d kedvenc alkalmazás közül %1$d még nincs telepítve.</item>
+    </plurals>
+    <string name="install_favourites_size">%1$s a letöltéshez.</string>
+    <string name="notification_channel_downloads_desc">Megjeleníti az alkalmazások letöltésének folyamatát</string>
+    <string name="notification_channel_install_desc">Értesítést küld, ha egy alkalmazás telepítése vagy frissítése befejeződött</string>
+    <string name="notification_channel_updates_desc">Értesítést küld, ha új frissítések érhetők el</string>
+    <string name="notification_channel_export_desc">Megjeleníti az alkalmazás exportálásának folyamatát és eredményét</string>
+    <string name="notification_channel_alerts_desc">Értesítést küld a sikertelen letöltésekről és telepítésekről, valamint az Ön közreműködését igénylő műveletekről, például az újbóli bejelentkezés szükségességéről</string>
+    <string name="install_permission_needed">Engedélyezze az Aurora Store számára az alkalmazások telepítését</string>
+    <string name="toast_no_settings_page">Ezen az eszközön nem érhető el ez a beállítási oldal</string>
+    <string name="dispenser_restore_default">Alapértelmezett kiosztó visszaállítása</string>
+    <string name="toast_review_delete_failed">Nem sikerült törölni az értékelést</string>
+    <string name="language_use_system">Rendszer nyelvének használata</string>
+    <string name="language_use_system_desc">Az eszköz nyelvével megegyező: <xliff:g id="language">%1$s</xliff:g></string>
+    <string name="permission_group_unknown">Ezen az eszközön nincs meghatározva</string>
+    <string name="permission_group_sensitive">Jóváhagyás szükséges</string>
+    <string name="permission_sensitive_title">Érzékeny: %1$s</string>
+    <plurals name="permission_sensitive_count">
+        <item quantity="one">A(z) %2$d engedély közül %1$d jóváhagyása szükséges ahhoz, hogy az alkalmazás használhassa azokat.</item>
+        <item quantity="other">A(z) %2$d engedély közül %1$d jóváhagyása szükséges ahhoz, hogy az alkalmazás használhassa azokat.</item>
+    </plurals>
+    <string name="permission_sensitive_none">Nincsenek érzékeny engedélyek</string>
+    <string name="permission_sensitive_none_desc">Az Android az alkalmazás futása közben nem fog engedélyt kérni ezekhez.</string>
+    <string name="permission_unknown_desc">Ezt az engedélyt ezen az eszközön egyetlen telepített alkalmazás sem határozza meg, ezért az Android nem tud leírást megjeleníteni róla. Az alkalmazások gyakran saját engedélyeket határoznak meg.</string>
+    <string name="webview_unavailable">A Google-fiókba való bejelentkezéshez Android System WebView szükséges, amely nem található ezen az eszközön</string>
+    <string name="google_login_load_failed">Nem sikerült betölteni a Google bejelentkezési oldalát. Ellenőrizze az internetkapcsolatot, majd próbálja újra.</string>
+    <string name="toast_spoof_imported">Importálva: <xliff:g id="device">%1$s</xliff:g></string>
+    <string name="spoof_menu_import">Eszközbeállítások importálása</string>
+    <string name="spoof_menu_export">Az eszköz tényleges konfigurációjának exportálása</string>
+    <string name="updates_more_options">További lehetőségek ehhez: %1$s</string>
+    <string name="updates_last_checked">Utolsó ellenőrzés: <xliff:g id="time" example="3 hours ago">%1$s</xliff:g></string>
+    <string name="updates_checked_just_now">Utolsó ellenőrzés: éppen most</string>
+    <string name="updates_notice_failed_title">Nem sikerült ellenőrizni a frissítéseket</string>
+    <string name="updates_notice_failed_desc">Ellenőrizze az internetkapcsolatot, majd próbálja újra.</string>
+    <string name="updates_notice_account_title">A frissítések ellenőrzéséhez Google-fiók szükséges</string>
+    <string name="updates_notice_account_desc">Jelentkezzen be Google-fiókjával a frissítések ellenőrzéséhez.</string>
+    <string name="updates_notice_off_title">Az automatikus frissítés-ellenőrzés ki van kapcsolva</string>
 </resources>
