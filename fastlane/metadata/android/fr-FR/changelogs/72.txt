@@ -1,0 +1,5 @@
+• La version Android minimale supportée est maintenant Android 6.0
+• Passage au thème Material3 Expressive
+• Prise en charge améliorée des appareils à écran large
+• Correction d'un souci sur l'enregistrement incorrect de la langue Hébreu pour les langues par applications
+• Retour de la fonctionnalité des filtres de recherche

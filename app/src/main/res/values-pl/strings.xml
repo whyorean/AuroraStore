@@ -278,7 +278,7 @@
     <string name="item_optional">Opcjonalne</string>
     <string name="about_aurora_store_summary">Aurora Store umożliwia wyszukiwanie i pobieranie aplikacji z oficjalnego sklepu Google Play. Możesz przeglądać opisy aplikacji, zrzuty ekranu, aktualizacje, komentarze innych użytkowników oraz pobierać pliki APK bezpośrednio z Google Play na swoje urządzenie. Aby korzystać z Aurora Store, musisz przy pierwszym uruchomieniu i konfiguracji Aurora Store zalogować się na konto Google Play.\n\nW przeciwieństwie do tradycyjnego sklepu z aplikacjami, Aurora Store nie jest właścicielem, nie licencjonuje ani nie dystrybuuje żadnych aplikacji. Wszystkie aplikacje, ich opisy, zrzuty ekranu oraz inna zawartość w Aurora Store są dostępne, pobierane i/lub wyświetlane bezpośrednio z Google Play. Aurora Store działa jak drzwi lub przeglądarka, umożliwiając zalogowanie się do konta Google Play i znalezienie aplikacji w Google Play.\n\nNależy pamiętać, że Aurora Store nie jest zatwierdzony, sponsorowany ani autoryzowany przez Google, Google Play, aplikacje pobrane za pośrednictwem Aurora Store ani żadnych twórców aplikacji. Aurora Store nie ma z nimi żadnego związku, współpracy ani powiązania.</string>
     <string name="details_data_safety_title">Bezpieczeństwo danych</string>
-    <string name="details_data_safety_subtitle">Praktyki dotyczące prywatności i bezpieczeństwa danych zadeklarowane przez dewelopera</string>
+    <string name="details_data_safety_subtitle">Deklaracje dewelopera dotyczące prywatności i bezpieczeństwa danych</string>
     <string name="force_restart_title">Uruchom ponownie Aurora Store</string>
     <string name="force_restart_summary">Aby zastosować nowe ustawienia, należy uruchomić ponownie Aurora Store</string>
     <string name="export_app_summary">Poczekaj, eksportuję Twój plik</string>
@@ -319,9 +319,9 @@
     <string name="details_compatibility_gms_not_required_subtitle">Ta aplikacja działa bez zastrzeżonej biblioteki Google. Do prawidłowego działania może jednak wymagać bibliotek innych firm.</string>
     <string name="no_apps_available">Brak dostępnych aplikacji</string>
     <string name="pref_network_microg_login_title">Użyj microG do logowania się na konto</string>
-    <string name="pref_updates_restrictions_title">Ograniczenia automatycznych aktualizacji</string>
-    <string name="pref_updates_restrictions_desc">Skonfiguruj ograniczenia dla automatycznych aktualizacji</string>
-    <string name="pref_updates_restrictions_metered">Tylko w sieciach bez limitu</string>
+    <string name="pref_updates_restrictions_title">Warunki automatycznych aktualizacji</string>
+    <string name="pref_updates_restrictions_desc">Wybierz, kiedy pobierać aktualizacje</string>
+    <string name="pref_updates_restrictions_metered">W sieciach bez limitu danych</string>
     <string name="pref_updates_restrictions_idle">Gdy urządzenie jest bezczynne</string>
     <string name="pref_updates_restrictions_battery">Gdy poziom baterii jest wysoki</string>
     <string name="verification_failed">Nie udało się zweryfikować pobranych plików</string>
@@ -498,7 +498,7 @@
     <string name="account_refreshing">Odświeżanie kont…</string>
     <string name="account_refresh_done">Konta zostały odświeżone</string>
     <string name="account_switch_failed">Nie udało się odświeżyć tego konta. Ustawienia domyślne nie zostały zmienione.</string>
-    <string name="account_add_failed">Nie udało się dodać tego konta. Spróbuj ponownie.</string>
+    <string name="account_add_failed">Nie udało się dodać konta. Spróbuj ponownie.</string>
     <string name="action_switch_account">Zmień konto</string>
     <plurals name="account_count">
         <item quantity="one">Łącznie %1$d konto</item>
@@ -549,7 +549,7 @@
     <string name="insufficient_storage_desc">%1$s potrzebuje %2$s, ale dostępne jest tylko %3$s.</string>
     <string name="insufficient_storage_hint">Zwolnij %1$s i spróbuj ponownie.</string>
     <string name="status_awaiting_install">Czekam na potwierdzenie</string>
-    <string name="notification_install_prompt_pending">Dotknij, aby zakończyć instalację</string>
+    <string name="notification_install_prompt_pending">Dotknij, aby dokończyć instalację</string>
     <string name="notification_none">Nie ma tu nic do oglądania</string>
     <plurals name="insufficient_storage_desc_multiple">
         <item quantity="one">%1$d aplikacja wymaga %2$s, ale dostępne jest tylko %3$s.</item>
@@ -597,9 +597,9 @@
     <string name="language_primary">Podstawowy · Język aplikacji i Google Play</string>
     <string name="language_no_results">Nie znaleziono pasującego języka lub regionu</string>
     <plurals name="installed_selected">
-        <item quantity="one">%1$d wybrany</item>
-        <item quantity="few">%1$d wybrane</item>
-        <item quantity="many">%1$d wybranych</item>
+        <item quantity="one">%1$d zaznaczony</item>
+        <item quantity="few">%1$d zaznaczone</item>
+        <item quantity="many">%1$d zaznaczonych</item>
         <item quantity="other">%1$d wybranych</item>
     </plurals>
     <string name="details_more_in_app_purchases">Zakupy w aplikacji</string>
@@ -824,7 +824,7 @@
     </plurals>
     <string name="hidden_apps_none">Brak ukrytych aplikacji</string>
     <string name="hidden_hide_all">Ukryj wszystkie aplikacje</string>
-    <string name="hidden_show_all">Pokaż wszystkie aplikacje</string>
+    <string name="hidden_show_all">Pokaż ponownie wszystkie aplikacje</string>
     <string name="action_hide">Ukryj</string>
     <string name="action_show_again">Pokaż ponownie</string>
     <string name="action_undo">Cofnij</string>
@@ -970,7 +970,7 @@
     </plurals>
     <string name="details_rating_out_of_5">Oceniono na %1$s z 5</string>
     <string name="hidden_snackbar">Ukryto <xliff:g id="app_name">%1$s</xliff:g></string>
-    <string name="shown_again_snackbar">Pokazano <xliff:g id="app_name">%1$s</xliff:g></string>
+    <string name="shown_again_snackbar">Pokazano ponownie <xliff:g id="app_name">%1$s</xliff:g></string>
     <plurals name="hidden_apps_count">
         <item quantity="one">Ukryto %d aplikację</item>
         <item quantity="few">Ukryto %d aplikacje</item>
@@ -978,4 +978,19 @@
         <item quantity="other">%d apps hidden</item>
     </plurals>
     <string name="updates_notice_account_desc">Zaloguj się przez Google, aby sprawdzić aktualizacje.</string>
+    <string name="account_add_anonymous_exists">Masz już konto anonimowe. Możesz mieć tylko jedno takie konto.</string>
+    <string name="account_remove_default_message">%1$s jest Twoim domyślnym kontem. Usunięcie go spowoduje ponowne uruchomienie Aurora Store i przełączenie na inne konto.</string>
+    <string name="action_clear_selection">Wyczyść zaznaczone</string>
+    <plurals name="installed_uninstall_skipped">
+        <item quantity="one">%1$d z zaznaczonych aplikacji to aplikacja systemowa i nie można jej odinstalować.</item>
+        <item quantity="few">%1$d z zaznaczonych aplikacji to aplikacje systemowe i nie można ich odinstalować.</item>
+        <item quantity="many">%1$d z zaznaczonych aplikacji to aplikacje systemowe i nie można ich odinstalować.</item>
+        <item quantity="other">%1$d selected apps are part of the system and can\'t be uninstalled.</item>
+    </plurals>
+    <string name="details_data_safety_unavailable_desc">Deweloper nie określił, jakie dane zbiera lub udostępnia ta aplikacja.</string>
+    <string name="details_reviews_empty_filter">Żadna z recenzji nie spełnia tych kryteriów. Wypróbuj inne.</string>
+    <string name="exodus_no_report">Exodus Privacy nie opublikował jeszcze raportu dotyczącego tej aplikacji</string>
+    <string name="action_edit_suggestion">Wpisz “%1$s” w polu wyszukiwania</string>
+    <string name="pref_compatibility_summary_device">Widoczne w Google Play jako <xliff:g id="device">%1$s</xliff:g></string>
+    <string name="download_uninstalled">Nie jest już zainstalowana</string>
 </resources>

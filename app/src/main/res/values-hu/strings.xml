@@ -66,17 +66,17 @@
     <string name="menu_license">Licenc</string>
     <string name="menu_disclaimer">Közlemény</string>
     <string name="installer_status_success">Sikeresen telepítve</string>
-    <string name="installer_status_failure_storage">Nincs elég memória</string>
-    <string name="installer_status_failure_invalid">Érvénytelen vagy sérült APK</string>
-    <string name="installer_status_failure_incompatible">Nem kompatibilis alkalmazás</string>
-    <string name="installer_status_failure_conflict">Ütköző csomag található</string>
-    <string name="installer_status_failure_session">A munkamenet létrehozása nem sikerült</string>
-    <string name="installer_status_failure_blocked">A telepítés letiltva</string>
-    <string name="installer_status_failure">A telepítés nem sikerült</string>
+    <string name="installer_status_failure_storage">Nincs elegendő tárhely. Szabadítson fel tárhelyet, majd próbálja újra.</string>
+    <string name="installer_status_failure_invalid">A letöltött fájlok sérültek. Töltse le újra az alkalmazást.</string>
+    <string name="installer_status_failure_incompatible">Ez az alkalmazás nem kompatibilis ezzel az eszközzel</string>
+    <string name="installer_status_failure_conflict">Már telepítve van egy másik kulccsal aláírt verzió. Először távolítsa el azt.</string>
+    <string name="installer_status_failure_session">Nem sikerült elindítani a telepítést. Próbálja újra, vagy válasszon másik telepítőt a Beállításokban.</string>
+    <string name="installer_status_failure_blocked">Az Android letiltotta a telepítést</string>
+    <string name="installer_status_failure">Nem sikerült telepíteni az alkalmazást</string>
     <string name="installer_service_misconfigured">Először állítsa be az Aurora Szolgáltatásokat, és adjon meg minden engedélyt.</string>
     <string name="installer_service_unavailable">Telepítse az Aurora-szolgáltatások 1.0.9-es vagy magasabb verzióját, vagy változtasson a telepítőn.</string>
     <string name="installer_service_available">Az Aurora-szolgáltatások elérhetőek és telepítésre készek.</string>
-    <string name="installer_root_unavailable">Nincs root-hozzáférés. Adjon hozzáférést vagy változtasson a telepítési módszeren.</string>
+    <string name="installer_root_unavailable">Az Aurora Store nem rendelkezik rendszergazdai (root) hozzáféréssel. Engedélyezze ezt a rendszergazdai jogosultságkezelő alkalmazásban, majd próbálja újra.</string>
     <string name="filter_review_two">Kettő</string>
     <string name="filter_review_three">Három</string>
     <string name="filter_review_positive">Pozitív</string>
@@ -123,7 +123,7 @@
     <string name="title_games">Játékok</string>
     <string name="title_download_manager">Letöltések</string>
     <string name="title_device">Eszköz</string>
-    <string name="title_blacklist_manager">Tiltólista-kezelő</string>
+    <string name="title_blacklist_manager">Rejtett alkalmazások</string>
     <string name="title_apps_games">Saját alkalmazások és játékok</string>
     <string name="title_apps">Alkalmazások</string>
     <string name="title_account_manager">Fiókok</string>
@@ -154,7 +154,7 @@
     <string name="pref_ui_layout_tab">Alapértelmezett lap kiválasztása</string>
     <string name="pref_ui_layout">Elrendezés</string>
     <string name="title_manual_download">Kézi letöltés</string>
-    <string name="toast_aas_token_failed">Az AAS token létrehozása nem sikerült</string>
+    <string name="toast_aas_token_failed">Nem sikerült befejezni a Google-fiókba való bejelentkezést. Próbálja újra.</string>
     <string name="toast_rated_failed">Az értékelés elküldése nem sikerült</string>
     <string name="toast_rated_success">Értékelve, időbe telhet míg megjelenik</string>
     <string name="toast_export_failed">Az eszközbeállítások exportálása nem sikerült</string>
@@ -194,7 +194,7 @@
     <string name="requesting_new_session">Új munkamenet kérése</string>
     <string name="server_maintenance">A kiszolgáló karbantartás miatt nem érhető el</string>
     <string name="notification_channel_updates">Frissítések értesítései</string>
-    <string name="installer_shizuku_unavailable">A Shizuku nincs telepítve vagy megfelelően beállítva.</string>
+    <string name="installer_shizuku_unavailable">A Shizuku nem fut, vagy az Aurora Store nem rendelkezik a szükséges engedéllyel. Nyissa meg a Shizukut, indítsa el, majd próbálja újra.</string>
     <string name="download_progress">Letöltés alatt • <xliff:g id="completed_downloads">%1$d</xliff:g> / <xliff:g id="all_downloads">%2$d</xliff:g> • <xliff:g id="speed">%3$s</xliff:g></string>
     <string name="server_unreachable">Kiszolgáló nem érhető el</string>
     <string name="error">Hiba lépett fel!</string>
@@ -208,7 +208,7 @@
     <string name="verifying_new_session">Új munkamenet ellenőrzése</string>
     <string name="app_links_title">Alkalmazáshivatkozások</string>
     <string name="pref_network_proxy_url">Proxy webcíme</string>
-    <string name="toast_proxy_invalid">Érvénytelen proxy webcím, ellenőrizze a formátumot!</string>
+    <string name="toast_proxy_invalid">A következő formátumot használja: scheme://host:port, például socks5://127.0.0.1:9050</string>
     <string name="pref_updates_check_frequency">Automatikus frissítések gyakorisága</string>
     <string name="pref_vending_version_device">Alapértelmezett (eszközkonfiguráció)</string>
     <string name="pref_vending_version_title">Google Play-verzió</string>
@@ -260,7 +260,7 @@
     <string name="onboarding_permission_installer_legacy_desc">Engedélyezi az ismeretlen forrásból származó alkalmazások telepítését</string>
     <string name="item_required">Szükséges</string>
     <string name="pref_clear_device_owner_desc">Ez visszavonja a munkamenet-alapú telepítő engedélyét az alkalmazás csendes telepítésére. Folytatja az eszköz tulajdonjogának törlését?</string>
-    <string name="pref_network_proxy_url_message">Adjon meg egy érvényes proxy webcímet, hogy minden adatot a proxyn keresztül továbbítson.</string>
+    <string name="pref_network_proxy_url_message">Adjon meg egy http:// vagy socks5:// kezdetű proxy-webcímet, amelyen keresztül az alkalmazás hálózati forgalma továbbítódik. A Google bejelentkezési oldala nem használja a proxyt. A módosítás alkalmazásához az Aurora Store újraindul.</string>
     <string name="toast_app_unavailable">Az alkalmazás nem érhető el az eszközére</string>
     <string name="title_favourites_manager">Kedvenc alkalmazások</string>
     <string name="item_optional">Választható</string>
@@ -359,7 +359,7 @@
     <string name="preparing_to_install">Telepítés előkészítése</string>
     <string name="permission_required">Engedély szükséges</string>
     <string name="permissions_required">Engedélyek szükségesek</string>
-    <string name="installer_microg_misconfigured">A MicroG telepítője nem tudta telepíteni az alkalmazást, valószínűleg helytelen beállítás miatt.</string>
+    <string name="installer_microg_misconfigured">A microG nem tudta telepíteni az alkalmazást. Engedélyezze az alkalmazástelepítést a microG Play Áruház-szolgáltatásainak beállításaiban, majd próbálja újra.</string>
     <string name="pref_install_mode_microg">MicroG-telepítő</string>
     <string name="microg_installer_subtitle">A microG kiegészítő alkalmazás telepítése szükséges</string>
     <string name="microg_installer_desc">Segít megkerülni az App Integrity (csak telepítő) ellenőrzést</string>
@@ -583,7 +583,7 @@
     <string name="dhizuku_installer_desc">A Dhizuku eszköztulajdonosként történő beállítása és a szükséges engedély megadása szükséges, a telepítések forrásaként a Dhizuku jelenik meg</string>
     <string name="dhizuku_installer_subtitle">Csendes telepítés a Dhizuku eszköztulajdonosi jogosultságával</string>
     <string name="installer_dhizuku_outdated">A Dhizuku verziója túl régi. Frissítse a Dhizukut a 2.9-es vagy újabb verzióra.</string>
-    <string name="installer_dhizuku_unavailable">A Dhizuku nincs telepítve, vagy nincs megfelelően beállítva.</string>
+    <string name="installer_dhizuku_unavailable">A Dhizuku nincs telepítve, vagy nincs eszköztulajdonosként beállítva. Végezze el a beállítását a Dhizuku alkalmazásban, majd próbálja újra.</string>
     <string name="pref_install_mode_dhizuku">Dhizuku-telepítő</string>
     <string name="about_group_community">Támogatás és közösség</string>
     <string name="about_group_legal">Jogi információk</string>
@@ -692,4 +692,157 @@
     <string name="pref_reset_all">Összes beállítás visszaállítása</string>
     <string name="source_filters_aurora_only">Csak az Aurora Store</string>
     <string name="source_filters_pick_title">Telepítő kihagyása</string>
+    <string name="details_data_safety_unavailable_desc">A fejlesztő nem adott tájékoztatást arról, hogy az alkalmazás milyen adatokat gyűjt vagy oszt meg.</string>
+    <string name="details_reviews_empty">Nincsenek megjeleníthető értékelések</string>
+    <string name="details_reviews_empty_filter">Egyik értékelés sem felel meg a szűrési feltételeknek. Próbáljon másik szűrőt.</string>
+    <plurals name="download_cancel_all_title">
+        <item quantity="one">Megszakít %d letöltést?</item>
+        <item quantity="other">Megszakít %d letöltést?</item>
+    </plurals>
+    <string name="download_cancel_all_confirm">A folyamatban lévő letöltések leállnak, a többi pedig nem indul el. A listából mindegyik letöltést újra megpróbálhatja.</string>
+    <plurals name="download_clear_finished_title">
+        <item quantity="one">Eltávolít %d befejezett letöltést?</item>
+        <item quantity="other">Eltávolít %d befejezett letöltést?</item>
+    </plurals>
+    <string name="download_clear_finished_confirm">A befejezett, sikertelen és megszakított letöltések eltávolítódnak a listából, a hozzájuk tartozó fájlok pedig törlődnek.</string>
+    <plurals name="download_force_clear_all_title">
+        <item quantity="one">Eltávolít %d letöltést?</item>
+        <item quantity="other">Eltávolítja mind a(z) %d letöltést?</item>
+    </plurals>
+    <string name="download_force_clear_all_confirm">A folyamatban lévő letöltések leállnak, és minden letöltött fájl törlődik. A telepített alkalmazásokat ez nem érinti.</string>
+    <string name="download_none_desc">Az itt letöltött alkalmazások ezen a helyen jelennek meg.</string>
+    <string name="exodus_no_report">Az Exodus Privacy még nem készített jelentést erről az alkalmazásról</string>
+    <string name="installer_intro">Válassza ki, hogyan telepítse az Aurora Store az alkalmazásokat. A munkamenet-alapú telepítő a legtöbb felhasználó számára megfelelő.</string>
+    <string name="installer_microg_unavailable">Telepítse a microG Companion alkalmazást, vagy válasszon másik telepítőt.</string>
+    <string name="pref_accounts_summary">Az Aurora Store-ba való bejelentkezéshez használt fiókok váltása, hozzáadása vagy eltávolítása</string>
+    <string name="pref_group_which_apps">Mely alkalmazások frissítése</string>
+    <string name="pref_summary_joined"><xliff:g id="first">%1$s</xliff:g> • <xliff:g id="second">%2$s</xliff:g></string>
+    <string name="pref_notifications_off_summary">Kikapcsolva az Aurora Store esetében</string>
+    <string name="pref_language_summary_more"><xliff:g id="languages">%1$s</xliff:g> +<xliff:g id="count">%2$d</xliff:g></string>
+    <string name="pref_compatibility_summary_device">A Google Play számára így jelenik meg: <xliff:g id="device">%1$s</xliff:g></string>
+    <plurals name="pref_permissions_summary_required">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> szükséges engedély hiányzik</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> szükséges engedély hiányzik</item>
+    </plurals>
+    <plurals name="pref_permissions_summary_optional">
+        <item quantity="one"><xliff:g id="count">%1$d</xliff:g> nem engedélyezett opcionális engedély</item>
+        <item quantity="other"><xliff:g id="count">%1$d</xliff:g> nem engedélyezett opcionális engedély</item>
+    </plurals>
+    <string name="pref_device_profile_summary">A Google Play az eszköz alapján határozza meg, hogy mely alkalmazásokat kínálja fel. Válasszon egy másik eszközt, ha szeretné megtekinteni az azon elérhető alkalmazásokat.</string>
+    <string name="app_lock_no_screen_lock_message">Ezen az eszközön már nincs beállítva képernyőzár, ezért az Aurora Store nem tudja ellenőrizni az Ön személyazonosságát. Az alkalmazászár további használatához állítson be képernyőzárat, vagy kapcsolja ki az alkalmazászárat.</string>
+    <plurals name="app_lock_timeout_seconds">
+        <item quantity="one">%d másodperc a háttérben</item>
+        <item quantity="other">%d másodperc a háttérben</item>
+    </plurals>
+    <plurals name="app_lock_timeout_minutes">
+        <item quantity="one">%d perc a háttérben</item>
+        <item quantity="other">%d perc a háttérben</item>
+    </plurals>
+    <string name="privacy_reports_summary">Megjeleníti az egyes alkalmazásokban található nyomkövetőket (az Exodus Privacy adatai alapján), valamint azt, hogy az alkalmazások mennyire működőképesek a Google Play-szolgáltatások nélkül (a Plexus adatai alapján). Ha ez a funkció be van kapcsolva, egy alkalmazás adatlapjának megnyitásakor az alkalmazás csomagneve elküldésre kerül az Aurora kiszolgálójára és a Plexusnak.</string>
+    <string name="privacy_reports_off">Az adatvédelmi jelentések ki vannak kapcsolva a Beállításokban</string>
+    <string name="installer_service_disconnected">Az Aurora-szolgáltatások működése leállt a telepítés során.</string>
+    <string name="installer_service_timeout">Az Aurora-szolgáltatások nem válaszoltak. Próbálja újra, vagy válasszon másik telepítőt.</string>
+    <string name="installer_status_failure_older">Régebbi verzió nem telepíthető újabb verzióra</string>
+    <string name="pref_install_delete_summary_off">A letöltött fájlok a telepítés után is megmaradnak</string>
+    <string name="pref_reset_all_message">Minden beállítás visszaáll az Aurora Store telepítésekor érvényes alapértelmezett értékre, beleértve a nyelvet, az eszközazonosítást, a proxyt és az alkalmazászárat. A fiókok, a kedvencek és az elrejtett alkalmazások megmaradnak. Az Aurora Store ezt követően újraindul.</string>
+    <string name="pref_vending_version_named">Google Play <xliff:g id="version">%1$s</xliff:g></string>
+    <string name="pref_vending_version_default_desc">Az álcázott eszköz által jelentett verzió. Hagyja az Alapértelmezett értéken, kivéve, ha egy alkalmazásnak meghatározott verzióra van szüksége.</string>
+    <string name="pref_source_filters_desc_fdroid">Az F-Droidból származó alkalmazások kimaradnak</string>
+    <plurals name="pref_source_filters_desc_fdroid_count">
+        <item quantity="one">Az F-Droidból és további %1$d telepítőből származó alkalmazások kimaradnak</item>
+        <item quantity="other">Az F-Droidból és további %1$d telepítőből származó alkalmazások kimaradnak</item>
+    </plurals>
+    <string name="source_filters_from_header">A következő által telepített alkalmazások frissítése:</string>
+    <string name="source_filters_any_desc">A lentebb kihagyott telepítők kivételével</string>
+    <string name="source_filters_aurora_only_desc">A másik áruházból vagy kézzel telepített alkalmazások frissítése nem lesz ellenőrizve</string>
+    <string name="source_filters_fdroid_desc">Az F-Droid által telepített vagy annak aláírókulcsával aláírt alkalmazások</string>
+    <string name="source_filters_pick_empty">Nincs más telepítő ezen az eszközön</string>
+    <string name="source_filters_pick_manual">Adja meg a csomagnevet</string>
+    <string name="source_filters_installers_overridden">Nem használatos, amíg csak az Aurora Store által telepített alkalmazások ellenőrzése van engedélyezve</string>
+    <string name="source_filters_add_invalid">Adjon meg egy csomagnevet, például: org.fdroid.fdroid</string>
+    <string name="source_filters_add_duplicate">Ez a telepítő már szerepel a listában</string>
+    <string name="asset_pack_warning_title">Néhány fájl hiányozni fog</string>
+    <string name="asset_pack_warning_desc">A(z) %1$s működéséhez további fájlokra, úgynevezett eszközcsomagokra van szükség, amelyeket az alkalmazás telepítése után csak a Play Áruház tud letölteni. Az Aurora Store nem tudja letölteni ezeket, ezért az alkalmazás a Google Play használatát fogja kérni, vagy nem fog teljesen működni.</string>
+    <string name="details_not_on_play">A Google Play Áruházban nincs adatlap ehhez az alkalmazáshoz</string>
+    <string name="details_not_on_play_desc">Lehetséges, hogy eltávolították, vagy ebben a fiókban nem érhető el az adott országban.</string>
+    <string name="details_not_in_country">Ebben a fiókban nem érhető el az adott országban</string>
+    <plurals name="details_available_countries">
+        <item quantity="one">Elérhető %1$d országban</item>
+        <item quantity="other">Elérhető %1$d országban</item>
+    </plurals>
+    <string name="no_version_offered">A Google Play nem kínál ehhez az eszközhöz megfelelő verziót. Ha minden alkalmazásnál ez jelenik meg, előfordulhat, hogy a Google Play nem fogadja el az eszköz adatait. Próbáljon ki egy másik eszközt az Álcakezelőben.</string>
+    <plurals name="updates_skipped_new_trackers">
+        <item quantity="one">Kihagyva %1$d nyomkövetőket hozzáadó frissítés</item>
+        <item quantity="other">Kihagyva %1$d nyomkövetőket hozzáadó frissítés</item>
+    </plurals>
+    <string name="updates_total_size">Letöltendő adatmennyiség: kb. <xliff:g id="size">%1$s</xliff:g></string>
+    <string name="updates_metered_title">Frissítés forgalomkorlátos hálózaton?</string>
+    <plurals name="updates_metered_message">
+        <item quantity="one">Forgalomkorlátos kapcsolatot használ, például mobilinternetet. %1$d alkalmazás frissítése körülbelül %2$s adatforgalommal jár.</item>
+        <item quantity="other">Forgalomkorlátos kapcsolatot használ, például mobilinternetet. %1$d alkalmazás frissítése körülbelül %2$s adatforgalommal jár.</item>
+    </plurals>
+    <plurals name="updates_trackers_title">
+        <item quantity="one">%1$d frissítés nyomkövetőket ad hozzá</item>
+        <item quantity="other">%1$d frissítés nyomkövetőket ad hozzá</item>
+    </plurals>
+    <string name="updates_trackers_desc">Az Exodus Privacy olyan nyomkövetőket jelez ezekben a frissítésekben, amelyek a telepített verziókban még nem találhatók meg:</string>
+    <plurals name="updates_trackers_row">
+        <item quantity="one">%1$s: %2$d új nyomkövető</item>
+        <item quantity="other">%1$s: %2$d új nyomkövető</item>
+    </plurals>
+    <plurals name="updates_skipped_refused">
+        <item quantity="one">Kihagyva %1$d olyan frissítés, amelyet a Google Play már elutasított</item>
+        <item quantity="other">Kihagyva %1$d olyan frissítés, amelyet a Google Play már elutasított</item>
+    </plurals>
+    <string name="update_refused">A Google Play elutasította ezt a verziót: %1$s. Az „Összes frissítése” művelet kihagyja ezt a frissítést.</string>
+    <string name="update_refused_not_available">ehhez a fiókhoz nem érhető el</string>
+    <string name="update_refused_country">ebben a fiókban nem érhető el az adott országban</string>
+    <string name="update_refused_incompatible">nem kompatibilis ezzel az eszközzel</string>
+    <string name="update_refused_removed">eltávolították a Google Play Áruházból</string>
+    <string name="update_refused_needs_account">bejelentkezett Google-fiók szükséges hozzá</string>
+    <string name="app_marker_update">Frissítés érhető el</string>
+    <string name="free_up_space_unavailable">Nem sikerült megnyitni a tárhelybeállításokat. Szabadítson fel tárhelyet az eszköz beállításaiban, majd próbálja újra.</string>
+    <plurals name="install_favourites_title">
+        <item quantity="one">Telepíti a(z) %d alkalmazást?</item>
+        <item quantity="other">Telepíti a(z) %d alkalmazást?</item>
+    </plurals>
+    <plurals name="install_favourites_needed">
+        <item quantity="one">A(z) %2$d kedvenc alkalmazás közül %1$d még nincs telepítve.</item>
+        <item quantity="other">A(z) %2$d kedvenc alkalmazás közül %1$d még nincs telepítve.</item>
+    </plurals>
+    <string name="install_favourites_size">%1$s a letöltéshez.</string>
+    <string name="notification_channel_downloads_desc">Megjeleníti az alkalmazások letöltésének folyamatát</string>
+    <string name="notification_channel_install_desc">Értesítést küld, ha egy alkalmazás telepítése vagy frissítése befejeződött</string>
+    <string name="notification_channel_updates_desc">Értesítést küld, ha új frissítések érhetők el</string>
+    <string name="notification_channel_export_desc">Megjeleníti az alkalmazás exportálásának folyamatát és eredményét</string>
+    <string name="notification_channel_alerts_desc">Értesítést küld a sikertelen letöltésekről és telepítésekről, valamint az Ön közreműködését igénylő műveletekről, például az újbóli bejelentkezés szükségességéről</string>
+    <string name="install_permission_needed">Engedélyezze az Aurora Store számára az alkalmazások telepítését</string>
+    <string name="toast_no_settings_page">Ezen az eszközön nem érhető el ez a beállítási oldal</string>
+    <string name="dispenser_restore_default">Alapértelmezett kiosztó visszaállítása</string>
+    <string name="toast_review_delete_failed">Nem sikerült törölni az értékelést</string>
+    <string name="language_use_system">Rendszer nyelvének használata</string>
+    <string name="language_use_system_desc">Az eszköz nyelvével megegyező: <xliff:g id="language">%1$s</xliff:g></string>
+    <string name="permission_group_unknown">Ezen az eszközön nincs meghatározva</string>
+    <string name="permission_group_sensitive">Jóváhagyás szükséges</string>
+    <string name="permission_sensitive_title">Érzékeny: %1$s</string>
+    <plurals name="permission_sensitive_count">
+        <item quantity="one">A(z) %2$d engedély közül %1$d jóváhagyása szükséges ahhoz, hogy az alkalmazás használhassa azokat.</item>
+        <item quantity="other">A(z) %2$d engedély közül %1$d jóváhagyása szükséges ahhoz, hogy az alkalmazás használhassa azokat.</item>
+    </plurals>
+    <string name="permission_sensitive_none">Nincsenek érzékeny engedélyek</string>
+    <string name="permission_sensitive_none_desc">Az Android az alkalmazás futása közben nem fog engedélyt kérni ezekhez.</string>
+    <string name="permission_unknown_desc">Ezt az engedélyt ezen az eszközön egyetlen telepített alkalmazás sem határozza meg, ezért az Android nem tud leírást megjeleníteni róla. Az alkalmazások gyakran saját engedélyeket határoznak meg.</string>
+    <string name="webview_unavailable">A Google-fiókba való bejelentkezéshez Android System WebView szükséges, amely nem található ezen az eszközön</string>
+    <string name="google_login_load_failed">Nem sikerült betölteni a Google bejelentkezési oldalát. Ellenőrizze az internetkapcsolatot, majd próbálja újra.</string>
+    <string name="toast_spoof_imported">Importálva: <xliff:g id="device">%1$s</xliff:g></string>
+    <string name="spoof_menu_import">Eszközbeállítások importálása</string>
+    <string name="spoof_menu_export">Az eszköz tényleges konfigurációjának exportálása</string>
+    <string name="updates_more_options">További lehetőségek ehhez: %1$s</string>
+    <string name="updates_last_checked">Utolsó ellenőrzés: <xliff:g id="time" example="3 hours ago">%1$s</xliff:g></string>
+    <string name="updates_checked_just_now">Utolsó ellenőrzés: éppen most</string>
+    <string name="updates_notice_failed_title">Nem sikerült ellenőrizni a frissítéseket</string>
+    <string name="updates_notice_failed_desc">Ellenőrizze az internetkapcsolatot, majd próbálja újra.</string>
+    <string name="updates_notice_account_title">A frissítések ellenőrzéséhez Google-fiók szükséges</string>
+    <string name="updates_notice_account_desc">Jelentkezzen be Google-fiókjával a frissítések ellenőrzéséhez.</string>
+    <string name="updates_notice_off_title">Az automatikus frissítés-ellenőrzés ki van kapcsolva</string>
 </resources>

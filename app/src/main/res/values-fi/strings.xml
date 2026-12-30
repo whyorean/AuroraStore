@@ -2,7 +2,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="action_close">Sulje</string>
     <string name="action_cancel">Peruuta</string>
-    <string name="action_blacklist_add">Lisää mustalle listalle</string>
+    <string name="action_blacklist_add">Piilota tämä sovellus</string>
     <string name="action_back">Takaisin</string>
     <string name="account_login_using">Kirjaudu sisään käyttäen</string>
     <string name="account_google">Google</string>
@@ -99,7 +99,7 @@
     <string name="action_uninstall">Poista asennus</string>
     <string name="action_share">Jaa</string>
     <string name="action_search">Hae</string>
-    <string name="action_restart">Aloita uudelleen</string>
+    <string name="action_restart">Käynnistä uudelleen</string>
     <string name="action_post">Julkaise</string>
     <string name="action_pending">Odottaa</string>
     <string name="action_open">Avaa</string>
@@ -397,7 +397,7 @@
     <string name="details_review_edit">Muokkaa arvosteluasi</string>
     <string name="details_review_delete">Poista</string>
     <string name="details_review_delete_title">Poistetaanko arvostelu?</string>
-    <string name="details_review_delete_message">Arvostelusi poistetaan Google Playstä.</string>
+    <string name="details_review_delete_message">Arvostelusi poistetaan Google Playsta.</string>
     <string name="details_your_review">Arvostelusi</string>
     <string name="download_failed_storage">Ei tarpeeksi tallennustilaa tämän sovelluksen lataamiseen</string>
     <string name="installer_fallback_session">Valittu asennusohjelma ei ole saatavilla, käytetään oletusasennusohjelmaa sen sijaan.</string>
@@ -572,4 +572,15 @@
     <string name="app_lock_set_screen_lock">Aseta näytön lukitus</string>
     <string name="app_marker_update">Päivitys saatavilla</string>
     <string name="installer_service_disconnected">Aurora services pysähtyi asennuksen aikana.</string>
+    <string name="about_whats_new_summary">Julkaisutiedot jokaiselle versiolle</string>
+    <string name="about_terms_summary">Ehdot jotka hyväksyt kun käytät Google Playta</string>
+    <string name="account_anonymous_summary">Jaettu tili • vain ilmaissovellukset</string>
+    <string name="account_remove_default_message">%1$s on oletustilisi. Sen poistaminen käynnistää Aurora Storen uudelleen ja vaihtaa toiseen tiliin.</string>
+    <string name="account_remove_restart">Poista ja käynnistä uudelleen</string>
+    <string name="account_add_anonymous_exists">Sinulla on jo anonyymi tili. Sinulla voi olla vain yksi.</string>
+    <string name="account_default_explainer">Aurora Store käyttää oletustiliä selaamisen ja päivitysten tarkistamiseen. Asentaaksesi sovelluksen toisella tilillä, käytä valikkoa sovelluksen sivulla.</string>
+    <string name="action_undo">Kumoa</string>
+    <string name="action_discard">Hylkää</string>
+    <string name="action_reset">Palauta</string>
+    <string name="pref_reset_all">Palauta kaikki asetukset</string>
 </resources>
