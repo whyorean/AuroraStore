@@ -1,9 +1,9 @@
-• MàJ allégées (correctifs binaires Play)
-• MàJ : date, version, taille du correctif
-• Blocage MàJ si nouvelles permissions
-• Fiche Play, autorisations, réponses dév.
-• Multi-sélection favoris/désinstall. apps
-• MàJ silenc. Android 17+, vérif. espace
-• Tri télécharg., langues app/Play unifiées
-• Fix boucles connexion, root/Shizuku, auto-MàJ
-• MàJ traductions
+• Mises à jour légères : correctifs binaires de Play
+• Date de sortie, versions, taille du correctif
+• Report si nouvelles autorisations
+• Fiche Play, autorisations groupées, réponses du développeur
+• Favoris et désinstallation en lot
+• Mises à jour silencieuses (Android 17+) ; espace vérifié avant téléchargement
+• Tri des téléchargements ; choix groupé des langues appli/Play
+• Correctifs : connexions en boucle, installations superutilisateur/Shizuku, mises à jour de l’appli
+• Traductions à jour

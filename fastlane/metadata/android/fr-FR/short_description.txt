@@ -1,1 +1,1 @@
-Client FOSS non officiel pour Google Play, axé design et vie privée)
+Un client libre non officiel pour Google Play, alliant une conception élégante et le respect de la vie privée

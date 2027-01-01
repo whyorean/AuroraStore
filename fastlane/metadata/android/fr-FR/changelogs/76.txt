@@ -1,9 +1,9 @@
-• UI refondue (Jetpack Compose)
-• Multi-comptes Google
-• Avis sur fiche app
-• Verrou app optionnel (bio./code)
-• Favoris en 1 clic, achat payantes
-• Notifs : résumés/réglages groupés
-• Écran MàJ revu (auto-MàJ incluses)
-• Télécharg./install. fiables, microG
-• Correctifs et MàJ traductions
+• Interface refondue avec Jetpack Compose
+• Gestion de plusieurs comptes Google
+• Avis des utilisateurs dans les fiches
+• Verrouillage facultatif  biométrie ou code de l’appareil
+• Favoris installables en un clic ; achat d’applis payantes
+• Notifications remaniées : résumés groupés et réglages
+• Écran des mises à jour revu  celles de l’appli y figurent désormais
+• Téléchargements et installations fiabilisés ; installateur microG pris en charge
+• Correctifs et traductions actualisées
