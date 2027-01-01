@@ -993,4 +993,6 @@
     <string name="action_edit_suggestion">Wpisz “%1$s” w polu wyszukiwania</string>
     <string name="pref_compatibility_summary_device">Widoczne w Google Play jako <xliff:g id="device">%1$s</xliff:g></string>
     <string name="download_uninstalled">Nie jest już zainstalowana</string>
+    <string name="manual_download_confirm_downgrade">%1$s\n\nTa wersja jest starsza od zainstalowanej (%2$s). Android nie może zainstalować starszej wersji na nowszą, dlatego najpierw odinstaluje obecną wersję i usunie jej dane.</string>
+    <string name="manual_download_confirm_keep_data">%1$s\n\nTa wersja jest starsza od zainstalowanej (%2$s). Zostanie ona zainstalowana w miejscu dotychczasowej z zachowaniem danych aplikacji.</string>
 </resources>
