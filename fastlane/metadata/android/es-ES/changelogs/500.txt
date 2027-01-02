@@ -1,0 +1,9 @@
+• Nueva app para Android TV
+• Páginas de app rediseñadas, actualizaciones y ajustes
+• Regresa a una versión anterior de la app
+• Ve en que paises está disponible una app
+• Tema negro absoluto y ordenar actualizaciones
+• Se cifran los datos de inicio de sesión de tu dispositivo
+• Arreglo de fallos para ingresos descargas e instalaciones
+• Mejora de la accesibilidad
+• Actualización de traducciones

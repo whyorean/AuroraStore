@@ -1,0 +1,8 @@
+• Fix détails/bibliothèque après Play
+• Install. silencieuse via Dhizuku
+• Fin accès tous fichiers
+• Fix mises à jour OBB (arrière-plan)
+• Fix plantage en quittant liste étendue
+• Achats intégrés et date sur fiche
+• Notes Plexus (appareils récents)
+• Traductions à jour

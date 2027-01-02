@@ -223,7 +223,7 @@
     <string name="action_request_analysis">Poproś o nową analizę</string>
     <string name="pref_updates_incompatible">Pokaż aktualizacje, które mogą zakończyć się niepowodzeniem</string>
     <string name="pref_updates_incompatible_desc">Wyświetl aktualizacje dla niekompatybilnych lub wyłączonych aplikacji, których instalacja może zakończyć się niepowodzeniem.</string>
-    <string name="download_clear_finished">Wyczyść zakończone</string>
+    <string name="download_clear_finished">Wyczyść ukończone</string>
     <string name="action_home_screen">Dodaj do ekranu głównego</string>
     <string name="faqs_subtitle">Masz pytania? Znajdź odpowiedzi</string>
     <string name="disclaimer_subtitle">Odpowiedzialność i rozliczalność</string>
@@ -654,9 +654,9 @@
     <string name="exodus_latest_trackers">Moduły śledzące w %1$s</string>
     <string name="action_install_anyway">Zainstaluj mimo to</string>
     <plurals name="download_clear_finished_title">
-        <item quantity="one">Wyczyścić %d zakończone pobieranie?</item>
-        <item quantity="few">Wyczyścić %d zakończone pobierania?</item>
-        <item quantity="many">Wyczyścić %d zakończonych pobrań?</item>
+        <item quantity="one">Wyczyścić %d ukończone pobieranie?</item>
+        <item quantity="few">Wyczyścić %d ukończone pobierania?</item>
+        <item quantity="many">Wyczyścić %d ukończonych pobrań?</item>
         <item quantity="other">Clear %d finished downloads?</item>
     </plurals>
     <string name="exodus_show_details">Pokaż szczegóły</string>
@@ -995,4 +995,20 @@
     <string name="download_uninstalled">Nie jest już zainstalowana</string>
     <string name="manual_download_confirm_downgrade">%1$s\n\nTa wersja jest starsza od zainstalowanej (%2$s). Android nie może zainstalować starszej wersji na nowszą, dlatego najpierw odinstaluje obecną wersję i usunie jej dane.</string>
     <string name="manual_download_confirm_keep_data">%1$s\n\nTa wersja jest starsza od zainstalowanej (%2$s). Zostanie ona zainstalowana w miejscu dotychczasowej z zachowaniem danych aplikacji.</string>
+    <string name="installer_root_unavailable">Aurora Store nie ma dostępu do roota. Przyznaj mu je w swoim menedżerze uprawnień root i spróbuj ponownie.</string>
+    <string name="download_cancel_all_confirm">Trwające pobierania zostaną zatrzymane, a oczekujące nie rozpoczną się. Możesz je później wznowić na tej liście.</string>
+    <string name="download_force_clear_all_confirm">Trwające pobierania zostaną zatrzymane, a pobrane pliki usunięte. Nie wpłynie to na zainstalowane aplikacje.</string>
+    <string name="download_clear_finished_confirm">Ukończone, nieudane i anulowane pobierania zostaną usunięte z listy, a powiązane z nimi pliki skasowane.</string>
+    <string name="installer_intro">Wybierz, jak Aurora Store ma instalować aplikacje. Instalator sesji sprawdzi się u większości użytkowników.</string>
+    <string name="installer_microg_unavailable">Zainstaluj aplikację microG Companion lub wybierz inny instalator.</string>
+    <string name="google_login_load_failed">Nie udało się wczytać strony logowania Google. Sprawdź połączenie z internetem i spróbuj ponownie.</string>
+    <string name="updates_notice_account_title">Sprawdzanie aktualizacji wymaga konta Google</string>
+    <string name="microg_settings_unavailable">Nie udało się otworzyć ustawień microG. Uruchom aplikację ręcznie z listy aplikacji.</string>
+    <string name="microg_install_anyway_warning">Bez microG aplikacja może nie działać lub może wyświetlać prośby o zainstalowanie usług Google Play.</string>
+    <string name="manual_download_confirm_text">%1$s\n\nZostanie pobrana z Google Play i zainstalowana.</string>
+    <string name="manual_download_older_than_kept">%1$s\n\nNie można zainstalować tej wersji. Odinstalowanie aplikacji nie usunie wersji %2$s, ponieważ została ona dostarczona wraz z urządzeniem lub jest zainstalowana na innym profilu.</string>
+    <string name="manual_download_older">Starsza od zainstalowanej wersji (%1$s)</string>
+    <string name="fav_import_none">Brak nowych ulubionych w tym pliku</string>
+    <string name="notification_discard_message">Pobrane pliki aplikacji %1$s zostaną usunięte. Przy późniejszej instalacji Aurora Store pobierze je ponownie.</string>
+    <string name="notification_discard_title">Odrzucić pobieranie?</string>
 </resources>
