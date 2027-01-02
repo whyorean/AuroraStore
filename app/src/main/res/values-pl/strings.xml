@@ -1010,4 +1010,5 @@
     <string name="manual_download_older">Starsza od zainstalowanej wersji (%1$s)</string>
     <string name="fav_import_none">Brak nowych ulubionych w tym pliku</string>
     <string name="notification_discard_message">Pobrane pliki aplikacji %1$s zostaną usunięte. Przy późniejszej instalacji Aurora Store pobierze je ponownie.</string>
+    <string name="notification_discard_title">Odrzucić pobieranie?</string>
 </resources>
