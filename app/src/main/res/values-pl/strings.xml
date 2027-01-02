@@ -1003,4 +1003,11 @@
     <string name="installer_microg_unavailable">Zainstaluj aplikację microG Companion lub wybierz inny instalator.</string>
     <string name="google_login_load_failed">Nie udało się wczytać strony logowania Google. Sprawdź połączenie z internetem i spróbuj ponownie.</string>
     <string name="updates_notice_account_title">Sprawdzanie aktualizacji wymaga konta Google</string>
+    <string name="microg_settings_unavailable">Nie udało się otworzyć ustawień microG. Uruchom aplikację ręcznie z listy aplikacji.</string>
+    <string name="microg_install_anyway_warning">Bez microG aplikacja może nie działać lub może wyświetlać prośby o zainstalowanie usług Google Play.</string>
+    <string name="manual_download_confirm_text">%1$s\n\nZostanie pobrana z Google Play i zainstalowana.</string>
+    <string name="manual_download_older_than_kept">%1$s\n\nNie można zainstalować tej wersji. Odinstalowanie aplikacji nie usunie wersji %2$s, ponieważ została ona dostarczona wraz z urządzeniem lub jest zainstalowana na innym profilu.</string>
+    <string name="manual_download_older">Starsza od zainstalowanej wersji (%1$s)</string>
+    <string name="fav_import_none">Brak nowych ulubionych w tym pliku</string>
+    <string name="notification_discard_message">Pobrane pliki aplikacji %1$s zostaną usunięte. Przy późniejszej instalacji Aurora Store pobierze je ponownie.</string>
 </resources>
